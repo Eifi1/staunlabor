@@ -13,6 +13,9 @@
  * a plane that rescaled under the pointer would move the pole away from it.
  * Dragging reports the pole's position; the engine turns it into ω₀ and D
  * (`eigen.pole_from`). The sliders beside it stay the keyboard's way in.
+ *
+ * On a phone only the pole takes the finger (`holdTouch`): a swipe anywhere
+ * else on the plane scrolls the page, as on the exhibits' drawings.
  */
 
 import { useRef, useState, type PointerEvent } from "react";
@@ -21,6 +24,8 @@ import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHex } from "@/shared/state/palette-store";
 import type { Complex } from "@/shared/types";
+import { holdTouch } from "@/shared/ui/grab";
+import { svgPoint } from "@/shared/ui/svg-point";
 import { HUE } from "./colours";
 
 const W = 360;
@@ -66,8 +71,9 @@ export function PolePlane({
 
   const move = (event: PointerEvent<SVGSVGElement>) => {
     if (held === null || !onDrag || !svg.current) return;
-    const box = svg.current.getBoundingClientRect();
-    const p = fromScreen(((event.clientX - box.left) / box.width) * W, ((event.clientY - box.top) / box.height) * H);
+    const at = svgPoint(svg.current, event.clientX, event.clientY);
+    if (!at) return;
+    const p = fromScreen(at[0], at[1]);
     onDrag(p.re, Math.max(p.im, span * 0.01));
   };
   const upper = poles.reduce<Complex | null>((best, p) => (best === null || p.im > best.im ? p : best), null);
@@ -79,7 +85,7 @@ export function PolePlane({
       viewBox={`0 0 ${W} ${H}`}
       role="img"
       aria-label={label}
-      className="w-full max-w-md touch-none select-none"
+      className="w-full max-w-md select-none"
       onPointerMove={move}
       onPointerUp={() => setHeld(null)}
       onPointerLeave={() => setHeld(null)}
@@ -130,6 +136,7 @@ export function PolePlane({
         return (
           <g
             key={i}
+            ref={grab ? holdTouch : undefined}
             className={grab ? "cursor-grab" : undefined}
             onPointerDown={(event) => {
               if (!grab) return;

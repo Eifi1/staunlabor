@@ -130,4 +130,15 @@ describe("the pole plane", () => {
       expect(posted("/course/eigen/poles").some((body) => "real" in body && "imag" in body)).toBe(true);
     });
   });
+
+  it("lets a finger take only the pole, so a swipe elsewhere on the plane scrolls the page", async () => {
+    renderWithProviders(<EigenvaluesLesson />);
+    const plane = await screen.findByRole("img", { name: /The pole plane/ });
+    expect(plane).not.toHaveClass("touch-none");
+    const handle = plane.querySelector("g.cursor-grab");
+    expect(handle).not.toBeNull();
+    // fireEvent answers false when a listener cancelled the event.
+    expect(fireEvent.touchStart(handle!)).toBe(false);
+    expect(fireEvent.touchStart(plane)).toBe(true);
+  });
 });
