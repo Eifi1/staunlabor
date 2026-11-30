@@ -1,6 +1,7 @@
-import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { Link, Outlet, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { LanguageMenu, ThemeToggle } from "@eifi1/ui-kit";
+import { TopBarNav } from "@eifi1/ui-kit/shell";
 import { changeLanguage } from "@/shared/i18n/index";
 import { LANGUAGES } from "@/shared/i18n/languages";
 import { useLanguage } from "@/shared/i18n/use-locale";
@@ -13,26 +14,23 @@ import { SiteFooter } from "./site-footer";
 import { SiteSearch } from "./site-search";
 import { useScrollMemory } from "./scroll-memory";
 
-/** A link in the header's row: quiet until pointed at, and plain text once
- *  it is the page shown. */
-const NAV_LINK =
-  "inline-flex min-h-11 items-center gap-1 rounded-md px-1 text-sm font-medium text-secondary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[current=page]:text-primary";
-
 /**
  * The site's frame around every page, the exhibits', the course's, the site's
  * own and the account's: a header that stays at the top, the page, and the
  * footer (Marcel's spec of 2026-11-20). The header holds the name, the three ways
  * in (the exhibits, the basics they stand on, the page about the site), the
  * search, the language and the light or dark theme; the account stays in the
- * footer. On a phone the three links give way to the search: the footer
- * names the about page too, and the front page leads to the others.
+ * footer. The three links are the kit's `TopBarNav` (0.66, built for this
+ * header): where they do not fit beside the search, the language and the
+ * theme, on a phone always, all three fold into one menu button.
  *
  * Each way in is a page of its own, so the browser's back button returns to
  * where the reader clicked (`useScrollMemory`); a new page fades in, unless
  * the reader's system asks for less motion.
  *
- * The links are a plain row in the header until the kit's `TopBarNav` (0.66,
- * proposed by UI-Kit on 2026-11-19) takes them.
+ * The header is the site's own, not the kit's `TopBar`: it keeps the page's
+ * 1160 px column and its 56 px height, which the exhibit pages' bar of parts
+ * sticks under (`top-14`).
  */
 export function SiteLayout() {
   const { t } = useTranslation();
@@ -49,18 +47,19 @@ export function SiteLayout() {
             <img src="/favicon.svg" alt="" className="size-6" />
             {t("app.name")}
           </Link>
-          <nav aria-label={t("site.nav.label")} className="hidden items-center gap-5 md:flex">
-            <NavLink to={EXHIBITS_PATH} className={NAV_LINK}>
-              {t("site.nav.exhibits")}
-            </NavLink>
-            <NavLink to={BASICS_PATH} className={NAV_LINK}>
-              {t("site.nav.basics")}
-            </NavLink>
-            <NavLink to={SITE_PATHS.about} className={NAV_LINK}>
-              {t("site.nav.about")}
-            </NavLink>
-          </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-1">
+          {/* The room the links measure themselves against: what the name and
+              the actions leave, as in the kit's TopBar's nav slot. */}
+          <div className="flex min-w-0 flex-1 items-center">
+            <TopBarNav
+              aria-label={t("site.nav.label")}
+              items={[
+                { href: EXHIBITS_PATH, label: t("site.nav.exhibits") },
+                { href: BASICS_PATH, label: t("site.nav.basics") },
+                { href: SITE_PATHS.about, label: t("site.nav.about") },
+              ]}
+            />
+          </div>
+          <div className="flex shrink-0 items-center gap-1">
             <SiteSearch />
             <LanguageMenu
               options={[...LANGUAGES]}
