@@ -262,7 +262,10 @@ biggest thing on the first screen (`docs/experiments.md`, "The overview").
   is its `StatTile` (with `loading` for the checked count), both in 0.65.1; a
   `nav` slot with `TopBarNav` (collapsing into a menu below md) and a quiet
   `StatStrip` are proposed for 0.66, which Marcel schedules. Until then a plain
-  row of links stands in the header's brand slot. Its landing parts (`Hero`,
+  row of links stood in the header's brand slot; since 2026-11-30 the links are
+  `TopBarNav`, in the site's own header rather than the kit's `TopBar`, which
+  would take the 1160 px column and the 56 px height the exhibits' bar of parts
+  sticks under. On a phone the three fold into one menu button. Its landing parts (`Hero`,
   `PublicHeader`) are an app's with "request access" and are not used.
 - Kurvenschmiede: the move of lessons 0–6 and the cheat sheet, its redirects
   from the old paths to `staunlabor.app`, and its remaining lessons' links,

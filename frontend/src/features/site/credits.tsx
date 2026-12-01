@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { Trans } from "react-i18next";
 import { TextLink } from "@eifi1/ui-kit";
 
@@ -7,30 +6,32 @@ export const ANYPLOT_URL = "https://anyplot.ai";
 export const ANYPLOT_PALETTE_URL = "https://anyplot.ai/palette";
 
 /**
- * A link out, in a new tab, that counts for the site it names: no `nofollow`,
- * and no `noreferrer` either (the kit's `external` sets it), so anyplot.ai
- * sees where its visitors came from. `noopener` alone keeps the new tab from
- * reaching back into this one.
- */
-function OutLink({ href, children }: { href: string; children?: ReactNode }) {
-  return (
-    <TextLink href={href} target="_blank" rel="noopener">
-      {children}
-    </TextLink>
-  );
-}
-
-/**
  * The imprint's credits: the palette every chart is coloured from is
  * anyplot.ai's "Imprint", said with a link to the palette and one to the site
  * — the words in each catalogue's `legal.impressum.credits.body`, where
- * `<palette>` and `<site>` mark the two links.
+ * `<palette>` and `<site>` mark the two links. Both open in a new tab and
+ * count for the site they name: no `nofollow`, and the kit's `referrer` drops
+ * `noreferrer`, so anyplot.ai sees where its visitors came from (Marcel:
+ * "Links sind wichtig für Bekanntheit").
  */
 export function CreditsText() {
   return (
     <Trans
       i18nKey="legal.impressum.credits.body"
-      components={{ palette: <OutLink href={ANYPLOT_PALETTE_URL} />, site: <OutLink href={ANYPLOT_URL} /> }}
+      // Each link's words are the catalogue's, put in by Trans: the null
+      // only stands in for TextLink's required children.
+      components={{
+        palette: (
+          <TextLink href={ANYPLOT_PALETTE_URL} external referrer>
+            {null}
+          </TextLink>
+        ),
+        site: (
+          <TextLink href={ANYPLOT_URL} external referrer>
+            {null}
+          </TextLink>
+        ),
+      }}
     />
   );
 }

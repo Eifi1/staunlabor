@@ -102,8 +102,8 @@ describe("the imprint", () => {
     renderWithProviders(<ImprintPage />);
     expect(await screen.findByRole("heading", { name: en.legal.impressum.credits.title })).toBeInTheDocument();
     // Two links that count for anyplot.ai: no nofollow, and the referrer kept.
-    const palette = screen.getByRole("link", { name: "Imprint" });
-    const site = screen.getByRole("link", { name: "anyplot.ai" });
+    const palette = screen.getByRole("link", { name: /^Imprint/ });
+    const site = screen.getByRole("link", { name: /^anyplot\.ai/ });
     expect(palette).toHaveAttribute("href", ANYPLOT_PALETTE_URL);
     expect(site).toHaveAttribute("href", ANYPLOT_URL);
     for (const link of [palette, site]) {
