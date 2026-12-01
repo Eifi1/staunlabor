@@ -1,11 +1,13 @@
-"""What counts as a deployment, and the pool's cap. Which origin is local is
-server-kit's ``origin_is_local``, tested there; these test the two signals together."""
+"""What counts as a deployment, the pool's cap, and what the app does before its
+first request. Which origin is local is server-kit's ``origin_is_local``, tested
+there; these test the two signals together."""
 
 from __future__ import annotations
 
 import pytest
 from httpx import ASGITransport, AsyncClient
 
+from staunlabor.exhibit_checks import _fingerprints
 from staunlabor.main import create_app
 from staunlabor.settings import Settings, get_settings
 
@@ -47,3 +49,13 @@ async def test_the_app_starts_and_stops_with_no_database_and_the_exhibits_answer
     ):
         assert (await client.get("/api/v1/health")).status_code == 200
         assert (await client.get("/api/v1/experiments/chair")).status_code == 200
+
+
+async def test_the_app_works_out_the_checks_fingerprints_before_its_first_request(monkeypatch: pytest.MonkeyPatch):
+    """Left to the first visitor, they held a Cloud Run instance for 6 s (2026-12-01)."""
+    monkeypatch.setenv("STAUNLABOR_DATABASE_URL", "postgresql+asyncpg://nobody:nothing@127.0.0.1:1/none")
+    get_settings.cache_clear()
+    _fingerprints.cache_clear()
+    app = create_app()
+    async with app.router.lifespan_context(app):
+        assert _fingerprints.cache_info().currsize == 1
