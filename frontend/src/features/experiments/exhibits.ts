@@ -65,22 +65,29 @@ export type Topic =
   | "energy"
   | "oscillation"
   | "equilibrium"
+  | "geometry"
   | "flow"
-  | "induction"
+  | "heat"
+  | "sound"
+  | "electricity"
   | "chance"
   | "light"
   | "perception";
 
 /** The order the overview's chips stand in: the mechanics first, then the rest;
- *  chance, the Galton board's, before light and perception. */
+ *  chance, the Galton board's, before light and perception. "electricity" was
+ *  "induction" until the fourth series brought electrostatics (2026-12-01). */
 export const TOPICS: readonly Topic[] = [
   "momentum",
   "angular_momentum",
   "energy",
   "oscillation",
   "equilibrium",
+  "geometry",
   "flow",
-  "induction",
+  "heat",
+  "sound",
+  "electricity",
   "chance",
   "light",
   "perception",
@@ -136,7 +143,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "coil",
     path: "/coil",
-    topics: ["induction", "energy"],
+    topics: ["electricity", "energy"],
     lessons: ["first_order", "second_order", "numerics"],
     since: "2026-11-12",
   },
@@ -288,14 +295,14 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "circuit",
     path: "/circuit",
-    topics: ["oscillation", "induction"],
+    topics: ["oscillation", "electricity"],
     lessons: ["second_order"],
     since: SECOND_SERIES,
   },
   {
     exhibit: "plates",
     path: "/plates",
-    topics: ["induction"],
+    topics: ["electricity"],
     lessons: ["first_order"],
     since: SECOND_SERIES,
   },

@@ -31,7 +31,8 @@ export function ExhibitsPage() {
   const tried = useTried((s) => s.tried);
   const forget = useTried((s) => s.forget);
   const [params, setParams] = useSearchParams();
-  const asked = params.get("topic");
+  // "induction" became "electricity" on 2026-12-01: an old link keeps its filter.
+  const asked = params.get("topic") === "induction" ? "electricity" : params.get("topic");
   const topic = TOPICS_SHOWN.find((tp) => tp === asked) ?? null;
   const choose = (next: Topic | null) => setParams(next ? { topic: next } : {}, { replace: true });
   const shown = EXHIBITS.filter((entry) => topic === null || entry.topics.includes(topic));

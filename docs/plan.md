@@ -352,8 +352,9 @@ The open points, settled with the series' start:
 
 - **Four new topics, not one per exhibit:** heat ("Wärme"), electricity
   ("Elektrizität", which takes in the three induction exhibits), sound
-  ("Schall") and geometry ("Geometrie", with the arch, the overhang and the
-  race as well), in all seven languages. Gravitation, the atom and the
+  ("Schall") and geometry ("Geometrie"), in all seven languages. The 45 keep
+  their topics: the weekly pick weighs them, and its first round is held as
+  drawn (`weekly.test.ts`); renaming induction to electricity moves no week. Gravitation, the atom and the
   reaction go under energy, chance and oscillation: a chip for one exhibit
   would be too fine.
 - **The random button** goes where a visitor looks for the next exhibit, not

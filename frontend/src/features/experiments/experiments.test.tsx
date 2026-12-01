@@ -92,8 +92,8 @@ describe("the overview", () => {
   };
 
   /** The page of every exhibit, likewise once its previews are in. */
-  const renderList = async () => {
-    const view = renderWithProviders(<ExhibitsPage />, { initialEntries: ["/exhibits"] });
+  const renderList = async (address = "/exhibits") => {
+    const view = renderWithProviders(<ExhibitsPage />, { initialEntries: [address] });
     // Every card's preview loads its page's module: with 45, the first list
     // of a run outlasts waitFor's one second while the modules are fetched.
     await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 20_000 });
@@ -260,6 +260,13 @@ describe("the overview", () => {
     expect(screen.getByRole("button", { name: E.topics.flow })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(screen.getByRole("button", { name: E.overview.all_topics }));
     expect(cards()).toHaveLength(EXHIBITS.length);
+  });
+
+  it("keeps an old link's filter: induction is now electricity", async () => {
+    await renderList("/exhibits?topic=induction");
+    expect(screen.getByRole("button", { name: E.topics.electricity })).toHaveAttribute("aria-pressed", "true");
+    const electric = EXHIBITS.filter((entry) => entry.topics.includes("electricity"));
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(electric.length);
   });
 
   it("links a card to the course's lessons its computation stands on, and the chair to none", async () => {

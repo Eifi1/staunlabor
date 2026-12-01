@@ -140,8 +140,10 @@ kit's `GlobalSearch` over the exhibits (Ctrl K), the language and the theme
 **The page of every exhibit**, `/exhibits` (`exhibits-page.tsx`; Marcel:
 "es soll doch weiterhin eine separate Seite mit allen Exponaten geben"):
 filtered by topic chips (`TOPICS` in `exhibits.ts`: an exhibit is about one or
-two — momentum, angular momentum, energy, oscillation, equilibrium, flow,
-induction, chance — the Galton board's, from 2026-11-23 —, light, perception), the filter in the address (`?topic=flow`), with
+two — momentum, angular momentum, energy, oscillation, equilibrium, geometry,
+flow, heat, sound, electricity (induction until 2026-12-01; `?topic=induction`
+still filters), chance — the Galton board's, from 2026-11-23 —, light,
+perception; a chip shows once an exhibit has its topic), the filter in the address (`?topic=flow`), with
 "n of 35 tried on this device" and a "Forget" once one was tried (before,
 "0 of 35" read as homework). Each card (`exhibit-cards.tsx`), the whole of
 which opens the exhibit (its title is the link, stretched over it), shows its
@@ -1733,7 +1735,7 @@ the time, current and voltage. Rebuilding (the coil 20–400 H, the capacitor
 says whether it swings, with the period, the swings, the strongest current,
 the quality and the critical resistance, and the needle's current over three
 of its slowest decay times. "The trick" has the energy in the capacitor, in
-the coil and both together over time. Topics "oscillation" and "induction",
+the coil and both together over time. Topics "oscillation" and "electricity",
 lesson `second_order`. **No route**: the port's (`simulate/circuit.ts`), held
 to the engine exactly in all three regimes and a hair either side of the edge.
 
@@ -1810,7 +1812,7 @@ column over the height of a tooth, between the whole plate and no magnets at
 all (the time, not the terminal speed: fine teeth would reach theirs only far
 below the column's end). Where the currents' own field passes a tenth of the
 magnets' — fine teeth, fast — the page says so, as the model leaves it out. "The trick" has the four
-plates' times over the field. Topic "induction", lesson `first_order`. **No
+plates' times over the field. Topic "electricity", lesson `first_order`. **No
 route**: the port's (`simulate/plates.ts`), held to the engine to 10⁻⁹ over
 three columns and eight plates, the currents' stream function included.
 
