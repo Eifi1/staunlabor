@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.18](https://github.com/Eifi1/staunlabor/compare/v0.1.17...v0.1.18) (2026-12-01)
+
+### Added
+
+* **site:** the header's links fold into a menu on a phone; swipes scroll past the pole plane ([#13](https://github.com/Eifi1/staunlabor/issues/13)) ([89da090](https://github.com/Eifi1/staunlabor/commit/89da0902e730fcd96548d18bdf3c232c06d27bc1))
+
 ## [0.1.17](https://github.com/Eifi1/staunlabor/compare/v0.1.16...v0.1.17) (2026-11-26)
 
 ### Fixed
