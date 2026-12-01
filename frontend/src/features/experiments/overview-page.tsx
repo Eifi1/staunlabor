@@ -22,6 +22,7 @@ import {
   type Exhibit,
   type ExhibitEntry,
 } from "./exhibits";
+import { RandomButton } from "./random-button";
 
 /** A week, by its Monday (`YYYY-MM-DD`), as the reader's language writes the
  *  days from Monday to Sunday ("23.–29. Nov.", "Nov 23 – 29"). Formatted in
@@ -300,6 +301,7 @@ function Selection({ current }: { current: Exhibit }) {
         action={t("experiments.overview.selection.all", { count: EXHIBITS.length })}
       />
       <ExhibitGrid entries={entries} current={current} />
+      <RandomButton />
     </section>
   );
 }

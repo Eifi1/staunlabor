@@ -34,8 +34,23 @@ Every exhibit gets one page in one shape:
 5. **Change the exhibit** — sliders for its size, mass, voltage and so on.
 6. **Further** — the lessons it stands on, in the differential-equations
    course under `/basics` (`docs/course.md`; at kurvenschmiede.app until
-   2026-11-20); at the foot, back to every exhibit and on to the next one in
-   the list's order.
+   2026-11-20); at the foot, back to every exhibit, on to the next one in
+   the list's order, and to a random one.
+
+**The random exhibit** (from 2026-12-01, the fourth series; Marcel: "Bei
+steigender Zahl an Exponaten wäre auch eine Zufallstaste … sinnvoll"): a
+button, "Zufälliges Exponat", where a visitor looks for the next exhibit,
+not a bar of its own: at an exhibit page's foot, first in the header's search
+while its field is empty, beside the topic chips (within the chosen topic) and
+under the front page's six cards. Each is a link to `/random`
+(`random-exhibit.ts`, `random-page.tsx`), which draws on arrival and goes on
+in place of itself, so "open in a new tab" works and the back button skips
+it. It never leads to the exhibit the visitor comes from (`?from=`), keeps to
+a topic asked (`?topic=`), and shows none twice before all have been shown,
+counting every exhibit page opened in the tab, by any way in. That list lives
+in the tab's memory only, nothing in the browser's storage. A bottom bar on a
+phone was ruled out: the first screen is measured to the pixel, and an
+exhibit page has two bars at the top already.
 
 Under the title a bar names the parts, held under the site's header while
 the page scrolls and marking the part being read (Marcel, 2026-11-24): Try

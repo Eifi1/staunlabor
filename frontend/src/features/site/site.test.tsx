@@ -44,6 +44,15 @@ describe("the frame", () => {
     expect(within(header).getAllByRole("link")).toHaveLength(4);
   });
 
+  it("offers a random exhibit first in the empty search, never the one the reader is on", async () => {
+    renderWithProviders(<SiteLayout />, { initialEntries: ["/chair"] });
+    fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: new RegExp(S.search.trigger) }));
+    await screen.findByPlaceholderText(S.search.placeholder);
+    const options = await screen.findAllByRole("option");
+    expect(options[0]).toHaveTextContent(en.experiments.random.label);
+    expect(options[0]).toHaveAttribute("href", "/random?from=chair");
+  });
+
   it("finds an exhibit by its question in the header's search", async () => {
     renderWithProviders(<SiteLayout />, { initialEntries: ["/chair"] });
     fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: new RegExp(S.search.trigger) }));
@@ -192,6 +201,19 @@ describe("the routes", () => {
       ).toBeInTheDocument();
     },
   );
+
+  it("goes on from /random to an exhibit's page, never to the one it came from", async () => {
+    renderWithProviders(
+      <Routes>
+        <Route path="*" element={<AppRoutes />} />
+      </Routes>,
+      { initialEntries: ["/random?from=chair&topic=perception"] },
+    );
+    // Perception has two exhibits; from the chair, the other is the beats.
+    expect(
+      await screen.findByRole("heading", { level: 1, name: en.experiments.exhibits.beats.title }),
+    ).toBeInTheDocument();
+  });
 
   it("answers an address that is no page with the 404, inside the site's frame", async () => {
     renderWithProviders(

@@ -11,7 +11,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowRight, Cpu, FlaskConical, Lightbulb } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import {
   Button,
   Card,
@@ -28,6 +28,8 @@ import {
 import { PAGE_SHELL } from "@/shared/ui/page-shell";
 import { lessonEntry } from "@/features/course/lessons";
 import { EXHIBITS, EXHIBITS_PATH, exhibitEntry, type Exhibit } from "./exhibits";
+import { RandomButton } from "./random-button";
+import { markSeen } from "./random-exhibit";
 import { useTried } from "./tried";
 import { CHECKS_ANCHOR, CheckSection } from "./check-section";
 import { checkCases } from "./checks";
@@ -79,6 +81,8 @@ export function ExhibitFrame({
   const mark = useTried((state) => state.mark);
   const tried = () => mark(exhibit);
   const next = nextExhibit(exhibit);
+  // The random button's "not twice": any way in counts as seen, not only its own.
+  useEffect(() => markSeen(exhibit), [exhibit]);
   // The bar names the parts this page has: the chair, which does not move,
   // has no "How it is computed", and an exhibit without cases no checks.
   const parts: PageContentsItem[] = [
@@ -204,18 +208,21 @@ export function ExhibitFrame({
 
       <CheckSection exhibit={exhibit} />
 
-      {/* Where to go on: back to the list, or on to the next exhibit. */}
+      {/* Where to go on: back to the list, on to the next exhibit, or to any. */}
       <nav aria-label={t("experiments.frame.onward")} className="flex flex-wrap items-center justify-between gap-3">
         <TextLink href={EXHIBITS_PATH} className="inline-flex items-center gap-1 text-sm">
           <ArrowLeft className="size-4" aria-hidden />
           {t("experiments.overview.all")}
         </TextLink>
-        {next.exhibit !== exhibit && (
-          <Button variant="secondary" size="sm" href={next.path}>
-            {t("experiments.frame.next", { name: t(`experiments.exhibits.${next.exhibit}.short`) })}
-            <ArrowRight className="size-4" aria-hidden />
-          </Button>
-        )}
+        <div className="flex flex-wrap gap-2">
+          <RandomButton from={exhibit} />
+          {next.exhibit !== exhibit && (
+            <Button variant="secondary" size="sm" href={next.path}>
+              {t("experiments.frame.next", { name: t(`experiments.exhibits.${next.exhibit}.short`) })}
+              <ArrowRight className="size-4" aria-hidden />
+            </Button>
+          )}
+        </div>
       </nav>
     </div>
   );
