@@ -138,6 +138,14 @@ export const SECOND_SERIES = "2026-11-16";
  */
 export const THIRD_SERIES = "2026-11-24";
 
+/**
+ * The day the fourth series ships (`docs/plan.md`, "The fourth series"):
+ * twenty exhibits, one release. A placeholder until the deploy, which sets it
+ * to its own day (or the day after, if that is a round's Monday); a new
+ * exhibit joins the weekly pick's next round, so no week already drawn moves.
+ */
+export const FOURTH_SERIES = "2026-12-08";
+
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
   {
