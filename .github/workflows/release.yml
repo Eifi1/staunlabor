@@ -34,10 +34,14 @@ jobs:
     permissions:
       contents: write
     # Pinned to the v1.3.1 commit; Dependabot's github-actions entry keeps it current.
-    # Defaults fit this repo: commit-and-tag-version is a root devDependency, the
-    # version is read from the root package.json, and scripts/check-version-sync.cjs
-    # runs before the cut.
+    # Defaults fit this repo: commit-and-tag-version is a root devDependency and
+    # the version is read from the root package.json. Before the cut the versions
+    # must agree: `npm run version:check`, the kit's `eifi1-version-sync` (an npm
+    # script, since a bare `run:` has no node_modules/.bin on its PATH). The
+    # workflow's default, `node scripts/check-version-sync.cjs`, went with the
+    # kit's tools (ui-kit 0.67).
     uses: Eifi1/shared-workflows/.github/workflows/release.yml@b4f160070fe9a80273925839ae60db80f1674747 # v1.3.1
     with:
       release-as: ${{ inputs.release-as || 'auto' }}
       dry-run: ${{ inputs.dry-run || false }}
+      pre-release-check: npm run version:check

@@ -12,7 +12,7 @@
 # commit included. Git hands the hook its refs on stdin. They are read once,
 # here, because nothing after may consume them first.
 pushed=$(cat)
-printf '%s\n' "$pushed" | node scripts/check-pushed-commits.cjs "$1" || exit 1
+printf '%s\n' "$pushed" | eifi1-pushed-commits "$1" || exit 1
 #
 # Then Dependabot's half, locally (scripts/check-dependencies.py, since
 # the apps it comes from): an open Dependabot alert blocks the push; newer minor/patch
