@@ -6,13 +6,13 @@ proxies stand in front with the one secret that proves a request came through
 them, which the address budget reads.
 
 And the accounts (server-kit's account layer, ``staunlabor.accounts``):
-their database (``staunlabor.database``), the signing key, the mail transport,
+their database (server-kit's ``database``), the signing key, the mail transport,
 who may claim an empty database as its admin, the passkeys' relying party, and
 the keys the second factor's secrets are sealed with.
 The exhibits read none of these and answer with no database at all.
 
 **The pool is one connection and one more, waiting ten seconds at most**
-(``db_pool_size``, ``db_max_overflow``, ``db_pool_timeout_s``; the owner's
+(``db_pool_size``, ``db_max_overflow``, ``db_pool_timeout``; the owner's
 decision of 2026-11-13). The database is one of its own on the shared Cloud
 SQL instance keksdose-db, a db-g1-small since 2026-11-14 with about 50
 connections for every app on it, and every app gets the same cap. A full instance refuses a
@@ -34,7 +34,8 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from eifi1_server_kit.dev_switch import origin_is_local
+from eifi1_server_kit.database import DatabaseSettings
+from eifi1_server_kit.settings import is_deployed
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -55,7 +56,7 @@ DEV_JWT_SECRET = "dev-only-change-me-staunlabor-signing-key"
 DEV_TOTP_KEYS = "dev-only-change-me-staunlabor-totp-seal-key"
 
 
-class Settings(BaseSettings):
+class Settings(BaseSettings, DatabaseSettings):
     model_config = SettingsConfigDict(env_prefix="STAUNLABOR_", env_file=".env", extra="ignore")
 
     #: The origin the site is served from: the CORS origin for a browser that
@@ -86,7 +87,7 @@ class Settings(BaseSettings):
     db_max_overflow: int = Field(default=1, ge=0, le=5)
     #: How long a request waits for a free connection: 10 s, not SQLAlchemy's
     #: 30, so a full pool fails while the caller is still waiting for the answer.
-    db_pool_timeout_s: float = Field(default=10, gt=0, le=60)
+    db_pool_timeout: float = Field(default=10, gt=0, le=60)
 
     # ── The accounts ─────────────────────────────────────────────────────────
 
@@ -145,14 +146,12 @@ class Settings(BaseSettings):
     #: scale-down.
     feedback_bucket: str = Field(default="")
 
-    #: Set by Cloud Run in every service's container and every job's.
-    cloud_run_service: str | None = Field(default=None, validation_alias="K_SERVICE")
-    cloud_run_job: str | None = Field(default=None, validation_alias="CLOUD_RUN_JOB")
-
     @property
     def deployed(self) -> bool:
-        """Served from an origin the internet can reach, or run by Cloud Run."""
-        return bool(self.cloud_run_service or self.cloud_run_job) or not origin_is_local(self.app_base_url)
+        """Served from an origin the internet can reach, or run by Cloud Run
+        (``K_SERVICE``, ``CLOUD_RUN_JOB``): server-kit's ``is_deployed`` (0.33),
+        which took this rule from here."""
+        return is_deployed(self.app_base_url)
 
     @property
     def site_origin(self) -> str:

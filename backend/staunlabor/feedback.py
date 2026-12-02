@@ -29,6 +29,8 @@ from functools import lru_cache
 from typing import Any
 
 from eifi1_server_kit.auth.router import app_admin, app_feedback_actor
+from eifi1_server_kit.database import Database
+from eifi1_server_kit.database.dependencies import RequestSession
 from eifi1_server_kit.feedback import AttachmentUrlPolicy, FeedbackActor, feedback_attention
 from eifi1_server_kit.feedback.router import FeedbackDeps
 from eifi1_server_kit.feedback.service import FeedbackService
@@ -44,7 +46,6 @@ from eifi1_server_kit.objects import GcsObjectStore, LocalObjectStore, ObjectSto
 from eifi1_server_kit.user_admin.service import UserAdminHooks
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from staunlabor.database import Database, RequestSession
 from staunlabor.models import (
     Feedback,
     FeedbackAttachment,

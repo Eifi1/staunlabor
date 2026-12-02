@@ -21,11 +21,11 @@ from functools import cache
 from typing import Annotated, Any
 
 from eifi1_server_kit.auth.router import AuthDeps, account_request_window, app_admin
+from eifi1_server_kit.database.dependencies import RequestSession
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import delete, select
 
-from staunlabor.database import RequestSession
 from staunlabor.domain import checks
 from staunlabor.models import ExhibitCheck
 from staunlabor.security import limit_run

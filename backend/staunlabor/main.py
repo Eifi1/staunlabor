@@ -8,7 +8,7 @@ own origin); and the request log (``staunlabor.request_log``), one line per
 API call with the route, the status and the time it took, and nothing about
 who asked. The
 accounts' database is built with the app and connects only when an account
-route asks for it (``staunlabor.database``): the exhibits and the health check
+route asks for it (server-kit's ``database``): the exhibits and the health check
 never do.
 """
 
@@ -17,7 +17,6 @@ from __future__ import annotations
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from uuid import uuid4
 
 from eifi1_server_kit.auth import AuthLimiters, parse_env_list
 from eifi1_server_kit.auth.jobs import account_jobs_router
@@ -28,22 +27,21 @@ from eifi1_server_kit.auth.router import (
     install_account_layer,
     invitations_admin_router,
 )
+from eifi1_server_kit.database import Database
 from eifi1_server_kit.errors import install_contract_error_handlers
 from eifi1_server_kit.feedback.router import feedback_router
 from eifi1_server_kit.limiter import FeedbackLimiters
-from eifi1_server_kit.settings import secret_problems
+from eifi1_server_kit.settings import check_startup, secret_problems
 from eifi1_server_kit.translation_review.router import translation_review_router
 from eifi1_server_kit.user_admin.router import user_admin_router
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 
 from staunlabor import __version__
 from staunlabor.accounts import account_deps, admin_deps, jobs_deps
 from staunlabor.answer_cache import AnswerCacheMiddleware
 from staunlabor.api.course_router import router as course_router
 from staunlabor.api.experiments_router import router as experiments_router
-from staunlabor.database import Database
 from staunlabor.exhibit_checks import exhibit_checks_router, warm_fingerprints
 from staunlabor.feedback import feedback_deps
 from staunlabor.request_log import RequestLogMiddleware
@@ -90,22 +88,22 @@ def check_deployment(settings: Settings) -> None:
             f"STAUNLABOR_WEBAUTHN_RP_ID ({settings.webauthn_rp_id!r}) is neither the host of STAUNLABOR_APP_BASE_URL"
             f" ({settings.app_base_url}) nor a suffix of it: no browser uses a passkey here"
         )
-    if not settings.deployed:
-        for problem in problems:
-            logger.warning("%s. Development only.", problem)
-        return
-    if not parse_env_list(settings.registration_allowlist):
+    if settings.deployed and not parse_env_list(settings.registration_allowlist):
         problems.append(
             "STAUNLABOR_REGISTRATION_ALLOWLIST is empty: whoever signs up first on an empty database is its admin"
         )
-    problems += secret_problems(settings.jobs_token, name="STAUNLABOR_JOBS_TOKEN")
-    problems += secret_problems(settings.totp_keys, name="STAUNLABOR_TOTP_KEYS")
-    if not settings.feedback_bucket.strip():
-        problems.append(
-            "STAUNLABOR_FEEDBACK_BUCKET is empty: a report's files would go with the instance they were uploaded to"
-        )
-    if problems:
-        raise RuntimeError("Refusing to start a deployment: " + "; ".join(problems) + ".")
+    if settings.deployed:
+        problems += secret_problems(settings.jobs_token, name="STAUNLABOR_JOBS_TOKEN")
+        problems += secret_problems(settings.totp_keys, name="STAUNLABOR_TOTP_KEYS")
+        if not settings.feedback_bucket.strip():
+            problems.append(
+                "STAUNLABOR_FEEDBACK_BUCKET is empty: a report's files would go with the instance they were uploaded to"
+            )
+    # Refuses a deployment with any of them, and only warns on a laptop
+    # (server-kit's `check_startup`, 0.33, which took these steps from here).
+    check_startup(problems, deployed=settings.deployed, log=logger)
+    if not settings.deployed:
+        return
     if settings.mail_backend == "console":
         logger.warning(
             "Mail is not sent (STAUNLABOR_MAIL_BACKEND=console): the log names each mail's kind alone,"
@@ -136,7 +134,7 @@ def create_app() -> FastAPI:
     # (security.ACCOUNT_REQUESTS) in place of the kit's 600 a minute.
     app.state.auth_limiters = AuthLimiters(requests=ACCOUNT_REQUESTS)
     app.state.feedback_limiters = FeedbackLimiters()
-    app.state.database = Database(settings)
+    app.state.database = Database(settings, hide_parameters=settings.deployed)
     # Innermost of the three: a kept answer still gets CORS's headers on the
     # development server and its line in the request log (answer_cache).
     app.add_middleware(AnswerCacheMiddleware, prefix=API_PREFIX)
@@ -184,24 +182,13 @@ def create_app() -> FastAPI:
     # for its notice (the calculations' budget), and an admin's verdict, kept with
     # the code's fingerprint (the account window, as every admin route).
     app.include_router(exhibit_checks_router(accounts), prefix=API_PREFIX)
-    # The kit's refusals — the budget's 429 with its Retry-After — are
-    # ValueErrors too; the kit's handlers answer them at their own status,
-    # beside the engine's 400 below.
-    install_contract_error_handlers(app)
-
-    @app.exception_handler(ValueError)
-    async def _value_error_to_400(_request: Request, exc: ValueError) -> JSONResponse:
-        # The engine raises ValueError for a build no exhibit can be: a ball
-        # too big for its sphere, a coil with no turns. The schemas bound each
-        # field; this is the combination, said in the engine's own words.
-        return JSONResponse(status_code=400, content={"detail": str(exc)})
-
-    @app.exception_handler(Exception)
-    async def _unhandled(request: Request, exc: Exception) -> JSONResponse:
-        # A short reference instead of the exception: the log has the rest.
-        error_id = uuid4().hex[:8]
-        logger.error("[%s] unhandled error on %s %s", error_id, request.method, request.url.path, exc_info=exc)
-        return JSONResponse(status_code=500, content={"detail": "Internal server error", "error_id": error_id})
+    # The kit's refusals — the budget's 429 with its Retry-After — answer at
+    # their own status. Beside them (server-kit 0.33, which took both handlers
+    # from here): a ValueError the engine raises for a build no exhibit can be
+    # (a ball too big for its sphere, a coil with no turns) is a 400 in the
+    # engine's own words, and a crash a 500 with a short reference the log
+    # files the rest under, by the route's template, never the path as sent.
+    install_contract_error_handlers(app, unhandled_errors=True, value_errors=True, error_logger=logger)
 
     return app
 

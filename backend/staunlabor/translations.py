@@ -22,13 +22,13 @@ from __future__ import annotations
 from typing import Annotated
 
 from eifi1_server_kit.auth.router import app_current_user
+from eifi1_server_kit.database.dependencies import RequestSession
 from eifi1_server_kit.translation_review import TranslationReviewer, review_grant
 from eifi1_server_kit.translation_review.router import TranslationReviewDeps
 from eifi1_server_kit.translation_review.sql import SqlTranslationReviewStore
 from fastapi import Depends
 
 from staunlabor.accounts import LANGUAGES
-from staunlabor.database import RequestSession
 from staunlabor.models import Role, TranslationReview, User
 
 

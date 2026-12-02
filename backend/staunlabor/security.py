@@ -22,7 +22,7 @@ from collections.abc import Callable
 from time import monotonic
 
 from eifi1_server_kit.auth.limits import Budget
-from eifi1_server_kit.limiter import charge, client_ip, vouched_hops
+from eifi1_server_kit.limiter import charge, request_client_ip
 from fastapi import Request
 
 from staunlabor.settings import get_settings
@@ -74,16 +74,8 @@ def caller_address(request: Request) -> str:
     would key the budget: 150 of 150 forged requests got through on 2026-11-13.
     So only a request carrying the edge token counts the proxies; any other is
     counted from the entry its own front end wrote (server-kit's
-    ``vouched_hops``)."""
-    settings = get_settings()
-    hops = vouched_hops(
-        request.headers,
-        trusted_hops=settings.trusted_proxy_hops,
-        edge_header=EDGE_HEADER,
-        edge_token=settings.edge_token,
-    )
-    peer = request.client.host if request.client else None
-    return client_ip(request.headers, peer, trusted_hops=hops) or "unknown"
+    ``request_client_ip``, 0.33, which took this function's body)."""
+    return request_client_ip(request, get_settings(), edge_header=EDGE_HEADER)
 
 
 class ExperimentsLimiters:
