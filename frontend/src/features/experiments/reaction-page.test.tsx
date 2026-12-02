@@ -107,5 +107,7 @@ describe("the thin layer", () => {
     }
     expect(excited(whole.x)).toBe(0);
     expect(excited(broken.x)).toBeGreaterThan(50);
-  });
+    // Two dishes of 100 × 100 cells over 42.5 τ: some 10 s alone, and past
+    // vitest's 30 s while other apps' checks share the machine (2026-12-02).
+  }, 120_000);
 });

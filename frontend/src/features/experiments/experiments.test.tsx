@@ -125,7 +125,9 @@ describe("the overview", () => {
       while (card && !card.contains(drawing)) card = card.parentElement;
       expect(card?.querySelectorAll("h3"), entry.exhibit).toHaveLength(1);
     }
-  });
+    // Every card loads its page's module: 65 of them took 34 s when other apps'
+    // checks shared the machine (2026-12-02), past vitest's 30 s.
+  }, 90_000);
 
   it("gives every exhibit in the list its own icon", async () => {
     await renderList();
