@@ -14,10 +14,10 @@
 pushed=$(cat)
 printf '%s\n' "$pushed" | eifi1-pushed-commits "$1" || exit 1
 #
-# Then Dependabot's half, locally (scripts/check-dependencies.py, since
-# the apps it comes from): an open Dependabot alert blocks the push; newer minor/patch
-# versions are listed, never blocking. It replaces Dependabot's npm and uv
-# version-update PRs. The backend's Python runs it (it reads pyproject.toml with
-# tomllib, which the system's may lack). SKIP_DEPENDENCY_CHECK=1 skips it.
-uv run --directory backend --frozen python -I ../scripts/check-dependencies.py </dev/null || exit 1
+# Then Dependabot's half, locally (server-kit's `dependency_check`, 0.33, which
+# took the apps' scripts/check-dependencies.py): an open Dependabot alert blocks
+# the push; newer minor/patch versions are listed, never blocking; the kit is held
+# (backend/pyproject.toml). It replaces Dependabot's npm and uv version-update
+# PRs. SKIP_DEPENDENCY_CHECK=1 skips it.
+uv run --directory backend --frozen python -I -m eifi1_server_kit.dependency_check </dev/null || exit 1
 npm run check

@@ -83,3 +83,8 @@ ignore_decorators = ["@router.*", "@app.*", "@model_validator", "@field_validato
 
 [tool.uv.sources]
 eifi1-server-kit = { url = "https://github.com/Eifi1/server-kit/releases/download/v0.34.0/eifi1_server_kit-0.34.0-py3-none-any.whl" }
+
+# The pre-push hook's Dependabot check, server-kit's `dependency_check` (0.33):
+# the kit is adopted in kit rounds, never proposed as a bump.
+[tool.eifi1-server-kit.dependency-check]
+holds = { "@eifi1/ui-kit" = "*" }

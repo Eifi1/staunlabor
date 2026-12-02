@@ -14,7 +14,7 @@
     "dev": "npm-run-all -p dev:frontend dev:backend",
     "dev:backend": "cd backend && uv run uvicorn staunlabor.main:app --reload --host 0.0.0.0 --port 8002",
     "dev:frontend": "cd frontend && npm run dev -- --host",
-    "db:setup": "bash scripts/setup-postgres.sh",
+    "db:setup": "cd backend && uv run --no-sync python -m eifi1_server_kit.database.local_setup --app staunlabor",
     "db:migrate": "cd backend && uv run alembic upgrade head",
     "check": "npm-run-all -s check:versioning check:security check:deadcode check:frontend check:backend",
     "check:versioning": "eifi1-version-sync && eifi1-commit-range",
