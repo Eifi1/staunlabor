@@ -184,10 +184,14 @@ from staunlabor.domain.experiments.bounce import EXHIBIT_HEIGHT_M, STEEL, TABLE_
 from staunlabor.domain.experiments.bounce import bounces as ball_bounces
 from staunlabor.domain.experiments.bounce import figures as bounce_figures
 from staunlabor.domain.experiments.bounce import state as ball_state
+from staunlabor.domain.experiments.brownian import normals as brownian_normals
+from staunlabor.domain.experiments.brownian import relaxation_s as brownian_relaxation_s
+from staunlabor.domain.experiments.brownian import spread_um as brownian_spread_um
 from staunlabor.domain.experiments.cannon import Ball, BallStack
 from staunlabor.domain.experiments.cannon import drop as cannon_drop
 from staunlabor.domain.experiments.cannon import figures as cannon_figures
 from staunlabor.domain.experiments.cannon import launch as cannon_launch
+from staunlabor.domain.experiments.caustic import crossing as caustic_crossing
 from staunlabor.domain.experiments.chaos import DoublePendulum, lyapunov
 from staunlabor.domain.experiments.chaos import mode_rates as double_mode_rates
 from staunlabor.domain.experiments.chaos import run as run_chaos
@@ -232,6 +236,8 @@ from staunlabor.domain.experiments.cone import (
     start_for,
     threshold_deg,
 )
+from staunlabor.domain.experiments.contact import flux_w_m2 as contact_flux_w_m2
+from staunlabor.domain.experiments.contact import melted_share as contact_melted_share
 from staunlabor.domain.experiments.coriolis import Body as ThrownBody
 from staunlabor.domain.experiments.coriolis import Carousel, Throw, lead_deg, miss_deg, outside, turning
 from staunlabor.domain.experiments.coupled import (
@@ -247,6 +253,7 @@ from staunlabor.domain.experiments.coupled import swing as coupled_swing
 from staunlabor.domain.experiments.cradle import Cradle, Pull
 from staunlabor.domain.experiments.cradle import impact as cradle_impact
 from staunlabor.domain.experiments.cradle import run as run_cradle
+from staunlabor.domain.experiments.decay import continuous as decay_continuous
 from staunlabor.domain.experiments.diver import Bottle, Diver
 from staunlabor.domain.experiments.diver import bubble_m3 as diver_bubble_m3
 from staunlabor.domain.experiments.diver import figures as diver_figures
@@ -254,6 +261,9 @@ from staunlabor.domain.experiments.diver import hover_depth_m as diver_hover_dep
 from staunlabor.domain.experiments.diver import lift_n as diver_lift_n
 from staunlabor.domain.experiments.diver import run as diver_run
 from staunlabor.domain.experiments.diver import step as diver_step
+from staunlabor.domain.experiments.doppler import mach as doppler_mach
+from staunlabor.domain.experiments.doppler import pitch_hz as doppler_pitch_hz
+from staunlabor.domain.experiments.doppler import window_s as doppler_window_s
 from staunlabor.domain.experiments.elephant import Elephant, ElephantRun, FloatingBall, Jet
 from staunlabor.domain.experiments.elephant import Move as ElephantMove
 from staunlabor.domain.experiments.elephant import figures as elephant_figures
@@ -291,6 +301,8 @@ from staunlabor.domain.experiments.kapitza import floquet_rate_top as kapitza_fl
 from staunlabor.domain.experiments.kapitza import multipliers as kapitza_multipliers
 from staunlabor.domain.experiments.kapitza import slow_rate_bottom as kapitza_slow_rate_bottom
 from staunlabor.domain.experiments.kapitza import slow_rate_top as kapitza_slow_rate_top
+from staunlabor.domain.experiments.kelvin import drops_power_w as kelvin_drops_power_w
+from staunlabor.domain.experiments.kelvin import to_spark_s as kelvin_to_spark_s
 from staunlabor.domain.experiments.levitation import Base as LevitationBase
 from staunlabor.domain.experiments.levitation import Top as LevitationTop
 from staunlabor.domain.experiments.levitation import hover as levitation_hover
@@ -308,6 +320,9 @@ from staunlabor.domain.experiments.metronomes import Metronomes
 from staunlabor.domain.experiments.metronomes import Start as MetronomeStart
 from staunlabor.domain.experiments.metronomes import in_step_s as metronomes_in_step_s
 from staunlabor.domain.experiments.metronomes import run as run_metronomes
+from staunlabor.domain.experiments.moire import dark_bands_m as moire_dark_bands_m
+from staunlabor.domain.experiments.newton_cannon import angular_momentum_per_kg as orbit_angular_momentum_per_kg
+from staunlabor.domain.experiments.newton_cannon import grazing_speed_m_s as orbit_grazing_speed_m_s
 from staunlabor.domain.experiments.overhang import BLOCK_HEIGHT_M, BLOCK_LENGTH_M, EXHIBIT_BLOCKS
 from staunlabor.domain.experiments.overhang import blocks_for as blocks_for_reach
 from staunlabor.domain.experiments.overhang import even as even_stack
@@ -372,6 +387,11 @@ from staunlabor.domain.experiments.rainbow import profile as rainbow_profile
 from staunlabor.domain.experiments.rainbow import ray_share as rainbow_ray_share
 from staunlabor.domain.experiments.rainbow import ring as rainbow_ring
 from staunlabor.domain.experiments.rainbow import trace as rainbow_trace
+from staunlabor.domain.experiments.reaction import blue_share as reaction_blue_share
+from staunlabor.domain.experiments.reaction import layer_poke as reaction_layer_poke
+from staunlabor.domain.experiments.reaction import layer_start as reaction_layer_start
+from staunlabor.domain.experiments.reaction import layer_step as reaction_layer_step
+from staunlabor.domain.experiments.reaction import layer_wipe as reaction_layer_wipe
 from staunlabor.domain.experiments.resonance import Rack as ResonanceRack
 from staunlabor.domain.experiments.resonance import natural_hz as rod_hz
 from staunlabor.domain.experiments.resonance import run as run_resonance
@@ -391,6 +411,8 @@ from staunlabor.domain.experiments.sky import side_at as sky_side_at
 from staunlabor.domain.experiments.sky import side_light as sky_side_light
 from staunlabor.domain.experiments.sky import sky_light as sky_overhead_light
 from staunlabor.domain.experiments.sky import sun_light as sky_sun_light
+from staunlabor.domain.experiments.slinky import hanging_centre_m as slinky_hanging_centre_m
+from staunlabor.domain.experiments.slinky import hanging_length_m as slinky_hanging_length_m
 from staunlabor.domain.experiments.slits import LASER_NM, Slits, laser_colour, laser_pattern, white_pattern
 from staunlabor.domain.experiments.slits import bright_m as slits_bright_m
 from staunlabor.domain.experiments.slits import dark_m as slits_dark_m
@@ -403,10 +425,13 @@ from staunlabor.domain.experiments.sphere import BallKind, Drive, Sphere, lowest
 from staunlabor.domain.experiments.sphere import figures as sphere_figures
 from staunlabor.domain.experiments.sphere import run as run_sphere
 from staunlabor.domain.experiments.spring import tuned_radius_m as spring_tuned_radius_m
+from staunlabor.domain.experiments.stirling import ideal_loop as stirling_ideal_loop
+from staunlabor.domain.experiments.stirling import loop as stirling_loop
 from staunlabor.domain.experiments.string import Cord as StringCord
 from staunlabor.domain.experiments.string import figures as string_figures
 from staunlabor.domain.experiments.string import half_waves as string_half_waves
 from staunlabor.domain.experiments.string import strobe_m as string_strobe_m
+from staunlabor.domain.experiments.unstir import cranked as unstir_cranked
 from staunlabor.domain.experiments.vessel import DrainingVessel
 from staunlabor.domain.experiments.vessel import jet_path as vessel_jet_path
 from staunlabor.domain.experiments.vessel import level_exact as vessel_level_exact
@@ -421,6 +446,8 @@ from staunlabor.domain.experiments.well import circular_period_s as well_circula
 from staunlabor.domain.experiments.well import circular_speed_m_s as well_circular_speed
 from staunlabor.domain.experiments.well import energy_per_kg as well_energy
 from staunlabor.domain.experiments.well import run as run_well
+from staunlabor.domain.experiments.wheels import cut_m as wheels_cut_m
+from staunlabor.domain.experiments.wheels import road_slope as wheels_road_slope
 
 __all__ = [
     "ACUITY_RAD",
@@ -537,9 +564,13 @@ __all__ = [
     "blocks_for_reach",
     "bounce_figures",
     "bounces",
+    "brownian_normals",
+    "brownian_relaxation_s",
+    "brownian_spread_um",
     "cannon_drop",
     "cannon_figures",
     "cannon_launch",
+    "caustic_crossing",
     "chair_analysis",
     "chladni_driven_modes",
     "circuit_energies",
@@ -552,6 +583,8 @@ __all__ = [
     "colour_seen",
     "colour_tristimulus",
     "contact_factor",
+    "contact_flux_w_m2",
+    "contact_melted_share",
     "contact_radius_m",
     "coupled_swing",
     "coupling",
@@ -559,6 +592,7 @@ __all__ = [
     "cradle_impact",
     "cup_level",
     "cycloid_through",
+    "decay_continuous",
     "degrees_per_hour",
     "diver_bubble_m3",
     "diver_figures",
@@ -566,6 +600,9 @@ __all__ = [
     "diver_lift_n",
     "diver_run",
     "diver_step",
+    "doppler_mach",
+    "doppler_pitch_hz",
+    "doppler_window_s",
     "double_mode_rates",
     "dry_rate",
     "elephant_figures",
@@ -603,6 +640,8 @@ __all__ = [
     "kapitza_multipliers",
     "kapitza_slow_rate_bottom",
     "kapitza_slow_rate_top",
+    "kelvin_drops_power_w",
+    "kelvin_to_spark_s",
     "lag_deg",
     "laser_colour",
     "laser_pattern",
@@ -616,9 +655,12 @@ __all__ = [
     "metronomes_in_step_s",
     "miss_deg",
     "mode_rates",
+    "moire_dark_bands_m",
     "nearest_ratio",
     "orbit",
+    "orbit_angular_momentum_per_kg",
     "orbit_at",
+    "orbit_grazing_speed_m_s",
     "outcome",
     "outside",
     "peg_step",
@@ -642,6 +684,11 @@ __all__ = [
     "rainbow_ray_share",
     "rainbow_ring",
     "rainbow_trace",
+    "reaction_blue_share",
+    "reaction_layer_poke",
+    "reaction_layer_start",
+    "reaction_layer_step",
+    "reaction_layer_wipe",
     "regime",
     "ring_from_push",
     "rod_hz",
@@ -678,6 +725,8 @@ __all__ = [
     "sky_sun_light",
     "slack_height_m",
     "slide",
+    "slinky_hanging_centre_m",
+    "slinky_hanging_length_m",
     "slits_bright_m",
     "slits_dark_m",
     "slits_figures",
@@ -697,6 +746,8 @@ __all__ = [
     "start_height_m",
     "state_at",
     "steady_x",
+    "stirling_ideal_loop",
+    "stirling_loop",
     "string_figures",
     "string_half_waves",
     "string_strobe_m",
@@ -707,6 +758,7 @@ __all__ = [
     "timing_curve",
     "tolerance",
     "turning",
+    "unstir_cranked",
     "vertical_rate",
     "vessel_jet_path",
     "vessel_level_exact",
@@ -717,6 +769,8 @@ __all__ = [
     "well_circular_speed",
     "well_energy",
     "wheel_bounce",
+    "wheels_cut_m",
+    "wheels_road_slope",
     "white_pattern",
     "widest_gap",
 ]

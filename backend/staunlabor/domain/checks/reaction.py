@@ -24,7 +24,7 @@ _WIKI = Source(
     "d[Z]/dt = 2k_III [A] [X] − k_V [B] [Z]",
 )
 _SCHOLARPEDIA = "R. J. Field, “Oregonator”, Scholarpedia 2(5):1386 (2007), doi:10.4249/scholarpedia.1386"
-_URL = "http://www.scholarpedia.org/article/Oregonator"
+_URL = "https://doi.org/10.4249/scholarpedia.1386"
 _SCALING = Source(
     cite=f"{_SCHOLARPEDIA}, “Dynamic Equations”, the scaling of Eqs. (4)–(6)",
     url=_URL,

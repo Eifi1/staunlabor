@@ -3,10 +3,14 @@
 Staunlabor is a site of hands-on exhibits, computed: each page lets the reader
 play the visitor in a simulation of the exhibit, then shows the computation
 behind what they felt, every number from the engine, `domain/experiments/`,
-and asserted in `tests/unit/test_experiments.py`. Each exhibit is inspired
-by one at the Swiss Science Center Technorama in Winterthur, but for the slow
-LC circuit, a classroom classic Marcel asked for (2026-11-15) and its page says
-so. The first eight,
+and asserted in `tests/unit/test_experiments.py`. Most exhibits are inspired
+by ones at the Swiss Science Center Technorama in Winterthur: 34 of the first
+35, all but the slow LC circuit, a classroom classic Marcel asked for
+(2026-11-15) and its page says so. From the third series on an exhibit names
+the museum only where it shows one like it, which each section below says:
+the standing string and the square wheels do, and the light in the water jet,
+the stroboscope, moiré and the Faraday cage share the idea in part, so 36 of
+the 65 clearly and 40 with those (counted 2026-12-02). The first eight,
 which Marcel played with there, were first built from 2026-11-07 as the
 "Experiments" area of an engineering app, Kurvenschmiede, and moved here on
 2026-11-13 (`docs/plan.md`). The overview credits the museum in one line

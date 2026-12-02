@@ -51,30 +51,30 @@ export type Exhibit =
   | "spring"
   | "kapitza"
   | "galton"
-  | "needle"
   | "film"
   | "polarizer"
   | "jet"
   | "string"
   | "metronomes"
   | "contact"
+  | "cage"
   | "doppler"
   | "buckling"
-  | "cage"
-  | "strobe"
-  | "moire"
   | "stirling"
+  | "strobe"
+  | "needle"
   | "unstir"
   | "wheels"
-  | "rollers"
   | "mirage"
-  | "kelvin"
   | "brownian"
+  | "kelvin"
   | "rubens"
-  | "decay"
   | "slinky"
+  | "decay"
+  | "moire"
   | "caustic"
   | "orbit"
+  | "rollers"
   | "reaction";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
@@ -425,8 +425,9 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   },
   { exhibit: "jet", path: "/jet", topics: ["light"], lessons: [], since: THIRD_SERIES },
   // The fourth series: from FOURTH_SERIES on.
-  { exhibit: "doppler", path: "/doppler", topics: ["sound"], lessons: [], since: FOURTH_SERIES },
   { exhibit: "contact", path: "/contact", topics: ["heat"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "cage", path: "/cage", topics: ["electricity"], lessons: ["numerics"], since: FOURTH_SERIES },
+  { exhibit: "doppler", path: "/doppler", topics: ["sound"], lessons: [], since: FOURTH_SERIES },
   {
     exhibit: "buckling",
     path: "/buckling",
@@ -434,15 +435,14 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["eigenvalues"],
     since: FOURTH_SERIES,
   },
-  { exhibit: "cage", path: "/cage", topics: ["electricity"], lessons: ["numerics"], since: FOURTH_SERIES },
-  { exhibit: "strobe", path: "/strobe", topics: ["perception", "oscillation"], lessons: [], since: FOURTH_SERIES },
   { exhibit: "stirling", path: "/stirling", topics: ["heat", "energy"], lessons: ["numerics"], since: FOURTH_SERIES },
-  { exhibit: "unstir", path: "/unstir", topics: ["flow"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "strobe", path: "/strobe", topics: ["perception", "oscillation"], lessons: [], since: FOURTH_SERIES },
   { exhibit: "needle", path: "/needle", topics: ["chance", "geometry"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "unstir", path: "/unstir", topics: ["flow"], lessons: [], since: FOURTH_SERIES },
   { exhibit: "wheels", path: "/wheels", topics: ["geometry"], lessons: [], since: FOURTH_SERIES },
   { exhibit: "mirage", path: "/mirage", topics: ["light"], lessons: [], since: FOURTH_SERIES },
-  { exhibit: "kelvin", path: "/kelvin", topics: ["electricity"], lessons: ["first_order"], since: FOURTH_SERIES },
   { exhibit: "brownian", path: "/brownian", topics: ["heat", "chance"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "kelvin", path: "/kelvin", topics: ["electricity"], lessons: ["first_order"], since: FOURTH_SERIES },
   {
     exhibit: "rubens",
     path: "/rubens",
@@ -450,11 +450,10 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["eigenvalues"],
     since: FOURTH_SERIES,
   },
-  { exhibit: "decay", path: "/decay", topics: ["chance"], lessons: ["first_order"], since: FOURTH_SERIES },
   { exhibit: "slinky", path: "/slinky", topics: ["oscillation"], lessons: ["numerics"], since: FOURTH_SERIES },
+  { exhibit: "decay", path: "/decay", topics: ["chance"], lessons: ["first_order"], since: FOURTH_SERIES },
   { exhibit: "moire", path: "/moire", topics: ["perception", "light"], lessons: [], since: FOURTH_SERIES },
   { exhibit: "caustic", path: "/caustic", topics: ["light", "geometry"], lessons: [], since: FOURTH_SERIES },
-  { exhibit: "rollers", path: "/rollers", topics: ["geometry"], lessons: [], since: FOURTH_SERIES },
   {
     exhibit: "orbit",
     path: "/orbit",
@@ -462,6 +461,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["second_order", "numerics"],
     since: FOURTH_SERIES,
   },
+  { exhibit: "rollers", path: "/rollers", topics: ["geometry"], lessons: [], since: FOURTH_SERIES },
   {
     exhibit: "reaction",
     path: "/reaction",

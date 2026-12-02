@@ -94,7 +94,7 @@ describe("the overview", () => {
   /** The page of every exhibit, likewise once its previews are in. */
   const renderList = async (address = "/exhibits") => {
     const view = renderWithProviders(<ExhibitsPage />, { initialEntries: [address] });
-    // Every card's preview loads its page's module: with 45, the first list
+    // Every card's preview loads its page's module: with 65, the first list
     // of a run outlasts waitFor's one second while the modules are fetched.
     await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 20_000 });
     return view;
