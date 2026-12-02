@@ -7,6 +7,7 @@ import { AccountFrame } from "@/features/account/account-frame";
 import { SiteLayout } from "@/features/site/site-layout";
 import { EXHIBIT_MODULES } from "@/features/experiments/exhibit-modules";
 import { EXHIBITS, EXHIBITS_PATH } from "@/features/experiments/exhibits";
+import { RANDOM_PATH } from "@/features/experiments/random-exhibit";
 import { ExperimentsOverviewPage } from "@/features/experiments/overview-page";
 import { LESSONS } from "@/features/course/lessons";
 import { ACCOUNT_PATHS, SITE_PATHS, type AccountPage } from "@/shared/lib/site-paths";
@@ -39,6 +40,7 @@ const COURSE_PAGES: Record<Lesson, LazyPage> = {
  *  the site's own pages. The front page is the overview, in the first wave. */
 const OPEN_PAGES: readonly { path: string; Page: LazyPage }[] = [
   { path: EXHIBITS_PATH, Page: lazyNamed(() => import("@/features/experiments/exhibits-page"), "ExhibitsPage") },
+  { path: RANDOM_PATH, Page: lazyNamed(() => import("@/features/experiments/random-page"), "RandomPage") },
   ...EXHIBITS.map(({ exhibit, path }) => ({ path, Page: EXHIBIT_MODULES[exhibit].Page })),
   ...LESSONS.map(({ lesson, path }) => ({ path, Page: COURSE_PAGES[lesson] })),
   { path: SITE_PATHS.about, Page: lazyNamed(() => import("@/features/site/about-page"), "AboutPage") },

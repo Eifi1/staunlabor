@@ -767,6 +767,36 @@ export interface GaltonRequest {
   seed: number;
 }
 
+// ── Buffon's needle ──────────────────────────────────────────────────────────
+
+/** The exhibit's needles and first throw. No route: the page asks the port (`simulate/needle.ts`). */
+export interface BuffonNeedleRequest {
+  /** The needle's length in line spacings, l/d. */
+  ratio: number;
+  seed: number;
+}
+
+// ── Brownian motion ──────────────────────────────────────────────────────────
+
+/** The exhibit's droplet, its water and its first run. No route: the page asks the port (`simulate/brownian.ts`). */
+export interface BrownianRequest {
+  radius_um: number;
+  celsius: number;
+  seed: number;
+}
+
+// ── decay with dice ──────────────────────────────────────────────────────────
+
+/** The exhibit's box and its first run. No route: the page asks the port (`simulate/decay.ts`). */
+export interface DiceDecayRequest {
+  dice: number;
+  /** The die's faces: 4, 6, 8, 10, 12 or 20. */
+  sides: number;
+  /** How many of its faces take a die out: the highest ones. */
+  marked: number;
+  seed: number;
+}
+
 // ── the soap film between two rings ──────────────────────────────────────────
 
 /** The engine's `Rings`: their radius and where the hand starts them. No
@@ -837,6 +867,24 @@ export interface PolarizerSheetRequest {
   extinction: number;
 }
 
+// ── cold or warm? ────────────────────────────────────────────────────────────
+
+/** The engine's `Material`: a block's conductivity, density and heat capacity. */
+export interface ContactMaterialRequest {
+  conductivity: number;
+  density: number;
+  heat_capacity: number;
+}
+
+/** The engine's `Table` and its blocks by name. No route: the page asks the port (`simulate/contact.ts`). */
+export interface ContactTableRequest {
+  room_c: number;
+  hand_c: number;
+  cube_m: number;
+  skin: ContactMaterialRequest;
+  materials: Record<"aluminium" | "steel" | "glass" | "plastic" | "wood" | "foam", ContactMaterialRequest>;
+}
+
 // ── the light in the water jet ───────────────────────────────────────────────
 
 /** The engine's `Jet`. No route: the page asks the port (`simulate/jet.ts`). */
@@ -896,6 +944,171 @@ export interface ChladniModes {
   modes: Array<{ lam: number; m: number[]; n: number[]; c: number[] }>;
 }
 
+// ── the Faraday cage ─────────────────────────────────────────────────────────
+
+/** The engine's `Cage`. No route: the page asks the port (`simulate/cage.ts`). */
+export interface CageRequest {
+  radius_m: number;
+  /** One of the grid's counts of bars, or 120 for the closed shell. */
+  bars: number;
+  field_v_m: number;
+}
+
+// ── the buckling ruler ───────────────────────────────────────────────────────
+
+/** The engine's `Ruler`. No route: the page asks the port (`simulate/buckling.ts`). */
+export interface BucklingRulerRequest {
+  length_m: number;
+  width_m: number;
+  thickness_m: number;
+  youngs_gpa: number;
+}
+
+// ── Doppler and the sonic boom ───────────────────────────────────────────────
+
+/** The engine's `Pass`. No route: the page asks the port (`simulate/doppler.ts`). */
+export interface DopplerPassRequest {
+  speed_m_s: number;
+  tone_hz: number;
+  distance_m: number;
+  sound_m_s: number;
+}
+
+// ── the stroboscope ──────────────────────────────────────────────────────────
+
+/** The engine's `Strobe`. No route: the page asks the port (`simulate/strobe.ts`). */
+export interface StrobeRequest {
+  rpm: number;
+  flash_hz: number;
+  spokes: number;
+}
+
+// ── moiré ────────────────────────────────────────────────────────────────────
+
+/** The engine's `Moire`. No route: the page asks the port (`simulate/moire.ts`). */
+export interface MoireRequest {
+  period_m: number;
+  top_period_m: number;
+  angle_deg: number;
+  x_m: number;
+  y_m: number;
+}
+
+// ── the Stirling engine ──────────────────────────────────────────────────────
+
+/** The engine's `StirlingEngine`. No route: the page asks the port (`simulate/stirling.ts`). */
+export interface StirlingEngineRequest {
+  plate_c: number;
+  room_c: number;
+  chamber_m: number;
+  displacer_stroke_m: number;
+  clearance_m: number;
+  bore_m: number;
+  stroke_m: number;
+  phase_deg: number;
+  inertia_kg_m2: number;
+  friction_n_m: number;
+  damping_n_m_s: number;
+}
+
+// ── unstirring ───────────────────────────────────────────────────────────────
+
+/** The engine's `Couette`. No route: the page asks the port (`simulate/unstir.ts`). */
+export interface CouetteRequest {
+  inner_m: number;
+  outer_m: number;
+  viscosity_pa_s: number;
+  density_kg_m3: number;
+  drop_m: number;
+  particles: number;
+  seed: number;
+}
+
+// ── square wheels ────────────────────────────────────────────────────────────
+
+/** The engine's `Wheel`. No route: the page asks the port (`simulate/wheels.ts`). */
+export interface SquareWheelRequest {
+  sides: number;
+  inradius_m: number;
+}
+
+// ── rollers of constant width ────────────────────────────────────────────────
+
+/** The engine's `Roller`. No route: the page asks the port (`simulate/rollers.ts`). */
+export interface RollerRequest {
+  shape: "circle" | "triangle" | "pentagon" | "oval";
+  width_m: number;
+}
+
+// ── the floating image ───────────────────────────────────────────────────────
+
+/** The engine's `Mirage` and its `Coin`. No route: the page asks the port (`simulate/mirage.ts`). */
+export interface MirageRequest {
+  focal_m: number;
+  hole_m: number;
+  lift_m: number;
+  coin: { x_m: number; width_m: number; raised_m: number };
+}
+
+// ── Kelvin's thunderstorm ────────────────────────────────────────────────────
+
+/** The engine's `Dropper`. No route: the page asks the port (`simulate/kelvin.ts`). */
+export interface KelvinDropperRequest {
+  drops_per_s: number;
+  gap_m: number;
+  coupling_f: number;
+  can_f: number;
+  drop_kg: number;
+  fall_m: number;
+}
+
+// ── Rubens' flame tube ───────────────────────────────────────────────────────
+
+/** The engine's `Tube`. No route: the page asks the port (`simulate/rubens.ts`). */
+export interface RubensTubeRequest {
+  length_m: number;
+  gas: "propane" | "methane" | "air";
+  damping_per_s: number;
+  drive_pa: number;
+  gas_pa: number;
+}
+
+// ── the falling slinky ───────────────────────────────────────────────────────
+
+/** The engine's `Slinky`. No route: the page asks the port (`simulate/slinky.ts`). */
+export interface SlinkyRequest {
+  mass_kg: number;
+  stiffness_n_m: number;
+  closed_m: number;
+  pretension_n: number;
+}
+
+// ── the heart in the coffee cup ──────────────────────────────────────────────
+
+/** The engine's `Caustic`. No route: the page asks the port (`simulate/caustic.ts`). */
+export interface CausticRequest {
+  light: "sun" | "lamp";
+  from_deg: number;
+  distance: number;
+  reflections: number;
+}
+
+// ── Newton's cannon ──────────────────────────────────────────────────────────
+
+/** The engine's `Cannon` (`newton_cannon.py`). No route: the page asks the port (`simulate/orbit.ts`). */
+export interface OrbitCannonRequest {
+  height_m: number;
+  speed_m_s: number;
+}
+
+// ── the pulsing reaction ─────────────────────────────────────────────────────
+
+/** The engine's `Reaction` (`reaction.py`). No route: the page asks the port (`simulate/reaction.ts`). */
+export interface ReactionRequest {
+  f: number;
+  kc: number;
+}
+
 // ── the pages' starting point ────────────────────────────────────────────────
 
 export interface ExperimentsDefaults {
@@ -932,17 +1145,37 @@ export interface ExperimentsDefaults {
   overhang: OverhangRequest;
   film: FilmRequest;
   galton: GaltonRequest;
+  needle: BuffonNeedleRequest;
   diver: DiverRequest;
   ship: ShipRequest;
   rainbow: RainbowRequest;
   sky: SkyRequest;
   slits: SlitsRequest;
   polarizer: PolarizerSheetRequest;
+  contact: ContactTableRequest;
   jet: WaterJetRequest;
   beats: BeatsRequest;
   string: StringCordRequest;
   spring: WilberforceSpringRequest;
   metronomes: MetronomesRequest;
+  doppler: DopplerPassRequest;
+  buckling: BucklingRulerRequest;
+  cage: CageRequest;
+  strobe: StrobeRequest;
+  moire: MoireRequest;
+  stirling: StirlingEngineRequest;
+  unstir: CouetteRequest;
+  wheels: SquareWheelRequest;
+  rollers: RollerRequest;
+  brownian: BrownianRequest;
+  mirage: MirageRequest;
+  kelvin: KelvinDropperRequest;
+  rubens: RubensTubeRequest;
+  slinky: SlinkyRequest;
+  decay: DiceDecayRequest;
+  caustic: CausticRequest;
+  orbit: OrbitCannonRequest;
+  reaction: ReactionRequest;
   meter_range_a: number;
   settle_s: number;
 }

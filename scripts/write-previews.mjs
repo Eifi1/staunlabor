@@ -30,8 +30,15 @@ import { FRONTEND, PORTS, withPreviewServer } from "./preview-server.mjs";
 const OUT = path.join(FRONTEND, "public/previews");
 const SETTLE_DEFAULT = 3000;
 /** The smoke ring needs a push and a second to rise before there is a ring to see;
- *  the Galton board some twelve seconds of balls before its heap shows the bell. */
-const SETTLE = { smoke: 6000, galton: 12000 };
+ *  the Galton board some twelve seconds of balls before its heap shows the bell;
+ *  the unstirred drop a pause and two turns before it is a spiral round the gap;
+ *  the slinky its 0.8 s on the hand and two thirds of its collapse, the top
+ *  half closed and the bottom still hanging; the dice box less, its preview
+ *  starting three throws in, so the card is the fourth, half the dice gone;
+ *  Newton's cannon its three shots that land, the circle and half the
+ *  ellipse, his own picture; the pulsing reaction's beaker, at four minutes
+ *  a second, a third of a minute past its third flash, still blue. */
+const SETTLE = { smoke: 6000, galton: 12000, unstir: 10000, slinky: 2600, decay: 800, orbit: 9000, reaction: 3200 };
 /** JPEG at this quality: a card is 60–150 kB, under WhatsApp's limit for a
  *  large picture, which a PNG of the same card is not. */
 const QUALITY = 85;

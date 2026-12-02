@@ -56,6 +56,18 @@ def _fingerprints() -> dict[str, str]:
     return {exhibit: checks.fingerprint(exhibit) for exhibit in checks.exhibits()}
 
 
+def warm_fingerprints() -> None:
+    """Work the fingerprints out before the process takes a request.
+
+    They cost seconds of CPU: every exhibit's code parsed, 5.7 s on a Cloud Run
+    instance (2026-12-01). Left to the first ``GET /experiments/checks``, that
+    request waited 6 s, and it held the instance's event loop all that time,
+    so every other request on the instance waited too. The app's startup calls
+    this; uvicorn listens only after it, and Cloud Run sends an instance
+    nothing before that."""
+    _fingerprints()
+
+
 class _Listing:
     """The public list, kept :data:`LIST_TTL_S` per process."""
 

@@ -92,9 +92,9 @@ describe("the overview", () => {
   };
 
   /** The page of every exhibit, likewise once its previews are in. */
-  const renderList = async () => {
-    const view = renderWithProviders(<ExhibitsPage />, { initialEntries: ["/exhibits"] });
-    // Every card's preview loads its page's module: with 45, the first list
+  const renderList = async (address = "/exhibits") => {
+    const view = renderWithProviders(<ExhibitsPage />, { initialEntries: [address] });
+    // Every card's preview loads its page's module: with 65, the first list
     // of a run outlasts waitFor's one second while the modules are fetched.
     await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 20_000 });
     return view;
@@ -125,7 +125,9 @@ describe("the overview", () => {
       while (card && !card.contains(drawing)) card = card.parentElement;
       expect(card?.querySelectorAll("h3"), entry.exhibit).toHaveLength(1);
     }
-  });
+    // Every card loads its page's module: 65 of them took 34 s when other apps'
+    // checks shared the machine (2026-12-02), past vitest's 30 s.
+  }, 90_000);
 
   it("gives every exhibit in the list its own icon", async () => {
     await renderList();
@@ -262,6 +264,22 @@ describe("the overview", () => {
     expect(cards()).toHaveLength(EXHIBITS.length);
   });
 
+  it("draws a random exhibit within the chosen topic", async () => {
+    await renderList();
+    const random = () => screen.getByRole("link", { name: new RegExp(E.random.label) });
+    expect(random()).toHaveAttribute("href", "/random");
+    fireEvent.click(screen.getByRole("button", { name: E.topics.light }));
+    expect(random()).toHaveAttribute("href", "/random?topic=light");
+    expect(random()).toHaveTextContent(E.topics.light);
+  });
+
+  it("keeps an old link's filter: induction is now electricity", async () => {
+    await renderList("/exhibits?topic=induction");
+    expect(screen.getByRole("button", { name: E.topics.electricity })).toHaveAttribute("aria-pressed", "true");
+    const electric = EXHIBITS.filter((entry) => entry.topics.includes("electricity"));
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(electric.length);
+  });
+
   it("links a card to the course's lessons its computation stands on, and the chair to none", async () => {
     await renderList();
     const card = (exhibit: "cannon" | "chair") =>
@@ -365,7 +383,7 @@ describe("a preview", () => {
 });
 
 describe("the area", () => {
-  it("links every exhibit's page back to the list on the front page, and on to the next exhibit", async () => {
+  it("links every exhibit's page back to the list on the front page, on to the next exhibit, and to any", async () => {
     renderWithProviders(<ChairPage />);
     const back = await screen.findAllByRole("link", { name: E.overview.all });
     expect(back.map((link) => link.getAttribute("href"))).toEqual(["/exhibits", "/exhibits"]);
@@ -373,6 +391,7 @@ describe("the area", () => {
     expect(
       within(onward).getByRole("link", { name: E.frame.next.replace("{{name}}", E.exhibits.coil.short) }),
     ).toHaveAttribute("href", "/coil");
+    expect(within(onward).getByRole("link", { name: E.random.label })).toHaveAttribute("href", "/random?from=chair");
   });
 
   it("shows all of what stands at the exhibit, with nothing folded away", async () => {

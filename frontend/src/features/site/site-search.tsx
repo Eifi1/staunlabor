@@ -1,8 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { GlobalSearch, type SearchEntry } from "@eifi1/ui-kit";
-import { Info } from "lucide-react";
+import { useLocation } from "react-router";
+import { Dices, Info } from "lucide-react";
 import { EXHIBIT_MODULES } from "@/features/experiments/exhibit-modules";
 import { EXHIBITS } from "@/features/experiments/exhibits";
+import { randomHref } from "@/features/experiments/random-exhibit";
 import { SITE_PATHS } from "@/shared/lib/site-paths";
 
 /** How many of the newest exhibits the empty search suggests: the list's
@@ -18,6 +20,16 @@ const SUGGESTED = 5;
  */
 export function SiteSearch() {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
+  // From the exhibit the reader is on, if any: the draw never leads back to it.
+  const here = EXHIBITS.find((entry) => entry.path === pathname)?.exhibit;
+  const random: SearchEntry = {
+    id: "random",
+    title: t("experiments.random.label"),
+    group: t("site.nav.exhibits"),
+    href: randomHref(here),
+    icon: <Dices className="size-4" aria-hidden />,
+  };
   const exhibits: SearchEntry[] = EXHIBITS.map((entry) => {
     const Icon = EXHIBIT_MODULES[entry.exhibit].icon;
     return {
@@ -44,8 +56,10 @@ export function SiteSearch() {
   ];
   return (
     <GlobalSearch
-      entries={[...exhibits, ...pages]}
-      suggestions={exhibits.slice(0, SUGGESTED).map((entry) => entry.id)}
+      entries={[random, ...exhibits, ...pages]}
+      // The random exhibit first, then the newest: both a way in for a reader
+      // who does not know what to look for.
+      suggestions={[random.id, ...exhibits.slice(0, SUGGESTED).map((entry) => entry.id)]}
       groupOrder={[t("site.nav.exhibits")]}
       triggerName="withShortcut"
       triggerIconSize={20}

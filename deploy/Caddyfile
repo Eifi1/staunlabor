@@ -92,6 +92,18 @@
 				file_server
 			}
 
+			# A path that names a file which is not there is a plain 404, not
+			# the shell: a dot in its last part (/backup.zip, /old.sql) or a
+			# hidden folder on the way (/.git/HEAD). The site's own routes never
+			# have one. Answered with the shell and a 200, a scanner read every
+			# guess as found and kept asking: some 1200 times from one address
+			# on 2026-12-01 (Marcel: "Ein echtes 404 für unbekannte Dateipfade").
+			@missing {
+				not file
+				path_regexp \.[^/]*$|/\.
+			}
+			respond @missing 404
+
 			# A single-page app: an unknown path is a client route, and the
 			# shell names the hashed bundles, so it is always re-fetched. An
 			# exhibit's route has its own copy of the shell, `/sky` → sky.html,

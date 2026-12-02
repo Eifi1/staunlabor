@@ -92,21 +92,54 @@ from staunlabor.domain.experiments import (
     sphere_figures,
     wave_figures,
 )
+from staunlabor.domain.experiments.brownian import EXHIBIT_CELSIUS as BROWNIAN_CELSIUS
+from staunlabor.domain.experiments.brownian import EXHIBIT_RADIUS_UM as BROWNIAN_RADIUS_UM
+from staunlabor.domain.experiments.brownian import EXHIBIT_SEED as BROWNIAN_SEED
+from staunlabor.domain.experiments.buckling import Ruler as BucklingRuler
+from staunlabor.domain.experiments.cage import Cage
+from staunlabor.domain.experiments.caustic import Caustic
 from staunlabor.domain.experiments.chladni import DEGREE as CHLADNI_DEGREE
+from staunlabor.domain.experiments.contact import MATERIALS as CONTACT_MATERIALS
+from staunlabor.domain.experiments.contact import Table as ContactTable
+from staunlabor.domain.experiments.decay import EXHIBIT_DICE as DECAY_DICE
+from staunlabor.domain.experiments.decay import EXHIBIT_MARKED as DECAY_MARKED
+from staunlabor.domain.experiments.decay import EXHIBIT_SEED as DECAY_SEED
+from staunlabor.domain.experiments.decay import EXHIBIT_SIDES as DECAY_SIDES
+from staunlabor.domain.experiments.doppler import Pass as DopplerPass
 from staunlabor.domain.experiments.jet import Jet as WaterJet
 from staunlabor.domain.experiments.kapitza import KapitzaPendulum
+from staunlabor.domain.experiments.kelvin import Dropper as KelvinDropper
+from staunlabor.domain.experiments.mirage import Coin as MirageCoin
+from staunlabor.domain.experiments.mirage import Mirage
+from staunlabor.domain.experiments.moire import Moire
+from staunlabor.domain.experiments.needle import EXHIBIT_RATIO as NEEDLE_RATIO
+from staunlabor.domain.experiments.needle import EXHIBIT_SEED as NEEDLE_SEED
+from staunlabor.domain.experiments.newton_cannon import Cannon as OrbitCannon
 from staunlabor.domain.experiments.polarizer import POLAROID
+from staunlabor.domain.experiments.reaction import Reaction
+from staunlabor.domain.experiments.rollers import Roller
+from staunlabor.domain.experiments.rubens import Tube as RubensTube
 from staunlabor.domain.experiments.ship import DAMPING_PER_S as SHIP_DAMPING
 from staunlabor.domain.experiments.ship import Hull as ShipHull
 from staunlabor.domain.experiments.ship import Weight as ShipWeight
+from staunlabor.domain.experiments.slinky import Slinky
 from staunlabor.domain.experiments.spring import WilberforceSpring
+from staunlabor.domain.experiments.stirling import StirlingEngine
+from staunlabor.domain.experiments.strobe import Strobe
+from staunlabor.domain.experiments.unstir import Couette
+from staunlabor.domain.experiments.wheels import Wheel as SquareWheel
 from staunlabor.domain.schemas.experiments import (
     BallStackIn,
     BeatsIn,
     BodyIn,
     BounceIn,
+    BrownianIn,
+    BucklingRulerIn,
+    BuffonNeedleIn,
+    CageIn,
     CannonFiguresOut,
     CarouselIn,
+    CausticIn,
     ChairAnalysisOut,
     ChladniModeOut,
     ChladniModesOut,
@@ -115,9 +148,13 @@ from staunlabor.domain.schemas.experiments import (
     CoilAnalysisOut,
     CoilExhibitIn,
     ConeExhibitIn,
+    ContactTableIn,
+    CouetteIn,
     CoupledPendulumsIn,
     CradleIn,
+    DiceDecayIn,
     DiverExhibitIn,
+    DopplerPassIn,
     DoublePendulumIn,
     DrainingVesselIn,
     ElephantFiguresOut,
@@ -130,9 +167,13 @@ from staunlabor.domain.schemas.experiments import (
     GyroWheelIn,
     HarmonographIn,
     KapitzaPendulumIn,
+    KelvinDropperIn,
     LevitationIn,
     MaxwellWheelIn,
     MetronomesIn,
+    MirageIn,
+    MoireIn,
+    OrbitCannonIn,
     OverhangIn,
     PegPendulumIn,
     PlatesIn,
@@ -143,16 +184,23 @@ from staunlabor.domain.schemas.experiments import (
     RaceAnalysisOut,
     RaceIn,
     RainbowIn,
+    ReactionIn,
     ResonanceRackIn,
+    RollerIn,
+    RubensTubeIn,
     ShipIn,
     SkyTubeIn,
+    SlinkyIn,
     SlitsIn,
     SmokeExhibitIn,
     SmokeFiguresOut,
     SphereFiguresOut,
     SphereIn,
+    SquareWheelIn,
+    StirlingEngineIn,
     StoneArchIn,
     StringCordIn,
+    StrobeIn,
     VesselIn,
     WaterJetIn,
     WaterWheelIn,
@@ -216,6 +264,28 @@ async def defaults() -> ExperimentsDefaultsOut:
         metronomes=MetronomesIn.model_validate(Metronomes()),
         string=StringCordIn.model_validate(StringCord()),
         chladni=ChladniPlateIn.model_validate(ChladniPlate()),
+        contact=ContactTableIn.model_validate(
+            {**asdict(ContactTable()), "materials": {name: asdict(m) for name, m in CONTACT_MATERIALS}}
+        ),
+        doppler=DopplerPassIn.model_validate(DopplerPass()),
+        buckling=BucklingRulerIn.model_validate(BucklingRuler()),
+        cage=CageIn.model_validate(Cage()),
+        strobe=StrobeIn.model_validate(Strobe()),
+        moire=MoireIn.model_validate(Moire()),
+        needle=BuffonNeedleIn(ratio=NEEDLE_RATIO, seed=NEEDLE_SEED),
+        stirling=StirlingEngineIn.model_validate(StirlingEngine()),
+        unstir=CouetteIn.model_validate(Couette()),
+        wheels=SquareWheelIn.model_validate(SquareWheel()),
+        rollers=RollerIn.model_validate(Roller()),
+        mirage=MirageIn.model_validate({**asdict(Mirage()), "coin": asdict(MirageCoin())}),
+        brownian=BrownianIn(radius_um=BROWNIAN_RADIUS_UM, celsius=BROWNIAN_CELSIUS, seed=BROWNIAN_SEED),
+        kelvin=KelvinDropperIn.model_validate(KelvinDropper()),
+        rubens=RubensTubeIn.model_validate(RubensTube()),
+        slinky=SlinkyIn.model_validate(Slinky()),
+        decay=DiceDecayIn(dice=DECAY_DICE, sides=DECAY_SIDES, marked=DECAY_MARKED, seed=DECAY_SEED),
+        caustic=CausticIn.model_validate(Caustic()),
+        orbit=OrbitCannonIn.model_validate(OrbitCannon()),
+        reaction=ReactionIn.model_validate(Reaction()),
         meter_range_a=METER_RANGE_A,
         settle_s=PAGE_SETTLE_S,
     )

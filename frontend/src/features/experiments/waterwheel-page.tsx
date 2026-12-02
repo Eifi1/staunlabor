@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState } from "@eifi1/ui-kit";
+import { LoadingState, Switch } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
@@ -58,6 +58,8 @@ export function WaterwheelPage() {
   const { t } = useTranslation();
   const defaults = useExperimentsDefaults();
   const [build, setBuild] = useState<WaterWheel | null>(null);
+  // On by default: the axes are what explains the butterfly (Marcel, 2026-12-01).
+  const [axes, setAxes] = useState(true);
   const w = build ?? defaults.data?.waterwheel ?? null;
   // A check case's "Set it up": the tap and the brake here; the play, built
   // anew for them or already on them, starts the wheel from rest.
@@ -89,7 +91,7 @@ export function WaterwheelPage() {
       {defaults.isPending || !w ? (
         <BuildPending pending={defaults.isPending} error={defaults.error} />
       ) : (
-        <WaterwheelPlay key={JSON.stringify(w)} w={w} kind={kind} onChange={setBuild} />
+        <WaterwheelPlay key={JSON.stringify(w)} w={w} kind={kind} onChange={setBuild} axes={axes} onAxes={setAxes} />
       )}
     </ExhibitFrame>
   );
@@ -287,29 +289,145 @@ function WheelView({
   );
 }
 
-function ButterflyView({ trail, w }: { trail: Array<[number, number]>; w: WaterWheel }) {
+/** The step between the rate axis's ticks: 1, 2 or 5 times a power of ten,
+ *  so that one to three ticks stand on each side of the middle. */
+function tickStep(reach: number): number {
+  const power = 10 ** Math.floor(Math.log10(reach));
+  return [1, 2, 5, 10].map((m) => m * power).find((step) => reach / step <= 3) ?? reach;
+}
+
+/**
+ * Lorenz's butterfly: the wheel's rate across (x, right of the middle
+ * clockwise), how its water is spread up (z: low, the top cups the fuller;
+ * high, the lower ones). With `axes` (Marcel, 2026-12-01: "schaltbar … um nur
+ * den Schmetterling zu sehen") a line where the wheel turns back, ticks in
+ * turns a minute, the words for both directions, and rings where it would turn
+ * steadily. The trail's view box follows ρ and fits the square unevenly, so
+ * the axes are drawn over it on a square of their own, placed by the same
+ * fit, and their words are the page's text, not the drawing's.
+ */
+function ButterflyView({ trail, w, axes }: { trail: Array<[number, number]>; w: WaterWheel; axes: boolean }) {
   const { t } = useTranslation();
+  const locale = useLocale();
   const hue = useChartHue();
   const spread = Math.max(10, Math.sqrt(Math.max(w.rho, 1)) * 4);
   const top = Math.max(20, w.rho * 1.9);
   const last = trail[trail.length - 1];
+  // Where the trail's box lands in the square (the SVG's own "meet" fit), in percent.
+  const wide = 2 * spread;
+  const high = top * 1.05;
+  const fx = wide / Math.max(wide, high);
+  const fy = high / Math.max(wide, high);
+  const px = (x: number) => 100 * ((1 - fx) / 2 + (fx * (x + spread)) / wide);
+  const py = (z: number) => 100 * ((1 - fy) / 2 + (fy * (top - z)) / high);
+  const perX = w.leak_per_s * RPM;
+  const step = tickStep(spread * perX);
+  const ticks = [-3, -2, -1, 0, 1, 2, 3].map((n) => n * step).filter((rpm) => Math.abs(rpm / perX) <= spread * 0.95);
+  const steady = steadyX(w);
+  const label = "pointer-events-none absolute text-caption text-muted";
   return (
-    <svg
-      viewBox={`${-spread} ${-top} ${2 * spread} ${top * 1.05}`}
-      role="img"
-      aria-label={t("experiments.waterwheel.views.butterfly")}
-      className={`aspect-square ${VIEW_FRAME}`}
-    >
-      <polyline
-        points={trail.map(([x, z]) => `${x},${-z}`).join(" ")}
-        fill="none"
-        stroke={hue(WHEEL_HUE)}
-        opacity={0.6}
-        strokeWidth={1}
-        vectorEffect="non-scaling-stroke"
-      />
-      {last && <circle cx={last[0]} cy={-last[1]} r={spread * 0.03} className="fill-current text-primary" />}
-    </svg>
+    <div className="space-y-1">
+      <div className="relative">
+        <svg
+          viewBox={`${-spread} ${-top} ${wide} ${high}`}
+          role="img"
+          aria-label={t("experiments.waterwheel.views.butterfly")}
+          className={`aspect-square ${VIEW_FRAME}`}
+        >
+          <polyline
+            points={trail.map(([x, z]) => `${x},${-z}`).join(" ")}
+            fill="none"
+            stroke={hue(WHEEL_HUE)}
+            opacity={0.6}
+            strokeWidth={1}
+            vectorEffect="non-scaling-stroke"
+          />
+          {last && <circle cx={last[0]} cy={-last[1]} r={spread * 0.03} className="fill-current text-primary" />}
+        </svg>
+        {axes && (
+          <>
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden
+              data-testid="butterfly-axes"
+              className="pointer-events-none absolute inset-0 h-full w-full text-muted"
+            >
+              <line
+                x1={px(0)}
+                x2={px(0)}
+                y1={py(top)}
+                y2={py(0)}
+                className="stroke-current"
+                strokeDasharray="3 3"
+                vectorEffect="non-scaling-stroke"
+              />
+              <line
+                x1={px(-spread)}
+                x2={px(spread)}
+                y1={py(0)}
+                y2={py(0)}
+                className="stroke-current"
+                vectorEffect="non-scaling-stroke"
+              />
+              {ticks.map((rpm) => (
+                <line
+                  key={rpm}
+                  x1={px(rpm / perX)}
+                  x2={px(rpm / perX)}
+                  y1={py(0) - 1.5}
+                  y2={py(0)}
+                  className="stroke-current"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
+              {steady !== null &&
+                [steady, -steady].map((x) => (
+                  <ellipse
+                    key={x}
+                    cx={px(x)}
+                    cy={py(w.rho - 1)}
+                    rx={2.2}
+                    ry={2.2}
+                    fill="none"
+                    className="stroke-current"
+                    strokeWidth={1.5}
+                    vectorEffect="non-scaling-stroke"
+                  />
+                ))}
+            </svg>
+            <span className={`${label} left-2 top-1`}>↑ {t("experiments.waterwheel.views.axes_low")}</span>
+            {/* Just above the rate axis, which lies near the box's foot. */}
+            <span className={`${label} left-2`} style={{ top: `calc(${py(0)}% - 1.5rem)` }}>
+              ↓ {t("experiments.waterwheel.views.axes_high")}
+            </span>
+          </>
+        )}
+      </div>
+      {axes && (
+        <>
+          <div className="relative h-4" aria-hidden>
+            {ticks.map((rpm) => (
+              <span
+                key={rpm}
+                className="absolute -translate-x-1/2 font-mono text-caption text-muted"
+                style={{ left: `${px(rpm / perX)}%` }}
+              >
+                {formatNumber(rpm, 0, locale)}
+              </span>
+            ))}
+          </div>
+          <div className="flex justify-between gap-2 text-caption text-muted">
+            <span>← {t("experiments.waterwheel.views.axes_ccw")}</span>
+            <span>{t("experiments.waterwheel.play.rpm")}</span>
+            <span>{t("experiments.waterwheel.views.axes_cw")} →</span>
+          </div>
+          {steady !== null && (
+            <p className="text-caption text-muted">○ {t("experiments.waterwheel.views.axes_steady")}</p>
+          )}
+        </>
+      )}
+    </div>
   );
 }
 
@@ -318,8 +436,18 @@ function WaterwheelPlay({
   kind = null,
   onChange,
   preview = false,
+  axes = true,
+  onAxes,
   paused = false,
-}: { w: WaterWheel; kind?: Behaviour | null; onChange?: (next: WaterWheel) => void } & PreviewMode) {
+}: {
+  w: WaterWheel;
+  kind?: Behaviour | null;
+  onChange?: (next: WaterWheel) => void;
+  /** The butterfly's axes, kept by the page: the view starts again with every
+   *  new setting, the reader's choice of axes should not. */
+  axes?: boolean;
+  onAxes?: (next: boolean) => void;
+} & PreviewMode) {
   const { t } = useTranslation();
   const sim = useRef({ state: startWheel(), owed: 0, trail: [] as Array<[number, number]> });
   const { running, setRunning } = useRunning({ preview, paused });
@@ -398,10 +526,11 @@ function WaterwheelPlay({
           <p className="text-sm text-secondary">{t("experiments.waterwheel.play.turn_hint")}</p>
         </figure>
         <figure className="space-y-1">
-          <ButterflyView trail={frame.trail} w={w} />
+          <ButterflyView trail={frame.trail} w={w} axes={axes} />
           <figcaption className="text-center text-caption text-muted">
             {t("experiments.waterwheel.views.butterfly_caption")}
           </figcaption>
+          {onAxes && <Switch label={t("experiments.waterwheel.views.axes")} checked={axes} onCheckedChange={onAxes} />}
         </figure>
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

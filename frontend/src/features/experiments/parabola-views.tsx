@@ -102,7 +102,11 @@ export function ParabolaSideView({ v, rate }: { v: Vessel; rate: number }) {
               opacity={0.8}
             />
           ))}
-          <circle cx={0} cy={-focus} r={v.radius_m * 0.03} fill={light} />
+          {/* A dot, not a ring: without stroke="none" it takes the group's
+              stroke of 1.5 drawing units (1.5 m here), and a browser that does
+              not carry the group's non-scaling stroke over to it paints the
+              whole view red (Marcel's phone, 2026-12-01). */}
+          <circle cx={0} cy={-focus} r={v.radius_m * 0.03} fill={light} stroke="none" />
         </g>
       )}
     </svg>

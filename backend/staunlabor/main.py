@@ -44,7 +44,7 @@ from staunlabor.answer_cache import AnswerCacheMiddleware
 from staunlabor.api.course_router import router as course_router
 from staunlabor.api.experiments_router import router as experiments_router
 from staunlabor.database import Database
-from staunlabor.exhibit_checks import exhibit_checks_router
+from staunlabor.exhibit_checks import exhibit_checks_router, warm_fingerprints
 from staunlabor.feedback import feedback_deps
 from staunlabor.request_log import RequestLogMiddleware
 from staunlabor.security import ACCOUNT_REQUESTS, ExperimentsLimiters
@@ -115,6 +115,8 @@ def check_deployment(settings: Settings) -> None:
 
 @asynccontextmanager
 async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
+    # Before the first request, not during it (exhibit_checks.warm_fingerprints).
+    warm_fingerprints()
     yield
     await app.state.database.dispose()
 

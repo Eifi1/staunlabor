@@ -55,7 +55,27 @@ export type Exhibit =
   | "polarizer"
   | "jet"
   | "string"
-  | "metronomes";
+  | "metronomes"
+  | "contact"
+  | "cage"
+  | "doppler"
+  | "buckling"
+  | "stirling"
+  | "strobe"
+  | "needle"
+  | "unstir"
+  | "wheels"
+  | "mirage"
+  | "brownian"
+  | "kelvin"
+  | "rubens"
+  | "slinky"
+  | "decay"
+  | "moire"
+  | "caustic"
+  | "orbit"
+  | "rollers"
+  | "reaction";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -65,22 +85,29 @@ export type Topic =
   | "energy"
   | "oscillation"
   | "equilibrium"
+  | "geometry"
   | "flow"
-  | "induction"
+  | "heat"
+  | "sound"
+  | "electricity"
   | "chance"
   | "light"
   | "perception";
 
 /** The order the overview's chips stand in: the mechanics first, then the rest;
- *  chance, the Galton board's, before light and perception. */
+ *  chance, the Galton board's, before light and perception. "electricity" was
+ *  "induction" until the fourth series brought electrostatics (2026-12-01). */
 export const TOPICS: readonly Topic[] = [
   "momentum",
   "angular_momentum",
   "energy",
   "oscillation",
   "equilibrium",
+  "geometry",
   "flow",
-  "induction",
+  "heat",
+  "sound",
+  "electricity",
   "chance",
   "light",
   "perception",
@@ -131,12 +158,20 @@ export const SECOND_SERIES = "2026-11-16";
  */
 export const THIRD_SERIES = "2026-11-24";
 
+/**
+ * The day the fourth series ships (`docs/plan.md`, "The fourth series"):
+ * twenty exhibits, one release, deployed on Wednesday 2026-12-02 (no round's
+ * Monday). A new exhibit joins the weekly pick's next round, so no week
+ * already drawn moves.
+ */
+export const FOURTH_SERIES = "2026-12-02";
+
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
   {
     exhibit: "coil",
     path: "/coil",
-    topics: ["induction", "energy"],
+    topics: ["electricity", "energy"],
     lessons: ["first_order", "second_order", "numerics"],
     since: "2026-11-12",
   },
@@ -288,14 +323,14 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "circuit",
     path: "/circuit",
-    topics: ["oscillation", "induction"],
+    topics: ["oscillation", "electricity"],
     lessons: ["second_order"],
     since: SECOND_SERIES,
   },
   {
     exhibit: "plates",
     path: "/plates",
-    topics: ["induction"],
+    topics: ["electricity"],
     lessons: ["first_order"],
     since: SECOND_SERIES,
   },
@@ -389,6 +424,51 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     since: THIRD_SERIES,
   },
   { exhibit: "jet", path: "/jet", topics: ["light"], lessons: [], since: THIRD_SERIES },
+  // The fourth series: from FOURTH_SERIES on.
+  { exhibit: "contact", path: "/contact", topics: ["heat"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "cage", path: "/cage", topics: ["electricity"], lessons: ["numerics"], since: FOURTH_SERIES },
+  { exhibit: "doppler", path: "/doppler", topics: ["sound"], lessons: [], since: FOURTH_SERIES },
+  {
+    exhibit: "buckling",
+    path: "/buckling",
+    topics: ["equilibrium"],
+    lessons: ["eigenvalues"],
+    since: FOURTH_SERIES,
+  },
+  { exhibit: "stirling", path: "/stirling", topics: ["heat", "energy"], lessons: ["numerics"], since: FOURTH_SERIES },
+  { exhibit: "strobe", path: "/strobe", topics: ["perception", "oscillation"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "needle", path: "/needle", topics: ["chance", "geometry"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "unstir", path: "/unstir", topics: ["flow"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "wheels", path: "/wheels", topics: ["geometry"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "mirage", path: "/mirage", topics: ["light"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "brownian", path: "/brownian", topics: ["heat", "chance"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "kelvin", path: "/kelvin", topics: ["electricity"], lessons: ["first_order"], since: FOURTH_SERIES },
+  {
+    exhibit: "rubens",
+    path: "/rubens",
+    topics: ["sound", "oscillation"],
+    lessons: ["eigenvalues"],
+    since: FOURTH_SERIES,
+  },
+  { exhibit: "slinky", path: "/slinky", topics: ["oscillation"], lessons: ["numerics"], since: FOURTH_SERIES },
+  { exhibit: "decay", path: "/decay", topics: ["chance"], lessons: ["first_order"], since: FOURTH_SERIES },
+  { exhibit: "moire", path: "/moire", topics: ["perception", "light"], lessons: [], since: FOURTH_SERIES },
+  { exhibit: "caustic", path: "/caustic", topics: ["light", "geometry"], lessons: [], since: FOURTH_SERIES },
+  {
+    exhibit: "orbit",
+    path: "/orbit",
+    topics: ["energy"],
+    lessons: ["second_order", "numerics"],
+    since: FOURTH_SERIES,
+  },
+  { exhibit: "rollers", path: "/rollers", topics: ["geometry"], lessons: [], since: FOURTH_SERIES },
+  {
+    exhibit: "reaction",
+    path: "/reaction",
+    topics: ["oscillation"],
+    lessons: ["eigenvalues", "numerics"],
+    since: FOURTH_SERIES,
+  },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

@@ -312,3 +312,64 @@ The open points, settled with the series' start:
 - **In reserve:** a pendulum clock's escapement, the Doppler effect, the
   parabolic mirrors' floating image, and a Stirling engine (heat, a field of
   its own).
+
+## The fourth series: twenty more exhibits and a random button (decided 2026-12-01)
+
+Twenty exhibits, built the way the 45 are (a pure Python engine, a port to
+`simulate/` where a hand must be answered at 60 frames a second, check cases
+against a result in the literature), and a button to a random exhibit, all in
+one release. Chosen to fill what the 45 leave out: heat, electrostatics, sound
+in air, elasticity, gravitation's orbits, atoms and chemistry had no exhibit,
+chance and perception one or two, while oscillation had fourteen. Marcel,
+2026-12-01: "Klingen alle interessant, baue alle 20 Experimente und den
+Zufallsknopf in ein release" (he chose one release over the two batches of
+ten proposed).
+
+| # | Exhibit | At the exhibit | Checked against | Topic |
+| --- | --- | --- | --- | --- |
+| 1 | Cold or warm? | Metal and wood at the same temperature: the metal feels cold, and an ice cube melts faster on aluminium than on plastic. | The contact temperature of two half-spaces, T = (e₁T₁ + e₂T₂)/(e₁ + e₂), e = √(kρc) | heat |
+| 2 | The Faraday cage | Sparks strike a cage of wire; inside, the field stays out, holes and all. | Zero in a closed conductor; a cage of n bars lets in a field that falls about as 1/n, not as Feynman's e^(−2πz/a), which is only the ripple near the bars (Chapman, Hewett & Trefethen, *SIAM Review* 2015; found while building) | electricity |
+| 3 | Doppler and the sonic boom | A horn drives past and its note drops; faster than sound, it overtakes its own waves. | f′ = f·c/(c − v); the Mach cone, sin α = c/v | sound |
+| 4 | The buckling ruler | A rod pressed ever harder does nothing, then bows out all at once. | Euler's load, F = π²EI/(4L²) for a rod fixed at one end | equilibrium |
+| 5 | The Stirling engine | An engine runs on the warmth of a hand. | At most Carnot's 1 − T_c/T_h; the work per turn by Schmidt's analysis | heat |
+| 6 | The stroboscope | A spinning wheel stands still under a flashing light, or turns backwards. | The apparent turn f − n·f_s/k for k spokes (aliasing) | perception |
+| 7 | Buffon's needle | Needles dropped on lines: π comes out of chance. | P = 2l/(πd) | chance |
+| 8 | Unstirring | Ink stirred into glycerine comes back as a drop when the stirring is turned back. | The Couette profile v(r) = Ar + B/r; Stokes flow runs backwards (G. I. Taylor) | flow |
+| 9 | Square wheels | A tricycle with square wheels rides smoothly over a road of bumps. | The road is a row of catenaries; the axle keeps one height (Hall & Wagon, *Math. Magazine* 1992) | geometry |
+| 10 | The floating image | Two hollow mirrors show a coin above the opening that the hand cannot take. | The rays of two parabolic mirrors, each vertex at the other's focus; the real image stands in the opening (the Stony Brook toy, Adhya et al. 2006) | light |
+| 11 | Brownian motion | Droplets of fat in milk jitter under the microscope with nothing pushing them. | ⟨x²⟩ = 2Dt, D = kT/(6πηr) (Einstein 1905) | heat, chance |
+| 12 | Kelvin's thunderstorm | Two dripping jets of water charge themselves until a spark jumps. | The charge grows exponentially up to the breakdown voltage | electricity |
+| 13 | Rubens' flame tube | A row of small flames on a pipe stands in waves to a tone. | A standing sound wave, f_n = n·c/(2L) | sound |
+| 14 | The falling slinky | A hanging spring is let go, and its bottom end stays in the air. | The bottom rests until the collapse reaches it (Cross & Wheatland, *Am. J. Phys.* 2012) | oscillation |
+| 15 | Decay with dice | A hundred dice thrown, every six taken out: the count falls as a radioactive sample's. | A half-life of ln 2 / ln(6/5) ≈ 3.8 throws | chance |
+| 16 | Moiré | Two fine gratings, one turned a little, show broad bands that wander. | The band spacing a/(2·sin(θ/2)), beats in space | perception, light |
+| 17 | The heart in the coffee cup | Light on a cup draws a bright curve with a cusp. | The caustic of a circle (a nephroid), its cusp at R/2 | light, geometry |
+| 18 | Newton's cannon | A cannon on a mountain fires ever faster, until the ball no longer comes down. | A circular orbit at √(gR) ≈ 7.9 km/s, escape at √2 times that | energy |
+| 19 | Rollers of constant width | A board rolls flat over rollers that are not round. | Constant width; Barbier's theorem, perimeter = π·width | geometry |
+| 20 | The pulsing reaction | A solution changes colour by itself, in spirals (Belousov–Zhabotinsky). | The Oregonator's steady state and the onset of its oscillation | oscillation |
+
+The open points, settled with the series' start:
+
+- **Four new topics, not one per exhibit:** heat ("Wärme"), electricity
+  ("Elektrizität", which takes in the three induction exhibits), sound
+  ("Schall") and geometry ("Geometrie"), in all seven languages. The 45 keep
+  their topics: the weekly pick weighs them, and its first round is held as
+  drawn (`weekly.test.ts`); renaming induction to electricity moves no week. Gravitation, the atom and the
+  reaction go under energy, chance and oscillation: a chip for one exhibit
+  would be too fine.
+- **The random button** goes where a visitor looks for the next exhibit, not
+  into a bar of its own: at each exhibit page's end beside "next", first in
+  the search while its field is empty, beside the topic chips on the page of
+  every exhibit (within the chosen topic), and under the front page's six
+  cards. It never leads to the exhibit the visitor is on, and shows none
+  twice before all have been shown; that list lives in the open tab's memory,
+  not in the browser's storage. A bottom bar was ruled out: the phone's
+  first screen is measured to the pixel (the week's stage ends at 653 of
+  667 px), and an exhibit page already has two bars at the top.
+- **"Inspired by" only where it holds,** checked per exhibit, as in the third
+  series; the site's one line ("most … inspired by") must stay true of 65.
+- **The sources are read before an exhibit is built:** the references above
+  were written from memory; each check case quotes its source, and a
+  reference that does not hold is replaced or its claim dropped.
+- **One start date,** `FOURTH_SERIES`, the deploy's day (or the day after,
+  if that is a round's Monday, as with the third series).

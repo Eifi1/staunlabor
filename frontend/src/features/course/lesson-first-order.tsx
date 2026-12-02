@@ -31,15 +31,30 @@ const STEP: FirstOrderRequest = { time_constant_s: 4, start: 20, final: 80, at_s
 
 /** What each analogy calls the response, its two parts and its time constant —
  *  the curve itself does not change. */
+/** Each analogy's equation and its τ, on two lines: on one, the vacuum's ran
+ *  past a phone's width and its start scrolled out of sight (Marcel, 2026-12-02). */
+const twoLines = (equation: string, tau: string) => `\\begin{gathered}${equation} \\\\ ${tau}\\end{gathered}`;
 const ANALOGY_TEX: Record<AnalogyKind, (s: string, r: string, tau: string) => string> = {
   thermal: (s, r, tau) =>
-    `C_\\text{th}\\,\\dot T + k\\,T = k\\,T_\\text{u},\\quad \\tau = \\frac{C_\\text{th}}{k} = \\frac{${s}\\,\\text{J/K}}{${r}\\,\\text{W/K}} = ${tau}\\,\\text{s}`,
+    twoLines(
+      `C_\\text{th}\\,\\dot T + k\\,T = k\\,T_\\text{u}`,
+      `\\tau = \\frac{C_\\text{th}}{k} = \\frac{${s}\\,\\text{J/K}}{${r}\\,\\text{W/K}} = ${tau}\\,\\text{s}`,
+    ),
   electrical: (s, r, tau) =>
-    `R\\,C\\,\\dot u_C + u_C = u_0,\\quad \\tau = R\\,C = ${r}\\,\\Omega\\cdot ${s}\\,\\text{F} = ${tau}\\,\\text{s}`,
+    twoLines(
+      `R\\,C\\,\\dot u_C + u_C = u_0`,
+      `\\tau = R\\,C = ${r}\\,\\Omega\\cdot ${s}\\,\\text{F} = ${tau}\\,\\text{s}`,
+    ),
   mechanical: (s, r, tau) =>
-    `d\\,\\dot x + c\\,x = F,\\quad \\tau = \\frac{d}{c} = \\frac{${s}\\,\\text{N·s/m}}{${r}\\,\\text{N/m}} = ${tau}\\,\\text{s}`,
+    twoLines(
+      `d\\,\\dot x + c\\,x = F`,
+      `\\tau = \\frac{d}{c} = \\frac{${s}\\,\\text{N·s/m}}{${r}\\,\\text{N/m}} = ${tau}\\,\\text{s}`,
+    ),
   vacuum: (s, r, tau) =>
-    `V\\,\\dot p + S\\,p = Q,\\quad \\tau = \\frac{V}{S} = \\frac{${s}\\,\\text{L}}{${r}\\,\\text{L/s}} = ${tau}\\,\\text{s}`,
+    twoLines(
+      `V\\,\\dot p + S\\,p = Q`,
+      `\\tau = \\frac{V}{S} = \\frac{${s}\\,\\text{L}}{${r}\\,\\text{L/s}} = ${tau}\\,\\text{s}`,
+    ),
 };
 const ANALOGIES: AnalogyKind[] = ["thermal", "electrical", "mechanical", "vacuum"];
 
@@ -52,7 +67,10 @@ export function FirstOrderLesson() {
       model={
         <>
           <p>{t("course.first_order.model")}</p>
-          <Tex block tex="\tau\,\dot y + y = K\,u \qquad y(t) = y_\infty + (y_0 - y_\infty)\,e^{-t/\tau}" />
+          <Tex
+            block
+            tex={twoLines("\\tau\\,\\dot y + y = K\\,u", "y(t) = y_\\infty + (y_0 - y_\\infty)\\,e^{-t/\\tau}")}
+          />
           <p>{t("course.first_order.model_tau")}</p>
         </>
       }
@@ -86,14 +104,19 @@ function StepWidget() {
   const pair = data?.analogies.find((a) => a.kind === analogy);
   const unit = t(`course.first_order.analogy.${analogy}.unit`);
   const quantity = t(`course.first_order.analogy.${analogy}.quantity`);
-  // The tangent from the start reaches the final value at τ: two extra rows.
+  // The tangent from the start reaches the final value at τ, where the
+  // engine ends it. Its value on every row up to there, the straight line the
+  // chart draws between those two points: with only the two, the tooltip read
+  // "–" at every other time (Marcel, 2026-12-02).
+  const tangentAt = (x: number) =>
+    step && x <= step.tangent_end_s ? body.start + ((body.final - body.start) * x) / step.tangent_end_s : undefined;
   const rows = step
     ? [
         ...step.time_s.map((x, i) => ({
           x,
           value: step.value[i],
           remaining: log10(step.remaining[i]),
-          tangent: x === 0 ? body.start : undefined,
+          tangent: tangentAt(x),
         })),
         { x: step.tangent_end_s, tangent: body.final },
       ].sort((a, b) => a.x - b.x)

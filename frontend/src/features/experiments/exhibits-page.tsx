@@ -6,6 +6,7 @@ import { Button, Chip, ProgressBar, usePageSeo } from "@eifi1/ui-kit";
 import { PAGE_SHELL } from "@/shared/ui/page-shell";
 import { ExhibitGrid } from "./exhibit-cards";
 import { EXHIBITS, EXHIBITS_PATH, TOPICS_SHOWN, type Topic } from "./exhibits";
+import { RandomButton } from "./random-button";
 import { useTried } from "./tried";
 import { dayIn, weekOf, weeklyExhibit } from "./weekly";
 
@@ -31,7 +32,8 @@ export function ExhibitsPage() {
   const tried = useTried((s) => s.tried);
   const forget = useTried((s) => s.forget);
   const [params, setParams] = useSearchParams();
-  const asked = params.get("topic");
+  // "induction" became "electricity" on 2026-12-01: an old link keeps its filter.
+  const asked = params.get("topic") === "induction" ? "electricity" : params.get("topic");
   const topic = TOPICS_SHOWN.find((tp) => tp === asked) ?? null;
   const choose = (next: Topic | null) => setParams(next ? { topic: next } : {}, { replace: true });
   const shown = EXHIBITS.filter((entry) => topic === null || entry.topics.includes(topic));
@@ -65,15 +67,19 @@ export function ExhibitsPage() {
           tone="success"
         />
       )}
-      <div role="group" aria-label={t("experiments.overview.topics_label")} className="flex flex-wrap gap-2">
-        <Chip onClick={() => choose(null)} selected={topic === null}>
-          {t("experiments.overview.all_topics")}
-        </Chip>
-        {TOPICS_SHOWN.map((tp) => (
-          <Chip key={tp} onClick={() => choose(topic === tp ? null : tp)} selected={topic === tp}>
-            {t(`experiments.topics.${tp}`)}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div role="group" aria-label={t("experiments.overview.topics_label")} className="flex flex-wrap gap-2">
+          <Chip onClick={() => choose(null)} selected={topic === null}>
+            {t("experiments.overview.all_topics")}
           </Chip>
-        ))}
+          {TOPICS_SHOWN.map((tp) => (
+            <Chip key={tp} onClick={() => choose(topic === tp ? null : tp)} selected={topic === tp}>
+              {t(`experiments.topics.${tp}`)}
+            </Chip>
+          ))}
+        </div>
+        {/* Within the chosen topic: the list's own question, "one of these". */}
+        <RandomButton topic={topic} />
       </div>
       {/* A list of its own per filter: it starts short again, and keeps its
           own length for the way back. */}
