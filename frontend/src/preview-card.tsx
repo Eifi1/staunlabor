@@ -16,8 +16,7 @@ import React, { useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { changeLanguage, initI18n } from "@/shared/i18n/index";
-import { kitLabels } from "@/shared/i18n/kit-labels";
+import { initI18n, useKitLabels } from "@/shared/i18n/index";
 import { FALLBACK_LOCALE, offered, tagOf } from "@/shared/i18n/languages";
 import { queryClient } from "@/shared/state/query-client";
 import { KitProviders } from "@/app/kit-providers";
@@ -73,18 +72,25 @@ function Host({ card }: { card: Card }) {
   return <PreviewCard card={card} held={held} />;
 }
 
-void initI18n()
-  .then(() => changeLanguage(LANGUAGE))
-  .then(() => {
-    ReactDOM.createRoot(document.getElementById("root")!).render(
-      <React.StrictMode>
-        <BrowserRouter>
-          <QueryClientProvider client={queryClient}>
-            <KitProviders labels={kitLabels(LANGUAGE)} locale={tagOf(LANGUAGE)} appName="Staunlabor">
-              <Host card={cardAsked()} />
-            </KitProviders>
-          </QueryClientProvider>
-        </BrowserRouter>
-      </React.StrictMode>,
-    );
-  });
+/** The kit's providers in the card's language, its words in hand. */
+function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <KitProviders labels={useKitLabels()} locale={tagOf(LANGUAGE)} appName="Staunlabor">
+      {children}
+    </KitProviders>
+  );
+}
+
+void initI18n({ language: LANGUAGE }).then(() => {
+  ReactDOM.createRoot(document.getElementById("root")!).render(
+    <React.StrictMode>
+      <BrowserRouter>
+        <QueryClientProvider client={queryClient}>
+          <Providers>
+            <Host card={cardAsked()} />
+          </Providers>
+        </QueryClientProvider>
+      </BrowserRouter>
+    </React.StrictMode>,
+  );
+});

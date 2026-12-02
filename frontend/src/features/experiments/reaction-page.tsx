@@ -13,7 +13,7 @@ import {
 import { Eraser } from "lucide-react";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { logAxis, log10Value } from "@eifi1/ui-kit/chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";

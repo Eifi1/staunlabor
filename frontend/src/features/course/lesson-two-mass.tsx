@@ -15,7 +15,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Chip, Disclosure, ToggleGroup } from "@eifi1/ui-kit";
 import { courseApi } from "@/shared/api/endpoints";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHex } from "@/shared/state/palette-store";
 import { PLOT_ROWS, SeriesChart } from "@/shared/charts/series-chart";

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowDown } from "lucide-react";
 import { Button, LoadingState, ToggleGroup, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useClicks } from "@/shared/lib/use-clicks";
 import { useChartHue } from "@/shared/state/palette-store";

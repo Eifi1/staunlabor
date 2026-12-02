@@ -4,7 +4,7 @@ import { Hand } from "lucide-react";
 import { Button, LoadingState, ToggleGroup, useDebounce, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { logAxis } from "@eifi1/ui-kit/chart";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { formatPowerOfTen } from "@eifi1/ui-kit";
 import { useChartHue } from "@/shared/state/palette-store";

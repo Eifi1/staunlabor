@@ -15,7 +15,7 @@
  */
 
 import { FieldHint, SliderField as KitSliderField, type SliderMark } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatQuantity } from "@/shared/lib/format";
 
 export function SliderField({

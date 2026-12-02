@@ -1,9 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { AccountTranslationReview } from "@eifi1/ui-kit/accounts";
-import { kitLabels } from "@/shared/i18n/kit-labels";
 // The module path in full: ts-prune does not resolve `@/shared/i18n` through the folder and
 // would report `loadBundle` as unused.
-import { loadBundle } from "@/shared/i18n/index";
+import { loadBundle, useKitLabels } from "@/shared/i18n/index";
 import { OPERATOR } from "@/features/site/operator";
 
 /**
@@ -22,7 +21,8 @@ import { OPERATOR } from "@/features/site/operator";
  * it may be taken into the catalogues.
  */
 export function TranslationsPage() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const kit = useKitLabels();
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col px-4 py-8">
       <AccountTranslationReview
@@ -38,7 +38,7 @@ export function TranslationsPage() {
         exportName="staunlabor"
         description={
           <>
-            {kitLabels(i18n.language).accountTranslations.description} {t("account.contributions.translations")}
+            {kit?.accountTranslations.description} {t("account.contributions.translations")}
           </>
         }
       />

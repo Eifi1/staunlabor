@@ -3,7 +3,7 @@ import { CircleAlert, CircleCheck } from "lucide-react";
 import { Button, TextLink, formatDate } from "@eifi1/ui-kit";
 import { useCurrentUser } from "@eifi1/ui-kit/accounts";
 import { accounts } from "@/shared/api/accounts";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { CHECKS_ANCHOR } from "./check-section";
 import { checkCases, checkedOn, useCheckVerdict, useChecks } from "./checks";
 import type { Exhibit } from "./exhibits";

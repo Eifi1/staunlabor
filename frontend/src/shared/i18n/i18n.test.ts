@@ -8,8 +8,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import i18n from "i18next";
 import { readStored, writeStored } from "@eifi1/ui-kit";
 import { STORAGE } from "@/shared/lib/storage-keys";
-import { changeLanguage, initI18n, loadBundle, readerLanguage } from "./index";
-import { tagOf } from "./languages";
+import { changeLanguage, initI18n, loadBundle } from "./index";
+import { languages, tagOf } from "./languages";
+
+/** The language a reader starts in: the kit's `start`, which `initI18n` asks. */
+const readerLanguage = () => languages.start().language;
 
 function browserLanguages(languages: string[]) {
   vi.spyOn(navigator, "languages", "get").mockReturnValue(languages);
@@ -64,6 +67,8 @@ describe("a catalogue for the translation review", () => {
     const [de, fr] = await Promise.all([loadBundle("de-CH"), loadBundle("fr")]);
     expect((de.account as Record<string, unknown>).admin).toBe("Verwaltung");
     expect((fr.account as Record<string, unknown>).admin).toBe("Administration");
-    expect(await loadBundle("pt")).toEqual({});
+    // A language the site does not offer reads as the fallback's (the kit's
+    // `loadBundle` resolves the code first); the review only asks for the seven.
+    expect(await loadBundle("pt")).toEqual(de);
   });
 });

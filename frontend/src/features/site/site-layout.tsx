@@ -4,7 +4,7 @@ import { LanguageMenu, ThemeToggle } from "@eifi1/ui-kit";
 import { TopBarNav } from "@eifi1/ui-kit/shell";
 import { changeLanguage } from "@/shared/i18n/index";
 import { LANGUAGES } from "@/shared/i18n/languages";
-import { useLanguage } from "@/shared/i18n/use-locale";
+import { useLanguage } from "@/shared/i18n/index";
 import { useTheme } from "@/shared/state/theme-store";
 import { CONTAINER } from "@/shared/ui/page-shell";
 import { SITE_PATHS } from "@/shared/lib/site-paths";

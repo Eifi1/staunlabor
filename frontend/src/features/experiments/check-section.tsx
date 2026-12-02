@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { BookOpen, ClipboardCheck, SlidersHorizontal } from "lucide-react";
 import { Button, Card, CardHeader, CardTitle, Chip, PAGE_CONTENTS_BAR_TARGET, TextLink } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { superscriptNumber } from "@eifi1/ui-kit";
 import { formatSig } from "@/shared/lib/format";
 import { CHECK_FORMULAS } from "./check-formulas";

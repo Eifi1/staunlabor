@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Pause, Play, RotateCcw, TrendingUp } from "lucide-react";
 import { Button, StaticLegend, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useTones } from "@/shared/lib/use-tones";
 import { useChartHue } from "@/shared/state/palette-store";
