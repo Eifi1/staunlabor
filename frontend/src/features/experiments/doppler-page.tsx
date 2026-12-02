@@ -21,6 +21,7 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import {
   KMH_PER_M_S,
   ROAD_M,
+  SOUND_M_S,
   figures,
   fronts,
   heard,
@@ -44,7 +45,7 @@ const PITCH_POINTS = 600;
 /** The listener stands at most this far from the road, m (the drawing's height). */
 const MOST_DISTANCE_M = 100;
 /** The speed slider's end: half again the speed of sound, in km/h. */
-const MOST_KMH = 1.5 * 343 * KMH_PER_M_S;
+const MOST_KMH = 1.5 * SOUND_M_S * KMH_PER_M_S;
 const SPEEDS = [1, 0.25, 0.1] as const;
 type Speed = (typeof SPEEDS)[number];
 /** The status calls it the boom for this long after the cone has passed, s of the twin's time. */

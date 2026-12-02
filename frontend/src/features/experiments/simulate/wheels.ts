@@ -7,15 +7,15 @@
  *
  * Why here: the reader drags the tricycle along with a finger, or lets it
  * ride, and both wheels are set down sixty times a second. There is no
- * route; a change to the model is made in Python first.
+ * route; a change to the model is made in Python first. Not ported: the
+ * road's slope (`road_slope`; the pose takes the tangent itself, as the
+ * engine's does) and the sides the server takes (the page offers 3 to 6).
  */
 
 import { degrees } from "./python";
 
 export const ROADS = ["catenary", "flat"] as const;
 export type Road = (typeof ROADS)[number];
-export const FEWEST_SIDES = 3;
-export const MOST_SIDES = 12;
 export const TOUCH = 1e-9;
 export const CUT_SCAN = 360;
 export const CUT_STEPS = 80;
@@ -59,12 +59,6 @@ export function roadM(w: Wheel, road: Road, x: number): number {
   if (road === "flat") return 0.0;
   const [, u] = arc(w, x);
   return cornerM(w) - w.inradius_m * Math.cosh(u / w.inradius_m);
-}
-
-export function roadSlope(w: Wheel, road: Road, x: number): number {
-  if (road === "flat") return 0.0;
-  const [, u] = arc(w, x);
-  return -Math.sinh(u / w.inradius_m);
 }
 
 /** The engine's `Pose`. */

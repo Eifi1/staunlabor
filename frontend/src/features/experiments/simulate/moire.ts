@@ -1,13 +1,14 @@
 /**
  * Moiré, in the browser: a line-for-line port of
  * `backend/staunlabor/domain/experiments/moire.py` — how far the two sheets'
- * lines lie apart at a place, the light seen from afar there, the bands'
- * spacing, direction and places, and how far they run when the top sheet
- * slides — held to it by `simulate.test.ts`.
+ * lines lie apart at a place, the bands' spacing, direction and places, and
+ * how far they run when the top sheet slides — held to it by
+ * `simulate.test.ts`.
  *
  * Why here: the reader turns and slides the top sheet with a finger, and the
  * predicted bands follow every frame. There is no route; a change to the model
- * is made in Python first.
+ * is made in Python first. Not ported: the light seen from afar at a place
+ * (`seen`): the page draws the sheets' own lines and lets the eye see it.
  */
 
 import { degrees, radians } from "./python";
@@ -42,17 +43,6 @@ export function topLines(sheets: Moire, x: number, y: number): number {
 /** δ = u₁ − u₂: whole where lines lie on lines (pale), a half where they lie on gaps (dark). */
 export function shift(sheets: Moire, x: number, y: number): number {
   return bottomLines(sheets, x, y) - topLines(sheets, x, y);
-}
-
-/** Python's `math.floor(v + 0.5)`: a half taken up. */
-export function nearest(value: number): number {
-  return Math.floor(value + 0.5);
-}
-
-/** The light seen from afar, as a share of the light box's: ½ − |δ − n|. */
-export function seen(sheets: Moire, x: number, y: number): number {
-  const d = shift(sheets, x, y);
-  return 0.5 - Math.abs(d - nearest(d));
 }
 
 /** G = ∇δ, bands a metre. */

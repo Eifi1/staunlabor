@@ -11,7 +11,11 @@
  * same numbers here as in the engine, bit for bit; the polar method's
  * logarithm may round its last bit otherwise than the engine's libm, so the
  * normals agree to a part in 10⁹, not to the bit. There is no route; a change
- * is made in Python first.
+ * is made in Python first. Not ported: the draws and the normals on their own
+ * (`simulate.test.ts` holds them through `walk`), the measured `⟨x²⟩` in µm²
+ * (the page multiplies `squares` by a step's variance itself), and the
+ * exhibit's droplet, water and seed, which come with the defaults the page
+ * fetches, and the bounds the server takes.
  */
 
 export const BOLTZMANN_J_K = 1.380649e-23;
@@ -20,8 +24,6 @@ export const WATER_A_MPA_S = 0.02939;
 export const WATER_B_K = 507.88;
 export const WATER_C_K = 149.3;
 
-export const EXHIBIT_RADIUS_UM = 0.5;
-export const EXHIBIT_CELSIUS = 20.0;
 export const SMALLEST_UM = 0.2;
 export const LARGEST_UM = 2.0;
 export const COLDEST_C = 10.0;
@@ -32,9 +34,6 @@ export const STEPS = 400;
 export const DROPLETS = 500;
 export const DRAWN = 40;
 export const FIELD_UM = 40.0;
-export const EXHIBIT_SEED = 1905;
-export const MOST_DROPLETS = 2000;
-export const MOST_STEPS = 2000;
 
 /** The engine's `Figures`. */
 export interface BrownianFigures {
@@ -108,16 +107,6 @@ function pair(draw: () => number): [number, number] {
   }
 }
 
-export function uniforms(seed: number, count: number): number[] {
-  const draw = draws(seed);
-  return Array.from({ length: count }, () => draw());
-}
-
-export function normals(seed: number, pairs: number): [number, number][] {
-  const draw = draws(seed);
-  return Array.from({ length: pairs }, () => pair(draw));
-}
-
 /** A run: every start first, then the droplets one after the other, a pair of
  *  normals per step. */
 export function walk(droplets: number, steps: number, seed: number): Walk {
@@ -155,10 +144,4 @@ export function squares(w: Walk): number[] {
     out.push(total / (2 * count));
   }
   return out;
-}
-
-/** The run's `⟨x²⟩` at every step, µm². */
-export function measuredUm2(radiusUm: number, celsius: number, w: Walk): number[] {
-  const variance = 2 * diffusionUm2S(radiusUm, celsius) * STEP_S;
-  return squares(w).map((m) => m * variance);
 }

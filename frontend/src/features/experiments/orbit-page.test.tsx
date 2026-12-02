@@ -11,7 +11,7 @@ import { renderWithProviders } from "@/test/render";
 import { OrbitPage } from "./orbit-page";
 import { useTried } from "./tried";
 import fixtures from "./test-fixtures.json";
-import { circularSpeedMS, escapeSpeedMS, run, type Cannon } from "./simulate/orbit";
+import { advance, begin, circularSpeedMS, escapeSpeedMS, groundM, type Cannon } from "./simulate/orbit";
 
 const C = fixtures.defaults.orbit as Cannon;
 
@@ -51,14 +51,15 @@ describe("Newton's cannon", () => {
     expect(screen.getByText("11.01")).toBeInTheDocument();
   });
 
-  it("fires the page's shot, which lands where the port's run ends", async () => {
+  it("fires the page's shot, which lands where the port's steps bring it down", async () => {
     renderWithProviders(<OrbitPage />);
     await screen.findByRole("img", { name: E.orbit.view });
     fireEvent.click(screen.getByRole("radio", { name: E.orbit.play.paces["3600"] }));
     fireEvent.click(screen.getByRole("button", { name: E.orbit.play.fire }));
-    const landed = run(C, 3600);
+    let landed = begin(C);
+    while (landed.outcome === "flying" && landed.t < 3600) landed = advance(landed)[0];
     expect(landed.outcome).toBe("landed");
-    expect(landed.ground_m / 1000).toBeCloseTo(1936.2, 1);
+    expect(groundM(landed) / 1000).toBeCloseTo(1936.2, 1);
     expect(await screen.findByText(/^Landed after 5\.4 min, 1,936 km from the mountain\.$/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: E.orbit.play.clear })).toBeEnabled();
   });

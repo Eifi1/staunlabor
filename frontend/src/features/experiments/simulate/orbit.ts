@@ -6,17 +6,17 @@
  *
  * The ball flies as the reader watches, so there is no route: the page steps
  * the flight a second at a time, some hundreds of steps a frame at the fastest
- * time-lapse, and the marks, the circle's lap and the picture's far side are
- * the closed forms here. A change to the physics is made in Python first.
+ * time-lapse, and the marks, the path's lap and the picture's far side are
+ * the closed forms here. The engine's other closed forms (the circle's lap,
+ * the grazing shot, the energy and the angular momentum) are the server's
+ * alone: the page shows none of them. Nor is the engine's `run` ported: the
+ * page steps the flight with `advance`, which `simulate.test.ts` replays the
+ * engine's runs through. A change to the physics is made in Python first.
  */
-
-import { roundHalfEven } from "./python";
 
 export const GM_M3_S2 = 3.986004418e14;
 export const EARTH_RADIUS_M = 6.371e6;
 export const STEP_S = 1.0;
-export const SAMPLE_EVERY = 30;
-export const MAX_S = 172_800.0;
 export const FAR_M = 6 * EARTH_RADIUS_M;
 export const MAX_HEIGHT_M = 2_000e3;
 export const MAX_SPEED_M_S = 15_000.0;
@@ -49,18 +49,6 @@ export const circularSpeedMS = (heightM: number) => Math.sqrt(GM_M3_S2 / (EARTH_
 /** The least speed from which the ball never comes back: √2 times the circle's. */
 export const escapeSpeedMS = (heightM: number) => Math.sqrt((2 * GM_M3_S2) / (EARTH_RADIUS_M + heightM));
 
-/** One lap of the circle at `heightM`. */
-export function circularPeriodS(heightM: number): number {
-  const r = EARTH_RADIUS_M + heightM;
-  return 2 * Math.PI * Math.sqrt(r ** 3 / GM_M3_S2);
-}
-
-/** The least level speed that does not land. */
-export function grazingSpeedMS(heightM: number): number {
-  const r = EARTH_RADIUS_M + heightM;
-  return Math.sqrt((2 * GM_M3_S2 * EARTH_RADIUS_M) / (r * (r + EARTH_RADIUS_M)));
-}
-
 /** The path's other apsis, from the Earth's centre; null once the ball does
  *  not come back. */
 export function farSideM(c: Cannon): number | null {
@@ -78,18 +66,6 @@ export function periodS(c: Cannon): number | null {
   if (far === null) return null;
   const a = (radiusM(c) + far) / 2;
   return 2 * Math.PI * Math.sqrt(a ** 3 / GM_M3_S2);
-}
-
-/** ½v² − GM/r per kilogram. */
-export function energyPerKg(y: State): number {
-  const [x, z, vx, vz] = y;
-  return 0.5 * (vx * vx + vz * vz) - GM_M3_S2 / Math.hypot(x, z);
-}
-
-/** x·ẏ − y·ẋ, m²/s. */
-export function angularMomentumPerKg(y: State): number {
-  const [x, z, vx, vz] = y;
-  return x * vz - z * vx;
 }
 
 export const start = (c: Cannon): State => [0.0, radiusM(c), c.speed_m_s, 0.0];
@@ -208,50 +184,3 @@ export const groundM = (flight: Flight) => EARTH_RADIUS_M * flight.around_rad;
 export const heightM = (flight: Flight) => Math.hypot(flight.y[0], flight.y[1]) - EARTH_RADIUS_M;
 
 export const speedMS = (flight: Flight) => Math.hypot(flight.y[2], flight.y[3]);
-
-/** The engine's `OrbitRun`. */
-export interface OrbitRun {
-  t: number[];
-  x_m: number[];
-  y_m: number[];
-  laps: Lap[];
-  outcome: Outcome;
-  end_s: number;
-  ground_m: number;
-}
-
-/** The shot for `durationS`, or until it lands or leaves the picture. */
-export function run(c: Cannon, durationS: number): OrbitRun {
-  if (!(durationS > 0 && durationS <= MAX_S)) throw new RangeError(`a run lasts at most ${MAX_S} s`);
-  let flight = begin(c);
-  const ts: number[] = [];
-  const xs: number[] = [];
-  const ys: number[] = [];
-  const laps: Lap[] = [];
-  const steps = roundHalfEven(durationS / STEP_S);
-  for (let i = 0; i <= steps; i++) {
-    if (i % SAMPLE_EVERY === 0) {
-      ts.push(flight.t);
-      xs.push(flight.y[0]);
-      ys.push(flight.y[1]);
-    }
-    if (flight.outcome !== "flying" || i === steps) break;
-    const [next, lap] = advance(flight);
-    flight = next;
-    if (lap) laps.push(lap);
-  }
-  if (ts[ts.length - 1] !== flight.t) {
-    ts.push(flight.t);
-    xs.push(flight.y[0]);
-    ys.push(flight.y[1]);
-  }
-  return {
-    t: ts,
-    x_m: xs,
-    y_m: ys,
-    laps,
-    outcome: flight.outcome,
-    end_s: flight.t,
-    ground_m: groundM(flight),
-  };
-}

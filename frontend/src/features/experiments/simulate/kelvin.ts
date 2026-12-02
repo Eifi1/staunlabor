@@ -1,12 +1,16 @@
 /**
  * Kelvin's thunderstorm, in the browser: a line-for-line port of
  * `backend/staunlabor/domain/experiments/kelvin.py` — the cans' exact step,
- * the sparks, the drops' charges, the energy and the figures — held to it by
+ * the sparks, the drops' charges and the figures — held to it by
  * `simulate.test.ts`.
  *
  * Why here: the page steps the cans every frame, and a hand that moves the
  * drop rate or the gap must change the growth or bring the spark at once.
- * There is no route; a change to the physics is made in Python first.
+ * There is no route; a change to the physics is made in Python first. Not
+ * ported: the engine's `run` (the page steps by its own frames with `advance`,
+ * which `simulate.test.ts` replays the engine's runs through), the cans'
+ * energy and the drops' power (the page writes them as equations, no number),
+ * and the bounds the server takes.
  */
 
 import { G } from "./constants";
@@ -17,12 +21,6 @@ export const BREAKDOWN_V_M = 3.0e6;
 export const START_V = 1.0;
 /** What a spark leaves between the cans, V, its sign kept: assumed. */
 export const REMAINDER_V = 100.0;
-/** The page's frame, s. */
-export const FRAME_S = 1 / 60;
-/** The narrowest gap the engine takes, m. */
-export const NARROWEST_GAP_M = 1e-4;
-/** The longest run the engine takes, s. */
-export const MAX_DURATION_S = 600.0;
 
 /** The engine's `Dropper`. */
 export interface Dropper {
@@ -64,17 +62,6 @@ export function dropChargesC(dropper: Dropper, cans: Cans): [number, number] {
   return [-dropper.coupling_f * cans.right_v, -dropper.coupling_f * cans.left_v];
 }
 
-/** `C·(V_L² + V_R²)/2`, J. */
-export function energyJ(dropper: Dropper, cans: Cans): number {
-  return (dropper.can_f * (cans.left_v ** 2 + cans.right_v ** 2)) / 2;
-}
-
-/** `n·(q_L·V_L + q_R·V_R)`: the drops' work a second against the cans' field, W. */
-export function dropsPowerW(dropper: Dropper, cans: Cans): number {
-  const [qLeft, qRight] = dropChargesC(dropper, cans);
-  return dropper.drops_per_s * (qLeft * cans.left_v + qRight * cans.right_v);
-}
-
 /** How long until the next spark, s: `0` past the breakdown voltage, `null` for even cans. */
 export function toSparkS(dropper: Dropper, cans: Cans): number | null {
   const between = betweenV(cans);
@@ -112,42 +99,6 @@ export function advance(dropper: Dropper, cans: Cans, dtS: number): Step {
   between *= Math.exp(alpha * (dtS - done));
   total *= Math.exp(-alpha * dtS);
   return { cans: { left_v: (total + between) / 2, right_v: (total - between) / 2 }, sparks };
-}
-
-/** The engine's `DropperRun`. */
-export interface DropperRun {
-  times_s: number[];
-  left_v: number[];
-  right_v: number[];
-  sparks_s: number[];
-  peaks_v: number[];
-}
-
-/** The cans stepped as the page steps them, as the engine's `run`. */
-export function run(dropper: Dropper, durationS: number, stepS: number = FRAME_S, cans: Cans = start()): DropperRun {
-  let state = cans;
-  const out: DropperRun = {
-    times_s: [0.0],
-    left_v: [state.left_v],
-    right_v: [state.right_v],
-    sparks_s: [],
-    peaks_v: [],
-  };
-  const frames = Math.ceil(durationS / stepS - 1e-9);
-  for (let k = 0; k < frames; k++) {
-    const begin = k * stepS;
-    const dt = Math.min(stepS, durationS - begin);
-    const step = advance(dropper, state, dt);
-    for (const spark of step.sparks) {
-      out.sparks_s.push(begin + spark.at_s);
-      out.peaks_v.push(spark.peak_v);
-    }
-    state = step.cans;
-    out.times_s.push(begin + dt);
-    out.left_v.push(state.left_v);
-    out.right_v.push(state.right_v);
-  }
-  return out;
 }
 
 /** The engine's `DropperFigures`. */

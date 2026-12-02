@@ -3312,7 +3312,12 @@ and its blocks come with the defaults (`contact` in `/experiments/defaults`),
 everything else from the port (`simulate/contact.ts`), held to the engine on
 three tables (the exhibit's; a warm room, warm hand and small cube; a cold
 room, cold hand and the largest cube), every block on each at eight times
-from naught to an hour (none, part and all of a cube melted).
+from naught to an hour (none, part and all of a cube melted). The engine's
+figures are built in `simulate.test.ts` from the page's own calls for one
+block at a time, on the engine's blocks, and the flux is written out there
+(2026-12-02, the dead-code check: `TABLE`, `figures` and `fluxWM2`, only the
+test's, went, and with them the port's copies of the blocks, the skin and the
+table's constants).
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
 
@@ -3410,7 +3415,10 @@ no lesson (closed forms, no differential equation). **No route**: the port
 exhibit's; 0.7 c beside the road and on it; at c; 1.5 c beside the road and on
 it; a standing car; 0.99 c 5 m off) at eleven times: when what is heard was
 sent, the notes, the figures, the window, the pitch at five angles and the
-fronts at four instants.
+fronts at four instants. The pitch at an angle, which the page hears from
+`heard`, is written out in `simulate.test.ts` (2026-12-02, the dead-code
+check: `pitchHz` and `EXHIBIT_SPEED_M_S`, only the test's, went, and with
+`pitchHz` its refusal of a cosine past one and of the fronts' pile-up).
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
 
@@ -3852,7 +3860,10 @@ seeds (0, 1, 1777, 2³¹ − 1, 2³¹, 2³² − 1), the first 20 needles of eac
 chance, mean, variance and band of eight lengths (0.2, ½, 5/6, 1, 1.5, 2, 2.5,
 3) at 1 to 100 000 needles, and six drops (the exhibit's thousand, long and
 short needles, the longest from the last seed, Lazzarini's 3408, 20 000 from
-the next seed): hits, crossings, the first 200 counts, the estimate.
+the next seed): hits, crossings, the first 200 counts, the estimate. The
+draws are held through the needles they lay, and the drops as the page makes
+them, `needles` and then `crossings` (2026-12-02, the dead-code check:
+`uniforms` and `drop`, only the test's, went).
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
 
@@ -3976,6 +3987,9 @@ without air beside the displacer, much air with a long stroke and stiff
 bearings, a light flywheel without dry friction): each one's turn, loop and
 ideal loop, volumes, pressure and torque at fourteen angles, figures, and its
 flywheel from rest, pushed forwards and pushed backwards for five seconds.
+The flywheel's runs are replayed through the page's own `step`
+(2026-12-02, the dead-code check: `advance` and `run`, only the test's, went;
+the page's colours take the room from `ROOM_C`).
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
 
@@ -4100,7 +4114,11 @@ engine over three builds (glycerine, water in a 2 mm gap whose points hit
 both walls, honey in a wide gap): profile, shares, Re, Ta, wandering, the drop
 as put in and after a visitor's moves (forward at the pace, back faster, a
 rest, a timeless turn, an uneven hand), the generator bit for bit, the walls
-and the crank's frames.
+and the crank's frames. The drop is moved by the page's own `step`; the
+profile's coefficients and speed, the crank and the wander each way are
+written out in `simulate.test.ts` (2026-12-02, the dead-code check: `run`,
+`cranked`, `coefficients`, `speedMS`, `wanderedM` and four constants, only
+the test's, went).
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
 
@@ -4207,7 +4225,9 @@ fifteen places each, a valley exactly and a float's hair before one among
 them, each place's road, slope, pose, corners, reach and cut, and the
 figures and the deepest cut; the near-zero values (a corner on the ground,
 a side touching) compared at each curve's scale, since no two libms round
-10⁻¹⁷ alike.
+10⁻¹⁷ alike. The road's slope is written out in `simulate.test.ts` on the
+port's `arc` (2026-12-02, the dead-code check: `roadSlope` and the bounds of
+the sides, only the test's, went).
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
 
@@ -4319,7 +4339,11 @@ droplets (the exhibit's, the smallest and largest in the coldest and warmest
 water, one between) with their figures and spreads, and four runs (the
 exhibit's, 40 droplets from the last seed, three droplets, one droplet of one
 step): the first starts, three droplets' ways, the squares and the measured
-`⟨x²⟩`. The preview runs run after run at five times real time from a
+`⟨x²⟩`. The draws are held through `walk`'s starts, the normals through the
+polar method written out on the port's draws and through sixteen droplets of
+one step, and the measured `⟨x²⟩` as the squares times a step's variance
+(2026-12-02, the dead-code check: `uniforms`, `normals`, `measuredUm2` and
+five constants, only the test's, went). The preview runs run after run at five times real time from a
 quarter into the first, so its still has a track.
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
@@ -4557,7 +4581,10 @@ a straight line of slope `α`. The preview starts 2.9 s before the first
 spark, so the link preview, held after 3 s, catches its flash. Topic "electricity", lesson `first_order`. **No route**: the defaults
 carry the build; the port (`simulate/kelvin.ts`) is held to the engine over
 four builds and six starting cans (even, alike, past a narrowed gap, a hair
-under the breakdown) at four steps, and a 30 s run each.
+under the breakdown) at four steps, and a 30 s run each. The run is replayed
+through the page's own `advance`; the energy and the drops' power are written
+out in `simulate.test.ts` (2026-12-02, the dead-code check: `run`, `energyJ`,
+`dropsPowerW` and three constants, only the test's, went).
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
 
@@ -4931,7 +4958,10 @@ from six seeds (bit for bit), ten boxes (every die, one to five faces of
 the d6, one die and a thousand) with their figures, 40 throws of mean and
 spread and the two curves at six times, and five runs (the exhibit's, a
 thousand from the last seed, one die, a slow d20 and a quick d4): the
-counts, the first hundred dice's stays and five dice's faces. The preview
+counts, the first hundred dice's stays and five dice's faces. The draws are
+held through `throwDice`: a die of 2³² faces, none taken out, gives every
+draw back exactly (2026-12-02, the dead-code check: `uniforms` and
+`EXHIBIT_SEED`, only the test's, went). The preview
 throws run after run, a throw every half second, from three throws into the
 first.
 
@@ -5042,6 +5072,9 @@ cases' three, sheets alike and parallel, turned the other way and slid off
 the middle, turned too far for broad bands, a coarse sheet on a fine one at a
 slant, a quarter turn): figures, `G`, the dark bands within 22 mm, the lines,
 `δ` and the light at 45 places, and the spacing over 81 turns from 0° to 20°.
+The light at a place is written out in `simulate.test.ts` on the port's `δ`
+(2026-12-02, the dead-code check: `seen` and `nearest`, only the test's,
+went).
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
 
@@ -5160,7 +5193,10 @@ is held to the engine over five lights (the sun, a lamp on the rim, a lamp
 2.5 radii away with two reflections, the sun from below right with two, a lamp
 a thousand radii away): eight rays from grazing to grazing through the middle
 one, a fan of seven, the curves at 41 points, the crossings, the points, the
-figures and a picture of 60 rays on 12 × 12 cells.
+figures and a picture of 60 rays on 12 × 12 cells. The page keeps the lamp
+between `LAMP_NEAREST` and `LAMP_FARTHEST` itself (2026-12-02, the dead-code
+check: the port's `check`, only the test's, went, and with it its refusal of
+a lamp inside the rim and of three reflections).
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
 
@@ -5267,6 +5303,9 @@ roller's centre dashed. A "geometry" exhibit, no lesson. **No route**:
 everything shown is the port's (`simulate/rollers.ts`), held to the engine
 over seven rollers (the four shapes, three other widths), five starting
 turns and thirteen pushes each, the support, outline, poses and figures.
+The width across a direction is the support's two sides, added in
+`simulate.test.ts` (2026-12-02, the dead-code check: `widthM`, only the
+test's, went).
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
 
@@ -5380,7 +5419,12 @@ the engine over the constants, the closed forms at 0, 200 and 2000 km, and
 nine shots (the default, a ball let fall, the circles from 200 km and from
 the ground, 7.74 km/s just above grazing, the 10 km/s ellipse, 10.8 km/s
 bound past the picture, 11.1 km/s escaping, 3 km/s from 2000 km), each run
-27 000 s; and the page's own stepping to each run's end. The preview fires
+27 000 s; and the page's own stepping to each run's end. Each run is
+replayed through the page's own `advance`, and the circle's lap, the grazing
+shot, the energy and the angular momentum are written out in
+`simulate.test.ts` (2026-12-02, the dead-code check: `run` and those four,
+only the tests', went, and with `run` its refusal of a run past `MAX_S`).
+The preview fires
 Newton's picture: 5, 6.5 and 7.4 km/s, the circle and 9 km/s, each until it
 lands or has gone round once, and again.
 
@@ -5510,7 +5554,9 @@ the reader's `f` marked. Topic oscillation; lessons eigenvalues and
 numerics. **No route**: the defaults carry `f` and `k_c`; the port
 (`simulate/reaction.ts`) is held to the engine over the constants, seven
 builds (the page's, 2.3, 2.39, 3, 0.3, `k_c` = 3, and `k_c` = 10⁻⁶ unrun),
-fifteen implicit steps and a 16-cell layer tapped and wiped. The preview is
+fifteen implicit steps and a 16-cell layer tapped and wiped (2026-12-02, the
+dead-code check: the equations' right side, `rates`, which neither the page
+nor a test called, went). The preview is
 the beaker at four minutes a second.
 
 **Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.

@@ -1,7 +1,7 @@
 /**
  * Unstirring, in the browser: a line-for-line port of
- * `backend/staunlabor/domain/experiments/unstir.py` — the Couette profile and
- * each ring's share of the turn, the Reynolds and Taylor numbers, the ink's
+ * `backend/staunlabor/domain/experiments/unstir.py` — each ring's share of
+ * the turn in the Couette flow, the Reynolds and Taylor numbers, the ink's
  * diffusion, the drop as put in and its step frame by frame — held to it by
  * `simulate.test.ts`.
  *
@@ -10,7 +10,11 @@
  * and kicks it by diffusion. The kicks come from the engine's own generator
  * (Mulberry32, on 32-bit integers with `Math.imul` and `>>>`), so a seed gives
  * the same kicks here as in the engine, bit for bit. There is no route; a
- * change is made in Python first.
+ * change is made in Python first. Not ported: the liquid's speed across the
+ * gap (`coefficients`, `speed_m_s`; the page draws only the shares), the
+ * steady crank and `run` (the page turns by its own frames of `step`, which
+ * `simulate.test.ts` replays the engine's moves through), `wandered_m`, and
+ * the constants only the server and the texts use.
  */
 
 /** Boltzmann's constant, J/K (exact since 2019). */
@@ -21,7 +25,6 @@ export const ROOM_K = 293.15;
 export const INK_RADIUS_M = 0.5e-9;
 /** Glycerine at 20 °C. */
 export const GLYCERINE_PA_S = 1.412;
-export const GLYCERINE_KG_M3 = 1261.0;
 /** Water at 20 °C. */
 export const WATER_PA_S = 1.0016e-3;
 /** Honey at 20 °C, the thick end of its 2 to 10 Pa·s. */
@@ -32,10 +35,7 @@ export const THICKEST_PA_S = 10.0;
 /** The exhibit's pace: a turn in four seconds. */
 export const PACE_RAD_S = (2 * Math.PI) / 4;
 export const TURNS = 4;
-export const FRAME_S = 1 / 60;
 export const MOST_STEP_S = 0.05;
-export const MOST_PARTICLES = 4000;
-export const TAYLOR_CRITICAL = 1708.0;
 /** The sunflower's angle between one point and the next, π·(3 − √5). */
 export const GOLDEN_RAD = Math.PI * (3 - Math.sqrt(5));
 
@@ -74,29 +74,12 @@ export interface UnstirFigures {
   minute_m: number;
 }
 
-/** A step: the cylinder's turn, rad, and how long it took, s. */
-export type Move = [number, number];
-
 export function gapM(c: Couette): number {
   return c.outer_m - c.inner_m;
 }
 
 export function middleM(c: Couette): number {
   return (c.inner_m + c.outer_m) / 2;
-}
-
-/** The Couette profile's A and B with the outer cylinder at rest. */
-export function coefficients(c: Couette, rate: number): [number, number] {
-  const inner2 = c.inner_m ** 2;
-  const outer2 = c.outer_m ** 2;
-  return [(-rate * inner2) / (outer2 - inner2), (rate * inner2 * outer2) / (outer2 - inner2)];
-}
-
-/** The liquid's speed round the axis at `r`: v = A·r + B/r. */
-export function speedMS(c: Couette, rate: number, r: number): number {
-  if (!(c.inner_m <= r && r <= c.outer_m)) throw new Error("the place lies in the gap");
-  const [a, b] = coefficients(c, rate);
-  return a * r + b / r;
 }
 
 /** The share of the cylinder's turn a ring of liquid at `r` makes. */
@@ -211,25 +194,6 @@ export function step(c: Couette, ink: Ink, turn: number, dt: number): Ink {
   return { r_m: rs, theta: thetas, turned_rad: ink.turned_rad + turn, t_s: ink.t_s + dt, state };
 }
 
-/** The drop through `moves`, from `ink` or from the drop as put in. */
-export function run(c: Couette, moves: readonly Move[], ink?: Ink): Ink {
-  let now = ink ?? start(c);
-  for (const [turn, dt] of moves) now = step(c, now, turn, dt);
-  return now;
-}
-
-/** The cylinder turned by `turns` at a steady pace, frame by frame: whole frames, and the rest in a shorter one. */
-export function cranked(turns: number, pace = PACE_RAD_S, frame = FRAME_S): Move[] {
-  if (pace <= 0 || !(0 < frame && frame <= MOST_STEP_S)) throw new Error("a pace is positive and a frame 0 to 50 ms");
-  const total = turns * 2 * Math.PI;
-  const per = (total < 0 || Object.is(total, -0) ? -1 : 1) * pace * frame;
-  const whole = Math.floor(Math.abs(total) / Math.abs(per));
-  const moves: Move[] = Array.from({ length: whole }, () => [per, frame]);
-  const rest = total - whole * per;
-  if (rest !== 0) moves.push([rest, Math.abs(rest) / pace]);
-  return moves;
-}
-
 /** How far the points of two inks are from each other, root mean square. */
 export function apartM(a: Ink, b: Ink): number {
   if (a.r_m.length !== b.r_m.length) throw new Error("two inks of the same drop");
@@ -240,9 +204,4 @@ export function apartM(a: Ink, b: Ink): number {
     total += Math.max(0.0, r1 * r1 + r2 * r2 - 2 * r1 * r2 * Math.cos(a.theta[i] - b.theta[i]));
   }
   return Math.sqrt(total / a.r_m.length);
-}
-
-/** How far the points have wandered, each way, root mean square. */
-export function wanderedM(a: Ink, b: Ink): number {
-  return apartM(a, b) / Math.sqrt(2);
 }

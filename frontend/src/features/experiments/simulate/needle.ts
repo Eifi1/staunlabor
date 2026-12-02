@@ -11,7 +11,10 @@
  * from a point kept inside the unit circle takes only products, a sum and a
  * square root, which IEEE rounds alike everywhere: a seed lays the same needles
  * here as in the engine, bit for bit. There is no route; a change is made in
- * Python first.
+ * Python first. Not ported: the engine's `drop`, which the page does in two
+ * parts, `needles` and `crossings`, so a new length does not lay the needles
+ * again; nor its draws one by one, which `simulate.test.ts` holds through the
+ * needles they lay.
  */
 
 /** The shortest and longest needle the page offers, in line spacings. */
@@ -31,14 +34,6 @@ export interface Needle {
   dy: number;
 }
 
-/** The engine's `Drop`. */
-export interface NeedleDrop {
-  needles: Needle[];
-  crossings: number[];
-  hits: number;
-  total: number;
-}
-
 /** The engine's `Figures`. */
 export interface NeedleFigures {
   share: number;
@@ -56,12 +51,6 @@ function draws(seed: number): () => number {
     t = (t + Math.imul(t ^ (t >>> 7), t | 61)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-}
-
-/** The first `count` draws from `seed`. */
-export function uniforms(seed: number, count: number): number[] {
-  const next = draws(seed);
-  return Array.from({ length: count }, () => next());
 }
 
 /** `count` needles from `seed`: a centre, then a point drawn in the square
@@ -90,19 +79,6 @@ export function needles(count: number, seed: number): Needle[] {
 export function crossings(needle: Needle, ratio: number): number {
   const half = 0.5 * ratio * Math.abs(needle.dy);
   return Math.floor(needle.y + half) - Math.ceil(needle.y - half) + 1;
-}
-
-/** `count` needles `ratio` spacings long from `seed`. */
-export function drop(ratio: number, count: number, seed: number): NeedleDrop {
-  const laid = needles(count, seed);
-  const counts = laid.map((n) => crossings(n, ratio));
-  let hits = 0;
-  let total = 0;
-  for (const c of counts) {
-    if (c > 0) hits += 1;
-    total += c;
-  }
-  return { needles: laid, crossings: counts, hits, total };
 }
 
 /** π as the needles say it: `2λN/C`. */

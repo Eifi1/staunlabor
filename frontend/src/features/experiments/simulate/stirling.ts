@@ -7,10 +7,13 @@
  *
  * Why here: the flywheel is stepped sixty times a second against the gas's
  * torque, and a plate slider must change the loop and the speed at once.
- * There is no route; a change to the physics is made in Python first.
+ * There is no route; a change to the physics is made in Python first. Not
+ * ported: the engine's `advance` and `run`; the page takes whole `step`s out
+ * of each frame's time, and `simulate.test.ts` replays the engine's runs
+ * through `step`.
  */
 
-import { copysign, radians, roundHalfEven } from "./python";
+import { copysign, radians } from "./python";
 
 export const ZERO_C = 273.15;
 export const ROOM_C = 20.0;
@@ -275,37 +278,6 @@ export function step(e: StirlingEngine, s: Flywheel, h: number = STEP_S): Flywhe
   let speed = w + (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
   if (way * speed < 0) speed = 0;
   return { angle_rad: angle, speed_rad_s: speed };
-}
-
-/** `round(duration/STEP_S)` steps on: Python's `round`, half to even. */
-export function advance(e: StirlingEngine, s: Flywheel, durationS: number): Flywheel {
-  const steps = roundHalfEven(durationS / STEP_S);
-  let out = s;
-  for (let k = 0; k < steps; k++) out = step(e, out);
-  return out;
-}
-
-/** The engine's `FlywheelRun`. */
-export interface FlywheelRun {
-  t: number[];
-  angle_rad: number[];
-  speed_rad_s: number[];
-}
-
-export function run(e: StirlingEngine, start: Flywheel, durationS: number, samplesPerS = 50): FlywheelRun {
-  const every = Math.max(1, roundHalfEven(1 / (samplesPerS * STEP_S)));
-  const steps = roundHalfEven(durationS / STEP_S);
-  const out: FlywheelRun = { t: [0], angle_rad: [start.angle_rad], speed_rad_s: [start.speed_rad_s] };
-  let s = start;
-  for (let k = 1; k <= steps; k++) {
-    s = step(e, s);
-    if (k % every === 0) {
-      out.t.push(k * STEP_S);
-      out.angle_rad.push(s.angle_rad);
-      out.speed_rad_s.push(s.speed_rad_s);
-    }
-  }
-  return out;
 }
 
 /** The engine's `Figures`. */

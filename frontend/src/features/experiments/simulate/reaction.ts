@@ -6,7 +6,9 @@
  *
  * The page steps the beaker frame by frame as its factor is turned, and the
  * layer cell by cell under the reader's taps, so there is no route. A change
- * to the chemistry is made in Python first.
+ * to the chemistry is made in Python first. Not ported: the equations' right
+ * side (`rates`), which the implicit step never evaluates; it solves the
+ * step's cubic instead.
  */
 
 import { roundHalfEven } from "./python";
@@ -50,11 +52,6 @@ export function epsilon(r: Reaction): number {
 /** One τ in seconds: `1/(k_c·B)`. */
 export function tauS(r: Reaction): number {
   return 1 / (r.kc * MALONIC_M);
-}
-
-/** `(dx/dτ, dz/dτ)`, Eqs. (8)–(9). */
-export function rates(f: number, eps: number, q: number, x: number, z: number): [number, number] {
-  return [(x * (1 - x) - (f * z * (x - q)) / (x + q)) / eps, x - z];
 }
 
 /** The resting state's `x` (and `z`). */

@@ -7,14 +7,15 @@
  * Why here: the car drives and its fronts spread while the reader watches,
  * the pitch heard is drawn and played every frame, and the speed slider moves
  * all of it at once. There is no route; a change to the physics is made in
- * Python first.
+ * Python first. Not ported: the pitch at a given angle (`pitch_hz`), as the
+ * page hears the pitch from `heard`, and the exhibit's speed, which comes with
+ * the defaults the page fetches.
  */
 
 import { degrees } from "./python";
 
 export const SOUND_M_S = 343.0;
 export const KMH_PER_M_S = 3.6;
-export const EXHIBIT_SPEED_M_S = 100 / KMH_PER_M_S;
 export const ROAD_M = 150.0;
 export const LONGEST_HALF_S = 15.0;
 export const FRONT_EVERY_S = 0.04;
@@ -39,13 +40,6 @@ export interface Heard {
 
 export function mach(p: Pass): number {
   return p.speed_m_s / p.sound_m_s;
-}
-
-export function pitchHz(p: Pass, cosTheta: number): number {
-  if (!(cosTheta >= -1 && cosTheta <= 1)) throw new RangeError("a cosine lies between −1 and 1");
-  const gap = p.sound_m_s - p.speed_m_s * cosTheta;
-  if (gap === 0) throw new RangeError("the fronts pile up: no pitch");
-  return (p.tone_hz * p.sound_m_s) / Math.abs(gap);
 }
 
 export function positionM(p: Pass, t: number): number {

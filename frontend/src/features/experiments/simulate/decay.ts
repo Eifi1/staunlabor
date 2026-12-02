@@ -9,14 +9,15 @@
  * loop, and a new box, die or seed must give its run at once. The generator
  * works on 32-bit integers (`Math.imul`, `>>>`), so a seed gives the same
  * dice here as in the engine, bit for bit. There is no route; a change is
- * made in Python first.
+ * made in Python first. Not ported: the draws on their own
+ * (`simulate.test.ts` holds them through `throwDice`), and the exhibit's
+ * first seed, which comes with the defaults the page fetches.
  */
 
-/** The exhibit's box, and its first run's seed. */
+/** The exhibit's box. */
 export const EXHIBIT_DICE = 100;
 export const EXHIBIT_SIDES = 6;
 export const EXHIBIT_MARKED = 1;
-export const EXHIBIT_SEED = 1907;
 /** The dice the page offers, by their faces. */
 export const DICE = [4, 6, 8, 10, 12, 20] as const;
 /** The most dice in the box, and the most throws of one run. */
@@ -112,12 +113,6 @@ function draws(seed: number): () => number {
     t = (t + Math.imul(t ^ (t >>> 7), t | 61)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-}
-
-/** The first `count` draws from `seed`. */
-export function uniforms(seed: number, count: number): number[] {
-  const next = draws(seed);
-  return Array.from({ length: count }, () => next());
 }
 
 /** A run of the box from `seed`, throw after throw until it is empty. */

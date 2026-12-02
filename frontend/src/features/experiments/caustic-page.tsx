@@ -16,7 +16,18 @@ import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useFrameLoop } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { crossing, curve, figures, light, meets, toward, type Caustic, type Vec } from "./simulate/caustic";
+import {
+  LAMP_FARTHEST,
+  LAMP_NEAREST,
+  crossing,
+  curve,
+  figures,
+  light,
+  meets,
+  toward,
+  type Caustic,
+  type Vec,
+} from "./simulate/caustic";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 
@@ -540,12 +551,14 @@ function CausticBuild({ setup, onSetup }: { setup: Caustic; onSetup: (next: Caus
         label={t("experiments.caustic.change.distance")}
         unit="R"
         value={setup.distance}
-        min={1}
+        min={LAMP_NEAREST}
         max={FARTHEST_SHOWN}
         step={0.05}
         digits={2}
         hint={t("experiments.caustic.change.distance_hint")}
-        onChange={(v) => onSetup({ ...setup, light: "lamp", distance: Math.min(1000, Math.max(1, v)) })}
+        onChange={(v) =>
+          onSetup({ ...setup, light: "lamp", distance: Math.min(LAMP_FARTHEST, Math.max(LAMP_NEAREST, v)) })
+        }
       />
       <p className="text-sm text-secondary">{t("experiments.caustic.change.chart_hint")}</p>
       <SeriesChart

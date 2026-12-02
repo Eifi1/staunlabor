@@ -6,12 +6,13 @@
  *
  * Why here: the reader drags the light round the cup and changes the rays, and
  * the picture is made anew from up to some thousands of rays each time. There
- * is no route; a change to the optics is made in Python first.
+ * is no route; a change to the optics is made in Python first. Not ported:
+ * the engine's check of a setup; the page keeps the lamp between the rim and
+ * `LAMP_FARTHEST` and offers one reflection or two.
  */
 
 import { radians } from "./python";
 
-export const MAX_REFLECTIONS = 2;
 export const LAMP_NEAREST = 1.0;
 export const LAMP_FARTHEST = 1000.0;
 export const CURVE_POINTS = 2001;
@@ -27,17 +28,6 @@ export interface Caustic {
   from_deg: number;
   distance: number;
   reflections: number;
-}
-
-export function check(setup: Caustic): Caustic {
-  if (setup.light !== "sun" && setup.light !== "lamp") throw new Error("the light is the sun or a lamp");
-  if (!(setup.from_deg >= -360 && setup.from_deg <= 360))
-    throw new Error("the light's direction is an angle from −360° to 360°");
-  if (!(setup.distance >= LAMP_NEAREST && setup.distance <= LAMP_FARTHEST))
-    throw new Error("the lamp stands on the rim or outside it, up to a thousand radii away");
-  if (!Number.isInteger(setup.reflections) || setup.reflections < 1 || setup.reflections > MAX_REFLECTIONS)
-    throw new Error("a ray is followed through one reflection or two");
-  return setup;
 }
 
 export function toward(setup: Caustic): Vec {

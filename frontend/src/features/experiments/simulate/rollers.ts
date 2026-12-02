@@ -7,7 +7,9 @@
  *
  * Why here: the reader pushes the board with a finger, or lets it glide, and
  * both rollers are set down sixty times a second. There is no route; a
- * change to the model is made in Python first.
+ * change to the model is made in Python first. Not ported: the width across
+ * a direction (`width_m`): the page reads it off the pose, as the board's
+ * height over the floor.
  */
 
 import { pyMod } from "./python";
@@ -63,10 +65,6 @@ export function support(r: Roller, theta: number): [number, number] {
   const [m, delta] = key(CORNERS[r.shape], theta);
   if (pyMod(m, 2) === 0) return [bigR * Math.cos(delta), -bigR * Math.sin(delta)];
   return [w - bigR * Math.cos(delta), bigR * Math.sin(delta)];
-}
-
-export function widthM(r: Roller, theta: number): number {
-  return support(r, theta)[0] + support(r, theta + Math.PI)[0];
 }
 
 /** `S(θ) = ∫ρ dθ`: the outline's length from a fixed point on to the normal along θ. */

@@ -24,6 +24,7 @@ import {
   PLATE_MIN_C,
   PUSH_RAD_S,
   REST_RAD,
+  ROOM_C,
   ROOM_PA,
   STEP_S,
   cycle,
@@ -79,12 +80,13 @@ const PISTON_LOW = CHAMBER.top - 12;
 const DISPLACER_LOW = CHAMBER.bottom - 1 - DISPLACER_TALL;
 
 /** A temperature as a colour, the same in light and dark: blue at 0 °C,
- *  grey at the room's 20 °C, red at 95 °C. */
+ *  grey at the room's 20 °C (the engine's `ROOM_C`), red at the slider's
+ *  95 °C. */
 function warmth(c: number): string {
   const [from, to, f] =
-    c <= 20
-      ? [[70, 130, 220], [150, 150, 150], Math.max(0, c) / 20]
-      : [[150, 150, 150], [220, 70, 50], Math.min(1, (c - 20) / 75)];
+    c <= ROOM_C
+      ? [[70, 130, 220], [150, 150, 150], Math.max(0, c) / ROOM_C]
+      : [[150, 150, 150], [220, 70, 50], Math.min(1, (c - ROOM_C) / (PLATE_HIGH_C - ROOM_C))];
   const mix = (k: number) => Math.round(from[k] + (to[k] - from[k]) * f);
   return `rgb(${mix(0)}, ${mix(1)}, ${mix(2)})`;
 }
