@@ -1,22 +1,30 @@
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowUpToLine, Hand } from "lucide-react";
-import { Button, LoadingState, StaticLegend, Switch, seriesLegendEntries, useDebounce } from "@eifi1/ui-kit";
+import {
+  Button,
+  LoadingState,
+  StaticLegend,
+  Switch,
+  seriesLegendEntries,
+  useDebounce,
+  holdTouch,
+  svgPoint,
+  useFrameLoop,
+  RunPauseButton,
+} from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { holdTouch } from "@/shared/ui/grab";
 import { SliderField } from "@/shared/ui/slider-field";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, useTakeCheckRequest } from "./check-setting";
 import { HeldAnswer, useHeld, type Held } from "./held";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   advance,
@@ -38,6 +46,7 @@ import {
 import { TO_DEG, TO_RAD } from "./simulate/python";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Real time, and slow enough that the shaking itself can be seen. */
 const SPEEDS = [1, 0.1, 0.05] as const;
@@ -426,7 +435,7 @@ function KapitzaPlay({
             <Hand className="size-4" aria-hidden />
             {t("experiments.kapitza.play.nudge")}
           </Button>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
         </>
       }
     >

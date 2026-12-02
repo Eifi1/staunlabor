@@ -45,6 +45,7 @@ import { run as runPit } from "./simulate/pit";
 import { HOLE, cameraAt, frameOf, project } from "./chair-views";
 import { useTried } from "./tried";
 import fixtures from "./test-fixtures.json";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 
 const chair = fixtures.chair as unknown as ChairAnalysis;
 const race = fixtures.race as unknown as RaceAnalysis;
@@ -284,11 +285,11 @@ describe("the race", () => {
     renderWithProviders(<RacePage />);
     await screen.findByRole("img", { name: E.race.play.view });
     // The valley swings from the start; the race waits for its lever.
-    expect(screen.getAllByRole("button", { name: E.play.pause })).toHaveLength(1);
-    expect(screen.getAllByRole("button", { name: E.play.run })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: PLAY.pause })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: PLAY.run })).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: E.race.play.start }));
-    expect(screen.getAllByRole("button", { name: E.play.pause })).toHaveLength(2);
-    expect(screen.queryByRole("button", { name: E.play.run })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: PLAY.pause })).toHaveLength(2);
+    expect(screen.queryByRole("button", { name: PLAY.run })).not.toBeInTheDocument();
   });
 
   it("lets four balls go on the valley and the bowl, and names their times", async () => {
@@ -563,7 +564,7 @@ describe("the pendulum wave", () => {
     renderWithProviders(<WavePage />);
     await screen.findByRole("img", { name: E.wave.views.top });
     fireEvent.click(screen.getByRole("button", { name: E.wave.play.jumps["2"] }));
-    expect(screen.getByRole("button", { name: E.play.run })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: PLAY.run })).toBeInTheDocument();
     // The row is at ±15°: the bobs' offsets from the bar take two values only,
     // one for the even swing counts and one for the odd.
     const offsets = new Set(
@@ -604,9 +605,9 @@ describe("the pendulum wave", () => {
     fireEvent.pointerMove(side, { pointerId: 1, clientX: (across - x0) * 1000, clientY: (depth - y0) * 1000 });
     const swing = () => sliderText(E.wave.play.amplitude);
     expect(swing()).toMatch(/^30\b/);
-    expect(screen.getByRole("button", { name: E.play.run })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: PLAY.run })).toBeInTheDocument();
     fireEvent.pointerUp(side, { pointerId: 1 });
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
     expect(swing()).toMatch(/^30\b/);
   });
 });
@@ -1112,9 +1113,9 @@ describe("Newton's cradle", () => {
     fireEvent.pointerMove(view, { pointerId: 1, clientX: 0, clientY: 40 - y0 });
     expect(screen.getByRole("radio", { name: "2" })).toBeChecked();
     expect(sliderText(E.cradle.play.angle)).toMatch(/^60\b/);
-    expect(screen.queryByRole("button", { name: E.play.pause })).toBeNull();
+    expect(screen.queryByRole("button", { name: PLAY.pause })).toBeNull();
     fireEvent.pointerUp(view, { pointerId: 1 });
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
     expect(x0).toBeLessThan(0);
   });
 
@@ -1122,7 +1123,7 @@ describe("Newton's cradle", () => {
     renderWithProviders(<CradlePage />);
     await screen.findByRole("img", { name: E.cradle.view });
     fireEvent.click(screen.getByRole("button", { name: E.cradle.play.let_go }));
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 });
 
@@ -1140,7 +1141,7 @@ describe("the gravity well", () => {
     renderWithProviders(<WellPage />);
     await screen.findByRole("img", { name: E.well.view_top });
     fireEvent.click(screen.getByRole("button", { name: E.well.play.launch }));
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 });
 
@@ -1188,7 +1189,7 @@ describe("the gyroscope wheel", () => {
     renderWithProviders(<GyroscopePage />);
     await screen.findByRole("img", { name: E.gyroscope.view });
     fireEvent.click(screen.getByRole("button", { name: E.gyroscope.play.let_go }));
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 
   it("lets a wheel too slow to circle at its tilt go from rest, and says so, where it once broke the site", async () => {
@@ -1199,7 +1200,7 @@ describe("the gyroscope wheel", () => {
     setSlider(E.gyroscope.play.tilt, "70");
     expect(await screen.findByText(E.gyroscope.play.no_steady)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.gyroscope.play.let_go }));
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
     setSlider(E.gyroscope.play.rpm, "200");
     expect(screen.queryByText(E.gyroscope.play.no_steady)).not.toBeInTheDocument();
   });

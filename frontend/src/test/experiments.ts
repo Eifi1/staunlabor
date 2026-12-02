@@ -4,6 +4,7 @@ import { checkCases } from "@/features/experiments/checks";
 import { EXHIBITS } from "@/features/experiments/exhibits";
 import fixtures from "@/features/experiments/test-fixtures.json";
 import { mockApi } from "./api-mock";
+import { DEFAULT_EQUATION_LABELS } from "@eifi1/ui-kit/math";
 
 /** The exhibits' English words, as the screen shows them. */
 export const E = en.experiments;
@@ -52,4 +53,4 @@ export const setSlider = (name: string, value: string | number) =>
 
 /** Every equation's legend on the page: each `Equation` has one, so the count
  *  says how many equations are drawn. */
-export const legends = () => screen.getAllByLabelText(E.equation.symbols);
+export const legends = () => screen.getAllByLabelText(DEFAULT_EQUATION_LABELS.symbols);

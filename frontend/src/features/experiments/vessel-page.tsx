@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState } from "@eifi1/ui-kit";
+import { Button, LoadingState, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
@@ -8,12 +8,11 @@ import { useChartHue } from "@/shared/state/palette-store";
 import type { DrainingVesselRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   WIDEST_HOLE,
@@ -28,6 +27,7 @@ import {
 } from "./simulate/vessel";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Real time, as at the exhibit, and two quicker: the tube takes a minute. */
 const SPEEDS = [1, 5, 20] as const;
@@ -341,13 +341,13 @@ function VesselPlay({ vessel, preview = false, paused = false }: { vessel: Drain
       hint={t("experiments.vessel.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton
             onClick={() => {
               setPlugs(closed);
               refill();
             }}
-            label={t("experiments.vessel.play.refill")}
+            labels={{ restart: t("experiments.vessel.play.refill") }}
           />
         </>
       }

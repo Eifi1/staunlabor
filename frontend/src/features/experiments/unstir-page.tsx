@@ -1,22 +1,18 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Droplet, RotateCcw, RotateCw } from "lucide-react";
-import { AlertBanner, Button } from "@eifi1/ui-kit";
+import { AlertBanner, Button, holdTouch, svgPoint, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import type { CouetteRequest } from "@/shared/types/experiments";
-import { holdTouch } from "@/shared/ui/grab";
 import { SliderField } from "@/shared/ui/slider-field";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, useTakeCheckRequest } from "./check-setting";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton } from "./play-controls";
+import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   GLYCERINE_PA_S,
@@ -38,6 +34,7 @@ import {
 } from "./simulate/unstir";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** The drawing: the outer glass's radius in the view box's units, its middle. */
 const VIEW = { size: 400, mid: 200, outer: 182 } as const;
@@ -392,7 +389,7 @@ function UnstirPlay({ c, preview = false, paused = false }: { c: Couette } & Pre
     <WidgetCard
       title={t("experiments.unstir.play.title")}
       hint={t("experiments.unstir.play.hint")}
-      actions={<RunPauseButton running={running} onToggle={() => setRunning((r) => !r)} />}
+      actions={<RunPauseButton running={running} onRunningChange={setRunning} />}
     >
       <div className={`${SIDE.grid} ${SIDE.cap.md}`}>
         <div className={`${SIDE.top} flex flex-wrap gap-2`}>

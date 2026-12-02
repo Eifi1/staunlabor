@@ -25,8 +25,8 @@ import { HUE, REFERENCE_GREY } from "./colours";
 import { LessonFrame } from "./lesson-frame";
 import { log10, logAxis, logX } from "@/shared/charts/log-axis";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
-import { Tex } from "@/shared/ui/tex";
 import { useComputed, useCourseDefaults } from "./use-course";
+import { Tex } from "@eifi1/ui-kit/math";
 
 const FALLBACK: TwoMassParameters = {
   motor_inertia: 0.01,

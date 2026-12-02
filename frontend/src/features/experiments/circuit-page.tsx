@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Zap } from "lucide-react";
-import { Button, LoadingState } from "@eifi1/ui-kit";
+import { Button, LoadingState, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
@@ -9,16 +9,16 @@ import { useChartHue } from "@/shared/state/palette-store";
 import type { CircuitRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { energies, figures, rates, state, type Circuit } from "./simulate/circuit";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Real time, and a quarter of it for a quick circuit whose needle would blur. */
 const SPEEDS = [1, 0.25] as const;
@@ -360,8 +360,8 @@ function CircuitPlay({ circuit, preview = false, paused = false }: { circuit: Ci
       actions={
         thrown ? (
           <>
-            <RunPauseButton running={on} onToggle={() => setRunning(!on)} />
-            <RestartButton onClick={recharge} label={t("experiments.circuit.play.recharge")} />
+            <RunPauseButton running={on} onRunningChange={setRunning} />
+            <RestartButton onClick={recharge} labels={{ restart: t("experiments.circuit.play.recharge") }} />
           </>
         ) : (
           <Button

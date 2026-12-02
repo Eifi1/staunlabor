@@ -6,8 +6,8 @@ import { formatSig, powerOfTen, superscript } from "@/shared/lib/format";
 import { CHECK_FORMULAS } from "./check-formulas";
 import { askCheckSetting } from "./check-setting";
 import { checkCases, type CheckCase } from "./checks";
-import { Equation } from "./equation";
 import type { Exhibit } from "./exhibits";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** The section's anchor, which the check status under the title links to. */
 export const CHECKS_ANCHOR = "check-it";

@@ -12,6 +12,7 @@ import { KapitzaPage, KapitzaPreview } from "./kapitza-page";
 import { useTried } from "./tried";
 import fixtures from "./test-fixtures.json";
 import { kapitzaFrequencyHz, leastFrequencyHz, stable, type KapitzaPendulum } from "./simulate/kapitza";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 
 const K = fixtures.defaults.kapitza as KapitzaPendulum;
 
@@ -78,7 +79,7 @@ describe("Kapitza's pendulum", () => {
     fireEvent.pointerDown(hold!, { clientX: 10, clientY: 10, pointerId: 1 });
     fireEvent.pointerMove(view, { clientX: 20, clientY: 20, pointerId: 1 });
     fireEvent.pointerUp(view, { pointerId: 1 });
-    expect(screen.getByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 
   it("draws the averaged potential and the band in the trick", async () => {

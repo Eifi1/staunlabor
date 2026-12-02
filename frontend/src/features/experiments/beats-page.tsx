@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Hammer } from "lucide-react";
-import { Button, LoadingState } from "@eifi1/ui-kit";
+import { Button, LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
@@ -9,16 +9,15 @@ import { useTones } from "@/shared/lib/use-tones";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
-import { useFrameLoop } from "./play";
 import { SoundSwitch } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { figures, frequencyHz, loudness, sound, type Fork, type Rider } from "./simulate/beats";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** The forks' drawing: their stems' feet, the prongs' length and gap, the slow-motion strip under them. */
 const FORKS = { width: 400, height: 250, base: 156, prong: 100, gap: 22, left: 110, right: 290, strip: 204 } as const;

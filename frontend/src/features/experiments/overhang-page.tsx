@@ -1,24 +1,22 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@eifi1/ui-kit";
+import { Button, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import type { OverhangRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
-import { useFrameLoop } from "./play";
 import { MOST_BLOCKS, blocksFor, even, harmonic, holds, layers, overhang } from "./simulate/overhang";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { HeldAnswer, useHeld } from "./held";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** The drawing: a block length in its units, the edge's place, the margins. */
 const VIEW = { width: 300, scale: 80, edge: 130, top: 22, bottom: 18, table: 12 } as const;

@@ -17,9 +17,9 @@
 import type { PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useChartHue } from "@/shared/state/palette-store";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { MAX_PUSH_M } from "./sphere-hand";
 import { VIEW_FRAME } from "./stage";
+import { svgPoint } from "@eifi1/ui-kit";
 
 /** The ball's hue: the palette's hue for what the visitor moves, as the platform's visitor. */
 const BALL_HUE = 3;

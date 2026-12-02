@@ -1,6 +1,7 @@
 /**
- * The controls every twin's play card shares: Run/Pause, Restart, the sound
- * switch and the speed choice, on the shared `experiments.play.*` keys.
+ * The controls every twin's play card shares beside the kit's Run/Pause and
+ * Restart (`RunPauseButton`, `RestartButton`, 0.68, which began here): the
+ * sound switch and the speed choice, on the shared `experiments.play.*` keys.
  *
  * Each exhibit used to write these out with keys of its own, and the copies
  * drifted: the same Pause was "Anhalten" on most pages and "Pause" on two, a
@@ -11,48 +12,7 @@
  */
 
 import { useTranslation } from "react-i18next";
-import { Pause, Play, RotateCcw } from "lucide-react";
-import { Button, Switch, ToggleGroup } from "@eifi1/ui-kit";
-
-/** The header's Run/Pause: one button whose icon and label say what a press
- *  does next. */
-export function RunPauseButton({
-  running,
-  onToggle,
-  disabled = false,
-}: {
-  running: boolean;
-  onToggle: () => void;
-  disabled?: boolean;
-}) {
-  const { t } = useTranslation();
-  return (
-    <Button variant="secondary" size="sm" disabled={disabled} onClick={onToggle}>
-      {running ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-      {running ? t("experiments.play.pause") : t("experiments.play.run")}
-    </Button>
-  );
-}
-
-/** The header's restart: the twin from its start. `label` only where the
- *  restart is something else as well (the harmonograph's, which redraws). */
-export function RestartButton({
-  onClick,
-  label,
-  disabled = false,
-}: {
-  onClick: () => void;
-  label?: string;
-  disabled?: boolean;
-}) {
-  const { t } = useTranslation();
-  return (
-    <Button variant="secondary" size="sm" disabled={disabled} onClick={onClick}>
-      <RotateCcw className="size-4" aria-hidden />
-      {label ?? t("experiments.play.restart")}
-    </Button>
-  );
-}
+import { Switch, ToggleGroup } from "@eifi1/ui-kit";
 
 /** The sound switch: off until the reader turns it on, and greyed out, with
  *  the reason in place of the hint, where the browser cannot make a sound. */

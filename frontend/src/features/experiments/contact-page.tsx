@@ -1,6 +1,14 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, StaticLegend, ToggleGroup, seriesLegendEntries } from "@eifi1/ui-kit";
+import {
+  LoadingState,
+  StaticLegend,
+  ToggleGroup,
+  seriesLegendEntries,
+  useFrameLoop,
+  RestartButton,
+  RunPauseButton,
+} from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
@@ -10,10 +18,9 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   ICE_SPAN_S,
@@ -29,6 +36,7 @@ import {
 } from "./simulate/contact";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 type ContactTable = ContactTableRequest;
 
@@ -516,9 +524,9 @@ function ContactIce({
       hint={t("experiments.contact.ice.hint")}
       actions={
         <>
-          <RunPauseButton running={running} disabled={clock >= ICE_SPAN_S} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} disabled={clock >= ICE_SPAN_S} onRunningChange={setRunning} />
           <RestartButton
-            label={t("experiments.contact.ice.lay")}
+            labels={{ restart: t("experiments.contact.ice.lay") }}
             onClick={() => {
               lay();
               setRunning(true);

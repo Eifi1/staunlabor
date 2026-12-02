@@ -37,8 +37,8 @@ import { LessonFrame } from "./lesson-frame";
 import { logX } from "@/shared/charts/log-axis";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
 import { PolePlane } from "./pole-plane";
-import { Tex, texNumber } from "@/shared/ui/tex";
 import { useComputed } from "./use-course";
+import { Tex, texNumber } from "@eifi1/ui-kit/math";
 
 const LAPLACE: LaplaceRequest = { time_constant_s: 2, gain: 1, step: 3, start: 0 };
 const KINDS: BlockKind[] = ["proportional", "integrator", "first_order", "second_order", "dead_time"];
@@ -99,7 +99,7 @@ function StepsWidget() {
   const [body, setBody] = useState(LAPLACE);
   const run = useComputed("laplace", body, courseApi.laplace);
   const data = run.data;
-  const n = (v: number, d = 2) => texNumber(v, d, locale);
+  const n = (v: number, d = 2) => texNumber(v, { digits: d, locale });
   const rows = data ? data.time_s.map((x, i) => ({ x, value: data.value[i] })) : [];
   return (
     <WidgetCard title={t("course.laplace.steps.title")} hint={t("course.laplace.steps.hint")}>

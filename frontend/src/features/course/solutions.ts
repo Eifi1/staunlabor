@@ -10,7 +10,7 @@
  */
 
 import type { Exercise } from "@/shared/types";
-import { texNumber } from "@/shared/ui/tex";
+import { texNumber } from "@eifi1/ui-kit/math";
 
 type Writer = (n: (key: string, digits?: number) => string, a: (index: number, digits?: number) => string) => string;
 
@@ -40,9 +40,9 @@ export function solutionTex(exercise: Exercise, locale: string): string {
   if (!write) return "";
   const n = (key: string, digits?: number) => {
     const value = exercise.inputs[key];
-    return texNumber(value, digits ?? decimals(value), locale);
+    return texNumber(value, { digits: digits ?? decimals(value), locale });
   };
-  const a = (index: number, digits = 2) => texNumber(exercise.answers[index].value, digits, locale);
+  const a = (index: number, digits = 2) => texNumber(exercise.answers[index].value, { digits, locale });
   return write(n, a);
 }
 

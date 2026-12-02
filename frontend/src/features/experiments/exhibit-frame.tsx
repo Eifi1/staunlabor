@@ -34,6 +34,7 @@ import { useTried } from "./tried";
 import { CHECKS_ANCHOR, CheckSection } from "./check-section";
 import { checkCases } from "./checks";
 import { CheckStatus } from "./check-status";
+import "@/shared/ui/formula-styles";
 
 /** Prose at a reading measure: a paragraph across a wide screen ran to some
  *  250 characters a line, where 60 to 80 read well. Paragraphs only — the

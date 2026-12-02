@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RotateCcw } from "lucide-react";
-import { Button } from "@eifi1/ui-kit";
+import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { logX } from "@/shared/charts/log-axis";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
@@ -11,10 +11,9 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
-import { useFrameLoop, useRunning } from "./play";
+import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
 import {
   FLOOR_STRIPS,
@@ -33,6 +32,7 @@ import {
 } from "./simulate/needle";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** What a press drops: one needle, ten, a hundred, a thousand. */
 const BATCHES = [1, 10, 100, 1000] as const;

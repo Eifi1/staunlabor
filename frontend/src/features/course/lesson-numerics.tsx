@@ -22,8 +22,8 @@ import { HUE, REFERENCE_GREY } from "./colours";
 import { LessonFrame } from "./lesson-frame";
 import { log10, logAxis } from "@/shared/charts/log-axis";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
-import { Tex } from "@/shared/ui/tex";
 import { useComputed } from "./use-course";
+import { Tex } from "@eifi1/ui-kit/math";
 
 const REGIME_TONE: Record<EulerRegime, "success" | "info" | "warning" | "danger"> = {
   monotone: "success",

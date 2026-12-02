@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Play } from "lucide-react";
-import { Button, LoadingState, Switch } from "@eifi1/ui-kit";
+import { Button, LoadingState, Switch, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
@@ -12,9 +12,8 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BUTTON_HUE, CoilTrack, Meter } from "./coil-track";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
-import { Equation } from "./equation";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import {
@@ -32,6 +31,7 @@ import {
 } from "./simulate/coil";
 import { useCoilAnalysis, useExperimentsDefaults } from "./use-experiments";
 import { RESISTANCE_FADE_M_S } from "./simulate/constants";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** The auto mode's rule: perfect timing. Plus from the foot of one ramp to
  *  the middle, minus from the middle to the foot of the other — switched
@@ -286,7 +286,7 @@ function CoilPlay({
       hint={t("experiments.coil.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton onClick={() => restart()} />
         </>
       }

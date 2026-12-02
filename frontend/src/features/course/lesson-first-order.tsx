@@ -24,8 +24,8 @@ import { HUE, REFERENCE_GREY } from "./colours";
 import { LessonFrame } from "./lesson-frame";
 import { log10, logAxis } from "@/shared/charts/log-axis";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
-import { Tex, texNumber } from "@/shared/ui/tex";
 import { useComputed } from "./use-course";
+import { Tex, texNumber } from "@eifi1/ui-kit/math";
 
 const STEP: FirstOrderRequest = { time_constant_s: 4, start: 20, final: 80, at_s: 8 };
 
@@ -132,9 +132,9 @@ function StepWidget() {
     : [];
   const tex = pair
     ? ANALOGY_TEX[analogy](
-        texNumber(pair.storage, analogy === "electrical" ? 6 : 1, locale),
-        texNumber(pair.resistance, 0, locale),
-        texNumber(pair.time_constant_s, 2, locale),
+        texNumber(pair.storage, { digits: analogy === "electrical" ? 6 : 1, locale }),
+        texNumber(pair.resistance, { digits: 0, locale }),
+        texNumber(pair.time_constant_s, { digits: 2, locale }),
       )
     : "";
   return (

@@ -1,23 +1,30 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState, StaticLegend, seriesLegendEntries } from "@eifi1/ui-kit";
+import {
+  Button,
+  LoadingState,
+  StaticLegend,
+  seriesLegendEntries,
+  holdTouch,
+  useFrameLoop,
+  RestartButton,
+  RunPauseButton,
+} from "@eifi1/ui-kit";
 import { Eraser } from "lucide-react";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { logAxis, log10 } from "@/shared/charts/log-axis";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { holdTouch } from "@/shared/ui/grab";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import {
   FLASH_X,
   LAYER,
@@ -46,6 +53,7 @@ import {
 } from "./simulate/reaction";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** How fast the beaker's clock runs: a minute, or four, a second. */
 const SPEEDS = [60, 240] as const;
@@ -257,7 +265,7 @@ function BeakerPlay({
       hint={t("experiments.reaction.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton onClick={restart} />
         </>
       }
@@ -449,7 +457,7 @@ function LayerPlay() {
       hint={t("experiments.reaction.layer.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <Button variant="secondary" size="sm" onClick={fresh}>
             <Eraser className="size-4" aria-hidden />
             {t("experiments.reaction.layer.fresh")}

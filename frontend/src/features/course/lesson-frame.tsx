@@ -24,6 +24,7 @@ import { lessonEntry, neighbours } from "./lessons";
 import { Assumptions } from "./parts";
 import { useCourseProgress } from "./progress";
 import { useCourseDefaults } from "./use-course";
+import "@/shared/ui/formula-styles";
 
 export function LessonFrame({
   lesson,

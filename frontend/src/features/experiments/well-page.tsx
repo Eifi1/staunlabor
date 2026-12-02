@@ -1,19 +1,18 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CircleDot, Send } from "lucide-react";
-import { Button } from "@eifi1/ui-kit";
+import { Button, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import {
   advance,
   begin,
@@ -30,6 +29,7 @@ import {
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { Equation } from "@eifi1/ui-kit/math";
 
 const SPEEDS = [1, 4] as const;
 type Speed = (typeof SPEEDS)[number];
@@ -340,11 +340,7 @@ function WellPlay({
             <CircleDot className="size-4" aria-hidden />
             {t("experiments.well.play.circle")}
           </Button>
-          <RunPauseButton
-            running={running}
-            onToggle={() => setRunning(!running)}
-            disabled={ride.outcome !== "rolling"}
-          />
+          <RunPauseButton running={running} onRunningChange={setRunning} disabled={ride.outcome !== "rolling"} />
         </>
       }
     >

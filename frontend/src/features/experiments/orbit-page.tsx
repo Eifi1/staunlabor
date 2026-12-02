@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState, StaticLegend, seriesLegendEntries } from "@eifi1/ui-kit";
+import { Button, LoadingState, StaticLegend, seriesLegendEntries, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { Eraser, Flame } from "lucide-react";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
@@ -8,14 +8,13 @@ import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import {
   advance,
   begin,
@@ -37,6 +36,7 @@ import {
 } from "./simulate/orbit";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Seconds of flight a second on the screen: a low orbit in 9 s at the middle
  *  one, a wide ellipse in some seconds at the fastest. */
@@ -398,7 +398,7 @@ function OrbitPlay({
           </Button>
           <RunPauseButton
             running={running}
-            onToggle={() => setRunning(!running)}
+            onRunningChange={setRunning}
             disabled={!frame.fired || flight.outcome !== "flying"}
           />
         </>

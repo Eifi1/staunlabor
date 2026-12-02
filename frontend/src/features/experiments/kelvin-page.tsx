@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState } from "@eifi1/ui-kit";
+import { LoadingState, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
@@ -10,11 +10,10 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   REMAINDER_V,
@@ -31,6 +30,7 @@ import {
 } from "./simulate/kelvin";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Real time, and a quarter of it to follow the drops. */
 const SPEEDS = [1, 0.25] as const;
@@ -452,8 +452,8 @@ function KelvinPlay({
       hint={t("experiments.kelvin.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
-          <RestartButton onClick={restart} label={t("experiments.kelvin.play.restart")} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
+          <RestartButton onClick={restart} labels={{ restart: t("experiments.kelvin.play.restart") }} />
         </>
       }
     >

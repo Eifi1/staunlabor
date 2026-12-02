@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Play } from "lucide-react";
-import { Button, LoadingState, ToggleGroup } from "@eifi1/ui-kit";
+import { Button, LoadingState, ToggleGroup, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
@@ -9,7 +9,6 @@ import { useChartHue } from "@/shared/state/palette-store";
 import type { Orbit, SphereFigures, SphereRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { angleOf, handStep, startState, type SphereParameters, type SphereState } from "./simulate/sphere";
@@ -26,12 +25,12 @@ import {
 import { SideView, TopView } from "./sphere-views";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton } from "./play-controls";
+import { useRunning } from "./play";
 import { SIDE, STAGE } from "./stage";
 import { useExperimentsDefaults, useSphereFigures } from "./use-experiments";
 import { RESISTANCE_FADE_M_S } from "./simulate/constants";
 import { STEP_S } from "./simulate/numerics";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Who pushes the sphere: the reader's finger, a steady circle at a chosen
  *  tempo, or the auto mode with perfect timing. */
@@ -247,7 +246,7 @@ function SpherePlay({
       hint={t(`experiments.sphere.play.hint_${mode}`)}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton onClick={restart} />
         </>
       }

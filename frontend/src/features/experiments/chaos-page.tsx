@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { Button, LoadingState, ToggleGroup, useDebounce } from "@eifi1/ui-kit";
+import { Button, LoadingState, ToggleGroup, useDebounce, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { logAxis } from "@/shared/charts/log-axis";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
@@ -9,12 +9,11 @@ import { formatNumber, formatPowerOfTen } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   lyapunov,
@@ -30,6 +29,7 @@ import {
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { rk4 } from "./simulate/numerics";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Where the arms start, in degrees from hanging straight down. */
 interface Start {
@@ -282,7 +282,7 @@ function ChaosPlay({
             <Hand className="size-4" aria-hidden />
             {t("experiments.chaos.play.let_go")}
           </Button>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
         </>
       }
     >

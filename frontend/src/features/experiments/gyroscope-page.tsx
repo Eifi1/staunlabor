@@ -1,18 +1,17 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { Button, ToggleGroup } from "@eifi1/ui-kit";
+import { Button, ToggleGroup, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   HANGING_DEG,
@@ -30,6 +29,7 @@ import {
 } from "./simulate/gyroscope";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 const SPEEDS = [1, 0.25] as const;
 type Speed = (typeof SPEEDS)[number];
@@ -314,7 +314,7 @@ function GyroscopePlay({
             <Hand className="size-4" aria-hidden />
             {t("experiments.gyroscope.play.let_go")}
           </Button>
-          <RunPauseButton running={running} disabled={frame.dropped !== null} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} disabled={frame.dropped !== null} onRunningChange={setRunning} />
         </>
       }
     >

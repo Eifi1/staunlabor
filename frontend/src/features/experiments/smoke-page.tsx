@@ -1,16 +1,26 @@
 import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { AlertBanner, Button, Chip, LoadingState, StaticLegend, Switch, seriesLegendEntries } from "@eifi1/ui-kit";
+import {
+  AlertBanner,
+  Button,
+  Chip,
+  LoadingState,
+  StaticLegend,
+  Switch,
+  seriesLegendEntries,
+  svgPoint,
+  useFrameLoop,
+  RestartButton,
+  RunPauseButton,
+} from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { svgPoint } from "@/shared/ui/svg-point";
 import type { SmokeExhibitRequest, SmokeFigures } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting } from "./check-setting";
@@ -18,10 +28,10 @@ import { CORE_SHARE, SAMPLES_PER_S, flight, type Flight, type Ring } from "./sim
 import { dragDepth, release, restingDrum, startPress, stepDrum, type Drum, type Made } from "./smoke-press";
 import { SmokeView, type Puff } from "./smoke-view";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton } from "./play-controls";
+import { useRunning } from "./play";
 import { STAGE } from "./stage";
 import { useExperimentsDefaults, useSmokeFigures } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** How long a ring's flight is drawn, seconds, and how many particles carry its smoke. */
 const FLIGHT_S = 6;
@@ -217,7 +227,7 @@ function SmokePlay({
       hint={t(auto ? "experiments.smoke.play.hint_auto" : "experiments.smoke.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton
             onClick={() => {
               sim.current.flying = null;

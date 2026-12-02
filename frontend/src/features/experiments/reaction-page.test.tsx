@@ -24,6 +24,7 @@ import {
   tauS,
   type Reaction,
 } from "./simulate/reaction";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 
 const R = fixtures.defaults.reaction as Reaction;
 
@@ -79,10 +80,10 @@ describe("the pulsing reaction", () => {
     renderWithProviders(<ReactionPage />);
     const dish = await screen.findByRole("img", { name: E.reaction.layer.view });
     // The beaker runs as the page opens; the layer waits for its first tap.
-    const paused = screen.getAllByRole("button", { name: E.play.pause }).length;
+    const paused = screen.getAllByRole("button", { name: PLAY.pause }).length;
     fireEvent.pointerDown(dish, { clientX: 10, clientY: 10, pointerId: 1 });
     fireEvent.pointerUp(dish, { clientX: 10, clientY: 10, pointerId: 1 });
-    await waitFor(() => expect(screen.getAllByRole("button", { name: E.play.pause })).toHaveLength(paused + 1));
+    await waitFor(() => expect(screen.getAllByRole("button", { name: PLAY.pause })).toHaveLength(paused + 1));
   });
 });
 
