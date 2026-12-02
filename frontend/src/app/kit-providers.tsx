@@ -12,9 +12,8 @@
  */
 
 import type { ReactNode } from "react";
-import { ConfirmProvider, UiKitProvider, type UiKitProviderProps } from "@eifi1/ui-kit";
+import { ConfirmProvider, UiKitProvider, type UiKitProviderProps, routerLink } from "@eifi1/ui-kit";
 import { STORAGE } from "@/shared/lib/storage-keys";
-import { routerLink } from "./router-link";
 
 export function KitProviders({
   children,

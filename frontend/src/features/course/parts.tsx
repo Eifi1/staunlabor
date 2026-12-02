@@ -9,8 +9,7 @@
  */
 
 import { useTranslation } from "react-i18next";
-import { AlertBanner, Disclosure } from "@eifi1/ui-kit";
-import { apiErrorMessage } from "@/shared/api/client";
+import { AlertBanner, Disclosure, useDescribeApiFailure } from "@eifi1/ui-kit";
 
 export { Figures, Param, WidgetBody, WidgetCard } from "@/shared/ui/widget";
 
@@ -29,9 +28,11 @@ export function Assumptions({ items }: { items: string[] }) {
   );
 }
 
-/** A request that failed, in the server's words; nothing while it is fine. */
+/** A request that failed, in the kit's words for why (offline, the budget, the
+ *  server's own sentence); nothing while it is fine. */
 export function Failed({ error }: { error: unknown }) {
   const { t } = useTranslation();
+  const describe = useDescribeApiFailure();
   if (error == null) return null;
-  return <AlertBanner tone="danger">{apiErrorMessage(error, t("course.failed"))}</AlertBanner>;
+  return <AlertBanner tone="danger">{describe(error, t("course.failed"))}</AlertBanner>;
 }
