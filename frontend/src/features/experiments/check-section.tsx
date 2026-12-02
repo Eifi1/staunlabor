@@ -2,7 +2,8 @@ import { useTranslation } from "react-i18next";
 import { BookOpen, ClipboardCheck, SlidersHorizontal } from "lucide-react";
 import { Button, Card, CardHeader, CardTitle, Chip, PAGE_CONTENTS_BAR_TARGET, TextLink } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/use-locale";
-import { formatSig, powerOfTen, superscript } from "@/shared/lib/format";
+import { superscriptNumber } from "@eifi1/ui-kit";
+import { formatSig } from "@/shared/lib/format";
 import { CHECK_FORMULAS } from "./check-formulas";
 import { askCheckSetting } from "./check-setting";
 import { checkCases, type CheckCase } from "./checks";
@@ -16,8 +17,8 @@ export const CHECKS_ANCHOR = "check-it";
  *  would print a row of zeros. The checks' own look, spaced and with two
  *  significant digits, where the readouts' `formatPowerOfTen` writes `6.2·10⁻¹⁷`. */
 function scientific(value: number, locale: string): string {
-  const { mantissa, exponent } = powerOfTen(value);
-  return `${formatSig(mantissa, locale, 2)} · 10${superscript(exponent)}`;
+  const exponent = Math.floor(Math.log10(Math.abs(value)));
+  return `${formatSig(value / 10 ** exponent, locale, 2)} · 10${superscriptNumber(exponent)}`;
 }
 
 /** Seven significant digits: enough to see where the two values part. The

@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import { AlertBanner, Button, LoadingState, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
-import { formatNumber, formatPowerOfTen } from "@/shared/lib/format";
+import { formatNumber } from "@/shared/lib/format";
+import { formatPowerOfTen } from "@eifi1/ui-kit";
 import { useChartHue } from "@/shared/state/palette-store";
 import type { WaveFigures, WaveRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -497,7 +498,7 @@ function WaveComputed({ wave }: { wave: WaveRequest | null }) {
           { tex: "t", meaning: c("t"), unit: "s" },
         ]}
       />
-      {apart !== null && <p>{t("experiments.wave.computed.check", { apart: formatPowerOfTen(apart, locale) })}</p>}
+      {apart !== null && <p>{t("experiments.wave.computed.check", { apart: formatPowerOfTen(apart, { locale }) })}</p>}
     </>
   );
 }

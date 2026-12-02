@@ -20,7 +20,7 @@ import { PLOT_ROWS, SeriesChart } from "@/shared/charts/series-chart";
 import type { EulerRegime, OscillatorMethod, SensorMethods } from "@/shared/types";
 import { HUE, REFERENCE_GREY } from "./colours";
 import { LessonFrame } from "./lesson-frame";
-import { log10, logAxis } from "@/shared/charts/log-axis";
+import { log10Value, logAxis } from "@eifi1/ui-kit/chart";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
 import { useComputed } from "./use-course";
 import { Tex } from "@eifi1/ui-kit/math";
@@ -268,7 +268,7 @@ function OscillatorWidget() {
   // Each method on its own time grid: rows in path order, one method at a time.
   const angleRows = data ? data.runs.flatMap((r) => r.time_s.map((x, i) => ({ x, [r.method]: r.angle_deg[i] }))) : [];
   const ampRows = data
-    ? data.runs.flatMap((r) => r.time_s.map((x, i) => ({ x, [r.method]: log10(r.amplitude_deg[i]) })))
+    ? data.runs.flatMap((r) => r.time_s.map((x, i) => ({ x, [r.method]: log10Value(r.amplitude_deg[i]) })))
     : [];
   const series = METHODS.map((m) => ({
     key: m,
@@ -322,7 +322,7 @@ function OscillatorWidget() {
             <SeriesChart
               rows={ampRows}
               series={series}
-              axes={[logAxis("y", `${t("course.numerics.oscillator.amplitude")} (°)`, locale)]}
+              axes={[logAxis({ id: "y", title: `${t("course.numerics.oscillator.amplitude")} (°)`, locale: locale })]}
               x={{ key: "x", title: `${t("course.axis.time")} (s)`, format: (v) => formatNumber(v, 1, locale) }}
               height="min(16rem, 45dvh)"
               valueFormat={(v) => `${formatNumber(10 ** v, 4, locale)}°`}

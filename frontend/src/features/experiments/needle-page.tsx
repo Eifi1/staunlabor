@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RotateCcw } from "lucide-react";
 import { Button, useFrameLoop } from "@eifi1/ui-kit";
-import { logX } from "@/shared/charts/log-axis";
+import { logX } from "@eifi1/ui-kit/chart";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
@@ -421,7 +421,7 @@ function NeedlePlay({
             : []),
         ]}
         axes={[{ id: "y", title: t("experiments.needle.chart.value"), format: (v) => formatNumber(v, 2, locale) }]}
-        x={logX(t("experiments.needle.chart.needles"), locale, 0)}
+        x={logX({ key: "x", title: t("experiments.needle.chart.needles"), locale: locale })}
       />
     </WidgetCard>
   );

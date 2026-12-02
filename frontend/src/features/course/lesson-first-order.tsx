@@ -22,7 +22,7 @@ import { PLOT_ROWS, SeriesChart } from "@/shared/charts/series-chart";
 import type { AnalogyKind, FirstOrderRequest } from "@/shared/types";
 import { HUE, REFERENCE_GREY } from "./colours";
 import { LessonFrame } from "./lesson-frame";
-import { log10, logAxis } from "@/shared/charts/log-axis";
+import { log10Value, logAxis } from "@eifi1/ui-kit/chart";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
 import { useComputed } from "./use-course";
 import { Tex, texNumber } from "@eifi1/ui-kit/math";
@@ -115,7 +115,7 @@ function StepWidget() {
         ...step.time_s.map((x, i) => ({
           x,
           value: step.value[i],
-          remaining: log10(step.remaining[i]),
+          remaining: log10Value(step.remaining[i]),
           tangent: tangentAt(x),
         })),
         { x: step.tangent_end_s, tangent: body.final },
@@ -124,7 +124,7 @@ function StepWidget() {
   const markers = step
     ? step.marks.map((mark) => ({
         x: mark.time_s,
-        y: log ? (log10(Math.abs(mark.value - body.final)) ?? 0) : mark.value,
+        y: log ? (log10Value(Math.abs(mark.value - body.final)) ?? 0) : mark.value,
         axis: "y",
         label: `${mark.multiple}τ · ${formatNumber(mark.fraction * 100, 1, locale)} %`,
         tone: "brand" as const,
@@ -230,7 +230,11 @@ function StepWidget() {
               }
               axes={[
                 log
-                  ? logAxis("y", `|${quantity} − ${t("course.first_order.final_short")}| (${unit})`, locale)
+                  ? logAxis({
+                      id: "y",
+                      title: `|${quantity} − ${t("course.first_order.final_short")}| (${unit})`,
+                      locale: locale,
+                    })
                   : { id: "y", title: `${quantity} (${unit})`, format: (v) => formatNumber(v, 0, locale) },
               ]}
               x={{ key: "x", title: `${t("course.axis.time")} (s)`, format: (v) => formatNumber(v, 0, locale) }}

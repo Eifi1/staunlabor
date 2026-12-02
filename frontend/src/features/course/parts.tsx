@@ -1,7 +1,7 @@
 /**
  * The pieces every lesson is built from: a widget's card, its figures, its
  * sliders, the list of what a model leaves out. The logarithmic axes the kit's
- * charts do not have are `shared/charts/log-axis.ts`, which an exhibit uses too.
+ * charts do not have are the kit's log axes (`@eifi1/ui-kit/chart`), which an exhibit uses too.
  *
  * One file rather than one per piece because each is a few lines and they are
  * always used together; anything with behaviour of its own (the exercise, the

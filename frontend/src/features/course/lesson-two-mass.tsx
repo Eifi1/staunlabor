@@ -23,7 +23,7 @@ import type { Differentiator, TwoMassParameters } from "@/shared/types";
 import { ChainAnimation } from "./chain-animation";
 import { HUE, REFERENCE_GREY } from "./colours";
 import { LessonFrame } from "./lesson-frame";
-import { log10, logAxis, logX } from "@/shared/charts/log-axis";
+import { log10Value, logAxis, logX } from "@eifi1/ui-kit/chart";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
 import { useComputed, useCourseDefaults } from "./use-course";
 import { Tex } from "@eifi1/ui-kit/math";
@@ -89,8 +89,8 @@ function RigWidget({ reference }: { reference: TwoMassParameters }) {
   const rows = data
     ? data.frequency_hz.map((f, i) => ({
         x: Math.log10(f),
-        shaft: log10(data.shaft_magnitude[i]),
-        bar: log10(data.bar_magnitude[i]),
+        shaft: log10Value(data.shaft_magnitude[i]),
+        bar: log10Value(data.bar_magnitude[i]),
       }))
     : [];
   const pt = data?.point;
@@ -243,8 +243,8 @@ function RigWidget({ reference }: { reference: TwoMassParameters }) {
                 { key: "shaft", label: t("course.two_mass.shaft_reads"), color: hex[HUE.measuring] },
                 { key: "bar", label: t("course.two_mass.object_carries"), color: hex[HUE.object] },
               ]}
-              axes={[logAxis("y", `${t("course.two_mass.per_motor_torque")} (–)`, locale)]}
-              x={logX(`${t("course.axis.frequency")} (Hz)`, locale)}
+              axes={[logAxis({ id: "y", title: `${t("course.two_mass.per_motor_torque")} (–)`, locale: locale })]}
+              x={logX({ key: "x", title: `${t("course.axis.frequency")} (Hz)`, locale: locale })}
               references={[
                 { axis: "x", value: Math.log10(excitation), label: "f", tone: "info" },
                 { axis: "x", value: Math.log10(data.absorber_hz), label: "f_a", tone: "muted", dash: 1 },

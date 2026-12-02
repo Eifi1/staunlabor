@@ -1,26 +1,22 @@
 /**
- * A slider with its number beside it: drag for the shape, type for the value.
+ * A slider with its number beside it: the kit's `SliderField` (0.67, which
+ * took it from here), on this site's three conventions:
  *
- * `@eifi1/ui-kit`'s `Slider` (since 0.5.0) brings the drawn track, the 24 px
- * pointer target inside a 6 px-looking bar, the logarithmic scale with its zero
- * stop, `aria-valuetext` that says the value rather than a log position, and
- * `select-none` on the label line, so a drag that strays onto the label does
- * not select its text.
+ * - `log` for a track from `min` to `max` on a logarithmic scale;
+ * - no zero stop on such a track unless asked (see `zeroStop`);
+ * - the hint as the kit's `FieldHint`, the "?" beside the label;
+ * - the spoken value with all its digits ("2.0 mm", where the kit trims to
+ *   "2 mm"), as the page's figures write it.
  *
- * What is left is this site's pairing, and it is the reason the wrapper stays:
- * the number is the truth and the slider a view of it. The readout is a
- * `NumberField`, so typing a value outside the slider's range keeps the value
- * and pins the thumb at the end — a range is a suggestion about where the
- * interesting values are, and a coil of five thousand turns is still a coil — and its
- * commit-on-blur means typing "12.5" simulates once rather than for "1", "12"
- * and "12." on the way. The spoken value goes through the site's formatter, so
- * a screen reader hears it with the unit and in the page's language.
+ * The kit's field keeps what this one was for: the number is the truth and the
+ * slider a view of it (a value typed outside the range is kept and the thumb
+ * pins at the end), it commits on blur or Enter, so typing "12.5" simulates
+ * once, and a screen reader hears the value with its unit in the page's language.
  */
 
-import { FieldHint, Slider, type SliderMark } from "@eifi1/ui-kit";
+import { FieldHint, SliderField as KitSliderField, type SliderMark } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber, formatQuantity } from "@/shared/lib/format";
-import { NumberField } from "./number-field";
 
 export function SliderField({
   label,
@@ -67,20 +63,11 @@ export function SliderField({
 }) {
   const locale = useLocale();
   return (
-    <Slider
+    <KitSliderField
       label={label}
+      unit={unit || undefined}
+      digits={digits}
       hint={hint ? <FieldHint label={hint} /> : undefined}
-      readout={
-        <NumberField
-          label=""
-          unit={unit}
-          value={value}
-          digits={digits}
-          disabled={disabled}
-          className="w-32"
-          onCommit={onChange}
-        />
-      }
       value={value}
       min={min}
       max={max}

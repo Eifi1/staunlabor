@@ -12,7 +12,7 @@ import {
 } from "@eifi1/ui-kit";
 import { Eraser } from "lucide-react";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { logAxis, log10 } from "@/shared/charts/log-axis";
+import { logAxis, log10Value } from "@eifi1/ui-kit/chart";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
@@ -366,7 +366,7 @@ function BeakerChart({ r, minutes }: { r: Reaction; minutes: number }) {
   return useMemo(() => {
     const beaker = shownRun(later);
     const rows = beaker.t_tau.flatMap((tau, i) =>
-      i % 2 === 0 ? [{ t: tau * toMin, x: log10(beaker.x[i]), z: log10(beaker.z[i]) }] : [],
+      i % 2 === 0 ? [{ t: tau * toMin, x: log10Value(beaker.x[i]), z: log10Value(beaker.z[i]) }] : [],
     );
     const series = [
       { key: "x", label: t("experiments.reaction.chart.x"), color: hue(HUE.x) },
@@ -377,7 +377,7 @@ function BeakerChart({ r, minutes }: { r: Reaction; minutes: number }) {
         <SeriesChart
           rows={rows}
           series={series}
-          axes={[logAxis("y", t("experiments.reaction.chart.amount"), locale)]}
+          axes={[logAxis({ id: "y", title: t("experiments.reaction.chart.amount"), locale: locale })]}
           x={{
             key: "t",
             title: `${t("experiments.reaction.chart.time")} (min)`,

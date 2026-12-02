@@ -34,7 +34,7 @@ import { NumberField } from "@/shared/ui/number-field";
 import type { Block, BlockKind, FilterMode, FilterRequest, LaplaceRequest } from "@/shared/types";
 import { HUE, REFERENCE_GREY } from "./colours";
 import { LessonFrame } from "./lesson-frame";
-import { logX } from "@/shared/charts/log-axis";
+import { logX } from "@eifi1/ui-kit/chart";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
 import { PolePlane } from "./pole-plane";
 import { useComputed } from "./use-course";
@@ -384,7 +384,11 @@ function ChainWidget() {
                     },
                   ]}
                   // The stack says its abscissa once, on the lower chart.
-                  x={{ ...logX(`${t("course.axis.frequency")} (Hz)`, locale), title: undefined, ticks: false }}
+                  x={{
+                    ...logX({ key: "x", title: `${t("course.axis.frequency")} (Hz)`, locale }),
+                    title: undefined,
+                    ticks: false,
+                  }}
                   references={[{ axis: "x", value: Math.log10(cursor), label: "f", tone: "info" }]}
                   height="min(16rem, 45dvh)"
                   valueFormat={(v) => `${formatNumber(v, 2, locale)} dB`}
@@ -404,7 +408,7 @@ function ChainWidget() {
                   axes={[
                     { id: "y", title: `${t("course.figure.phase")} (°)`, format: (v) => formatNumber(v, 0, locale) },
                   ]}
-                  x={logX(`${t("course.axis.frequency")} (Hz)`, locale)}
+                  x={logX({ key: "x", title: `${t("course.axis.frequency")} (Hz)`, locale: locale })}
                   references={[{ axis: "x", value: Math.log10(cursor), label: "f", tone: "info" }]}
                   height="min(14rem, 40dvh)"
                   valueFormat={(v) => `${formatNumber(v, 1, locale)}°`}
