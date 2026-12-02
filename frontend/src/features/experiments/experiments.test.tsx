@@ -475,15 +475,11 @@ describe("the check of the calculations", () => {
   });
 
   it("gives the day an admin checked the exhibit, and no warning", async () => {
-    mockApi(
-      api,
-      {
-        "GET /experiments/checks": { ...UNCHECKED, checked: [{ exhibit: "sphere", checked_on: "2026-11-20" }] },
-        "GET /experiments/defaults": fixtures.defaults,
-        "POST /experiments/sphere": fixtures.sphere,
-      },
-      { spyOn: vi.spyOn },
-    );
+    mockApi(api, {
+      "GET /experiments/checks": { ...UNCHECKED, checked: [{ exhibit: "sphere", checked_on: "2026-11-20" }] },
+      "GET /experiments/defaults": fixtures.defaults,
+      "POST /experiments/sphere": fixtures.sphere,
+    });
     renderWithProviders(<SpherePage />);
     // The day as the reader's language writes it (English here: "20 November 2026").
     const said = E.checks.status.checked.replace("{{date}}", "");
@@ -938,16 +934,12 @@ describe("while the server does not answer", () => {
     ["chair", ChairPage, "GET /experiments/chair"],
     ["Chladni plate", ChladniPage, "GET /experiments/chladni"],
   ])("the %s page says so in place of its twin", async (_, Page, route) => {
-    mockApi(
-      api,
-      {
-        "GET /experiments/defaults": fixtures.defaults,
-        "GET /experiments/chair": chair,
-        "GET /experiments/chladni": fixtures.chladni,
-        [route]: new Error("unreachable"),
-      },
-      { spyOn: vi.spyOn },
-    );
+    mockApi(api, {
+      "GET /experiments/defaults": fixtures.defaults,
+      "GET /experiments/chair": chair,
+      "GET /experiments/chladni": fixtures.chladni,
+      [route]: new Error("unreachable"),
+    });
     renderWithProviders(<Page />);
     expect(await screen.findByText(E.failed)).toBeInTheDocument();
   });

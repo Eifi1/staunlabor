@@ -67,8 +67,8 @@ describe("a catalogue for the translation review", () => {
     const [de, fr] = await Promise.all([loadBundle("de-CH"), loadBundle("fr")]);
     expect((de.account as Record<string, unknown>).admin).toBe("Verwaltung");
     expect((fr.account as Record<string, unknown>).admin).toBe("Administration");
-    // A language the site does not offer reads as the fallback's (the kit's
-    // `loadBundle` resolves the code first); the review only asks for the seven.
-    expect(await loadBundle("pt")).toEqual(de);
+    // A language the site does not offer is refused (ui-kit 0.68.1), rather
+    // than read as another; the review only asks for the seven.
+    await expect(loadBundle("pt")).rejects.toThrow(/"pt"/);
   });
 });

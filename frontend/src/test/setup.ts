@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { afterEach, vi } from "vitest";
 import { cleanup, configure } from "@testing-library/react";
 import { settled } from "@eifi1/ui-kit/testing/react";
-import { stubJsdomGaps, watchActWarnings } from "@eifi1/ui-kit/testing";
+import { configureMockApi, stubJsdomGaps, watchActWarnings } from "@eifi1/ui-kit/testing";
 
 /**
  * The end of every test, in this order: what is still on its way lands inside
@@ -80,3 +80,7 @@ configure({ asyncUtilTimeout: 10_000 });
 // recharts, `scrollIntoView`, a canvas context that is quietly null, object
 // URLs as a counter: the kit's `stubJsdomGaps` (0.67), which took them from here.
 stubJsdomGaps();
+
+// Every `mockApi` spies through vitest, so `restoreMocks` and a file's
+// `vi.restoreAllMocks()` put the client back with the other mocks (ui-kit 0.68.1).
+configureMockApi({ spyOn: vi.spyOn });

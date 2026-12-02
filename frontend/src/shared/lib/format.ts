@@ -17,13 +17,6 @@ export function formatNumber(value: number, digits: number, locale: string): str
   return kitFormatNumber(value, { digits, locale });
 }
 
-/** A value with its unit, "3.400 N" — the kit's `unit`, which joins them with a
- *  narrow no-break space so a unit never wraps onto a line of its own, and
- *  leaves the unit off a value it could not format. */
-export function formatQuantity(value: number, digits: number, unit: string, locale: string): string {
-  return kitFormatNumber(value, { digits, unit, locale });
-}
-
 /** A number as a reader would write it: up to four significant digits, the
  *  reader's separators, no trailing zeros — and a negative's minus the one the
  *  rest of the site prints (U+2212, ui-kit 0.49), which a bare `Intl` writes as a

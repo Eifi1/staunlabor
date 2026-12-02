@@ -4,19 +4,16 @@
  *
  * - `log` for a track from `min` to `max` on a logarithmic scale;
  * - no zero stop on such a track unless asked (see `zeroStop`);
- * - the hint as the kit's `FieldHint`, the "?" beside the label;
- * - the spoken value with all its digits ("2.0 mm", where the kit trims to
- *   "2 mm"), as the page's figures write it.
+ * - the hint as the kit's `FieldHint`, the "?" beside the label.
  *
  * The kit's field keeps what this one was for: the number is the truth and the
  * slider a view of it (a value typed outside the range is kept and the thumb
  * pins at the end), it commits on blur or Enter, so typing "12.5" simulates
- * once, and a screen reader hears the value with its unit in the page's language.
+ * once, and a screen reader hears the value with its unit in the page's language
+ * and with all its digits ("2.0 mm", since 0.68.1).
  */
 
 import { FieldHint, SliderField as KitSliderField, type SliderMark } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/index";
-import { formatNumber, formatQuantity } from "@/shared/lib/format";
 
 export function SliderField({
   label,
@@ -61,7 +58,6 @@ export function SliderField({
   marks?: ReadonlyArray<number | SliderMark>;
   onChange: (next: number) => void;
 }) {
-  const locale = useLocale();
   return (
     <KitSliderField
       label={label}
@@ -76,7 +72,6 @@ export function SliderField({
       zeroStop={zeroStop}
       disabled={disabled}
       marks={marks}
-      formatValue={(v) => (unit ? formatQuantity(v, digits, unit, locale) : formatNumber(v, digits, locale))}
       onChange={onChange}
       className="space-y-1"
     />

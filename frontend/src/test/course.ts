@@ -32,7 +32,7 @@ const COURSE_ROUTES = {
 /** A course test's start: the engine mocked, and a reader who has done
  *  nothing yet (no progress stored, none in the store). */
 export function mockCourse() {
-  mockApi(api, COURSE_ROUTES, { spyOn: vi.spyOn });
+  mockApi(api, COURSE_ROUTES);
   localStorage.removeItem(STORAGE.courseProgress);
   useCourseProgress.getState().forget();
 }

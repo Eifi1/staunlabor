@@ -1,4 +1,3 @@
-import { vi } from "vitest";
 import { fireEvent, screen } from "@testing-library/react";
 import en from "@/shared/i18n/locales/en.json";
 import { checkCases } from "@/features/experiments/checks";
@@ -26,24 +25,20 @@ export const UNCHECKED = {
  *  defaults, written by `scripts/write-test-fixtures.py`), at the routes the
  *  backend serves them on; nothing checked yet. */
 export function mockExperiments() {
-  mockApi(
-    api,
-    {
-      "GET /experiments/checks": UNCHECKED,
-      "GET /experiments/chair": fixtures.chair,
-      "GET /experiments/chladni": fixtures.chladni,
-      "GET /experiments/defaults": fixtures.defaults,
-      "POST /experiments/coil": fixtures.coil,
-      "POST /experiments/sphere": fixtures.sphere,
-      "POST /experiments/platform": fixtures.platform,
-      "POST /experiments/race": fixtures.race,
-      "POST /experiments/elephant": fixtures.elephant,
-      "POST /experiments/smoke": fixtures.smoke,
-      "POST /experiments/cannon": fixtures.cannon,
-      "POST /experiments/wave": fixtures.wave,
-    },
-    { spyOn: vi.spyOn },
-  );
+  mockApi(api, {
+    "GET /experiments/checks": UNCHECKED,
+    "GET /experiments/chair": fixtures.chair,
+    "GET /experiments/chladni": fixtures.chladni,
+    "GET /experiments/defaults": fixtures.defaults,
+    "POST /experiments/coil": fixtures.coil,
+    "POST /experiments/sphere": fixtures.sphere,
+    "POST /experiments/platform": fixtures.platform,
+    "POST /experiments/race": fixtures.race,
+    "POST /experiments/elephant": fixtures.elephant,
+    "POST /experiments/smoke": fixtures.smoke,
+    "POST /experiments/cannon": fixtures.cannon,
+    "POST /experiments/wave": fixtures.wave,
+  });
 }
 
 /** Asks a play card for the answer it holds back until the exhibit is tried

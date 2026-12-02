@@ -2,7 +2,7 @@ import i18n from "i18next";
 import { createI18nextBootstrap, type I18nextStartOptions } from "@eifi1/ui-kit/i18next";
 import { uiKitLabelsDeCh } from "@eifi1/ui-kit/i18n/de-CH";
 import deCH from "./locales/de-CH.json";
-import { FALLBACK_LOCALE, languages, tagOf } from "./languages";
+import { languages } from "./languages";
 
 /**
  * The site's words: one catalogue per language, Swiss German compiled in (the
@@ -29,7 +29,7 @@ const bootstrap = createI18nextBootstrap({
   languages,
   bundled: deCH,
   load: (code) => FETCHED[`./locales/${code}.json`]?.().then((module) => module.default),
-  kitLabels: uiKitLabelsDeCh(tagOf(FALLBACK_LOCALE)),
+  kitLabels: uiKitLabelsDeCh(),
   init: { interpolation: { escapeValue: false } },
 });
 

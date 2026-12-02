@@ -433,14 +433,10 @@ describe("the elephant", () => {
   });
 
   it("says a ball the air cannot lift does not float, and from what air speed it would", async () => {
-    mockApi(
-      api,
-      {
-        "GET /experiments/defaults": fixtures.defaults,
-        "POST /experiments/elephant": { ...elephant, float_height_m: null, tilt_limit_deg: null, lift_off_m_s: 16.4 },
-      },
-      { spyOn: vi.spyOn },
-    );
+    mockApi(api, {
+      "GET /experiments/defaults": fixtures.defaults,
+      "POST /experiments/elephant": { ...elephant, float_height_m: null, tilt_limit_deg: null, lift_off_m_s: 16.4 },
+    });
     renderWithProviders(<ElephantPage />);
     expect(await screen.findByText(/only from 16\.4 m\/s on/)).toBeInTheDocument();
     expect(screen.queryByText(/How far the trunk can tilt/)).toBeNull();
@@ -482,28 +478,20 @@ describe("the smoke ring", () => {
   });
 
   it("says when no press can make a ring", async () => {
-    mockApi(
-      api,
-      {
-        "GET /experiments/defaults": fixtures.defaults,
-        "POST /experiments/smoke": { ...smoke, fastest_s: null, slowest_s: null, best_s: null, best: null },
-      },
-      { spyOn: vi.spyOn },
-    );
+    mockApi(api, {
+      "GET /experiments/defaults": fixtures.defaults,
+      "POST /experiments/smoke": { ...smoke, fastest_s: null, slowest_s: null, best_s: null, best: null },
+    });
     renderWithProviders(<SmokePage />);
     expect(await screen.findByText(E.smoke.sweet.none)).toBeInTheDocument();
   });
 
   it("says that with a draught of a few cm/s every press slower than a jab makes a ring", async () => {
     // The engine's answer for a draught of 0.03 m/s: no slow end, the fast one at 0.21 s.
-    mockApi(
-      api,
-      {
-        "GET /experiments/defaults": fixtures.defaults,
-        "POST /experiments/smoke": { ...smoke, slowest_s: null, best_s: null, best: null, open_slow: true },
-      },
-      { spyOn: vi.spyOn },
-    );
+    mockApi(api, {
+      "GET /experiments/defaults": fixtures.defaults,
+      "POST /experiments/smoke": { ...smoke, slowest_s: null, best_s: null, best: null, open_slow: true },
+    });
     renderWithProviders(<SmokePage />);
     expect(await screen.findByText(/a full press makes a ring at any pace slower than 0\.21 s/)).toBeInTheDocument();
     expect(screen.queryByText(E.smoke.sweet.none)).toBeNull();
