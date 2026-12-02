@@ -36,6 +36,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0 # the range between the push's or PR's base and head
+      # The version check is the kit's `eifi1-version-sync` (ui-kit 0.67), a bin in
+      # node_modules: without the install it is "not found". Only the bins are
+      # needed, so no postinstalls or hooks.
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
       # Every file a release bumps carries one version (.versionrc.json's list).
       - run: npm run version:check
       # Every non-merge commit in the pushed or PR range, never the history
@@ -75,6 +83,13 @@ jobs:
           enable-cache: true
       - run: uv sync --frozen
         working-directory: backend
+      # The dead-code step is the kit's `eifi1-dead-code` (ui-kit 0.67), a bin in
+      # node_modules, so this job installs them too; only the bins, no hooks.
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
       - name: Create the test role and its maintenance database
         # What `npm run db:setup` builds on a laptop, so the suite's defaults
         # point here. CREATEDB is the part that matters: every xdist worker
@@ -118,5 +133,5 @@ jobs:
         run: npm run check:frontend
       - name: Security (npm audit, high and above, the kit's eifi1-npm-audit)
         run: npm run check:security:frontend
-      - name: Dead code (ts-prune against frontend/.ts-prune-baseline)
+      - name: Dead code (ts-prune, the kit's eifi1-dead-code)
         run: npm run check:deadcode:frontend
