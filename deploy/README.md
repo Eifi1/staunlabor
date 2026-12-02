@@ -15,7 +15,7 @@ it.
         staunlabor-web  (Caddy + site)        public, 256 MB, 0–3
           ├─ /api/* → staunlabor-backend       (TLS reverse proxy, same origin,
           │                                     out through the VPC)
-          └─ /*     → the site (try_files → index.html)
+          └─ /*     → the site (try_files → index.html; a missing file's path → 404)
                 │   Direct VPC egress, all traffic → default network,
                 │   europe-west4 subnet with Private Google Access
         staunlabor-backend (FastAPI)           ingress internal, 512 MB, 0–3

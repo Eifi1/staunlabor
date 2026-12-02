@@ -688,6 +688,19 @@ describe("the water parabola", () => {
     expect(legends()).toHaveLength(10);
   });
 
+  it("turns the table exactly to the rate the middle falls dry at, and draws the focus as a dot", async () => {
+    renderWithProviders(<ParabolaPage />);
+    const side = await screen.findByRole("img", { name: E.parabola.views.side });
+    // 126.1 turns a minute for the default vessel: between the slider's whole turns.
+    fireEvent.click(screen.getByRole("button", { name: E.parabola.play.to_dry.replace("{{rpm}}", "126.1") }));
+    // The table at the dry rate itself, not at the nearest whole turn.
+    expect(screen.getByRole("slider", { name: E.parabola.play.rate })).toHaveValue("126.08704203469168");
+    // A dot with no stroke of its own: the group's 1.5 drawing units would be a ring 1.5 m wide.
+    const dot = side.querySelector("circle");
+    expect(dot).not.toBeNull();
+    expect(dot).toHaveAttribute("stroke", "none");
+  });
+
   it("refuses a vessel filled over its top", async () => {
     renderWithProviders(<ParabolaPage />);
     await screen.findByRole("img", { name: E.parabola.views.side });
@@ -877,6 +890,24 @@ describe("the chaotic waterwheel", () => {
     expect(screen.getByText(E.waterwheel.play.regime_chaotic)).toBeInTheDocument();
     expect(await screen.findByText(/In 200 seconds the wheel here turns back \d+ times/)).toBeInTheDocument();
     expect(legends()).toHaveLength(8);
+  });
+
+  it("labels the butterfly's axes by default, and shows the butterfly alone once they are switched off", async () => {
+    renderWithProviders(<WaterwheelPage />);
+    await screen.findByRole("img", { name: E.waterwheel.views.butterfly });
+    expect(screen.getByTestId("butterfly-axes")).toBeInTheDocument();
+    expect(screen.getByText(`${E.waterwheel.views.axes_cw} →`)).toBeInTheDocument();
+    expect(screen.getByText(`← ${E.waterwheel.views.axes_ccw}`)).toBeInTheDocument();
+    // ρ = 28 by default: above 1, so the two steady turnings are marked.
+    expect(screen.getByText(`○ ${E.waterwheel.views.axes_steady}`)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("switch", { name: E.waterwheel.views.axes }));
+    expect(screen.queryByTestId("butterfly-axes")).not.toBeInTheDocument();
+    expect(screen.queryByText(`${E.waterwheel.views.axes_cw} →`)).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: E.waterwheel.views.butterfly })).toBeInTheDocument();
+    // A new setting starts the wheel again, and keeps the reader's choice.
+    setSlider(E.waterwheel.play.tap, "10");
+    expect(await screen.findByText(E.waterwheel.play.regime_steady)).toBeInTheDocument();
+    expect(screen.queryByTestId("butterfly-axes")).not.toBeInTheDocument();
   });
 
   it("stands still with too little water, and turns steadily with some more", async () => {

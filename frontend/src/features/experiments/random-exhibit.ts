@@ -21,11 +21,6 @@ export function markSeen(exhibit: Exhibit): void {
   seen.add(exhibit);
 }
 
-/** Only for tests: a fresh tab. */
-export function forgetSeen(): void {
-  seen.clear();
-}
-
 /** The address of a draw, from an exhibit and within a topic, either left out. */
 export function randomHref(from?: Exhibit, topic?: Topic | null): string {
   const query = new URLSearchParams();

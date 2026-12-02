@@ -1066,6 +1066,312 @@ class MetronomesIn(_In):
     free: bool = True
 
 
+# ── Doppler and the sonic boom ───────────────────────────────────────────────
+# No route: the page asks the port (``simulate/doppler.ts``).
+
+
+class DopplerPassIn(_In):
+    """The exhibit's car and listener, bounded as the engine's ``Pass`` (which
+    also refuses a car faster than twice its sound)."""
+
+    speed_m_s: float = Field(ge=0, le=4000, default=100 / 3.6)
+    tone_hz: float = Field(ge=20, le=5000, default=440.0)
+    distance_m: float = Field(ge=0, le=500, default=20.0)
+    sound_m_s: float = Field(ge=100, le=2000, default=343.0)
+
+
+# ── cold or warm? ────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/contact.ts``).
+
+ContactMaterialName = Literal["aluminium", "steel", "glass", "plastic", "wood", "foam"]
+
+
+class ContactMaterialIn(_In):
+    """A block's stuff, bounded as the engine's ``Material``."""
+
+    conductivity: float = Field(ge=0.01, le=500)
+    density: float = Field(ge=10, le=25000)
+    heat_capacity: float = Field(ge=100, le=5000)
+
+
+class ContactTableIn(_In):
+    """The exhibit's table, bounded as the engine's ``Table``, and its blocks by name."""
+
+    room_c: float = Field(ge=5, le=40, default=21.0)
+    hand_c: float = Field(ge=20, le=42, default=33.0)
+    cube_m: float = Field(ge=0.01, le=0.06, default=0.03)
+    skin: ContactMaterialIn
+    materials: dict[ContactMaterialName, ContactMaterialIn]
+
+
+# ── the buckling ruler ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/buckling.ts``).
+
+
+class BucklingRulerIn(_In):
+    """The exhibit's ruler, bounded as the engine's ``Ruler`` (which also
+    refuses one thicker than it is wide)."""
+
+    length_m: float = Field(ge=0.05, le=2, default=0.30)
+    width_m: float = Field(ge=0.002, le=0.2, default=0.025)
+    thickness_m: float = Field(ge=0.0001, le=0.01, default=0.0008)
+    youngs_gpa: float = Field(ge=1, le=1000, default=200.0)
+
+
+# ── the Faraday cage ─────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/cage.ts``).
+
+
+class CageIn(_In):
+    """The exhibit's cage, bounded as the engine's ``Cage`` (which also
+    refuses a count of bars its grid cannot hold)."""
+
+    radius_m: float = Field(ge=0.2, le=5, default=1.0)
+    bars: int = Field(ge=4, le=120, default=12)
+    field_v_m: float = Field(ge=1e3, le=1e7, default=1e5)
+
+
+# ── the stroboscope ──────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/strobe.ts``).
+
+
+class StrobeIn(_In):
+    """The exhibit's wheel and lamp, bounded as the engine's ``Strobe``."""
+
+    rpm: float = Field(ge=0, le=6000, default=300.0)
+    flash_hz: float = Field(ge=0.5, le=1000, default=30.5)
+    spokes: int = Field(ge=1, le=24, default=6)
+
+
+# ── moiré ────────────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/moire.ts``).
+
+
+class MoireIn(_In):
+    """The exhibit's two sheets, bounded as the engine's ``Moire``."""
+
+    period_m: float = Field(ge=0.1e-3, le=10e-3, default=1.0e-3)
+    top_period_m: float = Field(ge=0.1e-3, le=10e-3, default=1.0e-3)
+    angle_deg: float = Field(ge=-90, le=90, default=5.0)
+    x_m: float = Field(ge=-1, le=1, default=0.0)
+    y_m: float = Field(ge=-1, le=1, default=0.0)
+
+
+# ── Buffon's needle ──────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/needle.ts``).
+
+
+class BuffonNeedleIn(_In):
+    """The exhibit's needles and its first throw, bounded as the engine's
+    ``drop``: the needle's length in line spacings, and the seed."""
+
+    ratio: float = Field(gt=0, le=3, default=1.0)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1777)
+
+
+# ── the Stirling engine ──────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/stirling.ts``).
+
+
+class StirlingEngineIn(_In):
+    """The exhibit's engine, bounded as the engine's ``StirlingEngine`` (which
+    also refuses a piston as wide as the chamber)."""
+
+    plate_c: float = Field(ge=-40, le=150, default=80.0)
+    room_c: float = Field(ge=0, le=40, default=20.0)
+    chamber_m: float = Field(ge=0.02, le=0.5, default=0.10)
+    displacer_stroke_m: float = Field(gt=0, le=0.05, default=0.008)
+    clearance_m: float = Field(ge=0, le=0.02, default=0.001)
+    bore_m: float = Field(gt=0, lt=0.5, default=0.016)
+    stroke_m: float = Field(gt=0, le=0.1, default=0.016)
+    phase_deg: float = Field(ge=0, le=180, default=90.0)
+    inertia_kg_m2: float = Field(ge=1e-6, le=1, default=1e-3)
+    friction_n_m: float = Field(ge=0, le=0.1, default=5e-4)
+    damping_n_m_s: float = Field(ge=1e-7, le=0.1, default=3.5e-4)
+
+
+# ── unstirring ───────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/unstir.ts``).
+
+
+class CouetteIn(_In):
+    """The exhibit's two cylinders, its liquid and its drop of ink, bounded as
+    the engine's ``Couette`` (which also refuses an inner cylinder not inside
+    the outer and a drop wider than half the gap)."""
+
+    inner_m: float = Field(ge=0.005, le=0.5, default=0.03)
+    outer_m: float = Field(ge=0.005, le=0.5, default=0.045)
+    viscosity_pa_s: float = Field(ge=1e-4, le=100, default=1.412)
+    density_kg_m3: float = Field(ge=500, le=3000, default=1261.0)
+    drop_m: float = Field(gt=0, le=0.25, default=0.004)
+    particles: int = Field(ge=1, le=4000, default=800)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1960)
+
+
+# ── square wheels ────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/wheels.ts``).
+
+
+class SquareWheelIn(_In):
+    """The tricycle's wheel, bounded as the engine's ``Wheel``; the road is
+    the page's choice, the bumps made for it to start with."""
+
+    sides: int = Field(ge=3, le=12, default=4)
+    inradius_m: float = Field(ge=0.02, le=2.0, default=0.20)
+
+
+# ── rollers of constant width ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/rollers.ts``).
+
+
+class RollerIn(_In):
+    """The roller under the board, bounded as the engine's ``Roller``: the
+    Reuleaux triangle to start with, the page offers the rest."""
+
+    shape: Literal["circle", "triangle", "pentagon", "oval"] = "triangle"
+    width_m: float = Field(ge=0.02, le=2.0, default=0.20)
+
+
+# ── the floating image ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/mirage.ts``).
+
+
+class MirageCoinIn(_In):
+    """The coin, bounded as the engine's ``Coin`` (which also keeps it well
+    inside the lower mirror's rim and its stand under half a focal length)."""
+
+    x_m: float = Field(ge=-0.4, le=0.4, default=0.0)
+    width_m: float = Field(ge=0.005, le=0.25, default=0.023)
+    raised_m: float = Field(ge=0, le=0.25, default=0.0)
+
+
+class MirageIn(_In):
+    """The exhibit's two mirrors and its coin, bounded as the engine's
+    ``Mirage`` (which also keeps the hole between a tenth and one and a half
+    focal lengths wide and the lift under one)."""
+
+    focal_m: float = Field(ge=0.02, le=0.5, default=0.0806)
+    hole_m: float = Field(ge=0.002, le=0.75, default=0.0622)
+    lift_m: float = Field(ge=0, le=0.5, default=0.0)
+    coin: MirageCoinIn = MirageCoinIn()
+
+
+# ── Brownian motion ──────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/brownian.ts``).
+
+
+class BrownianIn(_In):
+    """The exhibit's droplet, its water and its first run, bounded as the
+    engine's ``figures`` and ``walk``: the radius in µm, the temperature in
+    °C (the table of measured viscosities' range), and the seed."""
+
+    radius_um: float = Field(ge=0.2, le=2.0, default=0.5)
+    celsius: float = Field(ge=10, le=90, default=20.0)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1905)
+
+
+# ── Kelvin's thunderstorm ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/kelvin.ts``).
+
+
+class KelvinDropperIn(_In):
+    """The exhibit's two jets, its gap and its cans, bounded as the engine's
+    ``Dropper`` (which also refuses a drop's coupling above its can's
+    capacitance)."""
+
+    drops_per_s: float = Field(gt=0, le=1000, default=50.0)
+    gap_m: float = Field(ge=1e-4, le=0.1, default=0.005)
+    coupling_f: float = Field(gt=0, le=1e-9, default=0.2e-12)
+    can_f: float = Field(gt=0, le=1e-9, default=10e-12)
+    drop_kg: float = Field(gt=0, le=1e-3, default=5e-5)
+    fall_m: float = Field(gt=0, le=5, default=0.3)
+
+
+# ── Rubens' flame tube ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/rubens.ts``).
+
+RubensGasName = Literal["propane", "methane", "air"]
+
+
+class RubensTubeIn(_In):
+    """The exhibit's pipe, bounded as the engine's ``Tube``; the tone is the
+    page's, its start the port's."""
+
+    length_m: float = Field(ge=0.5, le=5, default=1.5)
+    gas: RubensGasName = "propane"
+    damping_per_s: float = Field(ge=1, le=400, default=40.0)
+    drive_pa: float = Field(gt=0, le=2000, default=25.0)
+    gas_pa: float = Field(ge=10, le=5000, default=150.0)
+
+
+# ── the falling slinky ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/slinky.ts``).
+
+
+class SlinkyIn(_In):
+    """The exhibit's slinky, bounded as the engine's ``Slinky`` (which also
+    keeps the pull that parts its turns under four fifths of its weight)."""
+
+    mass_kg: float = Field(ge=0.02, le=2.0, default=0.2155)
+    stiffness_n_m: float = Field(ge=0.05, le=20.0, default=0.69)
+    closed_m: float = Field(ge=0.01, le=0.5, default=0.058)
+    pretension_n: float = Field(ge=0, le=16.0, default=0.24)
+
+
+# ── decay with dice ──────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/decay.ts``).
+
+
+class DiceDecayIn(_In):
+    """The exhibit's box and its first run, bounded as the engine's ``throw``
+    (which also keeps at least one face of the die in): the dice, the die's
+    faces, the faces taken out, and the seed."""
+
+    dice: int = Field(ge=1, le=1000, default=100)
+    sides: Literal[4, 6, 8, 10, 12, 20] = 6
+    marked: int = Field(ge=1, le=19, default=1)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1907)
+
+
+# ── the heart in the coffee cup ──────────────────────────────────────────────
+# No route: the page asks the port (``simulate/caustic.ts``).
+
+
+class CausticIn(_In):
+    """The cup's light, bounded as the engine's ``Caustic``: the sun or a lamp,
+    where it comes from, the lamp's distance in the cup's radius, and the
+    reflections followed."""
+
+    light: Literal["sun", "lamp"] = "sun"
+    from_deg: float = Field(ge=-360, le=360, default=180.0)
+    distance: float = Field(ge=1, le=1000, default=1.0)
+    reflections: int = Field(ge=1, le=2, default=1)
+
+
+# ── Newton's cannon ──────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/orbit.ts``).
+
+
+class OrbitCannonIn(_In):
+    """The mountain and the shot, bounded as the engine's ``Cannon``: up to the
+    top of a low orbit's heights, and past the escape speed from the ground."""
+
+    height_m: float = Field(ge=0, le=2_000_000, default=200_000.0)
+    speed_m_s: float = Field(ge=0, le=15_000, default=6000.0)
+
+
+# ── the pulsing reaction ─────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/reaction.ts``).
+
+
+class ReactionIn(_In):
+    """The stirred beaker, bounded as the engine's ``Reaction``: the
+    stoichiometric factor and the organic step's rate constant, 1/(M·s)."""
+
+    f: float = Field(ge=0.1, le=4.0, default=1.0)
+    kc: float = Field(ge=1e-6, le=10.0, default=1.0)
+
+
 # ── the pages' starting point ────────────────────────────────────────────────
 
 
@@ -1114,6 +1420,26 @@ class ExperimentsDefaultsOut(_Out):
     metronomes: MetronomesIn
     string: StringCordIn
     chladni: ChladniPlateIn
+    contact: ContactTableIn
+    doppler: DopplerPassIn
+    buckling: BucklingRulerIn
+    cage: CageIn
+    strobe: StrobeIn
+    moire: MoireIn
+    needle: BuffonNeedleIn
+    stirling: StirlingEngineIn
+    unstir: CouetteIn
+    wheels: SquareWheelIn
+    rollers: RollerIn
+    mirage: MirageIn
+    brownian: BrownianIn
+    kelvin: KelvinDropperIn
+    rubens: RubensTubeIn
+    slinky: SlinkyIn
+    decay: DiceDecayIn
+    caustic: CausticIn
+    orbit: OrbitCannonIn
+    reaction: ReactionIn
     #: The exhibit's meter: digital, ± this many amperes.
     meter_range_a: float
     #: How long a page waits after the last slider step before asking.

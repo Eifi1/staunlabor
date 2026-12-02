@@ -53,6 +53,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "bounce",
         "overhang",
         "galton",
+        "needle",
         "film",
         "diver",
         "ship",
@@ -66,6 +67,25 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "string",
         "metronomes",
         "chladni",
+        "doppler",
+        "contact",
+        "buckling",
+        "cage",
+        "strobe",
+        "moire",
+        "stirling",
+        "unstir",
+        "wheels",
+        "rollers",
+        "mirage",
+        "brownian",
+        "kelvin",
+        "rubens",
+        "slinky",
+        "decay",
+        "caustic",
+        "orbit",
+        "reaction",
         "meter_range_a",
         "settle_s",
     }
@@ -106,6 +126,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["bounce"]["height_m"] == x.EXHIBIT_HEIGHT_M
     assert body["overhang"] == {"blocks": 9, "length_m": x.BLOCK_LENGTH_M, "height_m": x.BLOCK_HEIGHT_M}
     assert body["galton"] == {"rows": 12, "p": 0.5, "balls": 500, "seed": x.GALTON_SEED}
+    assert body["needle"] == {"ratio": 1.0, "seed": 1777}
     assert body["film"] == {"radius_m": 0.05, "distance_m": 0.01}
     assert body["diver"]["diver"]["air_m3"] == x.Diver().air_m3 and body["diver"]["depth_m"] == x.Bottle().depth_m
     assert body["ship"] == {
@@ -126,7 +147,11 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     }
     assert body["sky"] == {"length_m": 1.0, "radius_m": 0.03, "cloudiness_per_m": 1.5}
     assert body["slits"] == {"spacing_m": 0.25e-3, "width_m": 0.05e-3, "distance_m": 2.0}
+    assert body["cage"] == {"radius_m": 1.0, "bars": 12, "field_v_m": 1e5}
     assert body["polarizer"] == {"transmission": 0.76, "extinction": 0.002}
+    aluminium = body["contact"]["materials"]["aluminium"]
+    assert aluminium == {"conductivity": 225.94, "density": 2698.0, "heat_capacity": 921.0}
+    assert (body["contact"]["room_c"], body["contact"]["hand_c"], body["contact"]["cube_m"]) == (21.0, 33.0, 0.03)
     assert body["jet"] == {"level_m": 0.15, "hole_m": 0.006, "drop_m": 0.4, "index": 1.333}
     assert body["string"] == {
         "length_m": 1.0,
@@ -140,6 +165,46 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "fork": {"frequency_hz": 440.0, "prong_kg": 0.02, "decay_s": 6.0},
         "rider": {"mass_kg": 0.001, "position": 0.3},
     }
+    assert body["doppler"] == {"speed_m_s": 100 / 3.6, "tone_hz": 440.0, "distance_m": 20.0, "sound_m_s": 343.0}
+    assert body["buckling"] == {"length_m": 0.30, "width_m": 0.025, "thickness_m": 0.0008, "youngs_gpa": 200.0}
+    assert body["strobe"] == {"rpm": 300.0, "flash_hz": 30.5, "spokes": 6}
+    assert body["moire"] == {"period_m": 1e-3, "top_period_m": 1e-3, "angle_deg": 5.0, "x_m": 0.0, "y_m": 0.0}
+    stirling = body["stirling"]
+    assert (stirling["plate_c"], stirling["room_c"], stirling["phase_deg"]) == (80.0, 20.0, 90.0)
+    assert (body["unstir"]["inner_m"], body["unstir"]["outer_m"], body["unstir"]["viscosity_pa_s"]) == (
+        0.03,
+        0.045,
+        1.412,
+    )
+    assert body["wheels"] == {"sides": 4, "inradius_m": 0.20}
+    assert body["rollers"] == {"shape": "triangle", "width_m": 0.20}
+    assert body["mirage"] == {
+        "focal_m": 0.0806,
+        "hole_m": 0.0622,
+        "lift_m": 0.0,
+        "coin": {"x_m": 0.0, "width_m": 0.023, "raised_m": 0.0},
+    }
+    assert body["brownian"] == {"radius_um": 0.5, "celsius": 20.0, "seed": 1905}
+    assert body["kelvin"] == {
+        "drops_per_s": 50.0,
+        "gap_m": 0.005,
+        "coupling_f": 0.2e-12,
+        "can_f": 10e-12,
+        "drop_kg": 5e-5,
+        "fall_m": 0.3,
+    }
+    assert body["rubens"] == {
+        "length_m": 1.5,
+        "gas": "propane",
+        "damping_per_s": 40.0,
+        "drive_pa": 25.0,
+        "gas_pa": 150.0,
+    }
+    assert body["slinky"] == {"mass_kg": 0.2155, "stiffness_n_m": 0.69, "closed_m": 0.058, "pretension_n": 0.24}
+    assert body["decay"] == {"dice": 100, "sides": 6, "marked": 1, "seed": 1907}
+    assert body["caustic"] == {"light": "sun", "from_deg": 180.0, "distance": 1.0, "reflections": 1}
+    assert body["orbit"] == {"height_m": 200000.0, "speed_m_s": 6000.0}
+    assert body["reaction"] == {"f": 1.0, "kc": 1.0}
 
 
 async def test_the_sphere_answers_its_orbits_and_its_swing(client: AsyncClient):

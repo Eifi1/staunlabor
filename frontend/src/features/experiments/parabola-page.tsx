@@ -135,6 +135,7 @@ function ParabolaPlay({
   paused = false,
 }: { v: Vessel; target: number; onTarget?: (rate: number) => void } & PreviewMode) {
   const { t } = useTranslation();
+  const locale = useLocale();
   // The page's turntable has been running before the reader came: the water
   // turns with it. The preview starts from rest.
   const sim = useRef({ water: preview ? 0 : target, vesselAngle: 0, waterAngle: 0, clock: 0, owed: 0 });
@@ -244,6 +245,11 @@ function ParabolaPlay({
             hint={t("experiments.parabola.play.rate_hint")}
             onChange={(x) => turn(x * RPM)}
           />
+          {/* Exactly the rate the middle falls dry at, which the slider's whole
+              turns a minute rarely hit (Marcel, 2026-12-01). */}
+          <Button variant="secondary" size="sm" className="self-start" onClick={() => turn(dryRate(v))}>
+            {t("experiments.parabola.play.to_dry", { rpm: formatNumber(dryRate(v) / RPM, 1, locale) })}
+          </Button>
           {s.spills && <AlertBanner tone="warning">{t("experiments.parabola.play.spills")}</AlertBanner>}
           <Figures
             tiles={[

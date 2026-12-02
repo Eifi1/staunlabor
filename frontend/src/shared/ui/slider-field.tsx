@@ -17,7 +17,7 @@
  * a screen reader hears it with the unit and in the page's language.
  */
 
-import { FieldHint, Slider } from "@eifi1/ui-kit";
+import { FieldHint, Slider, type SliderMark } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { formatNumber, formatQuantity } from "@/shared/lib/format";
 import { NumberField } from "./number-field";
@@ -34,6 +34,7 @@ export function SliderField({
   zeroStop = false,
   hint,
   disabled,
+  marks,
   onChange,
 }: {
   label: string;
@@ -59,6 +60,9 @@ export function SliderField({
    *  cannot be hovered open. */
   hint?: string;
   disabled?: boolean;
+  /** Ticks under the track (the kit's `marks`), visual only: a value worth
+   *  finding on it, as the buckling ruler's critical load once found. */
+  marks?: ReadonlyArray<number | SliderMark>;
   onChange: (next: number) => void;
 }) {
   const locale = useLocale();
@@ -84,6 +88,7 @@ export function SliderField({
       scale={log ? "log" : "linear"}
       zeroStop={zeroStop}
       disabled={disabled}
+      marks={marks}
       formatValue={(v) => (unit ? formatQuantity(v, digits, unit, locale) : formatNumber(v, digits, locale))}
       onChange={onChange}
       className="space-y-1"

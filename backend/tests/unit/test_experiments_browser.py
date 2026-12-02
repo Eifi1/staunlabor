@@ -94,6 +94,23 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert any(b["rows"] == 24 for b in boards) and any(b["normal"] is None for b in boards), "the widest, no curve"
     seeds = {r["seed"] for r in stored["galton"]["runs"]}
     assert 0 in seeds and 2**32 - 1 in seeds, "seeds at both ends of the 32 bits"
+    dropped = stored["needle"]["drops"]
+    assert any(d["total"] > d["hits"] for d in dropped), "a long needle crossing two lines and more"
+    assert any(d["total"] == d["hits"] for d in dropped), "short needles, one crossing at most"
+    assert {u["seed"] for u in stored["needle"]["uniforms"]} >= {0, 2**32 - 1}, "seeds at both ends"
+    walks = stored["brownian"]["runs"]
+    assert {r["seed"] for r in walks} >= {0, 2**32 - 1}, "walks from seeds at both ends of the 32 bits"
+    assert any(r["droplets"] == 1 and r["steps"] == 1 for r in walks), "one droplet, one step"
+    assert any(r["droplets"] == 500 and r["steps"] == 400 for r in walks), "the exhibit's run"
+    builds = {(b["radius_um"], b["celsius"]) for b in stored["brownian"]["builds"]}
+    assert {(0.2, 10.0), (2.0, 90.0)} <= builds, "the smallest droplet in the coldest water, the largest in the warmest"
+    boxes = stored["decay"]["boxes"]
+    assert {b["sides"] for b in boxes} == {4, 6, 8, 10, 12, 20}, "every die the page offers"
+    assert {b["dice"] for b in boxes} >= {1, 1000}, "the smallest box and the largest"
+    assert any(b["marked"] == b["sides"] - 1 for b in boxes), "a die with one face left in"
+    dice_runs = stored["decay"]["runs"]
+    assert {r["seed"] for r in dice_runs} >= {0, 2**32 - 1}, "runs from seeds at both ends of the 32 bits"
+    assert any(r["dice"] == 1 for r in dice_runs) and any(r["dice"] == 1000 for r in dice_runs), "one die, a thousand"
     films = stored["film"]["cases"]
     assert {c["tears"] for c in films} == {True, False}, "a film between the rings, and one torn"
     assert {c["figures"]["least"] for c in films if not c["tears"]} == {True, False}, "the least area, and not"
@@ -117,6 +134,9 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert {c["ozone"] for c in stored["sky"]["sun"]} == {True, False}, "the sky with its ozone and without"
     pairs = stored["slits"]
     assert len({f["stripes"] for c in pairs for f in c["figures"]}) >= 3, "middle bands of several widths"
+    cages = stored["cage"]["cages"]
+    assert {c["figures"]["spacing_m"] is None for c in cages} == {True, False}, "cages of bars and the closed shell"
+    assert any(abs(x) + abs(y) < 0.05 for x, y in stored["cage"]["points"]), "a point inside the innermost row"
     jets = [x for c in stored["jet"] for x in c["beams"]]
     arrived = {b["beam"]["arrives"] for b in jets}
     assert 1.0 in arrived and 0.0 in arrived and any(0 < a < 1 for a in arrived), "all in, all out, some out"
@@ -126,8 +146,91 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     sheets = stored["polarizer"]
     assert {c["sheet"]["extinction"] == 0 for c in sheets} == {True, False}, "an ideal sheet and real ones"
     assert len({c["figures"]["best_between"] for c in sheets}) >= 2, "more is better, and a best count of filters"
+    shares = {s for c in stored["contact"]["tables"] for b in c["blocks"] for s in b["melted_share"]}
+    assert {0.0, 1.0} <= shares and any(0 < s < 1 for s in shares), "no ice melted, some, and the whole cube"
+    held = [e for r in stored["buckling"]["rulers"] for e in r["ends"]]
+    assert {e["ends"] for e in held} == {"clamped_free", "pinned_pinned", "clamped_clamped"}, "every way of holding"
+    bows = [p for e in held for p in e["postures"]]
+    assert {p["posture"]["bowed"] for p in bows} == {True, False}, "a ruler straight, and bowed"
+    assert {p["side"] for p in bows if p["posture"]["bowed"]} == {1, -1}, "bowed to either side"
     tuned = [r["figures"]["beat_s"] for f in stored["beats"]["forks"] for r in f["riders"]]
     assert None in tuned and any(b is not None for b in tuned), "a fork in tune, and beating ones"
+    moires = [s["figures"] for s in stored["moire"]["sheets"]]
+    assert {f["spacing_m"] is None for f in moires} == {True, False}, "sheets alike and parallel, and banded ones"
+    assert {f["broad"] for f in moires if f["spacing_m"]} == {True, False}, "broad bands, and bands as fine as lines"
+    passes = stored["doppler"]["passes"]
+    counts = {len(bits) for k in passes for bits in k["heard"]}
+    assert counts == {0, 1, 2}, "silence before a cone, one note, and two after it"
+    assert any(bit["reversed"] for k in passes for bits in k["heard"] for bit in bits), "a note heard backwards"
+    assert {k["figures"]["cone_deg"] is None for k in passes} == {True, False}, "below the speed of sound and above"
+    wheels = [w["figures"] for w in stored["strobe"]["wheels"]]
+    every = {"still", "forwards", "backwards", "undecided"}
+    assert {w["motion"] for w in wheels} == every, "spokes standing, forwards, backwards, undecided"
+    assert {w["mark_motion"] for w in wheels} == every, "the mark standing, forwards, backwards, undecided"
+    assert {len(w["still_hz"]) for w in wheels} >= {0, 4}, "a wheel standing at no rate of the dial, and at four"
+    polygons = stored["wheels"]["wheels"]
+    assert {p["cut"]["at_m"] is None for p in polygons} == {True, False}, "a triangle that cuts in, wheels that fit"
+    cuts = [g for p in polygons for g in p["roads"]["catenary"]["cut"]["values"]]
+    assert max(cuts) > 1e-3 and 0.0 in cuts, "a corner in a bump, and a wheel only touching"
+    places = [x for p in polygons for road in p["roads"].values() for x in road["places"]]
+    assert min(places) < 0 < max(places), "places behind the start and ahead of it"
+    laid = stored["rollers"]["rollers"]
+    assert {k["roller"]["shape"] for k in laid} == {"circle", "triangle", "pentagon", "oval"}, "every roller offered"
+    assert {k["figures"]["constant"] for k in laid} == {True, False}, "rollers of constant width, and the oval"
+    pushes = [x for k in laid for s in k["starts"] for x in s["pushes"]]
+    assert min(pushes) < 0 < max(pushes), "the board pushed back and on"
+    bounced = {(r < inner, r > outer) for r, inner, outer, _ in stored["unstir"]["reflects"]}
+    assert {(True, False), (False, True), (False, False)} <= bounced, "kicked through either wall, and inside"
+    moves = stored["unstir"]["moves"]
+    assert {turn > 0 for turn, _ in moves} == {True, False} and any(dt == 0 for _, dt in moves), "both ways, timeless"
+    assert {c["figures"]["reynolds"] > 1 for c in stored["unstir"]["couettes"]} == {True, False}, "slow and not"
+    mirage_coins = [c for m in stored["mirage"]["mirages"] for c in m["coins"]]
+    ends = {r["end"] for c in mirage_coins for r in c["fan"]}
+    assert ends == {"hole", "side", "trapped"}, "out through the hole, out between the rims, trapped"
+    above = [c["figures"]["above_hole_m"] for c in mirage_coins]
+    assert None in above and any(a > 0 for a in above if a) and any(a < 0 for a in above if a), "none, up, down"
+    assert any(c["figures"]["second_above_hole_m"] is not None for c in mirage_coins), "a second image"
+    cups = stored["caustic"]["setups"]
+    assert {(c["setup"]["light"], c["setup"]["reflections"]) for c in cups} == {
+        ("sun", 1),
+        ("sun", 2),
+        ("lamp", 1),
+        ("lamp", 2),
+    }, "the sun and a lamp, once and twice reflected"
+    assert {c["setup"]["distance"] for c in cups if c["setup"]["light"] == "lamp"} >= {1.0, 1000.0}, "rim and far"
+    assert 0.0 in stored["caustic"]["incidences"], "the middle ray, along the line to the light"
+    shots = stored["orbit"]["shots"]
+    assert {s["run"]["outcome"] for s in shots} == {"landed", "flying", "away"}, "down, round and out of the picture"
+    assert any(s["run"]["outcome"] == "landed" and s["run"]["ground_m"] == 0.0 for s in shots), "let fall at the foot"
+    assert any(s["c"]["height_m"] == 0.0 and s["run"]["outcome"] == "flying" for s in shots), "skimming the ground"
+    gone = [s["far_side_m"] for s in shots if s["run"]["outcome"] == "away"]
+    assert None in gone and any(g is not None for g in gone), "out of the picture for good, and to come back"
+    beakers = stored["reaction"]["builds"]
+    assert {b["behaviour"] for b in beakers} == {"flashing", "resting", "starting", None}, "every verdict, one unrun"
+    assert any(b["eigenvalues"][0][1] == 0 for b in beakers), "a node"
+    assert any(b["eigenvalues"][0][1] > 0 for b in beakers), "a focus, turning"
+    assert len({s["h"] for s in stored["reaction"]["steps"]}) == 3, "the page's step and one either side"
+    engines = stored["stirling"]["engines"]
+    works = [k["cycle"]["work_j"] for k in engines]
+    assert any(w > 0 for w in works) and any(w < 0 for w in works), "a plate warmer than the room, and colder"
+    assert any(k["figures"]["start_above_c"] is None for k in engines), "a loop too thin to start anywhere"
+    ends = [r["run"]["speed_rad_s"]["values"][-1] for k in engines for r in k["runs"]]
+    assert 0.0 in ends and any(v > 0 for v in ends) and any(v < 0 for v in ends), "held, forwards, backwards"
+    turned = [k["runs"][1]["run"]["speed_rad_s"]["values"][-1] for k in engines if k["cycle"]["work_j"] < -1e-3]
+    assert turned and all(v < 0 for v in turned), "pushed forwards on a cold plate, it turns round"
+    droppers = stored["kelvin"]["droppers"]
+    sparked = {len(s["sparks"]) for d in droppers for row in d["steps"] for s in row}
+    assert {0, 1} <= sparked and max(sparked) > 3, "no spark in a step, one, and several"
+    waits = [w for d in droppers for w in d["to_spark_s"]]
+    assert None in waits and 0.0 in waits and any(w and w > 0 for w in waits), "even cans, a gap past, a wait"
+    assert any(s["sparks"] and s["sparks"][0]["at_s"] == 0.0 for d in droppers for row in d["steps"] for s in row), (
+        "a spark at once, the gap narrowed under the voltage"
+    )
+    tones = [t for k in stored["rubens"]["tubes"] for t in k["tones"]]
+    assert {t["figures"]["tall_at_nodes"] for t in tones} == {True, False, None}, "at the nodes, turned over, air"
+    assert {t["figures"]["gulping"] for t in tones} == {True, False, None}, "gas drawn back in, and not"
+    flows = stored["rubens"]["flows"]
+    assert min(flows) < 1 < max(flows) and 1.0 in stored["rubens"]["ratios"], "a dip, a turn, the root's corner"
     floats = {c["hover"]["state"] for c in stored["levitation"]}
     assert floats == {"hovers", "lands", "slides"}, "a top that hovers, one that lands, one that slides off"
     spheres = stored["sphere"]

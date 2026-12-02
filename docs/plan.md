@@ -328,15 +328,15 @@ ten proposed).
 | # | Exhibit | At the exhibit | Checked against | Topic |
 | --- | --- | --- | --- | --- |
 | 1 | Cold or warm? | Metal and wood at the same temperature: the metal feels cold, and an ice cube melts faster on aluminium than on plastic. | The contact temperature of two half-spaces, T = (e₁T₁ + e₂T₂)/(e₁ + e₂), e = √(kρc) | heat |
-| 2 | The Faraday cage | Sparks strike a cage of wire; inside, the field stays out, holes and all. | The field behind a grid falls as e^(−2πz/a) (Feynman, *Lectures* II §7-5); zero in a closed conductor | electricity |
+| 2 | The Faraday cage | Sparks strike a cage of wire; inside, the field stays out, holes and all. | Zero in a closed conductor; a cage of n bars lets in a field that falls about as 1/n, not as Feynman's e^(−2πz/a), which is only the ripple near the bars (Chapman, Hewett & Trefethen, *SIAM Review* 2015; found while building) | electricity |
 | 3 | Doppler and the sonic boom | A horn drives past and its note drops; faster than sound, it overtakes its own waves. | f′ = f·c/(c − v); the Mach cone, sin α = c/v | sound |
 | 4 | The buckling ruler | A rod pressed ever harder does nothing, then bows out all at once. | Euler's load, F = π²EI/(4L²) for a rod fixed at one end | equilibrium |
 | 5 | The Stirling engine | An engine runs on the warmth of a hand. | At most Carnot's 1 − T_c/T_h; the work per turn by Schmidt's analysis | heat |
 | 6 | The stroboscope | A spinning wheel stands still under a flashing light, or turns backwards. | The apparent turn f − n·f_s/k for k spokes (aliasing) | perception |
 | 7 | Buffon's needle | Needles dropped on lines: π comes out of chance. | P = 2l/(πd) | chance |
 | 8 | Unstirring | Ink stirred into glycerine comes back as a drop when the stirring is turned back. | The Couette profile v(r) = Ar + B/r; Stokes flow runs backwards (G. I. Taylor) | flow |
-| 9 | Square wheels | A bicycle with square wheels rides smoothly over a road of bumps. | The road is a row of catenaries; the axle keeps one height (Hall & Wagon, *Math. Magazine* 1992) | geometry |
-| 10 | The floating image | Two hollow mirrors show a coin above the opening that the hand cannot take. | The rays of two confocal parabolic mirrors; the real image stands in the opening | light |
+| 9 | Square wheels | A tricycle with square wheels rides smoothly over a road of bumps. | The road is a row of catenaries; the axle keeps one height (Hall & Wagon, *Math. Magazine* 1992) | geometry |
+| 10 | The floating image | Two hollow mirrors show a coin above the opening that the hand cannot take. | The rays of two parabolic mirrors, each vertex at the other's focus; the real image stands in the opening (the Stony Brook toy, Adhya et al. 2006) | light |
 | 11 | Brownian motion | Droplets of fat in milk jitter under the microscope with nothing pushing them. | ⟨x²⟩ = 2Dt, D = kT/(6πηr) (Einstein 1905) | heat, chance |
 | 12 | Kelvin's thunderstorm | Two dripping jets of water charge themselves until a spark jumps. | The charge grows exponentially up to the breakdown voltage | electricity |
 | 13 | Rubens' flame tube | A row of small flames on a pipe stands in waves to a tone. | A standing sound wave, f_n = n·c/(2L) | sound |

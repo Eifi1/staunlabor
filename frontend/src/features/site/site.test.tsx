@@ -209,10 +209,12 @@ describe("the routes", () => {
       </Routes>,
       { initialEntries: ["/random?from=chair&topic=perception"] },
     );
-    // Perception has two exhibits; from the chair, the other is the beats.
-    expect(
-      await screen.findByRole("heading", { level: 1, name: en.experiments.exhibits.beats.title }),
-    ).toBeInTheDocument();
+    // One of perception's exhibits, any but the chair.
+    const others = EXHIBITS.filter((entry) => entry.topics.includes("perception") && entry.exhibit !== "chair").map(
+      (entry) => en.experiments.exhibits[entry.exhibit].title,
+    );
+    const heading = await screen.findByRole("heading", { level: 1 }, { timeout: 5000 });
+    expect(others).toContain(heading.textContent);
   });
 
   it("answers an address that is no page with the 404, inside the site's frame", async () => {

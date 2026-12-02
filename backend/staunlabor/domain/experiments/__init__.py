@@ -51,8 +51,21 @@ with SciPy before it was written (``docs/experiments.md``).
   lower and quicker, add up to a finite time.
 * :mod:`overhang` — identical blocks stacked over an edge reach beyond it as
   far as one likes: half the harmonic series, slowly.
+* :mod:`wheels` — square wheels: a regular polygon rolls level over a road of
+  catenary bumps cut as long as its sides, bobs on flat ground by as much as
+  the bumps are high, and a triangle's corner sticks in the next bump.
+* :mod:`rollers` — rollers of constant width: a board on Reuleaux triangles
+  stays at their width while their centres go up and down; every such roller
+  is ``π·w`` round (Barbier), and an oval that is not lifts the board.
 * :mod:`galton` — the Galton board: balls turned left or right at every pin
   pile up into a bell, the binomial distribution, from a seeded generator.
+* :mod:`needle` — Buffon's needle: needles dropped on lines cross one with the
+  chance ``2l/(πd)``, so their count estimates π, ever closer as ``1/√N``.
+* :mod:`brownian` — Brownian motion: droplets in water wander as a random
+  walk, ``⟨x²⟩ = 2Dt`` with ``D = k_B·T/(6π·η·r)``, from a seeded generator.
+* :mod:`decay` — decay with dice: a box of dice thrown again and again, the
+  sixes taken out, falls as ``N₀·(5/6)ᵏ``, by half every ``ln 2/ln(6/5) = 3.80``
+  throws, scattering binomially, from a seeded generator.
 * :mod:`film` — the soap film between two rings: drawn apart, its waist
   narrows, and past ``h/R ≈ 1.3255`` no catenoid fits and it snaps into discs.
 * :mod:`diver` — a Cartesian diver: squeezed, its bubble shrinks and it sinks;
@@ -60,6 +73,9 @@ with SciPy before it was written (``docs/experiments.md``).
 * :mod:`ship` — the ship that rights itself: tilted, its centre of buoyancy
   moves to the low side, and it comes back while the metacentre is above its
   centre of gravity, ``GM = KB + BM − KG``.
+* :mod:`buckling` — the buckling ruler: straight under every load up to
+  Euler's ``π²EI/(KL)²``, the smallest eigenvalue of the beam's equation, and
+  bowed out at once past it, along Euler's elastica.
 * :mod:`colour` — a spectrum as the eye sees it and a screen shows it: the
   light exhibits' one step from wavelengths to red, green and blue.
 * :mod:`rainbow` — glass beads make a rainbow round the shadow of one's head,
@@ -69,14 +85,52 @@ with SciPy before it was written (``docs/experiments.md``).
   the ozone that keeps the sky overhead blue at sunset.
 * :mod:`slits` — the double slit: two slits make stripes, and where they make
   it dark, one slit alone would light the wall.
+* :mod:`cage` — the Faraday cage: nought inside a closed shell, and inside a
+  cage of bars a weak field that halves as the bars double, relaxed on a grid.
 * :mod:`polarizer` — the third polarising filter: two crossed filters are dark,
   and a third slanted between them lets an eighth of the lamp's light through.
 * :mod:`jet` — the light in the water jet: a laser's light stays inside a jet
   of water round its bend, reflected wholly beyond the critical angle.
+* :mod:`mirage` — the floating image: two parabolic mirrors, each vertex at
+  the other's focus, bring a coin's light together again in the upper one's
+  hole, as wide and turned round, and only while the rims lie on each other.
+* :mod:`caustic` — the heart in the coffee cup: light reflected inside a ring
+  touches a bright curve, the nephroid for sunlight with its point ``R/2``
+  from the middle, the cardioid for a lamp on the rim with its point at ``R/3``.
 * :mod:`beats` — two tuning forks a little apart swell and fade together:
   ``|f₁ − f₂|`` beats a second, and a rider on a prong sets them.
+* :mod:`strobe` — the stroboscope: a wheel of ``k`` spokes seen at the flashes
+  turns ``(k·f − n·f_s)/k``, the alias of its picture, and stands still where
+  ``k·f = n·f_s``, or creeps backwards just short of it.
+* :mod:`moire` — moiré: two sheets of lines, one turned by ``θ`` or of another
+  spacing, show bands ``a₁a₂/√(a₁² + a₂² − 2a₁a₂·cos θ)`` apart, the beat of
+  their lines, that move ``D/a₂`` times as far as the top sheet slides.
 * :mod:`string` — the standing string: a cord on a vibrator stands still in
   one, two, three loops at ``fₙ = n/(2L)·√(T/μ)``, and only there.
+* :mod:`rubens` — Rubens' flame tube: a pipe closed at both ends sounds at
+  ``fₙ = n·c/(2L)``, and its flames, fed by ``⟨√(p_g + p)⟩``, stand lower
+  where the pressure swings, until the swing is loud enough to turn them over.
+* :mod:`slinky` — the falling slinky: let go at the top, its bottom hangs
+  where it was until the closing turns reach it at ``√(m·ξ₁³/(3k))``, while
+  its centre of mass falls with ``g`` from the start; a chain of 44 joints.
+* :mod:`newton_cannon` — Newton's cannon (the page ``orbit``; the name
+  ``orbit`` is the hanging sphere's here): a ball fired level from a mountain
+  above the air lands ever farther, falls round the Earth at ``√(GM/r)`` and
+  never comes back from ``√(2GM/r)``.
+* :mod:`stirling` — the Stirling engine: Schmidt's isothermal loop, its area
+  the work per turn at Carnot's efficiency, a flywheel that settles where that
+  work pays for the friction, and runs backwards on ice.
+* :mod:`unstir` — unstirring: ink in glycerine between two cylinders, drawn
+  out by four turns of the inner one and back as a drop after four turns back,
+  each ring turning by its own share of the turn (Couette's ``A·r + B/r``),
+  blurred only by the ink's own wandering.
+* :mod:`kelvin` — Kelvin's thunderstorm: two jets dripping through rings into
+  cross-connected cans charge them as ``e^{αt}``, ``α = n·c/C``, until a spark
+  jumps at air's 3 kV/mm, again every ``ln(V_b/V_r)/α``.
+* :mod:`reaction` — the pulsing reaction: the Oregonator, two equations
+  stepped by implicit Euler, oscillates where the Jacobian at its resting
+  state has a positive trace (``0.505 < f < 2.397`` at Field's numbers), every
+  7.45 τ at ``f = 1``; a thin layer of it carries rings and spirals.
 * :mod:`levitation` — a spinning top hovers over a ring magnet only in a
   window a few millimetres high and three per cent wide in weight.
 * :mod:`gyroscope` — a spinning wheel on a string turns round it instead of
