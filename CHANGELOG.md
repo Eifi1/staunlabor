@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.19](https://github.com/Eifi1/staunlabor/compare/v0.1.18...v0.1.19) (2026-12-02)
+
+### Added
+
+* **exhibits:** the fourth series, twenty more exhibits and a random button ([#14](https://github.com/Eifi1/staunlabor/issues/14)) ([5f7c3ee](https://github.com/Eifi1/staunlabor/commit/5f7c3ee4ff1beec150355ea48976fbb60face1a3))
+
 ## [0.1.18](https://github.com/Eifi1/staunlabor/compare/v0.1.17...v0.1.18) (2026-12-01)
 
 ### Added
