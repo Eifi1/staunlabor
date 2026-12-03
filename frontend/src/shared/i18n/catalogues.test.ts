@@ -7,8 +7,11 @@
  * circuit is a classroom classic, not one of the museum's.
  */
 import { describe, expect, it } from "vitest";
+import checks from "@/features/experiments/checks.json";
 import deCH from "./locales/de-CH.json";
 import { LANGUAGE_CODES } from "./languages";
+
+const CHECKS = checks as unknown as Record<string, { key: string; derived: boolean }[]>;
 
 type Tree = { [key: string]: string | Tree };
 
@@ -52,6 +55,18 @@ describe("the catalogues", () => {
       expect(lost).toEqual([]);
     });
   }
+
+  // A derived case shows the step from its sources (`check-section.tsx`); a
+  // missing one printed its key on the hot-air organ's page (2026-12-03).
+  it("give every derived check case the step it was derived by", () => {
+    const missing = Object.entries(CHECKS).flatMap(([exhibit, cases]) =>
+      cases
+        .filter((item) => item.derived)
+        .map((item) => `experiments.checks.cases.${exhibit}.${item.key}.step`)
+        .filter((key) => !german.get(key)),
+    );
+    expect(missing).toEqual([]);
+  });
 
   it("credit the museum as the model, never as the source", () => {
     expect(german.get("experiments.overview.credit")).toMatch(/^Die meisten Exponate sind inspiriert von/);

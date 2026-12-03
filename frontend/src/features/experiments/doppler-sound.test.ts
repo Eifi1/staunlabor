@@ -83,6 +83,22 @@ describe("the passing car's tone", () => {
     expect(context.gains.slice(1).map((g) => g.at(-1))).toEqual([0.2, 1]);
   });
 
+  it("builds as many sines as a page asks, the master shared among them, and builds anew for another count", () => {
+    vi.stubGlobal("AudioContext", FakeContext);
+    const partials = [0, 1, 2, 3, 4, 5].map((k) => ({ hz: 65.4 * 2 ** k, level: 0.5 }));
+    const { rerender } = renderHook(({ count }) => useGlidingTones(true, partials.slice(0, count), 1, count), {
+      initialProps: { count: 6 },
+    });
+    const context = FakeContext.made[0];
+    expect(context.oscillators).toHaveLength(6);
+    expect(context.gains[0].at(-1)).toBeCloseTo(0.2 / 6);
+    expect(context.oscillators.map((o) => o.pitches.at(-1))).toEqual(partials.map((p) => p.hz));
+    rerender({ count: 2 });
+    expect(context.closed).toBe(true);
+    expect(FakeContext.made).toHaveLength(2);
+    expect(FakeContext.made[1].oscillators).toHaveLength(2);
+  });
+
   it("plays a pitch without bound at the speaker's top, and none below hearing", () => {
     expect(playedHz(26287)).toBe(HIGHEST_PLAYED_HZ);
     expect(HIGHEST_PLAYED_HZ).toBe(4000);

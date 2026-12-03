@@ -50,7 +50,15 @@ export function playedHz(hz: number): number {
   return clamp(hz, LOWEST_PLAYED_HZ, HIGHEST_PLAYED_HZ);
 }
 
-export function useGlidingTones(on: boolean, voices: readonly Voice[], volume: number): { available: boolean } {
+/** `count`: the sines built, `VOICES` unless a page asks for more — the
+ *  endless scale's ten partials (`shepard-page.tsx`), each a sine of its own
+ *  under the one master gain; a new count builds the graph anew. */
+export function useGlidingTones(
+  on: boolean,
+  voices: readonly Voice[],
+  volume: number,
+  count: number = VOICES,
+): { available: boolean } {
   const graph = useRef<Graph | null>(null);
   const Context = audioContextClass();
 
@@ -62,7 +70,7 @@ export function useGlidingTones(on: boolean, voices: readonly Voice[], volume: n
     master.connect(context.destination);
     const oscillators: OscillatorNode[] = [];
     const gains: GainNode[] = [];
-    for (let i = 0; i < VOICES; i++) {
+    for (let i = 0; i < count; i++) {
       const oscillator = context.createOscillator();
       oscillator.type = "sine";
       const gain = context.createGain();
@@ -79,14 +87,14 @@ export function useGlidingTones(on: boolean, voices: readonly Voice[], volume: n
       for (const oscillator of oscillators) oscillator.stop();
       void context.close();
     };
-  }, [on, Context]);
+  }, [on, Context, count]);
 
   // After the graph's effect, so the frame that turns the sound on tunes it at once.
   useEffect(() => {
     const g = graph.current;
     if (!g) return;
     const now = g.context.currentTime;
-    g.master.gain.setTargetAtTime((MASTER * clamp(volume, 0, 1)) / VOICES, now, GLIDE_S);
+    g.master.gain.setTargetAtTime((MASTER * clamp(volume, 0, 1)) / g.oscillators.length, now, GLIDE_S);
     g.oscillators.forEach((oscillator, i) => {
       const voice = voices[i];
       if (voice) oscillator.frequency.setTargetAtTime(playedHz(voice.hz), now, GLIDE_S);
