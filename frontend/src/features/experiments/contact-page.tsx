@@ -11,7 +11,7 @@ import {
 } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
-import { formatNumber } from "@/shared/lib/format";
+import { formatNumber, formatSig } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import type { ContactTableRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -572,9 +572,13 @@ function ContactIce({
               {
                 id: "y",
                 title: `${t("experiments.contact.chart.melted")} (%)`,
-                format: (v) => formatNumber(v, 0, locale),
+                // Fitted to the two plates shown, not pinned at 0–100: foam on both
+                // melts a quarter of a per cent in ten minutes, a flat line on a
+                // 100 % scale (Marcel, 2026-12-03: "autoscale"). Both lines share
+                // this one axis, so the comparison stays true. Ticks as small as
+                // 0.05 need their digits.
+                format: (v) => formatSig(v, locale, 2),
                 includeZero: true,
-                domain: [0, 100],
               },
             ]}
             x={{
