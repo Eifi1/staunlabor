@@ -363,6 +363,10 @@ function ContactTouch({ table, onTable }: { table: ContactTable; onTable: (next:
   );
 }
 
+/** The ice card's two plates, as its tiles and legend name them: two plates of
+ *  one material would otherwise read twice the same (Marcel, 2026-12-03). */
+const SIDES = ["left", "right"] as const;
+
 /** Two plates side by side on the table, an ice cube on each, melted from below. */
 const ICE = { width: 400, height: 200, plateTop: 150, plateBottom: 185, plateW: 170, scale: 2400 } as const;
 
@@ -505,8 +509,13 @@ function ContactIce({
   const names = plates.map((n) => t(`experiments.contact.blocks.${n}`));
   const inText = plates.map((n) => t(`experiments.contact.in_text.${n}`));
   const iceSeries = [
-    { key: "left", label: names[0], color: hue(0) },
-    { key: "right", label: names[1], color: hue(4), dash: plates[0] === plates[1] ? 1 : undefined },
+    { key: "left", label: t("experiments.contact.ice.legend_left", { block: names[0] }), color: hue(0) },
+    {
+      key: "right",
+      label: t("experiments.contact.ice.legend_right", { block: names[1] }),
+      color: hue(4),
+      dash: plates[0] === plates[1] ? 1 : undefined,
+    },
   ];
   // For one and the same layer, a millimetre: the slower plate's time over the faster's, (e_fast/e_slow)².
   const both = [a, b];
@@ -598,14 +607,14 @@ function ContactIce({
               { key: "time", label: t("experiments.contact.figures.time"), value: clock, digits: 0, unit: "s" },
               ...([0, 1] as const).map((i) => ({
                 key: `melted-${i}`,
-                label: t("experiments.contact.figures.melted", { block: inText[i] }),
+                label: t(`experiments.contact.figures.melted_${SIDES[i]}`, { block: names[i] }),
                 value: mm(melted[i]),
                 digits: melted[i] < 1e-3 ? 2 : 1,
                 unit: "mm",
               })),
               ...([0, 1] as const).map((i) => ({
                 key: `depth-${i}`,
-                label: t("experiments.contact.figures.depth", { block: inText[i] }),
+                label: t(`experiments.contact.figures.depth_${SIDES[i]}`, { block: names[i] }),
                 value: cm(depthM(i === 0 ? a : b, clock)),
                 digits: depthM(i === 0 ? a : b, clock) < 0.01 ? 2 : 1,
                 unit: "cm",
