@@ -166,6 +166,14 @@ export const THIRD_SERIES = "2026-11-24";
  */
 export const FOURTH_SERIES = "2026-12-02";
 
+/**
+ * The day the fifth series ships (`docs/plan.md`, "The fifth series"): twenty
+ * exhibits chosen for the topics the 65 left thin. A placeholder until the
+ * deploy, then the deploy's day (or the day after, if that is a round's
+ * Monday), so no week already drawn moves.
+ */
+export const FIFTH_SERIES = "2026-12-15";
+
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
   {
