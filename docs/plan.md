@@ -373,3 +373,76 @@ The open points, settled with the series' start:
   reference that does not hold is replaced or its claim dropped.
 - **One start date,** `FOURTH_SERIES`, the deploy's day (or the day after,
   if that is a round's Monday, as with the third series).
+
+## The fifth series: twenty more exhibits, chosen for the topics (decided 2026-12-03)
+
+Twenty exhibits, built the way the 65 are (a pure Python engine, a port to
+`simulate/` where a hand must be answered at 60 frames a second, check cases
+against a result in the literature), for the release after the kits' 0.68.
+Marcel, 2026-12-03: "Erstelle noch mehr Experimente, die beim nächsten
+Release in frage kommen. Achte dabei auf eine gute Bereichsabdeckung." The
+65 lean on oscillation (18) and energy (14), while sound had two, heat three,
+and momentum, chance, geometry and perception four each. So the twenty bring
+none to energy, one to oscillation, and two to five to each of the thin
+ones. After them the topics run from 6 to 10 exhibits, oscillation's 19 and
+energy's 14 aside:
+
+| Topic | 65 | +20 | 85 |
+| --- | --- | --- | --- |
+| sound | 2 | 4 | 6 |
+| heat | 3 | 4 | 7 |
+| momentum | 4 | 3 | 7 |
+| chance | 4 | 2 | 6 |
+| geometry | 4 | 5 | 9 |
+| perception | 4 | 2 | 6 |
+| electricity | 5 | 3 | 8 |
+| flow | 6 | 4 | 10 |
+| light | 8 | 2 | 10 |
+| angular momentum, equilibrium | 8 each | 0 | 8 each |
+| energy | 14 | 0 | 14 |
+| oscillation | 18 | 1 | 19 |
+
+Eighteen of the twenty have a model in the Swiss Science Center
+Technorama's own list of its exhibits (its Explorer, named in the last
+column, checked again per exhibit as it is built), so the site's line "most
+… inspired by" holds of 85 with room to spare. The other two, the coffee and
+the water rocket, are classroom classics.
+
+| # | Exhibit | At the exhibit | Checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The singing glass | A wine glass rubbed on its rim sings; with water in it, lower. | The glass's ring mode loaded by the liquid, f/f₀ = [1 + α(ρ_l/ρ_g)(R/a)(h/H)⁴]^(−1/2) (French, *Am. J. Phys.* 1983) | sound, oscillation | Glasklänge |
+| 2 | The hot-air organ | A glowing grid a quarter of the way up a vertical tube makes it howl; at the middle it stays silent. | The tube's tone, f ≈ c/(2L) at the gas's temperature; Rayleigh's criterion, the drive greatest at L/4 and none at L/2 (Rijke 1859) | sound, heat | Heissluftorgeln |
+| 3 | The endless scale | A scale climbs and climbs and is never higher. | Octave-spaced partials under one fixed envelope: twelve semitone steps give the same spectrum (Shepard, *JASA* 1964) | sound, perception | Finde den höchsten Ton |
+| 4 | The whispering dishes | Two dishes far apart: a whisper at one focus is heard at the other. | A paraboloid's focus, f = D²/(16 s); a dish gains about (πD/λ)² over open air for a wavelength well under its size, nothing for one above it | sound, geometry | Flüsterstrecke |
+| 5 | The dancing drop | A drop on a plate hisses away at 150 °C, and dances for a minute at 250 °C. | The Leidenfrost point of water near 200 °C; a drop's life on its vapour film (Biance, Clanet & Quéré, *Phys. Fluids* 2003) | heat, flow | Tanzende Wassertropfen |
+| 6 | The convection cells | Oil heated from below lies still, then breaks into cells. | The onset at a Rayleigh number of 1708 and a cell of about 2d (Chandrasekhar 1961), or Marangoni's onset if the exhibit's layer is open: which one, the builder settles | heat, flow | Wärmeströmungs-Zellen |
+| 7 | Milk now or later? | Coffee to drink in ten minutes: pour in the cold milk now, or just before? | Newton's law of cooling and the mixture's heat: milk now is warmer, as the hotter black coffee loses heat faster; only milk left out on the table, warming, can turn it | heat | – |
+| 8 | The jumping ring | An aluminium ring on a coil's iron core shoots up when the current comes on; a slit ring stays put; a cooled one flies higher. | The ring's current lagging the field by atan(ωL/R), the force from the two currents (Elihu Thomson 1887) | electricity, momentum | Elektromagnetkanone |
+| 9 | The bent electron beam | An electron beam in a glass bulb curls into a circle between two coils. | r = mv/(eB), v = √(2eU/m), Helmholtz coils' B = (4/5)^(3/2)·μ₀NI/R; e/m = 1.7588·10¹¹ C/kg (CODATA) | electricity | Elektronen ablenken |
+| 10 | Current from the Earth's field | A large coil turned by a crank: the needle swings, and the Earth is the magnet. | U = N·B·A·ω·sin ωt, B at Winterthur from the World Magnetic Model | electricity | Der Dreh mit der Spule |
+| 11 | The lasso chain | A loop of chain flung off a spinning wheel runs over the floor keeping its shape; a knock makes a kink that stands still. | In a chain running along itself at v, T = λv² makes any shape a solution, and a wave runs at √(T/λ) = v, so a kink stands still (Aitken 1878) | momentum | Lasso-Kette |
+| 12 | The water rocket | A bottle with water, pumped to 4 bar: how much water for the highest flight? | Tsiolkovsky's Δv = u·ln(m₀/m₁) as the limit; the best fill about a third of the bottle (Finney, *Am. J. Phys.* 2000) | momentum, flow | – |
+| 13 | The dice without a winner | Four dice: whichever one you pick, your opponent picks one that beats it two times in three. | Efron's dice, each beating the next with probability exactly 2/3 (Gardner, *Sci. Am.* 1970) | chance | Efronsche Würfel |
+| 14 | The dice snake | A row of dice; start anywhere and step on by the eyes shown: two starting apart almost always end on the same die. | The Kruskal count, the chance two paths meet (Lagarias, Rains & Vanderbei 2009) | chance | Würfelschlange |
+| 15 | The hyperbolic slot | A straight rod, slanted on a turning axle, passes through a curved slot. | The rod sweeps a hyperboloid of one sheet; its section with the pane is a hyperbola | geometry | Hyperbelschlitz |
+| 16 | The mirror angle | Two hinged mirrors: close them and what stands between them multiplies. | 360°/α − 1 images where 360°/α is whole | geometry, light | Spiegelwinkel |
+| 17 | The oloid | A body of two discs rolls down a slope, wobbling, touching the floor with every point of its surface. | Its area is the sphere's of the discs' radius, 4πr², its volume about 3.0524 r³ (Dirnböck & Stachel 1997) | geometry | Taumelroller – das Oloid |
+| 18 | The Pulfrich pendulum | A pendulum swinging in a plane, seen with a dark glass over one eye, circles. | The darker eye sees later; the delay times the speed is a disparity, the depth of the ellipse seen (Pulfrich 1922) | perception | Drehschatten |
+| 19 | The water bell | Water from a nozzle against a disc closes into a glassy bell. | The sheet's path under its surface tension and gravity, and where it closes (Taylor 1959; Clanet, *J. Fluid Mech.* 2001) | flow | Wasserglocke |
+| 20 | The window to the sky | Seen from under water, the whole sky lies in a round window overhead, a mirror around it. | Snell's window, a half-angle of arcsin(1/1.333) ≈ 48.6°, 97° across; its radius d·tan 48.6° at a depth d | light, geometry | Himmelsfenster |
+
+The open points, settled with the series' start:
+
+- **No new topic:** the twenty fit under the thirteen there are.
+- **"Inspired by" only where it holds,** checked per exhibit against the
+  museum's own description, as in the third and fourth series.
+- **The sources are read before an exhibit is built:** the references above
+  were written from memory; each check case quotes its source, and a
+  reference that does not hold is replaced or its claim dropped.
+- **Sound** (the glass, the organ, the scale, the dishes): muted until the
+  reader turns it on, as Doppler's and Rubens' are.
+- **One start date,** `FIFTH_SERIES`, the deploy's day (or the day after, if
+  that is a round's Monday), a placeholder until then.
+- **Built on the kits' 0.68** (`chore/kits-0.68`, waiting for its PR): the
+  series' branch starts from it, so the twenty use the kit's slider, log
+  axes and test helpers from their first line.
