@@ -515,7 +515,7 @@ function WaterwheelPlay({
         </>
       }
     >
-      <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${STAGE.two}`}>
+      <div className={`view-group grid grid-cols-1 gap-4 sm:grid-cols-2 ${STAGE.two}`}>
         <figure className="space-y-1">
           {wheel}
           <figcaption className="text-center text-caption text-muted">

@@ -349,7 +349,7 @@ function PulfrichPlay({
   const shown = figures(p);
   const scaleFor = figures(glassed(p));
   const views = (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-center">
+    <div className="view-group grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-center">
       <TopView p={p} t={time} scaleFor={scaleFor} />
       <FrontView p={p} t={time} />
     </div>

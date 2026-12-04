@@ -282,7 +282,7 @@ function WellPlay({
   }, [laps, f, hue, locale, t]);
 
   const views = (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-center">
+    <div className="view-group grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-center">
       <TopView f={f} trail={frame.trail} ride={frame.ride} />
       <SideView f={f} ride={frame.ride} />
     </div>

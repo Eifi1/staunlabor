@@ -344,7 +344,7 @@ function ShepardPlay({
   const answered = { shown: held.shown || Math.abs(step) >= SEMITONES, show: held.show };
 
   const views = (
-    <div className="space-y-4">
+    <div className="view-group space-y-4">
       <Keyboard lit={shown.note} onKey={preview ? undefined : (k) => go(nearestStep(step, k))} />
       <div className="mx-auto grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="sm:col-span-2">

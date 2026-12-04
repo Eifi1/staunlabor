@@ -85,6 +85,22 @@ site's header, and the random and the next exhibit at the page's foot give
 way to the bar's. The body keeps the bar's height clear under the footer,
 and the kit's toasts stand above it.
 
+**The drawing in sight on a phone** (Marcel, 2026-12-04: "Auf mobile sieht
+man die Abbildung nicht gleichzeitig mit der Bedienung der Slider"; vertical
+sliders, a sheet of controls and only tighter sliders were weighed, and he
+chose this): in "Try it" the first view stays under the header while the
+controls scroll beneath it, through every card of the part, at most 40 % of
+the screen's height (`app.css`, `stage.ts`). A sticky box cannot leave its
+parent, and on 57 pages the controls that change the exhibit stand in a card
+of their own after the drawing's; so on a phone the cards of "Try it" lay
+their frames flat and the part is one column. The rule takes the views' first
+drawing, or the first in their first figure; a page whose first view is a
+group of views, or that has no `SIDE` views, marks its group `view-group` (its
+first stays), and the race and the coil mark their one view `sticky-view` (the
+coil's column `flat` as well). Checked on every exhibit at 390
+and 360 px and at the largest text size: scrolled to each control after the
+drawing, the drawing is in sight above it.
+
 The prose reads at 75 characters a line at most (a paragraph across a wide
 screen ran to some 250); the figures, charts and equations keep the page's
 full width. The frame (`exhibit-frame.tsx`) owns all of this, so every page

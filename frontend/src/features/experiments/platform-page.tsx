@@ -181,7 +181,7 @@ function PlatformPlay({ exhibit, preview = false, paused = false }: { exhibit: P
         </>
       }
     >
-      <div className={`grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] ${STAGE.withSide}`}>
+      <div className={`view-group grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] ${STAGE.withSide}`}>
         <PlatformView body={body} platform={platform} posture={view.posture} angleRad={view.angle} />
         <div className="space-y-4">
           <Switch

@@ -272,7 +272,7 @@ function BouncePlay({
   }, [struckKey, click, runs]);
 
   const views = (
-    <div className="space-y-2">
+    <div className="view-group space-y-2">
       <DropView balls={balls} height={height} heights={heights} />
       <RhythmStrip runs={runs} time={runTime} span={still} />
     </div>

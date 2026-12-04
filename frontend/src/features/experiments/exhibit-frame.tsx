@@ -167,7 +167,7 @@ export function ExhibitFrame({
           overview ticks it from then on (`tried.ts`). Captured, so a control
           that stops its event still counts. */}
       <section
-        className="space-y-4"
+        className="try-it space-y-4"
         aria-labelledby={PARTS.tryIt}
         onPointerDownCapture={tried}
         onKeyDownCapture={tried}

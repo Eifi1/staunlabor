@@ -208,14 +208,16 @@ function RacePlay({
         </>
       }
     >
-      <RaceView
-        tracks={tracks}
-        drop={spec.drop_m}
-        run={spec.run_m}
-        layout={layout}
-        states={states}
-        label={t("experiments.race.play.view")}
-      />
+      <div className="sticky-view">
+        <RaceView
+          tracks={tracks}
+          drop={spec.drop_m}
+          run={spec.run_m}
+          layout={layout}
+          states={states}
+          label={t("experiments.race.play.view")}
+        />
+      </div>
       {/* Each ball's velocity and acceleration, as arrows from one point and as
           numbers beside, so that which balls brake harder is obvious. */}
       <div className="space-y-2">

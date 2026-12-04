@@ -379,7 +379,7 @@ function RijkePlay({
   }, [tube, warming, x, preview]);
 
   const view = (
-    <div className="mx-auto w-full max-w-md">
+    <div className="view-group mx-auto w-full max-w-md">
       <TubeView
         tube={tube}
         x={x}

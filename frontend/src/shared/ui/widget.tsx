@@ -38,7 +38,7 @@ export function WidgetCard({
   id?: string;
 }) {
   return (
-    <Card padding="md" density="compact" className="space-y-4" id={id}>
+    <Card padding="md" density="compact" className="widget-card space-y-4" id={id}>
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">

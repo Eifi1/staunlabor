@@ -467,7 +467,7 @@ function WindowPlay({
   useFrameLoop(preview && !paused, (dt) => setTime((s) => s + dt));
   const shown: Pool = preview ? { ...pool, eye_m: 2 - 1.5 * Math.cos((2 * Math.PI * time) / PREVIEW_CYCLE_S) } : pool;
   const views = (
-    <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-[3fr_2fr]">
+    <div className="view-group grid grid-cols-1 items-start gap-4 md:grid-cols-[3fr_2fr]">
       <figure className="space-y-1">
         <SectionView pool={shown} onPool={preview ? undefined : onPool} />
         {!preview && (

@@ -440,7 +440,7 @@ function ConvectionPlay({
   });
 
   const views = (
-    <div className="mx-auto grid w-full grid-cols-1 items-center gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+    <div className="view-group mx-auto grid w-full grid-cols-1 items-center gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <SideView layer={layer} amplitude={view.amplitude} flow={view.flow} />
       <div className="mx-auto w-full max-w-[14rem] sm:max-w-none">
         <TopView layer={layer} amplitude={view.amplitude} />

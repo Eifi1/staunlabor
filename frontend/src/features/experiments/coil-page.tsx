@@ -294,7 +294,7 @@ function CoilPlay({
       {/* One column at most 64rem wide: across a wide screen the two buttons
           stood over 1000 px apart, too far for a hand on a mouse and an eye on
           the coil (the review of 2026-11-19). */}
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-4">
+      <div className="flat mx-auto flex w-full max-w-5xl flex-col gap-4">
         {/* Who presses comes first, above the track, as on the sphere's page:
           under the readings it went unnoticed, and with it the perfect timing
           the auto mode offers. */}
@@ -332,7 +332,7 @@ function CoilPlay({
         <p className={`text-sm font-medium ${view.reached[0] && view.reached[1] ? "text-success" : "text-primary"}`}>
           {t(view.reached[0] && view.reached[1] ? "experiments.coil.play.done" : "experiments.coil.play.aim")}
         </p>
-        <div className="relative">
+        <div className="sticky-view relative">
           <CoilTrack
             exhibit={exhibit}
             x={view.x}

@@ -642,7 +642,7 @@ function SlotPlay({
 
   const tight = slot === "arc" && shown.arc_room_m < 0 && held?.shown ? turnAtHeight(rod, -shown.arc_tight_z_m) : null;
   const views = (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-center">
+    <div className="view-group grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-center">
       <SlantView
         rod={rod}
         slot={slot}

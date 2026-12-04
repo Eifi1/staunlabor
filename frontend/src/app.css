@@ -78,6 +78,56 @@
   }
 }
 
+/* "Try it" on a phone: the first view stays under the header while the
+   controls scroll beneath it, through every card of the part (`stage.ts`,
+   `SIDE`). A sticky box stays inside its parent, so the cards, the grid of
+   views and controls, the views and their first figure lay their boxes flat,
+   and the part is one column with the gaps the grid had. `view-group` marks a
+   page's own group of views whose first should stick, `sticky-view` the one
+   view of a page laid out otherwise and `flat` a box round it to lay flat. A drawing is at most 40 % of the screen's
+   height there, letterboxed as `STAGE.wide` is (a canvas by `object-fit`); the
+   page's colour above and beside the view hides what scrolls past between it
+   and the header or beside a narrower one, a shadow below it. */
+@media (width < 48rem) {
+  .try-it {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .try-it :is(.widget-card, .side-grid, .side-views, .view-group, .flat),
+  .try-it :is(.side-views, .view-group) > figure:first-child {
+    display: contents;
+  }
+  .try-it > *,
+  .try-it :is(.widget-card, .side-grid, .side-views, .view-group, .flat) > *,
+  .try-it :is(.side-views, .view-group) > figure:first-child > * {
+    margin-block: 0;
+  }
+  .try-it :is(.side-views, .view-group) > :first-child:not(figure, .view-group),
+  .try-it :is(.side-views, .view-group) > figure:first-child > :first-child:not(.view-group),
+  .try-it .sticky-view {
+    position: sticky;
+    top: 3.5rem;
+    z-index: 10;
+    box-shadow:
+      0 -0.75rem 0 0 var(--bg-page),
+      -3rem 0 0 0 var(--bg-page),
+      3rem 0 0 0 var(--bg-page),
+      0 0.5rem 0.75rem -0.5rem rgb(0 0 0 / 0.35);
+    &:is(svg, canvas),
+    & :is(svg, canvas) {
+      max-height: 40dvh;
+      object-fit: contain;
+    }
+    /* A square box that draws into itself (a canvas laid over it): kept
+       square, narrower, since its drawing reads the box's own shape. */
+    &.aspect-square:not(svg, canvas) {
+      max-width: 40dvh;
+      margin-inline: auto;
+    }
+  }
+}
+
 /* A results figure reads as a column of numbers, so the digits have to line up
    even when the values do not — proportional digits make a table of forces
    impossible to scan down. */

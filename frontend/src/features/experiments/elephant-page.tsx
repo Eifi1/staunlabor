@@ -253,7 +253,7 @@ function ElephantPlay({
         </>
       }
     >
-      <div className={`grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] ${STAGE.withSide}`}>
+      <div className={`view-group grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] ${STAGE.withSide}`}>
         <ElephantView elephant={exhibit} tiltDeg={view.tilt} ball={view.ball} streaks={view.streaks} />
         <div className="space-y-4">
           <SliderField

@@ -54,6 +54,18 @@ export const STAGE = {
 export const VIEW_FRAME = "w-full rounded-lg border border-subtle bg-surface-2 text-muted";
 
 /**
+ * On a phone the first view stays in sight while the reader works the controls
+ * under it (Marcel, 2026-12-04: "Auf mobile sieht man die Abbildung nicht
+ * gleichzeitig mit der Bedienung der Slider"): the views' first drawing, or
+ * the first in their first figure, sticks under the header, at most 40 % of
+ * the screen's height, until "Try it" ends. A sticky box cannot leave its
+ * parent, and the controls that change the exhibit stand in a card of their
+ * own after the one with the drawing; so on a phone the cards of "Try it", the
+ * grid and the views lay their boxes flat (`display: contents`) and the part
+ * itself is the column they stand in. `side-grid`, `side-views`, `widget-card`
+ * and `try-it` name them for that rule (`app.css`), which only a phone's width
+ * reads.
+ *
  * The views and their controls from `2xl` up: views on the left, an 18rem
  * column on the right, and the order in the markup kept for the narrower
  * widths, where the controls follow the views. `top` is what stands above the
@@ -69,9 +81,9 @@ export const VIEW_FRAME = "w-full rounded-lg border border-subtle bg-surface-2 t
  * holds every page's cap to its views' width.
  */
 export const SIDE = {
-  grid: "grid grid-cols-1 gap-4 2xl:grid-cols-[minmax(0,1fr)_18rem] 2xl:grid-rows-[auto_1fr] 2xl:items-start",
+  grid: "side-grid grid grid-cols-1 gap-4 2xl:grid-cols-[minmax(0,1fr)_18rem] 2xl:grid-rows-[auto_1fr] 2xl:items-start",
   top: "2xl:col-start-2 2xl:row-start-1",
-  views: "space-y-4 2xl:col-start-1 2xl:row-span-2 2xl:row-start-1",
+  views: "side-views space-y-4 2xl:col-start-1 2xl:row-span-2 2xl:row-start-1",
   column: "space-y-4 2xl:col-start-2 2xl:row-start-2",
   cap: {
     xs: "2xl:mx-auto 2xl:max-w-[calc(20rem_+_19rem)]",

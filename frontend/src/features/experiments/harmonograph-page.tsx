@@ -252,7 +252,7 @@ function HarmonographPlay({ h, preview = false, paused = false }: { h: Harmonogr
         </>
       }
     >
-      <div className={`grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] ${STAGE.withSide}`}>
+      <div className={`view-group grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] ${STAGE.withSide}`}>
         <figure className="space-y-1">
           {picture}
           <figcaption className="text-center text-caption text-muted">
