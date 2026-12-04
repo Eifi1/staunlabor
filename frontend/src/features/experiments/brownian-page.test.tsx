@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { fireEvent, screen } from "@testing-library/react";
 import { E, legends, mockExperiments, setSlider, showAnswer } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 import { BrownianPage } from "./brownian-page";
 import { useTried } from "./tried";
 
@@ -46,6 +47,19 @@ describe("Brownian motion", () => {
     expect(screen.getByText(E.brownian.figures.expected)).toBeInTheDocument();
     expect(screen.getByText(E.brownian.play.expected)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: E.brownian.play.end })).not.toBeInTheDocument();
+  });
+
+  it("starts again from the start, running, after a run has come to its end", async () => {
+    renderWithProviders(<BrownianPage />);
+    await screen.findByRole("img", { name: E.brownian.view });
+    const run = screen.queryByRole("button", { name: PLAY.run });
+    if (run) fireEvent.click(run);
+    fireEvent.click(screen.getByRole("button", { name: E.brownian.play.end }));
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: PLAY.restart }));
+    // Running again: the button offers to pause, the run is back at its start.
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: E.brownian.play.end })).toBeInTheDocument();
   });
 
   it("takes the next seed for new droplets, and a droplet twice as large has half the D", async () => {
