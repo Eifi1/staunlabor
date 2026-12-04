@@ -34,8 +34,14 @@ def stored(writer: Any) -> Any:
 
 
 def test_the_browser_s_cases_are_what_the_engine_answers(writer: Any, stored: Any):
+    """Held as `simulate.test.ts` holds the ports: within 1e-9, a curve's points
+    within 1e-9 of the curve's largest value. Point by point to 1e-12, CI's
+    Ubuntu 26.04 (CPython 3.14.4) failed what this machine wrote: the lasso's
+    long run, where a last bit rounded the other way grows to 5e-11, and the
+    slot's 1.4e-17, a hyperbola's crossing of zero, as 2.8e-17. A changed model
+    moves its numbers by far more."""
     fresh = json.loads(writer.serialised())
-    found = differences(stored, fresh)
+    found = differences(stored, fresh, rel_tol=1e-9, curves=True)
     assert not found, (
         "engine-cases.json is not what the engine answers; run "
         "`cd backend && uv run python ../scripts/write-experiments-cases.py`, then make the port agree:\n"
