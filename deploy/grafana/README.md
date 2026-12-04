@@ -30,7 +30,7 @@ agent parses into `jsonPayload` (`severity` becomes the entry's severity):
 | Field | Holds |
 | --- | --- |
 | `route` | The route's **template** as FastAPI matched it (`/api/v1/admin/experiments/checks/{exhibit}`), or `unmatched`; never the path as sent, never the query |
-| `method`, `status` | The method (`OTHER` for one no route has) and the status the client got (500 when the app raised) |
+| `method`, `status` | The method (`OTHER` for one no route has) and the status the client got (500 when the app raised; 499 when the client went away before an answer, a closed tab and no server error) |
 | `duration_ms` | From the request entering the app to the last byte handed to the server |
 | `cpu_ms` | Process CPU while the request was in flight, **shared equally among the requests in flight at the same time**: exact for a request that ran alone, and the shares add up to what the process used. `thread_time` would miss the engine, which FastAPI runs in worker threads (a 175 ms cannon call showed 1.3 ms) |
 | `cold` | The first request this process answered |

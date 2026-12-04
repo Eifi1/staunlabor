@@ -93,8 +93,9 @@ backend/staunlabor/
   translations.py       server-kit's review routes wired: who reviews what, the store
   exhibit_checks.py     the exhibit checks' routes: the public list, an admin's verdict
                         kept with the engine's fingerprint (domain/checks/)
-  settings.py           the environment, read once; bootstrap.py the first admin's setup
-  database.py           the accounts' engine (pool 1 + 1) and the request's unit of work
+  settings.py           the environment, read once (with server-kit's DatabaseSettings:
+                        pool 1 + 1, the request's unit of work is server-kit's too);
+                        bootstrap.py the first admin's setup
   models.py             the tables: server-kit's [sql], feedback.sql and translation_review.sql
                         mixins, named here, and the exhibit checks'
 backend/alembic/        the migrations (0001: the accounts' tables, 0002: the feedback's,

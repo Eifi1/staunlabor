@@ -12,6 +12,7 @@ import { SpringPage } from "./spring-page";
 import { useTried } from "./tried";
 import fixtures from "./test-fixtures.json";
 import { beatS, exchangeShare, tunedRadiusM, type WilberforceSpring } from "./simulate/spring";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 
 const S = fixtures.defaults.spring as WilberforceSpring;
 
@@ -71,7 +72,7 @@ describe("the Wilberforce spring", () => {
     vi.spyOn(view, "getBoundingClientRect").mockReturnValue({ ...box, toJSON: () => ({}) });
     const px = (x: number, y: number) => ({ clientX: x - x0, clientY: y - y0 });
     // Paused first, so the weight stands where the hand leaves it.
-    const pause = screen.queryByRole("button", { name: E.play.pause });
+    const pause = screen.queryByRole("button", { name: PLAY.pause });
     if (pause) fireEvent.click(pause);
     const hold = view.querySelector("rect.cursor-grab")!;
     fireEvent.pointerDown(hold, { pointerId: 1, ...px(0, 210) });
@@ -80,13 +81,13 @@ describe("the Wilberforce spring", () => {
     expect(within(bars).getByText("100 %")).toBeInTheDocument();
     expect(within(bars).getByText("0 %")).toBeInTheDocument();
     fireEvent.pointerUp(view, { pointerId: 1 });
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 
   it("lets go in a mode from its button", async () => {
     renderWithProviders(<SpringPage />);
     await screen.findByRole("img", { name: E.spring.view });
     fireEvent.click(screen.getByRole("button", { name: E.spring.play.starts.fast }));
-    expect(screen.getByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 });

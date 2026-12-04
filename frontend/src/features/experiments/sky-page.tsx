@@ -1,19 +1,15 @@
 import { useId, useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Switch } from "@eifi1/ui-kit";
+import { Switch, holdTouch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { holdTouch } from "@/shared/ui/grab";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop } from "./play";
 import { settingNumber, useCheckSetting, useTakeCheckRequest } from "./check-setting";
 import { WAVELENGTHS_NM, css, lamp, onScreen, seen } from "./simulate/colour";
 import {
@@ -35,6 +31,7 @@ import {
 } from "./simulate/sky";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /**
  * The tube's drawing: the lamp, the tube from `left` to `right`, the window at

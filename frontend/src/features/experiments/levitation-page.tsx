@@ -1,12 +1,11 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -14,6 +13,7 @@ import { PreviewPending, type PreviewMode } from "./preview-mode";
 import { hover, liftKg, type Base, type Hover, type Top } from "./simulate/levitation";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 const LIFT_HUE = 0;
 /** The chart's heights over the ring's face, in centimetres. */

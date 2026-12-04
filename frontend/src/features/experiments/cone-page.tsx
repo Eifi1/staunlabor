@@ -1,20 +1,18 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { AlertBanner, Button, LoadingState } from "@eifi1/ui-kit";
+import { AlertBanner, Button, LoadingState, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ConeFrontView, ConeSideView } from "./cone-views";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
-import { useFrameLoop } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import {
@@ -34,6 +32,7 @@ import {
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { STEP_S } from "./simulate/numerics";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Real time, or four times slower: the roll takes a second and a half. */
 const SPEEDS = [1, 0.25] as const;
@@ -200,7 +199,7 @@ function ConePlay({ ex, held, preview = false, paused = false }: { ex: ConeExhib
             <Hand className="size-4" aria-hidden />
             {t("experiments.cone.play.let_go")}
           </Button>
-          <RunPauseButton running={rolling} onToggle={() => setRolling(!rolling)} />
+          <RunPauseButton running={rolling} onRunningChange={setRolling} />
         </>
       }
     >

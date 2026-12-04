@@ -34,8 +34,14 @@ def stored(writer: Any) -> Any:
 
 
 def test_the_browser_s_cases_are_what_the_engine_answers(writer: Any, stored: Any):
+    """Held as `simulate.test.ts` holds the ports: within 1e-9, a curve's points
+    within 1e-9 of the curve's largest value. Point by point to 1e-12, CI's
+    Ubuntu 26.04 (CPython 3.14.4) failed what this machine wrote: the lasso's
+    long run, where a last bit rounded the other way grows to 5e-11, and the
+    slot's 1.4e-17, a hyperbola's crossing of zero, as 2.8e-17. A changed model
+    moves its numbers by far more."""
     fresh = json.loads(writer.serialised())
-    found = differences(stored, fresh)
+    found = differences(stored, fresh, rel_tol=1e-9, curves=True)
     assert not found, (
         "engine-cases.json is not what the engine answers; run "
         "`cd backend && uv run python ../scripts/write-experiments-cases.py`, then make the port agree:\n"
@@ -111,6 +117,22 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     dice_runs = stored["decay"]["runs"]
     assert {r["seed"] for r in dice_runs} >= {0, 2**32 - 1}, "runs from seeds at both ends of the 32 bits"
     assert any(r["dice"] == 1 for r in dice_runs) and any(r["dice"] == 1000 for r in dice_runs), "one die, a thousand"
+    efron_odds = stored["dice"]["odds"]
+    assert {o["dice"] for o in efron_odds} == {1, 2}, "Efron's dice one each and two each"
+    assert any(o["odds"]["draws"] > 0 for o in efron_odds), "dice that end level, two each"
+    duels = stored["dice"]["runs"]
+    assert {r["seed"] for r in duels} >= {0, 2**32 - 1}, "games from seeds at both ends of the 32 bits"
+    assert {r["games"] for r in duels} >= {1, 1000}, "one game, and the most"
+    snakes = stored["snake"]
+    assert {c["sides"] for c in snakes["curves"]} == {4, 6, 8, 10, 12}, "every die the page offers"
+    assert any(len(c["starts"]) == 1 for c in snakes["curves"]), "one path, never apart"
+    rows = snakes["rows"]
+    assert {r["seed"] for r in rows} >= {0, 2**32 - 1}, "rows from seeds at both ends of the 32 bits"
+    meetings = [m["die"] for r in rows for m in r["meetings"]]
+    assert None in meetings and any(m is not None for m in meetings), "paths that meet, and paths that stay apart"
+    tallies = snakes["tallies"]
+    assert any(t["seed"] + t["rows"] > 2**32 for t in tallies), "a run of rows past 2³² − 1"
+    assert any(t["rows"] == 10_000 for t in tallies), "the most rows a run throws"
     films = stored["film"]["cases"]
     assert {c["tears"] for c in films} == {True, False}, "a film between the rings, and one torn"
     assert {c["figures"]["least"] for c in films if not c["tears"]} == {True, False}, "the least area, and not"
@@ -148,6 +170,17 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert len({c["figures"]["best_between"] for c in sheets}) >= 2, "more is better, and a best count of filters"
     shares = {s for c in stored["contact"]["tables"] for b in c["blocks"] for s in b["melted_share"]}
     assert {0.0, 1.0} <= shares and any(0 < s < 1 for s in shares), "no ice melted, some, and the whole cube"
+    mugs = stored["coffee"]
+    assert {k["cups"]["milk"] for k in mugs} == {"fridge", "table", "room"}, "every place the milk waits"
+    assert {k["figures"]["turning_half_s"] is None for k in mugs} == {True, False}, "a turn, and none"
+    assert any(k["figures"]["warmer_k"] < 0 for k in mugs), "milk later warmer"
+    layers = stored["convection"]["layers"]
+    assert {k["figures"]["rise_s"] is None for k in layers} == {True, False}, "rolls that come, and a still layer"
+    assert {k["layer"]["top"] for k in layers} == {"lid", "open"}, "the oil under a lid, and open"
+    assert {k["layer"]["oil"] for k in layers} == {"thin", "medium", "thick"}, "every oil"
+    drops = stored["leidenfrost"]
+    assert {f for h in drops["hotplates"] for f in h["floats"]} == {True, False}, "a drop floating, and touching"
+    assert {r["run"]["gone_s"] is None for r in drops["runs"]} == {True, False}, "a drop gone, and one outliving it"
     held = [e for r in stored["buckling"]["rulers"] for e in r["ends"]]
     assert {e["ends"] for e in held} == {"clamped_free", "pinned_pinned", "clamped_clamped"}, "every way of holding"
     bows = [p for e in held for p in e["postures"]]
@@ -168,6 +201,12 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert {w["motion"] for w in wheels} == every, "spokes standing, forwards, backwards, undecided"
     assert {w["mark_motion"] for w in wheels} == every, "the mark standing, forwards, backwards, undecided"
     assert {len(w["still_hz"]) for w in wheels} >= {0, 4}, "a wheel standing at no rate of the dial, and at four"
+    pendulums = stored["pulfrich"]["pendulums"]
+    assert {k["figures"]["sense"] for k in pendulums} == {"clockwise", "anticlockwise", "none"}, "either eye, none"
+    depths = [d for k in pendulums for d in k["depth"]]
+    assert min(depths) < 0 < max(depths) and 0.0 in depths, "seen in front, behind, and in the plane"
+    crossed = [c["crossing"][1] - c["at"][2] for c in stored["pulfrich"]["crossings"]]
+    assert min(crossed) < 0 < max(crossed), "pictures crossed and uncrossed"
     polygons = stored["wheels"]["wheels"]
     assert {p["cut"]["at_m"] is None for p in polygons} == {True, False}, "a triangle that cuts in, wheels that fit"
     cuts = [g for p in polygons for g in p["roads"]["catenary"]["cut"]["values"]]
@@ -179,6 +218,13 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert {k["figures"]["constant"] for k in laid} == {True, False}, "rollers of constant width, and the oval"
     pushes = [x for k in laid for s in k["starts"] for x in s["pushes"]]
     assert min(pushes) < 0 < max(pushes), "the board pushed back and on"
+    slotted = stored["slot"]["rods"]
+    rooms = [k["figures"]["arc_room_m"] for k in slotted]
+    assert min(rooms) < 0 < max(rooms), "a rod that would cut into the arc, and one the arc lets through"
+    turned = [t for k in slotted for t in k["turns"]]
+    assert {t["crossing"] is None for t in turned} == {True, False}, "the rod behind the axle, and through the pane"
+    assert {t["in_pane"] for t in turned if t["crossing"]} == {True, False}, "through the pane, and past its edge"
+    assert {p for k in slotted for p in k["about"]["on_pane"]} == {True, False}, "points on the pane, and off it"
     bounced = {(r < inner, r > outer) for r, inner, outer, _ in stored["unstir"]["reflects"]}
     assert {(True, False), (False, True), (False, False)} <= bounced, "kicked through either wall, and inside"
     moves = stored["unstir"]["moves"]
@@ -199,6 +245,12 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     }, "the sun and a lamp, once and twice reflected"
     assert {c["setup"]["distance"] for c in cups if c["setup"]["light"] == "lamp"} >= {1.0, 1000.0}, "rim and far"
     assert 0.0 in stored["caustic"]["incidences"], "the middle ray, along the line to the light"
+    hinges = stored["kaleidoscope"]["hinges"]
+    assert {h["figures"]["seen"] < h["figures"]["images"] for h in hinges} == {True, False}, "all seen, and not"
+    assert any(len(i["ways_deg"]) == 2 for h in hinges for i in h["images"]), "an image seen through both mirrors"
+    assert any(all(abs(x) < 1e-12 for x in s["xs_m"][1:-1]) for h in hinges for s in h["sights"]), "one in the seam"
+    wholes = {"none" if a["whole"] is None else a["whole"] % 2 for a in stored["kaleidoscope"]["angles"]}
+    assert wholes == {"none", 0, 1}, "even and odd whole parts of a turn, and an angle that goes into none"
     shots = stored["orbit"]["shots"]
     assert {s["run"]["outcome"] for s in shots} == {"landed", "flying", "away"}, "down, round and out of the picture"
     assert any(s["run"]["outcome"] == "landed" and s["run"]["ground_m"] == 0.0 for s in shots), "let fall at the foot"
@@ -226,11 +278,83 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert any(s["sparks"] and s["sparks"][0]["at_s"] == 0.0 for d in droppers for row in d["steps"] for s in row), (
         "a spark at once, the gap narrowed under the voltage"
     )
+    rings = [k for b in stored["ring"]["builds"] for k in b["rings"]]
+    assert any(k["figures"]["float_height_m"] is None and k["figures"]["lag_deg"] for k in rings), "too heavy to lift"
+    assert any(k["figures"]["lag_deg"] is None and k["press"]["peak_m"] == 0.0 for k in rings), "a slit ring"
+    assert any(k["press"]["energy"]["landed_j"] > 0 for k in rings), "a ring back down on the coil"
+    assert any(k["press"]["energy"]["landed_j"] == 0 < k["press"]["peak_m"] for k in rings), "one still flying"
+    assert all(k["press"]["energy"]["switched_j"] > 0 for k in rings), "every press let go at a zero"
+    beams = stored["beam"]
+    ends = {k["trace"]["end"] for k in beams["tubes"] + beams["magnets"]}
+    assert ends == {"glass", "gun", "steps"}, "a beam to the glass, one into the gun, one caught by a magnet"
+    assert {k["figures"]["closes"] for k in beams["tubes"]} == {True, False}, "a circle that closes, and not"
+    assert any(k["figures"]["radius_m"] is None for k in beams["tubes"]), "the coils off"
+    assert {k["magnet"]["north_in"] for k in beams["magnets"]} == {True, False}, "north and south to the glass"
+    cranks = stored["inductor"]
+    assert {r["backwards"] for r in cranks["runs"]} == {True, False}, "turned both ways"
+    steps = [s for b in cranks["builds"] for s in b["steps"]]
+    assert any(s["dt_s"] == 0.0 for s in steps), "a frame of no time"
+    assert any(s["theta_from"] == s["theta_to"] and s["dt_s"] > 0 for s in steps), "the crank held still"
+    assert any(s["theta_to"] < s["theta_from"] for s in steps), "the crank turned back"
+    assert cranks["along_field"]["across_t"] < 1e-19, "the axle along the field cuts nothing"
     tones = [t for k in stored["rubens"]["tubes"] for t in k["tones"]]
     assert {t["figures"]["tall_at_nodes"] for t in tones} == {True, False, None}, "at the nodes, turned over, air"
     assert {t["figures"]["gulping"] for t in tones} == {True, False, None}, "gas drawn back in, and not"
     flows = stored["rubens"]["flows"]
     assert min(flows) < 1 < max(flows) and 1.0 in stored["rubens"]["ratios"], "a dip, a turn, the root's corner"
+    organ = stored["rijke"]["tubes"]
+    zones = [z for k in organ for z in k["zone_m"]]
+    assert None in zones and any(z and z[0] == 0.0 for z in zones), "nowhere, and from the lower end"
+    assert any(z and z[0] > 0 for z in zones), "a zone with a silent stretch below it"
+    onsets = [a["onset_k"] for k in organ for a in k["at"]]
+    assert None in onsets and 20.0 in onsets and any(o and o > 20 for o in onsets), "never, at once, warmed"
+    grown = [s["swell"] for s in stored["rijke"]["swells"]]
+    assert 1.0 in grown and 0.001 in grown, "held full, and died to the hush"
+    scale = stored["shepard"]
+    heard = {d for row in scale["directions"] for d in row}
+    assert heard == {"up", "down", "same", "either"}, "up, down, the same key, half a round"
+    bars = [p["weight"] for e in scale["envelopes"] for tone in e["partials"] for p in tone]
+    assert 0.0 in bars and max(bars) == pytest.approx(1.0), "a partial on the envelope's edge, one on its peak"
+    read = [w for e in scale["envelopes"] for w in e["weights"]]
+    assert 0.0 in read and any(0 < w < 1 for w in read), "the envelope read outside it and inside"
+    dishes = stored["whisper"]["builds"]
+    voices = [f for b in dishes for m in b["mouths"] for f in m["figures"].values()]
+    assert {f["capped"] for f in voices} == {True, False}, "a beam the cap holds, and one Friis's formula sets"
+    assert {f["real_capped"] for f in voices} == {True, False}, "the realistic estimate capped, and not"
+    assert any(f["real_lift_db"] == 0.0 < f["lift_db"] for f in voices), "realistically nothing, ideally a little"
+    whispered = [r["end"] for b in dishes for m in b["mouths"] for r in m["fan"]] + [
+        r["end"] for b in dishes for r in b["traced"]
+    ]
+    assert set(whispered) == {"ear", "past"}, "rays the far dish gathers, and rays past it"
+    assert {m["image"] is None for b in dishes for m in b["mouths"]} == {True, False}, "an image, and too few rays"
+    assert any(h["gain"] < 1 for b in dishes for h in b["by_hz"]), "a dish that does nothing"
+    weak = [a * h["gain"] for b in dishes for m in b["mouths"] for a, h in zip(m["aims"], b["by_hz"], strict=True)]
+    strong = [h["gain"] for b in dishes for m in b["mouths"] for h in b["by_hz"]]
+    assert any(w < 1 < g for w, g in zip(weak, strong, strict=True)), (
+        "a mouth so far off that the near dish does nothing, the far one still gathering"
+    )
+    bells = [c["sheet"] for c in stored["bell"]["bells"]]
+    assert {s["ends"] for s in bells} == {"closed", "above", "basin", "rim", "none"}, "every end a sheet takes"
+    assert any(s["ends"] == "above" and s["end_r_m"] > 0 for s in bells), "a sheet back onto the disc's top"
+    assert any(s["ends"] == "closed" and s["top_m"] > 0 for s in bells), "over its top and down past the disc"
+    oloids = stored["oloid"]
+    assert {k["body"]["shape"] for k in oloids["bodies"]} == {"oloid", "two_circle"}, "both bodies the page offers"
+    quarters = {int(s // oloids["constants"]["QUARTER"]) for s in oloids["progress"]}
+    assert quarters == {0, 1, 2, 3, 4}, "the body set down in every quarter, and at the round's end"
+    halves = {round(s / (oloids["constants"]["QUARTER"] / 2), 9) % 2 for s in oloids["progress"]}
+    assert halves >= {0.0, 1.0}, "at quarters' ends and at their middles, where the leading contact changes"
+    pools = stored["window"]["pools"]
+    sights = {s["kind"] for k in pools for s in k["looking"]}
+    assert sights == {"sky", "mirror"}, "the window and the mirror round it"
+    between = [k["through"] for k in pools if k["pool"]["dispersion_nm2"] > 0]
+    assert any(t[1][5] == 0 and t[3][5] > 0 for t in between), "between the rims, blue mirrored and red let in"
+    assert 0.0 in stored["window"]["elevations"], "the horizon, where no light gets in"
+    rockets = [k["figures"] for k in stored["rocket"]["rockets"]]
+    assert {f["drains"] for f in rockets} == {True, False}, "the water out, and the air spent first"
+    assert any(f["water_kg"] == 0 and f["apogee_m"] > 0 for f in rockets), "the air pulse alone"
+    assert any(f["launch_m_s2"] is None and f["apogee_m"] == 0 for f in rockets), "a rocket that never lifts"
+    assert any(f["launch_m_s2"] is None and f["apogee_m"] > 0 for f in rockets), "one that lifts late"
+    assert any(f["pulse_s"] > 0 for f in rockets) and any(f["landing_m_s"] > 0 for f in rockets), "a pulse, a fall"
     floats = {c["hover"]["state"] for c in stored["levitation"]}
     assert floats == {"hovers", "lands", "slides"}, "a top that hovers, one that lands, one that slides off"
     spheres = stored["sphere"]
@@ -275,3 +399,7 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert any(c["samples"] > 100 for c in stored["maxwell"]), "a jerk sampled inside"
     assert any(c["dp"]["damping_per_s"] > 0 for c in stored["chaos"]), "a damped double pendulum"
     assert {c["regime"] for c in stored["waterwheel"]} == {"still", "steady", "chaotic"}, "every regime of the wheel"
+    chains = stored["lasso"]
+    assert {b["lasso"]["gravity_m_s2"] > 0 for b in chains["builds"]} == {True, False}, "hanging, and weightless"
+    assert all(b["run"]["landed_s"] is None for b in chains["builds"]), "thrown loops still in the air"
+    assert chains["flight"]["run"]["landed_s"] is not None, "a thrown loop that reaches the floor"

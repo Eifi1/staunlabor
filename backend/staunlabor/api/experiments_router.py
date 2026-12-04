@@ -92,6 +92,9 @@ from staunlabor.domain.experiments import (
     sphere_figures,
     wave_figures,
 )
+from staunlabor.domain.experiments.beam import Magnet as BeamMagnet
+from staunlabor.domain.experiments.beam import Tube as BeamTube
+from staunlabor.domain.experiments.bell import Bell as WaterBell
 from staunlabor.domain.experiments.brownian import EXHIBIT_CELSIUS as BROWNIAN_CELSIUS
 from staunlabor.domain.experiments.brownian import EXHIBIT_RADIUS_UM as BROWNIAN_RADIUS_UM
 from staunlabor.domain.experiments.brownian import EXHIBIT_SEED as BROWNIAN_SEED
@@ -99,37 +102,67 @@ from staunlabor.domain.experiments.buckling import Ruler as BucklingRuler
 from staunlabor.domain.experiments.cage import Cage
 from staunlabor.domain.experiments.caustic import Caustic
 from staunlabor.domain.experiments.chladni import DEGREE as CHLADNI_DEGREE
+from staunlabor.domain.experiments.coffee import Cups as CoffeeCups
 from staunlabor.domain.experiments.contact import MATERIALS as CONTACT_MATERIALS
 from staunlabor.domain.experiments.contact import Table as ContactTable
+from staunlabor.domain.experiments.convection import Layer as ConvectionLayer
 from staunlabor.domain.experiments.decay import EXHIBIT_DICE as DECAY_DICE
 from staunlabor.domain.experiments.decay import EXHIBIT_MARKED as DECAY_MARKED
 from staunlabor.domain.experiments.decay import EXHIBIT_SEED as DECAY_SEED
 from staunlabor.domain.experiments.decay import EXHIBIT_SIDES as DECAY_SIDES
+from staunlabor.domain.experiments.dice import EXHIBIT_DIE as DICE_DIE
+from staunlabor.domain.experiments.dice import EXHIBIT_SEED as DICE_SEED
 from staunlabor.domain.experiments.doppler import Pass as DopplerPass
+from staunlabor.domain.experiments.glass import Glass as SingingGlass
+from staunlabor.domain.experiments.inductor import START_TURNS_PER_S as INDUCTOR_START_TURNS_PER_S
+from staunlabor.domain.experiments.inductor import Axle as InductorAxle
+from staunlabor.domain.experiments.inductor import Coil as InductorCoil
+from staunlabor.domain.experiments.inductor import Meter as InductorMeter
 from staunlabor.domain.experiments.jet import Jet as WaterJet
+from staunlabor.domain.experiments.kaleidoscope import Hinge as KaleidoscopeHinge
 from staunlabor.domain.experiments.kapitza import KapitzaPendulum
 from staunlabor.domain.experiments.kelvin import Dropper as KelvinDropper
+from staunlabor.domain.experiments.lasso import Lasso
+from staunlabor.domain.experiments.leidenfrost import PLATE_C as LEIDENFROST_PLATE_C
+from staunlabor.domain.experiments.leidenfrost import Hotplate as LeidenfrostHotplate
 from staunlabor.domain.experiments.mirage import Coin as MirageCoin
 from staunlabor.domain.experiments.mirage import Mirage
 from staunlabor.domain.experiments.moire import Moire
 from staunlabor.domain.experiments.needle import EXHIBIT_RATIO as NEEDLE_RATIO
 from staunlabor.domain.experiments.needle import EXHIBIT_SEED as NEEDLE_SEED
 from staunlabor.domain.experiments.newton_cannon import Cannon as OrbitCannon
+from staunlabor.domain.experiments.oloid import Body as OloidBody
 from staunlabor.domain.experiments.polarizer import POLAROID
+from staunlabor.domain.experiments.pulfrich import Pulfrich
 from staunlabor.domain.experiments.reaction import Reaction
+from staunlabor.domain.experiments.rijke import START_GRID_M as RIJKE_START_GRID_M
+from staunlabor.domain.experiments.rijke import START_K as RIJKE_START_K
+from staunlabor.domain.experiments.rijke import Tube as RijkeTube
+from staunlabor.domain.experiments.ring import EXHIBIT_RINGS as JUMPING_RINGS
+from staunlabor.domain.experiments.ring import Coil as JumpingRingCoil
+from staunlabor.domain.experiments.rocket import Rocket as WaterRocket
 from staunlabor.domain.experiments.rollers import Roller
 from staunlabor.domain.experiments.rubens import Tube as RubensTube
+from staunlabor.domain.experiments.shepard import Envelope as ShepardEnvelope
 from staunlabor.domain.experiments.ship import DAMPING_PER_S as SHIP_DAMPING
 from staunlabor.domain.experiments.ship import Hull as ShipHull
 from staunlabor.domain.experiments.ship import Weight as ShipWeight
 from staunlabor.domain.experiments.slinky import Slinky
+from staunlabor.domain.experiments.slot import Rod as SlotRod
+from staunlabor.domain.experiments.snake import EXHIBIT_DICE as SNAKE_DICE
+from staunlabor.domain.experiments.snake import EXHIBIT_SEED as SNAKE_SEED
+from staunlabor.domain.experiments.snake import EXHIBIT_SIDES as SNAKE_SIDES
+from staunlabor.domain.experiments.snake import EXHIBIT_STARTS as SNAKE_STARTS
 from staunlabor.domain.experiments.spring import WilberforceSpring
 from staunlabor.domain.experiments.stirling import StirlingEngine
 from staunlabor.domain.experiments.strobe import Strobe
 from staunlabor.domain.experiments.unstir import Couette
 from staunlabor.domain.experiments.wheels import Wheel as SquareWheel
+from staunlabor.domain.experiments.whisper import Dishes as WhisperDishes
+from staunlabor.domain.experiments.window import Pool as SkyWindowPool
 from staunlabor.domain.schemas.experiments import (
     BallStackIn,
+    BeamIn,
     BeatsIn,
     BodyIn,
     BounceIn,
@@ -145,18 +178,22 @@ from staunlabor.domain.schemas.experiments import (
     ChladniModesOut,
     ChladniPlateIn,
     CircuitIn,
+    CoffeeIn,
     CoilAnalysisOut,
     CoilExhibitIn,
     ConeExhibitIn,
     ContactTableIn,
+    ConvectionIn,
     CouetteIn,
     CoupledPendulumsIn,
     CradleIn,
     DiceDecayIn,
+    DiceSnakeIn,
     DiverExhibitIn,
     DopplerPassIn,
     DoublePendulumIn,
     DrainingVesselIn,
+    EfronDiceIn,
     ElephantFiguresOut,
     ElephantIn,
     ExperimentsDefaultsOut,
@@ -166,13 +203,19 @@ from staunlabor.domain.schemas.experiments import (
     GaltonIn,
     GyroWheelIn,
     HarmonographIn,
+    InductorIn,
+    JumpingRingExhibitIn,
+    KaleidoscopeIn,
     KapitzaPendulumIn,
     KelvinDropperIn,
+    LassoIn,
+    LeidenfrostIn,
     LevitationIn,
     MaxwellWheelIn,
     MetronomesIn,
     MirageIn,
     MoireIn,
+    OloidIn,
     OrbitCannonIn,
     OverhangIn,
     PegPendulumIn,
@@ -181,17 +224,23 @@ from staunlabor.domain.schemas.experiments import (
     PlatformFiguresOut,
     PlatformIn,
     PolarizerSheetIn,
+    PulfrichIn,
     RaceAnalysisOut,
     RaceIn,
     RainbowIn,
     ReactionIn,
     ResonanceRackIn,
+    RijkeTubeIn,
     RollerIn,
     RubensTubeIn,
+    ShepardEnvelopeIn,
     ShipIn,
+    SingingGlassIn,
     SkyTubeIn,
+    SkyWindowIn,
     SlinkyIn,
     SlitsIn,
+    SlotRodIn,
     SmokeExhibitIn,
     SmokeFiguresOut,
     SphereFiguresOut,
@@ -202,10 +251,13 @@ from staunlabor.domain.schemas.experiments import (
     StringCordIn,
     StrobeIn,
     VesselIn,
+    WaterBellIn,
     WaterJetIn,
+    WaterRocketIn,
     WaterWheelIn,
     WaveFiguresOut,
     WaveIn,
+    WhisperDishesIn,
     WilberforceSpringIn,
 )
 from staunlabor.security import PAGE_SETTLE_S, limit_run
@@ -246,6 +298,7 @@ async def defaults() -> ExperimentsDefaultsOut:
             {"column": asdict(MagnetColumn()), "exhibit": [asdict(p) for p in EXHIBIT_PLATES], "plate": asdict(Plate())}
         ),
         vessel=DrainingVesselIn.model_validate(DrainingVessel()),
+        leidenfrost=LeidenfrostIn(**asdict(LeidenfrostHotplate()), plate_c=LEIDENFROST_PLATE_C),
         bounce=BounceIn.model_validate({"balls": [asdict(STEEL), asdict(TABLE_TENNIS)], "height_m": EXHIBIT_HEIGHT_M}),
         overhang=OverhangIn(blocks=EXHIBIT_BLOCKS, length_m=BLOCK_LENGTH_M, height_m=BLOCK_HEIGHT_M),
         galton=GaltonIn(rows=GALTON_ROWS, p=GALTON_LEVEL, balls=GALTON_BALLS, seed=GALTON_SEED),
@@ -267,25 +320,53 @@ async def defaults() -> ExperimentsDefaultsOut:
         contact=ContactTableIn.model_validate(
             {**asdict(ContactTable()), "materials": {name: asdict(m) for name, m in CONTACT_MATERIALS}}
         ),
+        coffee=CoffeeIn.model_validate(CoffeeCups()),
         doppler=DopplerPassIn.model_validate(DopplerPass()),
         buckling=BucklingRulerIn.model_validate(BucklingRuler()),
         cage=CageIn.model_validate(Cage()),
         strobe=StrobeIn.model_validate(Strobe()),
+        pulfrich=PulfrichIn.model_validate(Pulfrich()),
         moire=MoireIn.model_validate(Moire()),
         needle=BuffonNeedleIn(ratio=NEEDLE_RATIO, seed=NEEDLE_SEED),
         stirling=StirlingEngineIn.model_validate(StirlingEngine()),
         unstir=CouetteIn.model_validate(Couette()),
+        convection=ConvectionIn.model_validate(ConvectionLayer()),
         wheels=SquareWheelIn.model_validate(SquareWheel()),
         rollers=RollerIn.model_validate(Roller()),
+        slot=SlotRodIn.model_validate(SlotRod()),
         mirage=MirageIn.model_validate({**asdict(Mirage()), "coin": asdict(MirageCoin())}),
         brownian=BrownianIn(radius_um=BROWNIAN_RADIUS_UM, celsius=BROWNIAN_CELSIUS, seed=BROWNIAN_SEED),
         kelvin=KelvinDropperIn.model_validate(KelvinDropper()),
         rubens=RubensTubeIn.model_validate(RubensTube()),
+        glass=SingingGlassIn.model_validate(SingingGlass()),
+        whisper=WhisperDishesIn.model_validate(WhisperDishes()),
+        shepard=ShepardEnvelopeIn.model_validate(ShepardEnvelope()),
+        rijke=RijkeTubeIn(**asdict(RijkeTube()), grid_m=RIJKE_START_GRID_M, warming_k=RIJKE_START_K),
         slinky=SlinkyIn.model_validate(Slinky()),
         decay=DiceDecayIn(dice=DECAY_DICE, sides=DECAY_SIDES, marked=DECAY_MARKED, seed=DECAY_SEED),
+        dice=EfronDiceIn(die=DICE_DIE, seed=DICE_SEED),
+        snake=DiceSnakeIn(dice=SNAKE_DICE, sides=SNAKE_SIDES, starts=list(SNAKE_STARTS), seed=SNAKE_SEED),
         caustic=CausticIn.model_validate(Caustic()),
+        kaleidoscope=KaleidoscopeIn.model_validate(KaleidoscopeHinge()),
         orbit=OrbitCannonIn.model_validate(OrbitCannon()),
         reaction=ReactionIn.model_validate(Reaction()),
+        ring=JumpingRingExhibitIn.model_validate(
+            {"coil": asdict(JumpingRingCoil()), "rings": [asdict(r) for r in JUMPING_RINGS]}
+        ),
+        beam=BeamIn.model_validate({"tube": asdict(BeamTube()), "magnet": asdict(BeamMagnet())}),
+        inductor=InductorIn.model_validate(
+            {
+                "coil": asdict(InductorCoil()),
+                "meter": asdict(InductorMeter()),
+                "axle": asdict(InductorAxle()),
+                "turns_per_s": INDUCTOR_START_TURNS_PER_S,
+            }
+        ),
+        lasso=LassoIn.model_validate(Lasso()),
+        rocket=WaterRocketIn.model_validate(WaterRocket()),
+        oloid=OloidIn.model_validate(OloidBody()),
+        bell=WaterBellIn.model_validate(WaterBell()),
+        window=SkyWindowIn.model_validate(SkyWindowPool()),
         meter_range_a=METER_RANGE_A,
         settle_s=PAGE_SETTLE_S,
     )

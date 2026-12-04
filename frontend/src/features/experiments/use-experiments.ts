@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { experimentsApi, queryKeys } from "@/shared/api/endpoints";
-import { useSettledQuery } from "@/shared/api/settled-query";
+import { useSettledQuery } from "@eifi1/ui-kit/offline";
 import type {
   CoilExhibitRequest,
   ElephantRequest,
@@ -44,7 +44,8 @@ export function useChladniModes() {
 function useExhibitQuery<Build, Answer>(exhibit: string, ask: (build: Build) => Promise<Answer>, build: Build | null) {
   const defaults = useExperimentsDefaults();
   return useSettledQuery({
-    settleS: defaults.data?.settle_s,
+    // The server's settle, in seconds; the kit's default (150 ms) until its defaults are in.
+    settleMs: defaults.data === undefined ? undefined : defaults.data.settle_s * 1000,
     queryKey: (settled) => queryKeys.experiments(exhibit, settled),
     ask,
     body: build,

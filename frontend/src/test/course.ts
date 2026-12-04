@@ -3,7 +3,7 @@ import { api } from "@/shared/api/client";
 import { STORAGE } from "@/shared/lib/storage-keys";
 import { useCourseProgress } from "@/features/course/progress";
 import fixtures from "@/features/course/test-fixtures.json";
-import { mockApi } from "./api-mock";
+import { mockApi } from "@eifi1/ui-kit/testing";
 
 /** The engine's answers (`features/course/test-fixtures.json`, written from the
  *  engine by `scripts/write-course-fixtures.py`), at the routes the backend
@@ -32,7 +32,7 @@ const COURSE_ROUTES = {
 /** A course test's start: the engine mocked, and a reader who has done
  *  nothing yet (no progress stored, none in the store). */
 export function mockCourse() {
-  mockApi(COURSE_ROUTES);
+  mockApi(api, COURSE_ROUTES);
   localStorage.removeItem(STORAGE.courseProgress);
   useCourseProgress.getState().forget();
 }

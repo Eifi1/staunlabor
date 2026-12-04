@@ -312,6 +312,11 @@
       "discharge": 0.61,
       "stand_m": 0.2
     },
+    "leidenfrost": {
+      "leidenfrost_c": 193.0,
+      "radius_m": 0.002,
+      "plate_c": 250.0
+    },
     "bounce": {
       "balls": [
         {
@@ -479,6 +484,17 @@
         }
       }
     },
+    "coffee": {
+      "coffee_kg": 0.2,
+      "milk_kg": 0.05,
+      "coffee_c": 90.0,
+      "fridge_c": 5.0,
+      "room_c": 20.0,
+      "wait_s": 600.0,
+      "mug_w_k": 0.5,
+      "milk_half_s": 1200.0,
+      "milk": "fridge"
+    },
     "doppler": {
       "speed_m_s": 27.77777777777778,
       "tone_hz": 440.0,
@@ -500,6 +516,13 @@
       "rpm": 300.0,
       "flash_hz": 30.5,
       "spokes": 6
+    },
+    "pulfrich": {
+      "length_m": 1.0,
+      "amplitude_m": 0.2,
+      "distance_m": 2.0,
+      "density": 1.0,
+      "eye": "left"
     },
     "moire": {
       "period_m": 0.001,
@@ -534,6 +557,12 @@
       "particles": 800,
       "seed": 1960
     },
+    "convection": {
+      "depth_m": 0.005,
+      "heating_k": 10.0,
+      "oil": "medium",
+      "top": "lid"
+    },
     "wheels": {
       "sides": 4,
       "inradius_m": 0.2
@@ -541,6 +570,11 @@
     "rollers": {
       "shape": "triangle",
       "width_m": 0.2
+    },
+    "slot": {
+      "distance_m": 0.1,
+      "slant_deg": 40.0,
+      "thickness_m": 0.02
     },
     "mirage": {
       "focal_m": 0.0806,
@@ -572,6 +606,30 @@
       "drive_pa": 25.0,
       "gas_pa": 150.0
     },
+    "glass": {
+      "radius_m": 0.035,
+      "wall_m": 0.0012,
+      "height_m": 0.09,
+      "liquid_kg_m3": 1000.0
+    },
+    "whisper": {
+      "diameter_m": 1.6,
+      "depth_m": 0.32,
+      "efficiency": 0.55,
+      "distance_m": 40.0
+    },
+    "shepard": {
+      "peak_hz": 523.2511306011972,
+      "octaves": 6
+    },
+    "rijke": {
+      "length_m": 0.8,
+      "diameter_m": 0.035,
+      "air_c": 20.0,
+      "losses_per_s": 10.0,
+      "grid_m": 0.6,
+      "warming_k": 500.0
+    },
     "slinky": {
       "mass_kg": 0.2155,
       "stiffness_n_m": 0.69,
@@ -584,11 +642,30 @@
       "marked": 1,
       "seed": 1907
     },
+    "dice": {
+      "die": "A",
+      "seed": 1970
+    },
+    "snake": {
+      "dice": 60,
+      "sides": 6,
+      "starts": [
+        1,
+        5
+      ],
+      "seed": 1975
+    },
     "caustic": {
       "light": "sun",
       "from_deg": 180.0,
       "distance": 1.0,
       "reflections": 1
+    },
+    "kaleidoscope": {
+      "angle_deg": 60.0,
+      "block_deg": 20.0,
+      "block_m": 0.2,
+      "eye_deg": 30.0
     },
     "orbit": {
       "height_m": 200000.0,
@@ -597,6 +674,121 @@
     "reaction": {
       "f": 1.0,
       "kc": 1.0
+    },
+    "ring": {
+      "coil": {
+        "voltage_v": 230.0,
+        "frequency_hz": 50.0,
+        "inductance_h": 0.06,
+        "resistance_ohm": 2.0,
+        "coupling": 0.5,
+        "reach_m": 0.04
+      },
+      "rings": [
+        {
+          "material": "aluminium",
+          "cold": false,
+          "slit": false,
+          "mean_radius_m": 0.022,
+          "width_m": 0.008,
+          "height_m": 0.02
+        },
+        {
+          "material": "copper",
+          "cold": false,
+          "slit": false,
+          "mean_radius_m": 0.022,
+          "width_m": 0.008,
+          "height_m": 0.02
+        },
+        {
+          "material": "aluminium",
+          "cold": false,
+          "slit": true,
+          "mean_radius_m": 0.022,
+          "width_m": 0.008,
+          "height_m": 0.02
+        },
+        {
+          "material": "aluminium",
+          "cold": true,
+          "slit": false,
+          "mean_radius_m": 0.022,
+          "width_m": 0.008,
+          "height_m": 0.02
+        }
+      ]
+    },
+    "beam": {
+      "tube": {
+        "voltage_v": 200.0,
+        "current_a": 1.5,
+        "tilt_deg": 0.0,
+        "turns": 130,
+        "coil_radius_m": 0.15,
+        "bulb_radius_m": 0.08,
+        "gun_drop_m": 0.05
+      },
+      "magnet": {
+        "x_m": 0.02,
+        "y_m": -0.05,
+        "gap_m": 0.01,
+        "moment_a_m2": 6.0,
+        "length_m": 0.06,
+        "north_in": true
+      }
+    },
+    "inductor": {
+      "coil": {
+        "turns": 300,
+        "diameter_m": 1.0,
+        "wire_diameter_m": 0.001
+      },
+      "meter": {
+        "resistance_ohm": 40.0,
+        "full_scale_a": 0.001,
+        "period_s": 1.0,
+        "damping": 0.7
+      },
+      "axle": {
+        "azimuth_deg": 0.0,
+        "dip_deg": 90.0
+      },
+      "turns_per_s": 1.0
+    },
+    "lasso": {
+      "speed_m_s": 6.0,
+      "density_kg_m": 0.1,
+      "gravity_m_s2": 9.80665,
+      "drag_per_s": 0.1
+    },
+    "rocket": {
+      "volume_m3": 0.0015,
+      "fill": 0.5,
+      "gauge_pa": 400000.0,
+      "nozzle_m": 0.022,
+      "dry_kg": 0.1,
+      "diameter_m": 0.09,
+      "drag": 0.5,
+      "exponent": 1.4
+    },
+    "oloid": {
+      "shape": "oloid",
+      "radius_m": 0.1
+    },
+    "bell": {
+      "flow_l_min": 5.0,
+      "disc_m": 0.03,
+      "angle_deg": 0.0,
+      "nozzle_m": 0.008,
+      "tension_n_m": 0.0728,
+      "gravity_m_s2": 9.80665
+    },
+    "window": {
+      "eye_m": 2.0,
+      "bottom_m": 4.0,
+      "index": 1.333,
+      "dispersion_nm2": 3140.0
     },
     "meter_range_a": 0.1,
     "settle_s": 0.15

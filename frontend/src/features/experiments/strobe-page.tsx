@@ -1,18 +1,16 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState, Switch } from "@eifi1/ui-kit";
+import { Button, LoadingState, Switch, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton } from "./play-controls";
+import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   LAMP_HIGHEST_HZ,
@@ -28,6 +26,7 @@ import {
 } from "./simulate/strobe";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** The wheel's drawing: a square, the wheel in its middle. */
 const WHEEL = { size: 300, r: 118, hub: 11, rim: 5, spoke: 4 } as const;
@@ -228,7 +227,7 @@ function StrobePlay({
     <WidgetCard
       title={t("experiments.strobe.play.title")}
       hint={t("experiments.strobe.play.hint")}
-      actions={<RunPauseButton running={running} onToggle={() => setRunning((r) => !r)} />}
+      actions={<RunPauseButton running={running} onRunningChange={setRunning} />}
     >
       <div className={`${SIDE.grid} ${SIDE.cap.md}`}>
         <div className={`${SIDE.top} space-y-4`}>

@@ -1,19 +1,18 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState, StaticLegend, seriesLegendEntries } from "@eifi1/ui-kit";
+import { Button, LoadingState, StaticLegend, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
 import { Hand, RotateCcw } from "lucide-react";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
+import { useRunning } from "./play";
 import { SpeedToggle } from "./play-controls";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { rk4SecondOrder } from "./simulate/numerics";
@@ -36,6 +35,7 @@ import {
 } from "./simulate/slinky";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 const SPEEDS = [0.1, 0.05, 1] as const;
 type Speed = (typeof SPEEDS)[number];

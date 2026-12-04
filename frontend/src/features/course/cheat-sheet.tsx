@@ -36,7 +36,8 @@ import { PAGE_SHELL } from "@/shared/ui/page-shell";
 import type { Lesson } from "@/shared/types";
 import { LessonNavigation, useLesson } from "./lesson-frame";
 import { lessonEntry } from "./lessons";
-import { Tex } from "@/shared/ui/tex";
+import { Tex } from "@eifi1/ui-kit/math";
+import "@/shared/ui/formula-styles";
 
 const PRINT_ONLY_SHEET = `@media print {
   body * { visibility: hidden !important; }

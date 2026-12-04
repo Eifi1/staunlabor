@@ -1,19 +1,18 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState, ToggleGroup } from "@eifi1/ui-kit";
+import { Button, LoadingState, ToggleGroup, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import {
   boardM,
@@ -36,6 +35,7 @@ import {
 import { rk4 } from "./simulate/numerics";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 const SPEEDS = [1, 4] as const;
 type Speed = (typeof SPEEDS)[number];
@@ -372,7 +372,7 @@ function MetronomesPlay({ mt, held, preview = false, paused = false }: { mt: Met
     <WidgetCard
       title={t("experiments.metronomes.play.title")}
       hint={t("experiments.metronomes.play.hint", { times: MAGNIFIED })}
-      actions={<RunPauseButton running={clockRuns} onToggle={() => setRunning(!clockRuns)} />}
+      actions={<RunPauseButton running={clockRuns} onRunningChange={setRunning} />}
     >
       <div className={`${SIDE.grid} ${SIDE.cap.xl}`}>
         <div className={`${SIDE.top} flex flex-wrap gap-2`}>

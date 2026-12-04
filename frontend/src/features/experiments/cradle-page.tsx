@@ -1,16 +1,22 @@
 import { useDeferredValue, useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { Button, StaticLegend, ToggleGroup, seriesLegendEntries } from "@eifi1/ui-kit";
+import {
+  Button,
+  StaticLegend,
+  ToggleGroup,
+  seriesLegendEntries,
+  holdTouch,
+  svgPoint,
+  useFrameLoop,
+  RunPauseButton,
+} from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { holdTouch } from "@/shared/ui/grab";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -19,8 +25,9 @@ import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { HeldAnswer, useHeld } from "./held";
 import { settingNumber, useCheckSetting } from "./check-setting";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
+import { Equation } from "@eifi1/ui-kit/math";
 
 const SPEEDS = [1, 0.25, 0.1] as const;
 type Speed = (typeof SPEEDS)[number];
@@ -374,7 +381,7 @@ function CradlePlay({
             <Hand className="size-4" aria-hidden />
             {t("experiments.cradle.play.let_go")}
           </Button>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
         </>
       }
     >

@@ -1,25 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Flag } from "lucide-react";
-import { Button, LoadingState, Switch, ToggleGroup } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { Button, LoadingState, Switch, ToggleGroup, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CurveKind, RaceAnalysis, RaceBall, RaceRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { MotionTable, VectorPlane, niceSpan } from "./race-motion";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { HeldAnswer, useHeld } from "./held";
 import { RaceView, ValleyView, ballState, pitEntries, raceLayout, type BallState } from "./race-views";
 import { run as runPit } from "./simulate/pit";
 import { useExperimentsDefaults, useRace } from "./use-experiments";
 import { G as PIT_G } from "./simulate/constants";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** How much slower than life the race may run: it is over in a second. */
 const SPEEDS = [1, 0.25, 0.1] as const;
@@ -204,7 +204,7 @@ function RacePlay({
             <Flag className="size-4" aria-hidden />
             {t("experiments.race.play.start")}
           </Button>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
         </>
       }
     >
@@ -334,7 +334,7 @@ function ValleyPlay({ data }: { data: RaceAnalysis }) {
             <Flag className="size-4" aria-hidden />
             {t("experiments.race.valley.let_go")}
           </Button>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
         </>
       }
     >

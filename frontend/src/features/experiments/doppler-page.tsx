@@ -1,22 +1,19 @@
 import { useId, useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState } from "@eifi1/ui-kit";
+import { LoadingState, holdTouch, svgPoint, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { holdTouch } from "@/shared/ui/grab";
 import { SliderField } from "@/shared/ui/slider-field";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { useGlidingTones } from "./doppler-sound";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SoundSwitch, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SoundSwitch, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   KMH_PER_M_S,
@@ -32,6 +29,7 @@ import {
 } from "./simulate/doppler";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** The road from above, at true scale: `ROAD_M` either side of the listener's
  *  foot across the width, the road `road` from the top, the listener below it. */
@@ -432,7 +430,7 @@ function DopplerPlay({
       hint={t("experiments.doppler.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning((r) => !r)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton onClick={() => setTime(start)} />
         </>
       }

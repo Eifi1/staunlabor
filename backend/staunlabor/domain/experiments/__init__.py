@@ -57,8 +57,30 @@ with SciPy before it was written (``docs/experiments.md``).
 * :mod:`rollers` — rollers of constant width: a board on Reuleaux triangles
   stays at their width while their centres go up and down; every such roller
   is ``π·w`` round (Barbier), and an oval that is not lifts the board.
+* :mod:`slot` — the hyperbolic slot: a straight rod slanted on a turning axle
+  sweeps a hyperboloid (Wren), and a pane through the axle meets it in a
+  hyperbola, the middle of the slot it passes with room to spare at every
+  turn; a circular arc through the same three points it would cut into.
+* :mod:`oloid` — the oloid: the convex hull of two circles, each through the
+  other's centre, rolls over its whole skin, laying segments of ``√3·r`` one
+  after another, a ball's ``4π·r²`` in a round, its centre rising and falling
+  by ``r(3/4 − √2/2)``; the two-circle roller, the circles ``√2·r`` apart,
+  keeps it level. The development stepped by Runge–Kutta.
 * :mod:`galton` — the Galton board: balls turned left or right at every pin
   pile up into a bell, the binomial distribution, from a seeded generator.
+* :mod:`glass` — the singing glass: a wine glass's rim in its lowest bending
+  mode, four nodes round it, sings at French's cylinder's ``f₀`` and lower with
+  water, ``(f₀/f)² = 1 + (α/5)(ρ_l/ρ_g)(R/a)(h/H)⁴``, the water near the rim
+  counting most.
+* :mod:`whisper` — the whispering dishes: a paraboloid sends the sound from
+  its focus out parallel and gathers it into the far one's; as waves, each dish
+  gains ``e·(πD/λ)²``, Friis's ``G·G`` lifting a whisper far more than a hum,
+  and a step aside from the focus aims the beam off; beside that ideal, a
+  realistic estimate with a point's efficiency at each focus, the ear 2 cm off
+  and the air's absorption by ISO 9613-1.
+* :mod:`shepard` — the endless scale: Shepard tones, octaves under one fixed
+  raised-cosine envelope, each step a semitone up; twelve steps give the first
+  spectrum again, and its centre never leaves the peak by more than a few cents.
 * :mod:`needle` — Buffon's needle: needles dropped on lines cross one with the
   chance ``2l/(πd)``, so their count estimates π, ever closer as ``1/√N``.
 * :mod:`brownian` — Brownian motion: droplets in water wander as a random
@@ -66,6 +88,13 @@ with SciPy before it was written (``docs/experiments.md``).
 * :mod:`decay` — decay with dice: a box of dice thrown again and again, the
   sixes taken out, falls as ``N₀·(5/6)ᵏ``, by half every ``ln 2/ln(6/5) = 3.80``
   throws, scattering binomially, from a seeded generator.
+* :mod:`dice` — Efron's dice: four dice, each beaten by another in 24 of the
+  36 pairs of faces, round a circle, so whoever picks second wins two games in
+  three; two of each, added up, make no circle.
+* :mod:`snake` — the dice snake (the Kruskal count): paths that step by the
+  eyes through a row of dice end on the same die almost always, once met for
+  good; the exact chance from the chain of their gaps, each step meeting with
+  ``1/s``, a path landing on two dice in seven, from a seeded generator.
 * :mod:`film` — the soap film between two rings: drawn apart, its waist
   narrows, and past ``h/R ≈ 1.3255`` no catenoid fits and it snaps into discs.
 * :mod:`diver` — a Cartesian diver: squeezed, its bubble shrinks and it sinks;
@@ -87,6 +116,14 @@ with SciPy before it was written (``docs/experiments.md``).
   it dark, one slit alone would light the wall.
 * :mod:`cage` — the Faraday cage: nought inside a closed shell, and inside a
   cage of bars a weak field that halves as the bars double, relaxed on a grid.
+* :mod:`beam` — the bent electron beam: between Helmholtz coils it curls into
+  a circle ``r = √(2U/(e/m))/B``, once round in ``2π/((e/m)·B)`` at any speed,
+  a helix with the gun turned; a bar magnet's two poles bend it, stepped by
+  Runge–Kutta.
+* :mod:`inductor` — current from the Earth's field: a coil turned at a crank
+  gives ``N·A·B⊥·ω·sin ωt``, ``B⊥`` the field's part across the axle (the
+  World Magnetic Model's at Winterthur), nothing with the axle along the
+  field; a damped needle swings widest at its own rate.
 * :mod:`polarizer` — the third polarising filter: two crossed filters are dark,
   and a third slanted between them lets an eighth of the lamp's light through.
 * :mod:`jet` — the light in the water jet: a laser's light stays inside a jet
@@ -97,11 +134,24 @@ with SciPy before it was written (``docs/experiments.md``).
 * :mod:`caustic` — the heart in the coffee cup: light reflected inside a ring
   touches a bright curve, the nephroid for sunlight with its point ``R/2``
   from the middle, the cardioid for a lamp on the rim with its point at ``R/3``.
+* :mod:`kaleidoscope` — the mirror angle: two mirrors hinged ``α`` apart show
+  the block between them at ``2kα ± θ`` round the hinge, the copies of it
+  less than half a turn past a mirror: ``360°/α − 1`` where that is even,
+  three at 90° and eleven at 30°, one more off the middle line where it is odd.
+* :mod:`window` — the window to the sky: from under water the whole sky lies
+  within ``arcsin(1/n)`` of the vertical, 97° across for water, ``d·tan θ_c``
+  wide on the surface, squeezed and darkened towards its rim by Snell's law
+  and Fresnel's formulas, red reaching a little further out than blue; beyond
+  it the surface is a mirror.
 * :mod:`beats` — two tuning forks a little apart swell and fade together:
   ``|f₁ − f₂|`` beats a second, and a rider on a prong sets them.
 * :mod:`strobe` — the stroboscope: a wheel of ``k`` spokes seen at the flashes
   turns ``(k·f − n·f_s)/k``, the alias of its picture, and stands still where
   ``k·f = n·f_s``, or creeps backwards just short of it.
+* :mod:`pulfrich` — the Pulfrich pendulum: the eye behind a dark glass sees
+  15 ms late per unit of its density, the bob ``v·Δt`` behind, and the lines
+  of sight cross at ``D·b/(b ∓ Δx)``: an oval, clockwise from above with the
+  glass on the left eye, deepest where the bob is fastest.
 * :mod:`moire` — moiré: two sheets of lines, one turned by ``θ`` or of another
   spacing, show bands ``a₁a₂/√(a₁² + a₂² − 2a₁a₂·cos θ)`` apart, the beat of
   their lines, that move ``D/a₂`` times as far as the top sheet slides.
@@ -113,6 +163,10 @@ with SciPy before it was written (``docs/experiments.md``).
 * :mod:`slinky` — the falling slinky: let go at the top, its bottom hangs
   where it was until the closing turns reach it at ``√(m·ξ₁³/(3k))``, while
   its centre of mass falls with ``g`` from the start; a chain of 44 joints.
+* :mod:`lasso` — the lasso chain: a loop run round a wheel at ``v`` pulls with
+  ``λv²``, which bends it round any curve, so its shape stands while the chain
+  flows through it, and a kink, its wave at ``√(T/λ) = v``, stands too; thrown,
+  it keeps its shape in flight. 80 beads on springs, stepped by Runge–Kutta.
 * :mod:`newton_cannon` — Newton's cannon (the page ``orbit``; the name
   ``orbit`` is the hanging sphere's here): a ball fired level from a mountain
   above the air lands ever farther, falls round the Earth at ``√(GM/r)`` and
@@ -127,10 +181,39 @@ with SciPy before it was written (``docs/experiments.md``).
 * :mod:`kelvin` — Kelvin's thunderstorm: two jets dripping through rings into
   cross-connected cans charge them as ``e^{αt}``, ``α = n·c/C``, until a spark
   jumps at air's 3 kV/mm, again every ``ln(V_b/V_r)/α``.
+* :mod:`leidenfrost` — the dancing drop: above the Leidenfrost point a drop
+  floats on a film of its own vapour, ``e⁴ = 9μkΔT·r/(8ρ_v·L·ρ_w·g)``, and
+  lives minutes; below it, touching, a second. One first-order equation for
+  its radius, stepped by Runge–Kutta in ``r²``; its lifetime peaks at the point.
+* :mod:`convection` — the convection cells: oil heated from below lies still
+  until Rayleigh's number passes the lowest point of its neutral curve, 1708
+  under a lid, an eigenvalue problem solved here, then breaks into rolls two
+  depths wide whose amplitude settles at ``√ε``, a Landau equation's.
+* :mod:`coffee` — milk now or later: Newton's law of cooling for a mug whose
+  ``hA`` stays while the milk adds to its heat capacity, and Richmann's rule
+  for the pour; milk now ends warmer, even milk as warm as the room, and only
+  milk warming fast on the table can turn it. Closed forms throughout.
+* :mod:`rocket` — the water rocket: Bernoulli's jet out of the neck, the air
+  expanding as ``p·Vⁿ``, the air pulse after the water and the coast, each
+  stepped by Runge–Kutta and cut where its phase ends; Tsiolkovsky's
+  ``∫ u·dm/m`` as the push without gravity and drag; the best fill near 28 %
+  at 4 bar, 38 % without the air pulse.
+* :mod:`bell` — the water bell: a sheet of water off a disc, its momentum
+  flux against the tension of its two surfaces, closed on the pipe by the pull
+  round its ring (Taylor's balance), stepped by Runge–Kutta along its path;
+  without gravity a catenary, and a flat sheet that ends at Taylor's radius.
 * :mod:`reaction` — the pulsing reaction: the Oregonator, two equations
   stepped by implicit Euler, oscillates where the Jacobian at its resting
   state has a positive trace (``0.505 < f < 2.397`` at Field's numbers), every
   7.45 τ at ``f = 1``; a thin layer of it carries rings and spirals.
+* :mod:`ring` — the jumping ring: a coil and a ring coupled through an iron
+  core, two circuits stepped with the ring's flight; its current lags the
+  coil's by more than a quarter period, so it is pushed up, and a slit ring
+  is not pushed at all.
+* :mod:`rijke` — the hot-air organ: a tube open at both ends sounds at
+  ``c/(2L′)`` when a hot grid in its lower half feeds the swing faster than
+  the losses take it, the drive ``∝ sin(2π(x + Δ)/L′)`` by Rayleigh's
+  criterion: greatest near a quarter, none at the middle, damping above.
 * :mod:`levitation` — a spinning top hovers over a ring magnet only in a
   window a few millimetres high and three per cent wide in weight.
 * :mod:`gyroscope` — a spinning wheel on a string turns round it instead of
@@ -174,12 +257,14 @@ from staunlabor.domain.experiments.arch import Arch as StoneArch
 from staunlabor.domain.experiments.arch import Load as ArchLoad
 from staunlabor.domain.experiments.arch import Shape as ArchShape
 from staunlabor.domain.experiments.arch import thrust as arch_thrust
+from staunlabor.domain.experiments.beam import dipole_field_t as beam_dipole_field_t
 from staunlabor.domain.experiments.beats import MODE_ROOT, Fork, Rider
 from staunlabor.domain.experiments.beats import figures as beats_figures
 from staunlabor.domain.experiments.beats import frequency_hz as fork_frequency_hz
 from staunlabor.domain.experiments.beats import loudness as beats_loudness
 from staunlabor.domain.experiments.beats import mode_shape as prong_mode_shape
 from staunlabor.domain.experiments.beats import sound as beats_sound
+from staunlabor.domain.experiments.bell import throw_z_m as bell_throw_z_m
 from staunlabor.domain.experiments.bounce import EXHIBIT_HEIGHT_M, STEEL, TABLE_TENNIS, BouncingBall
 from staunlabor.domain.experiments.bounce import bounces as ball_bounces
 from staunlabor.domain.experiments.bounce import figures as bounce_figures
@@ -238,6 +323,8 @@ from staunlabor.domain.experiments.cone import (
 )
 from staunlabor.domain.experiments.contact import flux_w_m2 as contact_flux_w_m2
 from staunlabor.domain.experiments.contact import melted_share as contact_melted_share
+from staunlabor.domain.experiments.convection import neutral_rayleigh as convection_neutral_rayleigh
+from staunlabor.domain.experiments.convection import shape as convection_shape
 from staunlabor.domain.experiments.coriolis import Body as ThrownBody
 from staunlabor.domain.experiments.coriolis import Carousel, Throw, lead_deg, miss_deg, outside, turning
 from staunlabor.domain.experiments.coupled import (
@@ -254,6 +341,8 @@ from staunlabor.domain.experiments.cradle import Cradle, Pull
 from staunlabor.domain.experiments.cradle import impact as cradle_impact
 from staunlabor.domain.experiments.cradle import run as run_cradle
 from staunlabor.domain.experiments.decay import continuous as decay_continuous
+from staunlabor.domain.experiments.dice import average as dice_average
+from staunlabor.domain.experiments.dice import standard_error as dice_standard_error
 from staunlabor.domain.experiments.diver import Bottle, Diver
 from staunlabor.domain.experiments.diver import bubble_m3 as diver_bubble_m3
 from staunlabor.domain.experiments.diver import figures as diver_figures
@@ -285,6 +374,8 @@ from staunlabor.domain.experiments.galton import EXHIBIT_BALLS as GALTON_BALLS
 from staunlabor.domain.experiments.galton import EXHIBIT_ROWS as GALTON_ROWS
 from staunlabor.domain.experiments.galton import EXHIBIT_SEED as GALTON_SEED
 from staunlabor.domain.experiments.galton import LEVEL as GALTON_LEVEL
+from staunlabor.domain.experiments.glass import figures as glass_figures
+from staunlabor.domain.experiments.glass import nodes_rad as glass_nodes_rad
 from staunlabor.domain.experiments.gyroscope import Release as GyroRelease
 from staunlabor.domain.experiments.gyroscope import Wheel as GyroWheel
 from staunlabor.domain.experiments.gyroscope import nutation_rad_s as gyro_nutation
@@ -294,8 +385,12 @@ from staunlabor.domain.experiments.gyroscope import suitcase_torque_n_m as gyro_
 from staunlabor.domain.experiments.harmonograph import Harmonograph, HarmonographPendulum, nearest_ratio
 from staunlabor.domain.experiments.harmonograph import draw as harmonograph_draw
 from staunlabor.domain.experiments.harmonograph import figures as harmonograph_figures
+from staunlabor.domain.experiments.inductor import flux_wb as inductor_flux_wb
+from staunlabor.domain.experiments.inductor import total_t as inductor_total_t
 from staunlabor.domain.experiments.jet import axis_normal as jet_axis_normal
 from staunlabor.domain.experiments.jet import axis_y as jet_axis_y
+from staunlabor.domain.experiments.kaleidoscope import extremes as kaleidoscope_extremes
+from staunlabor.domain.experiments.kaleidoscope import whole_parts as kaleidoscope_whole_parts
 from staunlabor.domain.experiments.kapitza import effective_potential as kapitza_effective_potential
 from staunlabor.domain.experiments.kapitza import floquet_rate_top as kapitza_floquet_rate_top
 from staunlabor.domain.experiments.kapitza import multipliers as kapitza_multipliers
@@ -303,6 +398,8 @@ from staunlabor.domain.experiments.kapitza import slow_rate_bottom as kapitza_sl
 from staunlabor.domain.experiments.kapitza import slow_rate_top as kapitza_slow_rate_top
 from staunlabor.domain.experiments.kelvin import drops_power_w as kelvin_drops_power_w
 from staunlabor.domain.experiments.kelvin import to_spark_s as kelvin_to_spark_s
+from staunlabor.domain.experiments.lasso import drift_m_s as lasso_drift_m_s
+from staunlabor.domain.experiments.leidenfrost import figures as leidenfrost_figures
 from staunlabor.domain.experiments.levitation import Base as LevitationBase
 from staunlabor.domain.experiments.levitation import Top as LevitationTop
 from staunlabor.domain.experiments.levitation import hover as levitation_hover
@@ -323,6 +420,9 @@ from staunlabor.domain.experiments.metronomes import run as run_metronomes
 from staunlabor.domain.experiments.moire import dark_bands_m as moire_dark_bands_m
 from staunlabor.domain.experiments.newton_cannon import angular_momentum_per_kg as orbit_angular_momentum_per_kg
 from staunlabor.domain.experiments.newton_cannon import grazing_speed_m_s as orbit_grazing_speed_m_s
+from staunlabor.domain.experiments.oloid import edges as oloid_edges
+from staunlabor.domain.experiments.oloid import placed as oloid_placed
+from staunlabor.domain.experiments.oloid import segment as oloid_segment
 from staunlabor.domain.experiments.overhang import BLOCK_HEIGHT_M, BLOCK_LENGTH_M, EXHIBIT_BLOCKS
 from staunlabor.domain.experiments.overhang import blocks_for as blocks_for_reach
 from staunlabor.domain.experiments.overhang import even as even_stack
@@ -396,6 +496,14 @@ from staunlabor.domain.experiments.resonance import Rack as ResonanceRack
 from staunlabor.domain.experiments.resonance import natural_hz as rod_hz
 from staunlabor.domain.experiments.resonance import run as run_resonance
 from staunlabor.domain.experiments.resonance import steady_m as rod_steady_m
+from staunlabor.domain.experiments.rijke import figures as rijke_figures
+from staunlabor.domain.experiments.rijke import motion_share as rijke_motion_share
+from staunlabor.domain.experiments.rijke import pressure_share as rijke_pressure_share
+from staunlabor.domain.experiments.rijke import swell as rijke_swell
+from staunlabor.domain.experiments.ring import figures as ring_figures
+from staunlabor.domain.experiments.shepard import direction as shepard_direction
+from staunlabor.domain.experiments.shepard import figures as shepard_figures
+from staunlabor.domain.experiments.shepard import nearest_step as shepard_nearest_step
 from staunlabor.domain.experiments.sky import Tube as SkyTube
 from staunlabor.domain.experiments.sky import air_mass as sky_air_mass
 from staunlabor.domain.experiments.sky import brightness as sky_brightness
@@ -421,6 +529,7 @@ from staunlabor.domain.experiments.slits import intensity as slits_intensity
 from staunlabor.domain.experiments.smoke import Drum, Push, Room, SmokeExhibit, Verdict, ring_from_push
 from staunlabor.domain.experiments.smoke import figures as smoke_figures
 from staunlabor.domain.experiments.smoke import flight as smoke_flight
+from staunlabor.domain.experiments.snake import mean_step as snake_mean_step
 from staunlabor.domain.experiments.sphere import BallKind, Drive, Sphere, lowest_orbit_hz, orbit, orbit_at, swing_hz
 from staunlabor.domain.experiments.sphere import figures as sphere_figures
 from staunlabor.domain.experiments.sphere import run as run_sphere
@@ -448,6 +557,9 @@ from staunlabor.domain.experiments.well import energy_per_kg as well_energy
 from staunlabor.domain.experiments.well import run as run_well
 from staunlabor.domain.experiments.wheels import cut_m as wheels_cut_m
 from staunlabor.domain.experiments.wheels import road_slope as wheels_road_slope
+from staunlabor.domain.experiments.whisper import lift as whisper_lift
+from staunlabor.domain.experiments.whisper import real_lift as whisper_real_lift
+from staunlabor.domain.experiments.window import through as window_through
 
 __all__ = [
     "ACUITY_RAD",
@@ -556,10 +668,12 @@ __all__ = [
     "axis_slope",
     "ball_bounces",
     "ball_state",
+    "beam_dipole_field_t",
     "beat_s",
     "beats_figures",
     "beats_loudness",
     "beats_sound",
+    "bell_throw_z_m",
     "binocular_gap",
     "blocks_for_reach",
     "bounce_figures",
@@ -586,6 +700,8 @@ __all__ = [
     "contact_flux_w_m2",
     "contact_melted_share",
     "contact_radius_m",
+    "convection_neutral_rayleigh",
+    "convection_shape",
     "coupled_swing",
     "coupling",
     "couplings",
@@ -594,6 +710,8 @@ __all__ = [
     "cycloid_through",
     "decay_continuous",
     "degrees_per_hour",
+    "dice_average",
+    "dice_standard_error",
     "diver_bubble_m3",
     "diver_figures",
     "diver_hover_depth_m",
@@ -619,6 +737,8 @@ __all__ = [
     "foucault_period_s",
     "foucault_position",
     "full_turn_h",
+    "glass_figures",
+    "glass_nodes_rad",
     "groups_at",
     "gyro_nutation",
     "gyro_precession",
@@ -629,12 +749,16 @@ __all__ = [
     "height_at",
     "hopf_rho",
     "image",
+    "inductor_flux_wb",
+    "inductor_total_t",
     "inertia",
     "inertia_ratio",
     "jacobi",
     "jet_axis_normal",
     "jet_axis_y",
     "joints",
+    "kaleidoscope_extremes",
+    "kaleidoscope_whole_parts",
     "kapitza_effective_potential",
     "kapitza_floquet_rate_top",
     "kapitza_multipliers",
@@ -645,8 +769,10 @@ __all__ = [
     "lag_deg",
     "laser_colour",
     "laser_pattern",
+    "lasso_drift_m_s",
     "latitude_curve",
     "lead_deg",
+    "leidenfrost_figures",
     "length_for",
     "lengths_m",
     "levitation_hover",
@@ -657,6 +783,9 @@ __all__ = [
     "mode_rates",
     "moire_dark_bands_m",
     "nearest_ratio",
+    "oloid_edges",
+    "oloid_placed",
+    "oloid_segment",
     "orbit",
     "orbit_angular_momentum_per_kg",
     "orbit_at",
@@ -690,6 +819,11 @@ __all__ = [
     "reaction_layer_step",
     "reaction_layer_wipe",
     "regime",
+    "rijke_figures",
+    "rijke_motion_share",
+    "rijke_pressure_share",
+    "rijke_swell",
+    "ring_figures",
     "ring_from_push",
     "rod_hz",
     "rod_steady_m",
@@ -709,6 +843,9 @@ __all__ = [
     "run_waterwheel",
     "run_well",
     "settle_race",
+    "shepard_direction",
+    "shepard_figures",
+    "shepard_nearest_step",
     "sky_air_mass",
     "sky_brightness",
     "sky_end_light",
@@ -734,6 +871,7 @@ __all__ = [
     "small_period_s",
     "smoke_figures",
     "smoke_flight",
+    "snake_mean_step",
     "sphere_figures",
     "spill_rate",
     "spin",
@@ -771,6 +909,9 @@ __all__ = [
     "wheel_bounce",
     "wheels_cut_m",
     "wheels_road_slope",
+    "whisper_lift",
+    "whisper_real_lift",
     "white_pattern",
     "widest_gap",
+    "window_through",
 ]

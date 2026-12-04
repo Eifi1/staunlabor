@@ -1,21 +1,20 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RotateCcw } from "lucide-react";
-import { AlertBanner, Button, LoadingState, ToggleGroup } from "@eifi1/ui-kit";
+import { AlertBanner, Button, LoadingState, ToggleGroup, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { ParabolaSideView, ParabolaTopView } from "./parabola-views";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import {
   SPIN_STEP_S,
   dryRate,
@@ -28,6 +27,7 @@ import {
 } from "./simulate/parabola";
 import { SIDE, STAGE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Real time, or ten times faster: the water takes half a minute to follow. */
 const SPEEDS = [1, 10] as const;
@@ -194,7 +194,7 @@ function ParabolaPlay({
       hint={t("experiments.parabola.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <Button variant="secondary" size="sm" onClick={() => turn(0)}>
             <RotateCcw className="size-4" aria-hidden />
             {t("experiments.parabola.play.stop")}

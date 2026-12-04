@@ -1,7 +1,5 @@
 import type { ComponentProps } from "react";
-import { SeriesChart as KitSeriesChart, cn } from "@eifi1/ui-kit";
-
-const GRID_INK = "[&_.recharts-cartesian-grid_line]:!stroke-strong/30";
+import { SeriesChart as KitSeriesChart } from "@eifi1/ui-kit";
 
 /**
  * The line chart every exhibit draws — `@eifi1/ui-kit`'s `SeriesChart`, with
@@ -11,10 +9,8 @@ const GRID_INK = "[&_.recharts-cartesian-grid_line]:!stroke-strong/30";
  *
  * * **The grid ink.** The kit draws its grid faintly, right for a dashboard
  *   tile; these are plots somebody reads a value off, on a projector as often
- *   as not. `--border-strong` at 30 % is a token, so More contrast steps it.
- *   `!` because the rule it overrules has the same specificity, and a grid
- *   whose colour depends on the order Tailwind emits two classes in changes on
- *   an upgrade.
+ *   as not: `grid="strong"` (ui-kit 0.67, which took it from this wrapper's
+ *   own `!important` rule).
  * * **An empty chart is blank.** It is empty mostly because the reader switched
  *   every line off with the legend beside it, where the kit's "No data" would
  *   be untrue.
@@ -22,8 +18,8 @@ const GRID_INK = "[&_.recharts-cartesian-grid_line]:!stroke-strong/30";
  * The chart is named by its axes (the kit's default), so a call site passes an
  * `aria-label` only when it has a better name.
  */
-export function SeriesChart({ className, empty = null, ...props }: ComponentProps<typeof KitSeriesChart>) {
-  return <KitSeriesChart {...props} empty={empty} className={cn(GRID_INK, className)} />;
+export function SeriesChart({ empty = null, grid = "strong", ...props }: ComponentProps<typeof KitSeriesChart>) {
+  return <KitSeriesChart {...props} empty={empty} grid={grid} />;
 }
 
 /**

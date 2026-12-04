@@ -8,13 +8,13 @@ import asyncio
 from collections.abc import Iterator
 
 import pytest
+from eifi1_server_kit.database import Database
 from httpx import AsyncClient
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from staunlabor import bootstrap
 from staunlabor.bootstrap import FirstAdmin, ask, make_first_admin
-from staunlabor.database import Database
 from staunlabor.models import User
 from staunlabor.settings import get_settings
 from tests.conftest import FIRST_ADMIN
@@ -28,7 +28,7 @@ ADMIN = FirstAdmin(email=FIRST_ADMIN, password=PASSWORD, first_name="Ada", last_
 
 async def _make(admin: FirstAdmin = ADMIN) -> bool:
     settings = get_settings()
-    database = Database(settings)
+    database = Database(settings, hide_parameters=settings.deployed)
     try:
         return await make_first_admin(database, settings, admin)
     finally:

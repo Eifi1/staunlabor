@@ -1,25 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowDown } from "lucide-react";
-import { Button, LoadingState, ToggleGroup } from "@eifi1/ui-kit";
+import { Button, LoadingState, ToggleGroup, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useClicks } from "@/shared/lib/use-clicks";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SoundSwitch, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SoundSwitch, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { bounces, figures, state, type Bounces, type BouncingBall } from "./simulate/bounce";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { G } from "./simulate/constants";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Real time, and a quarter of it for the last quick bounces. */
 const SPEEDS = [1, 0.25] as const;
@@ -292,8 +292,8 @@ function BouncePlay({
       actions={
         dropped ? (
           <>
-            {time < still && <RunPauseButton running={on} onToggle={() => setRunning(!on)} />}
-            <RestartButton onClick={reset} label={t("experiments.bounce.play.top")} />
+            {time < still && <RunPauseButton running={on} onRunningChange={setRunning} />}
+            <RestartButton onClick={reset} labels={{ restart: t("experiments.bounce.play.top") }} />
           </>
         ) : (
           <Button

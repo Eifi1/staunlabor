@@ -14,16 +14,16 @@
  */
 
 import { useTranslation } from "react-i18next";
-import { AlertBanner, Card, CardHeader, Skeleton } from "@eifi1/ui-kit";
-import { apiErrorMessage } from "@/shared/api/client";
+import { AlertBanner, Card, CardHeader, Skeleton, useDescribeApiFailure } from "@eifi1/ui-kit";
 import { SIDE } from "./stage";
 
 export function BuildPending({ pending, error }: { pending: boolean; error: unknown }) {
   const { t } = useTranslation();
+  const describe = useDescribeApiFailure();
   return pending ? (
     <TwinOutline label={t("common.loading")} />
   ) : (
-    <AlertBanner tone="danger">{apiErrorMessage(error, t("experiments.failed"))}</AlertBanner>
+    <AlertBanner tone="danger">{describe(error, t("experiments.failed"))}</AlertBanner>
   );
 }
 

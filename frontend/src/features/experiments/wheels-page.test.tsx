@@ -11,6 +11,7 @@ import { E, legends, mockExperiments, setSlider, showAnswer } from "@/test/exper
 import { renderWithProviders } from "@/test/render";
 import { WheelsPage } from "./wheels-page";
 import { useTried } from "./tried";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 
 beforeEach(() => {
   useTried.getState().forget();
@@ -23,7 +24,7 @@ const fill = (text: string, values: Record<string, string>) =>
 const pick = (group: string, option: string) =>
   fireEvent.click(within(screen.getByRole("radiogroup", { name: group })).getByRole("radio", { name: option }));
 const pause = () => {
-  const button = screen.queryByRole("button", { name: E.play.pause });
+  const button = screen.queryByRole("button", { name: PLAY.pause });
   if (button) fireEvent.click(button);
 };
 
@@ -122,7 +123,7 @@ describe("square wheels", () => {
       }),
     ).toBeChecked();
     // Held where the corner is deepest: the cut there is the deepest cut.
-    expect(screen.getByRole("button", { name: E.play.run })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: PLAY.run })).toBeInTheDocument();
   });
 
   it("grows the bumps with the wheel", async () => {

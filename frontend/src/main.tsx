@@ -3,9 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { applyPersistedTheme, ErrorBoundary, Toaster } from "@eifi1/ui-kit";
-import { initI18n } from "@/shared/i18n/index";
-import { kitLabels } from "@/shared/i18n/kit-labels";
-import { useLanguage, useLocale } from "@/shared/i18n/use-locale";
+import { initI18n, useKitLabels, useLocale } from "@/shared/i18n/index";
 import { STORAGE } from "@/shared/lib/storage-keys";
 import { queryClient } from "@/shared/state/query-client";
 import { useApplyTheme, useTheme } from "@/shared/state/theme-store";
@@ -21,13 +19,13 @@ applyPersistedTheme(STORAGE.theme);
 function Root() {
   useApplyTheme();
   const mode = useTheme((s) => s.mode);
-  const language = useLanguage();
+  const labels = useKitLabels();
   const locale = useLocale();
   return (
     <BrowserRouter>
       <QueryClientProvider client={queryClient}>
         <AccountsProvider client={accounts}>
-          <KitProviders labels={kitLabels(language)} locale={locale} appName="Staunlabor">
+          <KitProviders labels={labels} locale={locale} appName="Staunlabor">
             <ErrorBoundary placement="app" appVersion={__APP_VERSION__}>
               <AppRoutes />
             </ErrorBoundary>

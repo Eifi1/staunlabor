@@ -20,13 +20,12 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHex } from "@/shared/state/palette-store";
 import type { Complex } from "@/shared/types";
-import { holdTouch } from "@/shared/ui/grab";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { HUE } from "./colours";
+import { holdTouch, svgPoint } from "@eifi1/ui-kit";
 
 const W = 360;
 const H = 300;

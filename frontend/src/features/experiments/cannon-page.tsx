@@ -9,17 +9,19 @@ import {
   Switch,
   ToggleGroup,
   seriesLegendEntries,
+  svgPoint,
+  useFrameLoop,
+  RestartButton,
+  RunPauseButton,
 } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { svgPoint } from "@/shared/ui/svg-point";
 import type { BallStackRequest, CannonContact, CannonFigures, CannonImpact } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { CannonView } from "./cannon-view";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -37,11 +39,11 @@ import {
   type Launch,
 } from "./simulate/cannon";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton } from "./play-controls";
+import { useRunning } from "./play";
 import { STAGE } from "./stage";
 import { useCannonFigures, useExperimentsDefaults } from "./use-experiments";
 import { G } from "./simulate/constants";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Between the auto mode's drops, seconds. */
 const AUTO_GAP_S = 1.2;
@@ -301,7 +303,7 @@ function CannonPlay({
       hint={t(auto ? "experiments.cannon.play.hint_auto" : "experiments.cannon.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton
             onClick={() => {
               playing.current = null;

@@ -12,7 +12,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Chip } from "@eifi1/ui-kit";
 import { courseApi } from "@/shared/api/endpoints";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHex } from "@/shared/state/palette-store";
 import { PLOT_ROWS, SeriesChart } from "@/shared/charts/series-chart";
@@ -23,8 +23,8 @@ import { LessonFrame } from "./lesson-frame";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
 import { PhasePortrait } from "./phase-portrait";
 import { PolePlane } from "./pole-plane";
-import { Tex } from "@/shared/ui/tex";
 import { useComputed } from "./use-course";
+import { Tex } from "@eifi1/ui-kit/math";
 
 /** The matrices the spec offers as starting points. */
 const PRESETS: { key: string; matrix: MatrixRequest }[] = [

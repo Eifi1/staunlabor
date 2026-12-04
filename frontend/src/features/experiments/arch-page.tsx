@@ -4,7 +4,6 @@ import { Switch, ToggleGroup } from "@eifi1/ui-kit";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode } from "./preview-mode";
@@ -23,6 +22,7 @@ import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { G } from "./simulate/constants";
+import { Equation } from "@eifi1/ui-kit/math";
 
 const SHAPES: readonly Shape[] = ["semicircle", "pointed", "catenary"];
 const LINE_HUE = 0;

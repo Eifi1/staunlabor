@@ -51,11 +51,8 @@ export function NumberField({
       value={Number.isFinite(value) ? value : null}
       digits={digits}
       disabled={disabled}
-      // Not `nullable`, so the kit never commits null here; the guard is for
-      // the type rather than for a case that happens.
-      onCommit={(next: number | null) => {
-        if (next !== null) onCommit(next);
-      }}
+      // Not `nullable`: the kit (0.67) types the commit as a number then.
+      onCommit={onCommit}
     />
   );
 }

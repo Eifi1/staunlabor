@@ -19,7 +19,7 @@ import {
   StatTileGrid,
   type StatTileTone,
 } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
 
@@ -99,7 +99,8 @@ export function Figures({ title, tiles }: { title?: string; tiles: Tile[] }) {
               size="sm"
               // The kit sets a small tile's label in capitals, and a capital ω
               // is Ω, a capital η an H: a symbol's case is its meaning here.
-              label={<span className="normal-case">{tile.label}</span>}
+              label={tile.label}
+              labelCase="as-written"
               value={tile.value ?? null}
               format={(value) => formatNumber(value, tile.digits, locale)}
               unit={tile.unit || undefined}

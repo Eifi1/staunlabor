@@ -2,6 +2,7 @@ import { defineConfig } from "vitest/config";
 import type { Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { kitManualChunks } from "@eifi1/ui-kit/vite";
 import path from "node:path";
 import { readFileSync, writeFileSync } from "node:fs";
 import { EXHIBITS } from "./src/features/experiments/exhibits";
@@ -51,19 +52,9 @@ export default defineConfig({
       output: {
         // Vendor chunks by where a module lives, so a deploy that changes the
         // site's own code does not make every reader download React again;
-        // recharts and KaTeX only with the pages that draw them.
-        manualChunks(id) {
-          const at = id.lastIndexOf("node_modules/");
-          if (at < 0) return;
-          const rest = id.slice(at + "node_modules/".length);
-          const pkg = rest.startsWith("@") ? rest.split("/").slice(0, 2).join("/") : rest.split("/")[0];
-          if (["react", "react-dom", "scheduler", "react-router", "clsx"].includes(pkg)) return "react";
-          if (pkg === "recharts") return "charts";
-          if (pkg === "katex") return "katex";
-          if (pkg.startsWith("@tanstack/")) return "query";
-          if (["i18next", "react-i18next"].includes(pkg)) return "i18n";
-          return;
-        },
+        // recharts and KaTeX only with the pages that draw them. The kit's
+        // table (0.67), which took this one's.
+        manualChunks: kitManualChunks(),
       },
     },
   },

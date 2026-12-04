@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowDown } from "lucide-react";
-import { Button, LoadingState, ToggleGroup } from "@eifi1/ui-kit";
+import { Button, LoadingState, ToggleGroup, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -16,9 +15,10 @@ import { fallTimeS, figures, motion, stream, type MagnetColumn, type Material, t
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { settingNumber, useTakeCheckRequest } from "./check-setting";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { G } from "./simulate/constants";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** Real time, and a quarter of it for the plastic plate, which is gone in a blink. */
 const SPEEDS = [1, 0.25] as const;
@@ -432,8 +432,8 @@ function PlatesPlay({
       actions={
         dropped ? (
           <>
-            {time < slowest && <RunPauseButton running={on} onToggle={() => setRunning(!on)} />}
-            <RestartButton onClick={reset} label={t("experiments.plates.play.top")} />
+            {time < slowest && <RunPauseButton running={on} onRunningChange={setRunning} />}
+            <RestartButton onClick={reset} labels={{ restart: t("experiments.plates.play.top") }} />
           </>
         ) : (
           <Button

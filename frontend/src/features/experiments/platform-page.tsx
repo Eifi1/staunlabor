@@ -1,25 +1,24 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { Button, LoadingState, Switch } from "@eifi1/ui-kit";
+import { Button, LoadingState, Switch, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import type { PlatformExhibitRequest, PlatformFigures } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, useTakeCheckRequest } from "./check-setting";
 import { PlatformView } from "./platform-view";
 import { frictionStep, inertia, pullN, run, type Move, type Posture } from "./simulate/platform";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton } from "./play-controls";
+import { useRunning } from "./play";
 import { STAGE } from "./stage";
 import { useExperimentsDefaults, usePlatformFigures } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** A helper's push: the angular momentum one shove gives, kg·m²/s — about
  *  85 N for a fifth of a second at a metre. It turns the default visitor half
@@ -177,7 +176,7 @@ function PlatformPlay({ exhibit, preview = false, paused = false }: { exhibit: P
             <Hand className="size-4" aria-hidden />
             {t("experiments.platform.play.push")}
           </Button>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton onClick={restart} />
         </>
       }

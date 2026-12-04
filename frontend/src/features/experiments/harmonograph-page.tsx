@@ -1,19 +1,18 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Download, FastForward } from "lucide-react";
-import { Button, LoadingState, ToggleGroup } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { Button, LoadingState, ToggleGroup, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import {
   advance,
   figures as harmonographFigures,
@@ -25,6 +24,7 @@ import {
 import { STAGE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { MAX_DURATION_S, STEP_S } from "./simulate/numerics";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** How much faster than real time the pen may draw. A real drawing takes some
  *  minutes; at twenty times it is done in a quarter of one. */
@@ -239,12 +239,12 @@ function HarmonographPlay({ h, preview = false, paused = false }: { h: Harmonogr
       hint={t("experiments.harmonograph.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} disabled={done} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} disabled={done} onRunningChange={setRunning} />
           <Button variant="secondary" size="sm" disabled={done} onClick={() => drawOn(maxSteps)}>
             <FastForward className="size-4" aria-hidden />
             {t("experiments.harmonograph.play.finish")}
           </Button>
-          <RestartButton onClick={restart} label={t("experiments.harmonograph.play.restart")} />
+          <RestartButton onClick={restart} labels={{ restart: t("experiments.harmonograph.play.restart") }} />
           <Button variant="secondary" size="sm" onClick={save}>
             <Download className="size-4" aria-hidden />
             {t("experiments.harmonograph.play.save")}

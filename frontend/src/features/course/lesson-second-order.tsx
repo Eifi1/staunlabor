@@ -16,17 +16,17 @@ import { useTranslation } from "react-i18next";
 import { Dices, Eye } from "lucide-react";
 import { Button, Chip, ToggleGroup } from "@eifi1/ui-kit";
 import { courseApi } from "@/shared/api/endpoints";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHex } from "@/shared/state/palette-store";
 import { PLOT_ROWS, SeriesChart } from "@/shared/charts/series-chart";
 import type { Magnification, Regime, SecondOrderRequest, SecondOrderStep } from "@/shared/types";
 import { HUE, REFERENCE_GREY } from "./colours";
 import { LessonFrame } from "./lesson-frame";
-import { log10, logAxis, logX } from "@/shared/charts/log-axis";
+import { log10Value, logAxis, logX } from "@eifi1/ui-kit/chart";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
-import { Tex } from "@/shared/ui/tex";
 import { useComputed } from "./use-course";
+import { Tex } from "@eifi1/ui-kit/math";
 
 interface Parts {
   inertia: number;
@@ -167,7 +167,7 @@ function stepRows(step: SecondOrderStep) {
 function magRows(mag: Magnification) {
   return mag.ratio.map((eta, i) => {
     const row: Record<string, number | undefined> = { x: Math.log10(eta) };
-    mag.curves.forEach((curve, k) => (row[`d${k}`] = log10(curve.value[i])));
+    mag.curves.forEach((curve, k) => (row[`d${k}`] = log10Value(curve.value[i])));
     return row;
   });
 }
@@ -416,8 +416,8 @@ function MagnificationCard({
                 strokeWidth: k === 0 ? 2.5 : 1,
                 dash: k === 0 ? undefined : 1,
               }))}
-              axes={[logAxis("y", `${t("course.second_order.magnification.v")} (–)`, locale)]}
-              x={logX(`${t("course.second_order.magnification.eta")} (–)`, locale)}
+              axes={[logAxis({ id: "y", title: `${t("course.second_order.magnification.v")} (–)`, locale: locale })]}
+              x={logX({ key: "x", title: `${t("course.second_order.magnification.eta")} (–)`, locale: locale })}
               references={[{ axis: "x", value: Math.log10(mag.excitation_ratio), label: "η", tone: "info" }]}
               height="min(18rem, 50dvh)"
               valueFormat={(v) => formatNumber(10 ** v, 3, locale)}

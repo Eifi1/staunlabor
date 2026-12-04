@@ -1,21 +1,18 @@
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState } from "@eifi1/ui-kit";
+import { Button, LoadingState, holdTouch, svgPoint, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { holdTouch } from "@/shared/ui/grab";
 import { SliderField } from "@/shared/ui/slider-field";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import {
   aloneRates,
@@ -34,6 +31,7 @@ import {
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { rk4, STEP_S } from "./simulate/numerics";
+import { Equation } from "@eifi1/ui-kit/math";
 
 const STARTS: readonly Start[] = ["down", "twisted", "fast", "slow"];
 const SPEEDS = [1, 3] as const;
@@ -355,7 +353,7 @@ function SpringPlay({ s, held, preview = false, paused = false }: { s: Wilberfor
     <WidgetCard
       title={t("experiments.spring.play.title")}
       hint={t("experiments.spring.play.hint")}
-      actions={<RunPauseButton running={running} onToggle={() => setRunning(!running)} />}
+      actions={<RunPauseButton running={running} onRunningChange={setRunning} />}
     >
       <div className={`${SIDE.grid} ${SIDE.cap.md}`}>
         <div className={`${SIDE.top} space-y-2`}>

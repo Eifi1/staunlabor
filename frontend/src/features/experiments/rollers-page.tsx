@@ -1,21 +1,27 @@
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, Switch, ToggleGroup } from "@eifi1/ui-kit";
+import {
+  LoadingState,
+  Switch,
+  ToggleGroup,
+  holdTouch,
+  svgPoint,
+  useFrameLoop,
+  RestartButton,
+  RunPauseButton,
+} from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { holdTouch } from "@/shared/ui/grab";
 import { SliderField } from "@/shared/ui/slider-field";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   CORNERS,
@@ -32,6 +38,7 @@ import {
 } from "./simulate/rollers";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /**
  * The scene from the side: 1.6 m of floor from 5 cm behind the board's start,
@@ -438,7 +445,7 @@ function RollersPlay({
       hint={t("experiments.rollers.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning((r) => !r)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton onClick={() => setPush(0)} />
         </>
       }

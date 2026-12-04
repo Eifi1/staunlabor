@@ -1,23 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Shuffle } from "lucide-react";
-import { Button } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { Button, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useTones } from "@/shared/lib/use-tones";
 import type { ChladniModes } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SoundSwitch } from "./play-controls";
+import { useRunning } from "./play";
+import { SoundSwitch } from "./play-controls";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { frequencyHz, modeGrids, response, responseFrom, type Mode, type Plate } from "./simulate/chladni";
 import { SIDE } from "./stage";
 import { useChladniModes, useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** The plate's answer is worked out on this many points a side; the sand
  *  reads between them. */
@@ -219,7 +219,7 @@ function ChladniPlay({
       hint={t("experiments.chladni.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <Button variant="secondary" size="sm" onClick={restrew}>
             <Shuffle className="size-4" aria-hidden />
             {t("experiments.chladni.play.restrew")}

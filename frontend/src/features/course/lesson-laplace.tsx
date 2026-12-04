@@ -26,7 +26,7 @@ import {
   ToggleGroup,
 } from "@eifi1/ui-kit";
 import { courseApi } from "@/shared/api/endpoints";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHex } from "@/shared/state/palette-store";
 import { PLOT_ROWS, SeriesChart } from "@/shared/charts/series-chart";
@@ -34,11 +34,11 @@ import { NumberField } from "@/shared/ui/number-field";
 import type { Block, BlockKind, FilterMode, FilterRequest, LaplaceRequest } from "@/shared/types";
 import { HUE, REFERENCE_GREY } from "./colours";
 import { LessonFrame } from "./lesson-frame";
-import { logX } from "@/shared/charts/log-axis";
+import { logX } from "@eifi1/ui-kit/chart";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
 import { PolePlane } from "./pole-plane";
-import { Tex, texNumber } from "@/shared/ui/tex";
 import { useComputed } from "./use-course";
+import { Tex, texNumber } from "@eifi1/ui-kit/math";
 
 const LAPLACE: LaplaceRequest = { time_constant_s: 2, gain: 1, step: 3, start: 0 };
 const KINDS: BlockKind[] = ["proportional", "integrator", "first_order", "second_order", "dead_time"];
@@ -99,7 +99,7 @@ function StepsWidget() {
   const [body, setBody] = useState(LAPLACE);
   const run = useComputed("laplace", body, courseApi.laplace);
   const data = run.data;
-  const n = (v: number, d = 2) => texNumber(v, d, locale);
+  const n = (v: number, d = 2) => texNumber(v, { digits: d, locale });
   const rows = data ? data.time_s.map((x, i) => ({ x, value: data.value[i] })) : [];
   return (
     <WidgetCard title={t("course.laplace.steps.title")} hint={t("course.laplace.steps.hint")}>
@@ -384,7 +384,11 @@ function ChainWidget() {
                     },
                   ]}
                   // The stack says its abscissa once, on the lower chart.
-                  x={{ ...logX(`${t("course.axis.frequency")} (Hz)`, locale), title: undefined, ticks: false }}
+                  x={{
+                    ...logX({ key: "x", title: `${t("course.axis.frequency")} (Hz)`, locale }),
+                    title: undefined,
+                    ticks: false,
+                  }}
                   references={[{ axis: "x", value: Math.log10(cursor), label: "f", tone: "info" }]}
                   height="min(16rem, 45dvh)"
                   valueFormat={(v) => `${formatNumber(v, 2, locale)} dB`}
@@ -404,7 +408,7 @@ function ChainWidget() {
                   axes={[
                     { id: "y", title: `${t("course.figure.phase")} (°)`, format: (v) => formatNumber(v, 0, locale) },
                   ]}
-                  x={logX(`${t("course.axis.frequency")} (Hz)`, locale)}
+                  x={logX({ key: "x", title: `${t("course.axis.frequency")} (Hz)`, locale: locale })}
                   references={[{ axis: "x", value: Math.log10(cursor), label: "f", tone: "info" }]}
                   height="min(14rem, 40dvh)"
                   valueFormat={(v) => `${formatNumber(v, 1, locale)}°`}

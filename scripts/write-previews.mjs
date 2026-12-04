@@ -37,8 +37,59 @@ const SETTLE_DEFAULT = 3000;
  *  starting three throws in, so the card is the fourth, half the dice gone;
  *  Newton's cannon its three shots that land, the circle and half the
  *  ellipse, his own picture; the pulsing reaction's beaker, at four minutes
- *  a second, a third of a minute past its third flash, still blue. */
-const SETTLE = { smoke: 6000, galton: 12000, unstir: 10000, slinky: 2600, decay: 800, orbit: 9000, reaction: 3200 };
+ *  a second, a third of a minute past its third flash, still blue; the
+ *  singing glass four seconds into its pour, nine tenths full, its ripples
+ *  plain; the jumping ring its rest and half a second of flight, the
+ *  aluminium ring near the top of its 1.4 m; the dice snake two seconds, its
+ *  six paths met on the twentieth die and on together most of the way down. */
+const SETTLE = {
+  smoke: 6000,
+  galton: 12000,
+  unstir: 10000,
+  // The convection cells seven seconds into the preview's heating, 30 % past
+  // the threshold at a minute a second: the rolls in, near their full strength.
+  convection: 7000,
+  slinky: 2600,
+  decay: 800,
+  orbit: 9000,
+  reaction: 3200,
+  glass: 4000,
+  ring: 1300,
+  snake: 2000,
+  // The endless scale 4.6 s into its glide, three and a half semitones up,
+  // between D♯ and E: the top partial fading, a new one grown at the bottom.
+  shepard: 4600,
+  // Milk now or later? five minutes in at a minute a second: the left mug
+  // milky, the right still black and the hotter, the answer not given away.
+  coffee: 5000,
+  // Current from the Earth's field 2.8 s into its turn at one a second, east–west:
+  // the start died away and the needle near the widest of its swing, 85 %.
+  inductor: 2800,
+  // The lasso chain 2.4 s in at a quarter of real time: knocked at 0.3 s of the
+  // chain's time, 0.3 s before the still, the kink standing on the strand.
+  lasso: 2400,
+  // The whispering dishes four seconds into the mouth's sway, back at the
+  // focus: the whisper's rays gathered at the far ear, the beam straight.
+  whisper: 4000,
+  // The water rocket 1.5 s after its launch at real time: the bottle empty,
+  // the rocket high on the scale and still climbing towards its 37 m.
+  rocket: 1500,
+  // The Pulfrich pendulum 2.25 s in, a swing and an eighth: the bob on its way
+  // right, the glass on the left eye, seen a quarter metre behind its plane.
+  pulfrich: 2250,
+  // The mirror angle 5.86 s into its sixteen-second close and open, the
+  // mirrors near 45°: seven images round the hinge, each with its sight line.
+  kaleidoscope: 5860,
+  // The oloid 3.8 s into its four-second round: nearly all its skin laid on
+  // the floor behind it, the body near the end of the way.
+  oloid: 3800,
+  // The water bell 3 s into its eight-second swing of the flow, at 6 l/min:
+  // the bell a third of a metre wide, closed on the pipe near the basin.
+  bell: 3000,
+  // The window to the sky 4.5 s into its twelve-second dive, the eye 3 m deep:
+  // the window on the surface some 7 m across, the mirror's rays beyond it.
+  window: 4500,
+};
 /** JPEG at this quality: a card is 60–150 kB, under WhatsApp's limit for a
  *  large picture, which a PNG of the same card is not. */
 const QUALITY = 85;

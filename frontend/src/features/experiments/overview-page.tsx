@@ -5,7 +5,7 @@ import { ArrowRight, LayoutGrid } from "lucide-react";
 import { ActionCard, Button, SectionLabel, StatTile, StatTileGrid, usePageSeo } from "@eifi1/ui-kit";
 import { LESSONS, BASICS_PATH } from "@/features/course/lessons";
 import { LANGUAGES } from "@/shared/i18n/languages";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { CONTAINER } from "@/shared/ui/page-shell";
 import { useChecks } from "./checks";
 import { dayIn, weekOf, weeklyExhibit } from "./weekly";

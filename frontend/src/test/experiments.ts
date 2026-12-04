@@ -3,7 +3,9 @@ import en from "@/shared/i18n/locales/en.json";
 import { checkCases } from "@/features/experiments/checks";
 import { EXHIBITS } from "@/features/experiments/exhibits";
 import fixtures from "@/features/experiments/test-fixtures.json";
-import { mockApi } from "./api-mock";
+import { mockApi } from "@eifi1/ui-kit/testing";
+import { DEFAULT_EQUATION_LABELS } from "@eifi1/ui-kit/math";
+import { api } from "@/shared/api/client";
 
 /** The exhibits' English words, as the screen shows them. */
 export const E = en.experiments;
@@ -23,7 +25,7 @@ export const UNCHECKED = {
  *  defaults, written by `scripts/write-test-fixtures.py`), at the routes the
  *  backend serves them on; nothing checked yet. */
 export function mockExperiments() {
-  mockApi({
+  mockApi(api, {
     "GET /experiments/checks": UNCHECKED,
     "GET /experiments/chair": fixtures.chair,
     "GET /experiments/chladni": fixtures.chladni,
@@ -52,4 +54,4 @@ export const setSlider = (name: string, value: string | number) =>
 
 /** Every equation's legend on the page: each `Equation` has one, so the count
  *  says how many equations are drawn. */
-export const legends = () => screen.getAllByLabelText(E.equation.symbols);
+export const legends = () => screen.getAllByLabelText(DEFAULT_EQUATION_LABELS.symbols);

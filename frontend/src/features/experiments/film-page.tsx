@@ -1,24 +1,22 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Switch } from "@eifi1/ui-kit";
+import { Button, Switch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import type { FilmRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { HeldAnswer, useHeld } from "./held";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
-import { useFrameLoop } from "./play";
 import { EQUAL_RATIO, TANGENT_T, TEAR_RATIO, catenoids, discsM2, figures, radiusAt, tears } from "./simulate/film";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** The drawing, in centimetres: the left ring at 0, the right one `h` from it,
  *  the axis across the middle, the stands' foot below. */

@@ -1,21 +1,20 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Eye } from "lucide-react";
-import { Button, Chip, Switch } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { Button, Chip, Switch, useFrameLoop } from "@eifi1/ui-kit";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { useCheckSetting, settingNumber } from "./check-setting";
 import { OrbitView, frameOf } from "./chair-views";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop } from "./play";
 import { SIDE, STAGE } from "./stage";
 import type { ChairAnalysis } from "@/shared/types";
 import { useChair } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** The auto mode's turn: two seconds at the hole, then once round in twelve,
  *  tilting a little on the way so the depth shows, and back to the hole. */

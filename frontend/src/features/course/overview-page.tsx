@@ -24,7 +24,7 @@ import {
   ProgressBar,
 } from "@eifi1/ui-kit";
 import { courseApi } from "@/shared/api/endpoints";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHex } from "@/shared/state/palette-store";
 import { PAGE_SHELL } from "@/shared/ui/page-shell";
@@ -36,8 +36,9 @@ import { LESSONS } from "./lessons";
 import { LessonNavigation, useLesson } from "./lesson-frame";
 import { Failed, Figures, Param, WidgetBody, WidgetCard } from "./parts";
 import { useCourseProgress } from "./progress";
-import { Tex, texNumber } from "@/shared/ui/tex";
 import { useComputed, useCourseDefaults } from "./use-course";
+import { Tex, texNumber } from "@eifi1/ui-kit/math";
+import "@/shared/ui/formula-styles";
 
 /** The recipe's eight steps, in order. */
 const RECIPE = ["question", "boundary", "coordinate", "balance", "normalise", "solve", "check", "interpret"] as const;
@@ -98,7 +99,7 @@ function TankWidget() {
   const rows = data
     ? data.time_s.map((x, i) => ({ x, level: data.level_m[i], outflow: data.outflow_lps[i], inflow: data.inflow_lps }))
     : [];
-  const n = (v: number, d: number) => texNumber(v, d, locale);
+  const n = (v: number, d: number) => texNumber(v, { digits: d, locale });
   return (
     <WidgetCard
       title={t("course.recipe.tank.title")}

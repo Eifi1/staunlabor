@@ -12,9 +12,8 @@
 import { useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useChartHue } from "@/shared/state/palette-store";
-import { holdTouch } from "@/shared/ui/grab";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { STAGE, VIEW_FRAME } from "./stage";
+import { holdTouch, svgPoint } from "@eifi1/ui-kit";
 
 /** The bobs' hue: the palette's hue for what moves by itself. */
 const BOB_HUE = 2;

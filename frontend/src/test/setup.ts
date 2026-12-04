@@ -1,7 +1,8 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach, vi } from "vitest";
 import { cleanup, configure } from "@testing-library/react";
-import { settled } from "./settle";
+import { settled } from "@eifi1/ui-kit/testing/react";
+import { configureMockApi, stubJsdomGaps, watchActWarnings } from "@eifi1/ui-kit/testing";
 
 /**
  * The end of every test, in this order: what is still on its way lands inside
@@ -37,7 +38,8 @@ afterEach(async () => {
 });
 
 /**
- * An update outside act() fails the test it happened in (`failOnActWarnings`).
+ * An update outside act() fails the test it happened in (`failOnActWarnings`,
+ * the kit's `watchActWarnings` since 0.67, which took it from here).
  *
  * React's warning is only a line on the console, and a passing test's console
  * is printed on CI alone, so such warnings go unread. Each is a test reading a
@@ -50,22 +52,9 @@ afterEach(async () => {
  * own `.click()`, call `settled()` before checking that something is absent,
  * and reset a store in a file-level `afterEach`, which runs after the unmount.
  */
-const actWarnings: string[] = [];
-const consoleError = console.error;
-console.error = (...args: unknown[]) => {
-  // React passes the component's name as the format's first argument.
-  if (typeof args[0] === "string" && args[0].includes("not wrapped in act(")) actWarnings.push(String(args[1]));
-  consoleError(...args);
-};
+const actWarnings = watchActWarnings();
 afterEach(function failOnActWarnings() {
-  const components = actWarnings.splice(0);
-  if (components.length > 0) {
-    throw new Error(
-      `React updated ${[...new Set(components)].join(", ")} outside act() in this test: the test read the page ` +
-        "before it had finished updating. Wait for what the update shows (findBy*, waitFor), or call settled() " +
-        "(src/test/settle.ts) before checking that something is absent.",
-    );
-  }
+  actWarnings.assertNone();
 });
 
 // How long a `findBy*` waits before giving up. **This is not `testTimeout`**:
@@ -87,35 +76,11 @@ afterEach(function failOnActWarnings() {
 // only that the file ran out of clock.
 configure({ asyncUtilTimeout: 10_000 });
 
-// jsdom has no ResizeObserver, which recharts' ResponsiveContainer needs — stub
-// it so a chart-bearing page can mount at all.
-class ResizeObserverStub {
-  observe() {}
-  unobserve() {}
-  disconnect() {}
-}
-if (!globalThis.ResizeObserver) {
-  globalThis.ResizeObserver = ResizeObserverStub as unknown as typeof ResizeObserver;
-}
+// What jsdom lacks and a page needs to mount quietly — a `ResizeObserver` for
+// recharts, `scrollIntoView`, a canvas context that is quietly null, object
+// URLs as a counter: the kit's `stubJsdomGaps` (0.67), which took them from here.
+stubJsdomGaps();
 
-// jsdom implements no scrolling, so this method simply does not exist; a
-// component that scrolls something into view on mount would throw rather than
-// fail an assertion.
-if (!Element.prototype.scrollIntoView) {
-  Element.prototype.scrollIntoView = () => {};
-}
-
-// jsdom has no canvas either, and says so on the console every time something
-// asks for a context. A null is the "no canvas" any caller must handle anyway,
-// so answer it quietly rather than with a stack trace per render.
-HTMLCanvasElement.prototype.getContext = (() => null) as unknown as typeof HTMLCanvasElement.prototype.getContext;
-
-// Object URLs, should a test attach a picture. jsdom ≥ 30.1 ships its own
-// `URL.createObjectURL`, which reads jsdom's internal Blob storage and throws
-// ("reading '_buffer'") on the File a test builds — that one is Node's, which
-// vitest leaves in place. Before 30.1 Node's own implementation answered and
-// accepted it. No test reads a preview's bytes, only that one is shown, so a
-// counter stands in for the URL.
-let objectUrls = 0;
-URL.createObjectURL = () => `blob:test/${++objectUrls}`;
-URL.revokeObjectURL = () => {};
+// Every `mockApi` spies through vitest, so `restoreMocks` and a file's
+// `vi.restoreAllMocks()` put the client back with the other mocks (ui-kit 0.68.1).
+configureMockApi({ spyOn: vi.spyOn });

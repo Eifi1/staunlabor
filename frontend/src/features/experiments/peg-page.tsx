@@ -1,20 +1,17 @@
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { AlertBanner, Button } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { AlertBanner, Button, holdTouch, svgPoint, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { holdTouch } from "@/shared/ui/grab";
-import { svgPoint } from "@/shared/ui/svg-point";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { settingNumber, useTakeCheckRequest } from "./check-setting";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import {
@@ -33,6 +30,7 @@ import {
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { STEP_S } from "./simulate/numerics";
+import { Equation } from "@eifi1/ui-kit/math";
 
 const SPEEDS = [1, 0.25] as const;
 type Speed = (typeof SPEEDS)[number];
@@ -358,7 +356,7 @@ function PegPlay({
             <Hand className="size-4" aria-hidden />
             {t("experiments.peg.play.let_go")}
           </Button>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
         </>
       }
     >

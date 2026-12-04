@@ -25,6 +25,7 @@ import * as sky from "./sky";
 import * as slits from "./slits";
 import * as polarizer from "./polarizer";
 import * as contact from "./contact";
+import * as coffee from "./coffee";
 import * as jet from "./jet";
 import * as beats from "./beats";
 import * as doppler from "./doppler";
@@ -32,10 +33,13 @@ import * as buckling from "./buckling";
 import * as cage from "./cage";
 import * as stirling from "./stirling";
 import * as strobe from "./strobe";
+import * as pulfrich from "./pulfrich";
 import * as moire from "./moire";
 import * as unstir from "./unstir";
+import * as convection from "./convection";
 import * as wheels from "./wheels";
 import * as rollers from "./rollers";
+import * as slot from "./slot";
 import * as coil from "./coil";
 import * as shared from "./constants";
 import * as numerics from "./numerics";
@@ -52,6 +56,7 @@ import * as bounce from "./bounce";
 import * as levitation from "./levitation";
 import * as circuit from "./circuit";
 import * as vessel from "./vessel";
+import * as leidenfrost from "./leidenfrost";
 import * as chladni from "./chladni";
 import * as elephant from "./elephant";
 import * as film from "./film";
@@ -60,8 +65,11 @@ import * as galton from "./galton";
 import * as needle from "./needle";
 import * as brownian from "./brownian";
 import * as decay from "./decay";
+import * as dice from "./dice";
+import * as snake from "./snake";
 import * as mirage from "./mirage";
 import * as caustic from "./caustic";
+import * as kaleidoscope from "./kaleidoscope";
 import * as harmonograph from "./harmonograph";
 import * as kapitza from "./kapitza";
 import * as kelvin from "./kelvin";
@@ -79,9 +87,22 @@ import * as sphere from "./sphere";
 import * as slinky from "./slinky";
 import * as orbit from "./orbit";
 import * as reaction from "./reaction";
+import * as ring from "./ring";
+import * as beam from "./beam";
+import * as inductor from "./inductor";
+import * as lasso from "./lasso";
+import * as rocket from "./rocket";
+import * as oloid from "./oloid";
+import * as waterBell from "./bell";
+// Not `window`: the name would hide the browser's own in this module.
+import * as skyWindow from "./window";
 import * as spring from "./spring";
 import * as string from "./string";
 import * as rubens from "./rubens";
+import * as glass from "./glass";
+import * as shepard from "./shepard";
+import * as whisper from "./whisper";
+import * as rijke from "./rijke";
 import * as waterwheel from "./waterwheel";
 import * as wave from "./wave";
 
@@ -699,6 +720,130 @@ describe("the falling slinky's port (slinky)", () => {
     const s = c.builds[0].s as slinky.Slinky;
     expect(() => slinky.run(s, 0)).toThrow(RangeError);
     expect(() => slinky.run(s, 5 * slinky.collapseS(s))).toThrow(RangeError);
+  });
+});
+
+/** The engine's sampling and longest run (`lasso.py`), for the replay below. */
+const LASSO_SAMPLE_STEPS = 20;
+const LASSO_MAX_RUN_S = 60.0;
+
+/** The engine's `LassoRun`. */
+interface LassoRun {
+  t: number[];
+  centre_x_m: number[];
+  bottom_n: number[];
+  landed_s: number | null;
+  x: number[];
+  u: number[];
+}
+
+/** The loop from `start`, stepped for `durationS`: tapped at `tapS` at the
+ *  point, thrown at `throwS`, stopped where it lands. The engine's `run`, put
+ *  together here from the very steps the page takes (the port keeps only what
+ *  the page uses), so the replay holds the page's stepping to the engine. */
+function lassoRun(
+  l: lasso.Lasso,
+  durationS: number,
+  tapS: number | null = null,
+  throwS: number | null = null,
+  tapXM: number = lasso.TAP_X_M,
+  tapYM: number = lasso.TAP_Y_M,
+): LassoRun {
+  if (!(durationS > 0 && durationS <= LASSO_MAX_RUN_S))
+    throw new RangeError(`a run lasts more than nothing and at most ${LASSO_MAX_RUN_S} s`);
+  const hangingA = lasso.accelerations(l, true);
+  const flyingA = lasso.accelerations(l, false);
+  let [x, u] = lasso.start(l);
+  const tapStep = lasso.stepAt(tapS);
+  const throwStep = lasso.stepAt(throwS);
+  const steps = roundHalfEven(durationS / lasso.STEP_S);
+  let flying = false;
+  let landedS: number | null = null;
+  const out: LassoRun = { t: [], centre_x_m: [], bottom_n: [], landed_s: null, x: [], u: [] };
+  for (let i = 0; i <= steps; i++) {
+    if (i % LASSO_SAMPLE_STEPS === 0) {
+      out.t.push(i * lasso.STEP_S);
+      out.centre_x_m.push(lasso.centreM(x)[0]);
+      out.bottom_n.push(lasso.bottomN(l, x));
+    }
+    if (i === steps) break;
+    if (i === tapStep) u = lasso.tap(x, u, tapXM, tapYM);
+    if (i === throwStep) {
+      u = lasso.throwLoop(u);
+      flying = true;
+    }
+    [x, u] = numerics.rk4SecondOrder(flying ? flyingA : hangingA, x, u, lasso.STEP_S);
+    if (flying && lasso.landed(x)) {
+      landedS = (i + 1) * lasso.STEP_S;
+      break;
+    }
+  }
+  return { ...out, landed_s: landedS, x, u };
+}
+
+describe("the lasso chain's port (lasso)", () => {
+  const c = cases.lasso;
+
+  it("keeps the engine's constants", () => {
+    expectEngineConstants([lasso], c.constants);
+  });
+
+  it.each(c.builds.map((b) => [JSON.stringify(b.lasso), b] as const))(
+    "hangs, taps, throws and runs the chain %s as the engine does",
+    (_name, b) => {
+      const l = b.lasso as lasso.Lasso;
+      const [x, u] = lasso.start(l);
+      const r = c.run;
+      expect(
+        differences(
+          {
+            pull_n: b.pull_n,
+            wave_speed_m_s: b.wave_speed_m_s,
+            spacing_m: b.spacing_m,
+            link_n_m: b.link_n_m,
+            hanging: b.hanging,
+            start: b.start,
+            on_wheel: b.on_wheel,
+            flying: b.flying,
+            bottom_n: b.bottom_n,
+            nearest: b.nearest,
+            tapped: b.tapped,
+            thrown: b.thrown,
+            centre_m: b.centre_m,
+            run: b.run,
+          },
+          {
+            pull_n: lasso.pullN(l),
+            wave_speed_m_s: lasso.waveSpeedMS(lasso.pullN(l), l.density_kg_m),
+            spacing_m: lasso.spacingM(l),
+            link_n_m: lasso.linkNM(l),
+            hanging: lasso.hanging(lasso.spacingM(l) * lasso.BEADS),
+            start: { x, u },
+            on_wheel: lasso.accelerations(l, true)(x, u),
+            flying: lasso.accelerations(l, false)(x, u),
+            bottom_n: lasso.bottomN(l, x),
+            nearest: lasso.nearest(x, lasso.TAP_X_M, lasso.TAP_Y_M),
+            tapped: lasso.tap(x, u, lasso.TAP_X_M, lasso.TAP_Y_M),
+            thrown: lasso.throwLoop(u),
+            centre_m: lasso.centreM(x),
+            run: lassoRun(l, r.duration_s, r.tap_s, r.throw_s),
+          },
+        ),
+      ).toEqual([]);
+    },
+  );
+
+  it("flies the thrown loop until it lands, as the engine does", () => {
+    const f = c.flight;
+    const l = c.builds[0].lasso as lasso.Lasso;
+    expect(differences(f.run, lassoRun(l, f.duration_s, f.tap_s, f.throw_s))).toEqual([]);
+  });
+
+  it("refuses a run of nothing and a tap far from the chain", () => {
+    const l = c.builds[0].lasso as lasso.Lasso;
+    const [x, u] = lasso.start(l);
+    expect(() => lassoRun(l, 0)).toThrow(RangeError);
+    expect(() => lasso.tap(x, u, 2, 2)).toThrow(RangeError);
   });
 });
 
@@ -1335,6 +1480,94 @@ describe("the draining vessel's port", () => {
   });
 });
 
+describe("the dancing drop's port", () => {
+  const c = cases.leidenfrost;
+  const { temps, radii } = c;
+  const alive = radii.filter((r) => r > 0);
+
+  /** The engine's `run`, replayed through the page's own clock: the drop let
+   *  fall at naught, each turn of the knob at the first step that starts at
+   *  or after its moment, one `advance` a step, a sample every so many steps. */
+  function replay(k: (typeof c.runs)[number]) {
+    const h = k.hotplate as leidenfrost.Hotplate;
+    const pending = [...k.turns].sort((a, b) => a.at_s - b.at_s);
+    let plate = k.plate_c;
+    const steps = Math.ceil(k.duration_s / leidenfrost.STEP_S - 1e-9);
+    const every = Math.max(1, Math.round(1 / (c.samples_per_s * leidenfrost.STEP_S)));
+    const out = { t_s: [] as number[], radius_m: [] as number[], plate_c: [] as number[] };
+    let state = leidenfrost.dropped(h);
+    for (let n = 0; n <= steps; n++) {
+      const t = n * leidenfrost.STEP_S;
+      while (pending.length && pending[0].at_s <= t) plate = pending.shift()!.plate_c;
+      if (n % every === 0 || n === steps) {
+        out.t_s.push(t);
+        out.radius_m.push(state.radius_m);
+        out.plate_c.push(plate);
+      }
+      if (n < steps) state = leidenfrost.advance(h, state, plate, (n + 1) * leidenfrost.STEP_S);
+    }
+    return { ...out, gone_s: state.gone_s };
+  }
+
+  it("holds the engine's constants, the water's and the vapour's table", () => {
+    expectEngineConstants([leidenfrost, shared], c.constants);
+    expect(differences(c.capillary_m, leidenfrost.capillaryLengthM())).toEqual([]);
+  });
+
+  it("finds the film, the vapour, the evaporation number and the touching speed as the engine does", () => {
+    expect(
+      differences(
+        c.plates,
+        temps.map((t) => ({
+          temp_c: t,
+          film_c: leidenfrost.filmC(t),
+          vapour: leidenfrost.vapour(t),
+          evaporation_number: leidenfrost.evaporationNumber(t),
+          contact_speed_m_s: leidenfrost.contactSpeedMS(t),
+          film_m: radii.map((r) => leidenfrost.filmM(t, r)),
+          film_share: alive.map((r) => leidenfrost.filmShare(t, r)),
+        })),
+      ),
+    ).toEqual([]);
+  });
+
+  it("floats, shrinks, steps and lives as long as the engine says on every plate", () => {
+    for (const k of c.hotplates) {
+      const h = k.hotplate as leidenfrost.Hotplate;
+      expect(
+        differences(k, {
+          hotplate: h,
+          floats: temps.map((t) => leidenfrost.floats(h, t)),
+          lifetime_s: temps.map((t) => leidenfrost.lifetimeS(h, t)),
+          lifetime_small_s: temps.map((t) => leidenfrost.lifetimeS(h, t, 0.0005)),
+          shrink_m_s: temps.map((t) => alive.map((r) => leidenfrost.shrinkMS(h, t, r))),
+          flux_w_m2: temps.map((t) => alive.map((r) => leidenfrost.undersideFluxWM2(h, t, r))),
+          figures: temps.map((t) => leidenfrost.figures(h, t)),
+          steps: k.steps.map((s) => ({ ...s, step: leidenfrost.step(h, s.plate_c, s.radius_m, s.dt_s) })),
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("runs the engine's runs through the page's clock, the hand turning the knob", () => {
+    for (const k of c.runs) expect(differences(k.run, replay(k))).toEqual([]);
+  });
+
+  it("steps by frames of any length to the bit of whole steps, a frame never splitting a step", () => {
+    const h = c.runs[0].hotplate as leidenfrost.Hotplate;
+    let framed = leidenfrost.dropped(h);
+    let stepped = leidenfrost.dropped(h);
+    // Frames of 1/60 s, every seventh a dropped one of 50 ms, as a browser gives them.
+    let clock = 0;
+    for (let frame = 0; clock < 20; frame++) {
+      clock = Math.min(20, clock + (frame % 7 === 3 ? 0.05 : 1 / 60));
+      framed = leidenfrost.advance(h, framed, 250, clock);
+    }
+    for (let n = 0; n < 2000; n++) stepped = leidenfrost.advance(h, stepped, 250, (n + 1) * leidenfrost.STEP_S);
+    expect(framed).toEqual(stepped);
+  });
+});
+
 describe("the falling plates' port", () => {
   it("brakes, falls and draws the currents as the engine does", () => {
     const { times, depths, points, terms } = cases.inputs.plates;
@@ -1699,6 +1932,37 @@ describe("the stroboscope's port", () => {
   });
 });
 
+describe("the Pulfrich pendulum's port", () => {
+  it("sees every pendulum's bob with each eye, where their lines cross and the oval they make, as the engine does", () => {
+    const c = cases.pulfrich;
+    expectEngineConstants([pulfrich], c.constants);
+    for (const k of c.pendulums) {
+      const p = k.pendulum as pulfrich.Pulfrich;
+      expect(
+        differences(k, {
+          pendulum: k.pendulum,
+          figures: pulfrich.figures(p),
+          eyes: c.times.map((t) => pulfrich.eyesSeeM(p, t)),
+          seen: c.times.map((t) => pulfrich.seenM(p, t)),
+          depth: c.times.map((t) => pulfrich.depthM(p, t)),
+          path: pulfrich.pathM(p),
+          turn_m2: pulfrich.turnM2(p),
+          light_share: pulfrich.lightShare(p.density),
+        }),
+      ).toEqual([]);
+    }
+    for (const x of c.crossings) {
+      const [left, right, distance, eyes] = x.at;
+      expect(differences(x.crossing, pulfrich.crossingM(left, right, distance, eyes))).toEqual([]);
+    }
+  });
+
+  it("refuses lines of sight that part, as the engine does", () => {
+    // The left eye's picture 7 cm left of the right eye's, the eyes 6.3 cm apart.
+    expect(() => pulfrich.crossingM(-0.07, 0.0, 2.0)).toThrow(RangeError);
+  });
+});
+
 describe("the moiré's port", () => {
   // The light seen from afar, ½ − |δ − n|, is the engine's alone (the page
   // draws the lines and lets the eye see it): written out here on the port's
@@ -1827,6 +2091,68 @@ describe("the rollers' port", () => {
   });
 });
 
+describe("the hyperbolic slot's port (slot)", () => {
+  it("turns every rod, meets the pane, cuts its section and measures the room as the engine does", () => {
+    const c = cases.slot;
+    expectEngineConstants([slot], c.constants);
+    for (const k of c.rods) {
+      const rod = k.rod as slot.Rod;
+      const along = [-0.5, -0.1, 0.0, 0.07, 0.4];
+      const heights = [-0.3, -0.25, -0.1, 0.0, 0.02, 0.25];
+      const about = k.about.x.map((x, i) => [x, k.about.z[i]] as const);
+      const turned = (t: (typeof k.turns)[number]) => {
+        const turn = t.turn_deg * TO_RAD;
+        const s = slot.section(rod, turn);
+        const points = along.map((a) => slot.axisPoint(rod, turn, a));
+        const drawn = s === null ? [] : slot.outline(s, 12);
+        return {
+          turn_deg: t.turn_deg,
+          axis_x: points.map((p) => p[0]),
+          axis_y: points.map((p) => p[1]),
+          axis_z: points.map((p) => p[2]),
+          crossing: slot.crossing(rod, turn),
+          in_pane: slot.inPane(rod, turn),
+          section: s,
+          outline_x: drawn.map(([x]) => x),
+          outline_z: drawn.map(([, z]) => z),
+          room: { hyperbola: slot.roomM(rod, "hyperbola", turn), arc: slot.roomM(rod, "arc", turn) },
+        };
+      };
+      const edge = (name: slot.Slot) => {
+        const [inner, outer] = slot.edges(rod, name, 11);
+        return {
+          inner: { x: inner.map(([x]) => x), z: inner.map(([, z]) => z) },
+          outer: { x: outer.map(([x]) => x), z: outer.map(([, z]) => z) },
+        };
+      };
+      expect(
+        differences(k, {
+          rod: k.rod,
+          half_width_m: slot.halfWidthM(rod),
+          semi_axis_m: slot.semiAxisM(rod),
+          bend_m: slot.bendM(rod),
+          through_rad: slot.throughRad(rod),
+          arc: slot.arc(rod),
+          radius: heights.map((z) => slot.radiusM(rod, z)),
+          turns: k.turns.map(turned),
+          about: {
+            x: k.about.x,
+            z: k.about.z,
+            nearest: about.map(([x, z]) => slot.nearest(rod, x, z)),
+            off: {
+              hyperbola: about.map(([x, z]) => slot.offMiddleM(rod, "hyperbola", x, z)),
+              arc: about.map(([x, z]) => slot.offMiddleM(rod, "arc", x, z)),
+            },
+            on_pane: about.map(([x, z]) => slot.onPane(x, z)),
+          },
+          edges: { hyperbola: edge("hyperbola"), arc: edge("arc") },
+          figures: slot.figures(rod),
+        }),
+      ).toEqual([]);
+    }
+  });
+});
+
 describe("unstirring's port", () => {
   const c = cases.unstir;
   /** A step: the cylinder's turn, rad, and how long it took, s. */
@@ -1931,6 +2257,78 @@ describe("unstirring's port", () => {
   });
 });
 
+describe("the convection cells' port (convection)", () => {
+  const c = cases.convection;
+
+  /** The engine's `run`, built from the page's `step`: the amplitude every
+   *  `stepS` for `seconds`, from the disturbance. */
+  const runFrom = (layer: convection.Layer, seconds: number, stepS: number) => {
+    const f = convection.figures(layer);
+    const out = [convection.SEED];
+    for (let i = 0; i < Math.round(seconds / stepS); i++) {
+      out.push(convection.step(out[out.length - 1], f.epsilon, stepS / f.settle_s));
+    }
+    return out;
+  };
+
+  it("keeps the engine's constants: Gelest's three oils, the disturbance, the solver's steps", () => {
+    expectEngineConstants([convection], c.constants);
+  });
+
+  it("finds each top's threshold, the rolls' shape and time and the neutral curve as the engine does", () => {
+    for (const k of c.tops) {
+      const top = k.top as convection.Top;
+      expect(
+        differences(
+          { onset: k.onset, shape: k.shape, neutral: k.neutral },
+          {
+            onset: convection.onset(top),
+            shape: convection.shape(top),
+            neutral: c.wavenumbers.map((a) => convection.neutralRayleigh(top, a)),
+          },
+        ),
+      ).toEqual([]);
+    }
+  });
+
+  it("gives every layer the engine's figures and grows its rolls from the disturbance as it does", () => {
+    for (const k of c.layers) {
+      const layer = k.layer as convection.Layer;
+      expect(
+        differences(
+          { figures: k.figures, run: k.run },
+          { figures: convection.figures(layer), run: runFrom(layer, c.run_s, c.step_s) },
+        ),
+      ).toEqual([]);
+    }
+  });
+
+  it("steps the amplitude exactly: dying, at the threshold, growing, long dead and far past it", () => {
+    expect(
+      differences(
+        c.steps,
+        c.steps.map(({ amplitude, eps, time_tau }) => ({
+          amplitude,
+          eps,
+          time_tau,
+          after: convection.step(amplitude, eps, time_tau),
+        })),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses what is no exhibit, as the engine does", () => {
+    const layer = c.layers[0].layer as convection.Layer;
+    expect(() => convection.figures({ ...layer, depth_m: 0.001 })).toThrow(/2 to 20 mm/);
+    expect(() => convection.figures({ ...layer, heating_k: 41 })).toThrow(/0 to 40 K/);
+    expect(() => convection.figures({ ...layer, oil: "olive" as convection.OilName })).toThrow(/oil is one of/);
+    expect(() => convection.onset("sieve" as convection.Top)).toThrow(/top is one of/);
+    expect(() => convection.neutralRayleigh("lid", 0.1)).toThrow(/wavenumber/);
+    expect(() => convection.step(0, 0.1, 1)).toThrow(/positive/);
+    expect(() => convection.step(0.1, 0.1, -1)).toThrow(/forward/);
+  });
+});
+
 describe("the third polarising filter's port", () => {
   it("lets each filter of a stack, ideal or real, pass the light the engine does", () => {
     for (const c of cases.polarizer) {
@@ -2025,6 +2423,32 @@ describe("cold or warm?'s port", () => {
     // The room, the hand and the cube are the exhibit's table, which comes
     // with the defaults the page fetches, as do its blocks and its skin.
     expectEngineConstants([contact], cases.contact.constants, ["ROOM_C", "HAND_C", "CUBE_M"]);
+  });
+});
+
+describe("milk now or later?'s port", () => {
+  it("cools the black coffee, warms the milk, pours and counts the heat given off as the engine does", () => {
+    for (const c of cases.coffee) {
+      const cups = c.cups as coffee.Cups;
+      expect(
+        differences(c, {
+          cups: c.cups,
+          figures: coffee.figures(cups),
+          times: c.times,
+          black_c: c.times.map((t) => coffee.blackC(cups, t)),
+          milk_c: c.times.map((t) => coffee.milkC(cups, t)),
+          pours: c.pours.map((p) => ({
+            pour_s: p.pour_s,
+            mug_c: c.times.map((t) => coffee.mugC(cups, p.pour_s, t)),
+            lost_j: c.times.map((t) => coffee.lostJ(cups, p.pour_s, t)),
+          })),
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("knows every place the milk waits, in the engine's order", () => {
+    expect([...new Set(cases.coffee.map((c) => c.cups.milk))]).toEqual(coffee.MILKS);
   });
 });
 
@@ -2222,6 +2646,287 @@ describe("Rubens' flame tube's port (rubens)", () => {
     expect(() => rubens.wavenumber(air, 19.9)).toThrow();
     expect(() => rubens.flow(-0.1)).toThrow();
     expect(() => rubens.elliptic(1)).toThrow();
+  });
+});
+
+describe("the singing glass's port (glass)", () => {
+  const c = cases.glass;
+
+  it("keeps the engine's constants: the glass, the water, French's coupling and his base", () => {
+    expectEngineConstants([glass], c.constants);
+  });
+
+  it("sings every glass at every fill, its ring in every mode, as the engine does", () => {
+    const modes = Array.from({ length: glass.HIGHEST_MODE - glass.MODE + 1 }, (_, k) => glass.MODE + k);
+    for (const k of c.glasses) {
+      const g = k.glass as glass.Glass;
+      expect(
+        differences(
+          { rings_hz: k.rings_hz, empty_hz: k.empty_hz, load: k.load, tones_hz: k.tones_hz, figures: k.figures },
+          {
+            rings_hz: modes.map((n) => glass.ringHz(g, n)),
+            empty_hz: glass.emptyHz(g),
+            load: glass.load(g),
+            tones_hz: c.fills.map((x) => glass.toneHz(g, x)),
+            figures: c.fills.map((x) => glass.figures(g, x)),
+          },
+        ),
+      ).toEqual([]);
+    }
+  });
+
+  it("swings the rim round the finger and finds its nodes as the engine does", () => {
+    for (const s of c.swings) {
+      expect(
+        differences(
+          { swing: s.swing, nodes: s.nodes },
+          { swing: c.angles.map((a) => glass.swing(a, s.finger, s.n)), nodes: glass.nodesRad(s.finger, s.n) },
+        ),
+      ).toEqual([]);
+    }
+    expect(
+      differences(
+        c.cents,
+        c.cents.map(({ upper, lower }) => ({ upper, lower, cents: glass.centsBelow(upper, lower) })),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses a fill past the rim, a mode the rim has not and a tone of nothing", () => {
+    const g = c.glasses[0].glass as glass.Glass;
+    expect(() => glass.toneHz(g, 1.01)).toThrow(/filled/);
+    expect(() => glass.toneHz(g, -0.01)).toThrow(/filled/);
+    expect(() => glass.ringHz(g, 1)).toThrow(/bending mode/);
+    expect(() => glass.swing(0, 0, 2.5)).toThrow(/bending mode/);
+    expect(() => glass.centsBelow(0, 1)).toThrow(/above nothing/);
+  });
+});
+
+describe("the whispering dishes' port (whisper)", () => {
+  const c = cases.whisper;
+  /** Every number below 10⁻¹² as nought: with the mouth at the focus the
+   *  rays' meeting point and blur, and the aim's shortfall from one, are the
+   *  rounding of sines and roots (some 10⁻¹⁴), which V8 and glibc round apart,
+   *  and no part in 10⁹ of nothing can hold. */
+  const snapped = (value: unknown): unknown =>
+    typeof value === "number"
+      ? Math.abs(value) < 1e-12
+        ? 0
+        : value
+      : Array.isArray(value)
+        ? value.map(snapped)
+        : typeof value === "object" && value !== null
+          ? Object.fromEntries(Object.entries(value).map(([key, v]) => [key, snapped(v)]))
+          : value;
+
+  it("keeps the engine's constants: sound's speed, the three sounds, the reach and the sums", () => {
+    expectEngineConstants([whisper], c.constants);
+  });
+
+  it("traces the rays, sums the aim and gives every level as the engine does, for every dish and mouth", () => {
+    for (const k of c.builds) {
+      const d = k.dishes as whisper.Dishes;
+      const r = whisper.radiusM(d);
+      const reach = whisper.reachM(d);
+      expect(
+        differences(
+          snapped(k),
+          snapped({
+            dishes: k.dishes,
+            focal_m: whisper.focalM(d),
+            radius_m: r,
+            rim_x: whisper.rimX(d),
+            reach_m: reach,
+            point_efficiency: whisper.pointEfficiency(d),
+            near_x: c.across.map((s) => whisper.nearX(d, s * r)),
+            far_x: c.across.map((s) => whisper.farX(d, s * r)),
+            by_hz: c.hz.map((hz) => ({
+              wavelength_m: whisper.wavelengthM(hz),
+              gain: whisper.gain(d, hz),
+              rayleigh_m: whisper.rayleighM(d, hz),
+              far_field_m: whisper.farFieldM(d, hz),
+              beam_cap: whisper.beamCap(d, hz),
+              lift: whisper.lift(d, hz, { forward_m: 0, aside_m: 0 }),
+              air_db_per_m: whisper.airDbPerM(hz),
+              heard_gain: whisper.heardGain(d, hz),
+              real_lift: whisper.realLift(d, hz, { forward_m: 0, aside_m: 0 }),
+            })),
+            traced: c.rays.filter(([, y]) => r > Math.abs(y)).map(([x, y, a]) => whisper.trace(d, x, y, a)),
+            mouths: c.mouths.map(([a, b]) => {
+              const m = { forward_m: a * reach, aside_m: b * reach };
+              return {
+                mouth: m,
+                aims: c.hz.map((hz) => whisper.aim(d, hz, m)),
+                lifts: c.hz.map((hz) => whisper.lift(d, hz, m)),
+                real_lifts: c.hz.map((hz) => whisper.realLift(d, hz, m)),
+                figures: Object.fromEntries(
+                  Object.keys(whisper.SOUNDS).map((name) => [name, whisper.figures(d, name, m)]),
+                ),
+                fan_angles: whisper.fanAngles(d, m, c.fan),
+                fan: whisper.fan(d, m, c.fan),
+                image: whisper.image(whisper.fan(d, m, whisper.IMAGE_RAYS)),
+                beam: whisper.beam(whisper.fan(d, m, c.beam_fan), d),
+              };
+            }),
+          }),
+        ),
+      ).toEqual([]);
+    }
+    expect(
+      differences(
+        c.opens,
+        c.opens.map(([level, r]) => [level, r, whisper.openDb(level, r)]),
+      ),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.airs,
+        c.airs.map(([hz, celsius, humidity, kpa]) => [
+          hz,
+          celsius,
+          humidity,
+          kpa,
+          whisper.airDbPerM(hz, celsius, humidity, kpa),
+        ]),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses a mouth far from the focus, a sound out of hearing and a ray outside the dishes", () => {
+    const d = c.builds[0].dishes as whisper.Dishes;
+    expect(() => whisper.aim(d, 4000, { forward_m: 0, aside_m: 0.26 })).toThrow(/near the focus/);
+    expect(() => whisper.wavelengthM(10)).toThrow(/20 Hz/);
+    expect(() => whisper.sound("shout")).toThrow(/no sound/);
+    expect(() => whisper.trace(d, -0.6, 0, 0)).toThrow(/between the dishes/);
+    expect(() => whisper.openDb(30, 0)).toThrow(/some way/);
+    expect(() => whisper.fanAngles(d, { forward_m: 0, aside_m: 0 }, 0)).toThrow(/a ray at least/);
+    expect(() => whisper.airDbPerM(4000, 60)).toThrow(/ISO 9613-1/);
+  });
+});
+
+describe("the endless scale's port (shepard)", () => {
+  const c = cases.shepard;
+
+  it("keeps the engine's constants: the tuning, the page's envelope and its bounds", () => {
+    expectEngineConstants([shepard], c.constants);
+  });
+
+  it("builds every envelope's partials, weights, sums and centres at every step as the engine does", () => {
+    for (const k of c.envelopes) {
+      const e = k.envelope as shepard.Envelope;
+      expect(
+        differences(
+          {
+            bottom_hz: k.bottom_hz,
+            top_hz: k.top_hz,
+            wobble_cents: k.wobble_cents,
+            weights: k.weights,
+            phases: k.phases,
+            partials: k.partials,
+            loudness: k.loudness,
+            centres_hz: k.centres_hz,
+            figures: k.figures,
+          },
+          {
+            bottom_hz: shepard.bottomHz(e),
+            top_hz: shepard.topHz(e),
+            wobble_cents: shepard.wobbleCents(e),
+            weights: c.hz.map((hz) => shepard.weight(e, hz)),
+            phases: c.steps.map((s) => shepard.phase(e, s)),
+            partials: c.steps.map((s) => shepard.partials(e, s)),
+            loudness: c.steps.map((s) => shepard.loudness(e, s)),
+            centres_hz: c.steps.map((s) => shepard.centreHz(e, s)),
+            figures: c.steps.map((s) => shepard.figures(e, s)),
+          },
+        ),
+      ).toEqual([]);
+    }
+  });
+
+  it("names the key, the ear's way round and the nearest step of a key as the engine does", () => {
+    expect(c.steps.map((s) => shepard.note(s))).toEqual(c.notes);
+    expect(c.keys_from.map((a) => c.keys_from.map((b) => shepard.direction(a, b)))).toEqual(c.directions);
+    const keys = Array.from({ length: shepard.SEMITONES }, (_, k) => k);
+    expect(c.nearest_from.map((s) => keys.map((k) => shepard.nearestStep(s, k)))).toEqual(c.nearest);
+  });
+
+  it("refuses a frequency of nothing, a step that is no number, half a key and a thirteenth note", () => {
+    const e = c.envelopes[0].envelope as shepard.Envelope;
+    expect(() => shepard.weight(e, 0)).toThrow(/above nothing/);
+    expect(() => shepard.partials(e, Number.NaN)).toThrow(/semitones/);
+    expect(() => shepard.note(Number.POSITIVE_INFINITY)).toThrow(/semitones/);
+    expect(() => shepard.direction(0, 1.5)).toThrow(/whole steps/);
+    expect(() => shepard.nearestStep(0, 12)).toThrow(/one of the 12 notes/);
+  });
+});
+
+describe("the hot-air organ's port (rijke)", () => {
+  const c = cases.rijke;
+
+  it("keeps the engine's constants: the air, the chimney, the end corrections, Lighthill's lag and King's root", () => {
+    expectEngineConstants([rijke], c.constants);
+  });
+
+  it("sounds, drives and draws every tube at every place and warming as the engine does", () => {
+    for (const k of c.tubes) {
+      const t = k.tube as rijke.Tube;
+      expect(
+        differences(
+          { tone_hz: k.tone_hz, sound_m_s: k.sound_m_s, end_m: k.end_m, acoustic_m: k.acoustic_m, at: k.at },
+          {
+            tone_hz: rijke.toneHz(t),
+            sound_m_s: rijke.soundMS(t.air_c),
+            end_m: rijke.endM(t),
+            acoustic_m: rijke.acousticM(t),
+            at: c.places.map((share) => {
+              const x = share * t.length_m;
+              return {
+                pressure: rijke.pressureShare(t, x),
+                motion: rijke.motionShare(t, x),
+                rayleigh: rijke.rayleigh(t, x),
+                onset_k: rijke.onsetK(t, x),
+                lag_rad: c.warmings.map((w) => (w > 0 ? rijke.lagRad(t, x, w) : null)),
+                figures: c.warmings.map((w) => rijke.figures(t, x, w)),
+              };
+            }),
+          },
+        ),
+      ).toEqual([]);
+    }
+  });
+
+  it("finds the best place and where the tube sounds as the engine does", () => {
+    for (const k of c.tubes) {
+      const t = k.tube as rijke.Tube;
+      expect(
+        differences(
+          { best_m: k.best_m, zone_m: k.zone_m },
+          {
+            best_m: c.warmings.map((w) => (w > 0 ? rijke.bestM(t, w) : null)),
+            zone_m: c.warmings.map((w) => rijke.zoneM(t, w)),
+          },
+        ),
+      ).toEqual([]);
+    }
+  });
+
+  it("grows the drawn swing, holds it full and lets it die as the engine does", () => {
+    expect(
+      differences(
+        c.swells,
+        c.swells.map(({ share, growth, dt }) => ({ share, growth, dt, swell: rijke.swell(share, growth, dt) })),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses a grid above three quarters, a warmth outside the heater's and a swing past full", () => {
+    const t = c.tubes[0].tube as rijke.Tube;
+    expect(() => rijke.drivePerS(t, 0.61, 500)).toThrow(/three quarters/);
+    expect(() => rijke.drivePerS(t, 0.2, 10)).toThrow(/cold or warms/);
+    expect(() => rijke.bestM(t, 0)).toThrow(/grid cold/);
+    expect(() => rijke.soundMS(-300)).toThrow(/absolute zero/);
+    expect(() => rijke.swell(1.5, 1, 0.1)).toThrow(/share/);
+    expect(() => rijke.swell(0.5, 1, -0.1)).toThrow(/forwards/);
   });
 });
 
@@ -2631,6 +3336,80 @@ describe("decay with dice's port (decay)", () => {
   });
 });
 
+describe("Efron's dice's port (dice)", () => {
+  const c = cases.dice;
+
+  it("keeps the engine's dice and constants", () => {
+    // The exhibit's first die and seed come with the defaults the page fetches.
+    expectEngineConstants([dice], c.constants, ["EXHIBIT_DIE", "EXHIBIT_SEED"]);
+  });
+
+  it("counts every pair of dice, one and two each, as the engine does", () => {
+    for (const o of c.odds) {
+      const first = o.first as dice.Die;
+      const second = o.second as dice.Die;
+      expect(dice.odds(first, second, o.dice)).toEqual(o.odds);
+      expect(differences(o.chance, dice.chance(first, second, o.dice))).toEqual([]);
+    }
+    for (const name of dice.NAMES) {
+      expect(dice.counter(name)).toBe((c.counters as Record<string, string>)[name]);
+      expect(differences((c.averages as Record<string, number>)[name], dice.average(name))).toEqual([]);
+    }
+    for (const e of c.errors) expect(differences(e.error, dice.standardError(e.p, e.games))).toEqual([]);
+  });
+
+  it("rolls every run's games from its seed as the engine does, face for face", () => {
+    for (const r of c.runs) {
+      expect(dice.duel(r.first as dice.Die, r.second as dice.Die, r.games, r.seed)).toEqual(r.duel);
+    }
+  });
+});
+
+describe("the dice snake's port (snake)", () => {
+  const c = cases.snake;
+
+  it("keeps the engine's dice and constants", () => {
+    // The exhibit's row, starts and seed come with the defaults the page fetches;
+    // the longest row bounds only the engine's refusals.
+    expectEngineConstants([snake], c.constants, [
+      "MOST_DICE",
+      "EXHIBIT_DICE",
+      "EXHIBIT_SIDES",
+      "EXHIBIT_STARTS",
+      "EXHIBIT_SEED",
+    ]);
+  });
+
+  it("gives every die's mean step, landing chances, rate and magician's misses as the engine does", () => {
+    for (const d of c.dice) {
+      expect(differences(d.mean_step, snake.meanStep(d.sides))).toEqual([]);
+      for (const l of d.landing) expect(differences(l.chance, snake.landing(l.die, d.sides))).toEqual([]);
+      expect(differences(d.fade, snake.fade(d.sides))).toEqual([]);
+      expect(differences(d.magician, snake.magicianMisses(d.sides, d.sides + d.magician.length - 1))).toEqual([]);
+    }
+  });
+
+  it("computes the chance to stay apart for every row length as the engine's chain does", () => {
+    for (const k of c.curves) {
+      expect(differences(k.apart, snake.apartCurve(k.starts, k.sides, k.most))).toEqual([]);
+      expect(differences(k.apart.at(-1), snake.apart(k.starts, k.most, k.sides))).toEqual([]);
+    }
+  });
+
+  it("throws every row from its seed, walks every path and finds where they meet, die for die", () => {
+    for (const r of c.rows) {
+      const faces = snake.throwRow(r.dice, r.sides, r.seed);
+      expect(faces).toEqual(r.faces);
+      r.paths.forEach((p, i) => expect(snake.path(faces, i + 1)).toEqual(p));
+      for (const m of r.meetings) expect(snake.meeting(faces, m.starts)).toBe(m.die);
+    }
+  });
+
+  it("counts the rows in which the paths end together as the engine does", () => {
+    for (const t of c.tallies) expect(snake.tally(t.dice, t.sides, t.starts, t.rows, t.seed)).toBe(t.met);
+  });
+});
+
 describe("the floating image's port (mirage)", () => {
   const c = cases.mirage;
   /** Every number below a picometre as nought: on the axis an image's x is
@@ -2740,6 +3519,422 @@ describe("the heart in the coffee cup's port (caustic)", () => {
   });
 });
 
+describe("the mirror angle's port (kaleidoscope)", () => {
+  const c = cases.kaleidoscope;
+  /** Every number below 10⁻¹² as nought: a reflection's point in the seam,
+   *  straight behind the hinge, is the rounding of a sine (some 10⁻¹⁷), which
+   *  V8 and glibc round apart, and no part in 10⁹ of nothing can hold. */
+  const snapped = (value: unknown): unknown =>
+    typeof value === "number"
+      ? Math.abs(value) < 1e-12
+        ? 0
+        : value
+      : Array.isArray(value)
+        ? value.map(snapped)
+        : typeof value === "object" && value !== null
+          ? Object.fromEntries(Object.entries(value).map(([key, v]) => [key, snapped(v)]))
+          : value;
+
+  it("keeps the engine's constants", () => {
+    expectEngineConstants([kaleidoscope], c.constants);
+  });
+
+  it("finds the images, the eye's sight lines and the figures as the engine does", () => {
+    for (const k of c.hinges) {
+      const h = k.hinge as kaleidoscope.Hinge;
+      expect(
+        differences(
+          snapped(k),
+          snapped({
+            hinge: k.hinge,
+            images: kaleidoscope.images(h),
+            sights: kaleidoscope.sights(h),
+            eye: kaleidoscope.eyeXy(h),
+            figures: kaleidoscope.figures(h),
+          }),
+        ),
+      ).toEqual([]);
+    }
+  });
+
+  it("counts, unfolds and finds where the count changes as the engine does", () => {
+    for (const a of c.angles) {
+      expect(
+        differences(a, {
+          angle_deg: a.angle_deg,
+          parts: kaleidoscope.parts(a.angle_deg),
+          whole: kaleidoscope.wholeParts(a.angle_deg),
+          counts: c.shares.map((s) => kaleidoscope.count(a.angle_deg, a.angle_deg * s)),
+          copies: [-3, -2, -1, 0, 1, 2, 3].map((j) => kaleidoscope.copyDeg(a.angle_deg, a.angle_deg / 3, j)),
+          changes: kaleidoscope.changes(a.angle_deg),
+          extremes: kaleidoscope.extremes(a.angle_deg),
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("refuses an angle the mirrors cannot stand at, a block outside them and an image that is not there", () => {
+    expect(() => kaleidoscope.count(5, 1)).toThrow(/10° and 180°/);
+    expect(() => kaleidoscope.count(60, 61)).toThrow(/between the mirrors/);
+    expect(() => kaleidoscope.changes(200)).toThrow(/10° and 180°/);
+    expect(() => kaleidoscope.sight(c.hinges[0].hinge as kaleidoscope.Hinge, 5)).toThrow(/no such image/);
+  });
+});
+
+describe("the bent electron beam's port (beam)", () => {
+  const c = cases.beam;
+  const traced = (t: beam.Trace) => ({
+    x_m: t.x_m,
+    y_m: t.y_m,
+    z_m: t.z_m,
+    end: t.end,
+    length_m: t.length_m,
+    speed_share: t.speed_share,
+  });
+
+  it("keeps the engine's constants: CODATA's, the step, the gun", () => {
+    expectEngineConstants([beam], c.constants);
+  });
+
+  it("gives every voltage its speed and every circle its radius and time as the engine does", () => {
+    expect(
+      differences(
+        { speeds: c.speeds_m_s, light: c.light_shares, relativistic: c.relativistic, circles: c.circles },
+        {
+          speeds: c.volts.map(beam.speedMS),
+          light: c.volts.map(beam.lightShare),
+          relativistic: c.volts.map(beam.relativisticExcess),
+          circles: c.circles.map(({ voltage_v, field_t }) => ({
+            voltage_v,
+            field_t,
+            radius_m: beam.radiusM(voltage_v, field_t),
+            period_s: beam.periodS(field_t),
+          })),
+        },
+      ),
+    ).toEqual([]);
+  });
+
+  it("reads the coils' axis, the figures, the gun and the traced beam of every tube as the engine does", () => {
+    for (const k of c.tubes) {
+      const tube = k.tube as beam.Tube;
+      expect(
+        differences(
+          { axis_t: k.axis_t, figures: k.figures, gun: k.gun, trace: k.trace },
+          {
+            axis_t: c.axis_m.map((x) => beam.axisFieldT(tube, x)),
+            figures: beam.figures(tube),
+            gun: beam.gun(tube),
+            trace: traced(beam.trace(tube)),
+          },
+        ),
+        JSON.stringify(k.tube),
+      ).toEqual([]);
+    }
+  });
+
+  it("holds every magnet's poles where the engine does and bends the beam through them as it does", () => {
+    const points = c.points as beam.Point[];
+    for (const k of c.magnets) {
+      const tube = k.tube as beam.Tube;
+      const magnet = k.magnet as beam.Magnet;
+      const at = beam.poles(tube, magnet);
+      expect(
+        differences(
+          { poles: k.poles, fields_t: k.fields_t, trace: k.trace },
+          {
+            poles: at,
+            fields_t: points.map((p) => beam.magnetFieldT(at, ...p)),
+            trace: traced(beam.trace(tube, magnet)),
+          },
+        ),
+        JSON.stringify(k.magnet),
+      ).toEqual([]);
+    }
+  });
+
+  it("refuses a circle with no field, a gun with no voltage and a magnet held off the bulb", () => {
+    const tube = c.tubes[0].tube as beam.Tube;
+    expect(() => beam.radiusM(200, 0)).toThrow(/needs a field/);
+    expect(() => beam.periodS(-1e-3)).toThrow(/needs a field/);
+    expect(() => beam.speedMS(0)).toThrow(/more than nothing/);
+    expect(() => beam.relativisticExcess(-1)).toThrow(/more than nothing/);
+    const off = { ...(c.magnets[0].magnet as beam.Magnet), x_m: 0.08, y_m: 0.01 };
+    expect(() => beam.poles(tube, off)).toThrow(/in front of the bulb/);
+  });
+});
+
+describe("current from the Earth's field's port (inductor)", () => {
+  const c = cases.inductor;
+
+  it("keeps the engine's constants: the field at Winterthur, copper, the needle's step", () => {
+    expectEngineConstants([inductor], c.constants, ["FRAME_S", "MAX_DURATION_S", "START_TURNS_PER_S"]);
+  });
+
+  it("gives the field, the four axles and every axle's frame and parts as the engine does", () => {
+    expect(
+      differences(
+        { field: c.field, presets: c.presets, axles: c.axles },
+        {
+          field: {
+            total_t: inductor.totalT(),
+            horizontal_t: inductor.horizontalT(),
+            inclination_deg: inductor.inclinationDeg(),
+            declination_deg: inductor.declinationDeg(),
+          },
+          presets: Object.fromEntries(inductor.AXLES.map((name) => [name, inductor.preset(name)])),
+          axles: c.axles.map(({ axle }) => ({
+            axle,
+            frame: inductor.frame(axle),
+            parts_t: inductor.partsT(axle),
+            across_t: inductor.acrossT(axle),
+          })),
+        },
+      ),
+    ).toEqual([]);
+    // Along the field the coil cuts only the rounding's 10⁻²¹ T, on both sides.
+    const along = inductor.preset("field");
+    expect(differences(c.along_field.along_t, inductor.partsT(along)[0])).toEqual([]);
+    expect(c.along_field.across_t).toBeLessThan(1e-19);
+    expect(inductor.acrossT(along)).toBeLessThan(1e-19);
+  });
+
+  it("gives every build its resistance, voltages, currents, needle and figures as the engine does", () => {
+    const axles = c.axles.map(({ axle }) => axle);
+    for (const b of c.builds) {
+      const coil = b.coil as inductor.Coil;
+      const meter = b.meter as inductor.Meter;
+      expect(
+        differences(
+          {
+            area_m2: b.area_m2,
+            coil_resistance_ohm: b.coil_resistance_ohm,
+            resistance_ohm: b.resistance_ohm,
+            inductance_h: b.inductance_h,
+            responses: b.responses,
+            voltages_v: b.voltages_v,
+            currents_a: b.currents_a,
+            figures: b.figures,
+            steps: b.steps,
+          },
+          {
+            area_m2: inductor.areaM2(coil),
+            coil_resistance_ohm: inductor.coilResistanceOhm(coil),
+            resistance_ohm: inductor.resistanceOhm(coil, meter),
+            inductance_h: inductor.inductanceH(coil),
+            responses: c.speeds.map((f) => inductor.response(meter, f)),
+            voltages_v: axles.map((a) => c.angles.map((theta) => inductor.voltageV(coil, a, theta, 2 * Math.PI * 1.5))),
+            currents_a: axles.map((a) => c.angles.map((theta) => inductor.currentA(coil, meter, a, theta, -3.0))),
+            figures: axles.map((a) => c.speeds.map((f) => inductor.figures(coil, meter, a, f))),
+            steps: b.steps.map((s) => ({
+              ...s,
+              after: inductor.step(coil, meter, s.axle, s.needle as inductor.Needle, s.theta_from, s.theta_to, s.dt_s),
+            })),
+          },
+        ),
+        JSON.stringify(b.coil),
+      ).toEqual([]);
+    }
+  });
+
+  it("turns the crank frame by frame as the engine's runs do, the needle stepped from the frames' angles", () => {
+    const frameS = c.constants.FRAME_S;
+    for (const r of c.runs) {
+      const coil = c.builds[r.build].coil as inductor.Coil;
+      const meter = c.builds[r.build].meter as inductor.Meter;
+      const rate = (r.backwards ? -1 : 1) * 2 * Math.PI * r.turns_per_s;
+      const frames = Math.round(r.duration_s / frameS);
+      const run = { t_s: [] as number[], theta_rad: [] as number[], voltage_v: [] as number[], needle: [] as number[] };
+      let needle: inductor.Needle = inductor.AT_REST;
+      for (let k = 0; k <= frames; k++) {
+        const theta = rate * (k * frameS);
+        run.t_s.push(k * frameS);
+        run.theta_rad.push(theta);
+        run.voltage_v.push(inductor.voltageV(coil, r.axle, theta, rate));
+        run.needle.push(needle[0]);
+        if (k < frames) needle = inductor.step(coil, meter, r.axle, needle, theta, rate * ((k + 1) * frameS), frameS);
+      }
+      expect(differences(r.run, { ...run, last: needle }), JSON.stringify(r.axle)).toEqual([]);
+    }
+  });
+
+  it("refuses a frame that runs backwards and a crank past twenty turns a second", () => {
+    const b = c.builds[0];
+    const axle = inductor.preset("vertical");
+    expect(() =>
+      inductor.step(b.coil as inductor.Coil, b.meter as inductor.Meter, axle, inductor.AT_REST, 0, 1, -0.1),
+    ).toThrow(/forwards/);
+    expect(() => inductor.figures(b.coil as inductor.Coil, b.meter as inductor.Meter, axle, 21)).toThrow(/20 times/);
+  });
+});
+
+describe("the jumping ring's port (ring)", () => {
+  const c = cases.ring;
+
+  // The run's sampling, the force it samples and the field's and the
+  // motion's energy are the engine's alone (the page steps by its frames and
+  // writes the energies as equations): written out here on the port's state.
+  const forceN = (coil: ring.Coil, r: ring.Ring, s: ring.State) =>
+    (s.coil_a * s.ring_a * -ring.mutualH(coil, r, s.z_m)) / coil.reach_m;
+  const fieldJ = (coil: ring.Coil, r: ring.Ring, s: ring.State) =>
+    (coil.inductance_h * s.coil_a * s.coil_a) / 2 +
+    ring.mutualH(coil, r, s.z_m) * s.coil_a * s.ring_a +
+    (ring.selfInductanceH(r) * s.ring_a * s.ring_a) / 2;
+  const mechanicalJ = (r: ring.Ring, s: ring.State) => ring.massKg(r) * (s.v_m_s ** 2 / 2 + shared.G * s.z_m);
+
+  /** The engine's `run`, built from the page's `advance`: the switch closed
+   *  at the start, let go after `pressS` (`null`: held), sampled as the engine
+   *  samples, with the run's energy account. */
+  function runFrom(
+    coil: ring.Coil,
+    r: ring.Ring,
+    durationS: number,
+    pressS: number | null,
+    rampS = 0.0,
+    phaseDeg = ring.SWITCH_PHASE_DEG,
+  ) {
+    let state = ring.close(ring.rest(), rampS, phaseDeg);
+    const startField = fieldJ(coil, r, state);
+    const startMech = mechanicalJ(r, state);
+    const out = { t_s: [] as number[], z_m: [] as number[], coil_a: [] as number[], ring_a: [] as number[] };
+    const force: number[] = [];
+    let peak = state.z_m;
+    let peakAt = 0.0;
+    const steps = roundHalfEven(durationS / ring.STEP_S);
+    for (let n = 0; n <= steps; n++) {
+      const now = n * ring.STEP_S;
+      if (n % c.constants.SAMPLE_EVERY === 0) {
+        out.t_s.push(now);
+        out.z_m.push(state.z_m);
+        out.coil_a.push(state.coil_a);
+        out.ring_a.push(state.ring_a);
+        force.push(forceN(coil, r, state));
+      }
+      if (n === steps) break;
+      if (pressS !== null && now >= pressS && state.closed && !state.opening) state = ring.letGo(state);
+      state = ring.advance(coil, r, state);
+      if (state.z_m > peak) {
+        peak = state.z_m;
+        peakAt = now + ring.STEP_S;
+      }
+    }
+    // The engine writes no unaccounted energy (the mains' less everything
+    // else, a few µJ of 65 J, where a last bit of a `sin` is a part in 10⁸):
+    // the port's own account is closed in its own test below.
+    return {
+      ...out,
+      force_n: force,
+      peak_m: peak,
+      peak_at_s: peakAt,
+      energy: {
+        supplied_j: state.supplied_j,
+        coil_heat_j: state.coil_heat_j,
+        ring_heat_j: state.ring_heat_j,
+        rubbed_j: state.rubbed_j,
+        landed_j: state.landed_j,
+        switched_j: state.switched_j,
+        field_change_j: fieldJ(coil, r, state) - startField,
+        mechanical_change_j: mechanicalJ(r, state) - startMech,
+      },
+    };
+  }
+
+  it("closes the port's own energy account to a part in 10⁷, as the engine's", () => {
+    for (const b of c.builds) {
+      for (const k of b.rings) {
+        const { energy: e } = runFrom(b.coil as ring.Coil, k.ring as ring.Ring, c.press_s, ring.PRESS_S);
+        const spent =
+          e.coil_heat_j +
+          e.ring_heat_j +
+          e.rubbed_j +
+          e.landed_j +
+          e.switched_j +
+          e.field_change_j +
+          e.mechanical_change_j;
+        // A ring too heavy to lift itself on average still hops on the coil
+        // where the push peaks, a hundred times a second: a step that lands
+        // it is stepped across the contact, and books a tenth of its landing
+        // at most amiss (the 20 V coil's aluminium ring: 20 µJ of 1.3 J).
+        expect(Math.abs(e.supplied_j - spent)).toBeLessThanOrEqual(1e-7 * e.supplied_j + 0.1 * e.landed_j);
+      }
+    }
+  });
+
+  it("keeps the engine's constants", () => {
+    // The run's sampling is the engine's: the page keeps its own scope.
+    expectEngineConstants([ring, shared], c.constants, ["SAMPLE_EVERY"]);
+  });
+
+  /** Every build's every ring, named by the voltage and the ring. */
+  const rings = c.builds.flatMap((b) =>
+    b.rings.map((k) => [`${b.coil.voltage_v} V`, JSON.stringify(k.ring), b, k] as const),
+  );
+
+  it.each(rings)("gives the ring, its phasors and its figures at %s, %s, as the engine does", (_v, _r, b, k) => {
+    const coil = b.coil as ring.Coil;
+    const r = k.ring as ring.Ring;
+    expect(
+      differences(
+        {
+          resistance_ohm: k.resistance_ohm,
+          mass_kg: k.mass_kg,
+          self_inductance_h: k.self_inductance_h,
+          lag_deg: k.lag_deg,
+          mutual_h: k.mutual_h,
+          steady: k.steady,
+          figures: k.figures,
+        },
+        {
+          resistance_ohm: ring.resistanceOhm(r),
+          mass_kg: ring.massKg(r),
+          self_inductance_h: ring.selfInductanceH(r),
+          lag_deg: ring.lagDeg(coil, r),
+          mutual_h: c.heights_m.map((z) => ring.mutualH(coil, r, z)),
+          steady: c.heights_m.map((z) => ring.steady(coil, r, z)),
+          figures: ring.figures(coil, r),
+        },
+      ),
+    ).toEqual([]);
+  });
+
+  it.each(rings)("steps a press at %s with %s as the engine does", (_v, _r, b, k) => {
+    const run = runFrom(b.coil as ring.Coil, k.ring as ring.Ring, c.press_s, ring.PRESS_S);
+    expect(differences(k.press, run)).toEqual([]);
+  });
+
+  it("floats the held ring and throws it on a surge as the engine does", () => {
+    const coil = c.builds[0].coil as ring.Coil;
+    const aluminium = c.builds[0].rings[0].ring as ring.Ring;
+    const cooled = c.builds[0].rings[3].ring as ring.Ring;
+    expect(differences(c.hold, runFrom(coil, aluminium, c.hold_s, null, ring.RAMP_S))).toEqual([]);
+    expect(
+      differences(c.surge, {
+        phase_deg: c.surge.phase_deg,
+        launch_height_m: ring.launchHeightM(coil, aluminium, c.surge.phase_deg),
+        run: runFrom(coil, cooled, c.press_s, ring.PRESS_S, 0.0, c.surge.phase_deg),
+      }),
+    ).toEqual([]);
+  });
+
+  it("lets go of a held switch where the coil's current passes zero, and the ring keeps its flux", () => {
+    const coil = c.builds[0].coil as ring.Coil;
+    const r = c.builds[0].rings[0].ring as ring.Ring;
+    let state = ring.close(ring.rest());
+    for (let n = 0; n < 1000; n++) state = ring.advance(coil, r, state);
+    state = ring.letGo(state);
+    let before = state;
+    while (state.closed) {
+      before = state;
+      state = ring.advance(coil, r, state);
+    }
+    // Opened within a step of the zero, never later.
+    expect(Math.sign(before.coil_a)).not.toBe(0);
+    expect(state.coil_a).toBe(0);
+    expect(state.opening).toBe(false);
+    expect(state.since_s - before.since_s).toBeCloseTo(ring.STEP_S, 12);
+  });
+});
+
 describe("Kelvin's thunderstorm's port (kelvin)", () => {
   const c = cases.kelvin;
   const cans = c.cans as kelvin.Cans[];
@@ -2839,5 +4034,166 @@ describe("Kelvin's thunderstorm's port (kelvin)", () => {
     const whole = kelvin.advance(d, kelvin.start(), 1200 * frameS);
     expect(sparks).toBe(whole.sparks.length);
     expect(Math.abs(framed.left_v / whole.cans.left_v - 1)).toBeLessThan(1e-9);
+  });
+});
+
+describe("the water rocket's port (rocket)", () => {
+  const c = cases.rocket;
+
+  /** The engine's `run`, from the page's `advance`: the launch sampled as
+   *  the engine samples it, to the landing. */
+  function sampled(r: rocket.Rocket, pulse: boolean) {
+    const out = { t_s: [] as number[], y_m: [] as number[], v_m_s: [] as number[], water_kg: [] as number[] };
+    const gauge: number[] = [];
+    let flight = rocket.launch(r, pulse);
+    for (let k = 0; ; k++) {
+      const at = k / c.constants.SAMPLES_PER_S;
+      flight = rocket.advance(r, flight, at, pulse);
+      out.t_s.push(at);
+      out.y_m.push(flight.y_m);
+      out.v_m_s.push(flight.v_m_s);
+      out.water_kg.push(rocket.waterKg(r, flight));
+      gauge.push(rocket.pressurePa(r, flight.air_m3, flight.air_kg) - rocket.AIR_PA);
+      if (flight.phase === "landed" || at >= c.constants.MAX_DURATION_S) break;
+    }
+    return { ...out, gauge_pa: gauge };
+  }
+
+  it("holds the engine's constants", () => {
+    expectEngineConstants([rocket, shared], c.constants, ["SAMPLES_PER_S", "MAX_DURATION_S"]);
+  });
+
+  it("flies every bottle as the engine does: its figures, its highest points and its launches frame by frame", () => {
+    for (const k of c.rockets) {
+      const r = k.rocket as rocket.Rocket;
+      expect(differences(k.figures, rocket.figures(r))).toEqual([]);
+      expect(differences(k.most_fill, rocket.mostFill(r))).toEqual([]);
+      expect(differences(k.apogee_m, [rocket.apogee(r), rocket.apogee(r, false)])).toEqual([]);
+      expect(differences(k.run, sampled(r, true))).toEqual([]);
+      expect(differences(k.bare, sampled(r, false))).toEqual([]);
+    }
+  });
+
+  it("finds the page's bottle's height at every tenth of it and its best fill as the engine does", () => {
+    const page = c.rockets[0].rocket as rocket.Rocket;
+    const heights = c.fills.map((fill) => [rocket.apogee({ ...page, fill }), rocket.apogee({ ...page, fill }, false)]);
+    expect(differences(c.heights, heights)).toEqual([]);
+    expect(differences(c.best, rocket.bestFill(page))).toEqual([]);
+  });
+
+  it("lands frame by frame on the states the steps reach, whatever the frames", () => {
+    const r = c.rockets[0].rocket as rocket.Rocket;
+    const stepped = new Map<number, rocket.Flight>();
+    let each = rocket.launch(r);
+    stepped.set(each.t_s, each);
+    while (each.phase !== "landed") {
+      each = rocket.step(r, each);
+      stepped.set(each.t_s, each);
+    }
+    const frames = [1e-5, 3e-4, 1 / 60, 0.1];
+    let flight = rocket.launch(r);
+    let clock = 0;
+    for (let n = 0; flight.phase !== "landed"; n++) {
+      clock += frames[n % frames.length];
+      flight = rocket.advance(r, flight, clock);
+      expect(flight.t_s).toBeLessThanOrEqual(clock + 1e-12);
+      expect(stepped.get(flight.t_s)).toEqual(flight);
+    }
+    expect(flight).toEqual(each);
+  });
+});
+
+describe("the oloid's port", () => {
+  it("rolls both bodies over a round, sets them down and draws them as the engine does", () => {
+    const c = cases.oloid;
+    expectEngineConstants([oloid], c.constants);
+    const keys = [
+      "turn_rad",
+      "a_x_m",
+      "a_y_m",
+      "b_x_m",
+      "b_y_m",
+      "line_m",
+      "centre_x_m",
+      "centre_y_m",
+      "centre_m",
+      "area_m2",
+      "volume_m3",
+    ] as const;
+    for (const k of c.bodies) {
+      const body = k.body as oloid.Body;
+      const page = oloid.track(body);
+      const poses = c.progress.map((s) => oloid.pose(page, s));
+      const [arcA, arcB] = oloid.edges(body, 7);
+      const arcs = [...arcA, ...arcB];
+      const points = arcs.map((e) => e.point);
+      expect(
+        differences(k, {
+          body: k.body,
+          poses: {
+            ...Object.fromEntries(keys.map((key) => [key, poses.map((p) => p[key])])),
+            rotation: poses.flatMap((p) => p.rotation),
+            shift_m: poses.flatMap((p) => p.shift_m),
+          },
+          segments: c.progress.flatMap((s) => oloid.segment(body, s).flat()),
+          edges: arcs.flatMap((e) => [...e.point, ...e.normals[0], ...e.normals[1]]),
+          drawn: poses.flatMap((p) => oloid.placed(p, points).flat()),
+          coarse: oloid.track(body, c.coarse_steps).states.flat(),
+          figures: oloid.figures(body),
+        }),
+      ).toEqual([]);
+    }
+  });
+});
+
+describe("the window to the sky's port (window)", () => {
+  it("sees the sky, the mirror, the light let in and the rim's colours as the engine does", () => {
+    const c = cases.window;
+    expectEngineConstants([skyWindow], c.constants);
+    for (const k of c.pools) {
+      const pool = k.pool as skyWindow.Pool;
+      const n = pool.index;
+      expect(
+        differences(k, {
+          pool: k.pool,
+          figures: skyWindow.figures(pool),
+          angles: k.angles,
+          looking: k.angles.map((a) => skyWindow.looking(pool, a)),
+          elevations: k.angles.map((a) => skyWindow.elevationDeg(n, a)),
+          seen: c.elevations.map((e) => skyWindow.seenDeg(n, e)),
+          transmitted: c.elevations.map((e) => skyWindow.transmitted(n, e)),
+          index_at: c.nm.map((nm) => skyWindow.indexAt(pool, nm)),
+          through: c.nm.map((nm) => k.angles.map((a) => skyWindow.through(pool, nm, a))),
+          radius_m: skyWindow.radiusM(pool),
+          critical_deg: skyWindow.criticalDeg(n),
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("refuses the sky below the horizon and a line of sight along the surface, as the engine does", () => {
+    expect(() => skyWindow.seenDeg(1.333, 91)).toThrow(/0° to 90°/);
+    expect(() => skyWindow.transmitted(1.333, -1)).toThrow(/0° to 90°/);
+    expect(() => skyWindow.looking(cases.window.pools[0].pool as skyWindow.Pool, 90)).toThrow(/under 90°/);
+  });
+});
+
+describe("the water bell's port (bell)", () => {
+  it("steps every sheet to its end and answers its figures and the thrown water as the engine does", () => {
+    const c = cases.bell;
+    expectEngineConstants([waterBell], c.constants);
+    for (const k of c.bells) {
+      const b = k.bell as waterBell.Bell;
+      const made = waterBell.sheet(b);
+      expect(
+        differences(k, {
+          bell: k.bell,
+          sheet: made,
+          figures: waterBell.figures(b, made),
+          thrown: c.thrown.map((share) => waterBell.throwZM(b, (share * b.disc_m) / 2)),
+          pipe_m: waterBell.pipeRadiusM(b),
+        }),
+      ).toEqual([]);
+    }
   });
 });

@@ -9,7 +9,7 @@ refusal's code, the mails in seven languages and their windows. What is here is 
 an app, and nothing more:
 
 - the stores: the kit's ``[sql]`` stores over ``staunlabor.models``, each on
-  the request's session (``staunlabor.database``);
+  the request's session (server-kit's ``database.dependencies``);
 - the signer and the hasher, the kit's own since 0.30 (``[jwt]``: HS256 pinned,
   ``exp`` required; ``[bcrypt]`` at the settings' cost), built from the settings;
 - the transport: the console now (the whole mail on a laptop, its kind alone on
@@ -74,6 +74,8 @@ from eifi1_server_kit.auth.sql import (
     SqlUserStore,
     prune_account_rows,
 )
+from eifi1_server_kit.database import Database
+from eifi1_server_kit.database.dependencies import RequestSession
 from eifi1_server_kit.mail import ConsoleMailer, Mailer, ResendClient
 from eifi1_server_kit.objects import purge_objects
 from eifi1_server_kit.user_admin.deletion import DeletionMode
@@ -81,7 +83,6 @@ from eifi1_server_kit.user_admin.router import UserAdminDeps
 from eifi1_server_kit.user_admin.service import AdminPolicy, ErasureRun, erase_due_accounts
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from staunlabor.database import Database, RequestSession
 from staunlabor.feedback import (
     admin_hooks,
     attachment_storage_on,

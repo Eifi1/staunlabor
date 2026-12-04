@@ -10,16 +10,18 @@ import {
   Switch,
   seriesLegendEntries,
   useDebounce,
+  useFrameLoop,
+  RestartButton,
+  RunPauseButton,
 } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import type { ElephantFigures, ElephantRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ElephantView, JET_DRAWN_M, type Streak } from "./elephant-view";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -38,12 +40,12 @@ import {
   run,
 } from "./simulate/elephant";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton } from "./play-controls";
+import { useRunning } from "./play";
 import { HeldAnswer, useHeld } from "./held";
 import { STAGE } from "./stage";
 import { useElephantFigures, useExperimentsDefaults } from "./use-experiments";
 import { G } from "./simulate/constants";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** A push across: the ball given this speed sideways, about what a flick of a finger gives. */
 const PUSH_M_S = 0.8;
@@ -246,7 +248,7 @@ function ElephantPlay({
       hint={t(auto ? "experiments.elephant.play.hint_auto" : "experiments.elephant.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton onClick={restart} />
         </>
       }

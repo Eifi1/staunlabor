@@ -1,25 +1,26 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AlertBanner, Button, LoadingState } from "@eifi1/ui-kit";
+import { AlertBanner, Button, LoadingState, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
-import { formatNumber, formatPowerOfTen } from "@/shared/lib/format";
+import { useLocale } from "@/shared/i18n/index";
+import { formatNumber } from "@/shared/lib/format";
+import { formatPowerOfTen } from "@eifi1/ui-kit";
 import { useChartHue } from "@/shared/state/palette-store";
 import type { WaveFigures, WaveRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { useFrameLoop, useRunning } from "./play";
-import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
+import { useRunning } from "./play";
+import { SpeedToggle } from "./play-controls";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { angleDeg, swing } from "./simulate/pendulum";
 import { fits, lengthsM, spreadDeg } from "./simulate/wave";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults, useWaveFigures } from "./use-experiments";
 import { WaveSideView, WaveTopView } from "./wave-views";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** How much faster than real time the row may run: a minute's cycle in twelve
  *  seconds at the fastest, which is still slow enough to follow one bob. */
@@ -158,7 +159,7 @@ function WavePlay({
       hint={t("experiments.wave.play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning(!running)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton onClick={() => jump(0)} />
         </>
       }
@@ -497,7 +498,7 @@ function WaveComputed({ wave }: { wave: WaveRequest | null }) {
           { tex: "t", meaning: c("t"), unit: "s" },
         ]}
       />
-      {apart !== null && <p>{t("experiments.wave.computed.check", { apart: formatPowerOfTen(apart, locale) })}</p>}
+      {apart !== null && <p>{t("experiments.wave.computed.check", { apart: formatPowerOfTen(apart, { locale }) })}</p>}
     </>
   );
 }

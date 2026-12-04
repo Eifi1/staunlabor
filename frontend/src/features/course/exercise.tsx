@@ -21,12 +21,12 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { CheckCircle2, Lightbulb, XCircle } from "lucide-react";
 import { Button, Card, CardHeader, CardTitle, Input, SectionLabel } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatSig } from "@/shared/lib/format";
 import type { Answer, Exercise } from "@/shared/types";
 import { estimateMiss, isSurprise, useCourseProgress } from "./progress";
-import { Tex } from "@/shared/ui/tex";
 import { solutionTex } from "./solutions";
+import { Tex } from "@eifi1/ui-kit/math";
 
 /** What the reader typed, as a number — a decimal comma read as a point, a
  *  thousands apostrophe or space dropped — or `null` if it is not one. */

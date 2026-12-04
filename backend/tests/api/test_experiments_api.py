@@ -50,6 +50,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "circuit",
         "plates",
         "vessel",
+        "leidenfrost",
         "bounce",
         "overhang",
         "galton",
@@ -69,26 +70,46 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "chladni",
         "doppler",
         "contact",
+        "coffee",
         "buckling",
         "cage",
         "strobe",
+        "pulfrich",
         "moire",
         "stirling",
         "unstir",
+        "convection",
         "wheels",
         "rollers",
         "mirage",
         "brownian",
         "kelvin",
         "rubens",
+        "glass",
+        "shepard",
+        "rijke",
         "slinky",
         "decay",
+        "dice",
+        "snake",
         "caustic",
+        "kaleidoscope",
         "orbit",
         "reaction",
+        "ring",
+        "beam",
+        "inductor",
+        "slot",
+        "whisper",
+        "lasso",
+        "rocket",
+        "oloid",
+        "bell",
+        "window",
         "meter_range_a",
         "settle_s",
     }
+    assert body["rocket"]["fill"] == 0.5 and body["rocket"]["gauge_pa"] == 400000.0
     assert [ball["diameter_m"] for ball in body["cannon"]["balls"]] == [0.10, 0.07, 0.05]
     assert body["elephant"]["ball"]["diameter_m"] == x.FloatingBall().diameter_m
     assert body["platform"]["body"]["mass_kg"] == x.Body().mass_kg
@@ -152,6 +173,18 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     aluminium = body["contact"]["materials"]["aluminium"]
     assert aluminium == {"conductivity": 225.94, "density": 2698.0, "heat_capacity": 921.0}
     assert (body["contact"]["room_c"], body["contact"]["hand_c"], body["contact"]["cube_m"]) == (21.0, 33.0, 0.03)
+    assert body["coffee"] == {
+        "coffee_kg": 0.2,
+        "milk_kg": 0.05,
+        "coffee_c": 90.0,
+        "fridge_c": 5.0,
+        "room_c": 20.0,
+        "wait_s": 600.0,
+        "mug_w_k": 0.5,
+        "milk_half_s": 1200.0,
+        "milk": "fridge",
+    }
+    assert body["leidenfrost"] == {"leidenfrost_c": 193.0, "radius_m": 0.002, "plate_c": 250.0}
     assert body["jet"] == {"level_m": 0.15, "hole_m": 0.006, "drop_m": 0.4, "index": 1.333}
     assert body["string"] == {
         "length_m": 1.0,
@@ -168,6 +201,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["doppler"] == {"speed_m_s": 100 / 3.6, "tone_hz": 440.0, "distance_m": 20.0, "sound_m_s": 343.0}
     assert body["buckling"] == {"length_m": 0.30, "width_m": 0.025, "thickness_m": 0.0008, "youngs_gpa": 200.0}
     assert body["strobe"] == {"rpm": 300.0, "flash_hz": 30.5, "spokes": 6}
+    assert body["pulfrich"] == {"length_m": 1.0, "amplitude_m": 0.2, "distance_m": 2.0, "density": 1.0, "eye": "left"}
     assert body["moire"] == {"period_m": 1e-3, "top_period_m": 1e-3, "angle_deg": 5.0, "x_m": 0.0, "y_m": 0.0}
     stirling = body["stirling"]
     assert (stirling["plate_c"], stirling["room_c"], stirling["phase_deg"]) == (80.0, 20.0, 90.0)
@@ -176,8 +210,10 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         0.045,
         1.412,
     )
+    assert body["convection"] == {"depth_m": 0.005, "heating_k": 10.0, "oil": "medium", "top": "lid"}
     assert body["wheels"] == {"sides": 4, "inradius_m": 0.20}
     assert body["rollers"] == {"shape": "triangle", "width_m": 0.20}
+    assert body["slot"] == {"distance_m": 0.10, "slant_deg": 40.0, "thickness_m": 0.02}
     assert body["mirage"] == {
         "focal_m": 0.0806,
         "hole_m": 0.0622,
@@ -200,11 +236,60 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "drive_pa": 25.0,
         "gas_pa": 150.0,
     }
+    assert body["glass"] == {"radius_m": 0.035, "wall_m": 0.0012, "height_m": 0.09, "liquid_kg_m3": 1000.0}
+    assert body["whisper"] == {"diameter_m": 1.6, "depth_m": 0.32, "efficiency": 0.55, "distance_m": 40.0}
+    assert body["shepard"] == {"peak_hz": 523.2511306011972, "octaves": 6}
+    assert body["rijke"] == {
+        "length_m": 0.8,
+        "diameter_m": 0.035,
+        "air_c": 20.0,
+        "losses_per_s": 10.0,
+        "grid_m": 0.6,
+        "warming_k": 500.0,
+    }
     assert body["slinky"] == {"mass_kg": 0.2155, "stiffness_n_m": 0.69, "closed_m": 0.058, "pretension_n": 0.24}
+    assert body["lasso"] == {"speed_m_s": 6.0, "density_kg_m": 0.1, "gravity_m_s2": 9.80665, "drag_per_s": 0.1}
     assert body["decay"] == {"dice": 100, "sides": 6, "marked": 1, "seed": 1907}
+    assert body["dice"] == {"die": "A", "seed": 1970}
+    assert body["snake"] == {"dice": 60, "sides": 6, "starts": [1, 5], "seed": 1975}
     assert body["caustic"] == {"light": "sun", "from_deg": 180.0, "distance": 1.0, "reflections": 1}
+    assert body["kaleidoscope"] == {"angle_deg": 60.0, "block_deg": 20.0, "block_m": 0.2, "eye_deg": 30.0}
     assert body["orbit"] == {"height_m": 200000.0, "speed_m_s": 6000.0}
+    assert body["oloid"] == {"shape": "oloid", "radius_m": 0.1}
+    assert body["bell"] == {
+        "flow_l_min": 5.0,
+        "disc_m": 0.03,
+        "angle_deg": 0.0,
+        "nozzle_m": 0.008,
+        "tension_n_m": 0.0728,
+        "gravity_m_s2": 9.80665,
+    }
+    assert body["window"] == {"eye_m": 2.0, "bottom_m": 4.0, "index": 1.333, "dispersion_nm2": 3140.0}
     assert body["reaction"] == {"f": 1.0, "kc": 1.0}
+    assert body["ring"]["coil"]["voltage_v"] == 230.0
+    assert [(r["material"], r["slit"], r["cold"]) for r in body["ring"]["rings"]] == [
+        ("aluminium", False, False),
+        ("copper", False, False),
+        ("aluminium", True, False),
+        ("aluminium", False, True),
+    ]
+    assert body["beam"]["tube"] == {
+        "voltage_v": 200.0,
+        "current_a": 1.5,
+        "tilt_deg": 0.0,
+        "turns": 130,
+        "coil_radius_m": 0.15,
+        "bulb_radius_m": 0.08,
+        "gun_drop_m": 0.05,
+    }
+    assert body["beam"]["magnet"] == {
+        "x_m": 0.02,
+        "y_m": -0.05,
+        "gap_m": 0.01,
+        "moment_a_m2": 6.0,
+        "length_m": 0.06,
+        "north_in": True,
+    }
 
 
 async def test_the_sphere_answers_its_orbits_and_its_swing(client: AsyncClient):

@@ -77,12 +77,16 @@ levitation = importlib.import_module("staunlabor.domain.experiments.levitation")
 circuit = importlib.import_module("staunlabor.domain.experiments.circuit")
 plates = importlib.import_module("staunlabor.domain.experiments.plates")
 vessel = importlib.import_module("staunlabor.domain.experiments.vessel")
+leidenfrost = importlib.import_module("staunlabor.domain.experiments.leidenfrost")
 bounce = importlib.import_module("staunlabor.domain.experiments.bounce")
 overhang = importlib.import_module("staunlabor.domain.experiments.overhang")
 galton = importlib.import_module("staunlabor.domain.experiments.galton")
 needle = importlib.import_module("staunlabor.domain.experiments.needle")
 brownian = importlib.import_module("staunlabor.domain.experiments.brownian")
 decay = importlib.import_module("staunlabor.domain.experiments.decay")
+# Efron's dice: `dice` is the decay writer's name for a count of dice.
+efron = importlib.import_module("staunlabor.domain.experiments.dice")
+snake = importlib.import_module("staunlabor.domain.experiments.snake")
 film = importlib.import_module("staunlabor.domain.experiments.film")
 diver = importlib.import_module("staunlabor.domain.experiments.diver")
 ship = importlib.import_module("staunlabor.domain.experiments.ship")
@@ -93,6 +97,7 @@ sky = importlib.import_module("staunlabor.domain.experiments.sky")
 slits = importlib.import_module("staunlabor.domain.experiments.slits")
 polarizer = importlib.import_module("staunlabor.domain.experiments.polarizer")
 contact = importlib.import_module("staunlabor.domain.experiments.contact")
+coffee = importlib.import_module("staunlabor.domain.experiments.coffee")
 jet = importlib.import_module("staunlabor.domain.experiments.jet")
 beats = importlib.import_module("staunlabor.domain.experiments.beats")
 spring = importlib.import_module("staunlabor.domain.experiments.spring")
@@ -104,18 +109,35 @@ buckling = importlib.import_module("staunlabor.domain.experiments.buckling")
 cage = importlib.import_module("staunlabor.domain.experiments.cage")
 stirling = importlib.import_module("staunlabor.domain.experiments.stirling")
 strobe = importlib.import_module("staunlabor.domain.experiments.strobe")
+pulfrich = importlib.import_module("staunlabor.domain.experiments.pulfrich")
 moire = importlib.import_module("staunlabor.domain.experiments.moire")
 unstir = importlib.import_module("staunlabor.domain.experiments.unstir")
+convection = importlib.import_module("staunlabor.domain.experiments.convection")
 wheels = importlib.import_module("staunlabor.domain.experiments.wheels")
 rollers = importlib.import_module("staunlabor.domain.experiments.rollers")
+slot = importlib.import_module("staunlabor.domain.experiments.slot")
 mirage = importlib.import_module("staunlabor.domain.experiments.mirage")
 caustic = importlib.import_module("staunlabor.domain.experiments.caustic")
+kaleidoscope = importlib.import_module("staunlabor.domain.experiments.kaleidoscope")
 kelvin = importlib.import_module("staunlabor.domain.experiments.kelvin")
 rubens = importlib.import_module("staunlabor.domain.experiments.rubens")
+glass = importlib.import_module("staunlabor.domain.experiments.glass")
+rijke = importlib.import_module("staunlabor.domain.experiments.rijke")
 slinky = importlib.import_module("staunlabor.domain.experiments.slinky")
 # Newton's cannon: `orbit` is the barrel's name for the hanging sphere's orbit.
 newton_cannon = importlib.import_module("staunlabor.domain.experiments.newton_cannon")
 reaction = importlib.import_module("staunlabor.domain.experiments.reaction")
+# The jumping ring: `ring` alone is the glass-bead rainbow's in the barrel.
+jumping_ring = importlib.import_module("staunlabor.domain.experiments.ring")
+beam = importlib.import_module("staunlabor.domain.experiments.beam")
+inductor = importlib.import_module("staunlabor.domain.experiments.inductor")
+lasso = importlib.import_module("staunlabor.domain.experiments.lasso")
+shepard = importlib.import_module("staunlabor.domain.experiments.shepard")
+whisper = importlib.import_module("staunlabor.domain.experiments.whisper")
+water_rocket = importlib.import_module("staunlabor.domain.experiments.rocket")
+oloid = importlib.import_module("staunlabor.domain.experiments.oloid")
+water_bell = importlib.import_module("staunlabor.domain.experiments.bell")
+sky_window = importlib.import_module("staunlabor.domain.experiments.window")
 
 TARGET = ROOT / "frontend/src/features/experiments/simulate/engine-cases.json"
 #: Points kept per curve: enough to see a curve that went wrong, few enough that
@@ -1102,6 +1124,122 @@ def _vessel_cases(out: dict[str, Any]) -> None:
         )
 
 
+#: The dancing drop: the page's plate and drop; a small drop on a plate whose
+#: point is high; the largest drop on a plate whose point is low. Plates just
+#: above boiling, touching, a hair below and at each point, floating, the
+#: hottest; radii from none to the largest; steps that end the drop within
+#: them, touching and floating. The runs: a drop floating to its end; the plate
+#: turned below the point mid-life, the drop touching and boiling off; a
+#: touching drop lifted by a plate turned up, then hotter; the largest drop
+#: outliving a short run; a small drop at its point, the plate turned a hair
+#: below it.
+LEIDENFROST_PLATES = (
+    leidenfrost.Hotplate(),
+    leidenfrost.Hotplate(leidenfrost_c=280.0, radius_m=0.0005),
+    leidenfrost.Hotplate(leidenfrost_c=150.0, radius_m=0.003),
+)
+LEIDENFROST_TEMPS = (101.0, 120.0, 149.9, 150.0, 192.9, 193.0, 250.0, 279.9, 280.0, 370.0, 400.0, 500.0)
+LEIDENFROST_RADII = (0.0, 1e-6, 0.0002, 0.001, 0.002, 0.003)
+LEIDENFROST_STEPS = (
+    (250.0, 0.002, 0.01),
+    (250.0, 2e-6, 0.01),
+    (400.0, 1e-5, 0.05),
+    (150.0, 0.002, 0.01),
+    (150.0, 1e-5, 0.01),
+    (120.0, 0.0005, 0.05),
+)
+LEIDENFROST_RUNS: tuple[dict[str, Any], ...] = (
+    {"hotplate": leidenfrost.Hotplate(), "plate_c": 250.0, "turns": (), "duration_s": 160.0},
+    {
+        "hotplate": leidenfrost.Hotplate(),
+        "plate_c": 250.0,
+        "turns": (leidenfrost.Turn(20.0, 150.0),),
+        "duration_s": 25.0,
+    },
+    {
+        "hotplate": leidenfrost.Hotplate(),
+        "plate_c": 150.0,
+        "turns": (leidenfrost.Turn(0.3, 250.0), leidenfrost.Turn(30.0, 400.0)),
+        "duration_s": 100.0,
+    },
+    {"hotplate": leidenfrost.Hotplate(radius_m=0.003), "plate_c": 193.0, "turns": (), "duration_s": 20.0},
+    {
+        "hotplate": leidenfrost.Hotplate(leidenfrost_c=280.0, radius_m=0.0005),
+        "plate_c": 280.0,
+        "turns": (leidenfrost.Turn(5.0, 279.9),),
+        "duration_s": 6.0,
+    },
+)
+
+
+def _leidenfrost_cases(out: dict[str, Any]) -> None:
+    lf = leidenfrost
+    out["leidenfrost"] = {
+        "constants": {
+            name: getattr(lf, name)
+            for name in (
+                "G",
+                "SATURATION_C",
+                "WATER_DENSITY",
+                "LATENT_J_KG",
+                "SURFACE_TENSION",
+                "VAPOUR",
+                "KELVIN",
+                "SPREAD",
+                "CONTACT_HTC",
+                "STEP_S",
+                "QUADRATURE_PIECES",
+                "PLATE_LOWEST_C",
+                "PLATE_HIGHEST_C",
+            )
+        },
+        "samples_per_s": lf.SAMPLES_PER_S,
+        "temps": list(LEIDENFROST_TEMPS),
+        "radii": list(LEIDENFROST_RADII),
+        "capillary_m": lf.capillary_length_m(),
+        "plates": [
+            {
+                "temp_c": c,
+                "film_c": lf.film_c(c),
+                "vapour": asdict(lf.vapour(c)),
+                "evaporation_number": lf.evaporation_number(c),
+                "contact_speed_m_s": lf.contact_speed_m_s(c),
+                "film_m": [lf.film_m(c, r) for r in LEIDENFROST_RADII],
+                "film_share": [lf.film_share(c, r) for r in LEIDENFROST_RADII if r > 0],
+            }
+            for c in LEIDENFROST_TEMPS
+        ],
+        "hotplates": [
+            {
+                "hotplate": asdict(h),
+                "floats": [lf.floats(h, c) for c in LEIDENFROST_TEMPS],
+                "lifetime_s": [lf.lifetime_s(h, c) for c in LEIDENFROST_TEMPS],
+                "lifetime_small_s": [lf.lifetime_s(h, c, 0.0005) for c in LEIDENFROST_TEMPS],
+                "shrink_m_s": [[lf.shrink_m_s(h, c, r) for r in LEIDENFROST_RADII if r > 0] for c in LEIDENFROST_TEMPS],
+                "flux_w_m2": [
+                    [lf.underside_flux_w_m2(h, c, r) for r in LEIDENFROST_RADII if r > 0] for c in LEIDENFROST_TEMPS
+                ],
+                "figures": [asdict(lf.figures(h, c)) for c in LEIDENFROST_TEMPS],
+                "steps": [
+                    {"plate_c": c, "radius_m": r, "dt_s": dt, "step": list(lf.step(h, c, r, dt))}
+                    for c, r, dt in LEIDENFROST_STEPS
+                ],
+            }
+            for h in LEIDENFROST_PLATES
+        ],
+        "runs": [
+            {
+                "hotplate": asdict(case["hotplate"]),
+                "plate_c": case["plate_c"],
+                "turns": [asdict(t) for t in case["turns"]],
+                "duration_s": case["duration_s"],
+                "run": thin(asdict(lf.run(case["hotplate"], case["plate_c"], case["turns"], case["duration_s"]))),
+            }
+            for case in LEIDENFROST_RUNS
+        ],
+    }
+
+
 def _plates_cases(out: dict[str, Any]) -> None:
     pairs = [(c, p) for c in PLATE_COLUMNS for p in plates.EXHIBIT_PLATES]
     pairs += [(PLATE_COLUMNS[0], p) for p in PLATE_EXTRAS]
@@ -1640,6 +1778,60 @@ def _strobe_cases(out: dict[str, Any]) -> None:
     }
 
 
+#: The Pulfrich pendulum: the page's (the glass on the left eye); on the right
+#: eye; put down; the light glass of the check cases; a clear glass on an eye;
+#: the page's far corner (the shortest, widest, darkest, farthest), where the
+#: oval reaches farthest; a long, narrow swing close by, on the right eye; the
+#: engine's own far corner, the shortest pendulum under the darkest glass.
+#: Each one's figures, where each eye sees the bob and where it is seen at
+#: times before, within and long after a swing, the path seen over a swing and
+#: the area it encloses; and lines of sight crossed directly, eyes apart and
+#: together, pictures crossed and uncrossed.
+PULFRICH_PENDULUMS = (
+    pulfrich.Pulfrich(),
+    pulfrich.Pulfrich(eye="right"),
+    pulfrich.Pulfrich(eye="none"),
+    pulfrich.Pulfrich(density=0.1),
+    pulfrich.Pulfrich(density=0.0, eye="right"),
+    pulfrich.Pulfrich(length_m=0.6, amplitude_m=0.3, distance_m=4.0, density=2.0),
+    pulfrich.Pulfrich(length_m=2.0, amplitude_m=0.05, distance_m=1.0, density=1.5, eye="right"),
+    pulfrich.Pulfrich(length_m=0.2, amplitude_m=0.1, distance_m=0.5, density=4.0),
+)
+PULFRICH_TIMES = (-1.3, 0.0, 0.0075, 0.25, 0.5, 0.5016, 0.75, 1.0, 1.7, 3.9, 100.0)
+PULFRICH_CROSSINGS = (
+    (0.0, 0.0, 2.0, 0.063),
+    (-0.0094, 0.0, 2.0, 0.063),
+    (0.0, -0.0094, 2.0, 0.063),
+    (0.31, 0.29, 3.5, 0.063),
+    (0.12, 0.15, 1.0, 0.05),
+    (-0.2, -0.2, 0.5, 0.075),
+)
+
+
+def _pulfrich_cases(out: dict[str, Any]) -> None:
+    out["pulfrich"] = {
+        "times": list(PULFRICH_TIMES),
+        "pendulums": [
+            {
+                "pendulum": asdict(p),
+                "figures": asdict(pulfrich.figures(p)),
+                "eyes": [list(pulfrich.eyes_see_m(p, t)) for t in PULFRICH_TIMES],
+                "seen": [list(pulfrich.seen_m(p, t)) for t in PULFRICH_TIMES],
+                "depth": [pulfrich.depth_m(p, t) for t in PULFRICH_TIMES],
+                "path": thin([list(c) for c in pulfrich.path_m(p)]),
+                "turn_m2": pulfrich.turn_m2(p),
+                "light_share": pulfrich.light_share(p.density),
+            }
+            for p in PULFRICH_PENDULUMS
+        ],
+        "crossings": [{"at": list(c), "crossing": list(pulfrich.crossing_m(*c))} for c in PULFRICH_CROSSINGS],
+        "constants": {
+            name: getattr(pulfrich, name)
+            for name in ("DELAY_S_PER_DENSITY", "EYES_M", "GLASS_EYES", "PATH_POINTS", "FLAT_M2")
+        },
+    }
+
+
 #: Moiré: the exhibit's sheets; the check cases' (parallel, 1 and 1.05 mm; 1 and
 #: 1.1 mm at 10°; 1 and 1.25 mm, beating); sheets alike and parallel, no
 #: bands; turned the other way with the top sheet slid off the middle; turned
@@ -1815,6 +2007,90 @@ def _unstir_cases(out: dict[str, Any]) -> None:
         "draws": draws,
         "reflects": [[*case, unstir.reflect(*case)] for case in UNSTIR_REFLECTS],
         "cranks": [_unstir_crank(turns, pace, frame) for turns, pace, frame in UNSTIR_CRANKS],
+    }
+
+
+#: The convection cells: the page's layer under a lid and open; at ε = 0.25,
+#: where the rolls come in five and a half minutes; the thin oil deep, far
+#: past its threshold; the thick oil shallow and open, out of the plate's
+#: reach; the thin oil barely heated. Each with its figures, and its amplitude
+#: stepped from the disturbance at a second a step for ten minutes.
+CONVECTION_LAYERS = (
+    convection.Layer(),
+    convection.Layer(top="open"),
+    convection.Layer(heating_k=19.92),
+    convection.Layer(depth_m=0.02, heating_k=5.0, oil="thin"),
+    convection.Layer(depth_m=0.002, heating_k=40.0, oil="thick", top="open"),
+    convection.Layer(depth_m=0.0123, heating_k=0.01, oil="thin"),
+)
+#: The neutral curve across the wavenumbers the engine takes, ends included.
+CONVECTION_WAVENUMBERS = (0.5, 1.0, 1.7, 2.5, 3.0, 3.5, 5.0, 8.0, 15.0)
+#: Steps from an amplitude at an ε over a time in τ₀: dying, at the threshold
+#: exactly and a hair past it, growing from the disturbance, long dead, and
+#: far past the threshold in a short frame.
+CONVECTION_STEPS = (
+    (0.2, -0.3, 3.0),
+    (0.2, 0.0, 3.0),
+    (0.5, 1e-9, 2.0),
+    (1e-3, 0.1, 0.5),
+    (0.5, -0.5, 1e4),
+    (0.7, 2.0, 0.01),
+)
+CONVECTION_RUN_S = 600.0
+CONVECTION_STEP_S = 1.0
+
+
+def _convection_cases(out: dict[str, Any]) -> None:
+    constants: dict[str, Any] = {
+        name: getattr(convection, name)
+        for name in (
+            "CALORIE_J",
+            "HEAT_CAPACITY_J_KG_K",
+            "TOPS",
+            "SEED",
+            "RISEN",
+            "FADED",
+            "LEAST_DEPTH_M",
+            "MOST_DEPTH_M",
+            "MOST_HEATING_K",
+            "LEAST_WAVENUMBER",
+            "MOST_WAVENUMBER",
+            "BISECTIONS",
+            "SEARCH",
+            "GOLDEN_WIDTH",
+            "PARABOLAS",
+            "SIMPSON_STEPS",
+            "SHAPE_STEPS",
+        )
+    }
+    constants["OILS"] = {name: asdict(oil) for name, oil in convection.OILS.items()}
+    out["convection"] = {
+        "constants": constants,
+        "wavenumbers": list(CONVECTION_WAVENUMBERS),
+        "run_s": CONVECTION_RUN_S,
+        "step_s": CONVECTION_STEP_S,
+        "tops": [
+            {
+                "top": top,
+                "onset": asdict(convection.onset(top)),
+                # As curves, compared at their scale: the walls' zeros are rounding.
+                "shape": thin(asdict(convection.shape(top))),
+                "neutral": [convection.neutral_rayleigh(top, a) for a in CONVECTION_WAVENUMBERS],
+            }
+            for top in convection.TOPS
+        ],
+        "layers": [
+            {
+                "layer": asdict(layer),
+                "figures": asdict(convection.figures(layer)),
+                "run": thin(list(convection.run(layer, CONVECTION_RUN_S, CONVECTION_STEP_S))),
+            }
+            for layer in CONVECTION_LAYERS
+        ],
+        "steps": [
+            {"amplitude": a, "eps": eps, "time_tau": s, "after": convection.step(a, eps, s)}
+            for a, eps, s in CONVECTION_STEPS
+        ],
     }
 
 
@@ -2018,6 +2294,62 @@ def _caustic_cases(out: dict[str, Any]) -> None:
     }
 
 
+#: The mirror angle: the page's hinge; the block and the eye both on the middle
+#: line at 90° (the image behind the hinge, seen in the seam); 72° with an
+#: image the middle eye misses, and with the block on the middle line; 100°
+#: with the block in the middle and near a mirror; 30°, eleven images; one
+#: flat mirror; an angle that goes into no whole turn, the block at the
+#: mirrors' reach; the narrowest the engine allows, the block near the hinge.
+KALEIDOSCOPE_HINGES = (
+    kaleidoscope.Hinge(),
+    kaleidoscope.Hinge(angle_deg=90.0, block_deg=45.0, eye_deg=45.0),
+    kaleidoscope.Hinge(angle_deg=72.0, block_deg=20.0, eye_deg=36.0),
+    kaleidoscope.Hinge(angle_deg=72.0, block_deg=36.0, eye_deg=10.0),
+    kaleidoscope.Hinge(angle_deg=100.0, block_deg=50.0, eye_deg=5.0),
+    kaleidoscope.Hinge(angle_deg=100.0, block_deg=10.0, eye_deg=95.0),
+    kaleidoscope.Hinge(angle_deg=30.0, block_deg=10.0, eye_deg=15.0),
+    kaleidoscope.Hinge(angle_deg=180.0, block_deg=40.0, eye_deg=90.0),
+    kaleidoscope.Hinge(angle_deg=37.3, block_deg=12.5, block_m=0.40, eye_deg=30.0),
+    kaleidoscope.Hinge(angle_deg=10.0, block_deg=3.0, block_m=0.05, eye_deg=5.0),
+)
+#: Angles for the counts and the trick's fewest and most: whole even and odd
+#: parts of a turn, and between them.
+KALEIDOSCOPE_ANGLES = (10.0, 20.0, 30.0, 36.0, 40.0, 45.0, 50.0, 51.5, 60.0, 72.0, 90.0, 100.0, 120.0, 135.0, 180.0)
+#: The block's places for the counts, as shares of the angle.
+KALEIDOSCOPE_SHARES = (0.01, 0.2, 1 / 3, 0.5, 0.71, 0.99)
+
+
+def _kaleidoscope_cases(out: dict[str, Any]) -> None:
+    out["kaleidoscope"] = {
+        "constants": {
+            name: getattr(kaleidoscope, name) for name in ("ANGLE_LEAST_DEG", "ANGLE_MOST_DEG", "MIRROR_M", "SAME_DEG")
+        },
+        "hinges": [
+            {
+                "hinge": asdict(h),
+                "images": [asdict(i) for i in kaleidoscope.images(h)],
+                "sights": [asdict(s) for s in kaleidoscope.sights(h)],
+                "eye": list(kaleidoscope.eye_xy(h)),
+                "figures": asdict(kaleidoscope.figures(h)),
+            }
+            for h in KALEIDOSCOPE_HINGES
+        ],
+        "shares": list(KALEIDOSCOPE_SHARES),
+        "angles": [
+            {
+                "angle_deg": a,
+                "parts": kaleidoscope.parts(a),
+                "whole": kaleidoscope.whole_parts(a),
+                "counts": [kaleidoscope.count(a, a * s) for s in KALEIDOSCOPE_SHARES],
+                "copies": [kaleidoscope.copy_deg(a, a / 3, j) for j in (-3, -2, -1, 0, 1, 2, 3)],
+                "changes": kaleidoscope.changes(a),
+                "extremes": list(kaleidoscope.extremes(a)),
+            }
+            for a in KALEIDOSCOPE_ANGLES
+        ],
+    }
+
+
 #: Kelvin's thunderstorm: the exhibit; fast drops through a narrow gap (the
 #: interval's check case); slow drops through the widest gap of the slider;
 #: the most drops through the narrowest gap, a spark every few frames and
@@ -2109,6 +2441,45 @@ def _contact_cases(out: dict[str, Any]) -> None:
             for t in CONTACT_TABLES
         ],
     }
+
+
+#: Milk now or later?: the exhibit's mugs with the milk in the fridge, on the
+#: table and as warm as the room; a short wait where milk on the table turns
+#: the answer; a warm room, much milk and a long wait; little coffee in a cold
+#: room with a fast mug. Each poured now, at a third of the wait, and at its
+#: end, the mugs read at eight times from the coffee poured to the drinking.
+COFFEE_CUPS = (
+    coffee.Cups(),
+    coffee.Cups(milk="table"),
+    coffee.Cups(milk="room"),
+    coffee.Cups(milk="table", wait_s=300.0, milk_half_s=90.0),
+    coffee.Cups(milk="table", coffee_kg=0.35, milk_kg=0.15, room_c=32.0, wait_s=2400.0, milk_half_s=600.0),
+    coffee.Cups(coffee_kg=0.08, milk_kg=0.01, coffee_c=70.0, fridge_c=2.0, room_c=12.0, mug_w_k=2.0),
+)
+COFFEE_SHARES = (0.0, 0.1, 0.25, 1 / 3, 0.5, 0.75, 0.9, 1.0)
+
+
+def _coffee_cases(out: dict[str, Any]) -> None:
+    """Every case's figures, and the black coffee, the milk waiting, each
+    mug and the heat it gave off at every time, for every pour."""
+    out["coffee"] = [
+        {
+            "cups": asdict(cups),
+            "figures": asdict(coffee.figures(cups)),
+            "times": [share * cups.wait_s for share in COFFEE_SHARES],
+            "black_c": [coffee.black_c(cups, share * cups.wait_s) for share in COFFEE_SHARES],
+            "milk_c": [coffee.milk_c(cups, share * cups.wait_s) for share in COFFEE_SHARES],
+            "pours": [
+                {
+                    "pour_s": pour,
+                    "mug_c": [coffee.mug_c(cups, pour, share * cups.wait_s) for share in COFFEE_SHARES],
+                    "lost_j": [coffee.lost_j(cups, pour, share * cups.wait_s) for share in COFFEE_SHARES],
+                }
+                for pour in (0.0, cups.wait_s / 3, cups.wait_s)
+            ],
+        }
+        for cups in COFFEE_CUPS
+    ]
 
 
 #: The buckling ruler: the exhibit's, a long thin one, and a short thick wide
@@ -2834,6 +3205,320 @@ def _rubens_cases(out: dict[str, Any]) -> None:
         )
 
 
+#: The singing glass: the page's glass; Jundt et al.'s isopropanol and the
+#: heaviest liquid; the smallest, thickest glass the bounds allow (the wall an
+#: eighth of the radius) and the widest, thinnest, tallest; a squat one whose
+#: base counts most (as tall as its radius). Each from empty to the rim, a hair
+#: off either end and the half; the rim read round at three fingers, every
+#: mode up to the highest.
+GLASS_GLASSES = (
+    glass.Glass(),
+    glass.Glass(liquid_kg_m3=790.0),
+    glass.Glass(liquid_kg_m3=1600.0),
+    glass.Glass(radius_m=0.02, wall_m=0.0025, height_m=0.04),
+    glass.Glass(radius_m=0.06, wall_m=0.0005, height_m=0.16, liquid_kg_m3=600.0),
+    glass.Glass(radius_m=0.05, wall_m=0.002, height_m=0.05),
+)
+GLASS_FILLS = (0.0, 1e-9, 0.1, 0.25, 0.5, 0.72, 0.9, 1 - 1e-9, 1.0)
+GLASS_FINGERS = (0.0, 1.0, -2.5)
+GLASS_ANGLES = tuple(2 * math.pi * k / 16 for k in range(-3, 20))
+GLASS_CENTS = ((655.0, 332.0), (440.0, 440.0), (300.0, 600.0))
+
+
+def _glass_cases(out: dict[str, Any]) -> None:
+    modes = range(glass.MODE, glass.HIGHEST_MODE + 1)
+    out["glass"] = {
+        "constants": {
+            name: getattr(glass, name)
+            for name in (
+                "GLASS_YOUNG_PA",
+                "GLASS_DENSITY_KG_M3",
+                "ALPHA",
+                "BASE",
+                "MODE",
+                "HIGHEST_MODE",
+                "THINNEST",
+            )
+        },
+        "fills": list(GLASS_FILLS),
+        "fingers": list(GLASS_FINGERS),
+        "angles": list(GLASS_ANGLES),
+        "glasses": [
+            {
+                "glass": asdict(g),
+                "rings_hz": [glass.ring_hz(g, n) for n in modes],
+                "empty_hz": glass.empty_hz(g),
+                "load": glass.load(g),
+                "tones_hz": [glass.tone_hz(g, x) for x in GLASS_FILLS],
+                "figures": [asdict(glass.figures(g, x)) for x in GLASS_FILLS],
+            }
+            for g in GLASS_GLASSES
+        ],
+        "swings": [
+            {
+                "finger": finger,
+                "n": n,
+                "swing": [glass.swing(a, finger, n) for a in GLASS_ANGLES],
+                "nodes": list(glass.nodes_rad(finger, n)),
+            }
+            for finger in GLASS_FINGERS
+            for n in (glass.MODE, 3, glass.HIGHEST_MODE)
+        ],
+        "cents": [{"upper": u, "lower": lo, "cents": glass.cents_below(u, lo)} for u, lo in GLASS_CENTS],
+    }
+
+
+#: The whispering dishes: the page's, 40 m apart and 10 m (the whisper's beam
+#: capped); the smallest, flattest dish, weak and far, where the hum's gain
+#: falls below one; the largest, deepest, close; a flat one far off. The mouth
+#: at the focus, a hair and a step aside, ahead and behind, and in the corners
+#: of its reach, as shares of the reach; the rays' fan, its image and beam.
+WHISPER_BUILDS = (
+    whisper.Dishes(),
+    whisper.Dishes(distance_m=10.0),
+    whisper.Dishes(diameter_m=0.3, depth_m=0.01875, efficiency=0.1, distance_m=200.0),
+    whisper.Dishes(diameter_m=4.0, depth_m=1.0, efficiency=1.0, distance_m=5.0),
+    whisper.Dishes(diameter_m=2.0, depth_m=0.125, distance_m=100.0),
+)
+WHISPER_MOUTHS = ((0.0, 0.0), (0.0, 0.02), (0.0, -0.2), (0.3, 0.1), (-1.0, 0.0), (1.0, 1.0), (-1.0, -1.0), (0.0, 1.0))
+WHISPER_HZ = (20.0, 100.0, 343.0, 500.0, 1000.0, 4000.0, 20000.0)
+WHISPER_ACROSS = (-1.0, -0.5, 0.0, 0.3, 1.0)
+#: The rays drawn from the mouth, and the fan the beam is read from.
+WHISPER_FAN = 9
+WHISPER_BEAM_FAN = 41
+#: Rays by hand: from the focus back at the near dish, straight ahead to the
+#: far one, straight up past both; parallel to the axis into the far dish.
+WHISPER_RAYS = ((0.0, 0.0, 2.443460952792061), (0.0, 0.0, 0.0), (0.0, 0.0, 1.5707963267948966), (0.0, 0.48, 0.0))
+
+
+def _whisper_cases(out: dict[str, Any]) -> None:
+    out["whisper"] = {
+        "constants": {
+            name: getattr(whisper, name)
+            for name in (
+                "SOUND_M_S",
+                "REFERENCE_M",
+                "SOUNDS",
+                "REACH",
+                "IMAGE_RAYS",
+                "MAX_REFLECTIONS",
+                "TOUCH",
+                "AIM_RINGS",
+                "AIM_SPOKES",
+                "PARALLEL",
+                "AIM_FLOOR",
+                "EAR_OFF_M",
+                "AIR_C",
+                "AIR_HUMIDITY",
+                "AIR_KPA",
+            )
+        },
+        # ISO 9613-1 on other days: cold and dry, cold and damp, hot, high up.
+        "airs": [
+            [hz, c, h, kpa, whisper.air_db_per_m(hz, c, h, kpa)]
+            for hz in (50.0, 1000.0, 4000.0, 10000.0)
+            for c, h, kpa in ((-20.0, 10.0, 101.325), (10.0, 100.0, 101.325), (50.0, 30.0, 101.325), (20.0, 50.0, 80.0))
+        ],
+        "hz": list(WHISPER_HZ),
+        "across": list(WHISPER_ACROSS),
+        "mouths": [list(m) for m in WHISPER_MOUTHS],
+        "fan": WHISPER_FAN,
+        "beam_fan": WHISPER_BEAM_FAN,
+        "rays": [list(r) for r in WHISPER_RAYS],
+        "opens": [[level, r, whisper.open_db(level, r)] for level in (30.0, 55.0) for r in (0.5, 1.0, 40.0)],
+        "builds": [],
+    }
+    for d in WHISPER_BUILDS:
+        reach = whisper.reach_m(d)
+        r = whisper.radius_m(d)
+        mouths = [whisper.Mouth(forward_m=a * reach, aside_m=b * reach) for a, b in WHISPER_MOUTHS]
+        out["whisper"]["builds"].append(
+            {
+                "dishes": asdict(d),
+                "focal_m": whisper.focal_m(d),
+                "radius_m": r,
+                "rim_x": whisper.rim_x(d),
+                "reach_m": reach,
+                "point_efficiency": whisper.point_efficiency(d),
+                "near_x": [whisper.near_x(d, s * r) for s in WHISPER_ACROSS],
+                "far_x": [whisper.far_x(d, s * r) for s in WHISPER_ACROSS],
+                "by_hz": [
+                    {
+                        "wavelength_m": whisper.wavelength_m(hz),
+                        "gain": whisper.gain(d, hz),
+                        "rayleigh_m": whisper.rayleigh_m(d, hz),
+                        "far_field_m": whisper.far_field_m(d, hz),
+                        "beam_cap": whisper.beam_cap(d, hz),
+                        "lift": whisper.lift(d, hz, whisper.Mouth()),
+                        "air_db_per_m": whisper.air_db_per_m(hz),
+                        "heard_gain": whisper.heard_gain(d, hz),
+                        "real_lift": whisper.real_lift(d, hz, whisper.Mouth()),
+                    }
+                    for hz in WHISPER_HZ
+                ],
+                "traced": [asdict(whisper.trace(d, *ray)) for ray in WHISPER_RAYS if r > abs(ray[1])],
+                "mouths": [
+                    {
+                        "mouth": asdict(m),
+                        "aims": [whisper.aim(d, hz, m) for hz in WHISPER_HZ],
+                        "lifts": [whisper.lift(d, hz, m) for hz in WHISPER_HZ],
+                        "real_lifts": [whisper.real_lift(d, hz, m) for hz in WHISPER_HZ],
+                        "figures": {name: asdict(whisper.figures(d, name, m)) for name in whisper.SOUNDS},
+                        "fan_angles": whisper.fan_angles(d, m, WHISPER_FAN),
+                        "fan": [asdict(ray) for ray in rays],
+                        "image": None if image is None else asdict(image),
+                        "beam": None if beam is None else asdict(beam),
+                    }
+                    for m in mouths
+                    for rays in (whisper.fan(d, m, WHISPER_FAN),)
+                    for image in (whisper.image(whisper.fan(d, m, whisper.IMAGE_RAYS)),)
+                    for beam in (whisper.beam(whisper.fan(d, m, WHISPER_BEAM_FAN), d),)
+                ],
+            }
+        )
+
+
+#: The endless scale: the page's envelope; Wikipedia's two octaves and
+#: Shepard's ten round C5; the lowest peak, narrow, and the highest, widest;
+#: one whose peak is no note (its bottom off the octaves of C). Each at steps
+#: down and up past a round, on a key, a hair either side of one, half-way and
+#: at half a round; the envelope read below, on and above its ends.
+SHEPARD_ENVELOPES = (
+    shepard.Envelope(),
+    shepard.Envelope(octaves=2),
+    shepard.Envelope(octaves=10),
+    shepard.Envelope(peak_hz=250.0, octaves=3),
+    shepard.Envelope(peak_hz=1000.0, octaves=10),
+    shepard.Envelope(peak_hz=700.0, octaves=7),
+)
+SHEPARD_STEPS = (-25.3, -12.0, -1.0, 0.0, 1e-9, 0.5, 1.0, 5.99, 6.0, 9.0, 11.0, 12 - 1e-9, 12.0, 13.7, 24.0, 37.25)
+SHEPARD_HZ = (5.0, 16.35, 65.40639132514966, 100.0, 261.6, 523.25, 1000.0, 4186.0, 9000.0, 40000.0)
+SHEPARD_KEYS_FROM = (-13, -1, 0, 5, 6, 11, 12, 25)
+SHEPARD_NEAREST_FROM = (-14.5, -3.0, 0.0, 2.5, 7.4, 30.0)
+
+
+def _shepard_cases(out: dict[str, Any]) -> None:
+    out["shepard"] = {
+        "constants": {
+            name: getattr(shepard, name)
+            for name in (
+                "A4_HZ",
+                "SEMITONES",
+                "HALF_ROUND",
+                "C0_HZ",
+                "PEAK_HZ",
+                "OCTAVES",
+                "FEWEST_OCTAVES",
+                "MOST_OCTAVES",
+                "LOWEST_PEAK_HZ",
+                "HIGHEST_PEAK_HZ",
+            )
+        },
+        "steps": list(SHEPARD_STEPS),
+        "hz": list(SHEPARD_HZ),
+        "envelopes": [
+            {
+                "envelope": asdict(e),
+                "bottom_hz": shepard.bottom_hz(e),
+                "top_hz": shepard.top_hz(e),
+                "wobble_cents": shepard.wobble_cents(e),
+                "weights": [shepard.weight(e, hz) for hz in SHEPARD_HZ],
+                "phases": [shepard.phase(e, s) for s in SHEPARD_STEPS],
+                "partials": [[asdict(p) for p in shepard.partials(e, s)] for s in SHEPARD_STEPS],
+                "loudness": [shepard.loudness(e, s) for s in SHEPARD_STEPS],
+                "centres_hz": [shepard.centre_hz(e, s) for s in SHEPARD_STEPS],
+                "figures": [asdict(shepard.figures(e, s)) for s in SHEPARD_STEPS],
+            }
+            for e in SHEPARD_ENVELOPES
+        ],
+        "notes": [shepard.note(s) for s in SHEPARD_STEPS],
+        "keys_from": list(SHEPARD_KEYS_FROM),
+        "directions": [[shepard.direction(a, b) for b in SHEPARD_KEYS_FROM] for a in SHEPARD_KEYS_FROM],
+        "nearest_from": list(SHEPARD_NEAREST_FROM),
+        "nearest": [[shepard.nearest_step(s, k) for k in range(shepard.SEMITONES)] for s in SHEPARD_NEAREST_FROM],
+    }
+
+
+#: The hot-air organ: Rijke's tube, the page's; in the coldest room and in the
+#: warmest; the longest, widest tube and the shortest, narrowest; one with
+#: hardly any losses, which sounds from its lower end, and one that loses so
+#: much that it never sounds. Each at places from the lower end to the highest,
+#: the quarter and the middle among them (as shares of its length), with the
+#: grid cold, barely warm, near the page's onset, at its start and hottest; the
+#: drawn swing grown from rest, from half and from full, died, and held.
+RIJKE_TUBES = (
+    rijke.Tube(),
+    rijke.Tube(air_c=-30.0),
+    rijke.Tube(air_c=50.0, losses_per_s=4.0),
+    rijke.Tube(length_m=3.0, diameter_m=0.15, losses_per_s=2.0),
+    rijke.Tube(length_m=0.5, diameter_m=0.01, losses_per_s=30.0),
+    rijke.Tube(losses_per_s=1.0),
+    rijke.Tube(losses_per_s=100.0),
+)
+RIJKE_PLACES = (0.0, 0.05, 0.2, 0.25, 0.5, 0.6, 0.75)
+RIJKE_WARMINGS = (0.0, 20.0, 353.0, 500.0, 800.0)
+RIJKE_SWELLS = (
+    (0.0, 3.2, 0.016),
+    (0.5, 10.0, 0.1),
+    (1.0, 5.0, 1.0),
+    (0.8, -32.8, 0.05),
+    (0.002, -10.0, 5.0),
+    (0.3, 0.0, 0.5),
+)
+
+
+def _rijke_cases(out: dict[str, Any]) -> None:
+    out["rijke"] = {
+        "constants": {
+            name: getattr(rijke, name)
+            for name in (
+                "SOUND_0C_M_S",
+                "KELVIN",
+                "GAMMA",
+                "GAS_J_KG_K",
+                "HEAT_J_KG_K",
+                "ATMOSPHERE_PA",
+                "G",
+                "DISCHARGE",
+                "END",
+                "LIGHTHILL",
+                "WIRE_M",
+                "KING",
+                "LEAST_K",
+                "MOST_K",
+                "HIGHEST",
+                "HUSH",
+            )
+        },
+        "places": list(RIJKE_PLACES),
+        "warmings": list(RIJKE_WARMINGS),
+        "tubes": [
+            {
+                "tube": asdict(t),
+                "tone_hz": rijke.tone_hz(t),
+                "sound_m_s": rijke.sound_m_s(t.air_c),
+                "end_m": rijke.end_m(t),
+                "acoustic_m": rijke.acoustic_m(t),
+                "at": [
+                    {
+                        "pressure": rijke.pressure_share(t, share * t.length_m),
+                        "motion": rijke.motion_share(t, share * t.length_m),
+                        "rayleigh": rijke.rayleigh(t, share * t.length_m),
+                        "onset_k": rijke.onset_k(t, share * t.length_m),
+                        "lag_rad": [rijke.lag_rad(t, share * t.length_m, w) if w > 0 else None for w in RIJKE_WARMINGS],
+                        "figures": [asdict(rijke.figures(t, share * t.length_m, w)) for w in RIJKE_WARMINGS],
+                    }
+                    for share in RIJKE_PLACES
+                ],
+                "best_m": [rijke.best_m(t, w) if w > 0 else None for w in RIJKE_WARMINGS],
+                "zone_m": [rijke.zone_m(t, w) for w in RIJKE_WARMINGS],
+            }
+            for t in RIJKE_TUBES
+        ],
+        "swells": [{"share": a, "growth": g, "dt": dt, "swell": rijke.swell(a, g, dt)} for a, g, dt in RIJKE_SWELLS],
+    }
+
+
 #: Square wheels: the page's square, the triangle that cuts into its bumps, the
 #: pentagon and hexagon it offers, and wheels of other sizes and sides; each
 #: on both roads at places either side of the start, a bump's top and its
@@ -2967,6 +3652,115 @@ def _rollers_cases(out: dict[str, Any]) -> None:
             for r in ROLLERS_ROLLERS
         ],
         "constants": {name: getattr(rollers, name) for name in ("SHAPES", "CORNERS", "OVAL_SPREAD", "NEWTON_STEPS")},
+    }
+
+
+#: The hyperbolic slot: the page's rod, and four at the ends of what the page
+#: offers and beyond (steep and thin, where the arc fits; flat and thick, where
+#: it cuts deep; far out and slanted most); each turned behind the axle,
+#: parallel to the pane, at its top edge, through it and past its bottom edge,
+#: its axis read along it, its section, its room in both slots, the slot's
+#: middle and edges, and points about the slot measured against both.
+SLOT_RODS = (
+    slot.Rod(),
+    slot.Rod(distance_m=0.15, slant_deg=15.0, thickness_m=0.005),
+    slot.Rod(distance_m=0.05, slant_deg=55.0, thickness_m=0.03),
+    slot.Rod(distance_m=0.03, slant_deg=30.0, thickness_m=0.004),
+    slot.Rod(distance_m=0.12, slant_deg=60.0, thickness_m=0.04),
+)
+SLOT_TURNS_DEG = (-200.0, -90.0, -70.0, -30.0, 0.0, 12.3, 45.0, 64.0, 89.99, 135.0, 400.0)
+SLOT_ALONG_M = (-0.5, -0.1, 0.0, 0.07, 0.4)
+SLOT_HEIGHTS_M = (-0.3, -0.25, -0.1, 0.0, 0.02, 0.25)
+#: Points about the slot's middle, as shares of the slot's half-width across
+#: the hyperbola's point at each height: on both sides and on it.
+SLOT_ACROSS = (-1.0, -0.4, 0.0, 0.5, 1.0)
+
+
+def _slot_curve(values: Any) -> dict[str, Any]:
+    """Every point of a short curve, compared at the curve's own scale: a
+    point on the axle's level, or across the pane at a quarter turn, is
+    naught give or take 10⁻¹⁷, which no two libms round alike."""
+    kept = [float(v) for v in values]
+    return {"length": len(kept), "at": list(range(len(kept))), "values": kept}
+
+
+def _slot_turn(r: Any, deg: float) -> dict[str, Any]:
+    turn = math.radians(deg)
+    s = slot.section(r, turn)
+    points = [slot.axis_point(r, turn, along) for along in SLOT_ALONG_M]
+    drawn = [] if s is None else slot.outline(s, 12)
+    return {
+        "turn_deg": deg,
+        "axis_x": _slot_curve(p[0] for p in points),
+        "axis_y": _slot_curve(p[1] for p in points),
+        "axis_z": _slot_curve(p[2] for p in points),
+        "crossing": slot.crossing(r, turn),
+        "in_pane": slot.in_pane(r, turn),
+        "section": None if s is None else asdict(s),
+        "outline_x": _slot_curve(x for x, _ in drawn),
+        "outline_z": _slot_curve(z for _, z in drawn),
+        "room": {name: slot.room_m(r, name, turn) for name in slot.SLOTS},
+    }
+
+
+def _slot_about(r: Any) -> dict[str, Any]:
+    """Points across the slot's middle at the pane's heights, each one's
+    nearest point of the hyperbola and its distance from both middles, the
+    distances a curve: a point on the arc is naught from it, give or take
+    10⁻¹⁶."""
+    width = slot.half_width_m(r)
+    points = [(slot.radius_m(r, z) + share * width, z) for z in SLOT_HEIGHTS_M for share in SLOT_ACROSS]
+    return {
+        "x": [x for x, _ in points],
+        "z": [z for _, z in points],
+        "nearest": _slot_curve(slot.nearest(r, x, z) for x, z in points),
+        "off": {name: _slot_curve(slot.off_middle_m(r, name, x, z) for x, z in points) for name in slot.SLOTS},
+        "on_pane": [slot.on_pane(x, z) for x, z in points],
+    }
+
+
+def _slot_cases(out: dict[str, Any]) -> None:
+    out["slot"] = {
+        "rods": [
+            {
+                "rod": asdict(r),
+                "half_width_m": slot.half_width_m(r),
+                "semi_axis_m": slot.semi_axis_m(r),
+                "bend_m": slot.bend_m(r),
+                "through_rad": slot.through_rad(r),
+                "arc": slot.arc(r),
+                "radius": _slot_curve(slot.radius_m(r, z) for z in SLOT_HEIGHTS_M),
+                "turns": [_slot_turn(r, deg) for deg in SLOT_TURNS_DEG],
+                "about": _slot_about(r),
+                "edges": {
+                    name: {
+                        side: {
+                            "x": _slot_curve(x for x, _ in points),
+                            "z": _slot_curve(z for _, z in points),
+                        }
+                        for side, points in zip(("inner", "outer"), slot.edges(r, name, 11), strict=True)
+                    }
+                    for name in slot.SLOTS
+                },
+                "figures": asdict(slot.figures(r)),
+            }
+            for r in SLOT_RODS
+        ],
+        "constants": {
+            name: getattr(slot, name)
+            for name in (
+                "SLOTS",
+                "PANE_HALF_HEIGHT_M",
+                "PANE_INNER_M",
+                "PANE_OUTER_M",
+                "PLAY_M",
+                "SECTION_POINTS",
+                "NEWTON_STEPS",
+                "TURN_SCAN",
+                "TIGHT_STEPS",
+                "EDGE_BEYOND_M",
+            )
+        },
     }
 
 
@@ -3119,6 +3913,148 @@ def _decay_cases(out: dict[str, Any]) -> None:
             }
             for dice, sides, marked, seed in DECAY_RUNS
             for run in (decay.throw(dice, sides, marked, seed),)
+        ],
+    }
+
+
+#: Efron's dice: every ordered pair of dice, one and two each; runs of games
+#: from seeds at both ends of the 32 bits and the exhibit's, the exhibit's die
+#: against its counter for the most games, every counter, a die across the
+#: circle, one game; standard errors at the circle's, across's and the edges'
+#: chances.
+DICE_RUNS = (
+    ("A", "D", efron.MOST_GAMES, efron.EXHIBIT_SEED),
+    ("B", "A", efron.MOST_GAMES, 2**32 - 1),
+    ("C", "B", 1, 0),
+    ("D", "C", 100, 1),
+    ("A", "C", 250, 2**31),
+    ("D", "B", 37, 2**31 - 1),
+)
+DICE_ERRORS = ((2 / 3, 1), (2 / 3, 100), (2 / 3, 1000), (5 / 9, 37), (0.5, 7), (0.0, 3), (1.0, 3))
+
+
+def _dice_cases(out: dict[str, Any]) -> None:
+    out["dice"] = {
+        "constants": {
+            name: getattr(efron, name)
+            for name in ("FACES", "NAMES", "SIDES", "MOST_DICE", "EXHIBIT_DIE", "EXHIBIT_SEED", "MOST_GAMES")
+        },
+        "odds": [
+            {
+                "first": a,
+                "second": b,
+                "dice": each,
+                "odds": asdict(efron.odds(a, b, each)),
+                "chance": efron.chance(a, b, each),
+            }
+            for each in range(1, efron.MOST_DICE + 1)
+            for a in efron.NAMES
+            for b in efron.NAMES
+            if a != b
+        ],
+        "counters": {name: efron.counter(name) for name in efron.NAMES},
+        "averages": {name: efron.average(name) for name in efron.NAMES},
+        "errors": [{"p": p, "games": games, "error": efron.standard_error(p, games)} for p, games in DICE_ERRORS],
+        "runs": [
+            {"first": a, "second": b, "games": games, "seed": seed, "duel": asdict(efron.duel(a, b, games, seed))}
+            for a, b, games, seed in DICE_RUNS
+        ],
+    }
+
+
+#: The dice snake: two paths side by side for every die to the longest row, all
+#: the starts to the page's longest, the exhibit's starts, three starts and one;
+#: the card trick for every die; rows from seeds at both ends of the 32 bits
+#: and the exhibit's, every die once, and a short row of twelve-sided dice
+#: whose paths stay apart, with every start's path and where the paths meet;
+#: runs of rows counted, the exhibit's ten thousand among them and one that
+#: runs past 2³² − 1.
+SNAKE_PAGE_MOST = 120
+SNAKE_CURVES = (
+    *(((1, 2), sides, snake.MOST_DICE) for sides in snake.DICE),
+    *((tuple(range(1, sides + 1)), sides, SNAKE_PAGE_MOST) for sides in snake.DICE),
+    (snake.EXHIBIT_STARTS, snake.EXHIBIT_SIDES, snake.EXHIBIT_DICE),
+    ((2, 3, 4), 4, 12),
+    ((3,), 8, 10),
+)
+SNAKE_ROWS = (
+    (snake.EXHIBIT_DICE, snake.EXHIBIT_SIDES, snake.EXHIBIT_SEED),
+    (12, 4, 0),
+    (snake.MOST_DICE, 12, 2**32 - 1),
+    (52, 10, 1),
+    (100, 8, 2**31),
+    (120, 6, 2**31 - 1),
+    (12, 12, 5),
+)
+SNAKE_TALLIES = (
+    (snake.EXHIBIT_DICE, snake.EXHIBIT_SIDES, (1, 2), snake.MOST_ROWS, snake.EXHIBIT_SEED),
+    (snake.EXHIBIT_DICE, snake.EXHIBIT_SIDES, (1, 2, 3, 4, 5, 6), 1000, snake.EXHIBIT_SEED),
+    (12, 12, tuple(range(1, 13)), 100, 2**32 - 50),
+    (52, 10, (1, 10), 500, 7),
+    (snake.MOST_DICE, 4, (1, 2, 3), 20, 0),
+)
+
+
+def _snake_cases(out: dict[str, Any]) -> None:
+    def meetings(faces: tuple[int, ...], sides: int) -> list[dict[str, Any]]:
+        sets = ((1, 2), (1, sides), tuple(range(1, sides + 1)))
+        return [{"starts": list(s), "die": snake.meeting(faces, s)} for s in sets]
+
+    out["snake"] = {
+        "constants": {
+            name: getattr(snake, name)
+            for name in (
+                "DICE",
+                "MOST_DICE",
+                "MOST_ROWS",
+                "FADE_AT",
+                "EXHIBIT_DICE",
+                "EXHIBIT_SIDES",
+                "EXHIBIT_STARTS",
+                "EXHIBIT_SEED",
+            )
+        },
+        "dice": [
+            {
+                "sides": sides,
+                "mean_step": snake.mean_step(sides),
+                "landing": [{"die": die, "chance": snake.landing(die, sides)} for die in (1, 2, 7, 60, 200)],
+                "fade": snake.fade(sides),
+                "magician": list(snake.magician_misses(sides, SNAKE_PAGE_MOST)),
+            }
+            for sides in snake.DICE
+        ],
+        "curves": [
+            {
+                "starts": list(starts),
+                "sides": sides,
+                "most": most,
+                "apart": list(snake.apart_curve(starts, sides, most)),
+            }
+            for starts, sides, most in SNAKE_CURVES
+        ],
+        "rows": [
+            {
+                "dice": dice,
+                "sides": sides,
+                "seed": seed,
+                "faces": list(faces),
+                "paths": [list(snake.path(faces, start)) for start in range(1, sides + 1)],
+                "meetings": meetings(faces, sides),
+            }
+            for dice, sides, seed in SNAKE_ROWS
+            for faces in (snake.throw(dice, sides, seed),)
+        ],
+        "tallies": [
+            {
+                "dice": dice,
+                "sides": sides,
+                "starts": list(starts),
+                "rows": rows,
+                "seed": seed,
+                "met": snake.tally(dice, sides, starts, rows, seed),
+            }
+            for dice, sides, starts, rows, seed in SNAKE_TALLIES
         ],
     }
 
@@ -3330,6 +4266,627 @@ def _reaction_cases(out: dict[str, Any]) -> None:
     }
 
 
+#: The jumping ring: the exhibit's coil; the mains turned down to 120 V, where
+#: the copper ring floats 4 cm up; a looser, shorter field at 60 Hz; and 20 V,
+#: where only the cooled ring lifts itself, by 3 mm.
+RING_COILS = (
+    jumping_ring.Coil(),
+    jumping_ring.Coil(voltage_v=120.0),
+    jumping_ring.Coil(frequency_hz=60.0, coupling=0.3, reach_m=0.02),
+    jumping_ring.Coil(voltage_v=20.0),
+)
+#: Where the held ring's phasors are written: on the coil, at the float
+#: heights' scale, and far up.
+RING_HEIGHTS_M = (0.0, 0.03, 0.08, 0.2)
+#: A press's run: past the copper ring's landing, short of the aluminium's.
+RING_PRESS_S = 0.8
+#: A held switch's run: the voltage turned up and the ring floating a while.
+RING_HOLD_S = 3.0
+
+
+def _ring_run(run: Any) -> dict[str, Any]:
+    """A run without its unaccounted energy: the mains' 65 J less everything
+    else, a few µJ, where a last bit of a `sin` in the browser is a part in
+    10⁸ (`simulate.test.ts` closes the port's own account instead)."""
+    written = asdict(run)
+    del written["energy"]["unaccounted_j"]
+    return thin(written)
+
+
+def _ring_cases(out: dict[str, Any]) -> None:
+    jr = jumping_ring
+    out["ring"] = {
+        "constants": {
+            name: getattr(jr, name)
+            for name in (
+                "G",
+                "MU0",
+                "MATERIALS",
+                "ON_CORE",
+                "RUB",
+                "RESISTANCE_FADE_M_S",
+                "STEP_S",
+                "SAMPLE_EVERY",
+                "PRESS_S",
+                "RAMP_S",
+                "SWITCH_PHASE_DEG",
+                "MAX_DURATION_S",
+                "FLOAT_TOLERANCE_M",
+            )
+        },
+        "heights_m": list(RING_HEIGHTS_M),
+        "press_s": RING_PRESS_S,
+        "hold_s": RING_HOLD_S,
+        "builds": [
+            {
+                "coil": asdict(c),
+                "rings": [
+                    {
+                        "ring": asdict(r),
+                        "resistance_ohm": jr.resistance_ohm(r),
+                        "mass_kg": jr.mass_kg(r),
+                        "self_inductance_h": jr.self_inductance_h(r),
+                        "lag_deg": jr.lag_deg(c, r),
+                        "mutual_h": [jr.mutual_h(c, r, z) for z in RING_HEIGHTS_M],
+                        "steady": [asdict(jr.steady(c, r, z)) for z in RING_HEIGHTS_M],
+                        "figures": asdict(jr.figures(c, r)),
+                        "press": _ring_run(jr.run(c, r, RING_PRESS_S)),
+                    }
+                    for r in jr.EXHIBIT_RINGS
+                ],
+            }
+            for c in RING_COILS
+        ],
+        # The page's held switch, and a press closed as the voltage passes zero.
+        "hold": _ring_run(jr.run(jr.Coil(), jr.Ring(), RING_HOLD_S, press_s=None, ramp_s=jr.RAMP_S)),
+        "surge": {
+            "phase_deg": 0.0,
+            "launch_height_m": jr.launch_height_m(jr.Coil(), jr.Ring(), 0.0),
+            "run": _ring_run(jr.run(jr.Coil(), jr.Ring(cold=True), RING_PRESS_S, phase_deg=0.0)),
+        },
+    }
+
+
+#: The bent electron beam: the page's tube, its circle back into the gun; the
+#: coils off, a straight beam; 300 V at 1 A, whose circle meets the glass; the
+#: gun turned 1° (a helix too tight to pass the gun), 10° (a helix to the
+#: glass) and 90° (along the field); 10 V at the coils' 3 A, a circle under a
+#: centimetre; a smaller tube between other coils. Voltages across the
+#: engine's range; points on the coils' axis either side of the middle, in it,
+#: at a coil's plane and beyond the coils.
+BEAM_TUBES = (
+    beam.Tube(),
+    beam.Tube(current_a=0.0),
+    beam.Tube(voltage_v=300.0, current_a=1.0),
+    beam.Tube(tilt_deg=1.0),
+    beam.Tube(tilt_deg=10.0),
+    beam.Tube(tilt_deg=90.0),
+    beam.Tube(voltage_v=10.0, current_a=3.0),
+    beam.Tube(voltage_v=150.0, current_a=0.8, turns=320, coil_radius_m=0.1, bulb_radius_m=0.05, gun_drop_m=0.02),
+)
+BEAM_VOLTS = (10.0, 100.0, 150.0, 200.0, 250.0, 300.0, 1000.0)
+BEAM_AXIS_M = (-0.2, -0.075, -0.03, 0.0, 0.0015, 0.06, 0.2)
+#: The magnet as the page holds it, north and south to the glass, with the
+#: coils off and on; 30 cm off the glass; 2 mm off it on the bulb's other side,
+#: the gun turned; and one far stronger than the page's, which catches the beam
+#: until the most steps.
+BEAM_MAGNETS = (
+    (beam.Tube(current_a=0.0), beam.Magnet()),
+    (beam.Tube(current_a=0.0), beam.Magnet(north_in=False)),
+    (beam.Tube(), beam.Magnet()),
+    (beam.Tube(), beam.Magnet(north_in=False)),
+    (beam.Tube(current_a=0.0), beam.Magnet(gap_m=0.3)),
+    (beam.Tube(tilt_deg=3.0), beam.Magnet(x_m=-0.03, y_m=0.02, gap_m=0.002)),
+    (beam.Tube(voltage_v=100.0), beam.Magnet(x_m=0.05, y_m=-0.05, gap_m=0.002, moment_a_m2=50.0)),
+)
+#: Where the magnets' fields are read: the gun's hole, under the page's magnet,
+#: the bulb's middle, a point off the beam's plane.
+BEAM_POINTS = ((0.0, -0.05, 0.0), (0.02, -0.05, 0.0), (0.0, 0.0, 0.0), (-0.03, 0.04, 0.05))
+#: Circles at a voltage and a field: the page's, the slider's ends, a weak field.
+BEAM_CIRCLES = ((200.0, 0.0011689291710908403), (100.0, 0.0019482), (300.0, 0.0003896), (1000.0, 1e-5))
+
+
+def _beam_cases(out: dict[str, Any]) -> None:
+    out["beam"] = {
+        "constants": {
+            name: getattr(beam, name)
+            for name in (
+                "ELEMENTARY_CHARGE_C",
+                "ELECTRON_MASS_KG",
+                "MU0",
+                "LIGHT_M_S",
+                "CHARGE_TO_MASS",
+                "STEPS_PER_TURN",
+                "STEP_M",
+                "MOST_STEPS",
+                "GUN_RADIUS_M",
+                "GUN_LENGTH_M",
+                "LEAVE_M",
+                "ENDS",
+            )
+        },
+        "volts": list(BEAM_VOLTS),
+        "speeds_m_s": [beam.speed_m_s(u) for u in BEAM_VOLTS],
+        "light_shares": [beam.light_share(u) for u in BEAM_VOLTS],
+        "relativistic": [beam.relativistic_excess(u) for u in BEAM_VOLTS],
+        "circles": [
+            {"voltage_v": u, "field_t": b, "radius_m": beam.radius_m(u, b), "period_s": beam.period_s(b)}
+            for u, b in BEAM_CIRCLES
+        ],
+        "axis_m": list(BEAM_AXIS_M),
+        "tubes": [
+            {
+                "tube": asdict(t),
+                "axis_t": [beam.axis_field_t(t, x) for x in BEAM_AXIS_M],
+                "figures": asdict(beam.figures(t)),
+                "gun": [list(p) for p in beam.gun(t)],
+                "trace": thin(asdict(beam.trace(t))),
+            }
+            for t in BEAM_TUBES
+        ],
+        "points": [list(p) for p in BEAM_POINTS],
+        "magnets": [
+            {
+                "tube": asdict(t),
+                "magnet": asdict(m),
+                "poles": asdict(beam.poles(t, m)),
+                "fields_t": [list(beam.magnet_field_t(beam.poles(t, m), *p)) for p in BEAM_POINTS],
+                "trace": thin(asdict(beam.trace(t, m))),
+            }
+            for t, m in BEAM_MAGNETS
+        ],
+    }
+
+
+#: Current from the Earth's field: the page's coil and meter; a small coil on a
+#: quick, lightly damped needle with no resistance of its own; a large coil on
+#: a slow, overdamped one.
+INDUCTOR_BUILDS = (
+    (inductor.Coil(), inductor.Meter()),
+    (
+        inductor.Coil(turns=50, diameter_m=0.3, wire_diameter_m=0.0005),
+        inductor.Meter(resistance_ohm=0.0, full_scale_a=0.01, period_s=0.2, damping=0.3),
+    ),
+    (inductor.Coil(turns=1000, diameter_m=2.0), inductor.Meter(period_s=3.0, damping=1.5)),
+)
+#: Three presets, an axle pointing up and back, one past south. Not the axle
+#: along the field: the part it cuts is the rounding's, 10⁻²¹ T, which the
+#: browser rounds otherwise; it is held below 10⁻¹⁹ T on both sides instead.
+INDUCTOR_AXLES = (
+    *(inductor.preset(name) for name in inductor.AXLES[:3]),
+    inductor.Axle(azimuth_deg=-133.0, dip_deg=-21.0),
+    inductor.Axle(azimuth_deg=200.0, dip_deg=45.0),
+)
+#: The crank still, slow, at the needle's rate, the slider's end, the most.
+INDUCTOR_SPEEDS = (0.0, 0.5, 1.0, 2.0, 4.0, 20.0)
+INDUCTOR_ANGLES = (0.0, 0.7, 2.0, -1.3, 10.0)
+#: Single frames as a hand gives them: a page's frame, a turn back, an uneven
+#: one, the crank held, no time, a frame of exactly two steps.
+INDUCTOR_STEPS = (
+    ((0.0, 0.0), 0.0, 0.1, 1 / 60),
+    ((0.3, -1.0), 1.0, 2.0, 0.05),
+    ((0.1, 0.2), 5.0, 4.0, 0.0123),
+    ((0.5, 0.0), 1.0, 1.0, 0.1),
+    ((0.2, 0.4), 0.0, 3.0, 0.0),
+    ((-0.4, 2.0), -2.0, -1.5, 0.002),
+)
+#: Steady turns: the page's start on its east–west axle, backwards upright, a
+#: quick needle at four turns a second, the slow one at its own rate.
+INDUCTOR_RUNS = (
+    (0, inductor.preset("east_west"), 1.0, 3.0, False),
+    (0, inductor.preset("vertical"), 2.5, 2.0, True),
+    (1, inductor.Axle(azimuth_deg=-133.0, dip_deg=-21.0), 4.0, 1.0, False),
+    (2, inductor.preset("north_south"), 1 / 3, 6.0, False),
+)
+
+
+def _inductor_cases(out: dict[str, Any]) -> None:
+    out["inductor"] = {
+        "constants": {
+            name: getattr(inductor, name)
+            for name in (
+                "FIELD_NORTH_T",
+                "FIELD_EAST_T",
+                "FIELD_DOWN_T",
+                "MU0",
+                "COPPER_OHM_M",
+                "STEP_S",
+                "FRAME_S",
+                "MOST_TURNS_PER_S",
+                "MAX_DURATION_S",
+                "START_TURNS_PER_S",
+                "AXLES",
+            )
+        },
+        "field": {
+            "total_t": inductor.total_t(),
+            "horizontal_t": inductor.horizontal_t(),
+            "inclination_deg": inductor.inclination_deg(),
+            "declination_deg": inductor.declination_deg(),
+        },
+        "presets": {name: asdict(inductor.preset(name)) for name in inductor.AXLES},
+        "along_field": {
+            "along_t": inductor.parts_t(inductor.preset("field"))[0],
+            "across_t": inductor.across_t(inductor.preset("field")),
+        },
+        "speeds": list(INDUCTOR_SPEEDS),
+        "angles": list(INDUCTOR_ANGLES),
+        "axles": [
+            {
+                "axle": asdict(a),
+                "frame": [list(v) for v in inductor.frame(a)],
+                "parts_t": list(inductor.parts_t(a)),
+                "across_t": inductor.across_t(a),
+            }
+            for a in INDUCTOR_AXLES
+        ],
+        "builds": [
+            {
+                "coil": asdict(c),
+                "meter": asdict(m),
+                "area_m2": inductor.area_m2(c),
+                "coil_resistance_ohm": inductor.coil_resistance_ohm(c),
+                "resistance_ohm": inductor.resistance_ohm(c, m),
+                "inductance_h": inductor.inductance_h(c),
+                "responses": [list(inductor.response(m, f)) for f in INDUCTOR_SPEEDS],
+                "voltages_v": [
+                    [inductor.voltage_v(c, a, theta, 2 * math.pi * 1.5) for theta in INDUCTOR_ANGLES]
+                    for a in INDUCTOR_AXLES
+                ],
+                "currents_a": [
+                    [inductor.current_a(c, m, a, theta, -3.0) for theta in INDUCTOR_ANGLES] for a in INDUCTOR_AXLES
+                ],
+                "figures": [[asdict(inductor.figures(c, m, a, f)) for f in INDUCTOR_SPEEDS] for a in INDUCTOR_AXLES],
+                "steps": [
+                    {
+                        "axle": asdict(a),
+                        "needle": list(needle),
+                        "theta_from": start,
+                        "theta_to": end,
+                        "dt_s": dt,
+                        "after": list(inductor.step(c, m, a, needle, start, end, dt)),
+                    }
+                    for a in INDUCTOR_AXLES[1:3]
+                    for needle, start, end, dt in INDUCTOR_STEPS
+                ],
+            }
+            for c, m in INDUCTOR_BUILDS
+        ],
+        "runs": [
+            {
+                "build": b,
+                "axle": asdict(a),
+                "turns_per_s": f,
+                "duration_s": d,
+                "backwards": back,
+                "run": thin(asdict(inductor.run(*INDUCTOR_BUILDS[b], a, f, d, backwards=back))),
+            }
+            for b, a, f, d, back in INDUCTOR_RUNS
+        ],
+    }
+
+
+#: The lasso chain: the page's loop; the same without gravity or drag, whose
+#: shape stands as it starts; and the sliders' slow, heavy, most dragged
+#: corner. Each run 0.25 s, tapped at the button's point after 0.05 s and
+#: thrown after 0.15 s; and the page's loop thrown at once and flown till it
+#: lands.
+LASSO_BUILDS = (
+    lasso.Lasso(),
+    lasso.Lasso(gravity_m_s2=0.0, drag_per_s=0.0),
+    lasso.Lasso(speed_m_s=2.0, density_kg_m=0.5, drag_per_s=0.5),
+)
+LASSO_RUN = {"duration_s": 0.25, "tap_s": 0.05, "throw_s": 0.15}
+LASSO_FLIGHT = {"duration_s": 1.2, "tap_s": None, "throw_s": 0.0}
+#: Heights above the hanging loop's bottom where a kink's drift is asked, m.
+LASSO_HEIGHTS = (0.0, 0.3, 0.6)
+
+
+def _lasso_cases(out: dict[str, Any]) -> None:
+    def build(b: Any) -> dict[str, Any]:
+        x, u = lasso.start(b)
+        tapped = lasso.tap(x, u, lasso.TAP_X_M, lasso.TAP_Y_M)
+        return {
+            "lasso": asdict(b),
+            "pull_n": lasso.pull_n(b),
+            "wave_speed_m_s": lasso.wave_speed_m_s(lasso.pull_n(b), b.density_kg_m),
+            "spacing_m": lasso.spacing_m(b),
+            "link_n_m": lasso.link_n_m(b),
+            "hanging": asdict(lasso.hanging(lasso.spacing_m(b) * lasso.BEADS)),
+            "drift_m_s": [lasso.drift_m_s(b, h) for h in LASSO_HEIGHTS],
+            "start": {"x": thin(x), "u": thin(u)},
+            "on_wheel": thin(lasso.accelerations(b, True)(x, u)),
+            "flying": thin(lasso.accelerations(b, False)(x, u)),
+            "bottom_n": lasso.bottom_n(b, x),
+            "nearest": list(lasso.nearest(x, lasso.TAP_X_M, lasso.TAP_Y_M)),
+            "tapped": thin(tapped),
+            "thrown": thin(lasso.throw(u)),
+            "centre_m": list(lasso.centre_m(x)),
+            "run": thin(asdict(lasso.run(b, **LASSO_RUN))),
+        }
+
+    out["lasso"] = {
+        "constants": {
+            name: getattr(lasso, name)
+            for name in (
+                "BEADS",
+                "LENGTH_M",
+                "WHEEL_M",
+                "AXLE_M",
+                "MAX_SPEED_M_S",
+                "STRETCH",
+                "LINK_DAMPING",
+                "RIM_DAMPING",
+                "TEETH_M",
+                "GRIP_PER_S",
+                "STEP_S",
+                "TAP_M_S",
+                "TAP_REACH",
+                "TAP_NEAR_M",
+                "TAP_X_M",
+                "TAP_Y_M",
+                "THROW_X_M_S",
+                "THROW_Y_M_S",
+            )
+        },
+        "heights_m": list(LASSO_HEIGHTS),
+        "run": LASSO_RUN,
+        "builds": [build(b) for b in LASSO_BUILDS],
+        "flight": {**LASSO_FLIGHT, "run": thin(asdict(lasso.run(LASSO_BUILDS[0], **LASSO_FLIGHT)))},
+    }
+
+
+#: The water rocket: the page's bottle, half full; empty, the air pulse alone;
+#: four fifths full, the air spent before the water is out; a heavy bottle on
+#: a narrow neck that never lifts; a light one that lifts once enough water is
+#: out; Fischer et al.'s rocket (moist air's n = 1.35, C_d = 1); an isothermal
+#: one at 8 bar without drag. Each launched with the air pulse and without;
+#: the page's bottle's best fill, and its height at every tenth of the bottle.
+ROCKETS = (
+    water_rocket.Rocket(),
+    water_rocket.Rocket(fill=0.0),
+    water_rocket.Rocket(fill=0.8),
+    water_rocket.Rocket(fill=0.9, nozzle_m=0.005, gauge_pa=5e4),
+    water_rocket.Rocket(fill=0.1, nozzle_m=0.004, dry_kg=0.02, gauge_pa=5e4),
+    water_rocket.Rocket(
+        volume_m3=0.001, fill=0.35, gauge_pa=2e5, nozzle_m=0.009, dry_kg=0.125, diameter_m=0.08, drag=1.0, exponent=1.35
+    ),
+    water_rocket.Rocket(fill=0.3, gauge_pa=8e5, dry_kg=0.05, drag=0.0, exponent=1.0),
+)
+ROCKET_FILLS = tuple(k / 10 for k in range(10))
+
+
+def _rocket_cases(out: dict[str, Any]) -> None:
+    wr = water_rocket
+    page = wr.Rocket()
+    out["rocket"] = {
+        "constants": {
+            name: getattr(wr, name)
+            for name in (
+                "G",
+                "AIR_PA",
+                "WATER_KG_M3",
+                "AIR_KG_M3",
+                "GAMMA",
+                "AIR_J_KG_K",
+                "ROOM_K",
+                "STEP_S",
+                "COAST_STEP_S",
+                "CUT_HALVINGS",
+                "SAMPLES_PER_S",
+                "MAX_DURATION_S",
+                "MOST_FILL",
+                "BEST_GRID",
+                "BEST_WIDTH",
+                "CHOKED_RATIO",
+            )
+        },
+        "rockets": [
+            {
+                "rocket": asdict(b),
+                "figures": asdict(wr.figures(b)),
+                "most_fill": wr.most_fill(b),
+                "apogee_m": [wr.apogee_m(b), wr.apogee_m(b, pulse=False)],
+                "run": thin(asdict(wr.run(b))),
+                "bare": thin(asdict(wr.run(b, pulse=False))),
+            }
+            for b in ROCKETS
+        ],
+        "fills": list(ROCKET_FILLS),
+        # The page's bottle at each fill.
+        "heights": [
+            [wr.apogee_m(wr.Rocket(fill=f)), wr.apogee_m(wr.Rocket(fill=f), pulse=False)] for f in ROCKET_FILLS
+        ],
+        "best": list(wr.best_fill(page)),
+    }
+
+
+#: The oloid: the page's oloid and two-circle roller, and one of each at
+#: another radius; each set down at the start, at quarters' ends and middles
+#: (and a float's hair either side of one), in every quarter and at the end of
+#: the round, with its segments there, its arcs and its figures; and a round
+#: of a coarse track, every node.
+OLOID_BODIES = (
+    oloid.Body(),
+    oloid.Body(shape="two_circle"),
+    oloid.Body(radius_m=0.05),
+    oloid.Body(shape="two_circle", radius_m=0.15),
+)
+OLOID_PROGRESS = (
+    0.0,
+    0.3,
+    math.pi / 2,
+    math.nextafter(math.pi, 0.0),
+    math.pi,
+    4.2,
+    1.5 * math.pi,
+    7.0,
+    2 * math.pi,
+    8.3,
+    3 * math.pi,
+    11.0,
+    3.75 * math.pi,
+    4 * math.pi,
+)
+#: The coarse track's steps per half quarter.
+OLOID_COARSE = 3
+
+
+def _oloid_curve(values: Any) -> dict[str, Any]:
+    """Every point of a short curve, compared at the curve's own scale: a
+    segment's end at the floor or a normal's part along an axis is naught
+    give or take 10⁻¹⁷, which no two libms round alike."""
+    kept = [float(v) for v in values]
+    return {"length": len(kept), "at": list(range(len(kept))), "values": kept}
+
+
+def _oloid_body(b: Any) -> dict[str, Any]:
+    page = oloid.track(b)
+    coarse = oloid.track(b, OLOID_COARSE)
+    poses = [oloid.pose(page, s) for s in OLOID_PROGRESS]
+    segments = [oloid.segment(b, s) for s in OLOID_PROGRESS]
+    arc_a, arc_b = oloid.edges(b, 7)
+    drawn = [x for p in poses for point in oloid.placed(p, tuple(e.point for e in arc_a + arc_b)) for x in point]
+    pose_keys = ("turn_rad", "a_x_m", "a_y_m", "b_x_m", "b_y_m", "line_m", "centre_x_m", "centre_y_m", "centre_m")
+    return {
+        "body": asdict(b),
+        "poses": {key: _oloid_curve(getattr(p, key) for p in poses) for key in pose_keys}
+        | {
+            "area_m2": _oloid_curve(p.area_m2 for p in poses),
+            "volume_m3": _oloid_curve(p.volume_m3 for p in poses),
+            "rotation": _oloid_curve(x for p in poses for x in p.rotation),
+            "shift_m": _oloid_curve(x for p in poses for x in p.shift_m),
+        },
+        "segments": _oloid_curve(x for s in segments for v in s for x in v),
+        "edges": _oloid_curve(x for e in arc_a + arc_b for x in (*e.point, *e.normals[0], *e.normals[1])),
+        "drawn": _oloid_curve(drawn),
+        "coarse": _oloid_curve(x for state in coarse.states for x in state),
+        "figures": asdict(oloid.figures(b)),
+    }
+
+
+def _oloid_cases(out: dict[str, Any]) -> None:
+    out["oloid"] = {
+        "constants": {name: getattr(oloid, name) for name in ("SHAPES", "QUARTER", "ROUND")},
+        "progress": list(OLOID_PROGRESS),
+        "coarse_steps": OLOID_COARSE,
+        "bodies": [_oloid_body(b) for b in OLOID_BODIES],
+    }
+
+
+#: The water bell: the page's bell; tilted down without gravity (the catenary)
+#: and level without it (a flat sheet to its rim); tilted up without gravity
+#: (closed on the axis over the disc) and a trickle tilted up (back onto the
+#: disc's top); up 20° (over its top, down past the disc's edge to the pipe);
+#: open into the basin; too little to leave the disc; a fast thin jet off a wide
+#: disc in soapy water, a few long steps; a soapy bell on the Moon.
+BELL_CASES = (
+    water_bell.Bell(),
+    water_bell.Bell(angle_deg=-30.0, gravity_m_s2=0.0),
+    water_bell.Bell(gravity_m_s2=0.0),
+    water_bell.Bell(angle_deg=30.0, gravity_m_s2=0.0),
+    water_bell.Bell(flow_l_min=1.7, angle_deg=30.0),
+    water_bell.Bell(angle_deg=20.0),
+    water_bell.Bell(flow_l_min=7.0),
+    water_bell.Bell(flow_l_min=1.5),
+    water_bell.Bell(flow_l_min=12.0, nozzle_m=0.003, disc_m=0.08, angle_deg=-60.0, tension_n_m=0.02),
+    water_bell.Bell(gravity_m_s2=1.62, tension_n_m=0.05, disc_m=0.05),
+)
+#: Where the water thrown without surface tension is asked about, in the disc's radius.
+BELL_THROWN = (1.0, 2.0, 5.0, 10.0)
+
+
+def _bell_cases(out: dict[str, Any]) -> None:
+    bells = []
+    for b in BELL_CASES:
+        made = water_bell.sheet(b)
+        bells.append(
+            {
+                "bell": asdict(b),
+                "sheet": thin(asdict(made)),
+                "figures": asdict(water_bell.figures(b, made)),
+                "thrown": [water_bell.throw_z_m(b, k * b.disc_m / 2) for k in BELL_THROWN],
+                "pipe_m": water_bell.pipe_radius_m(b),
+            }
+        )
+    out["bell"] = {
+        "constants": {
+            name: getattr(water_bell, name)
+            for name in (
+                "WATER_DENSITY",
+                "WALL_M",
+                "BASIN_M",
+                "STEPS_PER_RADIUS",
+                "GAP_SHARE",
+                "RIM_SHARE",
+                "HALVINGS",
+                "MAX_STEPS",
+            )
+        },
+        "thrown": list(BELL_THROWN),
+        "bells": bells,
+    }
+
+
+#: The window to the sky: the page's pool; water seen from just under the
+#: surface; glass and diamond, the page's other materials; a thin liquid with
+#: no dispersion (a window 131° across); the densest and most dispersive the
+#: engine takes; the eye at the deepest pool's bottom.
+WINDOW_POOLS = (
+    sky_window.Pool(),
+    sky_window.Pool(eye_m=0.3, bottom_m=1.0),
+    sky_window.Pool(**sky_window.MATERIALS["glass"]),
+    sky_window.Pool(eye_m=1.0, **sky_window.MATERIALS["diamond"]),
+    sky_window.Pool(index=1.1, dispersion_nm2=0.0),
+    sky_window.Pool(index=2.5, dispersion_nm2=20000.0),
+    sky_window.Pool(eye_m=9.9, bottom_m=10.0),
+)
+#: Where the sky is asked about, degrees above the horizon, and the colours, nm:
+#: the observer's ends, Fraunhofer's F, the sodium line and C.
+WINDOW_ELEVATIONS = (0.0, 0.5, 5.0, 10.0, 20.0, 45.0, 89.0, 90.0)
+WINDOW_NM = (380.0, 486.1, 589.3, 656.3, 780.0)
+
+
+def _window_angles(pool: Any) -> list[float]:
+    """The lines of sight asked about: up, inside, near both rims and between them, beyond. Never on a
+    rim itself, where the sine of an arcsine may round to either side of one, here or in the browser."""
+    f = sky_window.figures(pool)
+    rim, red, blue = f.critical_deg, f.red_rim_deg, f.blue_rim_deg
+    between = (red + blue) / 2 + 0.003
+    return [0.0, 10.0, rim / 2, rim - 1.0, blue - 0.05, between, rim + 0.01, red + 0.05, rim + 10.0, 89.9]
+
+
+def _window_cases(out: dict[str, Any]) -> None:
+    pools = []
+    for pool in WINDOW_POOLS:
+        angles = _window_angles(pool)
+        n = pool.index
+        pools.append(
+            {
+                "pool": asdict(pool),
+                "figures": asdict(sky_window.figures(pool)),
+                "angles": angles,
+                "looking": [asdict(sky_window.looking(pool, a)) for a in angles],
+                "elevations": [sky_window.elevation_deg(n, a) for a in angles],
+                "seen": [sky_window.seen_deg(n, e) for e in WINDOW_ELEVATIONS],
+                "transmitted": [sky_window.transmitted(n, e) for e in WINDOW_ELEVATIONS],
+                "index_at": [sky_window.index_at(pool, nm) for nm in WINDOW_NM],
+                "through": [[sky_window.through(pool, nm, a) for a in angles] for nm in WINDOW_NM],
+                "radius_m": sky_window.radius_m(pool),
+                "critical_deg": sky_window.critical_deg(n),
+            }
+        )
+    out["window"] = {
+        "constants": {
+            name: getattr(sky_window, name)
+            for name in ("SODIUM_NM", "RED_NM", "BLUE_NM", "LOW_SKY_DEG", "MATERIALS", "EYE_GAP_M")
+        },
+        "elevations": list(WINDOW_ELEVATIONS),
+        "nm": list(WINDOW_NM),
+        "pools": pools,
+    }
+
+
 def _second_series(out: dict[str, Any]) -> None:
     """The exhibits built from 2026-11-14 on, each its own writer."""
     _pendulum_cases(out)
@@ -3351,12 +4908,15 @@ def _second_series(out: dict[str, Any]) -> None:
     _circuit_cases(out)
     _plates_cases(out)
     _vessel_cases(out)
+    _leidenfrost_cases(out)
     _bounce_cases(out)
     _overhang_cases(out)
     _galton_cases(out)
     _needle_cases(out)
     _brownian_cases(out)
     _decay_cases(out)
+    _dice_cases(out)
+    _snake_cases(out)
     _film_cases(out)
     _diver_cases(out)
     _ship_cases(out)
@@ -3366,6 +4926,7 @@ def _second_series(out: dict[str, Any]) -> None:
     _slits_cases(out)
     _polarizer_cases(out)
     _contact_cases(out)
+    _coffee_cases(out)
     _jet_cases(out)
     _beats_cases(out)
     _doppler_cases(out)
@@ -3373,19 +4934,35 @@ def _second_series(out: dict[str, Any]) -> None:
     _cage_cases(out)
     _stirling_cases(out)
     _strobe_cases(out)
+    _pulfrich_cases(out)
     _moire_cases(out)
     _unstir_cases(out)
+    _convection_cases(out)
     _wheels_cases(out)
     _rollers_cases(out)
+    _slot_cases(out)
     _mirage_cases(out)
     _caustic_cases(out)
+    _kaleidoscope_cases(out)
     _kelvin_cases(out)
     _chladni_cases(out)
     _string_cases(out)
     _rubens_cases(out)
+    _glass_cases(out)
+    _whisper_cases(out)
+    _shepard_cases(out)
+    _rijke_cases(out)
     _slinky_cases(out)
     _orbit_cases(out)
     _reaction_cases(out)
+    _ring_cases(out)
+    _beam_cases(out)
+    _inductor_cases(out)
+    _lasso_cases(out)
+    _rocket_cases(out)
+    _oloid_cases(out)
+    _bell_cases(out)
+    _window_cases(out)
     _spring_cases(out)
     _kapitza_cases(out)
     _metronomes_cases(out)

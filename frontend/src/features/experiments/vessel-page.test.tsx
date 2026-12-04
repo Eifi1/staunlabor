@@ -10,6 +10,7 @@ import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { VesselPage } from "./vessel-page";
 import { useTried } from "./tried";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 
 beforeEach(() => {
   useTried.getState().forget();
@@ -36,7 +37,7 @@ describe("the draining vessel", () => {
     fireEvent.click(screen.getByRole("button", { name: hole(5) }));
     expect(screen.getByRole("button", { name: hole(5) })).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByText(full)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: hole(5) }));
     expect(screen.getByRole("button", { name: hole(5) })).toHaveAttribute("aria-pressed", "false");
     fireEvent.click(screen.getByRole("button", { name: hole(35) }));

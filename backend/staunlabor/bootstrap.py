@@ -26,9 +26,9 @@ from eifi1_server_kit.auth.bcrypt_hasher import BcryptHasher
 from eifi1_server_kit.auth.ports import NewAccount
 from eifi1_server_kit.auth.schemas import DEFAULT_LOCALE, Email, LocaleTag, NewPassword, PersonName
 from eifi1_server_kit.auth.sql import SqlUserStore
+from eifi1_server_kit.database import Database
 from pydantic import BaseModel, ValidationError
 
-from staunlabor.database import Database
 from staunlabor.models import Role, User
 from staunlabor.settings import Settings, get_settings
 
@@ -89,7 +89,7 @@ def ask(read: Callable[[str], str] = input, secret: Callable[[str], str] = getpa
 
 
 async def _run(settings: Settings, admin: FirstAdmin) -> bool:
-    database = Database(settings)
+    database = Database(settings, hide_parameters=settings.deployed)
     try:
         return await make_first_admin(database, settings, admin)
     finally:

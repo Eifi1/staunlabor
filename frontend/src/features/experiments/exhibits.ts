@@ -75,7 +75,27 @@ export type Exhibit =
   | "caustic"
   | "orbit"
   | "rollers"
-  | "reaction";
+  | "reaction"
+  | "glass"
+  | "rijke"
+  | "shepard"
+  | "whisper"
+  | "leidenfrost"
+  | "convection"
+  | "coffee"
+  | "ring"
+  | "beam"
+  | "inductor"
+  | "lasso"
+  | "rocket"
+  | "dice"
+  | "snake"
+  | "slot"
+  | "kaleidoscope"
+  | "oloid"
+  | "pulfrich"
+  | "bell"
+  | "window";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -165,6 +185,14 @@ export const THIRD_SERIES = "2026-11-24";
  * already drawn moves.
  */
 export const FOURTH_SERIES = "2026-12-02";
+
+/**
+ * The day the fifth series ships (`docs/plan.md`, "The fifth series"): twenty
+ * exhibits chosen for the topics the 65 left thin, one release, deployed on
+ * Friday 2026-12-04 (no round's Monday). A new exhibit joins the weekly pick's
+ * next round, so no week already drawn moves.
+ */
+export const FIFTH_SERIES = "2026-12-04";
 
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
@@ -469,6 +497,51 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["eigenvalues", "numerics"],
     since: FOURTH_SERIES,
   },
+  // The fifth series: from FIFTH_SERIES on.
+  {
+    exhibit: "glass",
+    path: "/glass",
+    topics: ["sound", "oscillation"],
+    lessons: ["second_order"],
+    since: FIFTH_SERIES,
+  },
+  { exhibit: "rijke", path: "/rijke", topics: ["sound", "heat"], lessons: ["eigenvalues"], since: FIFTH_SERIES },
+  { exhibit: "shepard", path: "/shepard", topics: ["sound", "perception"], lessons: [], since: FIFTH_SERIES },
+  { exhibit: "whisper", path: "/whisper", topics: ["sound", "geometry"], lessons: [], since: FIFTH_SERIES },
+  {
+    exhibit: "leidenfrost",
+    path: "/leidenfrost",
+    topics: ["heat", "flow"],
+    lessons: ["first_order", "numerics"],
+    since: FIFTH_SERIES,
+  },
+  {
+    exhibit: "convection",
+    path: "/convection",
+    topics: ["heat", "flow"],
+    lessons: ["eigenvalues"],
+    since: FIFTH_SERIES,
+  },
+  { exhibit: "coffee", path: "/coffee", topics: ["heat"], lessons: ["first_order"], since: FIFTH_SERIES },
+  {
+    exhibit: "ring",
+    path: "/ring",
+    topics: ["electricity", "momentum"],
+    lessons: ["first_order", "numerics"],
+    since: FIFTH_SERIES,
+  },
+  { exhibit: "beam", path: "/beam", topics: ["electricity"], lessons: [], since: FIFTH_SERIES },
+  { exhibit: "inductor", path: "/inductor", topics: ["electricity"], lessons: [], since: FIFTH_SERIES },
+  { exhibit: "lasso", path: "/lasso", topics: ["momentum"], lessons: [], since: FIFTH_SERIES },
+  { exhibit: "rocket", path: "/rocket", topics: ["momentum", "flow"], lessons: ["numerics"], since: FIFTH_SERIES },
+  { exhibit: "dice", path: "/dice", topics: ["chance"], lessons: [], since: FIFTH_SERIES },
+  { exhibit: "snake", path: "/snake", topics: ["chance"], lessons: [], since: FIFTH_SERIES },
+  { exhibit: "slot", path: "/slot", topics: ["geometry"], lessons: [], since: FIFTH_SERIES },
+  { exhibit: "kaleidoscope", path: "/kaleidoscope", topics: ["geometry", "light"], lessons: [], since: FIFTH_SERIES },
+  { exhibit: "oloid", path: "/oloid", topics: ["geometry"], lessons: [], since: FIFTH_SERIES },
+  { exhibit: "pulfrich", path: "/pulfrich", topics: ["perception"], lessons: [], since: FIFTH_SERIES },
+  { exhibit: "bell", path: "/bell", topics: ["flow"], lessons: ["numerics"], since: FIFTH_SERIES },
+  { exhibit: "window", path: "/window", topics: ["light", "geometry"], lessons: [], since: FIFTH_SERIES },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

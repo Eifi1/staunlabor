@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ToggleGroup } from "@eifi1/ui-kit";
+import { ToggleGroup, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
-import { useLocale } from "@/shared/i18n/use-locale";
+import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -10,11 +10,10 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { useGlidingTones } from "./doppler-sound";
-import { Equation } from "./equation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
-import { useFrameLoop, useRunning } from "./play";
-import { RunPauseButton, SoundSwitch } from "./play-controls";
+import { useRunning } from "./play";
+import { SoundSwitch } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   GASES,
@@ -38,6 +37,7 @@ import {
 } from "./simulate/rubens";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { Equation } from "@eifi1/ui-kit/math";
 
 /** The loudspeaker's tone on its slider, Hz. */
 const TONE_MIN = 50;
@@ -279,7 +279,7 @@ function RubensPlay({
     <WidgetCard
       title={t("experiments.rubens.play.title")}
       hint={t("experiments.rubens.play.hint")}
-      actions={<RunPauseButton running={running} onToggle={() => setRunning(!running)} />}
+      actions={<RunPauseButton running={running} onRunningChange={setRunning} />}
     >
       <div className={`${SIDE.grid} ${SIDE.cap["3xl"]}`}>
         <div className={`${SIDE.views} mx-auto w-full max-w-3xl`}>

@@ -20,6 +20,7 @@ import { SkyPage } from "./sky-page";
 import { SlitsPage } from "./slits-page";
 import { BeatsPage } from "./beats-page";
 import { useTried } from "./tried";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 
 beforeEach(() => {
   useTried.getState().forget();
@@ -57,9 +58,9 @@ describe("the slow LC circuit", () => {
     expect(screen.getByText(E.circuit.play.charged.replace("{{voltage}}", "10"))).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.circuit.play.throw }));
     expect(screen.queryByText(E.circuit.play.charged.replace("{{voltage}}", "10"))).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: E.play.pause })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: E.play.pause }));
-    expect(screen.getByRole("button", { name: E.play.run })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: PLAY.pause }));
+    expect(screen.getByRole("button", { name: PLAY.run })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.circuit.play.recharge }));
     expect(screen.getByRole("button", { name: E.circuit.play.throw })).toBeInTheDocument();
     expect(legends()).toHaveLength(11);
@@ -87,8 +88,8 @@ describe("the falling plates", () => {
     expect(screen.getByText(E.plates.play.waiting)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.plates.play.drop }));
     expect(screen.queryByText(E.plates.play.waiting)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: E.play.pause }));
-    expect(screen.getByRole("button", { name: E.play.run })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: PLAY.pause }));
+    expect(screen.getByRole("button", { name: PLAY.run })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.plates.play.top }));
     expect(screen.getByRole("button", { name: E.plates.play.drop })).toBeInTheDocument();
     const look = screen.getByRole("radiogroup", { name: E.plates.play.look });
@@ -122,8 +123,8 @@ describe("the bouncing ball", () => {
     expect(screen.getByText(E.play.no_sound)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.bounce.play.drop }));
     expect(screen.queryByText(E.bounce.play.waiting)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: E.play.pause }));
-    expect(screen.getByRole("button", { name: E.play.run })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: PLAY.pause }));
+    expect(screen.getByRole("button", { name: PLAY.run })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.bounce.play.top }));
     expect(screen.getByRole("button", { name: E.bounce.play.drop })).toBeInTheDocument();
     expect(legends()).toHaveLength(9);
@@ -194,8 +195,8 @@ describe("the Cartesian diver", () => {
         vi.advanceTimersByTime(2000);
       });
       expect(screen.getByText(E.diver.play.motion.sinks)).toBeInTheDocument();
-      fireEvent.click(screen.getByRole("button", { name: E.play.pause }));
-      expect(screen.getByRole("button", { name: E.play.run })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: PLAY.pause }));
+      expect(screen.getByRole("button", { name: PLAY.run })).toBeInTheDocument();
       fireEvent.click(screen.getByRole("button", { name: E.diver.play.surface }));
       expect(legends()).toHaveLength(8);
     } finally {

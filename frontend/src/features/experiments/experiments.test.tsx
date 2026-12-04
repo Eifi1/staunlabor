@@ -12,13 +12,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import en from "@/shared/i18n/locales/en.json";
-import { mockApi } from "@/test/api-mock";
+import { mockApi } from "@eifi1/ui-kit/testing";
 import { E, UNCHECKED, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import type { ChairAnalysis } from "@/shared/types";
 import { ChairPage } from "./chair-page";
 import { CoilPage } from "./coil-page";
-import { Equation } from "./equation";
 import { SpherePage } from "./sphere-page";
 import { PlatformPage } from "./platform-page";
 import { RacePage } from "./race-page";
@@ -61,9 +60,13 @@ import { EQUATION_COUNT } from "./facts";
 import { ExperimentsOverviewPage } from "./overview-page";
 import { ExhibitsPage } from "./exhibits-page";
 import { AppRoutes } from "@/app/routes";
-import { settled } from "@/test/settle";
+import { settled } from "@eifi1/ui-kit/testing/react";
 import { useTried } from "./tried";
 import fixtures from "./test-fixtures.json";
+import { Equation } from "@eifi1/ui-kit/math";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
+import { DEFAULT_EQUATION_LABELS } from "@eifi1/ui-kit/math";
+import { api } from "@/shared/api/client";
 
 const chair = fixtures.chair as unknown as ChairAnalysis;
 
@@ -415,7 +418,7 @@ describe("an equation", () => {
       />,
     );
     expect(screen.getByText("The push the coil gives the car.")).toBeInTheDocument();
-    const legend = screen.getByLabelText(E.equation.symbols);
+    const legend = screen.getByLabelText(DEFAULT_EQUATION_LABELS.symbols);
     expect(within(legend).getByText("the push")).toBeInTheDocument();
     expect(within(legend).getByText("(A)")).toBeInTheDocument();
   });
@@ -472,7 +475,7 @@ describe("the check of the calculations", () => {
   });
 
   it("gives the day an admin checked the exhibit, and no warning", async () => {
-    mockApi({
+    mockApi(api, {
       "GET /experiments/checks": { ...UNCHECKED, checked: [{ exhibit: "sphere", checked_on: "2026-11-20" }] },
       "GET /experiments/defaults": fixtures.defaults,
       "POST /experiments/sphere": fixtures.sphere,
@@ -521,7 +524,7 @@ describe("setting a check case up", () => {
     renderWithProviders(<CradlePage />);
     await screen.findByRole("img", { name: E.cradle.view });
     await setUp(0);
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: E.cradle.play.spacings.gap })).toBeChecked();
     expect(sliderText(E.cradle.play.restitution)).toMatch(/^1\b/);
   });
@@ -538,7 +541,7 @@ describe("setting a check case up", () => {
     renderWithProviders(<WavePage />);
     await screen.findByRole("img", { name: E.wave.views.top });
     await setUp(3);
-    expect(await screen.findByRole("button", { name: E.play.run })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.run })).toBeInTheDocument();
     expect(screen.getByText(/^20\.0/)).toBeInTheDocument();
   });
 
@@ -600,7 +603,7 @@ describe("setting a check case up", () => {
     renderWithProviders(<MaxwellPage />);
     await screen.findAllByRole("img");
     await setUp(0);
-    await waitFor(() => expect(screen.queryByRole("button", { name: E.play.pause })).toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole("button", { name: PLAY.pause })).toBeInTheDocument());
   });
 
   it("drives the resonance table at the 60 cm rod's own beat, and has no button for the case the page cannot show", async () => {
@@ -642,7 +645,7 @@ describe("setting a check case up", () => {
     setSlider(E.cone.change.length, "50");
     expect(await screen.findByText(E.cone.refused.fall_through)).toBeInTheDocument();
     await setUp(2);
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
     expect(sliderText(E.cone.change.length)).toMatch(/^30\b/);
   });
 
@@ -683,7 +686,7 @@ describe("setting a check case up", () => {
     renderWithProviders(<CircuitPage />);
     await screen.findByRole("img", { name: E.circuit.view });
     await setUp(3);
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
     // 2√(L/C) = 2529.82 Ω, where rounding puts the engine a hair on the creeping side.
     expect(screen.getByText(E.circuit.change.creeps)).toBeInTheDocument();
     expect(sliderText(E.circuit.change.resistance)).toMatch(/^2,?530\b/);
@@ -706,7 +709,7 @@ describe("setting a check case up", () => {
     // The lower arm at √2°, shown to the slider's whole degree.
     expect(sliderText(E.chaos.play.upper)).toMatch(/^1\b/);
     expect(sliderText(E.chaos.play.lower)).toMatch(/^1\b/);
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 
   it("builds the steel ball at half its bounce, 5 cm up, after the table-tennis ball, for its rest", async () => {
@@ -740,7 +743,7 @@ describe("setting a check case up", () => {
     await waitFor(() => expect(screen.queryByText(E.coupled.refused)).toBeNull());
     expect(sliderText(E.coupled.change.right_length)).toMatch(/^50\b/);
     expect(sliderText(E.coupled.change.spring_at)).toMatch(/^25\b/);
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 
   it("puts the smoke drum back as built and sets a full half-second press, for the slug's length", async () => {
@@ -822,7 +825,7 @@ describe("setting a check case up", () => {
     await waitFor(() => expect(sliderText(E.gyroscope.play.rpm)).toMatch(/^600\b/));
     expect(sliderText(E.gyroscope.play.tilt)).toMatch(/^90\b/);
     expect(screen.getByRole("radio", { name: E.gyroscope.play.starts.rest })).toBeChecked();
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 
   it("pushes the ball round the well on its circle, with the felt's brake, for the brake's case", async () => {
@@ -864,7 +867,7 @@ describe("for a reader who asked for reduced motion", () => {
     const go = await screen.findByRole("button", { name: E.coil.play.let_go });
     fireEvent.click(go);
     expect(screen.queryByRole("button", { name: E.coil.play.let_go })).toBeNull();
-    expect(screen.getByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 
   // Every twin that would start moving by itself as its page opens.
@@ -888,14 +891,14 @@ describe("for a reader who asked for reduced motion", () => {
     ["Chladni plate", ChladniPage],
   ])("the %s starts still, with a button to start it", async (_, Page) => {
     renderWithProviders(<Page />);
-    expect((await screen.findAllByRole("button", { name: E.play.run })).length).toBeGreaterThan(0);
-    expect(screen.queryByRole("button", { name: E.play.pause })).not.toBeInTheDocument();
+    expect((await screen.findAllByRole("button", { name: PLAY.run })).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
   });
 
   it("starts the Coriolis carousel when a throw is thrown", async () => {
     renderWithProviders(<CoriolisPage />);
     fireEvent.click(await screen.findByRole("button", { name: E.coriolis.play.throw }));
-    expect(screen.getByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 
   // Paused, a twin's main action starts it: the reader is asking to see it
@@ -917,9 +920,9 @@ describe("for a reader who asked for reduced motion", () => {
     ["water parabola", ParabolaPage, slide(E.parabola.play.rate, "120")],
   ])("starts the %s when its main action is taken", async (_, Page, act) => {
     renderWithProviders(<Page />);
-    await screen.findAllByRole("button", { name: E.play.run });
+    await screen.findAllByRole("button", { name: PLAY.run });
     act();
-    expect(await screen.findByRole("button", { name: E.play.pause })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 });
 
@@ -931,7 +934,7 @@ describe("while the server does not answer", () => {
     ["chair", ChairPage, "GET /experiments/chair"],
     ["Chladni plate", ChladniPage, "GET /experiments/chladni"],
   ])("the %s page says so in place of its twin", async (_, Page, route) => {
-    mockApi({
+    mockApi(api, {
       "GET /experiments/defaults": fixtures.defaults,
       "GET /experiments/chair": chair,
       "GET /experiments/chladni": fixtures.chladni,

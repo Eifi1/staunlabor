@@ -36,11 +36,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0 # the range between the push's or PR's base and head
+      # The version check is the kit's `eifi1-version-sync` (ui-kit 0.67), a bin in
+      # node_modules: without the install it is "not found". Only the bins are
+      # needed, so no postinstalls or hooks.
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
       # Every file a release bumps carries one version (.versionrc.json's list).
       - run: npm run version:check
       # Every non-merge commit in the pushed or PR range, never the history
       # before it. Locally, `check:versioning` runs the same rule over the branch.
-      - uses: Eifi1/shared-workflows/actions/commit-check@b4f160070fe9a80273925839ae60db80f1674747 # v1.3.1
+      - uses: Eifi1/shared-workflows/actions/commit-check@edbfeb7629cd6db1ef79be5a278aca52a153f29c # v1.3.2
 
   backend:
     name: Backend (lint · format · tests · security · dead code)
@@ -75,6 +83,13 @@ jobs:
           enable-cache: true
       - run: uv sync --frozen
         working-directory: backend
+      # The dead-code step is the kit's `eifi1-dead-code` (ui-kit 0.67), a bin in
+      # node_modules, so this job installs them too; only the bins, no hooks.
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
       - name: Create the test role and its maintenance database
         # What `npm run db:setup` builds on a laptop, so the suite's defaults
         # point here. CREATEDB is the part that matters: every xdist worker
@@ -93,7 +108,7 @@ jobs:
         run: npm run check:backend
       # Green is not the same as run: a test that stops running for any reason
       # still reads as a pass. `tests.` is the whole suite: nothing may skip.
-      - uses: Eifi1/shared-workflows/actions/tests-ran@b4f160070fe9a80273925839ae60db80f1674747 # v1.3.1
+      - uses: Eifi1/shared-workflows/actions/tests-ran@edbfeb7629cd6db1ef79be5a278aca52a153f29c # v1.3.2
         with:
           working-directory: backend
           prefix: tests.
@@ -118,5 +133,5 @@ jobs:
         run: npm run check:frontend
       - name: Security (npm audit, high and above, the kit's eifi1-npm-audit)
         run: npm run check:security:frontend
-      - name: Dead code (ts-prune against frontend/.ts-prune-baseline)
+      - name: Dead code (ts-prune, the kit's eifi1-dead-code)
         run: npm run check:deadcode:frontend
