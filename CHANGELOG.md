@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.20](https://github.com/Eifi1/staunlabor/compare/v0.1.19...v0.1.20) (2026-12-04)
+
+### Added
+
+* **exhibits:** the fifth series, ui-kit 0.69 and server-kit 0.35, a closed tab's 499 ([#15](https://github.com/Eifi1/staunlabor/issues/15)) ([e2ee9bb](https://github.com/Eifi1/staunlabor/commit/e2ee9bbf89d4b70e329110a6a317925bfe2d2ab1))
+
 ## [0.1.19](https://github.com/Eifi1/staunlabor/compare/v0.1.18...v0.1.19) (2026-12-02)
 
 ### Added
