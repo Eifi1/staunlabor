@@ -1135,7 +1135,10 @@ halvings) and the step split there; the port does the same, switch for switch.
 (3·10⁻⁸ m in a run sampled every millisecond). It goes over the peg from
 `h ≥ 2.5·r`; between `r` and that, the string goes slack at `(r + 2h)/3`, which
 the engine's slack event meets to 10⁻¹²: let go from the horizontal on a metre,
-over the top with the peg at 61 cm, slack at 59.
+over the top with the peg at 61 cm, slack at 59. On the edge itself (the peg at
+60 cm, the loop check's build) the start height comes out a last bit short of
+`2.5·r`, so the page read "slack" while the bob went over; an edge now counts
+to 10⁻⁹ of it (Marcel, 2026-12-04).
 
 **The page.** The pendulum, the peg — dragged with a finger or set by a
 slider — the starting height dashed across both sides and, where it goes slack,
@@ -1147,9 +1150,9 @@ three cases as buttons in the trick. **No route**: the port's
 **Left out, and said:** the peg's thickness, a string that stretches, air.
 
 **Checked by** `tests/unit/test_experiments.py`: the same height, energy kept
-until the jerk, the threshold both sides, the slack height, the jerk's loss,
-and the string wound over the peg in flight (at 55 cm) or taken off it (at
-45 cm).
+until the jerk, the threshold both sides and on the edge, the slack height,
+the jerk's loss, and the string wound over the peg in flight (at 55 cm) or
+taken off it (at 45 cm).
 
 ## Maxwell's wheel (`experiments.maxwell`)
 

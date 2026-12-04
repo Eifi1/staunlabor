@@ -1904,6 +1904,16 @@ def test_it_goes_over_the_peg_from_two_and_a_half_radii_and_slack_below():
     assert not x.run_peg(slack, 3.0).over_the_top
 
 
+def test_on_the_loop_s_edge_itself_the_answer_is_over_the_top_as_the_run_goes():
+    # The loop check's build: h = 2.5·r = 1 m, but 1 − cos 90° comes out a
+    # last bit short of 1, which read "slack" beside a run going over.
+    edge = x.PegPendulum(start_deg=90.0, peg_depth_m=0.60)
+    assert x.start_height_m(edge) < 2.5 * edge.small_radius_m
+    assert x.outcome(edge) == "over_the_top"
+    assert x.slack_height_m(edge) is None
+    assert x.run_peg(edge, 3.0).over_the_top
+
+
 def test_the_string_goes_slack_at_a_third_of_r_plus_twice_the_height():
     p = x.PegPendulum(start_deg=90.0, peg_depth_m=0.58)
     run = x.run_peg(p, 4.0)

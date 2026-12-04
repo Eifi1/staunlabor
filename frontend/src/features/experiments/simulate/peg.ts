@@ -250,11 +250,16 @@ export function startHeightM(p: PegPendulum): number {
   return p.length_m * (1 - Math.cos(p.start_deg * TO_RAD));
 }
 
+/** How near an edge counts as on it, as the engine's `EDGE`: the loop check's
+ *  own build (a metre, from the horizontal, the peg 60 cm down) gives a start
+ *  height a last bit short of 2.5·r and read "slack" while the loop went over. */
+const EDGE = 1e-9;
+
 export function outcome(p: PegPendulum): "same_height" | "over_the_top" | "slack" {
   const h = startHeightM(p);
   const r = smallRadiusM(p);
-  if (h <= r) return "same_height";
-  return h >= 2.5 * r ? "over_the_top" : "slack";
+  if (h <= r * (1 + EDGE)) return "same_height";
+  return h >= 2.5 * r * (1 - EDGE) ? "over_the_top" : "slack";
 }
 
 export function slackHeightM(p: PegPendulum): number | null {

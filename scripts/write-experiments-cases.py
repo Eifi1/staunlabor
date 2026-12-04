@@ -492,6 +492,8 @@ COUPLED_CASES: dict[str, dict[str, Any]] = {
 PEG_CASES: dict[str, dict[str, Any]] = {
     "the same height": {"p": peg.PegPendulum(), "duration_s": 5.0},
     "over the top": {"p": peg.PegPendulum(start_deg=90.0, peg_depth_m=0.62), "duration_s": 3.0},
+    # The loop check's build, on the edge itself: h comes out a last bit short of 2.5·r.
+    "on the loop's edge": {"p": peg.PegPendulum(start_deg=90.0, peg_depth_m=0.60), "duration_s": 3.0},
     "slack, then taut": {"p": peg.PegPendulum(start_deg=90.0, peg_depth_m=0.58), "duration_s": 4.0},
     "the page's slack string, wound over the peg in flight": {
         "p": peg.PegPendulum(start_deg=90.0, peg_depth_m=0.55),
