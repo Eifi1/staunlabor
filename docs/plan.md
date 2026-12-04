@@ -445,7 +445,7 @@ The open points, settled with the series' start:
 - **Sound** (the glass, the organ, the scale, the dishes): muted until the
   reader turns it on, as Doppler's and Rubens' are.
 - **One start date,** `FIFTH_SERIES`, the deploy's day (or the day after, if
-  that is a round's Monday), a placeholder until then.
+  that is a round's Monday): Friday 2026-12-04.
 - **Built on the kits' 0.68** (`chore/kits-0.68`, waiting for its PR): the
   series' branch starts from it, so the twenty use the kit's slider, log
   axes and test helpers from their first line.
