@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Switch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, Switch, holdTouch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -263,13 +263,18 @@ function FilmView({
       >
         {ring(h)}
         {onMove && (
+          // The kit's `holdTouch`, not `touch-action` on the handle: Chrome
+          // ignores that inside a drawing, so on a phone the page scrolled
+          // under the finger and took the drag away (Marcel, 2026-12-04:
+          // "nur sehr hakelig auf dem Handy").
           <rect
+            ref={holdTouch}
             x={h - 1.5}
             y={-r - 0.5}
             width={3}
             height={2 * r + 1}
             fill="transparent"
-            style={{ cursor: "ew-resize", touchAction: "none" }}
+            style={{ cursor: "ew-resize" }}
             onPointerDown={down}
             onPointerMove={drag}
             onPointerUp={up}
