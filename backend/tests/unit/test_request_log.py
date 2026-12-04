@@ -3,11 +3,13 @@
 What the line must never hold is the point of most of these: the site promises
 no tracking, so a line names the route's template, never the path as sent, and
 holds no address, agent, referrer, query or body. The rest pin what the
-dashboards read from it: the status as the client got it, the cold start, the
-budget's refusal, and CPU shared fairly among overlapping requests."""
+dashboards read from it: the status as the client got it (a closed tab's 499, no
+server error), the cold start, the budget's refusal, and CPU shared fairly among
+overlapping requests."""
 
 from __future__ import annotations
 
+import asyncio
 import io
 import json
 from collections.abc import AsyncIterator, Iterator
@@ -190,6 +192,50 @@ async def test_an_unhandled_error_is_logged_as_the_500_the_client_gets(small):
 
     [line] = _lines(stream.getvalue())
     assert (line["route"], line["status"], line["severity"]) == ("/api/v1/experiments/broken", 500, "ERROR")
+
+
+def _cancelled(*, answered: bool):
+    """An app the request is cancelled in: the asyncio.CancelledError uvicorn raises in
+    the request's task when the visitor closes the tab, after the answer's start or before."""
+
+    async def app(_scope, _receive, send) -> None:
+        if answered:
+            await send({"type": "http.response.start", "status": 200, "headers": []})
+        raise asyncio.CancelledError
+
+    return app
+
+
+_A_CALCULATION = {"type": "http", "method": "POST", "path": "/api/v1/experiments/cannon", "headers": []}
+
+
+async def _noop_receive() -> dict:
+    return {"type": "http.request", "body": b"", "more_body": False}
+
+
+async def _noop_send(_message) -> None:
+    return None
+
+
+async def test_a_cancelled_request_is_the_client_s_499_at_info_and_goes_on():
+    stream = io.StringIO()
+    middleware = RequestLogMiddleware(_cancelled(answered=False), prefix="/api/v1", stream=stream)
+    with pytest.raises(asyncio.CancelledError):
+        await middleware(_A_CALCULATION, _noop_receive, _noop_send)
+
+    [line] = _lines(stream.getvalue())
+    assert (line["status"], line["severity"]) == (499, "INFO")
+    assert line["message"].startswith("POST unmatched 499 ")
+
+
+async def test_a_request_cancelled_after_its_answer_started_keeps_that_status():
+    stream = io.StringIO()
+    middleware = RequestLogMiddleware(_cancelled(answered=True), prefix="/api/v1", stream=stream)
+    with pytest.raises(asyncio.CancelledError):
+        await middleware(_A_CALCULATION, _noop_receive, _noop_send)
+
+    [line] = _lines(stream.getvalue())
+    assert (line["status"], line["severity"]) == (200, "INFO")
 
 
 async def test_nothing_outside_the_api_is_logged(small):

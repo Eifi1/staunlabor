@@ -12,11 +12,12 @@ into per-route distributions.
 The line records nothing about a visitor: the site promises no tracking, and
 the privacy policy lists what is logged. It holds the route's **template** as
 FastAPI matched it (``/api/v1/admin/experiments/checks/{exhibit}``), never the
-path as sent and never its query; the method; the status; the time in the app;
-the CPU time; whether it was the process's first request; whether a
-per-address budget refused it; and whether the answer was a kept one
-(``answer_cache``), which took no calculation. No address, header, query, body or identifier
-is read here, the budget's key (``security.caller_address``) included.
+path as sent and never its query; the method; the status (499 when the client
+went away before an answer); the time in the app; the CPU time; whether it was
+the process's first request; whether a per-address budget refused it; and
+whether the answer was a kept one (``answer_cache``), which took no calculation.
+No address, header, query, body or identifier is read here, the budget's key
+(``security.caller_address``) included.
 
 What it deliberately does not do: time anything outside ``/api`` (in
 production Caddy sends only ``/api`` here), sample, buffer, or send anything
@@ -32,6 +33,7 @@ import time
 from collections.abc import Callable
 from typing import TextIO
 
+from eifi1_server_kit.request_log import CLIENT_CLOSED_REQUEST
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from staunlabor.answer_cache import CACHE_HEADER
@@ -156,12 +158,13 @@ class RequestLogMiddleware:
         # What the client gets when the app raises before it answers: the
         # outermost handler (main._unhandled) turns that into a 500.
         status = 500
+        answered = False
         cached = False
 
         async def send_and_note_status(message: Message) -> None:
-            nonlocal status, cached
+            nonlocal status, answered, cached
             if message["type"] == "http.response.start":
-                status = message["status"]
+                status, answered = message["status"], True
                 cached = any(name == CACHE_HEADER and value == b"hit" for name, value in message.get("headers", []))
             await send(message)
 
@@ -169,6 +172,15 @@ class RequestLogMiddleware:
         mark = self._cpu.enter()
         try:
             await self.app(scope, receive, send_and_note_status)
+        except BaseException as raised:
+            # A cancel is no Exception and no server error: the asyncio.CancelledError
+            # of a visitor who closed the tab mid-calculation (or of a stopping
+            # instance) was written as a 500 at ERROR, so a closed tab counted as a
+            # failing route on the dashboards. It is the client's 499 at INFO, the
+            # kit's rule (server-kit 0.35's request_log), unless an answer had started.
+            if not isinstance(raised, Exception) and not answered:
+                status = CLIENT_CLOSED_REQUEST
+            raise
         finally:
             self._write(scope, status, self._clock() - started, self._cpu.leave(mark), cold, cached)
 
