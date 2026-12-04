@@ -543,7 +543,12 @@ function OloidPlay({
       actions={
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <RestartButton onClick={() => setProgress(0)} />
+          <RestartButton
+            onClick={() => {
+              setProgress(0);
+              setRunning(true);
+            }}
+          />
         </>
       }
     >

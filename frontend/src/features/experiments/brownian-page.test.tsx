@@ -60,6 +60,10 @@ describe("Brownian motion", () => {
     // Running again: the button offers to pause, the run is back at its start.
     expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: E.brownian.play.end })).toBeInTheDocument();
+    // Paused, too: "Start again" starts it, not only sets it back.
+    fireEvent.click(screen.getByRole("button", { name: PLAY.pause }));
+    fireEvent.click(screen.getByRole("button", { name: PLAY.restart }));
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 
   it("takes the next seed for new droplets, and a droplet twice as large has half the D", async () => {

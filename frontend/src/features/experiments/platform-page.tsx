@@ -177,7 +177,12 @@ function PlatformPlay({ exhibit, preview = false, paused = false }: { exhibit: P
             {t("experiments.platform.play.push")}
           </Button>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <RestartButton onClick={restart} />
+          <RestartButton
+            onClick={() => {
+              restart();
+              setRunning(true);
+            }}
+          />
         </>
       }
     >

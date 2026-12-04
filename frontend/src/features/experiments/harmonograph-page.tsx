@@ -244,7 +244,13 @@ function HarmonographPlay({ h, preview = false, paused = false }: { h: Harmonogr
             <FastForward className="size-4" aria-hidden />
             {t("experiments.harmonograph.play.finish")}
           </Button>
-          <RestartButton onClick={restart} labels={{ restart: t("experiments.harmonograph.play.restart") }} />
+          <RestartButton
+            onClick={() => {
+              restart();
+              setRunning(true);
+            }}
+            labels={{ restart: t("experiments.harmonograph.play.restart") }}
+          />
           <Button variant="secondary" size="sm" onClick={save}>
             <Download className="size-4" aria-hidden />
             {t("experiments.harmonograph.play.save")}

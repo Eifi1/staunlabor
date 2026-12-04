@@ -511,7 +511,12 @@ function WaterwheelPlay({
       actions={
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <RestartButton onClick={restart} />
+          <RestartButton
+            onClick={() => {
+              restart();
+              setRunning(true);
+            }}
+          />
         </>
       }
     >

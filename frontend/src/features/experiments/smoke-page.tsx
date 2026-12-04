@@ -234,6 +234,7 @@ function SmokePlay({
               sim.current.drum.press = null;
               sim.current.drum.depth = 0;
               setRing(null);
+              setRunning(true);
             }}
           />
         </>

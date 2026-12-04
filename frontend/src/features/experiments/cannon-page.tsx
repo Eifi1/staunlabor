@@ -311,6 +311,7 @@ function CannonPlay({
               setReached(false);
               setStruck(false);
               setFrame({ balls: stack.balls, y: start(stack) });
+              setRunning(true);
             }}
           />
         </>

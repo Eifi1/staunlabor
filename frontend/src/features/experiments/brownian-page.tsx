@@ -328,10 +328,9 @@ function BrownianPlay({
   if (preview) return view;
 
   const measured = unit[step] * variance;
-  // From the start, Run/Pause left as it is, as the kit's RestartButton says:
-  // a run that was going, or had come to its end, goes again. It used to
-  // pause as well, so "Neu starten" only put the droplets back (Marcel,
-  // 2026-12-04: "Es setzt es nur zurück … Irreführend").
+  // Back to the start; the button runs it as well, paused or not (Marcel,
+  // 2026-12-04: "Neu starten … setzt es nur zurück … Irreführend", and that
+  // it should always start). It used to pause.
   const restart = () => {
     clock.current = 0;
     setTime(0);
@@ -348,7 +347,12 @@ function BrownianPlay({
       actions={
         <>
           {!done && <RunPauseButton running={on} onRunningChange={setRunning} />}
-          <RestartButton onClick={restart} />
+          <RestartButton
+            onClick={() => {
+              restart();
+              setRunning(true);
+            }}
+          />
           {!done && (
             <Button variant="secondary" size="sm" onClick={toEnd}>
               <SkipForward className="size-4" aria-hidden />

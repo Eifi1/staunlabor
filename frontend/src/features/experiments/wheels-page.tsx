@@ -475,7 +475,12 @@ function WheelsPlay({
       actions={
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <RestartButton onClick={() => setX(range.start)} />
+          <RestartButton
+            onClick={() => {
+              setX(range.start);
+              setRunning(true);
+            }}
+          />
         </>
       }
     >

@@ -694,7 +694,12 @@ function SlotPlay({
       actions={
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <RestartButton onClick={() => setTurn(START_RAD)} />
+          <RestartButton
+            onClick={() => {
+              setTurn(START_RAD);
+              setRunning(true);
+            }}
+          />
         </>
       }
     >

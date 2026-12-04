@@ -287,7 +287,12 @@ function CoilPlay({
       actions={
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <RestartButton onClick={() => restart()} />
+          <RestartButton
+            onClick={() => {
+              restart();
+              setRunning(true);
+            }}
+          />
         </>
       }
     >
