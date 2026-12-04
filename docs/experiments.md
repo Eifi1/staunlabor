@@ -57,9 +57,10 @@ in place of itself, so "open in a new tab" works and the back button skips
 it. It never leads to the exhibit the visitor comes from (`?from=`), keeps to
 a topic asked (`?topic=`), and shows none twice before all have been shown,
 counting every exhibit page opened in the tab, by any way in. That list lives
-in the tab's memory only, nothing in the browser's storage. A bottom bar on a
-phone was ruled out: the first screen is measured to the pixel, and an
-exhibit page has two bars at the top already.
+in the tab's memory only, nothing in the browser's storage. A bar of its
+own was first ruled out (the first screen measured to the pixel, two bars at
+the top already); on a phone, the random and the next exhibit are now in the
+bar along its foot that took the place of the parts' bar (below).
 
 Under the title a bar names the parts, held under the site's header while
 the page scrolls and marking the part being read (Marcel, 2026-11-24): Try
@@ -69,6 +70,20 @@ variant="bar"` (0.66, built from this site's first one). Its entries are the
 parts' own headings; a jump to one adds no entry to the browser's history,
 and the mark is worked out in the browser alone, so nothing of it leaves
 the page.
+
+**On a phone** (below `md`, 768 px) the parts are a bar along the screen's
+foot instead (Marcel, 2026-12-04: "intuitiver wenn es eine bottom bar mit
+Icons gibt anstatt der Tabs", and the next and a random exhibit "immer
+sichtbar"): an icon over a short word for each part (Probieren, Ablauf,
+Rechnung, Trick, Prüfen), the one being read marked by a line on top, then
+after a line Zufall and Weiter, up to seven cells (`exhibit-bar.tsx`). It is
+drawn as the kit's AppShell draws its bottom bar, which an app without the
+AppShell cannot use on its own; from the large text size on the words are
+left to screen readers and the icons alone shown, since seven do not fit.
+The bar under the header is not shown there, so the top keeps only the
+site's header, and the random and the next exhibit at the page's foot give
+way to the bar's. The body keeps the bar's height clear under the footer,
+and the kit's toasts stand above it.
 
 The prose reads at 75 characters a line at most (a paragraph across a wide
 screen ran to some 250); the figures, charts and equations keep the page's

@@ -63,6 +63,21 @@
   z-index: 2147483647 !important;
 }
 
+/* An exhibit's bar along a phone's foot (`exhibit-bar.tsx`, a portal on the
+   body): the body keeps its height clear under the footer, and the kit's
+   toasts stand above it (its Toaster keeps `--app-nav-h` clear, the AppShell
+   bottom nav's height). 3.5rem, 3 from the large text size on, where the bar
+   shows its icons alone; and the line on its top. */
+@media (width < 48rem) {
+  body:has(> [data-exhibit-bar]) {
+    --app-nav-h: calc(3.5rem + 1px);
+    padding-bottom: calc(var(--app-nav-h) + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-text-size$="large"] body:has(> [data-exhibit-bar]) {
+    --app-nav-h: calc(3rem + 1px);
+  }
+}
+
 /* A results figure reads as a column of numbers, so the digits have to line up
    even when the values do not — proportional digits make a table of forces
    impossible to scan down. */
