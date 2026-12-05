@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.22](https://github.com/Eifi1/staunlabor/compare/v0.1.21...v0.1.22) (2026-12-05)
+
+### Added
+
+* **site:** a sidebar with topics, questions and teaching, the phone's stage, ui-kit 0.70.0 ([#17](https://github.com/Eifi1/staunlabor/issues/17)) ([0bfb989](https://github.com/Eifi1/staunlabor/commit/0bfb989e20d25bc77d4f89c2ba50070931f60a42))
+
 ## [0.1.21](https://github.com/Eifi1/staunlabor/compare/v0.1.20...v0.1.21) (2026-12-05)
 
 ### Added
