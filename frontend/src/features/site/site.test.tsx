@@ -38,6 +38,8 @@ describe("the frame", () => {
     expect(entry(S.nav.start)).toHaveAttribute("href", "/");
     expect(entry(S.nav.exhibits)).toHaveAttribute("href", "/exhibits");
     expect(entry(S.nav.topics)).toHaveAttribute("href", "/topics");
+    expect(entry(S.nav.questions)).toHaveAttribute("href", "/questions");
+    expect(entry(S.nav.teaching)).toHaveAttribute("href", "/teaching");
     expect(entry(S.nav.basics)).toHaveAttribute("href", "/basics");
     expect(entry(S.nav.about)).toHaveAttribute("href", "/about");
     expect(entry(en.experiments.random.label)).toHaveAttribute("href", "/random");

@@ -153,7 +153,7 @@ beside the page from 1024 px, the kit's `SideNav` (`docs/plan.md`, "The
 sidebar and the topics"): Start, **Exponate** `/exhibits` with its count,
 **Neu** (the list with the latest series alone, `?new=1`, `LATEST_SERIES`),
 **Themen** `/topics` with the thirteen topics under it, each filtering the
-list, **Fragen** `/questions`, **Grundlagen** `/basics` and **Über**
+list, **Fragen** `/questions`, **Für den Unterricht** `/teaching`, **Grundlagen** `/basics` and **Über**
 `/about`, and a random exhibit at its foot; below 1024 px the same entries
 are a drawer behind the header's menu button, with the language and the
 theme on a phone (Marcel: "Oben Start und Menü"). Every page sits in a column
@@ -220,6 +220,21 @@ without its summary or answer, each a link into its exhibit, grouped under
 its first topic in `TOPICS`' order so an exhibit stands once, its name under
 it and a tick once it was tried on this device. The answer stays the
 exhibit's: a reader who read it here would have nothing left to find there.
+
+**The page for teaching**, `/teaching` (`teaching-page.tsx`; Marcel,
+2026-12-05: "Tabelle + Pilot 10"): every exhibit as a row a teacher can scan
+and print, filtered by topic and level in the address: its question, its
+topics, how deep the computation goes, the course's lessons it stands on and
+the way to its checks and their sources (`#check-it`). For the ten of the
+pilot (`TEACHING` in `teaching.ts`: the cradle, Galileo's pendulum, the
+spinning platform, the ship, the Galton board, the blue sky, Doppler, the
+jumping ring, the Stirling engine and the chair), listed first, a box "Im
+Unterricht": the school levels it suits, about how long it takes, two
+questions to follow on with and the misconception it shows up
+(`experiments.teaching.<exhibit>`). The box is a judgement, not the
+engine's: its misconception is the one the page's trick takes apart, its
+questions ask what the page lets a class find out, and Marcel checks the ten
+before it grows to every exhibit.
 
 **The page of every exhibit**, `/exhibits` (`exhibits-page.tsx`; Marcel:
 "es soll doch weiterhin eine separate Seite mit allen Exponaten geben"):
