@@ -25,25 +25,55 @@ const S = en.site;
 const P = en.legal.privacy;
 
 describe("the frame", () => {
-  it("has the name, the four ways in, the search, the language and the theme in its header", () => {
+  it("has the name, the menu and the search in its header, and the ways in beside the page", () => {
     renderWithProviders(<SiteLayout />, { initialEntries: ["/chair"] });
     const header = screen.getByRole("banner");
     expect(within(header).getByRole("link", { name: en.app.name })).toHaveAttribute("href", "/");
-    const nav = within(header).getByRole("navigation", { name: S.nav.label });
-    expect(
-      within(nav)
-        .getAllByRole("link")
-        .map((link) => [link.textContent, link.getAttribute("href")]),
-    ).toEqual([
-      [S.nav.exhibits, "/exhibits"],
-      // The topics since 2026-12-05, until the sidebar takes the four.
-      [S.nav.topics, "/topics"],
-      [S.nav.basics, "/basics"],
-      [S.nav.about, "/about"],
-    ]);
     expect(within(header).getByRole("button", { name: new RegExp(S.search.trigger) })).toBeInTheDocument();
-    // Still no strip of thirty-five exhibits (Marcel, 2026-11-19).
-    expect(within(header).getAllByRole("link")).toHaveLength(5);
+    expect(within(header).getByRole("button", { name: /open navigation/i })).toBeInTheDocument();
+    // Still no strip of exhibits in the header (Marcel, 2026-11-19): the name is its one link.
+    expect(within(header).getAllByRole("link")).toHaveLength(1);
+    const side = screen.getByRole("complementary", { name: S.nav.label });
+    const entry = (label: string) => within(side).getByRole("link", { name: new RegExp(`^${label}`) });
+    expect(entry(S.nav.start)).toHaveAttribute("href", "/");
+    expect(entry(S.nav.exhibits)).toHaveAttribute("href", "/exhibits");
+    expect(entry(S.nav.topics)).toHaveAttribute("href", "/topics");
+    expect(entry(S.nav.basics)).toHaveAttribute("href", "/basics");
+    expect(entry(S.nav.about)).toHaveAttribute("href", "/about");
+    expect(entry(en.experiments.random.label)).toHaveAttribute("href", "/random");
+    // The exhibits with their count, and an exhibit's page is theirs.
+    expect(entry(S.nav.exhibits)).toHaveTextContent(String(EXHIBITS.length));
+    expect(entry(S.nav.exhibits)).toHaveAttribute("aria-current");
+  });
+
+  it("marks the topic the list is filtered by, under the topics, and not the list itself", () => {
+    renderWithProviders(<SiteLayout />, { initialEntries: ["/exhibits?topic=light"] });
+    const side = screen.getByRole("complementary", { name: S.nav.label });
+    const light = within(side).getByRole("link", { name: new RegExp(`^${en.experiments.topics.light}`) });
+    expect(light).toHaveAttribute("href", "/exhibits?topic=light");
+    expect(light).toHaveAttribute("aria-current");
+    expect(within(side).getByRole("link", { name: new RegExp(`^${S.nav.exhibits}`) })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
+
+  it("opens the same ways in as a drawer from the header's menu button", async () => {
+    renderWithProviders(<SiteLayout />, { initialEntries: ["/chair"] });
+    fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: /open navigation/i }));
+    const drawer = await screen.findByRole("dialog");
+    expect(within(drawer).getByRole("link", { name: new RegExp(`^${S.nav.topics}`) })).toHaveAttribute(
+      "href",
+      "/topics",
+    );
+    // A group lists its pages in the drawer, open: a topic is one tap away on a phone.
+    expect(within(drawer).getByRole("link", { name: new RegExp(`^${en.experiments.topics.light}`) })).toHaveAttribute(
+      "href",
+      "/exhibits?topic=light",
+    );
+    expect(within(drawer).getByRole("link", { name: new RegExp(`^${en.experiments.random.label}`) })).toHaveAttribute(
+      "href",
+      "/random",
+    );
   });
 
   it("offers a random exhibit first in the empty search, never the one the reader is on", async () => {

@@ -15,6 +15,8 @@ export const STORAGE = {
   /** The course's lessons opened, its exercises solved and the estimates made
    *  first, on this device (`features/course/progress.ts`). */
   courseProgress: "staunlabor.courseProgress",
+  /** Whether the sidebar is folded to its icons (the kit's `SideNav`, `site-layout.tsx`). */
+  sidebar: "staunlabor.sidebarCollapsed",
   /** A prefix: a kit table's sort and page size, should a page ever show one. */
   tables: "staunlabor-table:",
   /** A prefix: the account's session, as `@eifi1/ui-kit/accounts` keeps it
