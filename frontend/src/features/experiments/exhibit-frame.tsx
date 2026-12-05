@@ -11,7 +11,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowRight, ClipboardCheck, Cpu, Eye, FlaskConical, Hand, Lightbulb } from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import {
   Button,
   Card,
@@ -34,6 +34,7 @@ import { useTried } from "./tried";
 import { CHECKS_ANCHOR, CheckSection } from "./check-section";
 import { checkCases } from "./checks";
 import { CheckStatus } from "./check-status";
+import { useStickyShrink } from "./sticky-shrink";
 import "@/shared/ui/formula-styles";
 
 /** Prose at a reading measure: a paragraph across a wide screen ran to some
@@ -112,6 +113,10 @@ export function ExhibitFrame({
   // parts (some 100 px of some 640 on a small tablet; the header alone on a
   // phone), so a part counts as read once its heading has gone under them.
   const active = useScrollSpy(ids, { line: 0.2 });
+  // On a phone the first view sticks under the header and shrinks as the
+  // controls rise beneath it (`sticky-shrink.ts`).
+  const tryItPart = useRef<HTMLElement>(null);
+  useStickyShrink(tryItPart);
   return (
     <div className={PAGE_SHELL}>
       {/* The way back to the list, now that the header names no exhibit. */}
@@ -167,6 +172,7 @@ export function ExhibitFrame({
           overview ticks it from then on (`tried.ts`). Captured, so a control
           that stops its event still counts. */}
       <section
+        ref={tryItPart}
         className="try-it space-y-4"
         aria-labelledby={PARTS.tryIt}
         onPointerDownCapture={tried}

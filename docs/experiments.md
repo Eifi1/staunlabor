@@ -101,6 +101,20 @@ coil's column `flat` as well). Checked on every exhibit at 390
 and 360 px and at the largest text size: scrolled to each control after the
 drawing, the drawing is in sight above it.
 
+**Smaller as one scrolls on, and cards with a view of their own** (Marcel,
+2026-12-05: "bei scrollen sollte das Hauptbild sich verkleinern … 30 oder 40%
+kleiner"; and of /contact: "Beide grossen Bilder scrollen und das grössere
+schaut unter dem kleineren hervor … die Auswahlen über dem Bild und damit nicht
+mehr erreichbar … zwei voneinander getrennte Bereiche"): once stuck, the view
+shrinks from its top as the reader scrolls on, by 35 % at most and as fast as
+the controls rise under it, so the first of them stays just below it; it grows
+back on the way up (`sticky-shrink.ts`). A transform, not the box's height:
+nothing under it moves, and a drag still lands under the finger, since the
+kit's `svgPoint` reads the transform with the drawing. A part whose cards each
+bring a view of their own (/contact and /sky, `SIDE.own`) keeps every card's
+frame on a phone: a card's view sticks only while its card is read, and its
+controls follow the view and its caption instead of standing above it.
+
 The prose reads at 75 characters a line at most (a paragraph across a wide
 screen ran to some 250); the figures, charts and equations keep the page's
 full width. The frame (`exhibit-frame.tsx`) owns all of this, so every page

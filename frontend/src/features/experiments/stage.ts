@@ -85,6 +85,11 @@ export const SIDE = {
   top: "2xl:col-start-2 2xl:row-start-1",
   views: "side-views space-y-4 2xl:col-start-1 2xl:row-span-2 2xl:row-start-1",
   column: "space-y-4 2xl:col-start-2 2xl:row-start-2",
+  /** Beside `grid` in a card whose views are its own, in a part with more
+   *  such cards (/contact, /sky): on a phone the part keeps every card's
+   *  frame, the view sticks only within its card, and `top` follows the
+   *  first figure instead of standing above it (`app.css`). */
+  own: "own-view",
   cap: {
     xs: "2xl:mx-auto 2xl:max-w-[calc(20rem_+_19rem)]",
     sm: "2xl:mx-auto 2xl:max-w-[calc(24rem_+_19rem)]",
