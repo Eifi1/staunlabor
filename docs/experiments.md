@@ -263,6 +263,22 @@ engine's: its misconception is the one the page's trick takes apart, its
 questions ask what the page lets a class find out, and Marcel checks the ten
 before it grows to every exhibit.
 
+The box also names the areas of the **Lehrplan 21** an exhibit touches, to
+place it and no more (Marcel, 2026-12-05: "Es soll nicht den Anschein
+erwecken, als würde es einem Lehrplan folgen. Eher eine Information zur
+Einordnung"); the page's lead says the exhibits follow no curriculum. Only the
+Kompetenzbereiche, with their names as zh.lehrplan.ch gives them (read
+2026-12-05): NT.4 "Energieumwandlungen analysieren und reflektieren" (the
+cradle, Galileo's pendulum, the Stirling engine), NT.5 "Mechanische und
+elektrische Phänomene untersuchen" (the cradle, the platform, the ship, the
+ring), NT.6 "Sinne und Signale erforschen" (the sky, Doppler, the chair) and
+Mathematik's MA.3 "Grössen, Funktionen, Daten und Zufall" (the Galton board).
+Never a single competence: the titles of its competences name no collision,
+rotation, induction or illusion, and a competence's code would read as a claim
+the page meets it. The Gymnasium's framework (EDK, 2024) and the Plan d'études
+romand are not named: the first names no topics fine enough to place an
+exhibit in, and the box stays one line.
+
 **The page of every exhibit**, `/exhibits` (`exhibits-page.tsx`; Marcel:
 "es soll doch weiterhin eine separate Seite mit allen Exponaten geben"):
 filtered by topic chips (`TOPICS` in `exhibits.ts`: an exhibit is about one or

@@ -6,7 +6,7 @@ import { Button, Chip, TextLink, usePageSeo } from "@eifi1/ui-kit";
 import { lessonEntry } from "@/features/course/lessons";
 import { PAGE_SHELL } from "@/shared/ui/page-shell";
 import { EXHIBITS, LEVELS, TOPICS_SHOWN, levelOf, type Exhibit, type ExhibitEntry, type Topic } from "./exhibits";
-import { CHECKS_HASH, TEACHING, TEACHING_PATH } from "./teaching";
+import { CHECKS_HASH, TEACHING, TEACHING_PATH, areaKey, type TeachingEntry } from "./teaching";
 
 /**
  * Every exhibit for a teacher (Marcel, 2026-12-05: "Tabelle + Pilot 10";
@@ -14,8 +14,10 @@ import { CHECKS_HASH, TEACHING, TEACHING_PATH } from "./teaching";
  * computation goes, the course's lessons it stands on and the way to its
  * checks and their sources, filtered by topic and level in the address, and
  * plain on paper. For the ten exhibits of the pilot (`teaching.ts`), a box "In
- * class" under it: the school levels it suits, about how long it takes, two
- * questions to follow on with and the misconception it shows up.
+ * class" under it: the school levels it suits, about how long it takes, the
+ * Lehrplan 21's areas it touches (to place it: the page says the exhibits
+ * follow no curriculum), two questions to follow on with and the
+ * misconception it shows up.
  *
  * All but the box is the site's own data; the box is a judgement Marcel
  * checks before it grows to every exhibit.
@@ -138,14 +140,15 @@ function TeachingRow({ entry }: { entry: ExhibitEntry }) {
           {t("experiments.teaching_page.sources")}
         </TextLink>
       </p>
-      {teaching && <InClass exhibit={entry.exhibit} levels={teaching.levels} minutes={teaching.minutes} />}
+      {teaching && <InClass exhibit={entry.exhibit} teaching={teaching} />}
     </article>
   );
 }
 
 /** The pilot's box: what a teacher needs beyond the page. */
-function InClass({ exhibit, levels, minutes }: { exhibit: Exhibit; levels: readonly string[]; minutes: number }) {
+function InClass({ exhibit, teaching }: { exhibit: Exhibit; teaching: TeachingEntry }) {
   const { t } = useTranslation();
+  const { levels, minutes, areas } = teaching;
   return (
     <section
       aria-label={t("experiments.teaching_page.in_class")}
@@ -158,6 +161,10 @@ function InClass({ exhibit, levels, minutes }: { exhibit: Exhibit; levels: reado
           {levels.map((lv) => t(`experiments.teaching_page.school.${lv}`)).join(" · ")} ·{" "}
           {t("experiments.teaching_page.minutes", { count: minutes })}
         </span>
+      </p>
+      <p className="text-muted">
+        {t("experiments.teaching_page.curriculum")}{" "}
+        {areas.map((area) => `${area} ${t(`experiments.teaching_page.lp21.${areaKey(area)}`)}`).join(" · ")}
       </p>
       <div>
         <p className="text-muted">{t("experiments.teaching_page.follow_up")}</p>
