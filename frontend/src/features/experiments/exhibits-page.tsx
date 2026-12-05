@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
+import { useLocale } from "@/shared/i18n/index";
 import { RotateCcw } from "lucide-react";
 import { Button, Chip, ProgressBar, usePageSeo } from "@eifi1/ui-kit";
 import { PAGE_SHELL } from "@/shared/ui/page-shell";
 import { ExhibitGrid } from "./exhibit-cards";
-import { EXHIBITS, EXHIBITS_PATH, LEVELS, TOPICS_SHOWN, levelOf, type Topic } from "./exhibits";
+import { EXHIBITS, EXHIBITS_PATH, LATEST_SERIES, LEVELS, TOPICS_SHOWN, isNew, levelOf, type Topic } from "./exhibits";
 import { RandomButton } from "./random-button";
 import { TopicHead } from "./topics-page";
 import { useTried } from "./tried";
@@ -23,7 +24,8 @@ import { dayIn, weekOf, weeklyExhibit } from "./weekly";
  * topic chosen stands at the head of the list with its picture and text, as on
  * the topics' page (`TopicHead`, Marcel, 2026-12-05). Beside the topics, how
  * deep the computation goes (`?level=odes`, `levelOf`) and, once one was
- * tried, the exhibits not tried yet (`?untried=1`; Marcel, 2026-12-05).
+ * tried, the exhibits not tried yet (`?untried=1`; Marcel, 2026-12-05). The
+ * sidebar's "Neu" is this list with the latest series alone (`?new=1`).
  */
 export function ExhibitsPage() {
   const { t } = useTranslation();
@@ -42,8 +44,10 @@ export function ExhibitsPage() {
   const topic = TOPICS_SHOWN.find((tp) => tp === asked) ?? null;
   const level = LEVELS.find((lv) => lv === params.get("level")) ?? null;
   const untried = params.get("untried") === "1" && tried.length > 0;
+  const fresh = params.get("new") === "1";
+  const locale = useLocale();
   // One filter changed, the others kept; the old "induction" written anew.
-  const update = (change: { topic?: Topic | null; level?: string | null; untried?: string | null }) => {
+  const update = (change: { topic?: Topic | null; level?: string | null; untried?: string | null; new?: null }) => {
     const next = new URLSearchParams(params);
     if (topic) next.set("topic", topic);
     for (const [key, value] of Object.entries(change)) {
@@ -57,9 +61,10 @@ export function ExhibitsPage() {
     (entry) =>
       (topic === null || entry.topics.includes(topic)) &&
       (level === null || levelOf(entry) === level) &&
-      (!untried || !tried.includes(entry.exhibit)),
+      (!untried || !tried.includes(entry.exhibit)) &&
+      (!fresh || isNew(entry)),
   );
-  const filters = `${topic ?? ""}|${level ?? ""}|${untried ? "untried" : ""}`;
+  const filters = `${topic ?? ""}|${level ?? ""}|${untried ? "untried" : ""}|${fresh ? "new" : ""}`;
   return (
     <div className={PAGE_SHELL}>
       <div className="flex flex-wrap items-end justify-between gap-3 pt-2">
@@ -126,6 +131,26 @@ export function ExhibitsPage() {
         )}
       </div>
       {/* Its own key beside the list's, which is the topic's name too. */}
+      {fresh && (
+        <section
+          aria-labelledby="new-head"
+          className="flex flex-wrap items-baseline justify-between gap-3 rounded-xl border border-subtle bg-surface p-4"
+        >
+          <h2 id="new-head" className="font-serif text-2xl font-semibold text-primary">
+            {t("experiments.overview.new.title", {
+              date: new Intl.DateTimeFormat(locale, {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                timeZone: "UTC",
+              }).format(new Date(`${LATEST_SERIES}T00:00:00Z`)),
+            })}
+          </h2>
+          <Button variant="ghost" size="sm" onClick={() => update({ new: null })}>
+            {t("experiments.overview.new.all")}
+          </Button>
+        </section>
+      )}
       {topic && <TopicHead key={`head-${topic}`} topic={topic} />}
       {/* A list of its own per filter: it starts short again, and keeps its
           own length for the way back. */}

@@ -13,7 +13,7 @@ import { Route, Routes } from "react-router";
 import en from "@/shared/i18n/locales/en.json";
 import { renderWithProviders } from "@/test/render";
 import { AppRoutes } from "@/app/routes";
-import { EXHIBITS } from "@/features/experiments/exhibits";
+import { EXHIBITS, isNew } from "@/features/experiments/exhibits";
 import { AboutPage } from "./about-page";
 import { ANYPLOT_PALETTE_URL, ANYPLOT_URL } from "./credits";
 import { ImprintPage, PrivacyPage } from "./legal-pages";
@@ -44,6 +44,18 @@ describe("the frame", () => {
     // The exhibits with their count, and an exhibit's page is theirs.
     expect(entry(S.nav.exhibits)).toHaveTextContent(String(EXHIBITS.length));
     expect(entry(S.nav.exhibits)).toHaveAttribute("aria-current");
+  });
+
+  it("marks the latest series as new, with its count, and not the list of every exhibit", () => {
+    renderWithProviders(<SiteLayout />, { initialEntries: ["/exhibits?new=1"] });
+    const side = screen.getByRole("complementary", { name: S.nav.label });
+    const fresh = within(side).getByRole("link", { name: new RegExp(`^${S.nav.new}`) });
+    expect(fresh).toHaveAttribute("href", "/exhibits?new=1");
+    expect(fresh).toHaveTextContent(String(EXHIBITS.filter(isNew).length));
+    expect(fresh).toHaveAttribute("aria-current");
+    expect(within(side).getByRole("link", { name: new RegExp(`^${S.nav.exhibits}`) })).not.toHaveAttribute(
+      "aria-current",
+    );
   });
 
   it("marks the topic the list is filtered by, under the topics, and not the list itself", () => {

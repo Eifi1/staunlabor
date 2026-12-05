@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { E, mockExperiments } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
-import { EXHIBITS, LEVELS, TOPICS_SHOWN, exhibitEntry, levelOf } from "./exhibits";
+import { EXHIBITS, LATEST_SERIES, LEVELS, TOPICS_SHOWN, exhibitEntry, isNew, levelOf } from "./exhibits";
 import { ExhibitsPage } from "./exhibits-page";
 import { QuestionsPage } from "./questions-page";
 import { useTried } from "./tried";
@@ -103,6 +103,28 @@ describe("the filters on the page of every exhibit", () => {
     fireEvent.click(screen.getByRole("button", { name: E.topics.chance }));
     expect(cards()).toHaveLength(0);
     expect(screen.getByText(E.overview.none)).toBeInTheDocument();
+  }, 60_000);
+});
+
+describe("the latest series", () => {
+  it("is the exhibits of the newest day any exhibit shipped on", () => {
+    expect(LATEST_SERIES).toBe(
+      EXHIBITS.map((entry) => entry.since)
+        .sort()
+        .at(-1),
+    );
+    expect(EXHIBITS.filter(isNew).length).toBeGreaterThan(0);
+  });
+
+  it("is the list with the latest series alone, its day at the head, and the way back to all", async () => {
+    mockExperiments();
+    const view = renderWithProviders(<ExhibitsPage />, { initialEntries: ["/exhibits?new=1"] });
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 20_000 });
+    const cards = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+    expect(cards()).toEqual(EXHIBITS.filter(isNew).map((entry) => E.exhibits[entry.exhibit].title));
+    expect(screen.getByRole("heading", { level: 2, name: /^New since / })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: E.overview.new.all }));
+    expect(cards()).toHaveLength(EXHIBITS.length);
   }, 60_000);
 });
 

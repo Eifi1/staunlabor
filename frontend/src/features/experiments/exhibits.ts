@@ -598,3 +598,15 @@ export function levelOf(entry: ExhibitEntry): Level {
   if (entry.lessons.some((lesson) => ADVANCED.includes(lesson))) return "advanced";
   return entry.lessons.length > 0 ? "odes" : "formulas";
 }
+
+/** The day the latest series shipped: the newest `since` of all (Marcel,
+ *  2026-12-05: "Neu" in the sidebar, from the data, nothing kept by hand). */
+export const LATEST_SERIES: string = EXHIBITS.reduce(
+  (latest, entry) => (entry.since > latest ? entry.since : latest),
+  "",
+);
+
+/** Whether the exhibit came with the latest series. */
+export function isNew(entry: ExhibitEntry): boolean {
+  return entry.since === LATEST_SERIES;
+}

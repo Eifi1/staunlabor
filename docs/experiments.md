@@ -146,12 +146,18 @@ Experiment of the week um"), and since the
 same day it is the "stage" Marcel chose of three drafts (a design canvas with
 an exhibition, a stage and a lab overview, each for a desktop and a phone):
 "Das zweite und passe es so an, dass das Experiment der Woche ganz zu sehen
-ist". The header stays at the top and holds the name, the ways in
-(**Exponate** `/exhibits`, **Themen** `/topics` since 2026-12-05,
-**Grundlagen** `/basics`, **Über** `/about`), the
-kit's `GlobalSearch` over the exhibits (Ctrl K), the language and the theme
-(`features/site/site-layout.tsx`); every page sits in a column of at most 1160 px
-(`page-shell.ts`). Top to bottom (`overview-page.tsx`):
+ist". The header stays at the top and holds the name, which leads to the
+start, the kit's `GlobalSearch` over the exhibits (Ctrl K), the language and
+the theme (`features/site/site-layout.tsx`). Since 2026-12-05 the ways in are a sidebar
+beside the page from 1024 px, the kit's `SideNav` (`docs/plan.md`, "The
+sidebar and the topics"): Start, **Exponate** `/exhibits` with its count,
+**Neu** (the list with the latest series alone, `?new=1`, `LATEST_SERIES`),
+**Themen** `/topics` with the thirteen topics under it, each filtering the
+list, **Fragen** `/questions`, **Grundlagen** `/basics` and **Über**
+`/about`, and a random exhibit at its foot; below 1024 px the same entries
+are a drawer behind the header's menu button, with the language and the
+theme on a phone (Marcel: "Oben Start und Menü"). Every page sits in a column
+of at most 1160 px (`page-shell.ts`). Top to bottom (`overview-page.tsx`):
 
 * **The headline** across the page, "Erst *spielen*, dann *rechnen*."
   (`experiments.overview.claim`, the two verbs in Fraunces italic), and one
