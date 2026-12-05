@@ -431,7 +431,12 @@ function DopplerPlay({
       actions={
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <RestartButton onClick={() => setTime(start)} />
+          <RestartButton
+            onClick={() => {
+              setTime(start);
+              setRunning(true);
+            }}
+          />
         </>
       }
     >

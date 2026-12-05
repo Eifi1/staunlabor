@@ -57,9 +57,10 @@ in place of itself, so "open in a new tab" works and the back button skips
 it. It never leads to the exhibit the visitor comes from (`?from=`), keeps to
 a topic asked (`?topic=`), and shows none twice before all have been shown,
 counting every exhibit page opened in the tab, by any way in. That list lives
-in the tab's memory only, nothing in the browser's storage. A bottom bar on a
-phone was ruled out: the first screen is measured to the pixel, and an
-exhibit page has two bars at the top already.
+in the tab's memory only, nothing in the browser's storage. A bar of its
+own was first ruled out (the first screen measured to the pixel, two bars at
+the top already); on a phone, the random and the next exhibit are now in the
+bar along its foot that took the place of the parts' bar (below).
 
 Under the title a bar names the parts, held under the site's header while
 the page scrolls and marking the part being read (Marcel, 2026-11-24): Try
@@ -69,6 +70,36 @@ variant="bar"` (0.66, built from this site's first one). Its entries are the
 parts' own headings; a jump to one adds no entry to the browser's history,
 and the mark is worked out in the browser alone, so nothing of it leaves
 the page.
+
+**On a phone** (below `md`, 768 px) the parts are a bar along the screen's
+foot instead (Marcel, 2026-12-04: "intuitiver wenn es eine bottom bar mit
+Icons gibt anstatt der Tabs", and the next and a random exhibit "immer
+sichtbar"): an icon over a short word for each part (Probieren, Ablauf,
+Rechnung, Trick, Prüfen), the one being read marked by a line on top, then
+after a line Zufall and Weiter, up to seven cells (`exhibit-bar.tsx`). It is
+drawn as the kit's AppShell draws its bottom bar, which an app without the
+AppShell cannot use on its own; from the large text size on the words are
+left to screen readers and the icons alone shown, since seven do not fit.
+The bar under the header is not shown there, so the top keeps only the
+site's header, and the random and the next exhibit at the page's foot give
+way to the bar's. The body keeps the bar's height clear under the footer,
+and the kit's toasts stand above it.
+
+**The drawing in sight on a phone** (Marcel, 2026-12-04: "Auf mobile sieht
+man die Abbildung nicht gleichzeitig mit der Bedienung der Slider"; vertical
+sliders, a sheet of controls and only tighter sliders were weighed, and he
+chose this): in "Try it" the first view stays under the header while the
+controls scroll beneath it, through every card of the part, at most 40 % of
+the screen's height (`app.css`, `stage.ts`). A sticky box cannot leave its
+parent, and on 57 pages the controls that change the exhibit stand in a card
+of their own after the drawing's; so on a phone the cards of "Try it" lay
+their frames flat and the part is one column. The rule takes the views' first
+drawing, or the first in their first figure; a page whose first view is a
+group of views, or that has no `SIDE` views, marks its group `view-group` (its
+first stays), and the race and the coil mark their one view `sticky-view` (the
+coil's column `flat` as well). Checked on every exhibit at 390
+and 360 px and at the largest text size: scrolled to each control after the
+drawing, the drawing is in sight above it.
 
 The prose reads at 75 characters a line at most (a paragraph across a wide
 screen ran to some 250); the figures, charts and equations keep the page's
@@ -1135,7 +1166,10 @@ halvings) and the step split there; the port does the same, switch for switch.
 (3·10⁻⁸ m in a run sampled every millisecond). It goes over the peg from
 `h ≥ 2.5·r`; between `r` and that, the string goes slack at `(r + 2h)/3`, which
 the engine's slack event meets to 10⁻¹²: let go from the horizontal on a metre,
-over the top with the peg at 61 cm, slack at 59.
+over the top with the peg at 61 cm, slack at 59. On the edge itself (the peg at
+60 cm, the loop check's build) the start height comes out a last bit short of
+`2.5·r`, so the page read "slack" while the bob went over; an edge now counts
+to 10⁻⁹ of it (Marcel, 2026-12-04).
 
 **The page.** The pendulum, the peg — dragged with a finger or set by a
 slider — the starting height dashed across both sides and, where it goes slack,
@@ -1147,9 +1181,9 @@ three cases as buttons in the trick. **No route**: the port's
 **Left out, and said:** the peg's thickness, a string that stretches, air.
 
 **Checked by** `tests/unit/test_experiments.py`: the same height, energy kept
-until the jerk, the threshold both sides, the slack height, the jerk's loss,
-and the string wound over the peg in flight (at 55 cm) or taken off it (at
-45 cm).
+until the jerk, the threshold both sides and on the edge, the slack height,
+the jerk's loss, and the string wound over the peg in flight (at 55 cm) or
+taken off it (at 45 cm).
 
 ## Maxwell's wheel (`experiments.maxwell`)
 

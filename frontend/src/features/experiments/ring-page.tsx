@@ -607,7 +607,7 @@ function RingPlay({
   });
 
   const views = (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <div className="view-group grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <figure className="space-y-1">
         <FlightView kind={here} z={shown.z} peak={shown.peak} />
         {!preview && (

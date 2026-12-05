@@ -763,6 +763,19 @@ describe("Galileo's pendulum", () => {
     expect(await screen.findByText(E.peg.play.outcome_slack)).toBeInTheDocument();
   });
 
+  it("on the loop's edge itself, says the bob goes over, as it does, with no slack height", async () => {
+    // The loop check's build: from the horizontal, the peg 60 cm down a metre,
+    // h = 2.5·r = 100 cm. It read "slack" beside a bob going over (Marcel, 2026-12-04).
+    renderWithProviders(<PegPage />);
+    await screen.findByRole("img", { name: E.peg.view });
+    showAnswer();
+    setSlider(E.peg.change.start, "90");
+    setSlider(E.peg.change.peg, "60");
+    expect(await screen.findByText(E.peg.play.outcome_over_the_top)).toBeInTheDocument();
+    expect(screen.queryByText(E.peg.play.outcome_slack)).not.toBeInTheDocument();
+    expect(screen.queryByText(E.peg.figures.slack)).not.toBeInTheDocument();
+  });
+
   it("shows the answer by itself once the bob has swung back past the peg", async () => {
     // The swing on a fake clock, its frames and their time only: on real time
     // it took some 5 s, past findBy's 10 s under the pre-push check's load.

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { BookOpen, ClipboardCheck, SlidersHorizontal } from "lucide-react";
-import { Button, Card, CardHeader, CardTitle, Chip, PAGE_CONTENTS_BAR_TARGET, TextLink } from "@eifi1/ui-kit";
+import { Button, Card, CardHeader, CardTitle, Chip, TextLink } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { splitPowerOfTen, superscriptNumber } from "@eifi1/ui-kit";
 import { formatSig } from "@/shared/lib/format";
@@ -9,6 +9,7 @@ import { askCheckSetting } from "./check-setting";
 import { checkCases, type CheckCase } from "./checks";
 import type { Exhibit } from "./exhibits";
 import { Equation } from "@eifi1/ui-kit/math";
+import { PART_TARGET } from "./exhibit-bar";
 
 /** The section's anchor, which the check status under the title links to. */
 export const CHECKS_ANCHOR = "check-it";
@@ -167,7 +168,7 @@ export function CheckSection({ exhibit }: { exhibit: Exhibit }) {
       <CardHeader>
         <div className="flex items-center gap-2">
           <ClipboardCheck className="size-5 shrink-0 text-brand" aria-hidden />
-          <CardTitle as="h2" id={CHECKS_ANCHOR} className={PAGE_CONTENTS_BAR_TARGET}>
+          <CardTitle as="h2" id={CHECKS_ANCHOR} className={PART_TARGET}>
             {t("experiments.checks.title")}
           </CardTitle>
         </div>

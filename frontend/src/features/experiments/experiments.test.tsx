@@ -367,6 +367,54 @@ describe("the bar of an exhibit's parts", () => {
   });
 });
 
+describe("the bar along a phone's foot", () => {
+  const cellsOf = async () => {
+    const bar = await screen.findByRole("navigation", { name: E.frame.bar.label });
+    return within(bar)
+      .getAllByRole("link")
+      .map((link) => [link.textContent, link.getAttribute("href")]);
+  };
+
+  it("holds the parts in their short words, then a random exhibit and the next, always in reach", async () => {
+    renderWithProviders(<CradlePage />);
+    const at = EXHIBITS.findIndex((entry) => entry.exhibit === "cradle");
+    expect(await cellsOf()).toEqual([
+      [E.frame.bar.try_it, "#try-it"],
+      [E.frame.bar.what_happens, "#what-happens"],
+      [E.frame.bar.computed, "#computed"],
+      [E.frame.bar.sweet_spot, "#sweet-spot"],
+      [E.frame.bar.checks, "#check-it"],
+      [E.frame.bar.random, "/random?from=cradle"],
+      [E.frame.bar.next, EXHIBITS[(at + 1) % EXHIBITS.length].path],
+    ]);
+    // Outside the page's column, at the body: the page's fade moves the column,
+    // and a fixed bar inside it would ride along.
+    const bar = screen.getByRole("navigation", { name: E.frame.bar.label });
+    expect(bar.parentElement).toBe(document.body);
+  });
+
+  it("leaves out How it is computed for the chair, as the bar under the header does", async () => {
+    renderWithProviders(<ChairPage />);
+    const names = (await cellsOf()).map(([name]) => name);
+    expect(names).not.toContain(E.frame.bar.computed);
+    expect(names).toContain(E.frame.bar.sweet_spot);
+  });
+
+  it("marks the part jumped to and moves there without a history entry", async () => {
+    renderWithProviders(<CradlePage />);
+    const bar = await screen.findByRole("navigation", { name: E.frame.bar.label });
+    const length = window.history.length;
+    const heading = screen.getByRole("heading", { level: 2, name: E.frame.sweet_spot });
+    heading.scrollIntoView = vi.fn();
+    const trick = within(bar).getByRole("link", { name: E.frame.bar.sweet_spot });
+    fireEvent.click(trick);
+    expect(heading.scrollIntoView).toHaveBeenCalled();
+    expect(heading).toHaveFocus();
+    expect(trick).toHaveAttribute("aria-current", "location");
+    expect(window.history.length).toBe(length);
+  });
+});
+
 describe("a preview", () => {
   it("is the exhibit's own drawing, held still where motion cannot be asked about", async () => {
     renderWithProviders(<ExhibitPreview exhibit="cannon" />);

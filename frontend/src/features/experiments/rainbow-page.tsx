@@ -331,7 +331,7 @@ function RainbowPlay({
         </div>
         <div className={SIDE.views}>
           {/* The bead is 4:3 and the wall square: 4:3 of the width keeps them one height. */}
-          <div className="mx-auto grid w-full max-w-[calc(140dvh_+_1rem)] grid-cols-1 gap-4 md:grid-cols-[minmax(0,4fr)_minmax(0,3fr)]">
+          <div className="view-group mx-auto grid w-full max-w-[calc(140dvh_+_1rem)] grid-cols-1 gap-4 md:grid-cols-[minmax(0,4fr)_minmax(0,3fr)]">
             <figure className="space-y-1">
               {view}
               <figcaption className="text-center text-caption text-muted">

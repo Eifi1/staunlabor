@@ -311,12 +311,13 @@ function CannonPlay({
               setReached(false);
               setStruck(false);
               setFrame({ balls: stack.balls, y: start(stack) });
+              setRunning(true);
             }}
           />
         </>
       }
     >
-      <div className={`grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] ${STAGE.withSide}`}>
+      <div className={`view-group grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] ${STAGE.withSide}`}>
         <CannonView
           balls={frame.balls}
           y={frame.y}

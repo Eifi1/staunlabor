@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState, type PointerEvent } from "react";
+import { startTransition, useId, useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingState, Switch, holdTouch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
@@ -345,6 +345,17 @@ function PolarizerPlay({
   const { t } = useTranslation();
   const locale = useLocale();
   const [middleIn, setMiddleIn] = useState(false);
+  // The middle filter's angle is the play's own, so a hand turning it redraws
+  // the play alone; the page, whose trick names it, hears of it as a
+  // transition, put off while the hand moves. As the page's own state, every
+  // move redrew the whole page, both charts and every equation: some 200 ms a
+  // move against 57 for the back filter (Marcel, 2026-12-04: "hakelt es
+  // spürbar beim Ziehen mit der Maus").
+  const [middleHere, setMiddleHere] = useState(middleDeg);
+  const setMiddle = (deg: number) => {
+    setMiddleHere(deg);
+    startTransition(() => onMiddleDeg?.(deg));
+  };
   const [lastDeg, setLastDeg] = useState(90);
   const [real, setReal] = useState(false);
   // A check case's "Set it up" for the stack: the middle filter in or out and
@@ -352,7 +363,7 @@ function PolarizerPlay({
   useCheckSetting("polarizer", (setting) => {
     if (preview || !("middle" in setting)) return false;
     setMiddleIn(setting.middle === "in");
-    onMiddleDeg?.(settingNumber(setting, "middle_deg", middleDeg));
+    setMiddle(settingNumber(setting, "middle_deg", middleHere));
     setLastDeg(settingNumber(setting, "last_deg", lastDeg));
     setReal(setting.sheet === "polaroid");
     if (setting.sheet === "polaroid") onSheet?.();
@@ -362,12 +373,12 @@ function PolarizerPlay({
   // Only a preview runs a clock, for its auto mode; on the page the reader turns the filters.
   useFrameLoop(preview && !paused, (dt) => setTime((s) => s + dt));
   const shownIn = preview || middleIn;
-  const shownMiddle = preview ? halfTurn((180 * time) / PREVIEW_HALF_TURN_S) : middleDeg;
+  const shownMiddle = preview ? halfTurn((180 * time) / PREVIEW_HALF_TURN_S) : middleHere;
   const used = real && !preview ? sheet : IDEAL;
   const angles = shownIn ? [0, shownMiddle, lastDeg] : [0, lastDeg];
   const light = through(angles, used);
   const stages: [number, number, number] = shownIn ? [light[0], light[1], light[2]] : [light[0], light[0], light[1]];
-  const turn = (station: Station, deg: number) => (station === "middle" ? onMiddleDeg?.(deg) : setLastDeg(deg));
+  const turn = (station: Station, deg: number) => (station === "middle" ? setMiddle(deg) : setLastDeg(deg));
   const view = (
     <StackView
       middleIn={shownIn}
@@ -399,13 +410,13 @@ function PolarizerPlay({
             <SliderField
               label={t("experiments.polarizer.play.middle_deg")}
               unit="°"
-              value={middleDeg}
+              value={middleHere}
               min={0}
               max={180}
               step={1}
               digits={0}
               hint={t("experiments.polarizer.play.middle_deg_hint")}
-              onChange={(v) => onMiddleDeg?.(v)}
+              onChange={setMiddle}
             />
           )}
           <SliderField

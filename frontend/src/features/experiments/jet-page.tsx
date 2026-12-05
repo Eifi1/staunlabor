@@ -449,7 +449,7 @@ function JetPlay({
           />
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-3xl`}>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="view-group grid grid-cols-1 gap-4 md:grid-cols-2">
             <figure className="space-y-1">
               {scene}
               <figcaption className="text-center text-caption text-muted">

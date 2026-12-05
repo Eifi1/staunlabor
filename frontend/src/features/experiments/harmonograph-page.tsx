@@ -244,7 +244,13 @@ function HarmonographPlay({ h, preview = false, paused = false }: { h: Harmonogr
             <FastForward className="size-4" aria-hidden />
             {t("experiments.harmonograph.play.finish")}
           </Button>
-          <RestartButton onClick={restart} labels={{ restart: t("experiments.harmonograph.play.restart") }} />
+          <RestartButton
+            onClick={() => {
+              restart();
+              setRunning(true);
+            }}
+            labels={{ restart: t("experiments.harmonograph.play.restart") }}
+          />
           <Button variant="secondary" size="sm" onClick={save}>
             <Download className="size-4" aria-hidden />
             {t("experiments.harmonograph.play.save")}
@@ -252,7 +258,7 @@ function HarmonographPlay({ h, preview = false, paused = false }: { h: Harmonogr
         </>
       }
     >
-      <div className={`grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] ${STAGE.withSide}`}>
+      <div className={`view-group grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] ${STAGE.withSide}`}>
         <figure className="space-y-1">
           {picture}
           <figcaption className="text-center text-caption text-muted">

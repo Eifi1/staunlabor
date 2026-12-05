@@ -509,7 +509,7 @@ function StirlingPlay({
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-3xl`}>
           <figure className="space-y-1">
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="view-group grid grid-cols-1 gap-2 sm:grid-cols-2">
               {view}
               <LoopView engine={engine} angle={shown.angle_rad} speed={shown.speed_rad_s} />
             </div>

@@ -10,14 +10,13 @@
 
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight, Cpu, FlaskConical, Lightbulb } from "lucide-react";
+import { ArrowLeft, ArrowRight, ClipboardCheck, Cpu, Eye, FlaskConical, Hand, Lightbulb } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import {
   Button,
   Card,
   CardHeader,
   CardTitle,
-  PAGE_CONTENTS_BAR_TARGET,
   PageContents,
   PageHeader,
   SectionLabel,
@@ -28,8 +27,9 @@ import {
 import { PAGE_SHELL } from "@/shared/ui/page-shell";
 import { lessonEntry } from "@/features/course/lessons";
 import { EXHIBITS, EXHIBITS_PATH, exhibitEntry, type Exhibit } from "./exhibits";
+import { ExhibitBar, PART_TARGET, type BarPart } from "./exhibit-bar";
 import { RandomButton } from "./random-button";
-import { markSeen } from "./random-exhibit";
+import { markSeen, randomHref } from "./random-exhibit";
 import { useTried } from "./tried";
 import { CHECKS_ANCHOR, CheckSection } from "./check-section";
 import { checkCases } from "./checks";
@@ -84,22 +84,33 @@ export function ExhibitFrame({
   const next = nextExhibit(exhibit);
   // The random button's "not twice": any way in counts as seen, not only its own.
   useEffect(() => markSeen(exhibit), [exhibit]);
-  // The bar names the parts this page has: the chair, which does not move,
-  // has no "How it is computed", and an exhibit without cases no checks.
-  const parts: PageContentsItem[] = [
-    { id: PARTS.tryIt, label: t("experiments.frame.try_it") },
-    { id: PARTS.whatHappens, label: t("experiments.frame.what_happens") },
-    ...(computed ? [{ id: PARTS.computed, label: t("experiments.frame.computed") }] : []),
-    { id: PARTS.sweetSpot, label: t("experiments.frame.sweet_spot") },
-    ...(checkCases(exhibit).length > 0 ? [{ id: CHECKS_ANCHOR, label: t("experiments.checks.title") }] : []),
+  // The bars name the parts this page has: the chair, which does not move,
+  // has no "How it is computed", and an exhibit without cases no checks. The
+  // phone's bar has an icon and a short word for each.
+  const barParts: BarPart[] = [
+    { id: PARTS.tryIt, label: t("experiments.frame.bar.try_it"), icon: Hand },
+    { id: PARTS.whatHappens, label: t("experiments.frame.bar.what_happens"), icon: Eye },
+    ...(computed ? [{ id: PARTS.computed, label: t("experiments.frame.bar.computed"), icon: Cpu }] : []),
+    { id: PARTS.sweetSpot, label: t("experiments.frame.bar.sweet_spot"), icon: Lightbulb },
+    ...(checkCases(exhibit).length > 0
+      ? [{ id: CHECKS_ANCHOR, label: t("experiments.frame.bar.checks"), icon: ClipboardCheck }]
+      : []),
   ];
+  const names: Record<string, string> = {
+    [PARTS.tryIt]: t("experiments.frame.try_it"),
+    [PARTS.whatHappens]: t("experiments.frame.what_happens"),
+    [PARTS.computed]: t("experiments.frame.computed"),
+    [PARTS.sweetSpot]: t("experiments.frame.sweet_spot"),
+    [CHECKS_ANCHOR]: t("experiments.checks.title"),
+  };
+  const parts: PageContentsItem[] = barParts.map(({ id }) => ({ id, label: names[id] }));
   // Keyed by the ids' text: `parts` is built anew on every render, and a new
   // array each time would set the spy up again each time.
   const key = parts.map((part) => part.id).join(" ");
   const ids = useMemo(() => key.split(" "), [key]);
-  // The reading line a fifth down the window: below the two bars on a phone
-  // (some 100 px of some 640), so a part counts as read once its heading has
-  // gone under them.
+  // The reading line a fifth down the window: below the header and the bar of
+  // parts (some 100 px of some 640 on a small tablet; the header alone on a
+  // phone), so a part counts as read once its heading has gone under them.
   const active = useScrollSpy(ids, { line: 0.2 });
   return (
     <div className={PAGE_SHELL}>
@@ -122,13 +133,21 @@ export function ExhibitFrame({
           reader can jump to the trick or the checks of any exhibit and sees
           where in the page they are. The kit's (0.66), built from this site's
           first one; a jump adds no history entry, and the mark is worked out
-          in the browser alone. Out to the column's edges, as the header. */}
+          in the browser alone. Out to the column's edges, as the header. On a
+          phone the parts are the bar along its foot instead (`ExhibitBar`,
+          Marcel, 2026-12-04), with the way on beside them. */}
       <PageContents
         variant="bar"
         items={parts}
         activeId={active}
         labels={{ title: t("experiments.frame.parts") }}
-        className="top-14 -mx-3 px-3 md:-mx-6 md:px-6"
+        className="top-14 -mx-3 px-3 max-md:hidden md:-mx-6 md:px-6"
+      />
+      <ExhibitBar
+        parts={barParts}
+        active={active}
+        randomHref={randomHref(exhibit)}
+        nextHref={next.exhibit !== exhibit ? next.path : undefined}
       />
 
       <Card padding="md" density="compact" className="border-l-4 border-l-brand">
@@ -148,12 +167,12 @@ export function ExhibitFrame({
           overview ticks it from then on (`tried.ts`). Captured, so a control
           that stops its event still counts. */}
       <section
-        className="space-y-4"
+        className="try-it space-y-4"
         aria-labelledby={PARTS.tryIt}
         onPointerDownCapture={tried}
         onKeyDownCapture={tried}
       >
-        <SectionLabel as="h2" id={PARTS.tryIt} className={PAGE_CONTENTS_BAR_TARGET}>
+        <SectionLabel as="h2" id={PARTS.tryIt} className={PART_TARGET}>
           {t("experiments.frame.try_it")}
         </SectionLabel>
         {children}
@@ -161,7 +180,7 @@ export function ExhibitFrame({
 
       <Card padding="md" density="compact" className="space-y-3">
         <CardHeader>
-          <CardTitle as="h2" id={PARTS.whatHappens} className={PAGE_CONTENTS_BAR_TARGET}>
+          <CardTitle as="h2" id={PARTS.whatHappens} className={PART_TARGET}>
             {t("experiments.frame.what_happens")}
           </CardTitle>
         </CardHeader>
@@ -173,7 +192,7 @@ export function ExhibitFrame({
           <CardHeader>
             <div className="flex items-center gap-2">
               <Cpu className="size-5 shrink-0 text-brand" aria-hidden />
-              <CardTitle as="h2" id={PARTS.computed} className={PAGE_CONTENTS_BAR_TARGET}>
+              <CardTitle as="h2" id={PARTS.computed} className={PART_TARGET}>
                 {t("experiments.frame.computed")}
               </CardTitle>
             </div>
@@ -199,7 +218,7 @@ export function ExhibitFrame({
         <CardHeader>
           <div className="flex items-center gap-2">
             <Lightbulb className="size-5 shrink-0 text-success" aria-hidden />
-            <CardTitle as="h2" id={PARTS.sweetSpot} className={PAGE_CONTENTS_BAR_TARGET}>
+            <CardTitle as="h2" id={PARTS.sweetSpot} className={PART_TARGET}>
               {t("experiments.frame.sweet_spot")}
             </CardTitle>
           </div>
@@ -209,13 +228,14 @@ export function ExhibitFrame({
 
       <CheckSection exhibit={exhibit} />
 
-      {/* Where to go on: back to the list, on to the next exhibit, or to any. */}
+      {/* Where to go on: back to the list, on to the next exhibit, or to any;
+          on a phone the last two are in the bar along its foot. */}
       <nav aria-label={t("experiments.frame.onward")} className="flex flex-wrap items-center justify-between gap-3">
         <TextLink href={EXHIBITS_PATH} className="inline-flex items-center gap-1 text-sm">
           <ArrowLeft className="size-4" aria-hidden />
           {t("experiments.overview.all")}
         </TextLink>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 max-md:hidden">
           <RandomButton from={exhibit} />
           {next.exhibit !== exhibit && (
             <Button variant="secondary" size="sm" href={next.path}>

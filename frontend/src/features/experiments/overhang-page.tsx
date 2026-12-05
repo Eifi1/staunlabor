@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, holdTouch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -170,7 +170,10 @@ function StackView({
           stroke="currentColor"
           strokeWidth={1}
           vectorEffect="non-scaling-stroke"
-          style={{ cursor: onMove ? "ew-resize" : undefined, touchAction: "none" }}
+          // The kit's `holdTouch`: Chrome ignores `touch-action` inside a
+          // drawing, so a finger on a block scrolled the page instead.
+          ref={onMove ? holdTouch : undefined}
+          style={{ cursor: onMove ? "ew-resize" : undefined }}
           onPointerDown={down(i)}
           onPointerMove={move}
           onPointerUp={up}

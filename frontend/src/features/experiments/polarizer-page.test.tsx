@@ -34,6 +34,10 @@ describe("the third polarising filter", () => {
     expect(await screen.findByText(through("12.5"))).toBeInTheDocument();
     setSlider(E.polarizer.play.middle_deg, "30");
     expect(await screen.findByText(through("9.4"))).toBeInTheDocument();
+    // The trick below names the angle too: told of it as a transition, it follows.
+    expect(
+      await screen.findByText(E.polarizer.sweet.chart_hint.replace("{{deg}}", "30").replace("{{share}}", "9.4")),
+    ).toBeInTheDocument();
     setSlider(E.polarizer.play.middle_deg, "45");
     fireEvent.click(screen.getByRole("switch", { name: E.polarizer.play.real }));
     expect(await screen.findByText(through("5.0"))).toBeInTheDocument();

@@ -177,6 +177,13 @@ describe("the overhang", () => {
     fireEvent.click(screen.getByRole("button", { name: E.overhang.play.flush }));
     expect(screen.queryByText(E.overhang.play.tips_one)).not.toBeInTheDocument();
   });
+
+  it("lets a finger take a block without scrolling the page", async () => {
+    // Chrome ignores touch-action inside a drawing: the block's own listener holds the touch.
+    renderWithProviders(<OverhangPage />);
+    const top = await screen.findByRole("slider", { name: E.overhang.play.block.replace("{{n}}", "1") });
+    expect(fireEvent.touchStart(top.querySelector("rect")!)).toBe(false);
+  });
 });
 
 describe("the Cartesian diver", () => {

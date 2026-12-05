@@ -363,7 +363,7 @@ function GlassPlay({
   }, [glass, fill, preview]);
 
   const views = (
-    <div className="mx-auto grid w-full max-w-[18rem] grid-cols-1 gap-4 sm:max-w-none sm:grid-cols-2">
+    <div className="view-group mx-auto grid w-full max-w-[18rem] grid-cols-1 gap-4 sm:max-w-none sm:grid-cols-2">
       <SideView glass={glass} fill={level} onPour={preview ? undefined : pour} />
       <TopView fill={level} rubbing={rubbing} running={running} preview={preview} />
     </div>

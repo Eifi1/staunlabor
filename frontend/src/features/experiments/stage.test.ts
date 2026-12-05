@@ -78,3 +78,21 @@ describe("the height a drawing may take", () => {
     expect(STAGE.wide).toBe("max-h-[60dvh]");
   });
 });
+
+describe("the first view held in sight on a phone", () => {
+  // The rule is CSS (`app.css`), its hooks class names the layout sets: a name
+  // spelt differently on one side would leave every exhibit without it, and
+  // nothing in a test that has no layout would notice.
+  it("names in app.css the classes that the cards, the grid, the views and the part carry", () => {
+    const css = readFileSync(join(SRC, "app.css"), "utf8");
+    for (const name of ["try-it", "widget-card", "side-grid", "side-views", "view-group", "sticky-view", "flat"]) {
+      expect(css).toContain(`.${name}`);
+    }
+    expect(SIDE.grid.split(" ")).toContain("side-grid");
+    expect(SIDE.views.split(" ")).toContain("side-views");
+    const set = sources(SRC).map(({ source }) => source);
+    for (const name of ["try-it", "widget-card", "view-group", "sticky-view", "flat"]) {
+      expect(set.some((source) => new RegExp(`className=[{"\`]*[^"\`]*\\b${name}\\b`).test(source))).toBe(true);
+    }
+  });
+});

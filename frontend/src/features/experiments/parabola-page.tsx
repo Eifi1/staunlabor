@@ -218,7 +218,7 @@ function ParabolaPlay({
           <SpeedToggle speeds={SPEEDS} value={speed} onChange={setSpeed} />
         </div>
         <div className={SIDE.views}>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="view-group grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <figure className="space-y-1">
               {side}
               <figcaption className="text-center text-caption text-muted">

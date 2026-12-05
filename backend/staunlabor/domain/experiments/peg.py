@@ -318,13 +318,22 @@ def start_height_m(p: PegPendulum) -> float:
     return p.length_m * (1 - math.cos(math.radians(p.start_deg)))
 
 
+#: How near an edge counts as on it, a share of the edge: the start height is
+#: worked out from an angle, so a build exactly on an edge can come out a last
+#: bit short of it. The loop check's own build (a metre, let go from the
+#: horizontal, the peg 60 cm down: h = 2.5·r = 1 m) gave h = 0.9999999999999999
+#: m and read "slack" beside the time loop going over (Marcel, 2026-12-04).
+EDGE = 1e-9
+
+
 def outcome(p: PegPendulum) -> str:
     """What the energy allows round the peg: ``"same_height"`` while ``h ≤ r``,
-    ``"over_the_top"`` from ``h ≥ 2.5·r``, ``"slack"`` between."""
+    ``"over_the_top"`` from ``h ≥ 2.5·r``, ``"slack"`` between; an edge, to
+    ``EDGE``, belongs to the side the ``≤`` and ``≥`` give it."""
     h, r = start_height_m(p), p.small_radius_m
-    if h <= r:
+    if h <= r * (1 + EDGE):
         return "same_height"
-    return "over_the_top" if h >= 2.5 * r else "slack"
+    return "over_the_top" if h >= 2.5 * r * (1 - EDGE) else "slack"
 
 
 def slack_height_m(p: PegPendulum) -> float | None:
