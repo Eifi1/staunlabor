@@ -39,13 +39,16 @@ export function WidgetCard({
 }) {
   return (
     <Card padding="md" density="compact" className="widget-card space-y-4" id={id}>
-      <CardHeader>
+      {/* `widget-head` and `widget-actions`: on a phone "Try it" lays the
+          header flat and keeps the buttons under the drawing (`app.css`,
+          `features/experiments/phone-stage.ts`). */}
+      <CardHeader className="widget-head">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <CardTitle as="h3">{title}</CardTitle>
             {hint && <CardDescription>{hint}</CardDescription>}
           </div>
-          {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+          {actions && <div className="widget-actions flex flex-wrap gap-2">{actions}</div>}
         </div>
       </CardHeader>
       {children}

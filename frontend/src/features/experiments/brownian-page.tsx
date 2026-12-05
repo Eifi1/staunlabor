@@ -347,12 +347,7 @@ function BrownianPlay({
       actions={
         <>
           {!done && <RunPauseButton running={on} onRunningChange={setRunning} />}
-          <RestartButton
-            onClick={() => {
-              restart();
-              setRunning(true);
-            }}
-          />
+          <RestartButton onClick={restart} onRunningChange={setRunning} />
           {!done && (
             <Button variant="secondary" size="sm" onClick={toEnd}>
               <SkipForward className="size-4" aria-hidden />

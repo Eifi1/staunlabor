@@ -245,10 +245,8 @@ function HarmonographPlay({ h, preview = false, paused = false }: { h: Harmonogr
             {t("experiments.harmonograph.play.finish")}
           </Button>
           <RestartButton
-            onClick={() => {
-              restart();
-              setRunning(true);
-            }}
+            onRunningChange={setRunning}
+            onClick={restart}
             labels={{ restart: t("experiments.harmonograph.play.restart") }}
           />
           <Button variant="secondary" size="sm" onClick={save}>

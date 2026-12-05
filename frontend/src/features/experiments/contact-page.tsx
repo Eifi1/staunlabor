@@ -298,7 +298,7 @@ function ContactTouch({ table, onTable }: { table: ContactTable; onTable: (next:
   const name = t(`experiments.contact.in_text.${block}`);
   return (
     <WidgetCard title={t("experiments.contact.touch.title")} hint={t("experiments.contact.touch.hint")}>
-      <div className={`${SIDE.grid} ${SIDE.cap.xl}`}>
+      <div className={`${SIDE.grid} ${SIDE.own} ${SIDE.cap.xl}`}>
         <div className={`${SIDE.top} space-y-4`}>
           <ToggleGroup
             label={t("experiments.contact.touch.block")}
@@ -544,7 +544,7 @@ function ContactIce({
         </>
       }
     >
-      <div className={`${SIDE.grid} ${SIDE.cap.xl}`}>
+      <div className={`${SIDE.grid} ${SIDE.own} ${SIDE.cap.xl}`}>
         <div className={`${SIDE.top} space-y-4`}>
           {([0, 1] as const).map((i) => (
             <ToggleGroup

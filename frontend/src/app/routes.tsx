@@ -6,7 +6,9 @@ import { accountRouteElements, RequireSession } from "@eifi1/ui-kit/accounts";
 import { AccountFrame } from "@/features/account/account-frame";
 import { SiteLayout } from "@/features/site/site-layout";
 import { EXHIBIT_MODULES } from "@/features/experiments/exhibit-modules";
-import { EXHIBITS, EXHIBITS_PATH } from "@/features/experiments/exhibits";
+import { EXHIBITS, EXHIBITS_PATH, QUESTIONS_PATH } from "@/features/experiments/exhibits";
+import { TOPICS_PATH } from "@/features/experiments/topics";
+import { TEACHING_PATH } from "@/features/experiments/teaching";
 import { RANDOM_PATH } from "@/features/experiments/random-exhibit";
 import { ExperimentsOverviewPage } from "@/features/experiments/overview-page";
 import { LESSONS } from "@/features/course/lessons";
@@ -40,6 +42,9 @@ const COURSE_PAGES: Record<Lesson, LazyPage> = {
  *  the site's own pages. The front page is the overview, in the first wave. */
 const OPEN_PAGES: readonly { path: string; Page: LazyPage }[] = [
   { path: EXHIBITS_PATH, Page: lazyNamed(() => import("@/features/experiments/exhibits-page"), "ExhibitsPage") },
+  { path: TOPICS_PATH, Page: lazyNamed(() => import("@/features/experiments/topics-page"), "TopicsPage") },
+  { path: QUESTIONS_PATH, Page: lazyNamed(() => import("@/features/experiments/questions-page"), "QuestionsPage") },
+  { path: TEACHING_PATH, Page: lazyNamed(() => import("@/features/experiments/teaching-page"), "TeachingPage") },
   { path: RANDOM_PATH, Page: lazyNamed(() => import("@/features/experiments/random-page"), "RandomPage") },
   ...EXHIBITS.map(({ exhibit, path }) => ({ path, Page: EXHIBIT_MODULES[exhibit].Page })),
   ...LESSONS.map(({ lesson, path }) => ({ path, Page: COURSE_PAGES[lesson] })),

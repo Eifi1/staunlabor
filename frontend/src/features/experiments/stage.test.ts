@@ -85,13 +85,36 @@ describe("the first view held in sight on a phone", () => {
   // nothing in a test that has no layout would notice.
   it("names in app.css the classes that the cards, the grid, the views and the part carry", () => {
     const css = readFileSync(join(SRC, "app.css"), "utf8");
-    for (const name of ["try-it", "widget-card", "side-grid", "side-views", "view-group", "sticky-view", "flat"]) {
+    for (const name of [
+      "try-it",
+      "widget-card",
+      "widget-head",
+      "side-grid",
+      "side-views",
+      "view-group",
+      "sticky-view",
+      "flat",
+      "own-view",
+    ]) {
       expect(css).toContain(`.${name}`);
     }
     expect(SIDE.grid.split(" ")).toContain("side-grid");
     expect(SIDE.views.split(" ")).toContain("side-views");
+    expect(SIDE.own).toBe("own-view");
+    expect(SIDE.top.split(" ")).toContain("side-top");
+    // The row of buttons kept under the view: marked by phone-stage.ts, held by app.css.
+    expect(css).toContain("[data-stage-row]");
+    expect(readFileSync(join(SRC, "features/experiments/phone-stage.ts"), "utf8")).toContain('"data-stage-row"');
     const set = sources(SRC).map(({ source }) => source);
-    for (const name of ["try-it", "widget-card", "view-group", "sticky-view", "flat"]) {
+    for (const name of [
+      "try-it",
+      "widget-card",
+      "widget-head",
+      "widget-actions",
+      "view-group",
+      "sticky-view",
+      "flat",
+    ]) {
       expect(set.some((source) => new RegExp(`className=[{"\`]*[^"\`]*\\b${name}\\b`).test(source))).toBe(true);
     }
   });

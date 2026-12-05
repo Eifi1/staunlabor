@@ -23,6 +23,7 @@ import {
   type ExhibitEntry,
 } from "./exhibits";
 import { RandomButton } from "./random-button";
+import { TOPICS_PATH } from "./topics";
 
 /** A week, by its Monday (`YYYY-MM-DD`), as the reader's language writes the
  *  days from Monday to Sunday ("23.–29. Nov.", "Nov 23 – 29"). Formatted in
@@ -232,7 +233,13 @@ function Figures() {
       <div className={`${CONTAINER} py-6 md:py-8`}>
         <StatTileGrid minTileWidth="9rem" lang={locale}>
           <StatTile label={t("experiments.overview.facts.exhibits")} value={EXHIBITS.length} locale={locale} />
-          <StatTile label={t("experiments.overview.facts.topics")} value={TOPICS_SHOWN.length} locale={locale} />
+          {/* The one figure with a page of its own behind it (2026-12-05). */}
+          <StatTile
+            label={t("experiments.overview.facts.topics")}
+            value={TOPICS_SHOWN.length}
+            locale={locale}
+            href={TOPICS_PATH}
+          />
           <StatTile label={t("experiments.overview.facts.equations")} value={EQUATION_COUNT} locale={locale} />
           <StatTile
             label={t("experiments.overview.facts.checked")}

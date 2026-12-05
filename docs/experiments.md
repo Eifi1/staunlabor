@@ -101,6 +101,33 @@ coil's column `flat` as well). Checked on every exhibit at 390
 and 360 px and at the largest text size: scrolled to each control after the
 drawing, the drawing is in sight above it.
 
+**Smaller as one scrolls on, and cards with a view of their own** (Marcel,
+2026-12-05: "bei scrollen sollte das Hauptbild sich verkleinern … 30 oder 40%
+kleiner"; and of /contact: "Beide grossen Bilder scrollen und das grössere
+schaut unter dem kleineren hervor … die Auswahlen über dem Bild und damit nicht
+mehr erreichbar … zwei voneinander getrennte Bereiche"): once stuck, the view
+shrinks from its top as the reader scrolls on, by 35 % at most and as fast as
+the controls rise under it, so the first of them stays just below it; it grows
+back on the way up (`phone-stage.ts`). A transform, not the box's height:
+nothing under it moves, and a drag still lands under the finger, since the
+kit's `svgPoint` reads the transform with the drawing. 35 % keeps the drawing
+readable as a drawing; its smallest labels, mostly 9 to 12 px whole, are 6 to
+8 px then (measured on every exhibit; 40 % smaller is hardly different, shrunk
+*to* 40 % they were 4 px). A part whose cards each bring a view of their own
+(/contact and /sky, `SIDE.own`) keeps every card's frame on a phone: a card's
+view sticks only while its card is read.
+
+**The controls under the drawing on a phone** (Marcel, 2026-12-05:
+"Bedienelemente immer unter die Abbildungen, Knopfzeile auch stehend", the row
+under the drawing): on 77 of 85 exhibits a card's buttons (its header) or its
+choices (`SIDE.top`) stood above the view that sticks, out of reach while it
+stuck, and on 14 nothing stood under it. On a phone `phone-stage.ts` orders
+the column so the view comes first, the card's row of buttons right under it,
+then the view's caption, the choices and the rest; the row sticks at the
+view's foot, follows it as it shrinks and keeps its own size. The markup's
+order, which a screen reader and the keyboard follow, is unchanged, and from
+`md` up nothing moves.
+
 The prose reads at 75 characters a line at most (a paragraph across a wide
 screen ran to some 250); the figures, charts and equations keep the page's
 full width. The frame (`exhibit-frame.tsx`) owns all of this, so every page
@@ -146,11 +173,18 @@ Experiment of the week um"), and since the
 same day it is the "stage" Marcel chose of three drafts (a design canvas with
 an exhibition, a stage and a lab overview, each for a desktop and a phone):
 "Das zweite und passe es so an, dass das Experiment der Woche ganz zu sehen
-ist". The header stays at the top and holds the name, the three ways in
-(**Exponate** `/exhibits`, **Grundlagen** `/basics`, **Über** `/about`), the
-kit's `GlobalSearch` over the exhibits (Ctrl K), the language and the theme
-(`features/site/site-layout.tsx`); every page sits in a column of at most 1160 px
-(`page-shell.ts`). Top to bottom (`overview-page.tsx`):
+ist". The header stays at the top and holds the name, which leads to the
+start, the kit's `GlobalSearch` over the exhibits (Ctrl K), the language and
+the theme (`features/site/site-layout.tsx`). Since 2026-12-05 the ways in are a sidebar
+beside the page from 1024 px, the kit's `SideNav` (`docs/plan.md`, "The
+sidebar and the topics"): Start, **Exponate** `/exhibits` with its count,
+**Neu** (the list with the latest series alone, `?new=1`, `LATEST_SERIES`),
+**Themen** `/topics` with the thirteen topics under it, each filtering the
+list, **Fragen** `/questions`, **Für den Unterricht** `/teaching`, **Grundlagen** `/basics` and **Über**
+`/about`, and a random exhibit at its foot; below 1024 px the same entries
+are a drawer behind the header's menu button, with the language and the
+theme on a phone (Marcel: "Oben Start und Menü"). Every page sits in a column
+of at most 1160 px (`page-shell.ts`). Top to bottom (`overview-page.tsx`):
 
 * **The headline** across the page, "Erst *spielen*, dann *rechnen*."
   (`experiments.overview.claim`, the two verbs in Fraunces italic), and one
@@ -192,6 +226,59 @@ kit's `GlobalSearch` over the exhibits (Ctrl K), the language and the theme
   can name, `CourseLesson`), and the way to the course, which moved in from
   Kurvenschmiede (`docs/course.md`).
 
+**The topics' page**, `/topics` (`topics-page.tsx`; Marcel, 2026-12-05: an
+entry "in dem die Themenbereiche aufgeführt sind, inklusive Beschreibung und
+ansprechender Bebilderung"; `docs/plan.md`, "The sidebar and the topics"): a
+card per topic an exhibit is about, in `TOPICS`' order. Each has the drawing
+of one of its exhibits (`TOPIC_ENTRIES` in `topics.ts`: the cradle for
+momentum, the Galton board for chance, …), held still until the card is
+pointed at as on the exhibit cards, its icon, how many exhibits are about it,
+two or three sentences on what it is about and what can be tried, and the
+three exhibits those sentences name, as links. The whole card leads to the
+page of every exhibit filtered by the topic, which then shows the same
+picture and text at its head (`TopicHead`). The pictures are the live
+drawings, not the link previews, which carry the German title. Until the
+sidebar, the header holds the topics as a fourth way in, and the front
+page's "Themen" figure links to the page.
+
+**The questions' page**, `/questions` (`questions-page.tsx`; Marcel,
+2026-12-05, of what else would help a reader): every exhibit's question,
+without its summary or answer, each a link into its exhibit, grouped under
+its first topic in `TOPICS`' order so an exhibit stands once, its name under
+it and a tick once it was tried on this device. The answer stays the
+exhibit's: a reader who read it here would have nothing left to find there.
+
+**The page for teaching**, `/teaching` (`teaching-page.tsx`; Marcel,
+2026-12-05: "Tabelle + Pilot 10"): every exhibit as a row a teacher can scan
+and print, filtered by topic and level in the address: its question, its
+topics, how deep the computation goes, the course's lessons it stands on and
+the way to its checks and their sources (`#check-it`). For the ten of the
+pilot (`TEACHING` in `teaching.ts`: the cradle, Galileo's pendulum, the
+spinning platform, the ship, the Galton board, the blue sky, Doppler, the
+jumping ring, the Stirling engine and the chair), listed first, a box "Im
+Unterricht": the school levels it suits, about how long it takes, two
+questions to follow on with and the misconception it shows up
+(`experiments.teaching.<exhibit>`). The box is a judgement, not the
+engine's: its misconception is the one the page's trick takes apart, its
+questions ask what the page lets a class find out, and Marcel checks the ten
+before it grows to every exhibit.
+
+The box also names the areas of the **Lehrplan 21** an exhibit touches, to
+place it and no more (Marcel, 2026-12-05: "Es soll nicht den Anschein
+erwecken, als würde es einem Lehrplan folgen. Eher eine Information zur
+Einordnung"); the page's lead says the exhibits follow no curriculum. Only the
+Kompetenzbereiche, with their names as zh.lehrplan.ch gives them (read
+2026-12-05): NT.4 "Energieumwandlungen analysieren und reflektieren" (the
+cradle, Galileo's pendulum, the Stirling engine), NT.5 "Mechanische und
+elektrische Phänomene untersuchen" (the cradle, the platform, the ship, the
+ring), NT.6 "Sinne und Signale erforschen" (the sky, Doppler, the chair) and
+Mathematik's MA.3 "Grössen, Funktionen, Daten und Zufall" (the Galton board).
+Never a single competence: the titles of its competences name no collision,
+rotation, induction or illusion, and a competence's code would read as a claim
+the page meets it. The Gymnasium's framework (EDK, 2024) and the Plan d'études
+romand are not named: the first names no topics fine enough to place an
+exhibit in, and the box stays one line.
+
 **The page of every exhibit**, `/exhibits` (`exhibits-page.tsx`; Marcel:
 "es soll doch weiterhin eine separate Seite mit allen Exponaten geben"):
 filtered by topic chips (`TOPICS` in `exhibits.ts`: an exhibit is about one or
@@ -209,6 +296,17 @@ playing while the card is pointed at or has the focus, fitted to one height
 (`fitted-preview.tsx`); not the link-preview picture, since it draws in the
 reader's language and appearance and its code is about 5 kB a page against
 20–80 kB a picture.
+
+Beside the topics, two filters (Marcel, 2026-12-05), in the address as the
+topic is and combined with it: **how deep the computation goes**
+(`?level=`, `levelOf` in `exhibits.ts`), derived from the course's lessons an
+exhibit stands on and never given by hand — formulas alone (no lesson; 35 on
+2026-12-05), differential equations of the first or second order and their
+numerical solution (42), and eigenvalues, Laplace or the two-mass oscillator
+(8). Every page writes out three formulas at least, so there is no level
+without them, and trying an exhibit is the same for every reader: the level
+says nothing of how hard the exhibit is. And, once one was tried, **the
+exhibits not tried yet** (`?untried=1`); a choice that leaves none says so.
 
 The list grows as the reader scrolls (Marcel: "beim Scrollen mit Transition
 unten anheften, auch eine Art von Virtualisierung, die wichtig ist, wenn es

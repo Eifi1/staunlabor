@@ -247,6 +247,11 @@ describe("the overview", () => {
     expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.exhibits}\\s*${EXHIBITS.length}`));
     expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.equations}\\s*${EQUATION_COUNT}`));
     expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.languages}\\s*7`));
+    // The topics are the one figure with a page of their own behind it.
+    expect(within(band).getByRole("link", { name: new RegExp(E.overview.facts.topics) })).toHaveAttribute(
+      "href",
+      "/topics",
+    );
     // None checked yet: the server's answer, not a figure the page made up.
     await waitFor(() => expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.checked}\\s*0`)));
     expect(within(band).getByText(E.overview.facts.promise)).toBeInTheDocument();
@@ -263,8 +268,13 @@ describe("the overview", () => {
     expect(flows.slice(0, 2)).toEqual([E.exhibits.elephant.title, E.exhibits.smoke.title]);
     expect(cards()).toEqual(flows);
     expect(screen.getByRole("button", { name: E.topics.flow })).toHaveAttribute("aria-pressed", "true");
+    // The topic at the list's head, as on the topics' page, and the way to the others.
+    const head = screen.getByRole("region", { name: E.topics.flow });
+    expect(head).toHaveTextContent(E.topic_page.about.flow);
+    expect(within(head).getByRole("link", { name: E.topic_page.overview })).toHaveAttribute("href", "/topics");
     fireEvent.click(screen.getByRole("button", { name: E.overview.all_topics }));
     expect(cards()).toHaveLength(EXHIBITS.length);
+    expect(screen.queryByRole("region", { name: E.topics.flow })).toBeNull();
   });
 
   it("draws a random exhibit within the chosen topic", async () => {

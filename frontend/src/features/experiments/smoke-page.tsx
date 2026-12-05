@@ -229,12 +229,12 @@ function SmokePlay({
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton
+            onRunningChange={setRunning}
             onClick={() => {
               sim.current.flying = null;
               sim.current.drum.press = null;
               sim.current.drum.depth = 0;
               setRing(null);
-              setRunning(true);
             }}
           />
         </>
