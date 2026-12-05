@@ -146,8 +146,9 @@ Experiment of the week um"), and since the
 same day it is the "stage" Marcel chose of three drafts (a design canvas with
 an exhibition, a stage and a lab overview, each for a desktop and a phone):
 "Das zweite und passe es so an, dass das Experiment der Woche ganz zu sehen
-ist". The header stays at the top and holds the name, the three ways in
-(**Exponate** `/exhibits`, **Grundlagen** `/basics`, **Über** `/about`), the
+ist". The header stays at the top and holds the name, the ways in
+(**Exponate** `/exhibits`, **Themen** `/topics` since 2026-12-05,
+**Grundlagen** `/basics`, **Über** `/about`), the
 kit's `GlobalSearch` over the exhibits (Ctrl K), the language and the theme
 (`features/site/site-layout.tsx`); every page sits in a column of at most 1160 px
 (`page-shell.ts`). Top to bottom (`overview-page.tsx`):
@@ -191,6 +192,21 @@ kit's `GlobalSearch` over the exhibits (Ctrl K), the language and the theme
   unten drunter"): the lessons the exhibits build on (all three an exhibit
   can name, `CourseLesson`), and the way to the course, which moved in from
   Kurvenschmiede (`docs/course.md`).
+
+**The topics' page**, `/topics` (`topics-page.tsx`; Marcel, 2026-12-05: an
+entry "in dem die Themenbereiche aufgeführt sind, inklusive Beschreibung und
+ansprechender Bebilderung"; `docs/plan.md`, "The sidebar and the topics"): a
+card per topic an exhibit is about, in `TOPICS`' order. Each has the drawing
+of one of its exhibits (`TOPIC_ENTRIES` in `topics.ts`: the cradle for
+momentum, the Galton board for chance, …), held still until the card is
+pointed at as on the exhibit cards, its icon, how many exhibits are about it,
+two or three sentences on what it is about and what can be tried, and the
+three exhibits those sentences name, as links. The whole card leads to the
+page of every exhibit filtered by the topic, which then shows the same
+picture and text at its head (`TopicHead`). The pictures are the live
+drawings, not the link previews, which carry the German title. Until the
+sidebar, the header holds the topics as a fourth way in, and the front
+page's "Themen" figure links to the page.
 
 **The page of every exhibit**, `/exhibits` (`exhibits-page.tsx`; Marcel:
 "es soll doch weiterhin eine separate Seite mit allen Exponaten geben"):

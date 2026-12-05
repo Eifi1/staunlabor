@@ -463,7 +463,9 @@ language and the theme.
   15rem wide: Start, Exponate, **Themen** (new), Grundlagen, Über, each with
   an icon. Under Themen are the thirteen topics, each with its icon and its
   count; the group is open while a page of it is. "Zufälliges Exponat" is at
-  the foot. The sidebar folds to a column of icons, and the reader's choice
+  the foot, small and centred as the kit draws a sidebar's footer, not on the
+  line of the entries above it (Marcel, 2026-12-05, from both as pictures:
+  "Variante A"). The sidebar folds to a column of icons, and the reader's choice
   is a key in `storage-keys.ts` and a line on the privacy page. The 1160 px
   column holds the content beside it.
 - **Below 1024 px, a drawer:** the header's menu button opens the same
@@ -490,3 +492,29 @@ language and the theme.
   1440, 1280, 1024, 768, 390 and 360 px, the three text sizes, light and
   dark: the drawing kept in sight on all exhibits, and the front page's first
   screen at 1440×900 with the sidebar beside it.
+
+**More ways in (Marcel, 2026-12-05, of what else would help a reader: "Die
+Empfehlung ist gut. Fragen und für den Unterricht finde ich auch gut"):**
+
+- **Neu**, an entry in the sidebar: the exhibits of the latest series, from
+  each exhibit's `since`; nothing kept by hand.
+- **Two filters on the page of every exhibit, not entries:**
+  - **"not tried yet"**, from what this device has tried (`tried.ts`);
+  - **the computation's level**, derived from what a page stands on, never
+    given by hand: no formula (the chair), school mathematics, and
+    differential equations and numerics (`ExhibitEntry.lessons`).
+  Trying is the same for every reader, so a level says how deep the
+  computation goes, not how hard the exhibit is.
+- **Fragen**, an entry: every exhibit's question, without its answer, each a
+  way into its exhibit ("Erst spielen, dann rechnen").
+- **Für den Unterricht**, an entry: which exhibits suit which subject and level
+  at school. It needs texts of its own, which Marcel checks, so a proposal of
+  what it holds comes before any of them is written.
+- **On a phone, the start and the menu at the top** (Marcel, 2026-12-05, of
+  four layouts shown: the header's start and menu; a menu cell in the bar;
+  the site's entries in the bar as in the other apps, the parts as tabs at the
+  top; two rows at the foot): the header, which stays at the top, holds the
+  drawer's ☰ and the name, which leads to the start; the bar along an exhibit
+  page's foot stays as it is. A bar holds five at most and the site has ten or
+  so ways in; the other layouts cost about 44 px of a 390×844 screen, taken
+  from the controls under the drawing kept in sight.
