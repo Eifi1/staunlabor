@@ -108,12 +108,25 @@ schaut unter dem kleineren hervor … die Auswahlen über dem Bild und damit nic
 mehr erreichbar … zwei voneinander getrennte Bereiche"): once stuck, the view
 shrinks from its top as the reader scrolls on, by 35 % at most and as fast as
 the controls rise under it, so the first of them stays just below it; it grows
-back on the way up (`sticky-shrink.ts`). A transform, not the box's height:
+back on the way up (`phone-stage.ts`). A transform, not the box's height:
 nothing under it moves, and a drag still lands under the finger, since the
-kit's `svgPoint` reads the transform with the drawing. A part whose cards each
-bring a view of their own (/contact and /sky, `SIDE.own`) keeps every card's
-frame on a phone: a card's view sticks only while its card is read, and its
-controls follow the view and its caption instead of standing above it.
+kit's `svgPoint` reads the transform with the drawing. 35 % keeps the drawing
+readable as a drawing; its smallest labels, mostly 9 to 12 px whole, are 6 to
+8 px then (measured on every exhibit; 40 % smaller is hardly different, shrunk
+*to* 40 % they were 4 px). A part whose cards each bring a view of their own
+(/contact and /sky, `SIDE.own`) keeps every card's frame on a phone: a card's
+view sticks only while its card is read.
+
+**The controls under the drawing on a phone** (Marcel, 2026-12-05:
+"Bedienelemente immer unter die Abbildungen, Knopfzeile auch stehend", the row
+under the drawing): on 77 of 85 exhibits a card's buttons (its header) or its
+choices (`SIDE.top`) stood above the view that sticks, out of reach while it
+stuck, and on 14 nothing stood under it. On a phone `phone-stage.ts` orders
+the column so the view comes first, the card's row of buttons right under it,
+then the view's caption, the choices and the rest; the row sticks at the
+view's foot, follows it as it shrinks and keeps its own size. The markup's
+order, which a screen reader and the keyboard follow, is unchanged, and from
+`md` up nothing moves.
 
 The prose reads at 75 characters a line at most (a paragraph across a wide
 screen ran to some 250); the figures, charts and equations keep the page's

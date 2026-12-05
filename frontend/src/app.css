@@ -80,31 +80,38 @@
 
 /* "Try it" on a phone: the first view stays under the header while the
    controls scroll beneath it, through every card of the part (`stage.ts`,
-   `SIDE`). A sticky box stays inside its parent, so the cards, the grid of
-   views and controls, the views and their first figure lay their boxes flat,
-   and the part is one column with the gaps the grid had. `view-group` marks a
-   page's own group of views whose first should stick, `sticky-view` the one
-   view of a page laid out otherwise and `flat` a box round it to lay flat. A drawing is at most 40 % of the screen's
-   height there, letterboxed as `STAGE.wide` is (a canvas by `object-fit`); the
+   `SIDE`). A sticky box stays inside its parent, so the cards, their headers,
+   the grid of views and controls, the views and their first figure lay their
+   boxes flat, and the part is one column with the gaps the grid had.
+   `view-group` marks a page's own group of views whose first should stick,
+   `sticky-view` the one view of a page laid out otherwise and `flat` a box
+   round it to lay flat. A drawing is at most 40 % of the screen's height
+   there, letterboxed as `STAGE.wide` is (a canvas by `object-fit`); the
    page's colour above and beside the view hides what scrolls past between it
-   and the header or beside a narrower one, a shadow below it. As the reader
-   scrolls on, the view shrinks from its top by a little over a third
-   (`sticky-shrink.ts`). A shadow is a copy of the box and shrinks with it, so
-   the covers beside it are two copies each side, one and two of its own
-   widths away (`--view-w`, set there): they touch the view at any size and
-   reach past the screen's edges; a fixed offset left a gap beside it. */
+   and the header or beside a narrower one, a shadow below it.
+
+   `phone-stage.ts` does the rest: it orders the column so the card's row of
+   buttons, its caption and its choices follow the view (in the markup they
+   come before it, and above a stuck view they were out of reach), keeps the
+   row stuck at the view's foot (`data-stage-row`), and shrinks the view by a
+   little over a third as the reader scrolls on. A shadow is a copy of the box
+   and shrinks with it, so the covers beside the view are two copies each
+   side, one and two of its own widths away (`--view-w`, set there): they
+   touch the view at any size and reach past the screen's edges. */
 @media (width < 48rem) {
   .try-it {
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
-  .try-it :is(.widget-card, .side-grid, .side-views, .view-group, .flat),
+  .try-it :is(.widget-card, .widget-head, .side-grid, .side-views, .view-group, .flat),
+  .try-it .widget-head > div,
   .try-it :is(.side-views, .view-group) > figure:first-child {
     display: contents;
   }
   .try-it > *,
-  .try-it :is(.widget-card, .side-grid, .side-views, .view-group, .flat) > *,
+  .try-it :is(.widget-card, .widget-head, .side-grid, .side-views, .view-group, .flat) > *,
+  .try-it .widget-head > div > *,
   .try-it :is(.side-views, .view-group) > figure:first-child > * {
     margin-block: 0;
   }
@@ -134,25 +141,31 @@
       margin-inline: auto;
     }
   }
+  /* The card's row of buttons, stuck at the view's foot (Marcel, 2026-12-05:
+     "Knopfzeile auch stehend", under the view): `top` follows the view as it
+     shrinks (`phone-stage.ts`). Above the view in the stack, so its cover of
+     the gap between them hides the view's shadow; full width, so the page's
+     colour beside it is the column's own. */
+  .try-it [data-stage-row] {
+    position: sticky;
+    z-index: 11;
+    background: var(--cover, var(--bg-page));
+    box-shadow:
+      0 -1rem 0 0 var(--cover, var(--bg-page)),
+      0 0.5rem 0.75rem -0.5rem rgb(0 0 0 / 0.35);
+  }
   /* A part whose cards each bring a view of their own (`SIDE.own`; /contact
      and /sky, Marcel, 2026-12-05: "zwei voneinander getrennte Bereiche"):
-     two stuck views stood one over the other, and a card's controls above its
-     view scrolled away under the view before it. There every card keeps its
-     frame, a card's view sticks only while its own card is read, and its
-     controls follow the view and its caption. The card clips the cover beside
-     the view at its own edge, in its own colour. */
-  .try-it:has(.own-view) .widget-card,
-  .try-it .own-view {
+     two stuck views stood one over the other. There every card keeps its
+     frame and is the column its boxes stand in, so a card's view sticks only
+     while its own card is read. The card clips the covers beside the view at
+     its own edge, in its own colour. */
+  .try-it:has(.own-view) .widget-card {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-  }
-  .try-it:has(.own-view) .widget-card {
     overflow: clip;
     --cover: var(--bg-surface);
-  }
-  .try-it .own-view > .side-views > figure:first-child > * {
-    order: -1;
   }
 }
 

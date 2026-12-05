@@ -69,7 +69,9 @@ export const VIEW_FRAME = "w-full rounded-lg border border-subtle bg-surface-2 t
  * The views and their controls from `2xl` up: views on the left, an 18rem
  * column on the right, and the order in the markup kept for the narrower
  * widths, where the controls follow the views. `top` is what stands above the
- * views below `2xl` (a choice of who drives) and heads the column beside them.
+ * views below `2xl` (a choice of who drives) and heads the column beside them;
+ * on a phone it follows the first view and its caption, with the card's
+ * buttons kept under the view (`phone-stage.ts`).
  *
  * `cap` is for views that carry a width of their own (`mx-auto w-full
  * max-w-xl` and the like): the grid, capped at that width plus the column and
@@ -82,13 +84,12 @@ export const VIEW_FRAME = "w-full rounded-lg border border-subtle bg-surface-2 t
  */
 export const SIDE = {
   grid: "side-grid grid grid-cols-1 gap-4 2xl:grid-cols-[minmax(0,1fr)_18rem] 2xl:grid-rows-[auto_1fr] 2xl:items-start",
-  top: "2xl:col-start-2 2xl:row-start-1",
+  top: "side-top 2xl:col-start-2 2xl:row-start-1",
   views: "side-views space-y-4 2xl:col-start-1 2xl:row-span-2 2xl:row-start-1",
   column: "space-y-4 2xl:col-start-2 2xl:row-start-2",
   /** Beside `grid` in a card whose views are its own, in a part with more
    *  such cards (/contact, /sky): on a phone the part keeps every card's
-   *  frame, the view sticks only within its card, and `top` follows the
-   *  first figure instead of standing above it (`app.css`). */
+   *  frame, and the view sticks only within its card (`app.css`). */
   own: "own-view",
   cap: {
     xs: "2xl:mx-auto 2xl:max-w-[calc(20rem_+_19rem)]",

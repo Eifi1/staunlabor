@@ -34,7 +34,7 @@ import { useTried } from "./tried";
 import { CHECKS_ANCHOR, CheckSection } from "./check-section";
 import { checkCases } from "./checks";
 import { CheckStatus } from "./check-status";
-import { useStickyShrink } from "./sticky-shrink";
+import { usePhoneStage } from "./phone-stage";
 import "@/shared/ui/formula-styles";
 
 /** Prose at a reading measure: a paragraph across a wide screen ran to some
@@ -113,10 +113,10 @@ export function ExhibitFrame({
   // parts (some 100 px of some 640 on a small tablet; the header alone on a
   // phone), so a part counts as read once its heading has gone under them.
   const active = useScrollSpy(ids, { line: 0.2 });
-  // On a phone the first view sticks under the header and shrinks as the
-  // controls rise beneath it (`sticky-shrink.ts`).
+  // On a phone the first view sticks under the header with the card's buttons
+  // under it, and shrinks as the controls rise beneath it (`phone-stage.ts`).
   const tryItPart = useRef<HTMLElement>(null);
-  useStickyShrink(tryItPart);
+  usePhoneStage(tryItPart);
   return (
     <div className={PAGE_SHELL}>
       {/* The way back to the list, now that the header names no exhibit. */}

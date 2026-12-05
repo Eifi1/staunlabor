@@ -297,8 +297,10 @@ function CoilPlay({
       <div className="flat mx-auto flex w-full max-w-5xl flex-col gap-4">
         {/* Who presses comes first, above the track, as on the sphere's page:
           under the readings it went unnoticed, and with it the perfect timing
-          the auto mode offers. */}
-        <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+          the auto mode offers. On a phone it follows the track and the row of
+          buttons kept under it (`side-top`, `phone-stage.ts`; Marcel,
+          2026-12-05: the controls always under the drawing there). */}
+        <div className="side-top flex flex-wrap items-end gap-x-6 gap-y-3">
           <Switch
             label={t("experiments.coil.play.autopilot")}
             description={t("experiments.coil.play.autopilot_hint")}

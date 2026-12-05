@@ -88,6 +88,7 @@ describe("the first view held in sight on a phone", () => {
     for (const name of [
       "try-it",
       "widget-card",
+      "widget-head",
       "side-grid",
       "side-views",
       "view-group",
@@ -100,8 +101,20 @@ describe("the first view held in sight on a phone", () => {
     expect(SIDE.grid.split(" ")).toContain("side-grid");
     expect(SIDE.views.split(" ")).toContain("side-views");
     expect(SIDE.own).toBe("own-view");
+    expect(SIDE.top.split(" ")).toContain("side-top");
+    // The row of buttons kept under the view: marked by phone-stage.ts, held by app.css.
+    expect(css).toContain("[data-stage-row]");
+    expect(readFileSync(join(SRC, "features/experiments/phone-stage.ts"), "utf8")).toContain('"data-stage-row"');
     const set = sources(SRC).map(({ source }) => source);
-    for (const name of ["try-it", "widget-card", "view-group", "sticky-view", "flat"]) {
+    for (const name of [
+      "try-it",
+      "widget-card",
+      "widget-head",
+      "widget-actions",
+      "view-group",
+      "sticky-view",
+      "flat",
+    ]) {
       expect(set.some((source) => new RegExp(`className=[{"\`]*[^"\`]*\\b${name}\\b`).test(source))).toBe(true);
     }
   });
