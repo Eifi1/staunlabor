@@ -406,12 +406,7 @@ function PulfrichPlay({
       actions={
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <RestartButton
-            onClick={() => {
-              setTime(0);
-              setRunning(true);
-            }}
-          />
+          <RestartButton onRunningChange={setRunning} onClick={() => setTime(0)} />
         </>
       }
     >

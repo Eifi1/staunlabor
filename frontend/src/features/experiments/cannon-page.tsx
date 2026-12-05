@@ -305,13 +305,13 @@ function CannonPlay({
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton
+            onRunningChange={setRunning}
             onClick={() => {
               playing.current = null;
               setLast(null);
               setReached(false);
               setStruck(false);
               setFrame({ balls: stack.balls, y: start(stack) });
-              setRunning(true);
             }}
           />
         </>

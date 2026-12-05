@@ -160,12 +160,7 @@ function WavePlay({
       actions={
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <RestartButton
-            onClick={() => {
-              jump(0);
-              setRunning(true);
-            }}
-          />
+          <RestartButton onRunningChange={setRunning} onClick={() => jump(0)} />
         </>
       }
     >

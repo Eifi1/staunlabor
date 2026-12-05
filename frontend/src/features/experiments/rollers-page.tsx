@@ -446,12 +446,7 @@ function RollersPlay({
       actions={
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <RestartButton
-            onClick={() => {
-              setPush(0);
-              setRunning(true);
-            }}
-          />
+          <RestartButton onRunningChange={setRunning} onClick={() => setPush(0)} />
         </>
       }
     >

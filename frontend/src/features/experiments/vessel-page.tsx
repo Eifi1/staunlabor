@@ -343,10 +343,10 @@ function VesselPlay({ vessel, preview = false, paused = false }: { vessel: Drain
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
           <RestartButton
+            onRunningChange={setRunning}
             onClick={() => {
               setPlugs(closed);
               refill();
-              setRunning(true);
             }}
             labels={{ restart: t("experiments.vessel.play.refill") }}
           />
