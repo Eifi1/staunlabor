@@ -208,6 +208,13 @@ drawings, not the link previews, which carry the German title. Until the
 sidebar, the header holds the topics as a fourth way in, and the front
 page's "Themen" figure links to the page.
 
+**The questions' page**, `/questions` (`questions-page.tsx`; Marcel,
+2026-12-05, of what else would help a reader): every exhibit's question,
+without its summary or answer, each a link into its exhibit, grouped under
+its first topic in `TOPICS`' order so an exhibit stands once, its name under
+it and a tick once it was tried on this device. The answer stays the
+exhibit's: a reader who read it here would have nothing left to find there.
+
 **The page of every exhibit**, `/exhibits` (`exhibits-page.tsx`; Marcel:
 "es soll doch weiterhin eine separate Seite mit allen Exponaten geben"):
 filtered by topic chips (`TOPICS` in `exhibits.ts`: an exhibit is about one or
@@ -225,6 +232,17 @@ playing while the card is pointed at or has the focus, fitted to one height
 (`fitted-preview.tsx`); not the link-preview picture, since it draws in the
 reader's language and appearance and its code is about 5 kB a page against
 20–80 kB a picture.
+
+Beside the topics, two filters (Marcel, 2026-12-05), in the address as the
+topic is and combined with it: **how deep the computation goes**
+(`?level=`, `levelOf` in `exhibits.ts`), derived from the course's lessons an
+exhibit stands on and never given by hand — formulas alone (no lesson; 35 on
+2026-12-05), differential equations of the first or second order and their
+numerical solution (42), and eigenvalues, Laplace or the two-mass oscillator
+(8). Every page writes out three formulas at least, so there is no level
+without them, and trying an exhibit is the same for every reader: the level
+says nothing of how hard the exhibit is. And, once one was tried, **the
+exhibits not tried yet** (`?untried=1`); a choice that leaves none says so.
 
 The list grows as the reader scrolls (Marcel: "beim Scrollen mit Transition
 unten anheften, auch eine Art von Virtualisierung, die wichtig ist, wenn es

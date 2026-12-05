@@ -156,6 +156,9 @@ export const OVERVIEW_PATH = "/";
 /** The page of every exhibit, the header's "Exhibits". */
 export const EXHIBITS_PATH = "/exhibits";
 
+/** Every exhibit's question, a way into each (`questions-page.tsx`). */
+export const QUESTIONS_PATH = "/questions";
+
 /** Where the list of every exhibit was until 2026-11-20, the front page's
  *  lower half: the front page sends a link to it on to `EXHIBITS_PATH`. */
 export const EXHIBITS_ANCHOR = "all-exhibits";
@@ -571,3 +574,27 @@ export function sampled<T>(entries: readonly T[], count: number, random: () => n
 export const TOPICS_SHOWN: readonly Topic[] = TOPICS.filter((topic) =>
   EXHIBITS.some((entry) => entry.topics.includes(topic)),
 );
+
+/**
+ * How deep an exhibit's "How it is computed" goes, for the filter on the page
+ * of every exhibit (Marcel, 2026-12-05; `docs/plan.md`, "More ways in"):
+ * derived from the course's lessons it stands on, never given by hand. Trying
+ * an exhibit is the same for every reader, so this says nothing of how hard
+ * the exhibit is. Every page writes out formulas (three at least), so there is
+ * no level without them:
+ *
+ * - `formulas`: formulas, no lesson of the course;
+ * - `odes`: differential equations, of the first or second order, and their
+ *   numerical solution;
+ * - `advanced`: eigenvalues, Laplace and Bode, or the two-mass oscillator.
+ */
+export type Level = "formulas" | "odes" | "advanced";
+
+export const LEVELS: readonly Level[] = ["formulas", "odes", "advanced"];
+
+const ADVANCED: readonly CourseLesson[] = ["eigenvalues", "laplace", "two_mass"];
+
+export function levelOf(entry: ExhibitEntry): Level {
+  if (entry.lessons.some((lesson) => ADVANCED.includes(lesson))) return "advanced";
+  return entry.lessons.length > 0 ? "odes" : "formulas";
+}

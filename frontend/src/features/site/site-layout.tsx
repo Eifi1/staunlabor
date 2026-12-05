@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, Outlet, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
-import { Dices, House, Info, LayoutGrid, Sigma, Tags } from "lucide-react";
+import { CircleHelp, Dices, House, Info, LayoutGrid, Sigma, Tags } from "lucide-react";
 import { LanguageMenu, ThemeToggle } from "@eifi1/ui-kit";
 import {
   NavDrawer,
@@ -17,7 +17,7 @@ import { STORAGE } from "@/shared/lib/storage-keys";
 import { useTheme } from "@/shared/state/theme-store";
 import { SITE_PATHS } from "@/shared/lib/site-paths";
 import { BASICS_PATH } from "@/features/course/lessons";
-import { EXHIBITS, EXHIBITS_PATH, OVERVIEW_PATH, TOPICS_SHOWN } from "@/features/experiments/exhibits";
+import { EXHIBITS, EXHIBITS_PATH, OVERVIEW_PATH, QUESTIONS_PATH, TOPICS_SHOWN } from "@/features/experiments/exhibits";
 import { RANDOM_PATH } from "@/features/experiments/random-exhibit";
 import { TOPIC_ENTRIES, TOPICS_PATH, exhibitsAbout, topicHref } from "@/features/experiments/topics";
 import { SiteFooter } from "./site-footer";
@@ -35,7 +35,8 @@ const SIDEBAR_FROM = "lg";
  * own and the account's: a header that stays at the top, the sidebar beside the
  * page from 1024 px, the page, and the footer (Marcel, 2026-12-05; `docs/plan.md`,
  * "The sidebar and the topics"). The sidebar holds the ways in: the start, the
- * exhibits, their topics (a group, open while one of its pages is), the basics
+ * exhibits, their topics (a group, open while one of its pages is), every
+ * exhibit's question, the basics
  * they stand on and the page about the site, with a random exhibit at its foot.
  * It replaced the header's row of links, which had no room for more. Below
  * 1024 px the same entries are a drawer the header's menu button opens, and on a
@@ -82,6 +83,7 @@ export function SiteLayout() {
         count: exhibitsAbout(topic).length,
       })),
     },
+    { to: QUESTIONS_PATH, label: t("site.nav.questions"), icon: CircleHelp },
     // Every lesson is under it.
     { to: BASICS_PATH, label: t("site.nav.basics"), icon: Sigma, end: false },
     { to: SITE_PATHS.about, label: t("site.nav.about"), icon: Info },
