@@ -25,7 +25,7 @@ const S = en.site;
 const P = en.legal.privacy;
 
 describe("the frame", () => {
-  it("has the name, the three ways in, the search, the language and the theme in its header", () => {
+  it("has the name, the four ways in, the search, the language and the theme in its header", () => {
     renderWithProviders(<SiteLayout />, { initialEntries: ["/chair"] });
     const header = screen.getByRole("banner");
     expect(within(header).getByRole("link", { name: en.app.name })).toHaveAttribute("href", "/");
@@ -36,12 +36,14 @@ describe("the frame", () => {
         .map((link) => [link.textContent, link.getAttribute("href")]),
     ).toEqual([
       [S.nav.exhibits, "/exhibits"],
+      // The topics since 2026-12-05, until the sidebar takes the four.
+      [S.nav.topics, "/topics"],
       [S.nav.basics, "/basics"],
       [S.nav.about, "/about"],
     ]);
     expect(within(header).getByRole("button", { name: new RegExp(S.search.trigger) })).toBeInTheDocument();
     // Still no strip of thirty-five exhibits (Marcel, 2026-11-19).
-    expect(within(header).getAllByRole("link")).toHaveLength(4);
+    expect(within(header).getAllByRole("link")).toHaveLength(5);
   });
 
   it("offers a random exhibit first in the empty search, never the one the reader is on", async () => {

@@ -7,6 +7,7 @@ import { PAGE_SHELL } from "@/shared/ui/page-shell";
 import { ExhibitGrid } from "./exhibit-cards";
 import { EXHIBITS, EXHIBITS_PATH, TOPICS_SHOWN, type Topic } from "./exhibits";
 import { RandomButton } from "./random-button";
+import { TopicHead } from "./topics-page";
 import { useTried } from "./tried";
 import { dayIn, weekOf, weeklyExhibit } from "./weekly";
 
@@ -18,7 +19,9 @@ import { dayIn, weekOf, weeklyExhibit } from "./weekly";
  * (`ExhibitGrid`).
  *
  * The filter is in the address (`?topic=flow`), so the browser's back button
- * from an exhibit returns to the list as it was, filter and depth.
+ * from an exhibit returns to the list as it was, filter and depth. A topic
+ * chosen stands at the head of the list with its picture and text, as on the
+ * topics' page (`TopicHead`, Marcel, 2026-12-05).
  */
 export function ExhibitsPage() {
   const { t } = useTranslation();
@@ -81,6 +84,8 @@ export function ExhibitsPage() {
         {/* Within the chosen topic: the list's own question, "one of these". */}
         <RandomButton topic={topic} />
       </div>
+      {/* Its own key beside the list's, which is the topic's name too. */}
+      {topic && <TopicHead key={`head-${topic}`} topic={topic} />}
       {/* A list of its own per filter: it starts short again, and keeps its
           own length for the way back. */}
       <ExhibitGrid key={topic ?? ""} entries={shown} current={current} progressive memory={topic ?? ""} />

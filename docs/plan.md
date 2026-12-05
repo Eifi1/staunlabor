@@ -449,3 +449,44 @@ The open points, settled with the series' start:
 - **Built on the kits' 0.68** (`chore/kits-0.68`, waiting for its PR): the
   series' branch starts from it, so the twenty use the kit's slider, log
   axes and test helpers from their first line.
+
+## The sidebar and the topics (decided 2026-12-05)
+
+Marcel, 2026-12-05: "eine Sidebar, damit man einen weiteren Eintrag hat, in
+dem die Themenbereiche aufgeführt sind, inklusive Beschreibung und
+ansprechender Bebilderung". He chose the recommended answer to each of three
+questions. This replaces the third stage's header with three links ("a fixed
+header with a few entries"); the header keeps the name, the search, the
+language and the theme.
+
+- **The sidebar, fixed from 1024 px:** on the left, under the header, about
+  15rem wide: Start, Exponate, **Themen** (new), Grundlagen, Über, each with
+  an icon. Under Themen are the thirteen topics, each with its icon and its
+  count; the group is open while a page of it is. "Zufälliges Exponat" is at
+  the foot. The sidebar folds to a column of icons, and the reader's choice
+  is a key in `storage-keys.ts` and a line on the privacy page. The 1160 px
+  column holds the content beside it.
+- **Below 1024 px, a drawer:** the header's menu button opens the same
+  sidebar from the left. On a phone the language and the theme go into it,
+  which also ends the header's sideways overflow at the large text sizes. The
+  bar along an exhibit page's foot stays as it is.
+- **Kit first:** the kit's `AppShell` has this sidebar, but it scrolls in a
+  container of its own, assumes the kit's 48 px `TopBar` and brings a phone
+  bar of its own, which would stand against the exhibits' bar. UI-Kit is
+  asked for the sidebar and the drawer as pieces of their own for a site that
+  scrolls the window (2026-12-05).
+- **The topics' page, `/topics`:** the thirteen topics as cards, in
+  `TOPICS`' order. Each card has a picture, its name with an icon, two or
+  three sentences on what it is about and what can be tried here, its count
+  and three of its exhibits. A card leads to the catalogue filtered by the
+  topic (`/exhibits?topic=…`), which gains a head with the topic's picture
+  and text. The front page's "Themen" figure links to the page.
+- **The pictures are the exhibits' own drawings:** each topic shows the view
+  of one exhibit chosen for it, still, moving under the pointer as the
+  exhibit cards do. They follow light and dark and carry no language. The
+  link previews are not used: they carry the German title and text.
+- **Order:** the topics' page first (until the sidebar, a fourth link in the
+  header), then the sidebar and the drawer, then a sweep of every page at
+  1440, 1280, 1024, 768, 390 and 360 px, the three text sizes, light and
+  dark: the drawing kept in sight on all exhibits, and the front page's first
+  screen at 1440×900 with the sidebar beside it.

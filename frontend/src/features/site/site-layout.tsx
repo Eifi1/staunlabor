@@ -10,6 +10,7 @@ import { CONTAINER } from "@/shared/ui/page-shell";
 import { SITE_PATHS } from "@/shared/lib/site-paths";
 import { BASICS_PATH } from "@/features/course/lessons";
 import { EXHIBITS_PATH, OVERVIEW_PATH } from "@/features/experiments/exhibits";
+import { TOPICS_PATH } from "@/features/experiments/topics";
 import { SiteFooter } from "./site-footer";
 import { SiteSearch } from "./site-search";
 import { useScrollMemory } from "./scroll-memory";
@@ -17,12 +18,13 @@ import { useScrollMemory } from "./scroll-memory";
 /**
  * The site's frame around every page, the exhibits', the course's, the site's
  * own and the account's: a header that stays at the top, the page, and the
- * footer (Marcel's spec of 2026-11-20). The header holds the name, the three ways
- * in (the exhibits, the basics they stand on, the page about the site), the
+ * footer (Marcel's spec of 2026-11-20). The header holds the name, the four ways
+ * in (the exhibits, their topics, the basics they stand on, the page about the
+ * site; the topics since 2026-12-05, until the sidebar takes the four), the
  * search, the language and the light or dark theme; the account stays in the
- * footer. The three links are the kit's `TopBarNav` (0.66, built for this
+ * footer. The links are the kit's `TopBarNav` (0.66, built for this
  * header): where they do not fit beside the search, the language and the
- * theme, on a phone always, all three fold into one menu button.
+ * theme, on a phone always, all of them fold into one menu button.
  *
  * Each way in is a page of its own, so the browser's back button returns to
  * where the reader clicked (`useScrollMemory`); a new page fades in, unless
@@ -54,6 +56,7 @@ export function SiteLayout() {
               aria-label={t("site.nav.label")}
               items={[
                 { href: EXHIBITS_PATH, label: t("site.nav.exhibits") },
+                { href: TOPICS_PATH, label: t("site.nav.topics") },
                 { href: BASICS_PATH, label: t("site.nav.basics") },
                 { href: SITE_PATHS.about, label: t("site.nav.about") },
               ]}
