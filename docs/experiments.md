@@ -1032,8 +1032,14 @@ answered for any instant, so a jump costs nothing; the release swing in the
 play, the count, cycle, `N` and the tuning in "Change the exhibit"; the skew
 over the release swing as the trick's chart. `POST /experiments/wave` answers
 the lengths, each pendulum's lag and the skew curve; the browser tunes the row
-itself (`simulate/wave.ts`) so a slider moves the drawing at once. The preview
-runs at double speed.
+itself (`simulate/wave.ts`) so a slider moves the drawing at once. Neither
+view changes its frame with the swing, pulled or set (Marcel, 2026-12-08: from
+16° on both used to, under the finger, and zooming out instead left them
+mostly empty): the end view is framed for the widest swing, 45°, the pendulums
+always at full height; the view from above keeps a 15° swing's frame, true to
+scale up to it, and squeezes a wider swing's offsets across the row into it.
+The preview runs in real time, as the exhibit (Marcel, 2026-12-08: at double
+speed until then, it looked hurried), and so does a post's clip.
 
 **Left out, and said:** air and the pivots' friction, which in a real row damp
 the swing over minutes and so slowly change its period too; the bobs' size; a
