@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.23](https://github.com/Eifi1/staunlabor/compare/v0.1.22...v0.1.23) (2026-12-08)
+
+### Fixed
+
+* **wave:** both views keep their frames for any swing, the preview in real time ([#19](https://github.com/Eifi1/staunlabor/issues/19)) ([789fcd9](https://github.com/Eifi1/staunlabor/commit/789fcd9b254c488fd996c62899bc160679102f35))
+
 ## [0.1.22](https://github.com/Eifi1/staunlabor/compare/v0.1.21...v0.1.22) (2026-12-05)
 
 ### Added
