@@ -19,7 +19,7 @@ import { angleDeg, swing } from "./simulate/pendulum";
 import { fits, lengthsM, spreadDeg } from "./simulate/wave";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults, useWaveFigures } from "./use-experiments";
-import { WaveSideView, WaveTopView } from "./wave-views";
+import { WaveSideView, WaveTopView, WIDEST_SWING_DEG } from "./wave-views";
 import { Equation } from "@eifi1/ui-kit/math";
 
 /** How much faster than real time the row may run: a minute's cycle in twelve
@@ -31,9 +31,10 @@ type Speed = (typeof SPEEDS)[number];
  *  and the whole of it. */
 const JUMPS = [2, 3, 4, 1] as const;
 
-/** The preview runs at twice real time: a cycle of a minute shows its waves
- *  and its groups within the half minute anybody looks at the overview. */
-const PREVIEW_SPEED: Speed = 2;
+/** The preview runs in real time, as the exhibit does: at twice it, to show
+ *  a minute's cycle within half a minute, it looked hurried (Marcel,
+ *  2026-12-08). */
+const PREVIEW_SPEED: Speed = 1;
 
 /**
  * The pendulum wave (`experiments.wave`): a row let go together, each pendulum
@@ -148,8 +149,7 @@ function WavePlay({
   const amplitude = draft ?? wave.amplitude_deg;
 
   const angles = lengths.map((length) => angleDeg(length, amplitude, time));
-  const reach = Math.max(amplitude, 15);
-  const top = <WaveTopView lengthsM={lengths} anglesDeg={angles} spacingM={wave.spacing_m} reachDeg={reach} />;
+  const top = <WaveTopView lengthsM={lengths} anglesDeg={angles} spacingM={wave.spacing_m} reachDeg={amplitude} />;
   if (preview) return top;
 
   const cycles = time / wave.cycle_s;
@@ -175,11 +175,12 @@ function WavePlay({
               {t("experiments.wave.views.top_caption")}
             </figcaption>
           </figure>
-          <figure className="mx-auto max-w-sm space-y-1">
+          {/* As wide as the end view's frame (a 45° swing's, wider than
+              tall) needs to keep the pendulums about as tall as the row above. */}
+          <figure className="mx-auto max-w-2xl space-y-1">
             <WaveSideView
               lengthsM={lengths}
               anglesDeg={angles}
-              reachDeg={reach}
               onPull={(deg) => {
                 setRunning(false);
                 jump(0);
@@ -222,7 +223,7 @@ function WavePlay({
             unit="°"
             value={amplitude}
             min={1}
-            max={45}
+            max={WIDEST_SWING_DEG}
             step={1}
             digits={0}
             hint={t("experiments.wave.play.amplitude_hint", {

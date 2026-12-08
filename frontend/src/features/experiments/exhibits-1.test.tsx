@@ -611,6 +611,23 @@ describe("the pendulum wave", () => {
     expect(await screen.findByRole("button", { name: PLAY.pause })).toBeInTheDocument();
     expect(swing()).toMatch(/^30\b/);
   });
+
+  it("keeps both views' frames for any swing, the one from above holding a wide swing's offsets", async () => {
+    renderWithProviders(<WavePage />);
+    await screen.findByRole("img", { name: E.wave.views.side });
+    const box = (name: string) => screen.getByRole("img", { name }).getAttribute("viewBox");
+    const offsets = () =>
+      [...screen.getByRole("img", { name: E.wave.views.top }).querySelectorAll("circle")].map((c) =>
+        Math.abs(Number(c.getAttribute("cy"))),
+      );
+    const frames = [box(E.wave.views.top), box(E.wave.views.side)];
+    setSlider(E.wave.play.amplitude, "45");
+    await waitFor(() => expect(sliderText(E.wave.play.amplitude)).toMatch(/^45\b/));
+    expect([box(E.wave.views.top), box(E.wave.views.side)]).toEqual(frames);
+    // However far out, no bob leaves the frame from above.
+    const [, y0] = frames[0]!.split(" ").map(Number);
+    expect(Math.max(...offsets())).toBeLessThan(-y0);
+  });
 });
 
 describe("the harmonograph", () => {

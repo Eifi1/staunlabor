@@ -3,10 +3,17 @@
  * bobs make the wave and the snakes, and from the end of the row, where every
  * pendulum hangs from the same bar and their lengths fan out.
  *
- * Each view is sized for the widest swing the row is let go at, not for the
- * swing on screen, so the picture does not breathe as the bobs move. The
- * angles are the caller's (`angleDeg`, the exact pendulum), one per pendulum,
- * longest first.
+ * Neither frame changes with the swing, so no picture changes its size,
+ * its proportions or its scale while the row is pulled aside or the swing's
+ * slider moves (Marcel, 2026-12-08: from 16° on both did, under the finger,
+ * and zooming out instead left them mostly empty):
+ * - the end view's frame holds the widest swing the page lets go at (45°):
+ *   the pendulums keep their full height, and a full pull fills the frame;
+ * - the view from above keeps the frame of a 15° swing; a wider swing's
+ *   offsets across the row are squeezed into it, the row itself still at
+ *   its true length.
+ * The angles are the caller's (`angleDeg`, the exact pendulum), one per
+ * pendulum, longest first.
  */
 
 import { useRef, useState, type PointerEvent } from "react";
@@ -17,6 +24,12 @@ import { holdTouch, svgPoint } from "@eifi1/ui-kit";
 
 /** The bobs' hue: the palette's hue for what moves by itself. */
 const BOB_HUE = 2;
+
+/** The swing the view from above is framed for, true to scale up to it. */
+const TOP_FRAME_DEG = 15;
+/** The widest swing the page lets go at (its slider's end, the pull's cap):
+ *  the end view's frame. */
+export const WIDEST_SWING_DEG = 45;
 
 const sinDeg = (deg: number) => Math.sin((deg * Math.PI) / 180);
 const cosDeg = (deg: number) => Math.cos((deg * Math.PI) / 180);
@@ -30,7 +43,7 @@ export function WaveTopView({
   lengthsM: number[];
   anglesDeg: number[];
   spacingM: number;
-  /** The widest swing the view must hold. */
+  /** The swing the row is let go at: wider than the frame's, it is squeezed in. */
   reachDeg: number;
 }) {
   const { t } = useTranslation();
@@ -38,9 +51,13 @@ export function WaveTopView({
   const colour = hue(BOB_HUE);
   const bob = spacingM * 0.3;
   const row = (lengthsM.length - 1) * spacingM;
-  const reach = Math.max(lengthsM[0] * sinDeg(Math.max(reachDeg, 5)), spacingM) + bob * 1.5;
+  const room = Math.max(lengthsM[0] * sinDeg(TOP_FRAME_DEG), spacingM);
+  const reach = room + bob * 1.5;
+  // The offsets across the row, squeezed for a swing wider than the frame's.
+  const widest = lengthsM[0] * sinDeg(reachDeg);
+  const squeeze = widest > room ? room / widest : 1;
   const margin = spacingM;
-  const points = anglesDeg.map((a, i) => [i * spacingM, lengthsM[i] * sinDeg(a)] as const);
+  const points = anglesDeg.map((a, i) => [i * spacingM, lengthsM[i] * sinDeg(a) * squeeze] as const);
   return (
     <svg
       viewBox={`${-margin} ${-reach} ${row + 2 * margin} ${2 * reach}`}
@@ -95,13 +112,11 @@ export function WaveTopView({
 export function WaveSideView({
   lengthsM,
   anglesDeg,
-  reachDeg,
   onPull,
   onLetGo,
 }: {
   lengthsM: number[];
   anglesDeg: number[];
-  reachDeg: number;
   onPull?: (deg: number) => void;
   onLetGo?: (deg: number) => void;
 }) {
@@ -115,7 +130,7 @@ export function WaveSideView({
   const colour = hue(BOB_HUE);
   const longest = lengthsM[0];
   const bob = longest * 0.035;
-  const half = Math.max(longest * sinDeg(Math.max(reachDeg, 5)), longest * 0.3) + bob * 2;
+  const half = longest * sinDeg(WIDEST_SWING_DEG) + bob * 2;
   const top = -bob * 2;
   const bottom = longest + bob * 2;
   // The pointer's angle from the bar. The box may be narrower than the view
@@ -125,7 +140,9 @@ export function WaveSideView({
     const p = svgPoint(svg, clientX, clientY);
     if (!p) return;
     const [x, y] = p;
-    const deg = Math.round(Math.min(45, Math.max(1, Math.abs(Math.atan2(x, Math.max(y, bob))) * (180 / Math.PI))));
+    const deg = Math.round(
+      Math.min(WIDEST_SWING_DEG, Math.max(1, Math.abs(Math.atan2(x, Math.max(y, bob))) * (180 / Math.PI))),
+    );
     last.current = deg;
     onPull?.(deg);
   };

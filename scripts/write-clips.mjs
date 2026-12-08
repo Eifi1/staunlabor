@@ -11,6 +11,7 @@
  *     node scripts/write-clips.mjs                     # every card
  *     node scripts/write-clips.mjs cone race           # these only
  *     node scripts/write-clips.mjs --lang en --seconds 12 cone
+ *     node scripts/write-clips.mjs --pace 0.25 waterwheel   # the exhibit's own pace
  *
  * The clips are not committed (`clips/` is in .gitignore): a few MB each, and
  * nothing on the site uses them.
@@ -21,10 +22,12 @@
  *   machine makes a slow run, never a stuttering or hurried clip. The previews
  *   draw from `requestAnimationFrame` and `performance.now`, which the clock
  *   drives. The run checks that the page's time over the frames is the
- *   clip's length. A clip still shows the preview's own pace: the pendulum
- *   wave's preview runs at twice the exhibit's time, the waterwheel's at four
- *   times, Foucault's at 3600 times (`PREVIEW_SPEED` and `preview ? n` in the
- *   pages).
+ *   clip's length. A clip still shows the preview's own pace: the
+ *   waterwheel's preview runs at four times the exhibit's time, Foucault's at
+ *   3600 times (`PREVIEW_SPEED` and `preview ? n` in the pages). `--pace`
+ *   scales the page's time per second of clip: 0.25 films the waterwheel's
+ *   preview at the exhibit's own pace, where a post's clip should show it
+ *   so (Marcel, 2026-12-08, of the pendulum wave's, then at twice).
  * - **The browser encodes**: the frames are played into a canvas at their
  *   rate and recorded by Chromium's MediaRecorder as MP4 (H.264), the one
  *   format every guide to LinkedIn's uploads agrees on. No ffmpeg, no package.
@@ -52,13 +55,15 @@ const PREROLL_DEFAULT_MS = 500;
 const PREROLL_MS = { smoke: 2500 };
 
 function options(argv) {
-  const out = { lang: "de-CH", seconds: 10, cards: [] };
+  const out = { lang: "de-CH", seconds: 10, pace: 1, cards: [] };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--lang") out.lang = argv[++i];
     else if (argv[i] === "--seconds") out.seconds = Number(argv[++i]);
+    else if (argv[i] === "--pace") out.pace = Number(argv[++i]);
     else out.cards.push(argv[i]);
   }
   if (!(out.seconds > 0 && out.seconds <= 60)) throw new Error("--seconds: 1 to 60");
+  if (!(out.pace > 0 && out.pace <= 10)) throw new Error("--pace: above 0, up to 10");
   return out;
 }
 
@@ -75,7 +80,7 @@ const settle = (page) =>
   );
 
 /** The card, loaded under the fake clock, and its frames as JPEG. */
-async function frames(page, origin, card, lang, seconds) {
+async function frames(page, origin, card, lang, seconds, pace) {
   // Paused at once: an installed clock otherwise also runs in real time, and
   // every screenshot's own time went into the clip on top of its 1/FPS.
   const start = Date.now();
@@ -96,7 +101,7 @@ async function frames(page, origin, card, lang, seconds) {
   for (let i = 0; i < seconds * FPS; i++) {
     // Whole milliseconds, 33, 33, 34, …: the clock rounds a step of 33.3 up,
     // which made each second 1.02.
-    await page.clock.runFor(Math.round(((i + 1) * 1000) / FPS) - Math.round((i * 1000) / FPS));
+    await page.clock.runFor(Math.round(((i + 1) * 1000 * pace) / FPS) - Math.round((i * 1000 * pace) / FPS));
     await settle(page);
     shots.push((await page.screenshot({ type: "jpeg", quality: 92 })).toString("base64"));
   }
@@ -104,8 +109,8 @@ async function frames(page, origin, card, lang, seconds) {
   // wrong speed: a clock left running added each screenshot's own time, and
   // the first clips ran several times too fast (Marcel, 2026-11-20).
   const filmed = (await page.evaluate(() => performance.now())) - before;
-  if (Math.abs(filmed - seconds * 1000) > 1) {
-    throw new Error(`${card}: ${(filmed / 1000).toFixed(2)} s of the page in ${seconds} s of clip`);
+  if (Math.abs(filmed - seconds * 1000 * pace) > 1) {
+    throw new Error(`${card}: ${(filmed / 1000).toFixed(2)} s of the page in ${seconds} s of clip at pace ${pace}`);
   }
   return shots;
 }
@@ -165,7 +170,7 @@ async function encode(page, shots) {
   return Buffer.from(base64, "base64");
 }
 
-const { lang, seconds, cards: asked } = options(process.argv.slice(2));
+const { lang, seconds, pace, cards: asked } = options(process.argv.slice(2));
 await withPreviewServer(PORTS.clips, asked, async ({ cards, origin }) => {
   await mkdir(OUT, { recursive: true });
   const browser = await chromium.launch();
@@ -183,7 +188,7 @@ await withPreviewServer(PORTS.clips, asked, async ({ cards, origin }) => {
       });
       page.on("pageerror", (error) => console.error(`  page error: ${error.message}`));
       try {
-        const shots = await frames(page, origin, card, lang, seconds);
+        const shots = await frames(page, origin, card, lang, seconds, pace);
         const file = path.join(OUT, lang === "de-CH" ? `${card}.mp4` : `${card}.${lang}.mp4`);
         const clip = await encode(encoder, shots);
         await writeFile(file, clip);
