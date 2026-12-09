@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.24](https://github.com/Eifi1/staunlabor/compare/v0.1.23...v0.1.24) (2026-12-09)
+
+### Added
+
+* **site:** a second picture docks beside the phone's view, units behind the numbers ([#20](https://github.com/Eifi1/staunlabor/issues/20)) ([3c4b369](https://github.com/Eifi1/staunlabor/commit/3c4b36965e17d932de5e4a16088fe5a2af036057))
+
 ## [0.1.23](https://github.com/Eifi1/staunlabor/compare/v0.1.22...v0.1.23) (2026-12-08)
 
 ### Fixed
