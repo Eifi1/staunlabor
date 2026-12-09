@@ -10,10 +10,12 @@ import { NumberField as KitNumberField } from "@eifi1/ui-kit";
  * what is sent is what is shown, and the decimal mark is the locale's. What is
  * left is the site's:
  *
- * * **The unit goes in the label** (`unitPlacement="label"`). These fields
- *   stand in narrow boxes — a slider's readout is one — and a suffix eats the
- *   digits a narrow box has room for. An empty unit is "no unit", not
- *   "Label ()".
+ * * **The unit stands behind the number**, the kit's default suffix (Marcel,
+ *   2026-12-09: units behind the numbers, not "Länge (m)" in the label). The
+ *   kit keeps it in the field's accessible name (since 0.72.1), so a screen
+ *   reader still hears "τ (s)". The narrowest box here, half a Laplace block
+ *   at 360 px, holds "123.45 Hz" with room to spare; a box that cannot is the
+ *   kit's `unitPlacement="label"`. An empty unit is "no unit", not "Label ()".
  * * **No NaN reaches the field**: a value that is not finite shows as empty.
  *
  * No write lock is passed on (`commit`): the site mounts no
@@ -46,7 +48,6 @@ export function NumberField({
     <KitNumberField
       label={label}
       unit={unit || undefined}
-      unitPlacement="label"
       className={className}
       value={Number.isFinite(value) ? value : null}
       digits={digits}

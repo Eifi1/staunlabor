@@ -26,6 +26,33 @@
  *
  * Which views stick is `app.css`'s alone: they are found by their computed
  * position. From `md` up nothing sticks, and nothing here runs.
+ *
+ * **The next picture docks beside it** (Marcel, 2026-12-08: "beim scrollen
+ * erst das obere oben antreffen und beim weiterbringen das weitere Bild
+ * daneben"). As the part's next drawing rises to the stuck view's row of
+ * buttons, it moves up into the stage beside the view, and the view moves
+ * over to make room; on the way back it goes back to its place. One picture,
+ * the first after the view; a chart does not dock, as its axes and labels
+ * need the width. The view keeps the size it shrank to and only moves aside
+ * (Marcel: "erst zentriert und falls ein zweites kommt wird es nach links
+ * geschoben, damit das zweite daneben passt"), and the picture takes the room
+ * left beside it, fitted to that room and not to the view's scale ("muss
+ * nicht unbedingt masshaltig sein"). Only a view so wide that the picture
+ * would get less than {@link DOCK_LEAST} of the width gives up the rest.
+ * The picture sticks where it docks, so the browser holds it there while the
+ * page scrolls on, and only its scale and its place within the stage come
+ * from here: a picture held by a script lags a frame behind the finger.
+ * Its place in the column stays where it was, empty while it is docked, so
+ * nothing under it moves.
+ *
+ * Each picture's caption goes with it (Marcel: "Bildunterschrift sollte auch
+ * mitwandern"): side by side and smaller, the two need their names, "from
+ * above", "from the end of the row". A caption keeps its text's size and wraps
+ * to its picture's width under it; its place in the column keeps its height.
+ * At the part's foot the stage leaves as one, the two pictures, their
+ * captions, the row and the cover together: each box sticks only within the
+ * part, by its own height, and the docked picture had stayed behind while the
+ * view left ("Es sollten beide verschwinden").
  */
 
 import { useLayoutEffect, type RefObject } from "react";
@@ -49,6 +76,157 @@ const CHOICES = ".side-top";
 /** A drawing that sticks is mostly an SVG, which has no `offsetHeight`. */
 type Box = HTMLElement | SVGElement;
 
+/** The least share of the stage's width a docked picture gets: a tall one
+ *  beside a wide strip would otherwise shrink to a sliver. */
+export const DOCK_LEAST = 0.3;
+
+/** The docked pair's height at most, as a share of the screen's: a stuck
+ *  view's own at its smallest, `app.css`'s 40 % less {@link SHRINK}. */
+export const DOCK_MAX = 0.4 * (1 - SHRINK);
+
+/** A drawing big enough to be a picture of the exhibit; an icon, a knob or a
+ *  slider's track is not one. */
+const PICTURE = { width: 150, height: 80 };
+
+/** Between a docked picture and its caption: a figure's `space-y-1`. */
+const CAPTION_GAP = 4;
+
+/** A caption in the stage is two lines at most, the rest cut off: it names
+ *  the picture there, and a legend (the window's run to eleven lines beside
+ *  a picture 120 pixels wide) made the stage 355 pixels tall. Its first
+ *  words name it: "Das Becken im Schnitt, …". */
+const CAPTION_CLAMP = {
+  display: "-webkit-box",
+  "-webkit-box-orient": "vertical",
+  "-webkit-line-clamp": "2",
+  overflow: "hidden",
+};
+
+/** A box within another, or on the screen, in pixels. */
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** The stage with a picture docked: its height, and where the view's picture
+ *  and the docked one stand, from the column's left and the stage's top. */
+export interface DockLayout {
+  height: number;
+  first: Rect;
+  second: Rect;
+}
+
+/**
+ * The view's picture, `width1` × `height1` as it shrank, and beside it the
+ * next one, `second` wide for every pixel of its height, in `width` with
+ * `gap` between them. The view keeps its size and stands at the stage's top,
+ * unless the room left would be less than {@link DOCK_LEAST} of the width: then
+ * it is made narrower, to the rest. The next picture fills the room left, as
+ * tall as that allows up to `maxHeight`, level with the view's middle if it is
+ * the lower of the two. The pair stands in the middle of the width.
+ */
+export function dockLayout(
+  width1: number,
+  height1: number,
+  second: number,
+  width: number,
+  gap: number,
+  maxHeight: number,
+): DockLayout {
+  const room = Math.max(width - gap, 0);
+  const w1 = Math.min(width1, (1 - DOCK_LEAST) * room);
+  const h1 = (height1 * w1) / width1;
+  let w2 = room - w1;
+  let h2 = w2 / second;
+  if (h2 > maxHeight) [h2, w2] = [maxHeight, maxHeight * second];
+  const left = (width - (w1 + gap + w2)) / 2;
+  return {
+    height: Math.max(h1, h2),
+    first: { x: left, y: 0, w: w1, h: h1 },
+    second: { x: left + w1 + gap, y: Math.max(0, (h1 - h2) / 2), w: w2, h: h2 },
+  };
+}
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const lerpRect = (a: Rect, b: Rect, t: number): Rect => ({
+  x: lerp(a.x, b.x, t),
+  y: lerp(a.y, b.y, t),
+  w: lerp(a.w, b.w, t),
+  h: lerp(a.h, b.h, t),
+});
+
+/** The transform, from the box's top left, that draws `inner` (a rect within
+ *  the box, which stands at `left`, `top` on the screen) at `target`. */
+function toRect(inner: Rect, left: number, top: number, target: Rect): string {
+  const k = target.w / inner.w;
+  return `translate(${target.x - left - k * inner.x}px, ${target.y - top - k * inner.y}px) scale(${k})`;
+}
+
+/** The drawings of `root` that are pictures: an SVG or a canvas big enough,
+ *  not a chart's, not within a control, and not within another. */
+function picturesIn(root: Element): Box[] {
+  const all = [...root.querySelectorAll<Box>("svg, canvas")].filter((el) => {
+    if (el.closest(".recharts-wrapper, button, [role=slider], [role=radiogroup]")) return false;
+    const box = el.getBoundingClientRect();
+    return box.width >= PICTURE.width && box.height >= PICTURE.height;
+  });
+  return all.filter((el) => !all.some((other) => other !== el && other.contains(el)));
+}
+
+/**
+ * Where a drawing stands within `box` (a box that holds it, or its own): its
+ * whole box, not the picture letterboxed in it. A drawing's frame and ground
+ * are its box's (`VIEW_FRAME`), so a picture fitted alone left the rest of
+ * its frame beside it, over the other picture and past the screen's edge;
+ * and some draw past their view box, their labels too.
+ */
+function pictureRect(el: Box, box: DOMRect): Rect {
+  const own = el.getBoundingClientRect();
+  return { x: own.left - box.left, y: own.top - box.top, w: own.width, h: own.height };
+}
+
+/** A picture's caption, which goes into the stage with it. */
+interface Caption {
+  el: HTMLElement;
+  /** Its top within the part, unstuck, and its left within the part at its
+   *  picture's width. */
+  offset: number;
+  left: number;
+  /** Its height as it stands in the column, its margin below, and its height
+   *  wrapped to the picture's width in the stage. */
+  height: number;
+  below: number;
+  narrow: number;
+  /** That width, and where it sticks: where it stands when its picture has docked. */
+  width: number;
+  stick: number;
+}
+
+interface Dock {
+  /** The box in the column that holds the picture, sticky where it docks. */
+  box: Box;
+  /** Its top within the part, and its left within the column, unstuck; its
+   *  height and its margin below, which the part's foot pushes up. */
+  offset: number;
+  left: number;
+  height: number;
+  below: number;
+  /** The docked picture within that box, and whether the box holds more. */
+  picture: Rect;
+  clip: string | null;
+  /** The view's own picture within its box, and its box's left and width. */
+  first: Rect;
+  viewLeft: number;
+  viewWidth: number;
+  layout: DockLayout;
+  /** The view's caption and the docked picture's, and the stage's height
+   *  with them. */
+  captions: { first: Caption | null; second: Caption | null };
+  stage: number;
+}
+
 interface Stage {
   view: Box;
   /** Its top within the part, as it would stand without sticking. */
@@ -58,7 +236,69 @@ interface Stage {
   top: number;
   /** The card's row of buttons, kept under it, and the room between them. */
   row: HTMLElement | null;
+  rowHeight: number;
   gap: number;
+  /** The next picture, which docks beside the view, if the part has one. */
+  dock: Dock | null;
+}
+
+/** How far a picture has docked, 0 to 1: from when its top (unstuck) rises
+ *  past `start`, under the row, to when it reaches `top`, where it sticks. */
+export function dockProgress(pictureTop: number, start: number, top: number): number {
+  if (start <= top) return pictureTop <= top ? 1 : 0;
+  return Math.min(Math.max((start - pictureTop) / (start - top), 0), 1);
+}
+
+/** The caption of `figure`, if it is a figure and has one. */
+function captionOf(figure: Element | null | undefined): HTMLElement | null {
+  if (figure?.tagName.toLowerCase() !== "figure") return null;
+  return (
+    [...figure.children].find((child): child is HTMLElement => child.tagName.toLowerCase() === "figcaption") ?? null
+  );
+}
+
+/** What placing a caption in the stage sets on it, and takes off again. */
+const CAPTION_STYLES = [
+  "position",
+  "top",
+  "z-index",
+  "width",
+  "margin-bottom",
+  "transform",
+  "opacity",
+  ...Object.keys(CAPTION_CLAMP),
+];
+
+function unplace(caption: Caption | null) {
+  for (const name of CAPTION_STYLES) caption?.el.style.removeProperty(name);
+}
+
+/** The nearest ancestor of `el` as wide as the window, short of the body. */
+function acrossWindow(el: Element): HTMLElement | null {
+  for (let at = el.parentElement; at && at !== document.body; at = at.parentElement) {
+    const box = at.getBoundingClientRect();
+    if (box.left <= 0.5 && box.right >= window.innerWidth - 0.5) return at;
+  }
+  return null;
+}
+
+/** The first picture after `view` in the column `boxes` lay out (in the
+ *  markup's order), not in the card's `row` or `choices`, and the box it is in. */
+function nextPicture(
+  section: Element,
+  boxes: readonly Element[],
+  view: Box,
+  skip: readonly (Element | null)[],
+): { picture: Box; box: Element } | null {
+  const at = boxes.indexOf(view);
+  if (at < 0) return null;
+  for (const picture of picturesIn(section)) {
+    if (view.contains(picture)) continue;
+    const box = boxes.find((b) => b.contains(picture));
+    if (!box || boxes.indexOf(box) <= at || skip.some((s) => s?.contains(picture))) continue;
+    return { picture, box };
+  }
+  return null;
 }
 
 /** The scale of a view that has stuck and been scrolled `past` pixels since. */
@@ -115,18 +355,43 @@ export function usePhoneStage(part: RefObject<HTMLElement | null>) {
     const phone = window.matchMedia(PHONE);
     let stages: Stage[] = [];
     let ordered: Box[] = [];
+    // What docking changed besides the order and the transforms: a figure
+    // laid flat round the docked picture, its caption drawn up to it, the
+    // docked box's own styles, all given back by `release`.
+    let undo: (() => void)[] = [];
     let frame = 0;
 
+    /** Sets inline styles on `el`, and what they were on `undo`. */
+    const set = (el: Box, styles: Record<string, string>) => {
+      const before = Object.keys(styles).map((name) => [name, el.style.getPropertyValue(name)] as const);
+      for (const [name, value] of Object.entries(styles)) el.style.setProperty(name, value);
+      undo.push(() => before.forEach(([name, value]) => el.style.setProperty(name, value)));
+    };
+
     const release = () => {
-      for (const { view, row } of stages) {
+      for (const { view, row, dock } of stages) {
         view.style.transform = "";
         view.style.removeProperty("--view-w");
+        view.style.removeProperty("transform-origin");
+        view.style.removeProperty("box-shadow");
         row?.removeAttribute("data-stage-row");
         row?.style.removeProperty("top");
+        if (dock) {
+          dock.box.style.transform = "";
+          dock.box.style.removeProperty("transform-origin");
+          dock.box.style.removeProperty("clip-path");
+          unplace(dock.captions.first);
+          unplace(dock.captions.second);
+        }
       }
+      section.style.removeProperty("--dock-h");
+      section.style.removeProperty("--dock-shift");
+      section.removeAttribute("data-docking");
       for (const box of ordered) box.style.order = "";
+      for (const step of undo.reverse()) step();
       stages = [];
       ordered = [];
+      undo = [];
     };
 
     const measure = () => {
@@ -135,14 +400,43 @@ export function usePhoneStage(part: RefObject<HTMLElement | null>) {
       const views = [...section.querySelectorAll<Box>(CANDIDATES)].filter(
         (el) => getComputedStyle(el).position === "sticky",
       );
+      const cards = views.map((view) => ({
+        row: view.closest(".widget-card")?.querySelector<HTMLElement>(ROW) ?? null,
+        choices: (view.closest(".side-grid") ?? view.closest(".widget-card"))?.querySelector(CHOICES) ?? null,
+      }));
+
+      // The picture to dock, before the order: a figure round it is laid flat
+      // here, so the picture is a box of the column of its own and its caption
+      // and its text stay in the column when it docks, and the order must
+      // count their boxes. Only in a part that is the column itself (not a
+      // card with its own view, `SIDE.own`), and beside its first view.
+      const first = views[0] && columnOf(views[0]) === section ? views[0] : null;
+      let docked: { picture: Box; box: Box; caption: HTMLElement | null } | null = null;
+      if (first) {
+        const found = nextPicture(section, laidOut(section), first, [cards[0].row, cards[0].choices]);
+        if (found) {
+          let box = found.box;
+          let caption: HTMLElement | null = null;
+          if (box.tagName.toLowerCase() === "figure") {
+            const inner = [...box.children].find((child) => child.contains(found.picture));
+            if (inner) {
+              set(box as Box, { display: "contents" });
+              caption = captionOf(box);
+              if (caption && caption === inner.nextElementSibling) set(caption, { "margin-top": "-0.75rem" });
+              box = inner;
+            }
+          }
+          docked = { picture: found.picture, box: box as Box, caption };
+        }
+      }
+
       // The order first: it moves the boxes the measure below reads.
       const columns = new Map<Element, Element[]>();
-      const rows = views.map((view) => {
+      const rows = views.map((view, i) => {
         const column = columnOf(view);
         if (!column) return null;
         const boxes = columns.get(column) ?? laidOut(column);
-        const row = view.closest(".widget-card")?.querySelector<HTMLElement>(ROW) ?? null;
-        const choices = (view.closest(".side-grid") ?? view.closest(".widget-card"))?.querySelector(CHOICES) ?? null;
+        const { row, choices } = cards[i];
         columns.set(column, stageOrder(boxes, view, row, choices));
         return row && boxes.includes(row) ? row : null;
       });
@@ -163,28 +457,208 @@ export function usePhoneStage(part: RefObject<HTMLElement | null>) {
       const tops = views.map((el) => parseFloat(getComputedStyle(el).top) || 0);
       const inline = views.map((el) => el.style.position);
       for (const el of views) el.style.position = "static";
-      const base = section.getBoundingClientRect().top;
+      const part = section.getBoundingClientRect();
       stages = views.map((view, i) => {
         const box = view.getBoundingClientRect();
         view.style.setProperty("--view-w", `${box.width}px`);
         const column = columnOf(view);
         const gap = column ? parseFloat(getComputedStyle(column).rowGap) || 0 : 0;
-        return { view, offset: box.top - base, height: box.height, top: tops[i], row: rows[i], gap };
+        const row = rows[i];
+        return {
+          view,
+          offset: box.top - part.top,
+          height: box.height,
+          top: tops[i],
+          row,
+          rowHeight: row?.getBoundingClientRect().height ?? 0,
+          gap,
+          dock: view === first && docked ? dockOf(view, box, docked, part, tops[i]) : null,
+        };
       });
       views.forEach((el, i) => (el.style.position = inline[i]));
       update();
     };
 
+    /** The docked picture's measure, and its box made sticky where it docks:
+     *  its picture's top at the view's `top`. */
+    function dockOf(
+      view: Box,
+      viewBox: DOMRect,
+      docked: { picture: Box; box: Box; caption: HTMLElement | null },
+      part: DOMRect,
+      top: number,
+    ): Dock | null {
+      const box = docked.box.getBoundingClientRect();
+      const picture = pictureRect(docked.picture, box);
+      const own = view instanceof SVGSVGElement || view instanceof HTMLCanvasElement ? view : picturesIn(view)[0];
+      const first = own ? pictureRect(own, viewBox) : null;
+      if (!first || first.w <= 0 || first.h <= 0 || picture.w <= 0 || picture.h <= 0) return null;
+      const whole = Math.abs(picture.w - box.width) < 1 && Math.abs(picture.h - box.height) < 1;
+      // Above the row of buttons, which it passes on its way up into the stage.
+      set(docked.box, { position: "sticky", top: `${top - picture.y}px`, "z-index": "12" });
+      // A box cut down to its picture still counts whole, cut part and all, for
+      // the page's width in WebKit: the page scrolled sideways on 3 exhibits in
+      // Safari's engine while docked, not in Chromium's. The nearest ancestor
+      // as wide as the window clips it; `clip`, unlike `hidden`, makes no
+      // scroll container, so everything in it still sticks.
+      const across = whole ? null : acrossWindow(section);
+      if (across) set(across, { "overflow-x": "clip" });
+      const offset = box.top - part.top;
+      const layout = dockLayout(
+        (1 - SHRINK) * first.w,
+        (1 - SHRINK) * first.h,
+        picture.w / picture.h,
+        part.width,
+        8,
+        DOCK_MAX * window.innerHeight,
+      );
+      // The view's caption has scrolled up under the stage by the time a
+      // picture docks, and sticks at its top; the docked picture's sticks
+      // where it stands once its picture has docked.
+      const captions = {
+        first: caption(captionOf(view.parentElement), layout.first.w, part, () => top),
+        second: caption(docked.caption, layout.second.w, part, (at) => top + at - offset - picture.y),
+      };
+      const under = (slot: Rect, c: Caption | null) => slot.y + slot.h + (c ? CAPTION_GAP + c.narrow : 0);
+      return {
+        box: docked.box,
+        offset,
+        left: box.left - part.left,
+        height: box.height,
+        below: parseFloat(getComputedStyle(docked.box).marginBottom) || 0,
+        picture,
+        clip: whole
+          ? null
+          : `inset(${picture.y}px ${box.width - picture.x - picture.w}px ${box.height - picture.y - picture.h}px ${picture.x}px)`,
+        first,
+        viewLeft: viewBox.left - part.left,
+        viewWidth: viewBox.width,
+        layout,
+        captions,
+        stage: Math.max(under(layout.first, captions.first), under(layout.second, captions.second)),
+      };
+    }
+
+    /** A caption's measure: as it stands, and wrapped to `width`, its
+     *  picture's in the stage, cut to two lines (set for the read, and taken
+     *  off again). */
+    function caption(el: HTMLElement | null, width: number, part: DOMRect, stick: (at: number) => number) {
+      if (!el) return null;
+      const box = el.getBoundingClientRect();
+      const stage = { width: `${width}px`, ...CAPTION_CLAMP };
+      const before = Object.keys(stage).map((name) => [name, el.style.getPropertyValue(name)] as const);
+      for (const [name, value] of Object.entries(stage)) el.style.setProperty(name, value);
+      const narrow = el.getBoundingClientRect();
+      for (const [name, value] of before) el.style.setProperty(name, value);
+      const offset = box.top - part.top;
+      return {
+        el,
+        offset,
+        left: narrow.left - part.left,
+        height: box.height,
+        below: parseFloat(getComputedStyle(el).marginBottom) || 0,
+        narrow: narrow.height,
+        width,
+        stick: stick(offset),
+      } satisfies Caption;
+    }
+
+    /** `c` centred under its picture where `picture` draws it, as far in as
+     *  `fade` (the view's caption comes up from under the stage). */
+    function place(c: Caption | null, picture: Rect, part: DOMRect, fade: number) {
+      if (!c) return;
+      // Where it stands, sticky: the part's foot pushes it up by its height
+      // in the column and its margin below, which keep their sum.
+      const at = Math.min(Math.max(part.top + c.offset, c.stick), part.bottom - c.height - c.below);
+      const x = picture.x + (picture.w - c.width) / 2 - (part.left + c.left);
+      const y = picture.y + picture.h + CAPTION_GAP - at;
+      const style = c.el.style;
+      style.setProperty("position", "sticky");
+      style.setProperty("top", `${c.stick}px`);
+      style.setProperty("z-index", "12");
+      style.setProperty("width", `${c.width}px`);
+      // Wrapped narrower it is taller: the margin gives the column back the difference.
+      style.setProperty("margin-bottom", `${c.below + c.height - c.narrow}px`);
+      style.setProperty("transform", `translate(${x}px, ${y}px)`);
+      style.setProperty("opacity", String(fade));
+      for (const [name, value] of Object.entries(CAPTION_CLAMP)) style.setProperty(name, value);
+    }
+
     function update() {
       frame = 0;
       // A page that swapped its view (a tab, a build that arrived) is measured anew.
-      if (stages.some(({ view }) => !view.isConnected)) return measure();
-      const base = section.getBoundingClientRect().top;
-      for (const { view, offset, height, top, row, gap } of stages) {
-        const scale = shrinkScale(top - (base + offset), height);
-        view.style.transform = scale < 1 ? `scale(${scale})` : "";
-        // The row sticks at the view's foot as it is drawn, shrunk or not.
-        row?.style.setProperty("top", `${top + height * scale + gap}px`);
+      if (stages.some(({ view, dock }) => !view.isConnected || (dock && !dock.box.isConnected))) return measure();
+      const part = section.getBoundingClientRect();
+      for (const { view, offset, height, top, row, rowHeight, gap, dock } of stages) {
+        const scale = shrinkScale(top - (part.top + offset), height);
+        let stage = height * scale;
+        const p = dock ? dockProgress(part.top + dock.offset + dock.picture.y, top + stage + gap + rowHeight, top) : 0;
+        if (!dock || p <= 0) {
+          view.style.transform = scale < 1 ? `scale(${scale})` : "";
+          view.style.removeProperty("transform-origin");
+          view.style.removeProperty("box-shadow");
+          if (dock) {
+            dock.box.style.transform = "";
+            dock.box.style.removeProperty("clip-path");
+            unplace(dock.captions.first);
+            unplace(dock.captions.second);
+            section.style.removeProperty("--dock-h");
+            section.style.removeProperty("--dock-shift");
+            section.removeAttribute("data-docking");
+          }
+        } else {
+          const { layout, first, picture, captions } = dock;
+          const left = part.left;
+          stage = lerp(stage, dock.stage, p);
+          // At the part's foot the stage leaves as one, as far up as the
+          // foot pushes the row under it (that is the row's own sticking).
+          const shift = Math.min(0, part.bottom - (top + stage + (row ? gap + rowHeight : 0)));
+          // Where the view's box stands: stuck, or pushed up by the foot by
+          // its own height, sooner or later than the stage.
+          const viewTop = Math.min(Math.max(part.top + offset, top), part.bottom - height);
+          // The view's picture as the shrink draws it (from its top centre),
+          // on its way to its place in the stage.
+          const viewLeft = left + dock.viewLeft;
+          const shrunk: Rect = {
+            x: viewLeft + dock.viewWidth / 2 + scale * (first.x - dock.viewWidth / 2),
+            y: viewTop + scale * first.y,
+            w: scale * first.w,
+            h: scale * first.h,
+          };
+          const firstAt = lerpRect(
+            shrunk,
+            { ...layout.first, x: left + layout.first.x, y: top + shift + layout.first.y },
+            p,
+          );
+          view.style.setProperty("transform-origin", "0 0");
+          view.style.transform = toRect(first, viewLeft, viewTop, firstAt);
+          // The stage's cover (`app.css`, `--dock-h`) hides what scrolls past
+          // beside and under the two, so the view's own covers go.
+          view.style.setProperty("box-shadow", "none");
+          // The docked box stands where it scrolls to, or sticks, until the
+          // part's foot takes it on (its margin below with it).
+          const boxTop = Math.min(
+            Math.max(part.top + dock.offset, top - picture.y),
+            part.bottom - dock.height - dock.below,
+          );
+          const boxLeft = left + dock.left;
+          const unstuck: Rect = { x: boxLeft + picture.x, y: boxTop + picture.y, w: picture.w, h: picture.h };
+          const secondAt = lerpRect(
+            unstuck,
+            { ...layout.second, x: left + layout.second.x, y: top + shift + layout.second.y },
+            p,
+          );
+          dock.box.style.setProperty("transform-origin", "0 0");
+          dock.box.style.transform = toRect(picture, boxLeft, boxTop, secondAt);
+          if (dock.clip) dock.box.style.setProperty("clip-path", dock.clip);
+          place(captions.first, firstAt, part, p);
+          place(captions.second, secondAt, part, 1);
+          section.style.setProperty("--dock-h", `${stage}px`);
+          section.style.setProperty("--dock-shift", `${shift}px`);
+          section.setAttribute("data-docking", "");
+        }
+        // The row sticks at the stage's foot as it is drawn, shrunk or not.
+        row?.style.setProperty("top", `${top + stage + gap}px`);
       }
     }
 

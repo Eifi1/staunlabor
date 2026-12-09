@@ -99,7 +99,12 @@
    side, one and two of its own widths away (`--view-w`, set there): they
    touch the view at any size and reach past the screen's edges. */
 @media (width < 48rem) {
+  /* Where the stage stands: a few pixels under the header (3.5rem and its
+     1px line), so a frame's rounded top corners show. Flush under it, the
+     header's line lay on the frames' top edges and cut their corners (Marcel,
+     2026-12-08: "Die oberen Radien der Bilder sind abgeschnitten"). */
   .try-it {
+    --stage-top: calc(3.5rem + 0.375rem);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -119,7 +124,7 @@
   .try-it :is(.side-views, .view-group) > figure:first-child > :first-child:not(.view-group),
   .try-it .sticky-view {
     position: sticky;
-    top: 3.5rem;
+    top: var(--stage-top);
     z-index: 10;
     transform-origin: top center;
     box-shadow:
@@ -153,6 +158,27 @@
     box-shadow:
       0 -1rem 0 0 var(--cover, var(--bg-page)),
       0 0.5rem 0.75rem -0.5rem rgb(0 0 0 / 0.35);
+  }
+  /* The stage while a picture docks beside the view (`phone-stage.ts`, Marcel,
+     2026-12-08: "das weitere Bild daneben"): the two stand smaller than the
+     view did, side by side, and what scrolls past under and beside them is
+     hidden by this cover, the stage's height (`--dock-h`), under the header.
+     It takes no room: its height and the column's gap are given back below
+     it. Under the views and the row, over the rest. At the part's foot the
+     stage leaves as one (`--dock-shift`), the cover with it. */
+  .try-it[data-docking]::before {
+    content: "";
+    order: -1;
+    position: sticky;
+    top: calc(var(--stage-top) + var(--dock-shift, 0px));
+    z-index: 9;
+    height: var(--dock-h, 0px);
+    margin-bottom: calc(-1 * var(--dock-h, 0px) - 1rem);
+    background: var(--cover, var(--bg-page));
+    box-shadow:
+      0 -0.75rem 0 0 var(--cover, var(--bg-page)),
+      0 0.5rem 0.75rem -0.5rem rgb(0 0 0 / 0.35);
+    pointer-events: none;
   }
   /* A part whose cards each bring a view of their own (`SIDE.own`; /contact
      and /sky, Marcel, 2026-12-05: "zwei voneinander getrennte Bereiche"):

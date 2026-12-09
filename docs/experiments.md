@@ -128,6 +128,35 @@ view's foot, follows it as it shrinks and keeps its own size. The markup's
 order, which a screen reader and the keyboard follow, is unchanged, and from
 `md` up nothing moves.
 
+**The next picture docks beside it** (Marcel, 2026-12-08: "erst das obere oben
+antreffen und beim weiterbringen das weitere Bild daneben", "nicht hälftig",
+"nicht unbedingt masshaltig"; then "erst zentriert und falls ein zweites kommt
+wird es nach links geschoben, damit das zweite daneben passt"): on a phone, the
+first picture after the stuck view in the part's column (an SVG or canvas of
+150 × 80 px or more, never a chart) docks beside it as it rises to the button
+row. The view keeps the size it shrank to and only moves aside; the picture
+takes the room left (the view keeps at most 70 % of the width), its height
+capped at about a quarter of the screen's (`DOCK_MAX`), level with the view's
+middle if lower. Scrolling drives it both ways, back up too. The docked picture
+sticks where it docks (the browser pins it, without a frame's lag), a cover
+behind the pair hides what scrolls past, and a figure round it is laid flat so
+its text stays in the column. Each picture's caption goes into the stage with
+it, under it and as wide as it (Marcel: "Bildunterschrift sollte auch
+mitwandern"; side by side the two need their names), two lines at most: a
+legend is cut there (/window's ran to eleven lines and made the stage 355 px
+tall). Its place in the column stays empty while it is docked, so nothing
+under it moves. At the part's foot the stage leaves as one, both pictures,
+their captions, the row and the cover: each box sticks only by its own height,
+and the docked picture had stayed while the view left (Marcel: "Es sollten
+beide verschwinden"). The stage stands 6 px under the header (`--stage-top`),
+docked or not: flush under it, the header's line cut the frames' rounded top
+corners. 24 of the 85 exhibits have such a
+picture (measured at 390 px in Chromium and in Playwright's WebKit, Safari's
+engine, 2026-12-08). In WebKit a box cut down to its picture (`clip-path`)
+still widened the page by its whole size, so 3 of them scrolled sideways while
+docked; the nearest ancestor as wide as the window clips it (`overflow-x:
+clip`, which keeps the sticking).
+
 The prose reads at 75 characters a line at most (a paragraph across a wide
 screen ran to some 250); the figures, charts and equations keep the page's
 full width. The frame (`exhibit-frame.tsx`) owns all of this, so every page
