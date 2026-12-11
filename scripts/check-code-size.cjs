@@ -78,10 +78,16 @@ function sources(dir = SOURCE, out = []) {
 }
 
 /** The 0-based lines that hold code: every token but whitespace-only JSX text. Comments
- *  are trivia in the TypeScript AST, so a token's start already skips them. */
+ *  are trivia in the TypeScript AST, so a token's start already skips them; a JSDoc block
+ *  is not: `getChildren()` hands it over as a node of its own, so it is skipped here. */
 function codeLines(sf) {
   const lines = new Set();
   const visit = (node) => {
+    if (
+      node.kind >= ts.SyntaxKind.FirstJSDocNode &&
+      node.kind <= ts.SyntaxKind.LastJSDocNode
+    )
+      return;
     const kids = node.getChildren(sf);
     if (kids.length === 0) {
       if (node.kind === ts.SyntaxKind.EndOfFileToken) return;
