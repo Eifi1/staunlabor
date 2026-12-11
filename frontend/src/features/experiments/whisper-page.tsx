@@ -365,75 +365,7 @@ function WhisperPlay({
               onChange={(v) => setVolume(Math.min(100, Math.max(0, v)))}
             />
           )}
-          <Figures
-            tiles={[
-              {
-                key: "real_with",
-                label: t("experiments.whisper.figures.real_with"),
-                value: shown.real_with_db,
-                digits: 1,
-                unit: "dB",
-              },
-              {
-                key: "with",
-                label: t("experiments.whisper.figures.with"),
-                value: shown.with_db,
-                digits: 1,
-                unit: "dB",
-              },
-              {
-                key: "real_open",
-                label: t("experiments.whisper.figures.real_open"),
-                value: shown.real_open_db,
-                digits: 1,
-                unit: "dB",
-              },
-              {
-                key: "open",
-                label: t("experiments.whisper.figures.open"),
-                value: shown.open_db,
-                digits: 1,
-                unit: "dB",
-              },
-              { key: "aim", label: t("experiments.whisper.figures.aim"), value: shown.aim_db, digits: 1, unit: "dB" },
-              {
-                key: "caught",
-                label: t("experiments.whisper.figures.caught"),
-                value: shown.caught * 100,
-                digits: 0,
-                unit: "%",
-              },
-            ]}
-          />
-          <Figures
-            title={t("experiments.whisper.figures.losses")}
-            tiles={[
-              {
-                key: "point",
-                label: t("experiments.whisper.figures.loss_point", {
-                  point: formatNumber(shown.point_efficiency, 2, locale),
-                  ideal: formatNumber(d.efficiency, 2, locale),
-                }),
-                value: 20 * Math.log10(shown.point_efficiency / d.efficiency),
-                digits: 1,
-                unit: "dB",
-              },
-              {
-                key: "ear",
-                label: t("experiments.whisper.figures.loss_ear"),
-                value: shown.ear_db,
-                digits: 1,
-                unit: "dB",
-              },
-              {
-                key: "air",
-                label: t("experiments.whisper.figures.loss_air"),
-                value: -shown.air_db,
-                digits: 1,
-                unit: "dB",
-              },
-            ]}
-          />
+          <WhisperTiles shown={shown} dishes={d} />
         </div>
       </div>
       <HeldAnswer held={held}>
@@ -450,5 +382,84 @@ function WhisperPlay({
         </p>
       </HeldAnswer>
     </WidgetCard>
+  );
+}
+
+/** The levels at the ear, with and without the dishes, estimated and ideal; and where the estimate loses against the ideal. */
+function WhisperTiles({ shown, dishes: d }: { shown: WhisperFigures; dishes: Dishes }) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  return (
+    <>
+      <Figures
+        tiles={[
+          {
+            key: "real_with",
+            label: t("experiments.whisper.figures.real_with"),
+            value: shown.real_with_db,
+            digits: 1,
+            unit: "dB",
+          },
+          {
+            key: "with",
+            label: t("experiments.whisper.figures.with"),
+            value: shown.with_db,
+            digits: 1,
+            unit: "dB",
+          },
+          {
+            key: "real_open",
+            label: t("experiments.whisper.figures.real_open"),
+            value: shown.real_open_db,
+            digits: 1,
+            unit: "dB",
+          },
+          {
+            key: "open",
+            label: t("experiments.whisper.figures.open"),
+            value: shown.open_db,
+            digits: 1,
+            unit: "dB",
+          },
+          { key: "aim", label: t("experiments.whisper.figures.aim"), value: shown.aim_db, digits: 1, unit: "dB" },
+          {
+            key: "caught",
+            label: t("experiments.whisper.figures.caught"),
+            value: shown.caught * 100,
+            digits: 0,
+            unit: "%",
+          },
+        ]}
+      />
+      <Figures
+        title={t("experiments.whisper.figures.losses")}
+        tiles={[
+          {
+            key: "point",
+            label: t("experiments.whisper.figures.loss_point", {
+              point: formatNumber(shown.point_efficiency, 2, locale),
+              ideal: formatNumber(d.efficiency, 2, locale),
+            }),
+            value: 20 * Math.log10(shown.point_efficiency / d.efficiency),
+            digits: 1,
+            unit: "dB",
+          },
+          {
+            key: "ear",
+            label: t("experiments.whisper.figures.loss_ear"),
+            value: shown.ear_db,
+            digits: 1,
+            unit: "dB",
+          },
+          {
+            key: "air",
+            label: t("experiments.whisper.figures.loss_air"),
+            value: -shown.air_db,
+            digits: 1,
+            unit: "dB",
+          },
+        ]}
+      />
+    </>
   );
 }
