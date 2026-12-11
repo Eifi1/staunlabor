@@ -964,6 +964,37 @@ class ShipIn(_In):
     damping_per_s: float = Field(ge=0, le=10, default=0.5)
 
 
+# ── the balancing forks ──────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/forks.ts``).
+
+
+class ForksForkIn(_In):
+    """One table fork, bounded as the engine's ``TableFork``: its length, its
+    mass, its head and the head's height seen from the side."""
+
+    length_m: float = Field(ge=0.05, le=0.5, default=0.205)
+    mass_kg: float = Field(ge=0.001, le=0.5, default=0.038)
+    head_m: float = Field(gt=0, lt=0.5, default=0.06)
+    head_height_m: float = Field(ge=0, le=0.05, default=0.01)
+
+
+class ForksToothpickIn(_In):
+    length_m: float = Field(ge=0.02, le=0.3, default=0.065)
+    mass_kg: float = Field(ge=0, le=0.01, default=0.00013)
+
+
+class ForkBalanceIn(_In):
+    """The engine's ``ForkBalance``: the forks, the toothpick, how far out from
+    the rim the forks hold it and their angle below it, and whether it is
+    burnt back to the rim."""
+
+    fork: ForksForkIn = ForksForkIn()
+    toothpick: ForksToothpickIn = ForksToothpickIn()
+    crossing_m: float = Field(ge=0.01, le=0.3, default=0.05)
+    angle_deg: float = Field(ge=-30, le=100, default=60.0)
+    burnt: bool = False
+
+
 # ── the glass-bead rainbow ───────────────────────────────────────────────────
 # No route: the page asks the port (``simulate/rainbow.ts``).
 
@@ -1724,6 +1755,305 @@ class WaterRocketIn(_In):
     exponent: float = Field(ge=1, le=1.4, default=1.4)
 
 
+# ── the siren ────────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/siren.ts``).
+
+
+class SirenRingIn(_In):
+    """One ring of holes, bounded as the engine's ``Ring`` (which also wants an
+    even number of holes where the gaps alternate)."""
+
+    holes: int = Field(ge=2, le=120)
+    shift: float = Field(ge=0, le=0.25, default=0.0)
+
+
+class SirenDiscIn(_In):
+    """The exhibit's disc, bounded as the engine's ``Disc`` (whose rings each
+    have their own number of holes), and the speed the page starts at; which
+    ring the nozzle blows, is the page's."""
+
+    rings: list[SirenRingIn] = Field(min_length=1, max_length=8)
+    hole: float = Field(ge=0.05, le=0.5, default=0.2)
+    nozzle: float = Field(ge=0, le=0.5, default=0.1)
+    turns_per_s: float = Field(ge=0, le=40, default=11.0)
+
+
+# ── Mozart's dice game ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/mozart.ts``).
+
+
+class MozartDiceIn(_In):
+    """The first waltz's seed, bounded as the engine's ``throws``, and how long
+    the page plays a bar (the print gives no tempo)."""
+
+    seed: int = Field(ge=0, le=2**32 - 1, default=1787)
+    bar_s: float = Field(ge=0.3, le=2.0, default=0.75)
+
+
+# ── Euler's disk ─────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/disk.ts``).
+
+
+class EulerDiskIn(_In):
+    """The toy's disc and its start tilt, bounded as the engine's ``Disc``; the
+    page scales the disc, its mass with the cube of its radius."""
+
+    radius_m: float = Field(ge=0.005, le=0.2, default=0.0375)
+    mass_kg: float = Field(ge=0.001, le=50, default=0.4)
+    tilt_deg: float = Field(ge=1, le=20, default=10.0)
+
+
+# ── the chair and the wheel ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/swivel.ts``).
+
+
+class SwivelWheelIn(_In):
+    """The wheel, bounded as the engine's ``Wheel``: its rim, its radius, its spin."""
+
+    rim_kg: float = Field(ge=0.2, le=10, default=2.0)
+    radius_m: float = Field(ge=0.1, le=0.5, default=0.33)
+    turns_per_s: float = Field(ge=0, le=10, default=3.0)
+
+
+class SwivelChairIn(_In):
+    """The chair and the person on it, bounded as the engine's ``Chair``: the
+    seated body without the arms, the arms, where the hands hold the hub, and
+    the bearing's friction."""
+
+    seated_kg_m2: float = Field(ge=0.5, le=10, default=2.0)
+    arm_kg: float = Field(ge=0, le=10, default=3.5)
+    shoulder_m: float = Field(ge=0, le=0.4, default=0.20)
+    reach_m: float = Field(ge=0.45, le=0.7, default=0.50)
+    friction_n_m: float = Field(ge=0, le=2, default=0.1)
+
+
+class SwivelIn(_In):
+    """The wheel and the chair: the engine takes them as two arguments."""
+
+    wheel: SwivelWheelIn = SwivelWheelIn()
+    chair: SwivelChairIn = SwivelChairIn()
+
+
+# ── your birthday in π ───────────────────────────────────────────────────────
+# A route: the million decimals live on the server, computed once a process
+# (``pi_digits.million``); the page sends a date, never asks for the digits.
+
+
+class PiDateIn(_In):
+    """A date, bounded as the calendar's; a day it does not have (31 April)
+    the engine's ``date_strings`` refuses."""
+
+    day: int = Field(ge=1, le=31, default=15)
+    month: int = Field(ge=1, le=12, default=7)
+    year: int = Field(ge=1, le=9999, default=1970)
+
+
+class PiFindOut(_Out):
+    string: str
+    first: int | None
+    count: int
+    positions: list[int]
+    before: str
+    after: str
+
+
+class PiDateOut(_Out):
+    decimals: int
+    short: PiFindOut
+    long: PiFindOut
+    examples: list[PiFindOut]
+
+
+# ── the electrostatic dance ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/dance.ts``).
+
+
+class ElectrostaticDanceIn(_In):
+    """The rubbed plate, the beads and the gap, bounded as the engine's ``Box``
+    (which also keeps the largest bead a millimetre to hop and the plate's
+    field under air's breakdown)."""
+
+    plate_charge_c: float = Field(gt=0, le=1.1e-6, default=100e-9)
+    radius_m: float = Field(ge=2e-4, le=5e-3, default=0.0015)
+    gap_m: float = Field(gt=0, le=0.1, default=0.03)
+    held: bool = False
+    air: bool = True
+    beads: int = Field(ge=1, le=60, default=25)
+    plate_area_m2: float = Field(ge=1e-3, le=1.0, default=0.04)
+    foam_kg_m3: float = Field(ge=5, le=8000, default=20.0)
+    restitution: float = Field(ge=0, le=0.95, default=0.5)
+
+
+# ── the millstone in a circle ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/mill.ts``).
+
+
+class EdgeMillIn(_In):
+    """The mill and its turn, bounded as the engine's ``Mill``: one wheel's
+    radius, its middle's distance from the shaft, its mass, disc or ring, and
+    the shaft's turns a minute (below naught, the other way round)."""
+
+    radius_m: float = Field(ge=0.05, le=2.0, default=0.5)
+    track_m: float = Field(ge=0.1, le=5.0, default=0.8)
+    mass_kg: float = Field(ge=0.1, le=100_000, default=1000.0)
+    shape: Literal["disc", "ring"] = "disc"
+    rpm: float = Field(ge=-600, le=600, default=30.0)
+
+
+# ── Leonardo's bridge ────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/leonardo.ts``).
+
+
+class LeonardoBridgeIn(_In):
+    """The bridge and its walker, bounded as the engine's ``Bridge`` (which
+    also keeps a stick ten times as long as thick and the arch within a half
+    circle): the crossbars, the sticks' length and thickness, the wood's
+    density (0: weightless), the walker's mass and where the walker stands,
+    −1 over the left bank to 1 over the right."""
+
+    crossbars: int = Field(ge=2, le=16, default=4)
+    length_m: float = Field(ge=0.2, le=4.0, default=2.0)
+    thickness_m: float = Field(ge=0.005, le=0.15, default=0.08)
+    wood_kg_m3: float = Field(ge=0, le=1200, default=500.0)
+    walker_kg: float = Field(ge=0, le=150, default=70.0)
+    walker_at: float = Field(ge=-1, le=1, default=0.0)
+
+
+# ── the plucked string ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/pluck.ts``).
+
+
+class PluckedStringIn(_In):
+    """The string, bounded as the engine's ``PluckedString`` (the open length
+    from nut to bridge, the tension, the mass per metre), and where and how high
+    the page plucks it first, bounded as its ``Pluck`` (which also keeps the
+    string's slope under a tenth); the fret is the page's."""
+
+    length_m: float = Field(ge=0.3, le=2.0, default=1.0)
+    tension_n: float = Field(ge=10, le=500, default=121.0)
+    density_kg_m: float = Field(ge=0.0002, le=0.05, default=0.0025)
+    at: float = Field(ge=0.05, le=0.95, default=0.2)
+    height_m: float = Field(ge=-0.01, le=0.01, default=0.005)
+
+
+# ── the trapezoid window ─────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/trapezoid.ts``).
+
+
+class TrapezoidIn(_In):
+    """The window and the eye, bounded as the engine's ``Trapezoid`` (which also
+    keeps the eye outside the circle the window's ends turn on): its width, its
+    tall end's height, the short end's share of it, the eye's distance from
+    the thread, and its turns a minute."""
+
+    width_m: float = Field(ge=0.1, le=3, default=0.6)
+    tall_m: float = Field(ge=0.05, le=3, default=0.4)
+    taper: float = Field(ge=0.1, le=1, default=0.5)
+    distance_m: float = Field(gt=0.05, le=50, default=1.2)
+    rpm: float = Field(gt=0, le=60, default=5.0)
+
+
+# ── the distorted room ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/room.ts``).
+
+
+class RoomPersonIn(_In):
+    """A person at the back wall, bounded as the engine's ``Person`` is used:
+    where the eye sees them along it, from the middle line, and how tall (the
+    engine also keeps them inside the room and under its ceiling)."""
+
+    along_m: float = Field(ge=-4, le=4)
+    height_m: float = Field(gt=0, le=2.5)
+
+
+class AmesRoomIn(_In):
+    """The room, bounded as the engine's ``AmesRoom``: the rectangular room the
+    eye sees (its width, the back wall's distance, its height, the peephole's
+    height), the far corner's distance over the near one's, and the page's
+    two people, the adult in the far corner and the child in the near one."""
+
+    width_m: float = Field(ge=2, le=8, default=4.0)
+    depth_m: float = Field(ge=1.5, le=8, default=3.0)
+    height_m: float = Field(ge=2, le=5, default=3.0)
+    eye_m: float = Field(gt=0, lt=5, default=1.5)
+    ratio: float = Field(ge=1, le=4, default=2.0)
+    adult: RoomPersonIn
+    child: RoomPersonIn
+
+
+# ── the organ pipes ──────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/pipes.ts``).
+
+
+class OrganPipeIn(_In):
+    """A pipe, bounded as the engine's ``Pipe`` (which also keeps it at least
+    four times as long as it is wide): its length from the mouth to the top,
+    its diameter, capped or open, the cut-up as a share of the mouth's width,
+    the air."""
+
+    length_m: float = Field(ge=0.1, le=1.2, default=0.5)
+    diameter_m: float = Field(ge=0.01, le=0.08, default=0.06)
+    stopped: bool = False
+    cut_up: float = Field(ge=0.15, le=0.45, default=0.25)
+    air_c: float = Field(ge=-10, le=40, default=20.0)
+
+
+class OrganPipesIn(_In):
+    """The wooden pipe the page starts with, the four tin pipes it offers and
+    the bellows' pressure it starts at."""
+
+    pipe: OrganPipeIn
+    tin: list[OrganPipeIn] = Field(min_length=4, max_length=4)
+    pressure_pa: float = Field(gt=0, le=3000, default=80.0)
+
+
+# ── the moon walk ────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/moon.ts``).
+
+
+class MoonWalkerIn(_In):
+    """The walker, bounded as the engine's ``Walker``: its world's gravity, its
+    leg from hip to ground, its speed over the top of the arc, and a jump's
+    push straight up."""
+
+    gravity_m_s2: float = Field(ge=1.0, le=25.0, default=9.80665)
+    leg_m: float = Field(ge=0.3, le=1.3, default=0.9)
+    speed_m_s: float = Field(ge=0.05, le=5.0, default=1.4)
+    jump_m_s: float = Field(ge=0.1, le=3.0, default=1.5)
+
+
+# ── the heat picture ─────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/thermal.ts``).
+
+ThermalCupName = Literal["black", "metal", "white", "glass"]
+
+
+class ThermalBandIn(_In):
+    """The camera's band, bounded as the engine's ``Band`` (which also keeps
+    its short end first)."""
+
+    low_m: float = Field(ge=1e-6, le=30e-6, default=8e-6)
+    high_m: float = Field(ge=1e-6, le=30e-6, default=14e-6)
+
+
+class ThermalCupIn(_In):
+    """A cup's face, bounded as the engine's ``Cup``."""
+
+    emissivity: float = Field(gt=0, le=1)
+
+
+class ThermalSceneIn(_In):
+    """The table, bounded as the engine's ``Scene``, and its cups by name."""
+
+    water_c: float = Field(ge=0, le=100, default=60.0)
+    room_c: float = Field(ge=0, le=40, default=21.0)
+    hand_c: float = Field(ge=20, le=42, default=34.0)
+    skin: float = Field(gt=0, le=1, default=0.98)
+    water: float = Field(gt=0, le=1, default=0.96)
+    band: ThermalBandIn
+    cups: dict[ThermalCupName, ThermalCupIn]
+
+
 # ── the pages' starting point ────────────────────────────────────────────────
 
 
@@ -1812,6 +2142,21 @@ class ExperimentsDefaultsOut(_Out):
     oloid: OloidIn
     bell: WaterBellIn
     window: SkyWindowIn
+    siren: SirenDiscIn
+    mozart: MozartDiceIn
+    disk: EulerDiskIn
+    swivel: SwivelIn
+    pi: PiDateIn
+    dance: ElectrostaticDanceIn
+    mill: EdgeMillIn
+    leonardo: LeonardoBridgeIn
+    pluck: PluckedStringIn
+    trapezoid: TrapezoidIn
+    room: AmesRoomIn
+    pipes: OrganPipesIn
+    forks: ForkBalanceIn
+    moon: MoonWalkerIn
+    thermal: ThermalSceneIn
     #: The exhibit's meter: digital, ± this many amperes.
     meter_range_a: float
     #: How long a page waits after the last slider step before asking.

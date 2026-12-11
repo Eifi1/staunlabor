@@ -106,6 +106,21 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "oloid",
         "bell",
         "window",
+        "mozart",
+        "disk",
+        "siren",
+        "swivel",
+        "pi",
+        "dance",
+        "mill",
+        "leonardo",
+        "trapezoid",
+        "pluck",
+        "room",
+        "pipes",
+        "forks",
+        "moon",
+        "thermal",
         "meter_range_a",
         "settle_s",
     }
@@ -265,6 +280,38 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "gravity_m_s2": 9.80665,
     }
     assert body["window"] == {"eye_m": 2.0, "bottom_m": 4.0, "index": 1.333, "dispersion_nm2": 3140.0}
+    assert body["disk"] == {"radius_m": 0.0375, "mass_kg": 0.4, "tilt_deg": 10.0}
+    assert body["dance"] == {
+        "plate_charge_c": 1e-07,
+        "radius_m": 0.0015,
+        "gap_m": 0.03,
+        "held": False,
+        "air": True,
+        "beads": 25,
+        "plate_area_m2": 0.04,
+        "foam_kg_m3": 20.0,
+        "restitution": 0.5,
+    }
+    assert body["mozart"] == {"seed": 1787, "bar_s": 0.75}
+    assert body["pi"] == {"day": 15, "month": 7, "year": 1970}
+    assert body["trapezoid"] == {"width_m": 0.6, "tall_m": 0.4, "taper": 0.5, "distance_m": 1.2, "rpm": 5.0}
+    assert body["moon"] == {"gravity_m_s2": 9.80665, "leg_m": 0.9, "speed_m_s": 1.4, "jump_m_s": 1.5}
+    assert body["thermal"]["band"] == {"low_m": 8e-6, "high_m": 14e-6}
+    assert {name: cup["emissivity"] for name, cup in body["thermal"]["cups"].items()} == {
+        "black": 0.9,
+        "metal": 0.075,
+        "white": 0.9,
+        "glass": 0.95,
+    }
+    assert body["room"] == {
+        "width_m": 4.0,
+        "depth_m": 3.0,
+        "height_m": 3.0,
+        "eye_m": 1.5,
+        "ratio": 2.0,
+        "adult": {"along_m": -2.0, "height_m": 1.8},
+        "child": {"along_m": 2.0, "height_m": 1.2},
+    }
     assert body["reaction"] == {"f": 1.0, "kc": 1.0}
     assert body["ring"]["coil"]["voltage_v"] == 230.0
     assert [(r["material"], r["slit"], r["cold"]) for r in body["ring"]["rings"]] == [
@@ -539,3 +586,20 @@ async def test_the_pendulum_wave_refuses_what_is_out_of_bounds(client: AsyncClie
     response = await client.post(f"{API}/wave", json={"cycle_s": 600, "longest_swings": 1})
     assert response.status_code == 400
     assert "outside" in response.json()["detail"]
+
+
+async def test_a_date_is_looked_up_among_the_first_million_decimals_of_pi(client: AsyncClient):
+    response = await client.post(f"{API}/pi", json={"day": 15, "month": 7, "year": 1970})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["decimals"] == 1_000_000
+    assert (body["short"]["string"], body["short"]["first"], body["short"]["count"]) == ("150770", 142_782, 1)
+    assert (body["long"]["string"], body["long"]["first"], body["long"]["positions"]) == ("15071970", None, [])
+    assert [(e["string"], e["first"]) for e in body["examples"]][-1] == ("999999", 762)
+
+
+async def test_a_date_the_calendar_does_not_have_is_refused(client: AsyncClient):
+    for payload in ({"day": 32}, {"month": 13}, {"year": 0}, {"year": 10_000}, {"day": 1, "hour": 3}):
+        assert (await client.post(f"{API}/pi", json=payload)).status_code == 422
+    response = await client.post(f"{API}/pi", json={"day": 31, "month": 4, "year": 2001})
+    assert response.status_code == 400

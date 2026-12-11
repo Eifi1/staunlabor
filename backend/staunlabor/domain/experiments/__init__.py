@@ -51,6 +51,11 @@ with SciPy before it was written (``docs/experiments.md``).
   lower and quicker, add up to a finite time.
 * :mod:`overhang` — identical blocks stacked over an edge reach beyond it as
   far as one likes: half the harmonic series, slowly.
+* :mod:`balance_forks` — the balancing forks (the page ``forks``): two forks
+  hooked into each other hang from a toothpick on a glass's rim, their common
+  centre of mass ``Σ mᵢrᵢ/Σ mᵢ`` below the toothpick and at rest straight
+  below the rim, a compound pendulum ``2π·√(I/(m·g·d))``; the toothpick burnt
+  back to the rim moves that centre by some 35 µm.
 * :mod:`wheels` — square wheels: a regular polygon rolls level over a road of
   catenary bumps cut as long as its sides, bobs on flat ground by as much as
   the bumps are high, and a triangle's corner sticks in the next bump.
@@ -81,6 +86,10 @@ with SciPy before it was written (``docs/experiments.md``).
 * :mod:`shepard` — the endless scale: Shepard tones, octaves under one fixed
   raised-cosine envelope, each step a semitone up; twelve steps give the first
   spectrum again, and its centre never leaves the peak by more than a few cents.
+* :mod:`siren` — the siren: a disc's ring of ``N`` holes turning ``n`` times a
+  second puffs ``f = N·n`` times a second, rings of 24, 30, 36 and 48 holes a
+  major chord at any speed; the puffs' lines as hole and nozzle shape them, and
+  Seebeck's ring of alternate gaps, whose lower octave's line is weak.
 * :mod:`needle` — Buffon's needle: needles dropped on lines cross one with the
   chance ``2l/(πd)``, so their count estimates π, ever closer as ``1/√N``.
 * :mod:`brownian` — Brownian motion: droplets in water wander as a random
@@ -143,6 +152,25 @@ with SciPy before it was written (``docs/experiments.md``).
   wide on the surface, squeezed and darkened towards its rim by Snell's law
   and Fresnel's formulas, red reaching a little further out than blue; beyond
   it the surface is a mirror.
+* :mod:`euler_disk` — Euler's disk (the page ``disk``): a disc rolling on its
+  edge whirrs at ``Ω² = 4g/(a·α)``, faster the flatter it lies; Moffatt's air
+  in the wedge under it takes ``(3/2)·M·g·a·α`` away so that ``α³`` falls in a
+  straight line, and it lies flat after ``t₀ = α₀³·M/(2π·μ·a)``, its whirr
+  rising as ``(t₀ − t)^(−1/6)`` until it leaves the table ``τ`` before.
+* :mod:`mozart_dice` — Mozart's dice game: sixteen throws of two dice pick
+  sixteen of 176 bars, a 7 six times as often as a 2; counted from the notes,
+  the table makes ``2·11¹⁴`` different waltzes, not ``11¹⁶``, and two sets of
+  throws give the same one with the chance ``∏ Σ p²``.
+* :mod:`swivel` — the chair and the wheel: a spinning wheel tilted on a swivel
+  chair keeps ``L_z = I_c·Ω + I_w·ω·cos θ``, so the chair turns as the wheel's
+  upright part falls, at ``2·I_w·ω/I_c`` with the wheel turned over; the hands
+  give ``I_w·ω·θ̇`` turning the axle, and the bearing's friction makes the
+  chair turn back a little when the wheel is brought back.
+* :mod:`pi_digits` — your birthday in π (the page ``pi``): the first million
+  decimals computed once a process by the Chudnovskys' series; a date as six
+  digits stands among them with the chance ``1 − exp(−(N − k + 1)/10^k)``, 63 %,
+  as eight 1 %, and a string that overlaps itself waits longer, ``Σ 10^L`` over
+  its borders.
 * :mod:`beats` — two tuning forks a little apart swell and fade together:
   ``|f₁ − f₂|`` beats a second, and a rider on a prong sets them.
 * :mod:`strobe` — the stroboscope: a wheel of ``k`` spokes seen at the flashes
@@ -181,6 +209,51 @@ with SciPy before it was written (``docs/experiments.md``).
 * :mod:`kelvin` — Kelvin's thunderstorm: two jets dripping through rings into
   cross-connected cans charge them as ``e^{αt}``, ``α = n·c/C``, until a spark
   jumps at air's 3 kV/mm, again every ``ln(V_b/V_r)/α``.
+* :mod:`electrostatic_dance` — the electrostatic dance (the page ``dance``):
+  beads between a rubbed plate and earthed copper take Maxwell's
+  ``q = (2/3)·π³·ε₀·E·r²`` at each touch and shuttle ``2q`` a round trip, so
+  the plate's field runs down; a bead leaves the copper from rest only above
+  ``√(ρ·g·r/(3·(ζ(3) + 1/6)·ε₀))`` but keeps hopping below it, and the dance
+  stops with charge left on the plate.
+* :mod:`edge_mill` — the millstone in a circle (the page ``mill``): a wheel
+  rolled round a track spins at ``ω = Ω·R/a``; turning its spin with the shaft
+  takes ``L·Ω``, which only the track can give, so it presses ``I_s·Ω²/a`` more
+  than it weighs, either way round, and the hinge holds the axle down as much.
+* :mod:`leonardo_bridge` — Leonardo's bridge (the page ``leonardo``): equal
+  sticks woven so each pair rests on two crossbars and carries one bend by
+  ``tan(θ/2) = 4·d/ℓ`` at every crossbar, their thickness against their
+  length; the forces that balance every stick with the least friction, the
+  flat bridge's lever chain ``C = F·(n + 1)/4``, and the friction each contact
+  needs against wood's.
+* :mod:`plucked_string` — the plucked string (the page ``pluck``): its tone
+  ``(1/2L)·√(T/μ)`` set by the fret, its sound by the pluck point, each
+  harmonic's swing ``2h/(n²π²·β(1 − β))·sin(nπβ)``, nought where it has a node
+  (Young); the string drawn exactly by d'Alembert's two running kinks.
+* :mod:`ames_window` — the trapezoid window (the page ``trapezoid``): a window
+  cut as a rectangle seen at a slant turns on a thread; one eye's picture is
+  that of a rectangle turned ``β``, ``tan β = sin α/(cos α + D/D₀)``, so
+  beyond ``D₀ = (w/2)·(h₁ + h₂)/(h₁ − h₂)`` it seems to swing through
+  ``2·arcsin(D₀/D)`` and turn back where ``cos α = −D₀/D``.
+* :mod:`moon_walk` — the moon walk (the page ``moon``): walking as an inverted
+  pendulum, which ends at ``Fr = v²/(g·L) = 1``; people change to running at
+  ``Fr* = 0.42·(g/g₀)^(−0.42)`` (Carr & McGee's fit to Kram et al.), so on the
+  Moon at 1.14 m/s, under a usual Earth pace; a jump ``g₀/g`` times as high.
+* :mod:`ames_room` — the distorted room (the page ``room``): a rectangular
+  room with every point slid along its line of sight by ``λ = 1/(1 + a·x)``
+  gives the same picture, its far corner ``ρ`` times as far as the near one;
+  a person ``h`` tall there seems ``h/λ``, so two in the corners seem their
+  true ratio times ``ρ``.
+* :mod:`organ_pipes` — the organ pipes (the page ``pipes``): an open pipe's
+  resonances ``n·c/(2L′)``, a stopped one's ``(2n − 1)·c/(4L′)``, ``L′`` the
+  length with the end corrections at the top (``0.6133·r``) and the mouth
+  (``0.6·d²/√(w·h)``); the jet ``√(2p/ρ)`` sounds the lowest resonance that
+  puts a quarter to three quarters of its disturbance's wavelength on the
+  cut-up, so the tone jumps as the bellows presses harder.
+* :mod:`thermal_image` — the heat picture (the page ``thermal``): a heat
+  camera counts the light of 8 to 14 µm, Planck's integral over the band, and
+  shows the temperature a black body would need to send it; a surface sends
+  ``ε·L(T) + (1 − ε)·L_U``, so polished steel at 60 °C shows nearly the room
+  and the hand it mirrors, and white paint glows as black does.
 * :mod:`leidenfrost` — the dancing drop: above the Leidenfrost point a drop
   floats on a film of its own vapour, ``e⁴ = 9μkΔT·r/(8ρ_v·L·ρ_w·g)``, and
   lives minutes; below it, touching, a second. One first-order equation for
@@ -253,10 +326,13 @@ What it is not: a physics engine for games. Each model is the exhibit's, with
 the assumptions its module states.
 """
 
+from staunlabor.domain.experiments.ames_window import believed_path_deg as trapezoid_believed_path_deg
+from staunlabor.domain.experiments.ames_window import mullions as trapezoid_mullions
 from staunlabor.domain.experiments.arch import Arch as StoneArch
 from staunlabor.domain.experiments.arch import Load as ArchLoad
 from staunlabor.domain.experiments.arch import Shape as ArchShape
 from staunlabor.domain.experiments.arch import thrust as arch_thrust
+from staunlabor.domain.experiments.balance_forks import swing_rad as forks_swing_rad
 from staunlabor.domain.experiments.beam import dipole_field_t as beam_dipole_field_t
 from staunlabor.domain.experiments.beats import MODE_ROOT, Fork, Rider
 from staunlabor.domain.experiments.beats import figures as beats_figures
@@ -353,6 +429,7 @@ from staunlabor.domain.experiments.diver import step as diver_step
 from staunlabor.domain.experiments.doppler import mach as doppler_mach
 from staunlabor.domain.experiments.doppler import pitch_hz as doppler_pitch_hz
 from staunlabor.domain.experiments.doppler import window_s as doppler_window_s
+from staunlabor.domain.experiments.electrostatic_dance import run as dance_run
 from staunlabor.domain.experiments.elephant import Elephant, ElephantRun, FloatingBall, Jet
 from staunlabor.domain.experiments.elephant import Move as ElephantMove
 from staunlabor.domain.experiments.elephant import figures as elephant_figures
@@ -418,11 +495,24 @@ from staunlabor.domain.experiments.metronomes import Start as MetronomeStart
 from staunlabor.domain.experiments.metronomes import in_step_s as metronomes_in_step_s
 from staunlabor.domain.experiments.metronomes import run as run_metronomes
 from staunlabor.domain.experiments.moire import dark_bands_m as moire_dark_bands_m
+from staunlabor.domain.experiments.moon_walk import energies_j_kg as moon_energies_j_kg
+from staunlabor.domain.experiments.moon_walk import leg_push as moon_leg_push
+from staunlabor.domain.experiments.moon_walk import stride as moon_stride
+from staunlabor.domain.experiments.mozart_dice import hz as mozart_hz
+from staunlabor.domain.experiments.mozart_dice import naive as mozart_naive
+from staunlabor.domain.experiments.mozart_dice import notes as mozart_notes
+from staunlabor.domain.experiments.mozart_dice import performance as mozart_performance
+from staunlabor.domain.experiments.mozart_dice import waltz as mozart_waltz
+from staunlabor.domain.experiments.mozart_dice import waltz_chance as mozart_waltz_chance
 from staunlabor.domain.experiments.newton_cannon import angular_momentum_per_kg as orbit_angular_momentum_per_kg
 from staunlabor.domain.experiments.newton_cannon import grazing_speed_m_s as orbit_grazing_speed_m_s
 from staunlabor.domain.experiments.oloid import edges as oloid_edges
 from staunlabor.domain.experiments.oloid import placed as oloid_placed
 from staunlabor.domain.experiments.oloid import segment as oloid_segment
+from staunlabor.domain.experiments.organ_pipes import cents as pipes_cents
+from staunlabor.domain.experiments.organ_pipes import motion_share as pipes_motion_share
+from staunlabor.domain.experiments.organ_pipes import normal_diameter_m as pipes_normal_diameter_m
+from staunlabor.domain.experiments.organ_pipes import pressure_share as pipes_pressure_share
 from staunlabor.domain.experiments.overhang import BLOCK_HEIGHT_M, BLOCK_LENGTH_M, EXHIBIT_BLOCKS
 from staunlabor.domain.experiments.overhang import blocks_for as blocks_for_reach
 from staunlabor.domain.experiments.overhang import even as even_stack
@@ -466,12 +556,17 @@ from staunlabor.domain.experiments.perspective import (
     widest_gap,
 )
 from staunlabor.domain.experiments.perspective import analysis as chair_analysis
+from staunlabor.domain.experiments.pi_digits import dates_found as pi_dates_found
 from staunlabor.domain.experiments.plates import EXHIBIT_PLATES, MagnetColumn, Plate
 from staunlabor.domain.experiments.plates import figures as plate_figures
 from staunlabor.domain.experiments.plates import motion as plate_motion
 from staunlabor.domain.experiments.platform import Body, Move, Platform, Posture, inertia, spin
 from staunlabor.domain.experiments.platform import figures as platform_figures
 from staunlabor.domain.experiments.platform import run as run_platform
+from staunlabor.domain.experiments.plucked_string import corners as pluck_corners
+from staunlabor.domain.experiments.plucked_string import figures as pluck_figures
+from staunlabor.domain.experiments.plucked_string import heard as pluck_heard
+from staunlabor.domain.experiments.plucked_string import ring_down as pluck_ring_down
 from staunlabor.domain.experiments.race import CurveKind, Race, RaceBall, cycloid_through
 from staunlabor.domain.experiments.race import entries as race_entries
 from staunlabor.domain.experiments.race import race as run_race
@@ -504,6 +599,7 @@ from staunlabor.domain.experiments.ring import figures as ring_figures
 from staunlabor.domain.experiments.shepard import direction as shepard_direction
 from staunlabor.domain.experiments.shepard import figures as shepard_figures
 from staunlabor.domain.experiments.shepard import nearest_step as shepard_nearest_step
+from staunlabor.domain.experiments.siren import open_share as siren_open_share
 from staunlabor.domain.experiments.sky import Tube as SkyTube
 from staunlabor.domain.experiments.sky import air_mass as sky_air_mass
 from staunlabor.domain.experiments.sky import brightness as sky_brightness
@@ -540,6 +636,7 @@ from staunlabor.domain.experiments.string import Cord as StringCord
 from staunlabor.domain.experiments.string import figures as string_figures
 from staunlabor.domain.experiments.string import half_waves as string_half_waves
 from staunlabor.domain.experiments.string import strobe_m as string_strobe_m
+from staunlabor.domain.experiments.thermal_image import spectral_radiance as thermal_spectral_radiance
 from staunlabor.domain.experiments.unstir import cranked as unstir_cranked
 from staunlabor.domain.experiments.vessel import DrainingVessel
 from staunlabor.domain.experiments.vessel import jet_path as vessel_jet_path
@@ -708,6 +805,7 @@ __all__ = [
     "cradle_impact",
     "cup_level",
     "cycloid_through",
+    "dance_run",
     "decay_continuous",
     "degrees_per_hour",
     "dice_average",
@@ -734,6 +832,7 @@ __all__ = [
     "film_tears",
     "flux_linkage",
     "fork_frequency_hz",
+    "forks_swing_rad",
     "foucault_period_s",
     "foucault_position",
     "full_turn_h",
@@ -782,6 +881,15 @@ __all__ = [
     "miss_deg",
     "mode_rates",
     "moire_dark_bands_m",
+    "moon_energies_j_kg",
+    "moon_leg_push",
+    "moon_stride",
+    "mozart_hz",
+    "mozart_naive",
+    "mozart_notes",
+    "mozart_performance",
+    "mozart_waltz",
+    "mozart_waltz_chance",
     "nearest_ratio",
     "oloid_edges",
     "oloid_placed",
@@ -795,10 +903,19 @@ __all__ = [
     "peg_step",
     "period_factor",
     "period_s",
+    "pi_dates_found",
+    "pipes_cents",
+    "pipes_motion_share",
+    "pipes_normal_diameter_m",
+    "pipes_pressure_share",
     "plane_deg",
     "plate_figures",
     "plate_motion",
     "platform_figures",
+    "pluck_corners",
+    "pluck_figures",
+    "pluck_heard",
+    "pluck_ring_down",
     "position",
     "prong_mode_shape",
     "race_entries",
@@ -846,6 +963,7 @@ __all__ = [
     "shepard_direction",
     "shepard_figures",
     "shepard_nearest_step",
+    "siren_open_share",
     "sky_air_mass",
     "sky_brightness",
     "sky_end_light",
@@ -892,9 +1010,12 @@ __all__ = [
     "surface",
     "swing",
     "swing_hz",
+    "thermal_spectral_radiance",
     "threshold_deg",
     "timing_curve",
     "tolerance",
+    "trapezoid_believed_path_deg",
+    "trapezoid_mullions",
     "turning",
     "unstir_cranked",
     "vertical_rate",

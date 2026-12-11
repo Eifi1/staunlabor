@@ -15,7 +15,10 @@ twenty, thirteen show what an exhibit there shows, the glass and the hot-air
 organ what two of its special exhibition «Klangwelten» show, the electron
 beam, the convection cells and the window only in part, and the coffee and
 the water rocket nothing: 51 of the 85 clearly, 58 with those in part
-(counted 2026-12-03). The first eight,
+(counted 2026-12-03). Of the sixth series' fifteen, fourteen show what an exhibit
+there shows (the siren, the organ pipes and the plucked string's two in
+«Klangwelten»), the forks only in part: 65 of the 100 clearly, 73 with
+those in part (counted 2026-12-11). The first eight,
 which Marcel played with there, were first built from 2026-11-07 as the
 "Experiments" area of an engineering app, Kurvenschmiede, and moved here on
 2026-11-13 (`docs/plan.md`). The overview credits the museum in one line
@@ -8414,6 +8417,2109 @@ window"). The brief's "Snell's window radius `r = d·tan θc`" has no source
 that states it, so the case is derived; the brief's 97° holds (97.2°, and the
 Snell's window article also says "about 96 degrees" in its first line, which
 the page does not quote).
+
+## The chair and the wheel (`experiments.swivel`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #1). A chair
+turns freely on its column; the visitor sits on it and holds a bicycle wheel
+by handles at both ends of its axle, spun with the axle upright. Tilting the
+axle turns the chair; upside down it turns about twice as fast as with the
+axle level; brought back, the chair stops again, almost. The museum's
+"Drehstuhl mit Velokreisel" (EG, Mechanikum: a swivel chair with a bicycle
+wheel, "wie sich drehende Räder des Fahrrads im System verhalten, mit dem sie
+verbunden sind") and "Drehstuhl mit elektrischem Doppelkreisel" (two motor-driven
+discs; "Drehen sie beide in die gleiche Richtung, gleicht der drehbare Stuhl den
+Drehimpuls des Kreisels aus … je nachdem wie geneigt oder gekippt der Kreisel
+gehalten wird") show the same thing, so "inspired by" holds. The page's title,
+"Der Stuhl und das Rad", and its prose echo neither description.
+
+**The model** (`domain/experiments/swivel.py`). About the vertical only the
+bearing's friction acts from outside, so `L_z = I_c(θ)·Ω + I_w·ω·cos θ` changes
+only by it. The wheel: the rim with its tyre a thin hoop, `I_w = m·r²` about the
+axle, `m·r²/2` about a diameter; its bearing free, so the spin's part along the
+axle, `ω`, is kept (the hands turn the axle, not the wheel about it). What
+turns with the chair: `I₀`, the chair and the seated person without the arms,
+assumed (2.0 kg·m²: no published measurement of a seated person about the
+vertical was found; a rough sum of segments, trunk with head 0.55, thighs
+forward 0.74, shanks on the foot ring 0.84, chair 0.1, gives some 2.2); each
+arm a rod from the shoulder `(±s, 0)` to the hub `(0, d)`, `m_a·(s² + d²)/3`
+(3.5 kg, a twentieth of 70 kg as the platform's arms, `s` = 0.20 m); the rim
+carried round at `d`, `m·d²`; and the tilted wheel's own turn about the
+vertical, `(m·r²/2)·sin² θ`, which the brief's `I_c` asked to say how it is
+counted: it is naught upright and upside down, whole when level, so level the
+chair turns at `I_w·ω/(I_c + m·r²/2)`, a little less than half the flip's
+`2·I_w·ω/I_c`. The hands turn the axle (sideways, about the line from the
+column to the hub) towards the tilt asked for at most half a turn a second;
+the bearing's friction, a steady 0.1 N·m (assumed), takes from the chair's part
+`h = L_z − I_w·ω·cos θ` towards naught and never past it, and `L_z` changes by
+what it took and nothing else (so without friction it stays the very number it
+started as, and a wheel brought back upright leaves the chair at exactly 0).
+One step a frame, a sixtieth of a second; the friction's step is exact. The
+hands' torque turning the axle at `θ̇` is `I_w·ω·θ̇` (τ = Ω × L for the axle
+turned across itself), its vertical part `I_w·ω·θ̇·sin θ` the push the chair
+gets; the loop's push over a step is the upright part given up in it over its
+time.
+
+**What it shows** (2 kg of rim at 33 cm, three turns a second, the hub 50 cm in
+front). `I_w` = 0.218 kg·m², `I_w·ω` = 4.11 kg·m²/s; `I_c` = 3.18 kg·m²
+upright, 3.29 level. Turned over from rest the chair turns at 0.41 turns a
+second (2.58 rad/s), the way the wheel spun at the start; level at 0.20, so the
+flip is 2.07 times as fast. Turned over in a second, the hands give 12.9 N·m;
+the chair then holds 10.6 J, which only the person's muscles can have given
+(the wheel's spin is what it was). The replay (over after a second, held ten,
+brought back): the bearing has taken 1.05 kg·m²/s, so brought back the chair
+turns backwards at 0.053 turns a second until it stops some ten seconds
+later; turned over and held, it stops after 82 s. Arms out (70 cm) the flip
+gives 0.31 turns a second, pulled in (45 cm) 0.44; pulling the wheel in while
+the chair turns speeds it by the ratio of the inertias, as on the platform.
+Two turns a second at 45 cm: 0.29. Without friction the chair keeps its turn
+while the wheel is held over and stops exactly when it is back.
+
+**The page.** "On the swivel chair": the person from the front, the view
+turning with the chair, the wheel edge-on with a coloured spoke's end sliding
+along it, the arms (bent at the elbow when the hands are near) to both
+handles, the upper handle to take (`holdTouch`; dragged to either side, drawn
+to that side, the engine taking the tilt's size); the chair from above, the
+floor's 24 marks still, the seat with a mark, the person, the wheel an ellipse
+`r·|cos θ|` across, an arrow round the seat as long as the turn is fast (a view
+group). "Umdrehen" aims the axle upside down, or back if it is past level;
+sliders for the tilt asked for (0–180°), the wheel in front of the body (45–70
+cm, live) and its spin (1–5 turns a second, a new start). The answer held until
+the wheel has been over or the reader asks; the chair's turn, the tilt, the
+torque in the hands, the torque on the chair, the chair's angular momentum
+and the wheel's upward part (the two add up to `L_z`); under them the chair's
+turn against the tilt, from rest without friction, the tilt now marked.
+"Change the exhibit": the rim (1–4 kg), the chair and seated person (1–4
+kg·m²), the bearing (0–0.5 N·m), with `I_w`, `I_w·ω`, `I_c` and the stop.
+"The trick": the flip against level, `Ω = 2·I_w·ω/I_c`, the hands' torque and
+the chair's energy, the replay chart (the turn and the tilt against time);
+without friction its paragraph says the chair stops exactly. Topic "angular
+momentum", no lesson. **No route**: the defaults carry the wheel and the chair;
+the port (`simulate/swivel.ts`) is held to the engine over four builds (the
+page's; 45 cm, no friction, five turns; 70 cm, a 4 kg rim at 30 cm, 4 kg·m², 1
+N·m; a wheel at rest on the lightest chair, 2 N·m) at seven tilts, seven uneven
+frames with the reach changing (one of a whole second), three runs (the replay;
+level and halfway back; wishes changed before the axle gets there) and the
+figures, to 10⁻⁹. The preview: over after a second, back after six, from rest
+after ten.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+**Left out, and said:** the spokes and the hub, the wheel's bearing, the arms'
+own motion while tilting, the handles' offset from the hub, air; the twist
+across the hands feel while the chair carries the tilted wheel round
+(`Ω·I_w·ω·sin θ`, 5 N·m level at the default build), left out of the readout;
+`I₀` and the friction assumed, and said so.
+
+**Checked by** `tests/unit/test_experiment_swivel.py`: every figure above; an
+arm's rod summed piece by piece against `m_a·(s² + d²)/3`; `L_z` kept to 10⁻¹³
+under six changing wishes, and the turn at every tilt the turn from rest; the
+push the torque times the sine of the step's middle tilt; the energy
+`(2·I_w·ω)²/(2·I_c)` and the loop's chair having it; the stop after 82 s and
+the steady fall; what the bearing took the chair's backward turn; the arms
+pulled in by the inertias' ratio; the hands' half turn a second landing on the
+wish; the refusals; a wheel at rest; the checks and the figures their words
+give. `swivel-page.test.tsx`: eleven legends, the trick's figures, the answer
+held until asked, "Umdrehen", the wheel pulled in and a slower wheel, a case's
+"Set it up".
+
+**Its checks** (five, `domain/checks/swivel.py`), the sources fetched on
+2026-12-10 (HyperPhysics, the UT Austin demonstration page, LibreTexts and
+Wikipedia's article read verbatim from their HTML; the OpenStax passages read
+from the book's pages, the parallel-axis one as the platform's check quotes
+it): `wheel`, `I_w·ω` = 4.105 kg·m²/s against the hoop's `m·r²` (Wikipedia) and
+`L = Iω` (OpenStax Eq. 11.9); `flip`, the loop turned over without friction,
+2.585 rad/s, against HyperPhysics' "The man and the stool begin to rotate with
+angular momentum twice that of the wheel", with OpenStax's conservation, the
+chair's `I_c` summed here with the arms by the parallel-axis rule; `level`,
+1.250 rad/s, the kept vertical part with the hoop about a diameter; `push`, the
+loop's largest push, 12.892 N·m, against `θ̇·I_w·ω` = 12.898 from Tatum's
+`τ = Ω × L` and OpenStax's bicycle wheel, within the step's `sin x/x`
+(4.6·10⁻⁴ for 3°); `bearing`, 2.270 rad/s ten seconds after a flip began
+against `(2·I_w·ω − τ_f·t)/I_c` with OpenStax's `dL/dt = Στ` and the UT Austin
+note "This does not work perfectly because there is friction in the stool
+bearings". Four are derived (all but `wheel`). What checking found against the
+brief: the conservation law holds as written once `I_c` carries the tilted
+wheel's `(m·r²/2)·sin² θ`, and with the spin `ω` the absolute one along the
+axle (kept by a free bearing); "twice as fast" upside down against level is
+2.07, a little more than twice, for that reason; `Ω = 2·I_w·ω/I_c` holds with
+`I_c` the upright value; `I_w = m·r²` and the gyroscopic `I_w·ω·θ̇` hold. No
+OpenStax page states the stool and the wheel (its §11.4 has the bicycle wheel
+held in the hands only); HyperPhysics and the demonstration pages do. No
+source for a seated person's moment of inertia about the vertical was found
+(Santschi, DuBois and Omoto's AMRL report was not reachable); 2.0 kg·m² is
+assumed, and the page says so.
+
+## The millstone in a circle (`experiments.mill`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #2). Heavy
+wheels stand upright on a circular track, each on a level axle hinged to an
+upright shaft; turned, they roll round and press on the track harder than they
+weigh, whichever way round. The museum's "Kollergang" (EG, Mechanikum: three
+brass wheels turned round like a carousel, each a gyroscope on its own axle;
+"Verändert sich ihre Position, reagieren die Räder mit einer Kippbewegung
+(Präzession). Dadurch wird der gefederte Untergrund nach unten gedrückt.")
+shows the same thing, so "inspired by" holds. The page's title, "Der Mühlstein
+im Kreis", and its prose echo neither its title nor its description: `de-CH`
+calls the machine "Kollermühle" (Grammel's and Wikipedia's word), the track
+"ruht auf Federn".
+
+**The model** (`domain/experiments/edge_mill.py`). One wheel, a solid disc
+(`I_s = m·a²/2`, a millstone) or a thin ring (`m·a²`), its middle `R` from the
+shaft, its axle level and hinged at the shaft at the height of its middle, free
+to rise and fall. Rolling without slipping, `ω = Ω·R/a`. Its spin `L = I_s·ω`
+lies along the axle and turns with the shaft: that takes `L·Ω` about the level
+line through the hinge, square to the axle; the hinge gives none about it, so
+the track does, `ΔN·R = L·Ω`, `ΔN = I_s·Ω²/a`. The lever is `R`, as the brief
+guessed, and `R` cancels. Exact for the level axle hinged at the wheel's
+height, not only for a fast wheel: the wheel's own turn about the vertical keeps
+its direction, and the pull to the middle acts at the hinge's height (held in
+the tests to the angular momentum about the hinge as a vector, the transverse
+inertia in it, differentiated numerically). Both ways round the same, `Ω²`.
+The hinge pulls the axle in by `m·R·Ω²` and holds it down by `ΔN`: the scale
+under the track reads `m·g + ΔN`, the shaft is lifted by `ΔN`, the mill as a
+whole weighs no more. `ΔN/(m·g) = k·a·Ω²/g`, `k` ½ or 1, the mass and `R`
+gone; twice the weight at `Ω₂ = √(g/(k·a))`. Closed forms, no time loop.
+
+**What it shows** (a stone disc of 50 cm and a tonne, 80 cm from the shaft,
+30 turns a minute). The wheel turns 48 times a minute, 1.6 times the shaft;
+`L` = 628 kg·m²/s, `L·Ω` = 1974 N·m, `ΔN` = 2.47 kN, 25.2 % of the weight: the
+scale reads 1252 kg. The pull to the middle is 7.9 kN. A ring of the same mass
+50.3 %, 1503 kg. Twice the weight from 59.8 turns a minute, the ring from
+42.3. Magnus's wheel (20 cm, 100 a minute) 111.8 % more. Turned the other way
+the same; still, the weight alone.
+
+**The page.** "The mill": from above, the track, the shaft, two wheels on their
+axles with their tread rolling, each wheel's spin as an arrow along its axle
+(in one way round, out the other, full length from a turn a second), and the
+crank to drag (`holdTouch`; the shaft follows the hand, its turn is the hand's
+smoothed over a quarter of a second and kept on release); from the side,
+square to an axle and a little from in front, the shaft, the hinge, the wheel
+(a disc filled, a ring with four spokes) with a mark on its rim, its piece of
+track on a scale reading the push in kg, the push stacked grey `m·g` and
+coloured `ΔN`, at the hinge `ΔN` up and `F` out, all to one scale, the largest
+90 px (a view group). Start/Pause: paused, the mill stands and presses with its
+weight alone. Sliders: the shaft's turn (−120 to 120 a minute, below zero the
+other way; it starts the mill), the wheel's radius (0.1–1 m), its distance from
+the shaft (0.3–2 m), its mass (50–3000 kg), disc or ring. The answer held until
+the shaft has gone once round or the reader asks. Tiles: the scale, more than
+the weight, the wheel's turn, the gyroscopic torque, the pull to the middle,
+the pull on the shaft upwards, twice the weight from. The chart: the push
+against the turn both ways, the weight dashed, the mill now marked. "The
+trick": `ΔN/(m·g) = k·a·Ω²/g`, disc and ring at the set turn, `Ω₂`, Magnus's
+example, the turn for twice the weight against the radius for both. **No
+route**: the defaults carry the mill; the port (`simulate/mill.ts`) is held to
+the engine over five builds (the page's disc and its ring, Magnus's wheel on a
+light build, a 100 t ring at 5 m at −600 a minute, a toy at rest), each turned
+at six rates, to 10⁻⁹. Topics "angular momentum" and "equilibrium", no lesson.
+The preview turns the mill at 30 a minute.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+**Left out, and said:** the wheel's width (a wide cylinder cannot roll on a
+circle without slipping across, which is what grinds; German Wikipedia's
+"Kollergang": clean rolling needs cones with their tips on the shaft), the
+axle's mass (Grammel, *Der Kreisel*, 1920, §14: it adds about half its weight),
+rolling resistance, the drive's torque, air, the track's give and the tilt of
+the axle it brings (the museum's wheels tilt, its sprung track sinks; the
+page's track is stiff and its scale reads the force), a steady turn only. Each
+wheel has its own hinge: on one stiff axle through the shaft two wheels ask
+equal and opposite torques of it, which only bend it (Grammel §14: on the
+two-runner mills it "sucht … die Mittelachse zu biegen"; only "in der
+gelenkigen Ausführung" does it raise the pressing).
+
+**Checked by** `tests/unit/test_experiment_mill.py`: every figure above; the
+push from the vector angular momentum about the hinge to 10⁻⁸; `ΔN·R = L·Ω` for
+four builds; the share free of the mass and the track, linear in `a`, square in
+`Ω`; the ring twice the disc; twice the weight at the engine's `twice_rpm` for
+both; at rest the weight alone; the refusals; the checks and the figures their
+words state. `mill-page.test.tsx`: fourteen legends, the model's, the trick's
+and Magnus's figures, the scale at 1000 kg standing and 1252 kg turning, the
+answer held until asked and the same at −30, the still verdict at 0, a ring and
+twice the mass, Magnus's case's "Set it up".
+
+**Its checks** (six, `domain/checks/mill.py`), the sources fetched on
+2026-12-10 (Dourmashkin's and Tatum's LibreTexts pages, OpenStax and
+Wikipedia's "List of moments of inertia" read verbatim from their HTML, German
+Wikipedia's "Kurvenkreisel" from its wikitext and rendered page): `spin`,
+`ω` = 5.027 rad/s (48 a minute), against Dourmashkin's grain mill (MIT 8.01,
+Example 22.5) `ω = ΩR/b`; `magnus`, a wheel of 0.2 m at 100 a minute,
+`ΔN/(m·g)` = 1.118, against "Kurvenkreisel" § Kollermühle, `N/G = r/(2g) ψ̇²`
+and "Bei r = 0,2 m und einer Drehzahl von 100/min übersteigt die Normalkraft N
+bereits die Gewichtskraft" (Magnus, *Kreisel*, 1971, p. 98, as Wikipedia gives
+it); `twice`, the engine's 59.81 a minute against Dourmashkin's `Ω = √(2g/b)`
+for a wheel pressing with twice its weight; `ring` (derived: `N = Cψ̇²/r` with
+the loop's `C = m·r²`), 0.5032; `couple` (derived: Tatum's `τ = Ω × L`, `L =
+I·ω` of the cylinder, over the lever `R`, with Dourmashkin's hinge and its
+"downward force F₁"), 2467 N; `pull`, 7896 N, against OpenStax's `F_c = m r
+ω²`. What checking found against the brief: `ΔN = I_s·ω·Ω/R = I_s·Ω²/a` holds as
+written, with the lever `R` for an axle hinged at the height of the wheel's
+middle, and exactly (with the axle level the transverse inertia drops out, as
+Magnus's `ρ₀` does at `cos θ = 0`); "turning the other way changes both signs"
+holds. Klein and Sommerfeld's *Theorie des Kreisels* was not fetched. Grammel's
+*Der Kreisel* (§14, archive.org's text of the scan) was read and gives the
+hinge's importance and the stiff axle's bending, but its worked example (a
+1000 kg runner at a turn a second pressing with 2240 kg) does not follow from
+its own inputs and formula (`M` = 1215 mkg against the printed 1120), so no
+case stands on it.
+
+## The whirring disc (`experiments.disk`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #3). A heavy
+disc or ring of steel spun on a smooth, slightly concave base rolls round on
+its edge ever flatter, its whirr rising, and then lies still all at once
+(Euler's Disk, the toy). The museum's "Magischer Ring" (Innenhof: "Kommt nicht
+zur Ruhe, dieser Ring … Der dreht sich, dann rollt er, gerät ins Taumeln und
+dann, irgendwann, doch noch – liegt er.") shows the same motion with a large
+ring, and its "Kreisel in der Schüssel" (discs in a flat, slightly curved
+bowl that "eiernd zu Boden gehen") with discs on a concave base, so "inspired
+by" holds. The page is "Die surrende Scheibe" (`en` "The whirring disc"): the
+plan's first title, "Der Ring, der nicht zur Ruhe kommt", was close to the
+museum's own first line, and the model is a disc (changed 2026-12-10). The
+model is a solid disc, where Moffatt's air works best; under a ring it hardly
+works, which the page says.
+
+**The model** (`domain/experiments/euler_disk.py`; the page and the check
+module are `disk`, the fingerprint's name). Moffatt's (*Nature* 404, 833
+(2000)), as the open sources restate it (the paper itself is behind a
+paywall and was not read): a thin uniform disc of radius `a`, mass `M`, in the
+steady motion with its centre at rest, small tilts throughout. The contact
+runs round at `Ω² = 4g/(a·α)` (exactly `Ω²·sin α = 4g/a`, `k = 1/4`), the face
+turns at `Ω·α²/2` (exactly `Ω(1 − cos α)`), the energy is
+`M·g·a·α + ½·(M·a²/4)·(Ω·α)² = (3/2)·M·g·a·α`, a third of it motion. Moffatt's
+air in the wedge, `Φ = π·μ·g·a²/α²`, gives `α³ = α₀³ − (2π·μ·a/M)·t`:
+`α = A·(t₀ − t)^(1/3)`, `A = (2π·μ·a/M)^(1/3)`, `Ω ∝ (t₀ − t)^(−1/6)`, flat at
+`t₀ = α₀³·M/(2π·μ·a)`. The turns in closed form, `φ = (6/5)·Ω₀·t₀·(1 − (1 −
+t/t₀)^(5/6))` and the face's `(Ω₀·α₀²·t₀/3)·(1 − (1 − t/t₀)^(3/2))`. The run
+ends where the centre's fall `a·|α̈| = (2/9)·a·A·(t₀ − t)^(−5/3)` reaches `g`,
+`τ = (2a/9g)^(3/5)·(2π·μ·a/M)^(1/5)` before `t₀` (Moffatt's criterion); from
+there the disc lies flat. The toy: 3.75 cm and 400 g (Bildsten, from Moffatt's
+figure); the page's other sizes the toy scaled, mass with the cube of the
+radius. The air at 20 °C, `μ = 1.82·10⁻⁵ Pa·s` (Wikipedia's "Viscosity",
+`2.791·10⁻⁷·T^0.7355`, 1.821·10⁻⁵). Nothing stepped, no lesson.
+
+**What it shows** (the toy from 10°). It whirrs at 12.3 Hz at the start and
+lies flat after 495.9 s (8 min 16 s); 38.5 mJ, a third in motion; a second
+before the end 1.26° and 34.7 Hz; it leaves the table 1.46 ms before the end,
+at 0.14° and 103 Hz, after 7332 rounds of the contact and 62 of the face. The
+exact steady motion is 0.25 % faster at 10°, 0.6 % at 15° (the sliders' top).
+From 5°: 62.0 s; 141.1 s at 2 cm (60.7 g), 881.6 s at 5 cm (948.1 g). At a
+quarter of the tilt the contact runs round twice as fast.
+
+**What measurements found.** The page says it in words only (the tilt falls
+otherwise than Moffatt computes, the end comes sooner than the air alone
+gives, the air brakes most in the last seconds in a thin layer) and gives
+one figure, the toy's tested 496 s against the measured 150 s; the
+measurements' exponents stand here, with their sources, and not on the page,
+whose prose states only what a test asserts. Moffatt's air is not what
+stops a real disc. In a vacuum a disc spins hardly longer (van den Engh,
+Nelson and Roach, *Nature* 408, 540 (2000), through Wikipedia; Petrie, Hunt
+and Gray, *Am. J. Phys.* 70, 1025 (2002)); a ring loses its energy as fast as
+a disc (Petrie et al.; Thorne et al. 2026's steel annulus shows rolling
+friction throughout); the tilt falls with `n = 2/3` (Easwar et al., *PRE* 66,
+045102 (2002)), `n = 1/2` (Caps et al., *PRE* 69, 056610 (2004)) or 2/3 early
+and 1/2 late (Leine, *Arch. Appl. Mech.* 79, 1063 (2009)), as Thorne et al.
+list them; Thorne, Zareei, Mahadevan, Rubinstein and Amir (arXiv:2603.14520,
+2026) find `n = 0.46 ± 0.04` in the last 0.1 s, close to Bildsten's
+boundary-layer 4/9 (*PRE* 66, 056309 (2002)), and no clear Moffatt 1/3; air
+drag dominates the last seconds, rolling friction the rest. The toy spins
+"for up to 150 s" (Thorne et al.); Moffatt's air from 10° gives 496 s, more
+than three times that. Moffatt's own estimate, "about 100 seconds" for the toy
+(Physics World, 20 April 2000; Ruina's comment, "a total shuddering time of
+100 seconds"), needs a start of about 5.9° in his formula, a start no source
+we read states; the page does not repeat it.
+
+**The page.** "The disc on the plate": the disc from the side, 20° from
+above, on a flat plate (the toy's mirror drawn flat, as the model takes it),
+and from straight above, with the circle its contact runs round dashed, the
+contact a dot, a mark on its face a line from the middle (a view group, both
+at 2000 px a metre, the disc drawn a tenth of its radius thick). While the
+contact runs faster than about a tenth of a turn a frame, the top view draws
+its arc in a sixtieth of a second of the clock and the side view the disc in
+eight places across it, as a camera with that exposure would. The disc waits
+tilted until "Spin it" (or Run); speeds a twentieth, real time and twenty
+times (the default, the whole run in 25 s); "The last 10 s" sets the clock ten
+seconds before `t₀` at real time. The status, the answer held until the disc
+lies still or the reader asks ("Higher": from 12.3 to 103 Hz, still after
+495.9 s), the time since the spin and until it lies still, the tilt, the whirr
+`f = Ω/2π`, the mark's turns a minute, the energy; under it the whirr against
+time to the lift-off, 400 points crowded to the end, the clock marked.
+"Change the disc": the start tilt 3–15° and the radius 2–5 cm, with the mass,
+`t₀`, the whirr at the start and at the end, the lift-off and the rounds.
+"The trick": the energy, the air's finite time, the tilt and the whirr against
+the time left on two logarithmic axes (two straight lines), the lift-off, what
+measurements found, the 496 s against 150 s. Topic "angular momentum", no
+lesson. **No route**: the defaults carry the disc; the port
+(`simulate/disk.ts`) is held to the engine over six discs (the toy from 10°
+and 3°, the page's smallest at 15° and largest at 3°, a tiny heavy disc at 1°
+and a wide light one at 20°) at ten times each (the start, shares of the run,
+a hair before the lift-off, the lift-off, past it, `t₀`, past `t₀`), the tilt
+up to `t₀` itself, the energy, the figures, and the scaled toys, to 10⁻⁹.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+**Left out, and said:** everything but Moffatt's air: rolling friction and
+slipping at the contact, the boundary layer the air forms in a wider gap
+(Bildsten), the disc's thickness and rounded edge, the concave base, the spin
+from upright and the wobble about the steady motion; small tilts throughout.
+
+**Checked by** `tests/unit/test_experiment_disk.py`: every figure above; the
+whirr against `Ω² = 4g/(aα)` and the exact steady motion's 0.25 % and 0.6 %;
+the energy and its third in motion; the energy lost at Moffatt's
+`π·μ·g·a²/α²` by a difference of the engine's energy, to 10⁻⁵; `α³` falling
+in a straight line; the exponents 1/3, −1/6 and the face's 1/2 over six
+decades of the time left; the lift-off where the fall reaches `g`; the closed
+turns against a midpoint sum of `Ω` and `Ω·α²/2` to 10⁻⁸; lying still from the
+lift-off on, turned as far as it went; 496 s against the 150 s measured; the
+scaled toys; the air's viscosity from the formula; the refusals; the six
+checks. `disk-page.test.tsx`: fourteen legends, the trick's figures, the
+answer held until asked, the last 10 s, a smaller disc, a case's "Set it up".
+
+**Its checks** (six, `domain/checks/disk.py`), the sources fetched on
+2026-12-10, Wikipedia's from the articles' wikitext, the arXiv papers from
+their HTML: `steady`, the page's whirr at the start, 12.32 Hz, against
+Bildsten's "Ω² = 4g/aα" (with Thorne et al.'s Eq. 1 and Wikipedia's
+`Ω² = g/(ak sin α)`, `k = 1/4`, quoted beside it); `energy`, 38.51 mJ, against
+Bildsten's "E = 3Mgaα/2" (with Thorne et al.'s "1/3 of the energy is
+kinetic"); `tilt_law`, the slope of `ln α` over `ln(t₀ − t)` between 10 s and
+10 ms before the end, against `n = 1/3` (Thorne et al.'s restatement of
+Moffatt, Eq. 3, with `A = (2πηR/m)^(1/3)`); `whirr_law`, the same for `Ω`,
+against −1/6 (Wikipedia; Bildsten's "Moffatt's scaling, which had an exponent
+of −1/6"; Thorne et al.'s `n_Ω = −n_θ/2`); `stop`, the toy from 5°, 62.0 s,
+against Wikipedia's `t₀ = α₀³M/(2πμa)` with `μ` from the "Viscosity" article's
+formula at 293.15 K; `lift_off`, the toy scaled to 2.5 cm, where the second
+difference of the engine's tilt alone reaches `g`, 1.344 ms before the end,
+against Wikipedia's `τ` and Bland-Hawthorn and Sudiwala's Eq. 19, within
+2.3·10⁻⁷ (the difference's own error), with Physics World's "about 100 times
+per second" beside it (this disc: 112 Hz; the toy: 103 Hz). None derived. What
+checking found against the brief: the relations held (`Ω² sin α = 4g/a` for
+the uniform disc, `E ≈ (3/2)·M·g·a·α`, `α ∝ (t₀ − t)^(1/3)`,
+`Ω ∝ (t₀ − t)^(−1/6)`); Wikipedia's "precession rate … power law with exponent
+approximately −1/3" is the measurements', not Moffatt's; Wikipedia's figures
+for the toy at the breakdown ("τ is about 10⁻² seconds … α … approximately
+0.005 radians and … Ω, is about 500 Hz") do not follow from its own `τ`
+formula with the toy's 3.75 cm and 400 g (1.46 ms, 0.0025 rad, 647/s = 103 Hz,
+which agrees with Physics World's report of Moffatt), and Ruina reads
+Moffatt's 500 as 500/s, "misprinted as 500 Hz"; the page uses neither. The
+brief's spin time "over 100 s" is the measurements' (up to 150 s, typically
+some 120 s, Thorne et al.); Moffatt's model gives that only from about 6°, so
+it is the page's comparison, not a check.
+
+## The balancing forks (`experiments.forks`)
+
+**The exhibit** (2026-12-11, the sixth series, `docs/plan.md` #4). Two table
+forks pushed into each other by their tines, a toothpick wedged between the
+tines, its tip laid on a glass's rim: the forks hang beside the glass in the
+air and stay there; nudged, they rock back; the toothpick's part over the
+glass can be burnt away to the rim. The museum's "Gabelstapler" (EG,
+Tinkering) has one line of description, that a fork is for more than eating
+and balances well, and its picture shows a heap of forks hooked into each
+other on a small wooden block: the same principle, but not this trick (no
+toothpick, no glass). So "inspired by" holds only loosely, and the page's
+title, "Die balancierenden Gabeln", and its prose echo neither the museum's
+title nor its line.
+
+**The model** (`domain/experiments/balance_forks.py`), a side view of rigid
+bodies, the rim's point the pivot. Every part is placed in the body's frame,
+from the rim along the toothpick outwards (`x`) and across it (`z`). Each fork
+is straight in the side view, leaving the toothpick at the joint, `crossing_m`
+out from the rim, at `angle_deg` below it, back towards the glass: its head (6
+cm, a block 1 cm high) and its handle (a rod), its mass spread evenly along
+it. The two forks lie one behind the other: for a swing about the rim, whose
+axis runs across the side view, only how far each part lies along and across
+the toothpick counts, so the side view is exact for that swing. The toothpick
+runs from the joint back across the rim into the glass; burnt, it ends at the
+rim. The centre of mass `Σ mᵢrᵢ/Σ mᵢ`; it can hang only while the centre lies
+below the toothpick's line (`z_S < 0`), since the rim pushes on the toothpick
+only from below: then it rests at `tan θ₀ = x_S/(−z_S)` (outer end down for
+`θ₀ > 0`), the centre `d` straight below the rim; above the line no tilt of
+less than a right angle brings it below the rim, and it tips. The moment of
+inertia about the rim is each part's own plus `mᵢrᵢ²` (Steiner); a small
+swing is the compound pendulum's `2π√(I/(m·g·d))`, and the nudge's swing a
+cosine about the rest (`swing_rad`, undamped). The friction the rim must give
+to hold the toothpick where it rests is reported, `μ ≥ |tan θ₀|`; sliding is
+not modelled. Nothing is stepped, so the port (`simulate/forks.ts`) is closed
+forms only.
+
+**The values.** The fork is the ZWILLING Nova dinner fork (07141-002-9) as
+its maker's page states it, "Net weight: 0.038 kg", "Length of product: 20.5
+cm" (zwilling.com, read 2026-12-10), close to the "about 35 grams" Chad Orzel
+gives for the forks of this trick (ScienceBlogs, 2007, read). The head's 6 cm and its
+1 cm height, and the mass spread evenly along the fork, are assumed: no maker
+gives a fork's balance point. The toothpick is assumed: 6.5 cm, 2 mm thick,
+birch at about 650 kg/m³, 0.13 g (Orzel: "less than one gram"). Wood on glass
+has no friction coefficient in any table found (Wikipedia, the Engineering
+ToolBox, engineersedge), so the page never says where the toothpick slides.
+It gives the friction needed, and from 0.05 on (the coordinator's review,
+2026-12-11: "hält" for a rest that needs μ ≈ 4 misled) its verdict is not
+"Es hält" but "Es hängt nur, wenn der Rand … mit einer Haftreibungszahl von
+mindestens μ hält", μ the engine's figure. The 0.05 is a choice, named here
+and in the page's `LEANING_FRICTION`: the line between a toothpick nearly
+level (the page's build needs 0.014, a tilt of 0.8°) and one leaning on
+friction (0.05 is a tilt of 2.9°), not a property of wood or glass.
+
+**What checking found while building it.** The brief's references held:
+Wikipedia's "Center of mass" (the weighted average, the plumb line, "The center
+of mass (C) settles below its support (P)"), "Mechanical equilibrium" (a
+minimum of the potential stable) and "Pendulum (mechanics)" (`T = 2π√(I_O/(m g
+r⊕))`), all read from their wikitext. The brief's model kept the forks'
+handles "back towards the glass"; built so, the handles' ends always reach as
+far behind the rim as the tines reach out past it, to two tenths of a
+millimetre: the middle of each fork hangs under the rim with the common
+centre, the toothpick's 0.13 g the only difference. Orzel's "a hundred
+microns or so" for the burnt toothpick is his estimate for "less than one
+gram"; with 0.13 g the centre moves 35 µm, and mostly down, away from the
+toothpick's line, not towards the tines. Steve Spangler's instructions
+("Both handles will be curving downward below the rim of the glass and the
+toothpick will be almost horizontal", read) agree with the page's rest.
+
+**What it shows** (the joint 5 cm out from the rim, the forks 60° below the
+toothpick). Two forks and a toothpick, 76.1 g (76.13); the centre of mass
+0.12 cm behind the rim along the toothpick and 8.86 cm across it, 8.9 cm
+straight below the rim at rest; the toothpick almost level, its outer end
+0.8° up (−0.787°); the tines 5.0 cm out past the rim, the handles' ends 5.0 cm
+back behind it and 17.8 cm below; a small swing takes 0.72 s (0.7186); the
+rim must hold it with a friction of 0.01 (0.014). Burnt back, the toothpick's
+1.5 cm over the glass, 30 mg, go: the centre moves 35 µm, the tilt 0.002°.
+Hung straight down (90°), the forks tilt the toothpick 26°, and the rim needs
+a friction of 0.49. With the handles 20° up the centre lies 3.5 cm above the
+toothpick: it tips. The further out the joint, the more the toothpick tilts
+outer end down. The 5° nudge's real swing is longer than the closed form's
+by `A²/16`, 0.05 %.
+
+**The page.** "Hang the forks": the glass (a tall wine glass, drawn), the
+toothpick on its rim and the two forks from the side (the one behind drawn
+fainter), a grip at the handles' ends that turns the forks (−30° to 100°) and
+one at the joint that moves them along the toothpick (1 cm to its 6.5 cm),
+each a slider for a screen reader (the arrow keys: 1° or 5°, 1 or 5 mm) and
+taken with `holdTouch`; the same two as sliders. The drawing at its rest, or
+swinging after "Anstossen" (5° either side, on the frames' clock) until "Zur
+Ruhe"; "Abbrennen" takes the toothpick's part over the glass (a new joint
+brings a new toothpick). The centre of mass, a dot, with the vertical through
+the rim, held back until the reader has moved, nudged or burnt something, or
+asks; the verdict under the drawing: "Es hält" while the rest needs a
+friction below 0.05, "Es hängt nur, wenn der Rand … mindestens μ hält" from
+there on (straight down: 0.49, 26.0°), "Es kippt" with the centre of mass
+above the toothpick. Tiles: the tilt
+(outer end down), how far the forks reach out past the rim and the handles
+back behind it, the centre below the rim (held), the period, the friction
+needed. "The trick": the reach and the drop, the burnt toothpick, the forks
+straight down, and the height of the centre above the rim against the tilt
+for the forks as set and with the handles 20° up, a valley and a hill. Topic
+"equilibrium", no lesson. **No route**: the defaults carry the forks, the
+toothpick, the joint and the angle; the port is held to the engine over ten
+builds (the page's, burnt, straight down, out from the glass at the
+toothpick's end, along the toothpick, 30° up, 20° up and burnt, the joint
+nearest the rim, a steep rest, another fork and toothpick), their parts'
+places, centres, heights at eight tilts, swings and figures. The preview
+swings the page's forks 6° either side.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+**Left out, and said:** the toothpick sliding along the rim (the friction it
+needs is given), the rim's roundness, the swing dying away, turning about the
+vertical and rocking sideways, the glass and the table in the handles' way
+(the handles pass the glass on either side in the drawing), the forks
+bending, a fork's real shape (its mass evenly spread, its head a block).
+
+**Checked by** `tests/unit/test_experiment_forks.py`: the fork's and the
+toothpick's values; the centre as two even forks and the toothpick, a fork's
+head and handle summing to its middle; the rest straight below the rim at
+8.9 cm, 0.8° up, friction 0.01; reach and drop; the rest the lowest the
+centre can hang, `h = −d·cos(θ − θ₀)` at four tilts; no rest with the centre
+on or above the toothpick, 3.5 cm above with the handles 20° up; the moment
+of inertia against rods about their ends; the period 0.72 s, against a swing
+stepped by Runge–Kutta at 0.1 ms to 10⁻⁵ from 0.5°, and longer by `A²/16`
+from 5°; the swing's cosine; the burnt toothpick's 30 mg, 35 µm and 0.002°;
+straight down 26° and 0.49; the tilt growing with the joint's distance; the
+handles' ends as far back as the tines out over twenty builds; the refusals;
+the checks and their figures. `forks-page.test.tsx`: the model's figures and
+eleven legends, the answer held until asked, tipping with the handles up,
+the nudge and the rest, burning and a new toothpick, the grips on the keys,
+the trick's figures, two cases' "Set it up".
+
+**Its checks** (five, `domain/checks/forks.py`), every source read on
+2026-12-10 from Wikipedia's wikitext and quoted verbatim: `centre`, 8.862 cm,
+the engine's heads and handles against two whole even forks and the
+toothpick by `R = Σ mᵢrᵢ/Σ mᵢ` ("Center of mass": a system of particles; a
+symmetric body's centre at its symmetry; the weighted average of simpler
+shapes), exact; `rest_tilt` (derived), −0.787°, against the plumb line
+through the rim and "The center of mass (C) settles below its support (P)",
+`tan θ₀ = x/(−z)`; `stable` (derived), the forks straight down, the curvature
+of the engine's potential at its rest by a second difference against
+`m·g·d = 0.0850 N·m/rad` ("Mechanical equilibrium": a positive second
+derivative is stable), to 10⁻⁶; `period` (derived), 0.7186 s against the
+compound pendulum's formula with rods about their ends (`m·ℓ²/3`), the
+toothpick about its middle (`m·L²/12`), the head's height as a plate's
+`(h² + w²)/12`, moved by the parallel axes ("List of moments of inertia",
+"Parallel axis theorem"), exact; `burnt` (derived), 35.0 µm, the toothpick's
+part over the glass as a negative mass ("Center of mass": "objects with
+holes, which can be accounted for as negative masses"), exact. The fork's
+data are the maker's page, not a case: no source states a balanced fork's
+tilt or period.
+
+## Leonardo's bridge (`experiments.leonardo`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #5). Equal
+wooden sticks woven so that each pair of long ones rests at its ends on two
+crossbars and carries a third on its middle span a ditch and carry a walker,
+nothing nailed, tied or notched. The museum's "Leonardo Brücke" (OG 1,
+Mathemagie: a bridge of a few boards, no screws, nails or string, with
+Leonardo's letter of 1483 to Ludovico Sforza) shows the same thing, so
+"inspired by" holds. The page's title, "Leonardos Brücke", and its prose
+echo neither its title nor its description: the page names the Codex
+Atlanticus, not the letter, and says "Nichts ist genagelt, gebunden oder
+verleimt".
+
+**The model** (`domain/experiments/leonardo_bridge.py`), the bridge from the
+side, each pair of long sticks one strip, every crossbar a circle, all `d`
+thick, a long stick reaching one thickness past the crossbar it rests on (its
+two end contacts `ℓ = L − 2d` apart), a stick lying on each bank as the outer
+pairs' support. A pair lies under its own crossbar and on the two at its ends,
+so the row bends by the same `θ` at every crossbar and the crossbars lie on a
+circle: `R(1 − cos θ) = 2d`, `2R sin θ = ℓ`, `tan(θ/2) = 4d/ℓ`, the span
+between the bank sticks `2R sin((n + 1)θ/2)`. Past a half circle,
+`(n + 1)θ > π`, the arch would curl in under its own feet: the engine refuses
+it. The forces: every stick rigid, at each contact a push square to the long
+stick and a friction along it, and under each crossbar, lying flat on its pair
+and not rolling, how far the push stands off the middle: `7n` unknowns against
+`6n` equations of balance (along, across, turning, for every pair and every
+crossbar). Statics leaves `n` of them open; the engine takes the state that
+needs the least friction, `min ½ΣF²`, one linear solve of the equations with
+their Lagrange multipliers (Gaussian elimination, partial pivoting, at most 208
+equations for sixteen crossbars). The walker stands on the crossbars, the weight shared between the
+two either side by the lever rule; the sticks weigh `ρ·π(d/2)²·L`, pine's
+500 kg/m³ or nothing. At each contact the friction needed is `|F|/N`, against
+wood on wood's 0.25 (smooth) to 0.62 (rough) dry and 0.2 wet (Wikipedia's
+"Friction" table): smooth, rough, slips, or apart where a push would have to
+pull (never found in the page's range; idle where nothing is carried).
+
+**What checking found while building it.** The brief's geometry ("from stick
+length, thickness and the number of members") had no source that states
+`tan(θ/2) = 4d/ℓ` for round sticks; it is derived here from the stacking, and
+held to a school kit's printed span and height (below). Humenberger's
+didactic material on the "Leonardo-Brücke" (Kepler-Symposium Linz 2008, read)
+gives the circle and, for flat boards of another layout (the Freiburg one, with
+merged crossbars), `L/2 = b/2 + 2d/tan α + 2d/sin α + b/(2cos α)`; its kink
+for thin boards is twice this model's, so it is not this layout and no case
+stands on it. The brief's "each member a beam on three contacts, solved member
+by member" is the paper's flat model: Aummonier et al. (*C. R. Mécanique* 353,
+2025) put every force vertical and get the lever chain `C_N = F(N + 1)/4`
+(odd), `B_N = FN/4` (even) under the middle; the engine gives it to 10⁻⁵ for a
+bridge bent 0.57° a crossbar. With the arch's real bend statics alone does not
+decide: three models were tried. Round crossbars that may roll make the system
+square: determinate for an even number of crossbars, but for an odd number a
+self-stress (the arch squeezed tighter) and a mechanism (the crossbars rolling
+alternately while the bridge sways) appear, and an off-centre walker finds no
+balance at all. Equal stiffness of every contact across and along (the
+least-work state of all the forces) gave pushes that pull and frictions of 10
+and more. Contacts rigid across and soft along, the crossbars seated flat,
+gave the paper's chain exactly in the flat limit and frictions of 0.2 to 0.7
+for built bridges: kept.
+
+**The sideways push at the banks is not a result** (asked by the coordinator,
+2026-12-10, before taking the exhibit in). What the banks carry down follows
+from statics alone, the whole bridge balanced about one bank (639 N each for
+the page's bridge, whatever the friction does). How hard and which way it
+pushes them sideways depends on how the friction divides, so on the closing
+rule: the least-friction state presses the bank sticks 81 N towards the gap
+(the outer sticks slope down onto them; the rolling-crossbar model, too, gave
+inward), the least squares of all the contact forces balances the same bridge
+with 768 N outward (`test_statics_fixes_what_the_banks_carry_down_…`, with
+`balance` exposed for it; that state needs a friction of 5.6 and one push
+near nought, so it is the worse model, but statics does not rule it out). No
+source read gives the sign: Aummonier et al. put every reaction vertical
+("the reaction forces are supposed to all be aligned with the direction z"),
+the kit and Humenberger say nothing of it, Wikipedia only that the bridge is
+held "solely by the compressive forces from its own weight and the friction".
+So the page draws and states only the pushes down and says that the sideways
+share, and its direction, depend on how the friction divides; the engine still
+reports `left_thrust_n` and `right_thrust_n` (the port is held to them). The
+brief's "the arch's horizontal thrust as statics gives it" has no answer here;
+the lever case holds the banks' pushes instead.
+
+**What it shows** (twelve sticks 2 m long, 8 cm thick, pine, a 70 kg walker in
+the middle). The reach 1.84 m, the bend 19.7° a crossbar, the circle 2.725 m,
+the span 4.13 m, the height 1.09 m; the twelve sticks weigh 60.3 kg. Each bank
+takes 639 N down. The bridge needs a friction
+of 0.41: it holds on rough dry wood, not on smooth or wet. Six and nine sticks
+hold on smooth wood (0.25 and 0.22); fifteen slip (0.68): with these sticks the
+longest bridge that holds is twelve sticks, 4.13 m, though the half circle
+allows 24 and 5.45 m. From twelve sticks up the contact that needs the most
+friction is where the outer pairs rest on the bank sticks, and it grows with
+every pair. Half as thick, the bend is 9.5°. The span grows with every pair,
+by less each time. The push under a crossbar stays within half a thickness of
+its middle wherever the bridge holds.
+
+**The page.** "The bridge": from the side, the banks and their sticks, the
+pairs in two colours by family, the crossbars as circles, a dot at every
+contact (its area the push, green within smooth wood's friction, amber within
+rough wood's, red beyond), the push down on each bank stick as an arrow, and the
+walker (not to scale), dragged along the crossbars (`holdTouch`) or moved with
+the arrow keys as a slider; from above, the woven pattern, odd pairs outside,
+even ones inside, each crossbar over its own pair and under its neighbours'
+ends, not to scale across (it docks beside the side view on a phone). The
+verdict under the side view. Sliders: the sticks (6 up to the half circle, in
+threes), their length (0.2–4 m), their thickness (0.5 cm up to 8 % of the
+length, where three crossbars still fit), the walker (0–150 kg); the sticks
+with their weight or weightless. The answer (how far these sticks go) held
+until the sticks are changed or the reader asks. Tiles: span, height, bend,
+wood in all, friction needed (warning past 0.62), the push down on a bank, the
+strongest contact. "The trick": the bend for these sticks and for half as
+thick, the span growing by less with every pair until the friction runs out,
+the banks' pushes down, fixed by statics, and the sideways share left open,
+and a chart of span and friction needed against
+the number of sticks, the two wood lines and the bridge now. **No route**: the
+defaults carry the bridge; the port (`simulate/leonardo.ts`) is held to the
+engine over seven sticks and ten bridges (the page's, its walker over a bank
+and a heavy one off centre, the flat bridges of the checks, the kit, the half
+circle, short heavy sticks that slip, sixteen crossbars, an idle bridge), every
+force and place compared against the largest of its row, to 10⁻⁹. Topics
+"equilibrium" and "geometry", no lesson. The preview walks the walker from bank
+to bank and back in ten seconds.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+**Left out, and said:** the width (each pair one stick, every crossing counted
+half), tipping and twisting sideways, the sticks bending and the wood crushing,
+the bank sticks giving way, what happens once a contact slips (the page only
+says where friction falls short), the flat seat's own shape (the contacts stay
+those of round sticks), rolling crossbars. That statics leaves the forces open
+is said on the page, and that the least-friction state is a choice.
+
+**Checked by** `tests/unit/test_experiment_leonardo.py`: every figure above;
+the circle, `θ` and `R` from the stacking, every contact one thickness from its
+pair's axis on the side the layout puts it; the flat limit; the half circle and
+its refusal; the recurrence for 2 to 9 crossbars to 5 · 10⁻⁴; flat, a pair's
+ends each half its middle's push; every pair and crossbar balanced along and
+across and the whole bridge about a bank recomputed from the forces; the
+walker's lever shares; the banks' pushes down the same under a second closing
+rule whose sideways push points the other way; the verdicts and the idle
+bridge; the refusals; the checks and the figures their words state.
+`leonardo-page.test.tsx`: eleven
+legends, the model's and the trick's figures, rough at twelve, slips at
+fifteen, smooth at nine, the answer held until asked, the walker on the keys,
+the weightless sticks, the kit's "Set it up".
+
+**Its checks** (five, `domain/checks/leonardo.py`), the sources fetched on
+2026-12-10: Aummonier et al.'s PDF read verbatim; Wikipedia's "Lever" from its
+wikitext; the Winkler kit's instructions from their PDF. `odd`, 980.66 N under
+the middle crossbar of three, against `C_N = F(N + 1)/4`, to 10⁻⁴ for the
+bend; `even`, 980.64 N under a middle crossbar of four, against `B_N = FN/4`;
+`lever`, the right bank's 513.2 N for the weightless page's bridge with the
+walker halfway out, against `F_B/F_A = a/b` (exact); `kit_span` (derived), the
+kit's 10 lime strips of 240 × 15 × 10 mm and 5 crossbars 5 mm thick as round
+sticks of 7.5 mm, 0.613 m against "eine Spannweite von ca. 60 cm"; `kit_height`
+(derived), 0.145 m against "eine Bogenhöhe von ca. 15 cm", both to 5 %.
+Wood's friction is a table's range, not a case: no source gives a friction a
+built Leonardo bridge needs. Not found: a published build of round poles with
+their count, length, thickness and span.
+
+## The trapezoid window (`experiments.trapezoid`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #6). A flat
+window, one end twice as tall as the other, its bars painted in the
+perspective of a rectangle seen at a slant, hangs on a thread and turns
+steadily one way; seen with one eye it swings to and fro instead, its tall end
+always in front (the Ames window; Ames, *Psychological Monographs* 65 (7),
+1951, as Project LITE cites it). The museum's "Das Trapezfenster" (its
+Explorer, "OG 2 | Licht und Sicht": a window drawn in perspective, a trapezoid,
+turning on a nylon thread, that seen with one eye changes direction after half
+a turn) shows the same thing, so "inspired by" holds. The page's title, "Das
+Trapezfenster", is the thing's plain German name and the museum's title as
+well (the series' plan chose it); its prose echoes neither the museum's
+subtitle ("Halbe Drehung vor, halbe zurück") nor its description. The chair (`experiments.perspective`) is kin but
+another illusion: there one picture is three still things; here one turning
+thing gives a picture whose only reading is a swing.
+
+**The model** (`domain/experiments/ames_window.py`; the page's name
+`trapezoid`). A flat window `w` wide, its ends `h₁` and `h₂ = k·h₁` high,
+turning about a vertical axis through its middle `D` from the eye, the eye
+level with the window's middle and looking at the axis. Its turn `α` is
+measured from the tall end pointing at the eye. The picture is the central
+projection onto a pane `f` = 1 m before the eye: an end at `(x, z)` appears at
+`f·x/z`, `f·h/z` tall. The eye takes it for a rectangle: in a rectangle's
+picture an end `y` tall is `f·H/y` away, so each end slides along its line of
+sight to equal height, `(x/y, f/y)·H`, the short end back, the tall end
+forward, and the direction between them is the believed turn `β`, whatever `H`
+(`believed_rad`, from the picture alone). Worked out, `tan β = sin α/(cos α +
+D/D₀)` with `D₀ = (w/2)·(h₁ + h₂)/(h₁ − h₂)`: the believed tall end is a point
+running round a circle seen from a point `D/D₀` from its middle. Beyond `D₀`
+that point is outside: the believed window swings through `2·arcsin(D₀/D)`,
+centred on the tall end pointing at the eye, and turns back where `cos α =
+−D₀/D`, where it stands square on the true window; nearer, it turns all the
+way round, unevenly. `D₀` is the distance from which the tall end turned
+straight away appears as tall as the short end turned straight at the eye. The
+bars are painted as the equal panes of a rectangle (`1/y` straight in the
+pane's count, so at `k·t/(1 − (1 − k)·t)` of the width from the short end);
+the composition of two projective maps is one, and in every picture the bars
+stand exactly where the believed rectangle's equal panes would (held in the
+tests at 120 turns of four windows): the rectangle is the painted window's
+picture throughout, not only at its ends. Closed forms, no time loop.
+
+**What it shows** (60 cm wide, its ends 40 and 20 cm high, the eye 1.2 m from
+the thread, five turns a minute). `D₀` = 0.9 m, `D/D₀` = 4/3. It swings
+through 97.2°, 48.6° to either side, and turns back when the true window
+stands at 138.6° and 221.4°, its tall end passing behind. Square-on it is
+taken for a rectangle turned 53.1°, its tall end 36.9° from pointing at the
+eye. Turned straight away, its tall end still appears 1.2 times as tall as the
+short end (3.33 times turned straight at the eye), and to the eye it then
+points straight at it, as it does when it truly does. In the model the swing
+back is quicker than the swing on: 2.8 s of the twelve against 9.2 s.
+Nearer than 0.9 m (0.8 m) it turns all the way round; a rectangle (`k` = 1)
+turns as it turns. The swing narrows with distance and with a stronger taper:
+at 1.2 m a taper of 0.65 already turns.
+
+**The page.** "The window turns": three squares, a view group. From above as
+it turns: the circle the ends run on, the thread, the window as a bar with its
+tall end a coloured dot, the two lines of sight to its ends, the eye below a
+break (the 1.2 m are not to scale, the window's circle is). From above as the
+eye takes it: the believed window at the window's own width on the thread,
+turned to `β`, and the stretch it swings over shaded. What one eye sees: the
+picture on the pane, the window's outline, its three bars and the middle line,
+the tall end's edge coloured, the thread above; scaled to the largest picture
+at this distance. Run/Pause, Restart, the turn speed (1–20 a minute); the
+answer (the status and the swing's tiles) held until the window has gone once
+round or the reader acts or asks. Tiles: the true angle, the believed angle,
+tall to short in the picture now, the swing, where it turns back. The chart:
+the believed angle over a whole turn, the turning points marked. "Change the
+window and the eye": the taper (0.3–1, 1 a rectangle), the eye's distance
+(0.5–4 m); tiles `D₀`, the slant seen square-on, one turn. "The trick" charts
+the picture's tall-to-short ratio over a turn for the window and for a
+rectangle as wide, as tall and as far, against the line at 1: the rectangle's
+ends change places twice a turn, the trapezoid's never. Topic "perception", no
+lesson. **No route**: the defaults carry the window; the port
+(`simulate/trapezoid.ts`) is held to the engine over seven windows (the page's,
+a rectangle, the page's at 0.8 m, a strong taper at 4 m, a wide weak one at
+3.5 m, the page's just beyond `D₀`, the engine's small corner) at ten turns,
+their ends, pictures, five points along each picture and believed turns, the
+bars, the believed path and the figures, to 10⁻⁹. The task said "no port"; the
+page computes every number it shows sixty times a second, so it has one, as
+the siren's and the galton board's closed forms do. The preview shows the two
+views from above; its picture is taken 2.5 s in, the tall end at 165°.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+**Left out, and said:** the second eye, whose disparity shows which end is
+nearer, and the eye's focusing up close, both weakening the illusion (Project
+LITE: it swings "viewed either monocularly from a short distance or
+binocularly from a large distance"); the eye's guess of the window's size and
+place, which change as it swings (Project LITE: "the window also appears to
+change size and shape"; the rectangle with the same picture, centred at the
+thread's distance, would grow and shrink some sixfold over a turn, so the page
+draws it at the window's width and the model claims only its direction); the
+painted shadows and the thread; an eye off the axis or off the middle's
+height; how far people really see it swing, which Wikipedia says "varies with
+the dimensions of the trapezoid" and which no fetched source gives for a
+window like the page's.
+
+**Checked by** `tests/unit/test_experiment_trapezoid.py`: the picture's ends
+by similar triangles at 120 turns of five windows; the believed turn from the
+picture against the closed form; the believed rectangle's equal panes against
+the painted bars' picture; the tall end taller in the picture all the way round
+beyond `D₀`, the ends changing places twice nearer and the believed window
+square-on there, equal at `D₀` turned away; no turn beyond `D₀`, one nearer, a
+rectangle as it turns; the swing and the turning points as the sampled
+extremes, the believed window square on the true one there, less than 180°; the
+swing narrowing with distance and taper; the bars at 1/7, 1/3 and 3/5; every
+figure above; the refusals; the checks and their words' figures.
+`trapezoid-page.test.tsx`: three views, ten legends, the model's and the
+trick's words, the answer held until asked and then 97.2° and 138.6°, the
+first two cases' "Set it up" (180°: 1.20 and 0°; 90°: 37° and 2.00), the eye
+at 0.8 m turning, a rectangle, a faster turn.
+
+**Its checks** (five, `domain/checks/trapezoid.py`), the sources fetched on
+2026-12-10 (Wikipedia's "Pinhole camera model", "Perspective (graphical)" and
+"Ames window" from their wikitext, the Exploratorium's exhibit page and Project
+LITE's sheet as published): `farthest` (derived), the tall end turned straight
+away still 1.2 times as tall in the picture, by similar triangles (the pinhole
+model's `y = f·x/x₃`, rendered from its `<math>` as text in the quote, and
+perspective's "objects appear smaller as their distance from the observer
+increases"); `slant` (derived), square-on the rectangle turned 53.13°, the
+short end slid to twice its distance by hand (the Exploratorium: "your brain
+assumes that all windows are rectangular and that the shorter edge is always
+the edge farthest away"); `oscillates`, the believed window's turns over one
+true turn, 0, counted a tenth of a degree at a time (Wikipedia: "misperceived
+to be oscillating"; Project LITE: one eye from a short distance); `swing`
+(derived), 97.18°, the believed angle's highest less its lowest found by a
+golden-section search over the engine's values, against the tangent from a
+point outside a circle (Wikipedia: "less than 180 degrees … varies with the
+dimensions of the trapezoid"); `reversal` (derived), 138.59°, where that
+search finds the top, against `cos α = −D₀/D` ("It seems that the rotation
+stops momentarily and reverses its direction"), to 10⁻⁶ since a flat top's
+place is known to about the square root of a float's precision. What checking
+found against the brief: "Ames 1951" holds (Project LITE cites the monograph;
+Wikipedia dates the discovery 1947); "one eye" holds, with Project LITE's
+"or binocularly from a large distance"; "the moments where the picture's two
+ends are equal are where the swing reverses" does not: while the window
+swings the picture's ends are never equal (that is why it swings), and the
+believed window turns back where it stands square on the true one, `cos α =
+−D₀/D`; equal ends happen only nearer than `D₀`, twice a turn, where the
+believed window is square-on and turns on through. "Swings through half a
+turn" holds only as a bound: the swing is `2·arcsin(D₀/D)`, under 180°, as
+Wikipedia says. Ames's monograph itself was not fetched.
+
+## The distorted room (`experiments.room`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #7). A room
+seen with one eye through a peephole in its front wall: a straight back wall,
+two square windows, a tiled floor. A child in the right corner looks taller
+than an adult in the left one, and a person walking along the back wall grows
+or shrinks. The room is built askew so that it gives a rectangular room's
+picture (the Ames room). The museum's "Verzogener Raum" (its Explorer, "OG 1 |
+Kopfwelten": a room seen through a peephole in which a younger brother looks
+taller than his older sister, its floor, back wall and windows askew, one eye
+seeing depth only poorly, sizes judged against the room) shows the same
+thing, so "inspired by" holds. The page's title, "Der verzogene Raum", is the
+series' plan's and close to the museum's own title; the short name is
+"Verzogener Raum". The prose echoes neither the museum's subtitle nor its
+description. The chair (`experiments.perspective`) and the trapezoid window
+(`experiments.trapezoid`) are kin: there one picture is three still things, or
+a turning thing is read as a swing; here one picture is two rooms, and the
+eye reads sizes against the wrong one.
+
+**The model** (`domain/experiments/ames_room.py`; the page's name `room`). A
+pinhole eye at the peephole, looking straight in: `x` to the right, `y` up
+from the eye, `z` away from the peephole's wall. The rectangular room the eye
+believes is `W` wide, its back wall `D` away, `H` high, the eye `e` above its
+floor. The real room is that room with every point slid along its line of
+sight, `P' = λ·P`, by `λ = 1/(1 + a·x)`: one projective map keeping every line
+through the eye, so walls stay flat, edges straight and the picture the same.
+`λ = 1` on the middle line, where the real back wall crosses the believed one;
+the slant `a = (2/W)·(ρ − 1)/(ρ + 1)` puts the far corner (left) `ρ` times as
+far from the peephole as the near one, at `(ρ + 1)/2` and `(ρ + 1)/(2ρ)` of the
+believed corners' distance. The real back wall runs away at a slant, the floor
+`y' = −e·(1 − a·x')` drops and the ceiling `y' = (H − e)·(1 − a·x')` rises
+towards the far corner, both tilted sideways only; the side walls stay square
+on the front wall. A person `h` tall at the back wall, placed by where the eye
+sees them along it, stands `z' = λ·D` deep; their picture on a pane `f` before
+the eye is `f·h/z'`; read at the believed wall, `D` away, they seem
+`h_s = h/λ` (`seen`). Two people in the corners seem their true ratio times
+`ρ`. Closed forms, no time loop.
+
+**What it shows** (4 m wide, the back wall 3 m from the hole, 3 m high, the
+hole 1.5 m up, `ρ` = 2). The far corner stands 4.5 m deep (5.41 m from the
+hole), the near one 2.25 m (2.70 m); the back wall turned 26.6° from square on,
+floor and ceiling tilted 14.0° each; the room 4.5 m high in the far corner,
+2.25 m in the near one. The adult, 1.80 m, in the far corner: a picture 0.40 m
+tall on a pane 1 m before the eye, seeming 1.20 m. The child, 1.20 m, in the
+near corner: 0.53 m, seeming 1.60 m, a third taller than the adult. The adult
+walked to the near corner seems 2.40 m; in the middle, everyone seems as tall
+as they are. At the slider's end, `ρ` = 3, the wall turns 36.87°, the near
+corner is 2 m high (the adult still fits, 0.2 m to spare), the child there
+seems 1.80 m and the adult in the far corner 0.90 m.
+
+**The page.** "Through the peephole": two views, a view group. The peephole's
+view (320 × 240, the pane from −1 to 1 m across): ceiling, side walls, floor
+with its chequered tiles, the back wall and its two windows, each point the
+real room's projected onto the pane, the frame clipping what lies outside;
+the adult and the child as figures, the child with a child's larger head,
+labelled. The room from above, at one scale for every slant up to the
+slider's end: the real room with its floor's tiles (the cross lines a fan),
+the back wall and its windows, the rectangular room dashed, the lines of
+sight through the corners, the peephole, each person's line of sight and a
+ring where the eye takes them to stand. Either person is dragged along the
+back wall in either view (`holdTouch`): in the peephole's view the picture's
+place is the place along the wall (`u = f·x/D`), from above the pointer's
+nearest point on the real wall and the line of sight through it. Beside them
+the answer (held until the room is tried or the reader asks), the switch
+"Raum verzogen" (off: the room is the rectangular one and both are as tall as
+they are; the slant is kept), a slider for each person's place (0 to 4 m from
+the far corner as the eye sees the wall), and the tiles: the adult and the
+child as they seem and their ratio (held), each one's distance from the hole.
+"Den Raum verziehen": the far corner's distance over the near one's (1 to 3)
+and the tiles: both corners' distances, the wall's slant, the floor's tilt,
+the height in each corner. "The trick" charts how tall the adult and the
+child seem at each place along the back wall of the room as distorted, the
+middle marked where the walls cross. Topics "perception" and "geometry", no
+lesson. **No route**: the defaults carry the room and the two people; the
+port (`simulate/room.ts`) is held to the engine over six rooms (the page's, a
+rectangular one, `ρ` = 3 and 4, a wide shallow low one with the eye low, a
+narrow deep tall one with the eye high): figures, corners, windows, 45 real
+points and their pictures each (the front wall's without), and people of
+three heights at five places, the corners included, to 10⁻⁹. The task said
+"no port"; the page answers every drag with new pictures and heights, so it
+has one, as the trapezoid window's closed forms do. The preview has the adult
+walk from the far corner towards the child and back in 8 s; its picture is
+taken 0.4 s in, the adult barely out of the far corner.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+**Left out, and said:** the second eye and a moving head, which see the true
+distances (Wikipedia: the peephole "forces the observer to use one eye … It
+prevents the observer from moving"); focusing, different in the near and the
+far corner; the lighting, which a real room keeps even; the pupil, a point
+here; people as upright lines against the back wall, where real ones stand a
+little in front of it and have a width. How large people really seem: the
+model gives the picture and the height the rectangular room makes of it.
+Measured (Gehringer & Engel 1986, as the blog post the `disc` case quotes
+reports it), a 30 mm disc in the near corner was matched in the far one,
+twice as far, by a disc larger by 21.61 mm under the peephole's conditions
+(the illusion's size, "with 30mm equal to a 100% effect", where the picture
+alone asks for 60 mm): about 72 % of the full effect; it fell to 7 mm with
+both eyes and a free head and to 2.6 mm walking about. The page says this in
+words only ("large but less than the picture gives, and smaller still with
+both eyes and a free head"), since no test holds those figures.
+
+**Checked by** `tests/unit/test_experiment_room.py`: every point of the real
+room on the rectangular room's line of sight and with its picture, over a grid
+through six rooms; walls flat, the back wall `z' = D·(1 − a·x')`, floor and
+ceiling tilted sideways only, side walls square on the front; the far corner
+`ρ` times as far as the near one, the walls crossing on the middle line, the
+corners at `(ρ + 1)/2` and `(ρ + 1)/(2ρ)`; a person's picture `f·h/z'` and
+the height seen `h·D/z' = h/λ`, their feet on the believed floor line; two
+people in the corners seeming their true ratio times `ρ`; a person growing
+all the way along the wall, linearly in the place the eye sees; a rectangular
+room showing everyone as they are; the windows square, halfway up, a quarter
+of the width from the middle; every figure above; the refusals; the checks
+and their words' figures. `room-page.test.tsx`: two views, eleven legends, the
+model's and the trick's words, the answer held until asked and then the child
+1.60 m and the adult 1.20 m, the room's tiles, the switch to a rectangular
+room (1.80 m and 1.20 m, the wall at 0°), the adult walked to the near corner
+(2.40 m), the slider's end (36.9°, 2.00 m, the child 1.80 m, the adult
+0.90 m), the wall case's and the child case's "Set it up".
+
+**Its checks** (five, `domain/checks/room.py`), the sources fetched on
+2026-12-10 (Wikipedia's "Pinhole camera model" and "Ames room" from their
+wikitext, the Exploratorium's exhibit cross reference "Distorted Room", the
+blog post "Runeson, the Ames Room and the Irrelevance of Equivalent
+Configurations" on *Notes from Two Scientific Psychologists* (2010), which
+reports Gehringer & Engel, *J. Exp. Psychol.: Hum. Percept. Perform.* 12
+(1986) 181, and Ittelson's *The Ames Demonstrations in Perception* (1952) as
+archive.org's text of the scan): `picture`, the adult in the far corner, a
+picture 0.40 m tall, `f·h/z` with the corner's depth worked by hand (the
+pinhole model's `y = f·x/x₃`, rendered from its `<math>` as text in the
+quote, and "the relative size of projected objects depends on their distance
+to the focal point"); `disc`, 60 mm in the far corner to look like 30 mm in
+the near one, twice as far, as the measurement's room had it ("The far corner
+was twice the distance of the near one, so a disc at A should be actually
+60mm diameter to look like the 30mm disc at B"), from the engine's two
+pictures; `child` (derived), the child seeming 1.33 times as tall as the
+adult, `(h_c/h_a)·ρ` (Wikipedia: one eye, a giant in one corner and a dwarf in
+the other); `sight_lines` (derived), at `ρ` = 3 no angle at the eye between a
+real point and its rectangular one over the corners, the windows' and the
+tiles' corners (Wikipedia: "the image projected onto the retina … is the same
+as that of an ordinary room"; Ittelson: "any particular pattern of retinal
+stimulation … can be provided by an infinite number of external
+configurations", the OCR's line breaks joined; the Exploratorium: the far
+wall "recedes", its tiles and frames "proportioned so that the far wall looks
+as if it were the opposite wall of a cube"); `wall` (derived), at `ρ` = 3 the
+back wall turned 36.87°, `tan γ = 0.75`, the corners worked by hand (the
+Exploratorium). What checking found against the brief: "the far corner about
+twice as far" holds as one room's build, not as a rule: Wikipedia gives no
+ratio ("one corner of the room is farther from an observer than the other"),
+the measurement's room had twice; "one eye" holds (Wikipedia, the
+Exploratorium, Ittelson: "Each room is viewed monocularly from the proper
+point"); "picture height ∝ height/distance" holds on a flat pane for the depth
+`z`, which for two corners at the same angle off the middle line is the
+distance's ratio too; the rest is the model's construction and is marked
+derived. Ames's patent and Gehringer & Engel's paper themselves were not
+fetched.
+
+## Your birthday in π (`experiments.pi`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #8). A computer
+station: type six digits, a date of birth say, and it finds them among the
+decimals of π. Written as day, month and year, a date is six digits
+(`DDMMYY`, 15.07.1970 is 150770) or eight (`DDMMYYYY`). Inspired by "Geburtstag
+in Pi" in the Technorama's Explorer (OG 1, "Mathemagie"): "Diese
+Computerstation findet jede sechsstellige Zahlenkombination. Zumindest beträgt
+die Wahrscheinlichkeit dafür 99 Prozent. Denn, durchforstet werden zehn
+Millionen Stellen nach dem Komma." The same exhibit. Its "99 Prozent" is
+cautious: for random digits six given digits stand in ten million decimals
+with 99.995 %, and of the million six-digit strings some 45 are missing on
+average (`1 − e^(−10)`). The page searches a tenth of that, a million, where
+six digits are found with 63.2 % and eight with 1.0 %, and says why; the title
+"Ihr Geburtstag in π" and the short "Datum in π" keep clear of the museum's
+own.
+
+**The digits** (`domain/experiments/pi_digits.py`). The first million decimals
+are computed on the server, the standard library only, by the Chudnovskys'
+series (each term some 14.18 decimals, 70 515 terms) summed by binary
+splitting: below 64 terms the halves are Python's integers, above them
+`decimal`'s whole numbers in a context as wide as `decimal` goes (exact), whose
+products of a million digits take libmpdec's number-theoretic transform; the
+square root `1/√10005` by Newton's steps at doubling precision, then one
+division, all to 20 guard digits past the million. Measured on the machine it
+was written on (2026-12-10, other sessions busy): **about 5 s** for the million
+(4.9–5.1 s in three runs; the same series in Python's integers alone took
+12.8 s, `decimal`'s own square root 19 s); while it runs, tracemalloc counts a
+peak of some 12.5 MB of allocations (the process's peak resident memory rose
+from 35.6 to 38.8 MB); the digits kept are a `str` of **1 000 041 bytes** (a
+million ASCII digits). `million()` computes
+them once per process under a lock: a question while it runs waits for it
+(tested with eight threads at once), so no number of questions computes them
+twice; the answer cache keeps every date asked. A search is a `str.find`
+loop, some 8 ms for a date and the table together.
+
+**The route** `POST /experiments/pi` (under `limit_run`, kept by the answer
+cache): a date `{day, month, year}` (the calendar's bounds; 31 April is the
+engine's 400) answered with where its six and its eight digits first stand,
+how often (overlapping finds counted), their first ten places and twenty
+decimals either side, and the five strings of the trick's table. The browser
+never loads the digits. The defaults carry the page's first date, 15.07.1970
+(150770 from place 142 782, 15071970 not in the million). The fixture writer
+posts it, so `test_page_fixtures.py` computes the million once (5 s).
+
+**The chance** (the port `simulate/pi.ts`, held by `engine-cases.json`): for
+random digits each of the `N − k + 1` places holds a `k`-digit string with
+`10^−k`; the finds are near enough Poisson, `P = 1 − e^(−(N−k+1)/10^k)`. A
+string that overlaps itself comes in clumps, so its first find waits longer:
+the mean wait is `Σ 10^L` over its borders, the ends that are also its
+beginnings, its whole length included (the fair casino's payout of the
+ABRACADABRA problem): 1 000 000 digits for 123456, 1 111 110 for 111111,
+1 010 100 for 121212, 1 001 000 for 123123. The real digits agree: each digit
+stands between 99 548 and 100 359 times; 631 548 of the 10⁶ six-digit strings
+stand in the million (63.15 % against the model's 63.21 %, 1.2 standard
+errors); of the 36 525 days 1925–2024, 22 986 as six digits (62.9 %) and 331
+as eight (0.91 %, the model 0.995 %). And luck: 123456, which waits least, is
+not in the first million at all; 111111 stands from 255 945, the six 9s from
+762 and again from 193 034.
+
+**The page.** "Look for a date": the kit's date field (`Input type="date"`)
+and a random date (1925–2024); the strip of decimals round each find, the six
+digits above and the eight below, lit where found, dashed where not, "3."
+ahead of the first decimal; the places as figures, the chances held until a
+date is searched. "How many places it takes": the chance against the places
+searched, logarithmic, six and eight digits, the page's million and the
+exhibit's ten million marked (held). What happens: `λ = (N−k+1)/10^k`,
+`P = 1 − e^(−λ)`, the four chances as tiles, the station's 45 missing strings,
+the real digits' counts. How it is computed: the series and the binary
+splitting's join, the once-per-process keeping, the tests. The trick: the
+wait `W = Σ 10^L`, a table of five strings (borders, wait from the port, first
+place from the server), the clumps, the luck of a single case, the Feynman
+point's 0.08 %. Five equations. Topic chance; no lesson. The preview searches
+the first thousand decimals the browser computes itself (BigInt, the same
+series and splitting, an integer Newton root, held to the engine's first 2000):
+the date 230781 lit at place 63, the six 9s at 762.
+
+**Left out, and said:** that π is normal (unproven: the chances are for random
+digits, the real ones tested only in their first million); the Poisson
+approximation's independence (a little too high for a string that overlaps
+itself); a date written another way.
+
+**Checked by** `tests/unit/test_experiment_pi.py`: the first thousand decimals
+against Wikipedia's printed ones, the first fifty and the ten digit counts
+against the University of Exeter's page, eleven lengths and the first 20 000
+decimals against Machin's formula in whole numbers, the millionth decimal a 1,
+shorter runs as the million's beginning; the million computed once by eight
+threads at once; the search (overlaps, places from 1, the context, the
+refusals of anything but 1–12 ASCII digits), the six 9s at 762 and 193 034 and
+888888 at 222 299 (Wikipedia), Exeter's 123456 absent, eight 12345s and two
+012345s; the date's strings and the calendar; the chance against every row of
+four to six digits listed (within 3 %), steepest on a log axis at `N = 10^k`;
+the waits against the chain of a string's matched digits solved in exact
+fractions; every figure above.
+
+**Its checks** (six, `domain/checks/pi.py`): `feynman`, 762 against Wikipedia's
+"Six nines in pi"; `counts`, the ten counts one by one against the University
+of Exeter's "Digits of pi" (all ten agree); `million` and `station`, the
+page's chance against the Pi-Search page's `1 − (1 − 0.1^d)^N` (D. Andersen,
+angio.net, whose table gives 63 % for eight digits in 10⁸ and 99.995 % for
+seven, the same ratios), within 10⁻⁵ for the page's `N − k + 1` and
+exponential (3.2·10⁻⁶ at a million); `share` (derived), the real 63.155 %
+within three standard errors (0.23 %) of that chance, with Wikipedia's
+"Binomial distribution" and "Standard error"; `wait` (derived), 1 111 110 by
+paying out the fair casino of A. Lelkes's "Martingales and the Optional
+Stopping Theorem" (Math ∩ Programming, 2014), `26^11 + 26^4 + 26` for
+ABRACADABRA. **What checking found**: the plan's Guibas & Odlyzko (1981) was
+not fetched, and Wikipedia's "Penney's game" names their paper but does not
+state the wait; the casino's payout, which does, replaced it. A χ² of the
+counts was dropped as the `counts` case: swapping a 3 and a 4 leaves it
+unchanged. The task's question, "in den ersten Million Stellen", became
+"in der ersten Million Stellen". Every quote read on 2026-12-10 (Wikipedia
+from its wikitext, the others from their HTML).
+
+## Mozart's dice game (`experiments.mozart`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #9). Two dice, a
+table of numbers and a sheet of 176 numbered bars: throw sixteen times, and in
+each column of the table the sum names the bar to play; the sixteen bars, one
+after the other, are a waltz in C major, 3/8. The print, "Anleitung Walzer
+oder Schleifer mit zwei Würfeln zu componiren, so viele man will, ohne
+musikalisch zu seyn, noch von der Composition etwas zu verstehen … par W. A.
+Mozart … chez N. Simrock à Bonn" (its title page), holds the instructions in
+four languages, the table in two parts of eight columns A–H (rows 2 to 12),
+and the 176 bars, plate 48. English Wikipedia: "The best-known was published
+in 1792, by Mozart's publisher Nikolaus Simrock in Berlin (K. 294d K3 or K.
+516f K6). On its cover, the game was attributed to Mozart, but this
+attribution has not been authenticated." German Wikipedia: "erst 1793, also
+nach seinem Tod verlegt"; IMSLP lists the British Library's copy as "Bonn: N.
+Simrock, n.d.(1793). Plate 48." and files the waltz print under K. Anh. C
+30.01, noting that the waltz version is not in Köchel's catalogue (K. 516f is
+the manuscript of the 176 bars). The page says only "printed by N. Simrock in
+Bonn in the 1790s under Mozart's name; that Mozart wrote it has never been
+shown". Inspired by "Musikalisches Würfelspiel" in the Technorama's Explorer
+(OG 1, "Mathemagie"): "16 Mal würfeln, 16 Takte auswählen … Aus 176 Takten,
+in zwei Tabellen angeordnet, durch Würfeln 16 Takte auswählen. Resultat ist –
+mit höchster Wahrscheinlichkeit – ein Musikstück, das so noch nie gehört
+wurde." The same exhibit; its "höchste Wahrscheinlichkeit" is the page's
+chance of the same waltz twice.
+
+**The notes** (`domain/experiments/mozart_dice.py`, `SCORE`). Each bar as
+the print has it, treble `|` bass, a note its name and octave and its length
+in sixteenths (`c4` middle C), chords joined by `+`, `r` a rest; parsed to
+MIDI keys. Taken from Tim Mendoza's `mozart-dice-game` (2016,
+github.com/timmydoza/mozart-dice-game, `lib/notes.js`, released into the
+public domain under The Unlicense), compared bar by bar with Aswin van
+Woudenberg's MusicXML (2023, github.com/afvanwoudenberg/musical-dice-game, MIT,
+used only for the comparison), whose repository also holds a seven-page scan
+of the Simrock print (plate 48 on its p. 6). The two agreed on 164 bars. Where
+they did not, the scan was read again at 600–1200 dpi and decided: bars 13
+(c5 g4 e4), 34 (e5 c5 d5 b4 g4), 56's treble (… g4), 75 (d5 + f♯5), 120's bass
+(c3 + f♯3 at the end) and 128's bass (g2) as van Woudenberg; 56's and 92's bass
+(g2 + g3), 103 (… g4 e4), 119 (e5 c5 g5 e5 c6 g5), 132 (… g4 + b4) and 150's
+bass (c3 b2 c3 d3 e3 f♯3) as Mendoza; bar 102 as neither (f♯5 d5, then a4, not
+a5 or c5). Column H of the first part: every bar is the same G-major chord
+with the bass g2 g3 f3 e3 d3 before the repeat and g2 b3 g3 f♯3 e3 (the second
+ending, `SECOND_ENDING`) before the second part, in all eleven (van
+Woudenberg's 123 and 127 have b3 a3 g3 f♯3; the scan does not). The table
+(`TABLE`) read off the scan's "Zahlentafel"; Mendoza's has 136 for 139 (sum
+4, column B of the second part), van Woudenberg's agrees with the scan. Left
+out: the ornaments (trills among them) and the slurs.
+
+**The model.** Two fair dice: a sum `S` from `min(S − 1, 13 − S)` of the 36
+pairs (`ways`, `chance`). A column's different bars (`groups`): bars with the
+same notes, treble and bass, are one, their sums' pairs added, named by the
+bar of the likeliest sum. Fourteen columns hold eleven different bars, column H
+of the first part one, column H of the second part two (bar 78 at 11 closes
+c5 c4 over c3 c2, the other ten c5 over c3 g2 c2): `waltzes()` = 2·11¹⁴ =
+759 499 667 166 482, not `naive()` = 11¹⁶ = 4.59·10¹⁶ (121/2 ≈ 60 times more).
+`likeliest()`: sixteen sevens, `(6/36)¹⁴·34/36` = 1.21·10⁻¹¹, once in 83
+billion; `same_chance()`: `∏ Σ p²` = `(146/1296)¹⁴·(34² + 2²)/36²` =
+4.75·10⁻¹⁴, once in 21 trillion; `waltz_chance(sums)` for any waltz (the
+exhibit's first: 8.61·10⁻¹⁶). The throws: Mulberry32 (dice's and galton's,
+written again), throw `i` of a waltz from draws `2i` and `2i + 1`, the face
+`⌊6u⌋ + 1`; waltz `k` of a visit from the seed `seed + k` (past 2³² − 1 from
+0); `tally` counts the sums of whole waltzes. The waltz as played
+(`performance`, `notes`): the first part twice, its column H the first time as
+printed and the second time with the second ending, then the second part once
+(the instructions set the repeat sign after the first part only): 24 bars, a
+bar in `BAR_S` = 0.75 s (the print gives no tempo), 18 s; a key sounds at
+`440 Hz·2^((k − 69)/12)`, middle C 261.6 Hz. Nothing stepped, no lesson.
+
+**What it shows.** The page's first waltz (seed 1787, the year Wikipedia
+gives for Mozart's manuscript): 6 + 4 = 10, bar 98, then sums 5, 4, 12, 3, 9,
+12, 3 | 7, 10, 10, 7, 3, 6, 7, 8. A thousand waltzes from 1787: 16 000 throws,
+433 twos, 2680 sevens (16.75 %, within one standard error, 0.29 points, of a
+sixth), 499 twelves.
+
+**The page.** "Try it": the table drawn as the print has it, two parts of
+eight columns A–H, the sums down both sides, the latest throw's two dice and
+their sum above it, each thrown column's bar lit (the latest strongest), the
+next column's letter marked; under it the waltz as a roll of notes, sixteen
+bars, treble and bass in two colours, middle C dotted, each bar's number
+above, the eighth bar's second ending hollow, a line where the music is while
+it plays (it docks beside the table on a phone). Throw, All sixteen, New waltz
+(the next seed), +10 waltzes; Listen/Stop once the waltz is whole; **sound**
+off at first, then a volume: each note its own short triangle tone with a
+plucked decay, handed to the audio clock 0.2 s ahead (`mozart-sound.ts`, the
+page's own scheduler; `doppler-sound.ts`'s gliding sines retune and cannot
+strike notes), nothing stored. Figures: throws, waltzes, the share of sevens,
+held until a waltz is whole: the 7's expected 16.7 % and the different waltzes,
+with the answer (2·11¹⁴, not 11¹⁶). The chance of the waltz thrown, as a power
+of ten. A chart of how often each sum came in all the visit's throws, bars,
+and (held) the expected `N·ways(S)/36`, dashed. "The trick": the sixteen
+columns with their counts of different bars, the two short ones coloured; the
+likeliest waltz's and the same waltz's chances. Six equations (four in the model, two in how it is computed).
+Topics chance and sound; no lesson. **No route**: the defaults carry the seed
+and the bar's length; the port (`simulate/mozart.ts`) holds the table and the
+score as strings, parses them as the engine does and is held to it bar for
+bar, column for column, over five runs (seeds 1787, 0, 1, 2³¹, 2³² − 1; 16, 16,
+1, 8, 16 throws), four tallies (one waltz, a thousand, seven across 2³² − 1,
+ten from 0) and four waltzes as played, note for note. The preview throws a
+waltz at a throw every 0.35 s, each from the next seed.
+
+**Left out, and said:** the print's ornaments and slurs; the 1790s' tuning
+(the page plays equal temperament at A = 440 Hz); a repeat of the second part;
+dice that are not fair.
+
+**Checked by** `tests/unit/test_experiment_mozart.py`: the table (11 × 16, each
+of 1–176 once, the print's example 148 and 84), every voice of every bar six
+sixteenths, the waltz in C (first bars on C or E, column H of the first part on
+G, the last bars on C and G only); the pairs listed with `itertools.product`;
+each column's different bars found again from the score's text; the counts,
+the likeliest waltz and the same waltz's chance in exact fractions; the
+generator against Mulberry32's first draw and galton's; the exhibit's first
+waltz; tallies (across 2³² − 1 too) and the thousand waltzes' 2680 sevens; the
+waltz as played (24 bars, the two passes of bar 8 alike in the treble, apart in
+the bass); the pitch; every figure above; the refusals.
+
+**Its checks** (six, `domain/checks/mozart.py`, named after the exhibit as
+the fingerprint walks it; the engine is `mozart_dice`): `seven`, the 36 pairs
+listed, 6/36, against Wikipedia's "Random variable" (§Dice roll, `f_X(S) =
+min(S−1, 13−S)/36`); `table_size`, 11·16 = 176 against the engine's table
+naming each bar of its score, quoting "Musikalisches Würfelspiel" ("consisting
+of 176 one-bar fragments", of the manuscript); `different_waltzes`, 2·11¹⁴
+against the engine's count from the notes, quoting the same article ("All
+measures except 8 and 16 have different possibilities for each roll … This
+gives a total of 2×11¹⁴ = 759,499,667,166,482 different yet similar
+waltzes."); `likeliest` and `same_waltz` (derived) by hand from the two
+sources and the table's odd bar at 11; `seeded_tally` (derived), the thousand
+waltzes' sevens within three standard errors of 1/6 (5.30 %; they lie at
+0.50 %), quoting "Binomial distribution" and "Standard error". **What checking
+found**: Wikipedia's 2·11¹⁴ holds when the bars are compared by their notes,
+which it states without saying where measure 16's second bar lies (at 11, bar
+78). The plan's "K. 516f, Simrock 1792" is English Wikipedia's; the print's
+own title page says Bonn, IMSLP and German Wikipedia 1793, so the page names
+neither year nor catalogue number. Every quote read on 2026-12-10 from the
+articles' wikitext.
+
+## The siren (`experiments.siren`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #10). A disc
+with rings of holes turns; a nozzle held to a ring blows air through the holes
+as they pass, and the disc whistles, higher as it turns faster. Four rings of
+24, 30, 36 and 48 holes blown together give a major chord. The question: the
+disc turns twice as fast; is the major chord still a major chord? Inspired by
+"Lochscheiben-Sirene" in the Technorama's Explorer (first floor, the special
+exhibition "Klangwelten"): a turning disc, a nozzle held to it, "Die Löcher in
+der Scheibe zerhacken den Luftstrom", the pitch set by the holes passing the
+nozzle a second, faster is higher, "spiel das Luftklavier!". The same thing;
+the museum's description gives no hole counts, so the page's are the siren
+disk's scale (Wikipedia, "Siren disk": 24, 27, 30, 32, 36, 40, 45, 48), of
+which it takes the major chord's four, and adds Seebeck's ring, which the
+museum does not show.
+
+**The model** (`domain/experiments/siren.py`). A ring of `N` holes on a disc
+turning `n` times a second puffs `f = N·n` times a second (German Wikipedia,
+"Sirene (Gerät)": the turns a second times the ports; its E 57, 9 ports at
+2800 a minute, 420 Hz). The rings stand at radii in the ratio of their holes,
+so one hole and one nozzle are the same share of the spacing on every ring:
+the hole `a` = 0.2 (Seebeck's holes "gegen 2 Grad" every 10°), the nozzle
+`b` = 0.1 (his glass tube "etwas enger als die Löcher"). A puff is the overlap
+of hole and nozzle taken as straight-edged slits, a trapezoid (a rectangle at
+`b = 0`, a triangle at `a = b`), its spectrum `G(ν) = max(a, b)·sinc(πνa)·sinc(πνb)`;
+an evenly spaced ring's lines `2|G(k)|` at `k·f`. **Seebeck's ring**, 18 holes
+inside the chord's, every second gap `ε` = 10 % shorter and the next as much
+longer (his 36 holes alternately 9° and 11°): the pattern repeats at `f/2`,
+its lines `2|G(m/2)|·|cos(πm(1 − ε)/2)|` at `m·f/2`. A tone's name is the
+nearest equal-tempered note, A4 at 440 Hz, and its cents. No time loop: closed
+forms; the drawing turns with the frame clock, forty times slower than the disc.
+
+**What checking found.** The plan and the task wrote `f = N·n` "(Seebeck
+1841)": Seebeck's paper (read in the Gallica scan) states no such formula;
+German Wikipedia's "Sirene (Gerät)" does, with the E 57 as a real siren, and
+English Wikipedia's "Siren (alarm)" says only that the frequency "is
+controlled by the speed of its rotor, and the number of openings". The task's
+rectangular pulse, amplitudes `∝ |sin(πkd)|/k`, is the narrow nozzle's end of
+the engine's puff (Wikipedia, "Pulse wave"); "Siren (alarm)" calls a
+mechanical siren's sound a triangle wave with harmonics at odd multiples, which
+the engine gives with hole and nozzle each half the spacing, the odd lines
+falling as `1/k²` ("Triangle wave"; "Siren (alarm)" says the harmonics' power
+rolls off "in an inverse square to their frequency", which a triangle wave's
+amplitudes do, its power falling as `1/k⁴`; the case does not quote that
+sentence). Seebeck's alternate gaps are his own: 1841, p. 422, a disc of four
+rings (18 every 20°, 36 every 10°, 36 alternately 9½° and 10½°, 36 alternately
+9° and 11°), the last two giving both tones, "auf der dritten der höhere, auf
+der vierten der tiefere mehr hervortrat"; 1843 (Wikisource), §20, the 5° and
+7° ring's lower tone "sehr viel stärker", the holes "gegen 2 Grad". The
+task's "the lower repetition rate" heard is Seebeck's both tones, the lower
+one at the pattern's rate; the engine gives the lines and says no more of the
+ear.
+
+**What it shows.** At 11 turns a second (660 a minute, within Seebeck's 6 to
+12 a second) the rings play 264, 330, 396 and 528 Hz, C4 +15.6 cents, E4
++2.0, G4 and C5: 4 : 5 : 6 : 8 at every speed (at 5 turns 120 to 240 Hz, at 22
+528 to 1056 Hz), the just third 386.3 cents, the fifth 702.0 (the piano's 400
+and 700). The page's puffs' first four lines 0.37, 0.28, 0.17, 0.07, the fifth
+and the tenth missing (five holes' widths fit a spacing). Seebeck's ring: 198
+Hz and its repeat at 99 Hz, the 99 Hz line 17.5 % of the 198 Hz line (8.5 %
+with gaps 5 % unequal, 31.8 % with a sixth), the odd line at 297 Hz more than
+twice the 99 Hz line. The E 57's 420 Hz from the ring of 36 at 700 a minute.
+
+**The page.** The disc from the front, its five rings of holes to scale, turning
+forty times slower than it does; the nozzle on its ring at the top, lit as far
+as a hole opens it, a grip to drag from ring to ring (`holdTouch`), or four
+nozzles on the chord's rings; under it the puffs over two repeats of the
+pattern and the lines, each ring in its colour, a single puff's spectrum
+dashed over them (it docks beside the disc on a phone). The ring (18 Seebeck,
+24, 30, 36, 48, or the chord), the speed (60–2400 turns a minute, the ten-grid
+holding every case), Run/Pause. **Sound**, off at first: one sine per line
+through `useGlidingTones` (its `count`, one sine each: eight lines a ring,
+sixteen of Seebeck's), each as strong as its share of the strongest, outside
+20–4000 Hz silent, a volume slider, nothing stored. Figures: the tone, the
+turns a second, Seebeck's lower line's share; the status names the tone and
+its cents, or Seebeck's two tones, or the chord's four. **Held back** until
+the chord has sounded at two speeds 1.5 times apart: the verdict and the
+chord's third, fifth and octave. "Change the disc": hole (5–50 %), nozzle
+(0–50 %), Seebeck's gaps (0–25 %, his 5 %, 10 % and a sixth marked). "The
+trick": the four tones over the speed, both axes logarithmic, four parallel
+lines. Topic sound, no lesson. **No route**: the defaults carry the disc and
+the start's speed; the port (`simulate/siren.ts`) is held to the engine over
+six discs (the page's, a narrow nozzle, the triangle, the narrowest hole under
+the widest nozzle with Seebeck's widest gaps, his 5° and 7° on 60 holes, a ring
+of two) at six speeds: every ring's repeat, lines, open share at fifteen
+places and figures, the chords, the puff's spectrum, the tones, the E 57, the
+notes from 5 Hz to 9 kHz and five intervals.
+
+**Left out, and said:** the round shapes of hole and nozzle, which open and
+close more gently than straight edges; how a puff becomes sound in the room,
+the room and the ear's loudness; the air a puff carries; the disc speeding up
+and slowing down; what the ear makes of the lines.
+
+**Checked by** `tests/unit/test_experiment_siren.py`: the page's disc and
+speed; `f = N·n`, 264 Hz and the E 57's 420 Hz; the chord at 5, 11 and 22
+turns and its ratios at six speeds; 386.3, 702.0, 400, 700 and 13.7 cents; the
+names of 264, 330, 396, 528, 198 and 99 Hz; the 0.37, 0.28, 0.17, 0.07 and the
+missing fifth and tenth; the lines against a 20,000-point Fourier sum of the
+open share for three discs and Seebeck's ring; the rectangle's `(2/π)·sin(πkd)/k`
+and 0.2018; the triangle's odd lines `1/k²`; 198 and 99 Hz; 17.5, 8.5 and
+31.8 %; the 297 Hz line; equal gaps vanishing the half-lines; the refusals;
+and the six checks with every figure their words state. `siren-page.test.tsx`:
+the views and the eleven equations, the tone and its name as the ring and the
+speed change, Seebeck's ring, the held answer, two "Set it up"s, the sound's
+range and the preview.
+
+**Its checks** (six, `domain/checks/siren.py`), every quote read on
+2026-12-10: `ports`, the page's ring of 36 at 700 turns a minute against the
+E 57's 9 ports at 2800, 420 Hz (German Wikipedia, "Sirene (Gerät)", from the
+article's source text); `tone`, 24 × 11 = 264 Hz ("Siren disk"'s "the
+frequency of the impulses of compressed air passing through the openings in a
+rotating disk", Seebeck 1841 p. 418's 6 to 12 turns a second and his glass
+tube); `chord`, the ring of 30 over the ring of 24 at 22 turns, 5/4 ("Major
+chord"'s 4:5:6 in just intonation, "Siren disk"'s scale divided by 24);
+`pulse`, a narrow nozzle on holes a fifth wide, the third line against
+"Pulse wave"'s `(2A/π)(1/n)sin(πnd)`, 0.2018; `triangle`, hole and nozzle
+each half the spacing, the third line over the first, 1/9 ("Siren (alarm)",
+"Triangle wave"); `seebeck` (derived), the lower line's share on Seebeck's
+ring against a 100,000-point Fourier sum of the case's own trapezoids, 0.1751
+(Seebeck 1841, p. 422, from the Gallica scan, transcribed from the page
+image, and 1843, §20, from Wikisource). All within 1e-12 but the sum's 1e-7.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+## The plucked string (`experiments.pluck`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #11). A long
+steel string over a box, from the nut to the bridge, and a fret that slides
+under it and presses it down: two thirds of it sound a fifth higher, half an
+octave. Plucked in the middle or near the bridge, it sounds the same note and
+not the same sound. Inspired by two exhibits in the Technorama's Explorer, both
+in the special exhibition "Klangwelten" (first floor): "Insaiterwissen" ("Halblang
+gezupft", a big steel guitar, the length halved and the frequency doubled, the
+frequency in inverse proportion to the length) and "Obertöne machen die Musik"
+(a "Syntharp": plucked, bowed or struck, a string sounds different each time,
+its overtones and their loudness shaping the sound). The first is the fret's
+half of the page; the second says how a string is excited changes its sound,
+not where, so the pluck point, the page's own focus, is in neither
+description, and "inspired by" holds for the two together. The page's title
+and prose echo neither museum text. The museum's "Oszylinderscope" (a rotating
+striped drum that shows plucked strings' waves, the tension set by a pedal)
+draws strings too and is not the model.
+
+**The model** (`domain/experiments/plucked_string.py`; the page and its id are
+`pluck`). An ideal string of sounding length `L = s·L₀` (the fret leaves the
+share `s`), tension `T`, `μ` kilograms a metre: `f₁ = (1/2L)·√(T/μ)`, `fₙ =
+n·f₁`. Pulled aside by `h` at `p = β·L` from the bridge and let go from rest,
+`y = Σ aₙ·sin(nπx/L)·cos(2πfₙt)` with `aₙ = 2h/(n²π²·β(1 − β))·sin(nπβ)`;
+`sin(nπβ)` is taken from the nearest whole number of half-turns, so a pluck
+point on the page's grid gives a node's nought exactly, and `missing` names the
+harmonics with `n·β` whole (to 10⁻⁹). The drawing needs no series: the string
+is d'Alembert's `½·[y₀*(x − vt) + y₀*(x + vt)]`, `y₀*` the triangle continued
+oddly about each end with period `2L`, straight between its ends and at most
+four kinks (`corners`), so the line through them is the string exactly. The
+sound: the sounding box is driven by the string's pull on the bridge, `T·∂y/∂x`
+at the bridge, whose `n`-th harmonic is `Fₙ = T·(nπ/L)·aₙ` (derived from the
+same series); the speaker plays the first 16 as sines in the shares
+`|Fₙ|/max|F_k|` (`heard`), as loud as `|h|/1 cm`, each fading as
+`e^(−n·t/τ)`, `τ` = 2 s (`ring_down`), an assumption the page states. The
+pluck is held at least a twentieth of the length from either end, at most 1 cm
+high and never steeper than 1 in 10 (`sounding_m` refuses it), so the tension
+stays the tension. The exhibit's string: 1 m, 121 N, 2.5 g a metre, 220 m/s,
+110 Hz (A2); the first pluck a fifth from the bridge, 5 mm high. Closed forms;
+no time loop.
+
+**What checking found.** The task's formulas, written from memory, hold: the
+coefficient is Russell's `Aₙ = (2h/(n²π²))·L²/(d(L − d))·sin(dnπ/L)` ("The
+Plucked Fixed-Fixed String", Penn State, read 2026-12-10), Young's law is
+quoted as Helmholtz gives it (Ellis's translation, ch. IV, citing the
+Philosophical Transactions of 1800; Young's paper itself was not read),
+Mersenne's laws as Wikipedia's "String vibration" and "Mersenne's laws" give
+them, the fifth's 3 : 2 from "Perfect fifth". "The shape after half a period
+is the triangle mirrored" is derived (one step from d'Alembert's formula,
+Wikipedia, and Russell's parallelogram "formed by the initial shape and its
+flipped, mirrored image"): turned over and mirrored end to end, `−y₀(L − x)`.
+The task's "the harmonics' amplitudes" for the sound became the pull on the
+bridge, `n·aₙ`: a string moves almost no air, and the swing alone (falling as
+`1/n²`) would undersell the high harmonics a sounding box hears (falling as
+`1/n`); Russell names the force at the string's end as what a force pickup
+measures but gives no formula, so the page derives it and says so.
+
+**What it shows.** Open, 110 Hz; at two thirds 165 Hz (702.0 cents), at three
+quarters 146.7 Hz (498.0 cents), at half 220 Hz, at a quarter 440 Hz; four
+times the tension or a quarter of the mass an octave up. The first pluck
+swings 3.72, 1.51 and 0.67 mm in its first three harmonics, its fifth and
+tenth missing; in the middle the first swings `8h/π²` = 4.05 mm, the third a
+ninth of that, every even one missing, the pulls 1 : 1/3 : 1/5; at a third
+the 3rd, 6th, 9th and 12th are missing; at a tenth the second pulls with 95 %,
+the third with 87 % of the first. After half a swing (4.5 ms at 110 Hz) the
+first pluck's peak stands 0.8 m from the bridge, 5 mm below the line.
+
+**The page.** The string from the nut (left) to the bridge (right), the fret
+under it and the silenced part pressed straight, the sounding part drawn
+exactly through its corners, 250 times slower than it swings and 15 times
+taller than it moves (said in the caption), its kinks dotted and the dashed
+parallelogram they run round; a finger takes it anywhere along the sounding
+part (`holdTouch`, a band ±16 units round the string, so a swipe above or below
+scrolls), holds it in its triangle and plucks it when let go. Under it the
+first twelve harmonics as bars, filled the swing, outlined the pull on the
+bridge, both as shares of the first's, a cross under each missing one (it
+docks beside the string on a phone). The pluck point and the fret on sliders on
+a grid of 1/120 (so a half, a third and a fifth are hit exactly), the height,
+"Pluck", Run/Pause; the sound off at first (`useGlidingTones` with 16 voices,
+levels set each frame, silent while held or paused, a volume slider, nothing
+stored). Figures: the fundamental, its ratio and cents over the open string,
+the first harmonic's swing; the status names where it was plucked and what is
+missing. **Held back** until it has been plucked within 5 % of the middle and
+within 15 % of an end: the verdict and the second and third harmonics' pulls
+as shares of the first's. "Change the string": tension (30–490 N, log) and mass
+per metre (0.6–10 g/m, log); the wave speed, the open string's fundamental
+and one swing in ms. The trick: the first six modes, the pluck point across
+them, each mode's height there and its swing's share. Topics sound and
+oscillation, lesson `eigenvalues` (the modes as such, in the trick). The
+preview: the first pluck swinging. **No route**: the defaults carry the string
+and the first pluck; the port (`simulate/pluck.ts`) is held to the engine over
+three strings and nine plucks (the first, the middle, a third, a tenth, the
+nearest ends pulled up and down, off the grid, under the fret at two thirds
+and at a quarter): figures, played shares, missing harmonics, corners and
+places at fourteen times from before the pluck to past three periods, and the
+ring-down of all sixteen.
+
+**Left out, and said:** the string's stiffness (inharmonicity); the stretch a
+pluck adds to the tension (kept small by the slope's bound); fingers and
+plectra, which leave no sharp corner; the bridge's give and the box's
+resonances; every loss, which the drawing leaves out altogether and the sound
+only assumes; the swing out of the drawing's plane. A fret moved while the
+string rings keeps its phase and shape in shares, as a slide would roughly;
+the page claims nothing for it.
+
+**Checked by** `tests/unit/test_experiment_pluck.py` (16 tests): the string and
+its 220 m/s and 110 Hz; the octave by tension, mass and length; the fret's
+165, 146.7, 220 and 440 Hz and 702.0, 498.0 and 1200 cents; the 3.72, 1.51 and
+0.67 mm and the missing 5th and 10th, each harmonic's share against
+`sin(nπβ)/(n²·sin πβ)`; the middle's even ones nought, 4.05 mm and the triangle
+wave's ninth and twenty-fifth, the pulls 1 : 1/3 : 1/5; a third's and a
+quarter's missing; a tenth's 95 and 87 %; the pull against the cosine
+coefficients of the drawn string's slope at the bridge over a period; half a
+period 4.5 ms, the string the mirrored triangle at 101 places for three plucks
+and the peak at 0.8 m, 5 mm down; the closed form against a 4000-term series at
+60 places; the line through the corners against the closed form at 201 places
+and ten times, the kinks on the parallelogram; the ring-down; the slope's and
+the height's bounds; every refusal; the six checks and their words' figures.
+`pluck-page.test.tsx` (8 tests): the views and the thirteen legends (seven
+equations on the page, six in the checks), the
+fret's fifth and octave, the middle's and a third's missing harmonics, a drag
+and a let-go, the held answer, three "Set it up"s, the sound off and its
+sixteen, the preview.
+
+**Its checks** (six, `domain/checks/pluck.py`): `open`, 110 Hz against
+Mersenne's `f = (1/2L)·√(T/μ)` ("String vibration"); `fifth`, two thirds of
+the length against `f ∝ 1/L` ("Mersenne's laws") and the fifth's 3 : 2
+("Perfect fifth"); `swing`, the second harmonic of the first pluck, 1.51 mm,
+against Russell's `Aₙ`; `young`, the middle's largest even swing, nought,
+against Young's law (Helmholtz, ch. IV) and Russell; `mirror` (derived), the
+string half a swing on at 0.8 m, −5 mm, against d'Alembert's formula and
+Russell's parallelogram; `series`, the drawn string at 35 cm and 0.3 periods
+against Russell's series summed to 10,000 terms, −2.1875 mm to 6·10⁻¹¹
+(allowed 10⁻⁸). Every quote read on 2026-12-10: Wikipedia from the articles'
+source text, Russell's page from its HTML, Helmholtz from the saltire.com
+edition of Ellis's translation (its footnote marker and a clause skipped with
+"…", `\(\tfrac13\)` written "1/3").
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+## The organ pipes (`experiments.pipes`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #12). A bellows
+sends wind into short tin organ pipes and into a wooden one whose length can
+be set; the longer the air column, the lower the tone, and pressed harder, the
+bellows makes a pipe's tone jump up. Inspired by "Orgelpfeifen" in the
+Technorama's Explorer (first floor, the special exhibition "Klangwelten"): four
+short tin pipes and an adjustable wooden pipe sounded by pressing a bellows,
+its text asking about the jumps of the tone and how the pitch goes with the
+air column's length. The same exhibit; its description says nothing of a
+capped (stopped) pipe or of the end corrections, which the twin adds, and the
+page's words do not echo its three sentences. It sits in a special exhibition,
+which may not stay. The page names no museum.
+
+**The model** (`domain/experiments/organ_pipes.py`, the page `pipes`). **The
+resonances**: open, `fₙ = n·c/(2L′)`, all harmonics; stopped, `fₙ = (2n −
+1)·c/(4L′)`, the odd ones only, the lowest nearly an octave down ("Acoustic
+resonance", "Organ pipe"). `L′ = l + M + Δ` open and `l + M` stopped
+(Fletcher's two sums), `Δ = 0.6133·r` at the open top (Levine and Schwinger,
+"End correction"), `M = 0.6·d²/√(w·h)` at the mouth (Ingerslev and Frobenius
+1947 as Fletcher gives it), the mouth a quarter of the circumference wide
+(Töpfer's standard scale, "Organ flue pipe scaling") and cut up a quarter of
+its width (Fletcher's "usual case"), so `M` = 4.8/π = 1.53 diameters, his
+"nearly 1.5". `c = 331.3·√(1 + θ/273.15)` m/s, the air's density `p₀/(R·T)`,
+dry air at one standard atmosphere (1.2041 kg/m³ at 20 °C, "Density of air").
+**The jet**: `U = √(2p/ρ)` (Bernoulli; Fletcher's `13√p` m/s, `p` in cm of
+water, is 12.76√p at 20 °C). **The jump**: the disturbance travels the cut-up
+at half the jet's speed, and a resonance sounds while a quarter to three
+quarters of its wavelength lies on the cut-up, `¼ ≤ h·fₙ/(U/2) ≤ ¾`
+(Fletcher), a window of pressures from `(ρ/2)(8hfₙ/3)²` to `(ρ/2)(8hfₙ)²`,
+nine to one; neighbouring windows overlap, and the engine lets the lowest
+resonance whose window holds the pressure sound, the one a bellows pressed
+ever harder from rest reaches. Below the lowest window the pipe is silent;
+past the eighth resonance's (`MODES`) the engine says too much wind and no
+more. The standing waves for the drawing: the pressure `sin(k(x + M))`, the
+air's displacement `cos(k(x + M))`, `k = 2πfₙ/c`, `x` from the mouth. No time
+loop: every number is a closed form; the drawn wave swings with the frame
+clock, one swing in 2 s.
+
+**What checking found.** The task's references were written from memory.
+Levine and Schwinger's 0.6133·r holds ("End correction"); "Acoustic resonance"
+writes the corrected open tube as `nv/(2(L + 0.6d))`, both ends alike, which
+the page does not use (its mouth is no plain open end). "The mouth's larger
+(Fletcher & Rossing)": the book was not read; Fletcher's own article for organ
+builders ("Organ pipes — a physicist's view", ISO Journal No. 3, 1998, a scan
+at ANU Open Research, its formulas images, read from the page images) gives
+Ingerslev and Frobenius's `M`, "nearly 1.5 times the pipe diameter" for a
+typical diapason, and the two sums for `L`. Wikipedia's "End correction" cites
+Liljencrants's "End Correction at a Flue Pipe Mouth" (fetched from the
+archive; its formulas are images and its own coefficients were not read): the
+correction goes as the pipe's area over the square root of the mouth's, used
+by Ising (1969) after Ingerslev and Frobenius. The speed of sound's 331.3 m/s
+is the tables' (the formula there carries 331.32). **The overblowing:** "Cremer
+& Ising; Fletcher 1976" were not read. The one relation read is Fletcher
+1998's: the disturbance at "just about half the speed of the air in jet
+itself" (so also Wolfe, UNSW "Flute acoustics": "about half the air-speed of
+the jet"), and the window of a quarter to three quarters of a wavelength,
+"a pressure range of nearly 10 to 1". Fletcher states the window for the
+pipe's primary regime; the engine applies it to every resonance, which his
+figure of overblown regimes suggests but his text does not give (the check
+cases `jump` and `range` are `derived`), and the choice of the lowest
+resonance in its window, the rising branch without hysteresis, is the
+engine's. **A gap the model does not close:** with the usual cut-up the
+window puts the page's pipes' lowest tones at tens to a few hundred pascals
+(the wooden pipe 47 to 423 Pa, 0.5 to 4.3 cm of water), while Fletcher's
+typical diapason is blown at "about 10 cm water gauge": computed here, a tenor
+C diapason of Töpfer's scale at 10 cm would carry some 0.12 wavelengths on a
+cut-up of a quarter of its mouth, outside his window. His window is "about",
+and the jet's further phases are left out; the page's pressures are the
+model's, and its words claim no organ's wind.
+
+**What it shows** (the wooden pipe, 50 cm long, 6 cm across, 20 °C, 80 Pa).
+Open 281.3 Hz (C♯4 +25 cents), capped 145.0 Hz (D3 −22 cents), 1147 cents
+apart, 53 short of an octave since only the open pipe has the top's
+correction; `Δ` 1.8 cm, `M` 9.2 cm; 343.2 m/s, 1.204 kg/m³. At 80 Pa the jet
+runs at 11.5 m/s and 0.57 wavelengths lie on the cut-up. The lowest tone's
+window: open 47 to 423 Pa, then an octave up to 562.6 Hz, the third harmonic
+from 1693 Pa; capped 12.5 to 112 Pa, then a twelfth up to 435.1 Hz, the fifth
+harmonic from 1012 Pa. At 80 Pa every pipe on the page sounds its lowest tone
+open and capped. The tin pipes: C5, E5, G5 and C6 within 5 cents, 26.8, 21.0,
+17.5 and 12.8 cm long, 3.27, 2.75, 2.41 and 1.94 cm across (Töpfer's scale,
+155.5 mm at 8′ C halving on the 17th note). Bernoulli at 10 cm of water: 40.4
+m/s, Fletcher's rounded 41.1.
+
+**The page.** The pipe from the side, stretched to the view's width (a ruler
+in centimetres under it), the foot with the wind coming in and the mouth with
+its jet; above it the standing wave of the sounding resonance, the pressure's
+or the air's motion, slowed down as a strobe shows it and dashed beyond the
+pipe's ends to the sound's ends, `M` and `Δ`; in it the air's parcels swinging
+and crowding. Under it the ladder: the tone over the pressure, both
+logarithmic, each resonance's window a pale band, what sounds thick, the bellows a
+dot (it docks beside the pipe on a phone). The pipe (wood, or one of the four
+tin pipes, named by their notes), the length (10–120 cm), the cap, the
+bellows (5–3000 Pa, logarithmic, the lowest tone's jump ticked), what is
+drawn (pressure or the air's motion), Run/Pause. **Sound**, off at first: one
+sine at the sounding tone through `useGlidingTones` (as it is), silent when
+the pipe is, the site's `SoundSwitch` and a volume slider, nothing stored.
+Figures: the tone, the harmonic, the jet's speed, the pressure in cm of water;
+the status names the note and its cents, or why the pipe is silent. **Held
+back** until the cap has been put on: the verdict (lower, nearly an octave)
+with both lowest tones and the cents between. "Change the pipe": diameter
+(1–8 cm, at most a quarter of the length), cut-up (15–45 % of the mouth's
+width), the air (−10 to 40 °C); the end corrections, the speed of sound, the
+lowest tone's window. "The trick": the wavelengths on the cut-up over the
+pressure for the first four resonances, the band from a quarter to three
+quarters shaded, thick where each sounds. Topic sound, no lesson. **No
+route**: the defaults carry the wooden pipe, the four tin pipes and the start's
+80 Pa; the port (`simulate/pipes.ts`) is held to the engine over six pipes
+(the page's open and capped, the highest tin pipe open and capped, the
+longest and narrowest with the lowest cut-up in the coldest air, which runs
+out of resonances, the shortest the widest allows with the highest cut-up in
+the warmest) at twelve pressures: every figure, every resonance with its
+harmonic, window and wavelengths, the standing waves at eleven places, the
+air, the jet, the notes and the intervals. Not ported: Töpfer's scale, from
+which only the engine's tin pipes take their sizes. The page adds eight
+equations (six in what happens, two in how it is computed), fourteen with the
+checks'.
+
+**Left out, and said:** the hysteresis; what a pipe does below its lowest
+window and how loud it is; the drive's further phases, which set where in its
+window a pipe speaks best; the mouth's correction falling at high
+frequencies, so a real pipe's higher resonances are sharp (Fletcher); the
+wind's own shift of the tone; walls, ears and beard; humid air; the pipe's
+timbre (the sound is one sine). The wooden pipe is taken as round.
+
+**Checked by** `tests/unit/test_experiment_pipes.py`: the page's pipe and
+pressure; 343.2 m/s, 1.204 kg/m³; the end corrections and the 1.53; 281.3 and
+145.0 Hz, 1147 and 53 cents; every harmonic open, the odd ones capped, for six
+pipes; the standing waves against `p″ = −k²p` by differences, still at the
+mouth's end, the cap's antinode and the top's node; the jet by Bernoulli,
+12.76 and 40.4 m/s against Fletcher's 41.1; every pipe sounding its lowest
+tone at 80 Pa, 0.57 wavelengths; the windows 47–423 and 12.5–112 Pa against
+bisection, the octave's 562.6 and the twelfth's 435.1 Hz, 1693 and 1012 Pa;
+every window nine to one and overlapping, the tone only climbing; silence for
+too little and too much wind; the tin pipes' notes, lengths and Töpfer's
+diameters; warmer air and a higher cut-up; the notes; the refusals; and the
+six checks with every figure their words state. `pipes-page.test.tsx`: the
+views and the fourteen equations, the cap and the held answer, the octave at
+430 Pa and silence at 20 Pa, the twelfth from a check case, the tin pipes, the
+sound off and the strobe's two seconds, the preview.
+
+**Its checks** (six, `domain/checks/pipes.py`), every quote fetched on
+2026-12-10 (Wikipedia from the articles' source text, Fletcher from the scan's
+page images): `tone`, the wooden pipe open, 281.29 Hz against
+`v/(2(l + M + 0.6133r))` = 281.28 Hz with the table's 343.2 m/s ("Acoustic
+resonance", "End correction", Fletcher p. 35, "Speed of sound"), 4.3·10⁻⁵
+apart, 10⁻⁴ allowed; `stopped`, capped, 145.02 against `v/(4(l + M))` =
+145.01 Hz ("Acoustic resonance" §Closed at one end, "Organ pipe", Fletcher),
+likewise; `twelfth`, the capped pipe at 200 Pa over 80 Pa, 3 ("Acoustic
+resonance"'s overblown twelfth, "Organ pipe"'s odd partials), exact;
+`jet`, Bernoulli at 10 cm of water with the table's 1.2041 kg/m³, 40.36 m/s
+("Bernoulli's principle", "Density of air", Fletcher p. 39), 7.6·10⁻⁶ apart;
+`jump` (derived), the open pipe's jump to the octave by bisection, 423.1 Pa,
+against `(ρ/2)(8hf₁)²` from a quarter wavelength on the cut-up (Fletcher p. 39
+and p. 41, "Acoustic resonance"'s overblown octave), 1.0·10⁻⁴ apart (the
+tables' numbers), 2·10⁻⁴ allowed; `range` (derived), the lowest tone's window
+by two bisections, 9 against `(¾/¼)²`, Fletcher's "nearly 10 to 1", to 10⁻⁹.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+## The electrostatic dance (`experiments.dance`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #13). A plastic
+plate is rubbed with leather and laid on a copper plate with a rim; small
+beads of polystyrene foam in the gap jump between the two, many times a
+second, then slower, until they lie still. The question: when the beads lie
+still, has the plate lost its charge? Inspired by "Elektrostatischer Tanz" in
+the Technorama's Explorer (ground floor, "Strom und Magnete"): a plastic plate
+rubbed on leather, laid on a copper plate, the foam pieces under it hopping.
+The same thing; the museum gives no sizes, so the page's are assumptions, and
+its pieces are spheres here. Its title and prose keep clear of the museum's
+words ("Styropor-Ballett", "hüpfen auf und ab").
+
+**The model** (`domain/experiments/electrostatic_dance.py`). The plate's
+charge `Q` over the earthed copper makes `E = Q/(ε₀·A)` (20 × 20 cm, the
+parallel plates' field). A bead touching a plate takes Maxwell's
+`q = (2/3)·π³·ε₀·E·r²`, `π²/6` times its own surface's share of the plane's
+charge; on the copper it is pushed up by `F₀ = (ζ(3) + 1/6)·4π·ε₀·r²·E²`,
+83 % of `q·E`, and leaves once that outweighs it. In flight each bead is a
+point charge in one dimension: `m·dv/dt = −q·E − m·g − ½·ρ_air·c_d·π·r²·v|v|`,
+a constant push and quadratic drag between touches, solved exactly (the
+Riccati equation's `tanh`/`tan` with the addition theorems; `log1p`/`expm1`
+against cancellation; without air the ordinary throw). A touch keeps `e` of
+the speed and gives the bead the touched plate's charge at the field of the
+moment; at the plastic plate the exchanged charge leaves the plate, which
+lowers `E` for every bead at once (each flight restarted from where it is),
+at the copper the earth supplies it. Event by event, never stepped: the next
+touch of all 25 beads is found, the clock goes there, the touch is applied. A
+bead falling back on the copper whose next hop would last under 0.1 ms
+without air lies still, and lies until `F₀` lifts it. "Held" wires the plate
+to a supply that keeps its charge (the classroom's coated ball between a
+capacitor's plates). The beads are 0.8 to 1.2 of the middle radius, evenly:
+equal beads would hop in step. Assumed: expanded polystyrene of 20 kg/m³
+(Wikipedia, "Polystyrene": EPS "with a normal density range of 11 to
+32 kg/m³"), `e = 0.5`, `c_d = 0.47` and air of 1.204 kg/m³ as the bouncing
+ball's, 25 beads, a plate of 20 × 20 cm, 100 nC after rubbing, a 3 cm gap.
+
+**What it assumes for polystyrene, and says.** The formulas are a
+conductor's; foam insulates. The model takes each bead to conduct along its
+surface well enough to take the full charge while it touches, and the
+plastic plate's underside to give up charge where a bead touches it. Fish
+(1967, §VI) says the formulas presuppose the contact lasts until the
+equilibrium charge is reached, "realized in the case of good conductors",
+while a material with "a finite relaxation time for surface charge" may be
+"repelled from the surface before the equilibrium charge is transferred";
+Sydney's "Ball in a Capacitor" demonstration: without its foil the ball "will
+then only bounce extremely slowly or stick to the one plate". So the real
+foam dances slower and longer than the model's 4.5 s; the page says so in
+what happens and in the trick, and gives no figure for it.
+
+**What checking found.** The task wrote `q = (2/3)π³ε₀Er²` "(Maxwell; Lebedev
+& Skalskaya 1962)": confirmed, as Maxwell's solution, by B. R. Fish's MSc
+thesis (Tennessee 1967, abstract and Eq. (4), p. 9, read from the scanned
+pages' images) and as `1.644·q₀` by Mednis (arXiv:0904.0760, Eq. (25)).
+Lebedev and Skal'skaya's paper itself was not read; their force constant
+`ζ(3) + 1/6` is Aranson et al.'s (arXiv:cond-mat/9909459, Eq. (1), "≈ 1.36";
+Mednis's Eq. (26) gives 1.368). The task's lift-off condition,
+`E² > 2ρgr/(π²ε₀)`, is `q·E = m·g`: it holds in flight, but a bead lying on a
+plane is held back by its image, and the sources' lift-off is
+`E² = ρgr/(3·(ζ(3) + 1/6)·ε₀)` (Mednis, Eq. (28); Aranson et al., Eq. (2)),
+9.6 % more field. The engine uses both: `F₀` to leave the copper, `q·E` in
+flight. "I = 2q·f (a demo page)": the classroom demonstrations found (Idaho
+State, Indiana, Rowan and BCIT by their search results, Sydney's activity read
+whole) describe the shuttle but state no formula; the IPhO 2004 problem "Ping-Pong Resistor" does, with `∆Q = 2q` a
+round trip and `I = 2q/∆t`, and it also gives the steady round trip with a
+restitution and the stop below the lift-off (its `V_c` and `V_th`). The plate's
+charge does not run down "as a first-order decay": `q` and the round trips a
+second both grow with `E`, so the current goes as `E²` (twice the charge, 4.00
+times the current) and the charge halves in 0.48 s, then the next half in
+1.0 s more; so no lesson `first_order`. Aranson et al. name the same
+"hysteretic first order phase transition" for copper powder between
+capacitor plates.
+
+**What it shows** (the page's box). 282 kV/m; the middle bead (1.5 mm,
+0.28 mg) holds 116 pC and leaves the copper at 90.0 kV/m, 31.9 nC on the
+plate (the smallest bead at 28.5 nC, the largest at 34.9); in flight `q·E`
+outweighs it from 82.1 kV/m (29.1 nC). Its first flight takes 23.3 ms over
+27 mm; held at 100 nC it crosses 35.5 times a second, 8.3 nA (40.1 and 9.3
+without air); all 25 held, 890 round trips a second, 0.21 µA. Rubbed, half the
+charge is gone after 0.48 s (304 round trips), the dance is over after 4.5 s
+and 651 round trips, the largest beads first (1.8 s), the smallest last; the
+plate keeps 22.2 nC, 22 %, too little to lift even the smallest bead again,
+since a hopping bead stops below its lift-off: the middle one at 69.1 kV/m
+with air, 63.6 without (`√(3/5)` of 82.1, IPhO's `(1 − e²)/(1 + e²)`), 29.1 nC
+if it kept none of its speed. Without air the dance runs down to 20.1 nC. A
+plate holding more than 1062.5 nC would spark across the gap.
+
+**The page.** The two plates from the side, the gap always 130 px and the
+beads to its scale, each lit by its charge's sign and size, plus signs on the
+plate and minus signs on the copper by the charge, a supply drawn when held;
+under it the last 6 s of the plate's charge and of the round trips a second,
+the smallest bead's lift-off charge dashed (it docks beside the drawing on a
+phone). "Reiben" lays the plate on anew; the plate rubbed or on a supply; the
+air on or off; the charge after rubbing (10–600 nC), the middle radius
+(0.5–3 mm), the gap (10–60 mm), each a new dance; real time, a tenth (the
+start) or a twentieth. Figures: the time, the plate's charge, the field, the
+round trips a second and the current over the last 0.25 s. A second card:
+the field, a bead's charge, its lift-off charge, its first flight, its round
+trips and current held, and, **held back** until the dance has stopped (or
+asked for), the charge it stops at, when the dance is over and what stays on
+the plate, with the verdict. "The trick": the middle bead's round trips a
+second over the plate's charge, held, from rest and already hopping, the
+lift-off and the stop marked: the loop between them. Topics electricity and
+momentum, no lesson. **No route**: the defaults carry the box; the port
+(`simulate/dance.ts`) is held to the engine over seven boxes (the page's,
+held, held without air, 30 nC, dull beads in a narrow gap, five large beads at
+600 nC without air, one steel bead that never lifts): the start, steps of
+none, a frame, a quarter and a whole second, 6 s run frame by frame with the
+last state, the figures, and one bead's round trip at seven fields.
+
+**Left out, and said:** the flying beads' charges acting on the field and on
+one another; their sideways motion and collisions; the plate's edge; their
+shapes and spin; the force near a plate (`q·E` in flight, `F₀` at rest); leaks
+through the air; and the foam's slow charging, above.
+
+**Checked by** `tests/unit/test_experiment_dance.py`: the box and the
+breakdown's 1062.5 nC; the radii, the foam and the 27 mm; Maxwell's
+`π²/6` and 116 pC; the 83 % and `ζ(3)` from its series; the lift-off's
+90.0 kV/m, 31.9, 28.5 and 34.9 nC and Mednis's 14.51 kV/cm for steel; the
+balance in flight, 82.1 kV/m and 29.1 nC, 9.6 % under the lift-off; the
+first flight, the held round trips and currents with and without air; four
+times the current at twice the field; the dance's 4.5 s, 651 round trips,
+22.2 nC and the charge's account; the halving times; the largest beads first;
+no bead lifting on the leftover charge; the stop with and without air and
+with none of the speed kept, and 20.1 nC without air; 890 round trips and
+0.21 µA held, and the held bead's period against `steady`; every flight
+against Runge–Kutta, every time to a plate landing on it; frames against one
+long step; the beads inside the gap; the exchange at the plate; the refusals;
+and the five checks with every figure their words state.
+`dance-page.test.tsx`: the views and the thirteen equations, every bead lifted
+at the start, the figures, the held answer, the supply, a charge too weak,
+and the stop's "Set it up".
+
+**Its checks** (five, `domain/checks/dance.py`), each quote read on
+2026-12-10: `charge`, the middle bead on the copper, 116.27 pC, against Fish's
+`(2/3)π³R²σ₀` (abstract; Eq. (4), p. 9, from the page images) and Mednis's
+Eq. (25), to 10⁻¹²; `lift` (derived: Gaussian to SI, `ζ(3)` summed), the least
+charge at which the page's middle bead leaves the copper, 31.86 nC, halved
+from the engine's own step, against Aranson et al.'s Eqs. (1)–(2) and Mednis's
+(26), (28), to 10⁻⁹; `across` (derived: the net push for `g`), the first
+flight held, 23.26 ms, found by halving the frame of the first touch, against
+Wikipedia's "Free fall" with air resistance, to 10⁻⁹; `current` (derived: the
+sphere's charge and travel for the disk's), held without air, 9.335 nA,
+against the IPhO 2004 solution's (d6), (e), (f17)–(f22), to 10⁻⁹; `stop`
+(derived), without air, 22.51 nC, against its (f1)–(f4), to 10⁻⁹. Mednis and
+Aranson et al. were read as PDFs (the equations from the rendered pages), the
+IPhO solution as a PDF, Wikipedia from its wikitext.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+## The moon walk (`experiments.moon`)
+
+**The exhibit** (2026-12-11, the sixth series, `docs/plan.md` #14). A harness
+on a rope carries five sixths of a visitor's weight; walking as at home does
+not quite work, each step lifts one off, soon one hops, and a jump goes far
+higher and lasts far longer. The museum's "Mond-Spaziergang" (Technorama
+Draussen, outdoors, closed in winter) is that harness: its description says
+the effort of a hop and gravity reduced to a sixth, nothing about walking
+turning into hopping at a speed. So "inspired by" holds; the walk–run
+computation is the page's own. The page's title, "Der Mondspaziergang", is
+the one decided in the series' task and nearly the museum's; its prose
+echoes none of the museum's three sentences (it says "Schon in Ihrem
+gewohnten Tempo hält die Schwerkraft Sie nicht mehr auf dem Bogen", "Ein
+Sprung … viel höher als zu Hause").
+
+**The model** (`domain/experiments/moon_walk.py`). Walking is an inverted
+pendulum: the hip, the body's whole mass, vaults over the straight stance leg
+`L` (hip to ground) on a circle about the foot. At the top it moves at `v` and
+needs the pull `v²/L` towards the foot, which only gravity gives, so walking
+ends at `v²/L = g`, `Fr = v²/(g·L) = 1`, `v = √(g·L)`. Along the arc the energy
+is kept, `½·v(θ)² + g·L·cos θ = ½·v² + g·L`. People change to running at
+`Fr* = min(1, 0.42·(g/g₀)^(−0.42))`, Carr & McGee's power law through Kram,
+Domingo & Ferris's harness measurements from 1 g to 0.1 g, capped at the
+limit (the fit crosses it below 0.127 g, 1.24 m/s²; in the harness the legs
+swung with Earth's weight, so it measured 1.1 at 0.1 g). Gait: walk below
+`Fr*`, run past it while walking would still hold, "beyond" from `Fr = 1`. A
+walking step sweeps the leg ±20° (assumed), `2·L·sin 20°` long; its time
+`∫ L/v(θ) dθ` by Simpson's rule over 512 panels (a slow walker in strong
+gravity has a sharp peak over the top: at the engine's corner, 0.05 m/s at
+25 m/s², 64 panels missed by 0.8 %, 512 keep 10⁻¹⁰). Running, as drawn: a contact over ±15° crossed
+at `v` (drawn, not modelled) and a flight after a light push of 0.6 m/s
+(assumed), `2w/g`: a jog's eighth of a second on Earth, three quarters on the
+Moon. A jump at `w` rises `w²/(2g)` in `2w/g`. Earth's `g` is standard
+gravity (the site's `constants.G`, which NASA's Earth sheet names), the
+Moon's 1.62 and Mars's mean 3.73 m/s² NASA's fact sheets'. Closed forms, no
+time loop: the page's port (`simulate/moon.ts`) is held to the engine by
+`engine-cases.json` (nine walkers, seven angles through the step's ends and
+past them, ten gravities through the cap for three legs, sixteen flights).
+
+**What checking found while building it.** The brief's numbers came from a
+change at `Fr ≈ 0.5` everywhere (Kram et al.'s abstract: "at approximately
+the same Froude number"), which gave 2.1 m/s on Earth, 0.85 on the Moon and
+1.3 on Mars for a 0.9 m leg. Carr & McGee (PLoS ONE 2009, read in full) report
+Kram's own values: about constant down to 0.4 g, then rising steeply, "0.9
+in 1/6 g", 1.1 at 0.1 g, the Moon not measured. With 0.5 the page would have
+its walker run on the Moon at 0.85 m/s, long before people do; it takes the
+power law instead: 1.93 m/s on Earth (Fr* 0.42, against Wikipedia's "around
+2.0 m/s"), 1.14 on the Moon (0.89), 1.45 on Mars (0.63). Kram et al.'s paper
+itself could not be read (the journal refuses automated reading); its
+abstract is quoted from NASA's NTRS record. Mars's gravity is 3.73 on the
+sheet now (3.71 before its 2025 update). The task's "hops (as Apollo
+astronauts did)" holds (Carr & McGee: "astronauts used a variety of
+hopping-like gaits often referred to in prior studies as loping"), but
+suited they changed to running at `Fr* = 0.36 ± 0.11`, which the page says
+and does not model. The stiff leg's flank: at the step's ends the leg would
+have to pull from `Fr = 3·cos θ₀ − 2` (0.82 for 20°), below the Moon's 0.89;
+real walkers have both feet down there, and the model, as its sources, takes
+the limit at the top. `v` is the hip's speed over the top, so the mean pace
+of the drawing is a little more (1.48 m/s at 1.4 on Earth; more than `v`
+below `Fr` 0.91).
+
+**What it shows** (a 0.9 m leg, 1.4 m/s, a usual pace on Earth, Wikipedia's
+1.1–1.65 m/s). On Earth it walks (`Fr` 0.22); on the Moon the same pace is
+past the walking limit, 1.21 m/s (`Fr` 1.34), and people would change at
+1.14; Mars still walks (0.58 against 0.63). The limit falls with `√g`: 6.05
+times less gravity, 2.46 times slower. A step of 0.62 m lifts the hip 5.4 cm
+and swaps 0.53 J/kg on Earth, 0.088 on the Moon. A push of 1.5 m/s jumps
+11 cm and 0.31 s on Earth, 30 cm and 0.80 s on Mars, 69 cm and 1.85 s on the
+Moon. In suits, the astronauts' 0.36 is 0.72 m/s for this leg.
+
+**The page.** "The walker": a stick figure (the site's own, plain: head,
+torso, arms that swing against the legs, legs with a knee bent by the leg's
+two halves) from the side, to scale, the ground scrolling under it with marks
+and footprints, the hip's path behind it in colour (arcs walking, flights
+running); the world and its `g` written in a corner; a jump's top dashed with
+its height. Choices Erde, Mond, Mars, Eigene; sliders for `g` (1–10 m/s², its
+move makes the world the reader's own) and speed (0.2–2.5 m/s); a Jump
+button, off while in the air. The status sentence (walks, would run, cannot
+walk) and the change and the limit held until tried (a world chosen, a slider
+moved, a jump) or asked. "Change the walker": the leg (0.5–1.1 m) and the
+jump's push (0.5–2.5 m/s), the step's length, time, mean pace and swap, and
+the kinetic and potential energy over one step with their sum (a note
+instead where no step can be walked). "The trick": the pull nobody feels,
+`√g`, the Moon's limit under a usual pace, the run's flight six times as
+long, the harness's legs; a chart of the change and the limit against `g`
+for the leg, Earth, Mars and the Moon marked, the walker's speed across.
+**No route**: the defaults carry the walker. Topic "energy", no lesson. The
+preview walks on the Moon at 1.4 m/s, hopping.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+
+**Left out, and said:** the legs' own weight and swing, knee, ankle and the
+foot's roll, both feet on the ground between steps (with which people walk
+on where a stiff leg would have to pull), the air, the suit; that people
+change at `Fr*` on the Moon is the fit's estimate, nobody was measured there
+without a suit; the running contact is drawn, not computed.
+
+**Checked by** `tests/unit/test_experiment_moon.py`: every figure above; the
+Froude number as the arc's pull over gravity; the leg's push at the top naught
+at `√(g·L)`, positive below, negative above; the energy kept at every angle
+and the swap the rise; the step's time against a 20 000-point midpoint sum,
+and the arc's length over `v` for a fast walker; the fit and its cap (1.1 at
+0.1 g, 0.9 at a sixth, the cap at 0.127 g); the three worlds' change and
+limit; a usual pace past the Moon's limit; the gaits; a jump as a throw; the
+step's length, rise, swap and mean pace; the flank's 0.82; the running
+stride; the refusals; the checks and the figures their words state.
+`moon-page.test.tsx`: twelve legends, the answer held until asked, Earth
+walking and the Moon beyond at 1.4 m/s, Mars walking, the check cases' "Set
+it up" (running just short of the Moon's limit), a shorter leg, the reader's
+own world, the Jump button.
+
+**Its checks** (six, `domain/checks/moon.py`), the sources fetched on
+2026-12-10/11: Kram et al.'s abstract verbatim from NASA's NTRS record (its
+API); Carr & McGee from Europe PMC's full text (their inline formulas are
+pictures, left out of the quote as "…"); Wikipedia's "Transition from walking
+to running", "Walking" and "Projectile motion" from their wikitext; NASA's
+Earth, Moon and Mars fact sheets. `earth` (derived), the change for a 0.9 m
+leg, 1.93 m/s, against "around 2.0 m/s", to 5 %; `moon`, the fit at a sixth
+of `g₀`, 0.891, against "rising to 0.9 in 1/6 g", to half the source's last
+digit; `mars`, 1.455 m/s from NASA's 3.73 and the fit by hand, exact; `limit`,
+the Moon's 1.207 m/s from `v²/L = g`, exact; `jump_height`, 0.694 m, and
+`jump_time`, 1.852 s, a throw straight up on the Moon, exact. Not found: a
+measured walk–run change without a suit at the Moon's own gravity (the
+parabolic flights' 1.39 ± 0.45 that Carr & McGee cite was not read).
+
+## The heat picture (`experiments.thermal`)
+
+**The exhibit** (2026-12-10, the sixth series, `docs/plan.md` #15). A heat
+camera looks at a table: a black-painted and a white-painted mug, a polished
+steel mug and a glass, all filled with the same hot water, and a visitor's
+hand held beside them. On its screen the painted mugs and the glass glow hot,
+the white as bright as the black; the steel mug, as hot, looks almost like
+the room, and the hand shines warm in it. Inspired by "Infrarotkamera" in the
+Technorama's Explorer (second floor, "Et Cetera"): a heat camera that turns
+warm and cold into a coloured picture, with simple experiments on which
+materials reflect heat radiation strongly or weakly and which surfaces absorb
+it. The same exhibit in substance; its description names no cups, paints or
+numbers, and the page's words do not echo its sentences. The plan's second
+model, "Heisses Licht", is another exhibit (a large concave mirror that
+gathers the infrared of heat lamps into a hot spot); it shares only Wien's
+law, which the page uses in one sentence (a filament brightest near 1 µm). The
+page names no museum.
+
+**The model** (`domain/experiments/thermal_image.py`, the page `thermal`). The
+camera sees 8 to 14 µm, a common long-wave band (Wikipedia's "Thermography"
+gives 7–14 µm for long-wave cameras, its "Infrared" 8–15 µm for LWIR): a
+choice the physics does not fix, which the page states as its camera's band,
+not as a finding. A surface is opaque and grey within the band; it sends
+`ε·L(T) + (1 − ε)·L_U`, `L(T)` Planck's law summed over the band, `L_U` the
+room's light (a black body at its temperature: walls and table all at one
+temperature are a cavity) or, where the hand is mirrored, the hand's (skin at
+its temperature, ε 0.98, mirroring the room). The camera shows `T_S`, the
+black body's temperature with `L(T_S) = L`, its own emissivity set to 1. `L(T)`
+is `σT⁴/π` times the share of the light between the band's ends, the share
+below a wavelength by the series `(15/π⁴)·Σ e^(−nx)(x³/n + 3x²/n² + 6x/n³ +
+6/n⁴)`, `x = c₂/(λT)`, summed until `e^(−nx)` falls below `e^(−42)` (refused
+past λT = 0.06 m·K, beyond any band at the page's temperatures); `T_S` by
+halving 100–1000 K sixty times. σ from the SI's exact h, c and k,
+`2π⁵k⁴/(15c²h³)`; Wien's `b = c₂/x`, `x` the root of `x = 5(1 − e^(−x))`. The
+cups' walls and the water's surface at the water's temperature. Emissivities:
+Wikipedia's "Emissivity" table (paint, white included, 0.9; glass, smooth,
+0.95; water 0.96; skin 0.97–0.999, here 0.98) and Engineering ToolBox's
+(stainless steel, polished, 0.075). Both give total emissivities; the model
+takes them for the band. No time loop: every number is a closed form or a
+halving.
+
+**What checking found.** The task's references were written from memory. σ
+5.670 374 419 × 10⁻⁸ W/(m²·K⁴) and b 2.897 771 955 × 10⁻³ m·K hold (NIST,
+CODATA 2022, exact); the engine's σ from h, c, k and its b from the root
+differ from CODATA's printed digits by 3·10⁻¹¹ and 6·10⁻¹¹. "Skin at 34 °C
+brightest near 9.4 µm": 9.43 µm (the plan's 9.3 µm is skin at 37 °C, 9.34).
+"Black paint and white paint about 0.9–0.95": Wikipedia gives 0.9 for paint,
+white included, and its Leslie's cube caption says black versus white paint
+has a negligible effect; the page takes 0.9 for both, so they show alike
+(Engineering ToolBox's "Paint" is 0.96, its black epoxy 0.89). "Polished
+aluminium or steel about 0.05–0.1": Wikipedia's polished aluminium 0.04 and
+polished iron 0.06, Engineering ToolBox's polished stainless steel 0.075 and
+polished steel 0.07; the steel mug takes 0.075. "Glass about 0.9": Wikipedia's
+smooth glass 0.95 (Engineering ToolBox 0.92–0.94). "Skin 0.98": inside
+Wikipedia's 0.97–0.999. "A heating lamp's filament near 1 µm": 1.16 µm at
+2500 K, a temperature the page names as an example, not as a lamp's measured
+one. The share of a 34 °C body's light in 8–14 µm, derived from Planck: 38.05 %.
+Wikipedia's percentiles (Planck's law, λT in µm·K) against the series: 0.49996
+at 4107 (50 %), 0.0001 at 910, 0.01 at 1448, 0.1 at 2195, 0.9 at 9376, 0.999
+at 51613, and 0.25005 at the peak's 2898 (25.0 %).
+
+**What it shows** (water 60 °C, room 21 °C, hand 34 °C). The painted mugs
+56.6 °C, white and black alike; the glass 58.3 °C; the steel mug 24.4 °C; the
+hand 33.8 °C; where the hand is mirrored in the steel, 35.9 °C, warmer than
+the hand itself, since the mug adds its own 7.5 %; on a painted mug the hand
+adds about a degree (57.6 °C); the water's surface 58.6 °C. Mixing the
+temperatures instead of the light would say 23.9 °C for the steel mug. Skin
+brightest at 9.43 µm, the water at 8.70, the room at 9.85; a black body at
+34 °C sends 505 W/m², skin 495. With the water at the room's temperature every
+surface shows the room's, whatever its ε, all but the hand's mirrored patch;
+ice water (0 °C) shows the painted mugs at 2.3 °C and the steel mug at 19.6 °C.
+
+**The page.** "The table before the camera": the camera's picture and, beside
+it (on a phone docked beside it), the eye's. The camera starts switched off,
+so the question (which mug glows brightest?) can be guessed; a switch, or a
+tap on its dark screen, turns it on, and the readings it gives are held back
+till then. The false colours are matplotlib's "inferno", eleven stops of it
+from a little above its black: its lightness rises evenly, so the order of the
+temperatures reads in grey and for colour-blind readers, and its hues run
+close to the iron scale many cameras show. The picture brings its own ground,
+the room's colour, so it reads alike on a light page and a dark one; its
+range is a camera's automatic one, the coldest to the warmest thing in it out
+to steps of 5 °C, at least 10 °C wide; the scale bar with its °C ticks stands
+inside the picture, white with a dark edge, and goes with it when it sticks on
+a phone; the things' edges are drawn faintly, as some cameras lay the visible
+edges over the heat; a spot meter marks what was tapped. A tap on a cup (or the
+row of choices) reads it and holds the hand beside it, the hand's mirrored
+patch on that cup in the camera's colour (on the steel mug in the eye's
+picture too); a tap on the hand reads the hand. Sliders: the water 0–95 °C,
+the room 10–35 °C. Figures: ε, the true temperature, what the camera shows,
+where the hand is mirrored. "The light the camera counts": Planck's curves
+(W/(m²·sr·µm), 2–30 µm) for the water and the room, the light of what was
+tapped, `ε·B(T) + (1 − ε)·B(T_room)`, the band shaded under the water's curve
+and its ends marked; the peaks of the water, the skin and the room, the
+skin's share in the band, `σT⁴` and the skin's `εσT⁴`. "The trick": what the
+camera shows of a cup of the page's water against ε, from a mirror to a black
+body, mirroring the room and the hand, the table's surfaces marked. The
+preview: the camera's picture, the hand moving from cup to cup every 1.6 s.
+Topics heat and light, no lesson (closed forms). **No route**: the defaults
+carry the scene and the cups' emissivities; the port (`simulate/thermal.ts`)
+is held to the engine over five scenes (the page's; hot water, a cold room and
+a warm hand; ice water in a warm room with other skin and water; boiling water
+in a freezing room seen at 3–5 µm; everything at the room's temperature in the
+widest band, 1–30 µm), six surfaces from a mirror to a black body mirroring
+the room and the hand, Planck's curve at ten wavelengths and eight
+temperatures (100 K to a 2500 K filament), the share wherever the series is
+summed, the peaks, the light sent out, and the bracket's ends. Not ported: the
+cups and the scene, which come with the defaults, and the figures of a whole
+scene (`simulate.test.ts` builds them from the page's calls). The page adds
+five equations, all in what happens, eleven with the checks'.
+
+**Left out, and said:** how ε changes with the wavelength and with the angle
+a surface is seen at; whether a reflection is sharp or blurred (the model
+gives every surface its share 1 − ε of what is in front of it; on a painted
+mug that light is spread, so the patch drawn there pictures the share, not a
+sharp image); the air between camera and cup; the cup's wall, whose outer
+face is cooler than the water; the camera's emissivity setting, here 1. Not
+said on the page: glass is taken as opaque in the band (Wikipedia's table is
+for optically thick materials; a glass wall of a millimetre or more lets no
+8–14 µm through, which no test here asserts).
+
+**Checked by** `tests/unit/test_experiment_thermal.py`: CODATA's c₂, σ and b
+and the page's 2898 µm·K; Wien's root against Wikipedia's 4.965114231744276;
+the series against Planck's law summed by the midpoint rule in three bands at
+three temperatures, and against Wikipedia's percentiles from 0.01 % to 99.9 %;
+the peak where Planck's curve is highest, a quarter of the light below it;
+the apparent temperature undoing the band's light, a black body showing its
+own temperature and a mirror the room's or the hand's, half and half warmer
+than the mean; a room all at one temperature showing no difference whatever
+ε; the tables' emissivities; every figure above; the refusals; and the six
+checks with every figure their words state. `thermal-page.test.tsx`: the
+camera off and the question held, the eleven equations, the steel mug at
+24.4 °C with the hand at 35.9 °C in it and the hand's own 33.8, the white mug
+read as the black, every mug lost in the room at 21 °C, a check case's "Set it
+up".
+
+**Its checks** (six, `domain/checks/thermal.py`), every quote fetched on
+2026-12-10 (Wikipedia from the articles' source text, the formulas written
+out from their markup; NIST's CODATA pages, their superscripts written with
+^; Engineering ToolBox's table): `sigma`, a black body at 34 °C, `σT⁴` against
+CODATA's σ, 504.68 W/m², 3·10⁻¹¹ apart, 10⁻⁹ allowed (CODATA prints ten
+digits); `wien`, skin's peak against CODATA's b, 9.434 µm, 6·10⁻¹¹ apart;
+`median`, the share below 4107 µm·K / T, 0.49996 against Wikipedia's 50 %,
+2·10⁻⁴ allowed (four digits of λT); `band` (derived), the share in 8–14 µm
+against Planck's law summed in 2000 midpoint steps over `σT⁴/π`, 38.05 %,
+1.2·10⁻⁸ apart; `polished` (derived), the steel mug at 60 °C in a room at
+21 °C against emission plus reflection ("Thermography") with Engineering
+ToolBox's 0.075, Planck summed and inverted by forty halvings, 24.42 °C,
+5·10⁻¹⁰ apart, 10⁻⁶ allowed; `mirror` (derived), the hand at 34 °C mirrored
+in it, skin 0.98 inside Wikipedia's range, 35.93 °C, 2·10⁻¹⁰ apart. Kirchhoff
+(what is not absorbed is reflected) is quoted from "Emissivity" ("Mirror-like,
+metallic surfaces that reflect light will thus have low emissivities") and the
+Leslie's cube caption; no source states the polished mug's or the mirrored
+hand's apparent temperature, hence `derived`.
+
+**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
 
 ## The link previews
 

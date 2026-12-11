@@ -29,6 +29,7 @@ export const experimentsApi = {
   smoke: posted<Exp.SmokeExhibitRequest, Exp.SmokeFigures>("smoke"),
   cannon: posted<Exp.BallStackRequest, Exp.CannonFigures>("cannon"),
   wave: posted<Exp.WaveRequest, Exp.WaveFigures>("wave"),
+  pi: posted<Exp.PiDateRequest, Exp.PiDateAnswer>("pi"),
 };
 
 /** One widget of the course: its numbers posted, what the engine made of them

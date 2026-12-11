@@ -450,6 +450,89 @@ The open points, settled with the series' start:
   series' branch starts from it, so the twenty use the kit's slider, log
   axes and test helpers from their first line.
 
+## The sixth series: fifteen more exhibits, chosen for the topics (decided 2026-12-10)
+
+Fifteen exhibits, built the way the 85 are (a pure Python engine, a port to
+`simulate/` where a hand must be answered at 60 frames a second, check cases
+against a result in the literature), in one release. Marcel, 2026-12-10:
+"Mache einen Plan für die nächsten 15 Exponate, die in Frage kommen", then
+"Ja, bitte die Exponate umsetzen". Chosen, as the fifth, for the topics the
+85 leave thin: angular momentum and equilibrium got none in the fifth series,
+perception, chance and sound have six each. Every one of the fifteen has a
+model in the Swiss Science Center Technorama's Explorer list (last column),
+to be checked against the museum's description as each is built.
+
+| Topic | 85 | +15 | 100 |
+| --- | --- | --- | --- |
+| perception | 6 | 2 | 8 |
+| chance | 6 | 2 | 8 |
+| sound | 6 | 4 | 10 |
+| momentum | 7 | 1 | 8 |
+| heat | 7 | 1 | 8 |
+| angular momentum | 8 | 3 | 11 |
+| equilibrium | 8 | 3 | 11 |
+| electricity | 8 | 1 | 9 |
+| geometry | 9 | 2 | 11 |
+| light | 10 | 1 | 11 |
+| flow | 10 | 0 | 10 |
+| energy | 14 | 1 | 15 |
+| oscillation | 19 | 1 | 20 |
+
+| # | Exhibit | At the exhibit | Checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The chair and the wheel | On a swivel chair, tilt a spinning bicycle wheel: the chair turns, and a little more than twice as fast when the wheel is turned over. | Angular momentum about the vertical kept, the tilted wheel's own inertia counted; turned over from upright: Ω = 2·I_w·ω / I_chair (HyperPhysics' rotating stool) | angular momentum | Drehstuhl mit Velokreisel |
+| 2 | The millstone in a circle | Wheels rolling round in a circle press on their track harder than they weigh. | The gyroscopic moment I·ω·Ω with rolling ω = Ω·R/a, the extra push I·Ω²/a whatever the track's radius (Dourmashkin's grain mill, MIT 8.01; Magnus, *Kreisel*) | angular momentum, equilibrium | Kollergang |
+| 3 | The whirring disc | A spinning disc whirs ever faster and then lies still all at once (Euler's disk). | Still within a finite time, its tilt ∝ (t₀ − t)^(1/3) (Moffatt, *Nature* 2000, through Bildsten and Wikipedia); measured runs end sooner than air alone gives | angular momentum | Magischer Ring |
+| 4 | The balancing forks | Two forks and a toothpick stand on a glass's rim, almost all of them in the air. | The common centre of mass below the point of support; the tilt at rest | equilibrium | Gabelstapler, in part (forks on a block, no toothpick) |
+| 5 | Leonardo's bridge | Loose sticks, woven without nail or string, carry a person. | The statics of the woven frame: what each bank carries, which statics fixes (Aummonier et al., *C. R. Mécanique* 2025), a school kit's span and rise; the sideways push is left open, as statics does not fix it | equilibrium, geometry | Leonardo Brücke |
+| 6 | The trapezoid window | A window turns all the way round; seen with one eye it only swings to and fro. | Central projection; the eye takes the long edge for the near one (Ames 1951) | perception | Das Trapezfenster |
+| 7 | The distorted room | Through the peephole an ordinary room, in which a child stands taller than an adult. | The slanted room gives the same picture as a rectangular one; size ∝ 1/distance (the Ames room) | perception, geometry | Verzogener Raum |
+| 8 | Your birthday in π | Is your date of birth among the first million digits of π? | 1 − e^(−N/10^k); 111111 comes later on average than 123456, by its self-overlaps (the martingale argument); the six 9s at decimal 762 | chance | Geburtstag in Pi |
+| 9 | Mozart's dice game | Sixteen throws of two dice compose a waltz. | The dice's sums (a 7 six times as often as a 2); 2·11¹⁴ different waltzes in the table Simrock printed in Bonn in the 1790s, two parts of eight columns | chance, sound | Musikalisches Würfelspiel |
+| 10 | The siren | A jet of air on a spinning disc of holes whistles; four rings of holes give a major chord. | f = holes × turns per second (the siren disc); 24:30:36:48 = 4:5:6:8; Seebeck's ring with uneven gaps (1841) | sound | Lochscheiben-Sirene |
+| 11 | The plucked string | Where the string is plucked decides its sound; plucked in the middle, every even overtone is missing. | The triangle's Fourier series, aₙ ∝ sin(nπp/L)/n² (Young) | sound, oscillation | Insaiterwissen; Obertöne machen die Musik |
+| 12 | The organ pipes | Blown harder, the tone jumps; the stopped pipe sounds an octave lower. | Open n·c/2L′, stopped (2n−1)·c/4L′, end correction 0.6133·r (Levine & Schwinger 1948); the jump by Fletcher's (1998) window for the jet | sound | Orgelpfeifen |
+| 13 | The electrostatic dance | Under a rubbed plate, beads of polystyrene hop up and down. | A sphere's charge on the plate, q = (2/3)π³ε₀Er², and its lift-off with (ζ(3) + 1/6) (Aranson et al.), hence the beat and the current | electricity, momentum | Elektrostatischer Tanz |
+| 14 | The moon walk | On the Moon one cannot walk at the usual pace; one hops. | Walking as an inverted pendulum, never past v²/(gL) = 1; people change to running at about 0.42 on Earth, rising to 0.9 at the Moon's gravity (Kram et al. 1997, through Carr & McGee 2009) | energy | Mond-Spaziergang |
+| 15 | The heat picture | A mirror and a black mug, equally warm, glow differently bright in a heat picture. | Stefan–Boltzmann with the emissivity; Wien (skin at 34 °C brightest at 9.4 µm) | heat, light | Infrarotkamera |
+
+Checked as each was built: fourteen show the same as an exhibit there (the
+siren, the organ pipes and the plucked string's two in its special
+exhibition «Klangwelten», as the glass and the hot-air organ were), the
+forks only in part (forks on a block, no toothpick and no glass). So the
+site's line holds of 100 with 65 clearly, 73 with those in part. The rows
+above give what the sources said, where the plan's first wording, written
+from memory, did not hold.
+
+In reserve: the rattleback (Chembongo), the bell in a vacuum (its
+computation still uncertain), the sugar spiral (Lichtspirale), the soap
+film's colours, conic sections by laser, the Penrose tiling, the ink
+fractals, the sundial «Mensch als Zeiger», the theremin, and the tautochrone
+(Gleiche Laufzeit), better as an addition to the race of the curves.
+
+The open points, settled with the series' start (Marcel took the
+recommended answer to each):
+
+- **One release** for the fifteen, as with the fourth and fifth series, and
+  one start date, `SIXTH_SERIES`, the deploy's day (or the day after, if that
+  is a round's Monday).
+- **No new topic:** the fifteen fit under the thirteen there are.
+- **"Inspired by" only where it holds,** checked per exhibit against the
+  museum's own description, as in the third to fifth series; the site's line
+  "most … inspired by" holds of 65 of 100 clearly.
+- **The sources are read before an exhibit is built:** the references above
+  were written from memory; each check case quotes its source, and a
+  reference that does not hold is replaced or its claim dropped.
+- **Sound** (the siren, the string, the pipes, Mozart's waltz): muted until
+  the reader turns it on, as Doppler's and Rubens' are.
+- **Mozart's table:** the 176 bars come from a public-domain edition, written
+  into the engine as data.
+- **π:** the engine computes the first million digits, where the museum
+  searches ten million, so its chances are smaller than the museum's 99 %,
+  and the page says why.
+- **The Ames family:** the window and the room are kin to the chair (the
+  perspective) but show other illusions; both stay.
+
 ## The sidebar and the topics (decided 2026-12-05)
 
 Marcel, 2026-12-05: "eine Sidebar, damit man einen weiteren Eintrag hat, in

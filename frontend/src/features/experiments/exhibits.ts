@@ -95,7 +95,22 @@ export type Exhibit =
   | "oloid"
   | "pulfrich"
   | "bell"
-  | "window";
+  | "window"
+  | "swivel"
+  | "mill"
+  | "disk"
+  | "forks"
+  | "leonardo"
+  | "trapezoid"
+  | "room"
+  | "pi"
+  | "mozart"
+  | "siren"
+  | "pluck"
+  | "pipes"
+  | "dance"
+  | "moon"
+  | "thermal";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -196,6 +211,14 @@ export const FOURTH_SERIES = "2026-12-02";
  * next round, so no week already drawn moves.
  */
 export const FIFTH_SERIES = "2026-12-04";
+
+/**
+ * The day the sixth series ships (`docs/plan.md`, "The sixth series"): fifteen
+ * exhibits for the topics the 85 left thin, one release, deployed on Friday
+ * 2026-12-11 (no round's Monday). A new exhibit joins the weekly pick's next
+ * round, so no week already drawn moves.
+ */
+export const SIXTH_SERIES = "2026-12-11";
 
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
@@ -545,6 +568,28 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "pulfrich", path: "/pulfrich", topics: ["perception"], lessons: [], since: FIFTH_SERIES },
   { exhibit: "bell", path: "/bell", topics: ["flow"], lessons: ["numerics"], since: FIFTH_SERIES },
   { exhibit: "window", path: "/window", topics: ["light", "geometry"], lessons: [], since: FIFTH_SERIES },
+  // The sixth series: from SIXTH_SERIES on.
+  { exhibit: "swivel", path: "/swivel", topics: ["angular_momentum"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "mill", path: "/mill", topics: ["angular_momentum", "equilibrium"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "disk", path: "/disk", topics: ["angular_momentum"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "forks", path: "/forks", topics: ["equilibrium"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "leonardo", path: "/leonardo", topics: ["equilibrium", "geometry"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "trapezoid", path: "/trapezoid", topics: ["perception"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "room", path: "/room", topics: ["perception", "geometry"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "pi", path: "/pi", topics: ["chance"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "mozart", path: "/mozart", topics: ["chance", "sound"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "siren", path: "/siren", topics: ["sound"], lessons: [], since: SIXTH_SERIES },
+  {
+    exhibit: "pluck",
+    path: "/pluck",
+    topics: ["sound", "oscillation"],
+    lessons: ["eigenvalues"],
+    since: SIXTH_SERIES,
+  },
+  { exhibit: "pipes", path: "/pipes", topics: ["sound"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "dance", path: "/dance", topics: ["electricity", "momentum"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "moon", path: "/moon", topics: ["energy"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "thermal", path: "/thermal", topics: ["heat", "light"], lessons: [], since: SIXTH_SERIES },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

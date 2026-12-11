@@ -89,6 +89,58 @@ const SETTLE = {
   // The window to the sky 4.5 s into its twelve-second dive, the eye 3 m deep:
   // the window on the surface some 7 m across, the mirror's rays beyond it.
   window: 4500,
+  // Mozart's dice game 2 s on (its preview starts six throws in), a throw
+  // every 0.35 s: eleven bars of the table lit, the dice the latest throw.
+  mozart: 2000,
+  // Euler's disk 6 s into its run at twenty times real time: two of its eight
+  // minutes gone, still tilted 9°, its contact a blur round the plate.
+  disk: 6000,
+  // The siren 2 s in, its four nozzles on the chord's rings, the disc turned
+  // a little (drawn forty times slower than it turns).
+  siren: 2000,
+  // The chair and the wheel 3.5 s into its ten-second round: the wheel turned
+  // over a second and a half ago, the chair turning at its fastest, its arrow out.
+  swivel: 3500,
+  // Your birthday in π 3 s into its searches through the first decimals, 240
+  // places a second: both found, the date 230781 lit at place 63, the six 9s
+  // at 762, held before the next round.
+  pi: 3000,
+  // The electrostatic dance 3 s in at a tenth of real time: its first 0.3 s,
+  // every bead in the air between the plates, some 60 of the plate's 100 nC left.
+  dance: 3000,
+  // The millstone in a circle 1.2 s into its turn at 30 a minute: the crank a
+  // little past a half turn, the scale reading 1252 kg, the arrows out.
+  mill: 1200,
+  // The trapezoid window 2.5 s into its turn at five a minute, from square-on:
+  // the tall end turned 165°, nearly straight away, while the window the eye
+  // believes swings quickly back, its tall end still in front, 35° off the eye.
+  trapezoid: 2500,
+  // The plucked string 0.4 s in, plucked a fifth from the bridge (drawn 250
+  // times slower): a sixth of a period on, its two kinks run apart inside the
+  // dashed parallelogram.
+  pluck: 400,
+  // The distorted room 0.4 s into its walk: the adult barely out of the far
+  // corner, seeming some 1.2 m beside the child's 1.60 m in the near one, the
+  // picture the exhibit is known for.
+  room: 400,
+  // Leonardo's bridge 2.5 s into its walk from bank to bank: the walker over
+  // the middle of the twelve sticks, every contact's dot amber or green.
+  leonardo: 2500,
+  // The organ pipes 2 s in, one swing of the strobe's slowed wave: the wooden
+  // pipe open at its lowest tone, the pressure's half wave at its fullest.
+  pipes: 2000,
+  // The balancing forks 3.6 s into their swing, five swings of 0.72 s on: at
+  // its widest, 6° outer end down past the rest, the centre of mass a little
+  // off the vertical through the rim.
+  forks: 3600,
+  // The moon walk 0.6 s in, on the Moon at a usual Earth pace, 1.4 m/s: past
+  // the walking limit, the walker near the top of a hop, its hip 11 cm above
+  // where it took off, the hip's path behind it.
+  moon: 600,
+  // The heat picture 2.4 s in, the hand moved on from the black mug to the
+  // steel one: the steel mug near the room's colour with the warm hand in it,
+  // the painted mugs and the glass bright.
+  thermal: 2400,
 };
 /** JPEG at this quality: a card is 60–150 kB, under WhatsApp's limit for a
  *  large picture, which a PNG of the same card is not. */

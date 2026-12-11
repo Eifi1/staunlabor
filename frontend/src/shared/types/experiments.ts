@@ -864,6 +864,20 @@ export interface ShipRequest {
   damping_per_s: number;
 }
 
+// ── the balancing forks ──────────────────────────────────────────────────────
+
+/** The engine's `ForkBalance` (`balance_forks.py`): the forks, the toothpick,
+ *  how far out from the rim the forks hold it, their angle below it, and
+ *  whether it is burnt back to the rim. No route: the page asks the port
+ *  (`simulate/forks.ts`). */
+export interface ForkBalanceRequest {
+  fork: { length_m: number; mass_kg: number; head_m: number; head_height_m: number };
+  toothpick: { length_m: number; mass_kg: number };
+  crossing_m: number;
+  angle_deg: number;
+  burnt: boolean;
+}
+
 // ── the glass-bead rainbow ───────────────────────────────────────────────────
 
 /** The engine's `Bead`, the exhibit's glass and a raindrop. No route: the
@@ -1350,6 +1364,198 @@ export interface WaterRocketRequest {
   exponent: number;
 }
 
+// ── the siren ────────────────────────────────────────────────────────────────
+
+/** The engine's `Disc` (`siren.py`) and the speed the page starts at. No route:
+ *  the page asks the port (`simulate/siren.ts`). */
+export interface SirenDiscRequest {
+  rings: { holes: number; shift: number }[];
+  hole: number;
+  nozzle: number;
+  turns_per_s: number;
+}
+
+// ── Mozart's dice game ───────────────────────────────────────────────────────
+
+/** The first waltz's seed and how long the page plays a bar (`mozart_dice.py`).
+ *  No route: the page asks the port (`simulate/mozart.ts`). */
+export interface MozartDiceRequest {
+  seed: number;
+  bar_s: number;
+}
+
+// ── Euler's disk ─────────────────────────────────────────────────────────────
+
+/** The engine's `Disc` (`euler_disk.py`): the toy's disc and its start tilt.
+ *  No route: the page asks the port (`simulate/disk.ts`). */
+export interface EulerDiskRequest {
+  radius_m: number;
+  mass_kg: number;
+  tilt_deg: number;
+}
+
+// ── the chair and the wheel ──────────────────────────────────────────────────
+
+/** The engine's `Wheel` and `Chair` (`swivel.py`): the wheel's rim and spin,
+ *  the seated person, the arms and the bearing. No route: the page asks the
+ *  port (`simulate/swivel.ts`). */
+export interface SwivelRequest {
+  wheel: { rim_kg: number; radius_m: number; turns_per_s: number };
+  chair: { seated_kg_m2: number; arm_kg: number; shoulder_m: number; reach_m: number; friction_n_m: number };
+}
+
+// ── your birthday in π ───────────────────────────────────────────────────────
+
+/** A date the page asks about (`PiDateIn`); the defaults' is the page's first. */
+export interface PiDateRequest {
+  day: number;
+  month: number;
+  year: number;
+}
+
+/** Where a string stands among the first million decimals (`PiFindOut`):
+ *  `first` the decimal place of its first digit, `null` where it is not there. */
+export interface PiFind {
+  string: string;
+  first: number | null;
+  count: number;
+  positions: number[];
+  before: string;
+  after: string;
+}
+
+/** The answer to a date (`PiDateOut`): both its strings and the page's table. */
+export interface PiDateAnswer {
+  decimals: number;
+  short: PiFind;
+  long: PiFind;
+  examples: PiFind[];
+}
+
+// ── the electrostatic dance ──────────────────────────────────────────────────
+
+/** The engine's `Box` (`electrostatic_dance.py`): the rubbed plate, the beads
+ *  and the gap. No route: the page asks the port (`simulate/dance.ts`). */
+export interface ElectrostaticDanceRequest {
+  plate_charge_c: number;
+  radius_m: number;
+  gap_m: number;
+  held: boolean;
+  air: boolean;
+  beads: number;
+  plate_area_m2: number;
+  foam_kg_m3: number;
+  restitution: number;
+}
+
+// ── the millstone in a circle ────────────────────────────────────────────────
+
+/** The engine's `Mill` (`edge_mill.py`): one wheel, its track and the shaft's
+ *  turns a minute. No route: the page asks the port (`simulate/mill.ts`). */
+export interface EdgeMillRequest {
+  radius_m: number;
+  track_m: number;
+  mass_kg: number;
+  shape: "disc" | "ring";
+  rpm: number;
+}
+
+// ── Leonardo's bridge ────────────────────────────────────────────────────────
+
+/** The engine's `Bridge` (`leonardo_bridge.py`): the crossbars, the sticks, the
+ *  wood and the walker. No route: the page asks the port (`simulate/leonardo.ts`). */
+export interface LeonardoBridgeRequest {
+  crossbars: number;
+  length_m: number;
+  thickness_m: number;
+  wood_kg_m3: number;
+  walker_kg: number;
+  walker_at: number;
+}
+
+// ── the plucked string ───────────────────────────────────────────────────────
+
+/** The engine's `PluckedString` (`plucked_string.py`) and where and how high the
+ *  page plucks it first. No route: the page asks the port (`simulate/pluck.ts`). */
+export interface PluckedStringRequest {
+  length_m: number;
+  tension_n: number;
+  density_kg_m: number;
+  at: number;
+  height_m: number;
+}
+
+// ── the trapezoid window ─────────────────────────────────────────────────────
+
+/** The engine's `Trapezoid` (`ames_window.py`): the window, the eye's distance
+ *  and its turns a minute. No route: the page asks the port (`simulate/trapezoid.ts`). */
+export interface TrapezoidRequest {
+  width_m: number;
+  tall_m: number;
+  taper: number;
+  distance_m: number;
+  rpm: number;
+}
+
+// ── the distorted room ───────────────────────────────────────────────────────
+
+/** The engine's `AmesRoom` (`ames_room.py`) and the page's two people, each an
+ *  engine `Person`. No route: the page asks the port (`simulate/room.ts`). */
+export interface AmesRoomRequest {
+  width_m: number;
+  depth_m: number;
+  height_m: number;
+  eye_m: number;
+  ratio: number;
+  adult: { along_m: number; height_m: number };
+  child: { along_m: number; height_m: number };
+}
+
+// ── the organ pipes ──────────────────────────────────────────────────────────
+
+/** The engine's `Pipe` (`organ_pipes.py`). */
+export interface OrganPipeRequest {
+  length_m: number;
+  diameter_m: number;
+  stopped: boolean;
+  cut_up: number;
+  air_c: number;
+}
+
+/** The wooden pipe the page starts with, the four tin pipes and the bellows'
+ *  pressure. No route: the page asks the port (`simulate/pipes.ts`). */
+export interface OrganPipesRequest {
+  pipe: OrganPipeRequest;
+  tin: OrganPipeRequest[];
+  pressure_pa: number;
+}
+
+// ── the moon walk ────────────────────────────────────────────────────────────
+
+/** The engine's `Walker` (`moon_walk.py`): the world's gravity, the leg, the
+ *  speed over the top of the arc and a jump's push. No route: the page asks the
+ *  port (`simulate/moon.ts`). */
+export interface MoonWalkerRequest {
+  gravity_m_s2: number;
+  leg_m: number;
+  speed_m_s: number;
+  jump_m_s: number;
+}
+
+// ── the heat picture ─────────────────────────────────────────────────────────
+
+/** The engine's `Scene` (`thermal_image.py`) and its cups by name, each by
+ *  its emissivity. No route: the page asks the port (`simulate/thermal.ts`). */
+export interface ThermalSceneRequest {
+  water_c: number;
+  room_c: number;
+  hand_c: number;
+  skin: number;
+  water: number;
+  band: { low_m: number; high_m: number };
+  cups: Record<"black" | "metal" | "white" | "glass", { emissivity: number }>;
+}
+
 // ── the pages' starting point ────────────────────────────────────────────────
 
 export interface ExperimentsDefaults {
@@ -1437,6 +1643,21 @@ export interface ExperimentsDefaults {
   oloid: OloidRequest;
   bell: WaterBellRequest;
   window: SkyWindowRequest;
+  disk: EulerDiskRequest;
+  swivel: SwivelRequest;
+  pi: PiDateRequest;
+  siren: SirenDiscRequest;
+  mozart: MozartDiceRequest;
+  dance: ElectrostaticDanceRequest;
+  mill: EdgeMillRequest;
+  leonardo: LeonardoBridgeRequest;
+  pluck: PluckedStringRequest;
+  trapezoid: TrapezoidRequest;
+  room: AmesRoomRequest;
+  pipes: OrganPipesRequest;
+  forks: ForkBalanceRequest;
+  moon: MoonWalkerRequest;
+  thermal: ThermalSceneRequest;
   meter_range_a: number;
   settle_s: number;
 }
