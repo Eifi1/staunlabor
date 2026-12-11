@@ -44,7 +44,7 @@ API = "/api/v1/experiments"
 #: The file's keys, in the file's order: the defaults, then one exhibit's answer
 #: each — sent its own part of the defaults, or nothing for the chair and the
 #: Chladni plate, whose routes take no input.
-POSTED = ("coil", "sphere", "platform", "race", "elephant", "smoke", "cannon", "wave")
+POSTED = ("coil", "sphere", "platform", "race", "elephant", "smoke", "cannon", "wave", "pi")
 
 #: Exhibits whose build comes with the defaults and whose page fetches the rest
 #: with a GET, sending nothing: the Chladni plate's modes are the same for every
@@ -129,6 +129,20 @@ UNROUTED = (
     "oloid",
     "bell",
     "window",
+    "siren",
+    "mozart",
+    "disk",
+    "swivel",
+    "dance",
+    "mill",
+    "leonardo",
+    "pluck",
+    "trapezoid",
+    "room",
+    "pipes",
+    "forks",
+    "moon",
+    "thermal",
 )
 
 

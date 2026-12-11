@@ -96,15 +96,30 @@ import * as oloid from "./oloid";
 import * as waterBell from "./bell";
 // Not `window`: the name would hide the browser's own in this module.
 import * as skyWindow from "./window";
+import * as eulerDisk from "./disk";
 import * as spring from "./spring";
 import * as string from "./string";
 import * as rubens from "./rubens";
 import * as glass from "./glass";
 import * as shepard from "./shepard";
+import * as siren from "./siren";
 import * as whisper from "./whisper";
 import * as rijke from "./rijke";
 import * as waterwheel from "./waterwheel";
 import * as wave from "./wave";
+import * as mozart from "./mozart";
+import * as swivel from "./swivel";
+import * as forks from "./forks";
+import * as dance from "./dance";
+import * as pi from "./pi";
+import * as mill from "./mill";
+import * as leonardo from "./leonardo";
+import * as pluck from "./pluck";
+import * as trapezoid from "./trapezoid";
+import * as room from "./room";
+import * as pipes from "./pipes";
+import * as thermal from "./thermal";
+import * as moon from "./moon";
 
 interface Thinned {
   length: number;
@@ -2860,6 +2875,62 @@ describe("the endless scale's port (shepard)", () => {
   });
 });
 
+describe("the siren's port (siren)", () => {
+  const c = cases.siren;
+
+  it("keeps the engine's constants: the tuning, the page's disc, its speed and its bounds", () => {
+    expectEngineConstants([siren], c.constants, ["SEEBECK_HOLES", "FEWEST_HOLES", "MOST_HOLES"]);
+    expect([...siren.CHORD]).toEqual(c.chord_holes);
+  });
+
+  it("answers every disc's puffs, lines, open shares, figures and chords at every speed as the engine does", () => {
+    for (const k of c.discs) {
+      const d = k.disc as siren.Disc;
+      expect(
+        differences(k, {
+          disc: k.disc,
+          puff: [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 5.0, 7.5].map((nu) => siren.puff(d, nu)),
+          rings: d.rings.map((r) => ({
+            holes: r.holes,
+            repeat_hz: c.turns.map((n) => siren.repeatHz(r, n)),
+            lines: siren.lines(d, r.holes, siren.TURNS_PER_S),
+            lines_fast: siren.lines(d, r.holes, 40.0, 3),
+            open: c.x.map((x) => siren.openShare(d, r.holes, x)),
+            figures: c.turns.map((n) => siren.figures(d, r.holes, n)),
+          })),
+          chord: d.rings.some((r) => r.shift === 0) ? c.turns.map((n) => siren.chord(d, n)) : null,
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("names every tone and every interval as the engine does, the E 57's 420 Hz among the tones", () => {
+    expect(
+      differences(
+        { tones: c.tones, e57_hz: c.e57_hz, notes: c.notes, cents: c.cents },
+        {
+          tones: [1, 9, 24, 48, 120].map((n) => c.turns.map((t) => siren.toneHz(n, t))),
+          e57_hz: siren.toneHz(9, 2800 / 60),
+          notes: c.hz.map((hz) => siren.note(hz)),
+          cents: c.pairs.map(([lo, hi]) => siren.cents(lo, hi)),
+        },
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses a ring it lacks, half a hole, a disc too fast, a tone of nothing and half a line, as the engine does", () => {
+    const d = c.discs[0].disc as siren.Disc;
+    expect(() => siren.lines(d, 25, 11)).toThrow(/no ring of 25 holes/);
+    expect(() => siren.toneHz(2.5, 11)).toThrow(/whole number of holes/);
+    expect(() => siren.repeatHz(d.rings[1], 41)).toThrow(/0 to 40 times a second/);
+    expect(() => siren.figures(d, 24, 0)).toThrow(/turning/);
+    expect(() => siren.note(0)).toThrow(/above nothing/);
+    expect(() => siren.lines(d, 24, 11, 1.5)).toThrow(/whole harmonics/);
+    expect(() => siren.openShare(d, 24, Number.NaN)).toThrow(/stands somewhere/);
+    expect(() => siren.cents(0, 440)).toThrow(/above nothing/);
+  });
+});
+
 describe("the hot-air organ's port (rijke)", () => {
   const c = cases.rijke;
 
@@ -3362,6 +3433,70 @@ describe("Efron's dice's port (dice)", () => {
     for (const r of c.runs) {
       expect(dice.duel(r.first as dice.Die, r.second as dice.Die, r.games, r.seed)).toEqual(r.duel);
     }
+  });
+});
+
+describe("Mozart's dice game's port (mozart)", () => {
+  const c = cases.mozart;
+  /** Notes as the writer compacts them: `onset:length:key` in a bar, `start:length:key` and the voice played. */
+  const voice = (notes: mozart.Note[]) => notes.map((n) => `${n.onset}:${n.length}:${n.key}`).join(" ");
+  const sounding = (notes: mozart.Sounding[]) =>
+    notes.map((n) => `${n.start}:${n.length}:${n.key}${n.bass ? "b" : "t"}`).join(" ");
+
+  it("keeps the engine's table, score and constants", () => {
+    // The first waltz's seed and the length of a bar come with the defaults the page fetches.
+    expectEngineConstants([mozart], c.constants, ["EXHIBIT_SEED", "BAR_S"]);
+  });
+
+  it("reads every bar of the score as the engine does, note for note", () => {
+    for (const [number, text] of Object.entries(c.bars)) {
+      const bar = mozart.BARS[Number(number)];
+      expect(`${voice(bar.treble)} | ${voice(bar.bass)}`, number).toBe(text);
+    }
+    expect(Object.keys(mozart.BARS)).toHaveLength(176);
+  });
+
+  it("counts every sum's pairs, every column's different bars and the waltzes as the engine does", () => {
+    const sums = Array.from({ length: 11 }, (_, k) => k + 2);
+    expect(sums.map((s) => mozart.ways(s))).toEqual(c.ways);
+    const chances = sums.map((s) => mozart.chance(s));
+    expect(differences(c.chances, chances)).toEqual([]);
+    c.columns.forEach((column, k) => {
+      expect(mozart.groups(k)).toEqual(column.groups);
+      expect(mozart.different(k)).toBe(column.different);
+    });
+    expect(mozart.waltzes()).toBe(c.waltzes);
+    expect(differences(c.naive, mozart.naive())).toEqual([]);
+    expect(differences(c.likeliest, mozart.likeliest())).toEqual([]);
+    expect(differences(c.same_chance, mozart.sameChance())).toEqual([]);
+    for (const h of c.hz) expect(differences(h.hz, mozart.hz(h.key))).toEqual([]);
+  });
+
+  it("throws every waltz from its seed and tallies many as the engine does, throw for throw", () => {
+    for (const r of c.runs) {
+      const thrown = mozart.throws(r.seed, r.count);
+      expect(thrown).toEqual(r.throws);
+      const sums = thrown.map((t) => t.first + t.second);
+      expect(mozart.waltz(sums)).toEqual(r.waltz);
+      if (r.chance !== null) expect(differences(r.chance, mozart.waltzChance(sums))).toEqual([]);
+    }
+    for (const t of c.tallies) expect(mozart.tally(t.seed, t.waltzes)).toEqual(t.tally);
+  });
+
+  it("plays every waltz in the engine's order, the second ending before the second part, note for note", () => {
+    for (const p of c.played) {
+      expect(sounding(mozart.notes(p.bars))).toBe(p.notes);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    expect(() => mozart.ways(1)).toThrow(/2 to 12/);
+    expect(() => mozart.barAt(16, 7)).toThrow(/columns are 0 to 15/);
+    expect(() => mozart.waltz(Array(17).fill(7))).toThrow(/at most 16/);
+    expect(() => mozart.waltzChance(Array(15).fill(7))).toThrow(/16 throws/);
+    expect(() => mozart.notes(Array(16).fill(1))).toThrow(/not in column/);
+    expect(() => mozart.parse("c4:6")).toThrow(/treble and its bass/);
+    expect(() => mozart.parse("c4:5 | c3:6")).toThrow(/sixteenths/);
   });
 });
 
@@ -4146,6 +4281,264 @@ describe("the oloid's port", () => {
   });
 });
 
+describe("the electrostatic dance's port (dance)", () => {
+  const c = cases.dance;
+  const boxes = c.boxes.map((k) => ({ ...k, box: k.box as dance.Box }));
+
+  it("keeps the engine's constants", () => {
+    expectEngineConstants([dance], c.constants);
+  });
+
+  it("lays the plate on, steps from there, and answers the figures and one bead's round trips as the engine does", () => {
+    for (const k of boxes) {
+      const laid = dance.start(k.box);
+      expect(
+        differences(
+          { radii: k.radii, figures: k.figures, start: k.start, steps: k.steps, steady: k.steady },
+          {
+            radii: dance.radiiM(k.box),
+            figures: dance.figures(k.box),
+            start: laid,
+            steps: c.steps_s.map((dt) => dance.advance(k.box, laid, dt)),
+            steady: k.fields.map((f) => dance.steady(k.box, k.box.radius_m, f)),
+          },
+        ),
+      ).toEqual([]);
+    }
+  });
+
+  it("dances frame by frame as the engine's run does, to the last frame's beads", () => {
+    for (const k of boxes) {
+      let state = dance.start(k.box);
+      const dancing = (s: dance.Dance) => s.resting.filter((lying) => !lying).length;
+      const run = {
+        plate_c: [state.plate_c],
+        hops: [state.hops],
+        carried_c: [state.carried_c],
+        dancing: [dancing(state)],
+      };
+      const frames = Math.ceil(c.run_s / c.frame_s - 1e-9);
+      for (let f = 0; f < frames; f++) {
+        state = dance.advance(k.box, state, Math.min(c.frame_s, c.run_s - f * c.frame_s));
+        run.plate_c.push(state.plate_c);
+        run.hops.push(state.hops);
+        run.carried_c.push(state.carried_c);
+        run.dancing.push(dancing(state));
+      }
+      expect(differences({ run: k.run, last: k.last }, { run, last: state })).toEqual([]);
+    }
+  });
+
+  it("refuses a box the engine refuses, a dance of another box and a step backwards", () => {
+    const b = boxes[0].box;
+    expect(() => dance.start({ ...b, radius_m: 0.01 })).toThrow(/radius/);
+    expect(() => dance.start({ ...b, gap_m: 0.004 })).toThrow(/gap/);
+    expect(() => dance.figures({ ...b, plate_charge_c: 2e-6 })).toThrow(/sparks/);
+    expect(() => dance.start({ ...b, beads: 0 })).toThrow(/beads/);
+    expect(() => dance.advance(b, dance.start(b), -1)).toThrow(/forwards/);
+    expect(() => dance.advance({ ...b, beads: 3 }, dance.start(b), 0.1)).toThrow(/number of beads/);
+  });
+});
+
+describe("Euler's disk's port (disk)", () => {
+  it("tilts, whirrs, turns and lies still at every time as the engine does, and scales the toy as it does", () => {
+    const c = cases.disk;
+    expectEngineConstants([eulerDisk, shared], c.constants);
+    expect(
+      differences(
+        c.scaled,
+        c.radii.map((r) => eulerDisk.scaled(r, 10.0)),
+      ),
+    ).toEqual([]);
+    for (const k of c.discs) {
+      const d = k.disc as eulerDisk.Disc;
+      const t0 = eulerDisk.stopS(d);
+      const start = d.tilt_deg * TO_RAD;
+      expect(
+        differences(k, {
+          disc: k.disc,
+          times: k.times,
+          states: k.times.map((t) => eulerDisk.state(d, t)),
+          tilts: [0.0, 0.5, 0.999, 1.0].map((share) => eulerDisk.tiltRad(d, t0 * share)),
+          energy: [eulerDisk.potentialJ(d, start), eulerDisk.kineticJ(d, start)],
+          drain: eulerDisk.drainRad3S(d),
+          stop: t0,
+          lift_off: eulerDisk.liftOffS(d),
+          end: eulerDisk.endS(d),
+          figures: eulerDisk.figures(d),
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("refuses a disc the engine refuses and a time before the start or past t₀", () => {
+    expect(() => eulerDisk.scaled(0.001, 10)).toThrow(/radius/);
+    expect(() => eulerDisk.scaled(0.0375, 25)).toThrow(/tilted/);
+    const toy = eulerDisk.scaled(0.0375, 10);
+    expect(() => eulerDisk.state(toy, -1)).toThrow(/naught/);
+    expect(() => eulerDisk.tiltRad(toy, eulerDisk.stopS(toy) + 1)).toThrow(/flat/);
+  });
+});
+
+describe("the balancing forks' port (forks)", () => {
+  it("places the parts, finds the centre, the rest, the swing and the figures as the engine does", () => {
+    const c = cases.forks;
+    expectEngineConstants([forks], c.constants);
+    const tilts = c.tilts_deg.map((a) => a * TO_RAD);
+    for (const k of c.builds) {
+      const b = forks.makeBalance(k.build as forks.ForkBalance);
+      const hangs = forks.restTiltRad(b) !== null;
+      expect(
+        differences(k, {
+          build: k.build,
+          mass_kg: forks.massKg(b),
+          centre_m: forks.centreM(b),
+          rest_rad: forks.restTiltRad(b),
+          joint: forks.joint(b),
+          handle_end: forks.handleEnd(b),
+          toothpick: forks.toothpickEnds(b),
+          heights_m: tilts.map((a) => forks.centreHeightM(b, a)),
+          placed: tilts.map((a) => forks.placed(forks.handleEnd(b), a)),
+          swing_rad: hangs ? c.swings.map(([a, t]) => forks.swingRad(b, a * TO_RAD, t)) : null,
+          figures: forks.figures(b),
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("refuses a fork, a toothpick, a joint, an angle and a swing the engine refuses", () => {
+    const b = forks.makeBalance(cases.forks.builds[0].build as forks.ForkBalance);
+    expect(() => forks.makeBalance({ ...b, fork: { ...b.fork, length_m: 0.6 } })).toThrow(/fork is/);
+    expect(() => forks.makeBalance({ ...b, fork: { ...b.fork, head_m: 0.3 } })).toThrow(/head/);
+    expect(() => forks.makeBalance({ ...b, toothpick: { ...b.toothpick, mass_kg: 0.02 } })).toThrow(/toothpick/);
+    expect(() => forks.makeBalance({ ...b, crossing_m: 0.07 })).toThrow(/out from the rim/);
+    expect(() => forks.makeBalance({ ...b, angle_deg: 120 })).toThrow(/below it/);
+    expect(() => forks.swingRad(b, 0.5, 0)).toThrow(/small swing/);
+    expect(() => forks.swingRad({ ...b, angle_deg: -10 }, 0.05, 0)).toThrow(/hang/);
+  });
+});
+
+describe("the chair and the wheel's port (swivel)", () => {
+  it("turns the chair, steps the frames, runs the wishes and states the figures as the engine does", () => {
+    const c = cases.swivel;
+    expectEngineConstants([swivel], c.constants);
+    expect(
+      differences(c.tilt_steps, [
+        swivel.tiltStep(0.0, Math.PI, 0.5),
+        swivel.tiltStep(Math.PI, 0.0, 0.25),
+        swivel.tiltStep(1.0, 1.01, 1 / 60),
+        swivel.tiltStep(2.0, 2.0, 0.1),
+      ]),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.friction_steps,
+        [
+          [0.001, 1.0],
+          [-0.001, 1.0],
+          [-1.0, 1.0],
+          [2.0, 0.5],
+        ].map(([share, dt]) => swivel.frictionStep(share, 0.1, dt)),
+      ),
+    ).toEqual([]);
+    for (const k of c.builds) {
+      const chair = swivel.makeChair(k.chair as swivel.Chair);
+      const w = k.wheel as swivel.Wheel;
+      const tilts = c.tilt_deg.map((a) => a * TO_RAD);
+      let s = swivel.rest(w);
+      const frames = c.frames.map(([dt, reach, wish]) => {
+        s = swivel.step({ ...chair, reach_m: reach }, w, s, wish * TO_RAD, dt);
+        return s;
+      });
+      expect(
+        differences(k, {
+          chair: k.chair,
+          wheel: k.wheel,
+          spin: [swivel.spinInertiaKgM2(w), swivel.acrossInertiaKgM2(w), swivel.spinMomentum(w)],
+          arms: swivel.armsKgM2(chair),
+          inertia: tilts.map((a) => swivel.chairInertiaKgM2(chair, w, a)),
+          from_rest: tilts.map((a) => swivel.fromRestRadS(chair, w, a)),
+          rate: tilts.map((a) => swivel.chairRateRadS(chair, w, 3.0, a)),
+          torque: [-2.0, 0.0, 1.0, Math.PI].map((r) => swivel.handsTorqueNm(w, r)),
+          push: tilts.slice(0, -1).map((a) => swivel.pushNm(w, a, a + 0.05, 1 / 60)),
+          frames,
+          figures: swivel.figures(chair, w),
+          runs: c.moves.map(([moves, seconds]) => swivel.run(chair, w, moves as [number, number][], seconds as number)),
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("refuses a wheel, a chair, a tilt and a step the engine refuses", () => {
+    expect(() => swivel.makeWheel(0.1, 0.33, 3)).toThrow(/rim/);
+    expect(() => swivel.makeWheel(2, 0.33, 11)).toThrow(/spins/);
+    const chair = swivel.makeChair({ seated_kg_m2: 2, arm_kg: 3.5, shoulder_m: 0.2, reach_m: 0.5, friction_n_m: 0.1 });
+    expect(() => swivel.makeChair({ ...chair, reach_m: 0.3 })).toThrow(/hub/);
+    expect(() => swivel.makeChair({ ...chair, friction_n_m: 3 })).toThrow(/friction/);
+    expect(() => swivel.tiltStep(0, 4, 0.1)).toThrow(/upright/);
+    const w = swivel.makeWheel(2, 0.33, 3);
+    expect(() => swivel.step(chair, w, swivel.rest(w), 0, 0)).toThrow(/step/);
+    expect(() => swivel.pushNm(w, 0, 1, 0)).toThrow(/takes time/);
+    expect(() => swivel.run(chair, w, [], 200)).toThrow(/lasts/);
+  });
+});
+
+describe("the plucked string's port (pluck)", () => {
+  const c = cases.pluck;
+
+  it("keeps the engine's constants: the string, the first pluck, the harmonics, the ring-down and the bounds", () => {
+    expectEngineConstants([pluck], c.constants, ["LENGTH_M", "TENSION_N", "DENSITY_KG_M", "HEIGHT_M"]);
+  });
+
+  it("answers every string's figures and played shares under every pluck as the engine does", () => {
+    for (const k of c.builds) {
+      const s = k.string as pluck.PluckedString;
+      const p = k.pluck as pluck.Pluck;
+      expect(
+        differences(k, {
+          string: k.string,
+          pluck: k.pluck,
+          figures: pluck.figures(s, p),
+          heard: pluck.heard(s, p),
+          heard_five: pluck.heard(s, p, 5),
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("draws every pluck's corners and places from before the pluck to past a period as the engine does", () => {
+    for (const k of c.shapes) {
+      const p = k.pluck as pluck.Pluck;
+      expect(
+        differences(k, {
+          pluck: k.pluck,
+          missing: pluck.missing(p),
+          missing_played: pluck.missing(p, pluck.PLAYED),
+          corners: c.cycles.map((cycles) => pluck.corners(p, cycles)),
+          places: c.cycles.map((cycles) => c.xi.map((xi) => pluck.placeM(p, xi, cycles))),
+        }),
+      ).toEqual([]);
+    }
+    expect(
+      differences(
+        c.ring_down,
+        Array.from({ length: pluck.PLAYED }, (_, i) => c.since_s.map((t) => pluck.ringDown(i + 1, t))),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses a pluck too steep, half a harmonic, a place off the string, no time and a time before the pluck", () => {
+    const s = c.builds[0].string as pluck.PluckedString;
+    const p = c.builds[0].pluck as pluck.Pluck;
+    expect(() => pluck.soundingM(s, { at: 0.05, height_m: 0.0051, stop: 1 })).toThrow(/steeper/);
+    expect(() => pluck.swingM(p, 0)).toThrow(/whole number/);
+    expect(() => pluck.heard(s, p, 2.5)).toThrow(/whole number/);
+    expect(() => pluck.placeM(p, 1.1, 0)).toThrow(/between the bridge/);
+    expect(() => pluck.corners(p, Number.NaN)).toThrow(/finite/);
+    expect(() => pluck.ringDown(1, -1)).toThrow(/from the pluck on/);
+  });
+});
+
 describe("the window to the sky's port (window)", () => {
   it("sees the sky, the mirror, the light let in and the rim's colours as the engine does", () => {
     const c = cases.window;
@@ -4195,5 +4588,434 @@ describe("the water bell's port (bell)", () => {
         }),
       ).toEqual([]);
     }
+  });
+});
+
+describe("your birthday in π's port (pi)", () => {
+  const c = cases.pi;
+
+  it("keeps the engine's constants: the million, the exhibit's ten million, a date's lengths, the table, the span", () => {
+    expectEngineConstants([pi], c.constants);
+  });
+
+  it("answers the chance for every length and count, every string's borders and wait, every date's strings", () => {
+    expect(
+      differences(
+        { chances: c.chances, strings: c.strings, dates: c.dates },
+        {
+          chances: c.lengths.map((k) => c.counts.map((n) => pi.foundChance(n, k))),
+          strings: c.strings.map((s) => ({
+            string: s.string,
+            borders: pi.borders(s.string),
+            wait: pi.expectedWait(s.string),
+          })),
+          dates: c.dates.map((d) => ({ date: d.date, strings: pi.dateStrings(d.date[0], d.date[1], d.date[2]) })),
+        },
+      ),
+    ).toEqual([]);
+  });
+
+  it("computes the first decimals as the engine does, the most it computes and any fewer", () => {
+    expect(pi.decimals(c.decimals.length)).toBe(c.decimals);
+    for (const count of [1, 13, 14, 15, 761, 767, 1000]) expect(pi.decimals(count)).toBe(c.decimals.slice(0, count));
+    expect(() => pi.decimals(0)).toThrow(/decimals/);
+    expect(() => pi.decimals(c.decimals.length + 1)).toThrow(/decimals/);
+    expect(() => pi.foundChance(10, 13)).toThrow(/digits/);
+  });
+});
+
+describe("the millstone in a circle's port (mill)", () => {
+  const c = cases.mill;
+
+  it("keeps the engine's constants: the shapes and their share of m·a², the bounds", () => {
+    expectEngineConstants([mill], c.constants);
+  });
+
+  it("answers every build's figures as the engine does, turned both ways, still, slow and fast", () => {
+    expect(
+      differences(
+        c.builds,
+        c.builds.map((k) => {
+          const m = mill.makeMill(k.mill as mill.Mill);
+          return {
+            mill: m,
+            figures: mill.figures(m),
+            turned: c.rpms.map((rpm) => mill.figures(mill.makeMill({ ...m, rpm }))),
+          };
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const m = c.builds[0].mill as mill.Mill;
+    expect(() => mill.makeMill({ ...m, radius_m: 0.04 })).toThrow(/radius/);
+    expect(() => mill.makeMill({ ...m, track_m: 6 })).toThrow(/from the shaft/);
+    expect(() => mill.makeMill({ ...m, mass_kg: 0 })).toThrow(/weighs/);
+    expect(() => mill.makeMill({ ...m, shape: "cone" as mill.Shape })).toThrow(/disc or a ring/);
+    expect(() => mill.makeMill({ ...m, rpm: -601 })).toThrow(/either way/);
+    expect(() => mill.makeMill({ ...m, rpm: Number.NaN })).toThrow(/either way/);
+  });
+});
+
+describe("Leonardo's bridge's port (leonardo)", () => {
+  const c = cases.leonardo;
+
+  it("keeps the engine's constants: the wood, the overhang, the bounds, wood's friction, the verdicts", () => {
+    expectEngineConstants([leonardo], c.constants);
+  });
+
+  it("answers every stick's reach, bend and most crossbars as the engine does", () => {
+    expect(
+      differences(
+        c.sticks,
+        c.sticks.map((s) => ({
+          length_m: s.length_m,
+          thickness_m: s.thickness_m,
+          reach_m: leonardo.reachM(s.length_m, s.thickness_m),
+          kink_rad: leonardo.kinkRad(s.length_m, s.thickness_m),
+          most: leonardo.mostCrossbars(s.length_m, s.thickness_m),
+        })),
+      ),
+    ).toEqual([]);
+  });
+
+  it("lays out every bridge and solves its forces as the engine does, the walker anywhere, slipping or not", () => {
+    expect(
+      differences(
+        c.bridges,
+        c.bridges.map((k) => {
+          const b = leonardo.makeBridge(k.bridge as leonardo.Bridge);
+          return {
+            bridge: b,
+            contacts: leonardo.contacts(b.crossbars),
+            geometry: leonardo.geometry(b),
+            forces: leonardo.forces(b),
+          };
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const b = c.bridges[0].bridge as leonardo.Bridge;
+    expect(() => leonardo.makeBridge({ ...b, crossbars: 1 })).toThrow(/crossbars/);
+    expect(() => leonardo.makeBridge({ ...b, crossbars: 4.5 })).toThrow(/whole number/);
+    expect(() => leonardo.makeBridge({ ...b, crossbars: 9 })).toThrow(/half circle/);
+    expect(() => leonardo.makeBridge({ ...b, length_m: 4.01 })).toThrow(/long/);
+    expect(() => leonardo.makeBridge({ ...b, thickness_m: 0.004 })).toThrow(/thick/);
+    expect(() => leonardo.makeBridge({ ...b, length_m: 0.5, thickness_m: 0.06 })).toThrow(/10 times/);
+    expect(() => leonardo.makeBridge({ ...b, wood_kg_m3: -1 })).toThrow(/wood/);
+    expect(() => leonardo.makeBridge({ ...b, walker_kg: 151 })).toThrow(/walker/);
+    expect(() => leonardo.makeBridge({ ...b, walker_at: Number.NaN })).toThrow(/banks/);
+    expect(leonardo.neededGrip([1, -0.5], [0, 0])).toBe(Infinity);
+    expect(leonardo.verdict(Infinity)).toBe("apart");
+  });
+});
+
+describe("the trapezoid window's port", () => {
+  const c = cases.trapezoid;
+
+  it("keeps the engine's constants: the pane, the panes painted, the path's points", () => {
+    expectEngineConstants([trapezoid], c.constants);
+  });
+
+  it("answers every window's figures, bars and believed path, its ends, picture and belief at every turn, as the engine does", () => {
+    expect(
+      differences(
+        c.windows,
+        c.windows.map((k) => {
+          const w = trapezoid.makeTrapezoid(k.window as trapezoid.Trapezoid);
+          return {
+            window: w,
+            figures: trapezoid.figures(w),
+            mullions: trapezoid.mullions(w),
+            path: trapezoid.believedPathDeg(w),
+            turns: c.turns_deg.map((turn) => {
+              const rad = turn * TO_RAD;
+              return {
+                ends: trapezoid.endsM(w, rad),
+                picture: trapezoid.picture(w, rad),
+                along: c.shares.map((s) => trapezoid.pictureAt(w, rad, s)),
+                believed_rad: trapezoid.believedAtRad(w, rad),
+              };
+            }),
+          };
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const w = c.windows[0].window as trapezoid.Trapezoid;
+    expect(() => trapezoid.makeTrapezoid({ ...w, width_m: 0.05 })).toThrow(/wide/);
+    expect(() => trapezoid.makeTrapezoid({ ...w, tall_m: 4 })).toThrow(/high/);
+    expect(() => trapezoid.makeTrapezoid({ ...w, taper: 1.1 })).toThrow(/tenth/);
+    expect(() => trapezoid.makeTrapezoid({ ...w, distance_m: 0.3 })).toThrow(/outside the circle/);
+    expect(() => trapezoid.makeTrapezoid({ ...w, rpm: 0 })).toThrow(/turns more/);
+    expect(() => trapezoid.makeTrapezoid({ ...w, rpm: Number.NaN })).toThrow(/turns more/);
+  });
+});
+
+describe("the distorted room's port", () => {
+  const c = cases.room;
+
+  it("keeps the engine's constants: the pane, the tiles, the windows' size and place", () => {
+    expectEngineConstants([room], c.constants);
+  });
+
+  it("answers every room's figures, corners, windows, real points with their pictures, and people along the back wall, as the engine does", () => {
+    expect(
+      differences(
+        c.rooms,
+        c.rooms.map((k) => {
+          const r = room.makeRoom(k.room as room.AmesRoom);
+          const half = r.width_m / 2;
+          const points = c.across.flatMap((s) =>
+            c.up.flatMap((u) =>
+              c.deep.map((d): room.Vec => [-half + s * r.width_m, -r.eye_m + u * r.height_m, d * r.depth_m]),
+            ),
+          );
+          return {
+            room: r,
+            figures: room.figures(r),
+            corners: room.corners(r),
+            windows: room.windows(r),
+            points: points.map((p) => {
+              const real = room.realPoint(r, p);
+              return { real, picture: p[2] > 0 ? room.picture(real) : null };
+            }),
+            people: c.across.map((s) =>
+              c.heights_m.map((h) => room.seen(r, { along_m: -half + s * r.width_m, height_m: h })),
+            ),
+          };
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const r = c.rooms[0].room as room.AmesRoom;
+    expect(() => room.makeRoom({ ...r, width_m: 1.5 })).toThrow(/wide/);
+    expect(() => room.makeRoom({ ...r, depth_m: 1 })).toThrow(/back wall/);
+    expect(() => room.makeRoom({ ...r, height_m: 6 })).toThrow(/high/);
+    expect(() => room.makeRoom({ ...r, eye_m: 0 })).toThrow(/peephole/);
+    expect(() => room.makeRoom({ ...r, ratio: 4.5 })).toThrow(/far corner/);
+    expect(() => room.makeRoom({ ...r, ratio: Number.NaN })).toThrow(/far corner/);
+    expect(() => room.seen(r, { along_m: 2.1, height_m: 1.8 })).toThrow(/outside the room/);
+    expect(() => room.seen({ ...r, ratio: 4 }, { along_m: 2, height_m: 2 })).toThrow(/ceiling/);
+    expect(() => room.seen(r, { along_m: 0, height_m: 0 })).toThrow(/height/);
+    expect(() => room.picture([0, 0, 0])).toThrow(/in front of the eye/);
+  });
+});
+
+describe("the organ pipes' port (pipes)", () => {
+  const c = cases.pipes;
+
+  it("keeps the engine's constants: the air, the end corrections, the mouth, the jet's window, the bounds", () => {
+    expectEngineConstants([pipes], c.constants, ["START_PA"]);
+  });
+
+  it("answers every pipe's resonances, windows, waves on the cut-up, figures and standing waves as the engine does", () => {
+    expect(
+      differences(
+        c.pipes,
+        c.pipes.map((k) => {
+          const p = pipes.makePipe(k.pipe as pipes.Pipe);
+          return {
+            pipe: p,
+            figures: c.pressures.map((pa) => pipes.figures(p, pa)),
+            modes: Array.from({ length: pipes.MODES }, (_, i) => ({
+              hz: pipes.modeHz(p, i + 1),
+              partial: pipes.partial(p, i + 1),
+              window_pa: pipes.windowPa(p, i + 1),
+              waves: c.pressures.map((pa) => pipes.waves(p, i + 1, pa)),
+            })),
+            x: k.x,
+            pressure: [1, 2, 3].map((n) => k.x.map((x) => pipes.pressureShare(p, n, x))),
+            motion: [1, 2, 3].map((n) => k.x.map((x) => pipes.motionShare(p, n, x))),
+          };
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("answers the air, the jet, the notes and the intervals as the engine does", () => {
+    expect(
+      differences(
+        { sound_m_s: c.sound_m_s, density_kg_m3: c.density_kg_m3, jet_m_s: c.jet_m_s, notes: c.notes, cents: c.cents },
+        {
+          sound_m_s: c.air_c.map((t) => pipes.soundMS(t)),
+          density_kg_m3: c.air_c.map((t) => pipes.densityKgM3(t)),
+          jet_m_s: c.pressures.map((pa) => pipes.jetMS(pa, 20.0)),
+          notes: c.hz.map((hz) => pipes.note(hz)),
+          cents: c.pairs.map(([lo, hi]) => pipes.cents(lo, hi)),
+        },
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const p = c.pipes[0].pipe as pipes.Pipe;
+    expect(() => pipes.makePipe({ ...p, length_m: 0.05 })).toThrow(/long/);
+    expect(() => pipes.makePipe({ ...p, diameter_m: 0.09 })).toThrow(/across/);
+    expect(() => pipes.makePipe({ ...p, length_m: 0.2 })).toThrow(/four times/);
+    expect(() => pipes.makePipe({ ...p, cut_up: 0.5 })).toThrow(/cut-up/);
+    expect(() => pipes.makePipe({ ...p, air_c: 50 })).toThrow(/air is/);
+    expect(() => pipes.makePipe({ ...p, length_m: Number.NaN })).toThrow(/long/);
+    expect(() => pipes.jetMS(0, 20)).toThrow(/more than nothing/);
+    expect(() => pipes.speaking(p, 3001)).toThrow(/more than nothing/);
+    expect(() => pipes.modeHz(p, 0)).toThrow(/counted 1 to 8/);
+    expect(() => pipes.partial(p, 1.5)).toThrow(/counted 1 to 8/);
+    expect(() => pipes.pressureShare(p, 1, -0.2)).toThrow(/place in the sound/);
+    expect(() => pipes.soundMS(-300)).toThrow(/absolute zero/);
+    expect(() => pipes.densityKgM3(-273.15)).toThrow(/absolute zero/);
+    expect(() => pipes.note(0)).toThrow(/above nothing/);
+    expect(() => pipes.cents(0, 440)).toThrow(/above nothing/);
+  });
+});
+
+describe("the moon walk's port (moon)", () => {
+  const c = cases.moon;
+
+  it("keeps the engine's constants: the worlds, the fit and the limit, the step, the run", () => {
+    // The suited astronauts' change and the usual pace are the prose's, not the drawing's.
+    expectEngineConstants([moon, shared], c.constants, ["SUITED_FROUDE", "USUAL_PACE_M_S"]);
+  });
+
+  it("answers every walker's figures, stride and arc, the change and the limit over gravity, and every flight, as the engine does", () => {
+    expect(
+      differences(
+        { walkers: c.walkers, change: c.change, flights: c.flights },
+        {
+          walkers: c.walkers.map((k) => {
+            const w = moon.makeWalker(k.walker as moon.Walker);
+            return {
+              walker: w,
+              figures: moon.figures(w),
+              stride: moon.stride(w),
+              arc: c.angles_deg.map((a) => ({
+                hip: moon.hipSpeedMS(w, a * TO_RAD),
+                // `g·cos θ − v(θ)²/L`, the engine's leg push, from the port's hip speed.
+                push: w.gravity_m_s2 * Math.cos(a * TO_RAD) - moon.hipSpeedMS(w, a * TO_RAD) ** 2 / w.leg_m,
+                energies: moon.energiesJKg(w, a * TO_RAD),
+              })),
+            };
+          }),
+          change: c.gravities.map((g) =>
+            c.legs.map((leg) => [moon.changeFroude(g), moon.changeSpeedMS(g, leg), moon.limitSpeedMS(g, leg)]),
+          ),
+          flights: c.pushes.map((p) => c.gravities.map((g) => moon.flight(p, g))),
+        },
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const w = c.walkers[0].walker as moon.Walker;
+    expect(() => moon.makeWalker({ ...w, gravity_m_s2: 0.9 })).toThrow(/gravity/);
+    expect(() => moon.makeWalker({ ...w, gravity_m_s2: 26 })).toThrow(/gravity/);
+    expect(() => moon.makeWalker({ ...w, leg_m: 0.2 })).toThrow(/leg/);
+    expect(() => moon.makeWalker({ ...w, speed_m_s: 0 })).toThrow(/goes/);
+    expect(() => moon.makeWalker({ ...w, speed_m_s: Number.NaN })).toThrow(/goes/);
+    expect(() => moon.makeWalker({ ...w, jump_m_s: 3.5 })).toThrow(/jump/);
+  });
+});
+
+describe("the heat picture's port (thermal)", () => {
+  const c = cases.thermal;
+  /** The engine's cups: the page has them from the defaults it fetches. */
+  const cups = c.cups as Record<thermal.CupName, { emissivity: number }>;
+
+  /** The engine's `figures` of a scene, made of what the page calls for one
+   *  cup, the hand and the water's surface at a time. */
+  function figuresOf(s: thermal.Scene) {
+    const hand = thermal.kelvin(s.hand_c);
+    return {
+      cups: thermal.CUP_NAMES.map((name) => {
+        const e = cups[name].emissivity;
+        return {
+          emissivity: e,
+          true_c: s.water_c,
+          apparent_c: thermal.apparentC(s, e, s.water_c),
+          mirror_c: thermal.apparentC(s, e, s.water_c, "hand"),
+        };
+      }),
+      surface_seen_c: thermal.apparentC(s, s.water, s.water_c),
+      hand_seen_c: thermal.apparentC(s, s.skin, s.hand_c),
+      water_peak_m: thermal.peakM(thermal.kelvin(s.water_c)),
+      hand_peak_m: thermal.peakM(hand),
+      room_peak_m: thermal.peakM(thermal.kelvin(s.room_c)),
+      hand_share: thermal.bandShare(hand, s.band),
+      hand_exitance_w_m2: thermal.exitanceWM2(hand, s.skin),
+    };
+  }
+
+  it("keeps the engine's constants and the order of its cups", () => {
+    // The emissivities come with the defaults the page fetches, the cups' and
+    // the skin's and the water's in the scene.
+    expectEngineConstants([thermal], c.constants, ["PAINT", "STEEL_POLISHED", "GLASS", "WATER", "SKIN"]);
+    expect(Object.keys(c.cups)).toEqual(thermal.CUP_NAMES);
+    expect(Object.values(c.cups).map((cup) => cup.emissivity)).toEqual([
+      c.constants.PAINT,
+      c.constants.STEEL_POLISHED,
+      c.constants.PAINT,
+      c.constants.GLASS,
+    ]);
+  });
+
+  it("answers Planck's curve, the share below each wavelength, the peak and the light sent out as the engine does", () => {
+    const band: thermal.Band = { low_m: 8e-6, high_m: 14e-6 };
+    expect(
+      differences(
+        { spectral: c.spectral, below: c.below, peak_m: c.peak_m, exitance: c.exitance, apparent_k: c.apparent_k },
+        {
+          spectral: c.temperatures_k.map((tK) => c.wavelengths_m.map((w) => thermal.spectralRadiance(w, tK))),
+          below: c.temperatures_k.map((tK) =>
+            c.wavelengths_m.map((w) => (w * tK <= 0.06 ? thermal.belowShare(w, tK) : null)),
+          ),
+          peak_m: c.temperatures_k.map((tK) => thermal.peakM(tK)),
+          exitance: c.temperatures_k.map((tK) => [1.0, 0.98].map((e) => thermal.exitanceWM2(tK, e))),
+          apparent_k: [100.0, 150.0, 307.15, 999.0, 1000.0].map((tK) =>
+            thermal.apparentK(thermal.bandRadiance(tK, band), band),
+          ),
+        },
+      ),
+    ).toEqual([]);
+  });
+
+  it("sees every surface of every scene, mirroring the room and the hand, as the engine does", () => {
+    for (const k of c.scenes) {
+      const s = k.scene as thermal.Scene;
+      const temps = [s.water_c, s.room_c, s.hand_c];
+      expect(
+        differences(k, {
+          scene: k.scene,
+          figures: figuresOf(s),
+          room_radiance: thermal.roomRadiance(s),
+          hand_radiance: thermal.handRadiance(s),
+          band_share: temps.map((t) => thermal.bandShare(thermal.kelvin(t), s.band)),
+          band_radiance: temps.map((t) => thermal.bandRadiance(thermal.kelvin(t), s.band)),
+          surfaces: c.emissivities.map((e) =>
+            Object.fromEntries(
+              (["room", "hand"] as const).map((m) => [
+                m,
+                { seen: thermal.seenRadiance(s, e, s.water_c, m), apparent_c: thermal.apparentC(s, e, s.water_c, m) },
+              ]),
+            ),
+          ),
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const s = c.scenes[0].scene as thermal.Scene;
+    expect(() => thermal.spectralRadiance(0, 300)).toThrow(/above naught/);
+    expect(() => thermal.belowShare(1e-3, 300)).toThrow(/long waves/);
+    expect(() => thermal.peakM(0)).toThrow(/above naught/);
+    expect(() => thermal.exitanceWM2(300, 1.2)).toThrow(/emissivity/);
+    expect(() => thermal.apparentK(1e9, s.band)).toThrow(/1000 K/);
+    expect(() => thermal.seenRadiance(s, -0.1, 60)).toThrow(/emissivity/);
   });
 });

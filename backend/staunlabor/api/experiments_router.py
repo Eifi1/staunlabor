@@ -92,6 +92,11 @@ from staunlabor.domain.experiments import (
     sphere_figures,
     wave_figures,
 )
+from staunlabor.domain.experiments.ames_room import ADULT as ROOM_ADULT
+from staunlabor.domain.experiments.ames_room import CHILD as ROOM_CHILD
+from staunlabor.domain.experiments.ames_room import AmesRoom
+from staunlabor.domain.experiments.ames_window import Trapezoid
+from staunlabor.domain.experiments.balance_forks import ForkBalance
 from staunlabor.domain.experiments.beam import Magnet as BeamMagnet
 from staunlabor.domain.experiments.beam import Tube as BeamTube
 from staunlabor.domain.experiments.bell import Bell as WaterBell
@@ -113,6 +118,9 @@ from staunlabor.domain.experiments.decay import EXHIBIT_SIDES as DECAY_SIDES
 from staunlabor.domain.experiments.dice import EXHIBIT_DIE as DICE_DIE
 from staunlabor.domain.experiments.dice import EXHIBIT_SEED as DICE_SEED
 from staunlabor.domain.experiments.doppler import Pass as DopplerPass
+from staunlabor.domain.experiments.edge_mill import Mill as EdgeMill
+from staunlabor.domain.experiments.electrostatic_dance import Box as DanceBox
+from staunlabor.domain.experiments.euler_disk import Disc as EulerDisc
 from staunlabor.domain.experiments.glass import Glass as SingingGlass
 from staunlabor.domain.experiments.inductor import START_TURNS_PER_S as INDUCTOR_START_TURNS_PER_S
 from staunlabor.domain.experiments.inductor import Axle as InductorAxle
@@ -125,13 +133,26 @@ from staunlabor.domain.experiments.kelvin import Dropper as KelvinDropper
 from staunlabor.domain.experiments.lasso import Lasso
 from staunlabor.domain.experiments.leidenfrost import PLATE_C as LEIDENFROST_PLATE_C
 from staunlabor.domain.experiments.leidenfrost import Hotplate as LeidenfrostHotplate
+from staunlabor.domain.experiments.leonardo_bridge import Bridge as LeonardoBridge
 from staunlabor.domain.experiments.mirage import Coin as MirageCoin
 from staunlabor.domain.experiments.mirage import Mirage
 from staunlabor.domain.experiments.moire import Moire
+from staunlabor.domain.experiments.moon_walk import Walker as MoonWalker
+from staunlabor.domain.experiments.mozart_dice import BAR_S as MOZART_BAR_S
+from staunlabor.domain.experiments.mozart_dice import EXHIBIT_SEED as MOZART_SEED
 from staunlabor.domain.experiments.needle import EXHIBIT_RATIO as NEEDLE_RATIO
 from staunlabor.domain.experiments.needle import EXHIBIT_SEED as NEEDLE_SEED
 from staunlabor.domain.experiments.newton_cannon import Cannon as OrbitCannon
 from staunlabor.domain.experiments.oloid import Body as OloidBody
+from staunlabor.domain.experiments.organ_pipes import START_PA as PIPES_START_PA
+from staunlabor.domain.experiments.organ_pipes import TIN as PIPES_TIN
+from staunlabor.domain.experiments.organ_pipes import Pipe as OrganPipe
+from staunlabor.domain.experiments.pi_digits import EXHIBIT_DAY as PI_DAY
+from staunlabor.domain.experiments.pi_digits import EXHIBIT_MONTH as PI_MONTH
+from staunlabor.domain.experiments.pi_digits import EXHIBIT_YEAR as PI_YEAR
+from staunlabor.domain.experiments.pi_digits import date_search as pi_date_search
+from staunlabor.domain.experiments.plucked_string import Pluck as FirstPluck
+from staunlabor.domain.experiments.plucked_string import PluckedString
 from staunlabor.domain.experiments.polarizer import POLAROID
 from staunlabor.domain.experiments.pulfrich import Pulfrich
 from staunlabor.domain.experiments.reaction import Reaction
@@ -147,6 +168,8 @@ from staunlabor.domain.experiments.shepard import Envelope as ShepardEnvelope
 from staunlabor.domain.experiments.ship import DAMPING_PER_S as SHIP_DAMPING
 from staunlabor.domain.experiments.ship import Hull as ShipHull
 from staunlabor.domain.experiments.ship import Weight as ShipWeight
+from staunlabor.domain.experiments.siren import TURNS_PER_S as SIREN_TURNS_PER_S
+from staunlabor.domain.experiments.siren import Disc as SirenDisc
 from staunlabor.domain.experiments.slinky import Slinky
 from staunlabor.domain.experiments.slot import Rod as SlotRod
 from staunlabor.domain.experiments.snake import EXHIBIT_DICE as SNAKE_DICE
@@ -156,11 +179,16 @@ from staunlabor.domain.experiments.snake import EXHIBIT_STARTS as SNAKE_STARTS
 from staunlabor.domain.experiments.spring import WilberforceSpring
 from staunlabor.domain.experiments.stirling import StirlingEngine
 from staunlabor.domain.experiments.strobe import Strobe
+from staunlabor.domain.experiments.swivel import Chair as SwivelChair
+from staunlabor.domain.experiments.swivel import Wheel as SwivelWheel
+from staunlabor.domain.experiments.thermal_image import CUPS as THERMAL_CUPS
+from staunlabor.domain.experiments.thermal_image import Scene as ThermalScene
 from staunlabor.domain.experiments.unstir import Couette
 from staunlabor.domain.experiments.wheels import Wheel as SquareWheel
 from staunlabor.domain.experiments.whisper import Dishes as WhisperDishes
 from staunlabor.domain.experiments.window import Pool as SkyWindowPool
 from staunlabor.domain.schemas.experiments import (
+    AmesRoomIn,
     BallStackIn,
     BeamIn,
     BeatsIn,
@@ -193,11 +221,15 @@ from staunlabor.domain.schemas.experiments import (
     DopplerPassIn,
     DoublePendulumIn,
     DrainingVesselIn,
+    EdgeMillIn,
     EfronDiceIn,
+    ElectrostaticDanceIn,
     ElephantFiguresOut,
     ElephantIn,
+    EulerDiskIn,
     ExperimentsDefaultsOut,
     FilmIn,
+    ForkBalanceIn,
     FoucaultPendulumIn,
     FunnelIn,
     GaltonIn,
@@ -210,19 +242,26 @@ from staunlabor.domain.schemas.experiments import (
     KelvinDropperIn,
     LassoIn,
     LeidenfrostIn,
+    LeonardoBridgeIn,
     LevitationIn,
     MaxwellWheelIn,
     MetronomesIn,
     MirageIn,
     MoireIn,
+    MoonWalkerIn,
+    MozartDiceIn,
     OloidIn,
     OrbitCannonIn,
+    OrganPipesIn,
     OverhangIn,
     PegPendulumIn,
+    PiDateIn,
+    PiDateOut,
     PlatesIn,
     PlatformExhibitIn,
     PlatformFiguresOut,
     PlatformIn,
+    PluckedStringIn,
     PolarizerSheetIn,
     PulfrichIn,
     RaceAnalysisOut,
@@ -236,6 +275,7 @@ from staunlabor.domain.schemas.experiments import (
     ShepardEnvelopeIn,
     ShipIn,
     SingingGlassIn,
+    SirenDiscIn,
     SkyTubeIn,
     SkyWindowIn,
     SlinkyIn,
@@ -250,6 +290,9 @@ from staunlabor.domain.schemas.experiments import (
     StoneArchIn,
     StringCordIn,
     StrobeIn,
+    SwivelIn,
+    ThermalSceneIn,
+    TrapezoidIn,
     VesselIn,
     WaterBellIn,
     WaterJetIn,
@@ -367,6 +410,29 @@ async def defaults() -> ExperimentsDefaultsOut:
         oloid=OloidIn.model_validate(OloidBody()),
         bell=WaterBellIn.model_validate(WaterBell()),
         window=SkyWindowIn.model_validate(SkyWindowPool()),
+        siren=SirenDiscIn.model_validate({**asdict(SirenDisc()), "turns_per_s": SIREN_TURNS_PER_S}),
+        mozart=MozartDiceIn(seed=MOZART_SEED, bar_s=MOZART_BAR_S),
+        disk=EulerDiskIn.model_validate(EulerDisc()),
+        swivel=SwivelIn.model_validate({"wheel": asdict(SwivelWheel()), "chair": asdict(SwivelChair())}),
+        pi=PiDateIn(day=PI_DAY, month=PI_MONTH, year=PI_YEAR),
+        dance=ElectrostaticDanceIn.model_validate(DanceBox()),
+        mill=EdgeMillIn.model_validate(EdgeMill()),
+        leonardo=LeonardoBridgeIn.model_validate(LeonardoBridge()),
+        pluck=PluckedStringIn.model_validate(
+            {**asdict(PluckedString()), "at": FirstPluck().at, "height_m": FirstPluck().height_m}
+        ),
+        trapezoid=TrapezoidIn.model_validate(Trapezoid()),
+        room=AmesRoomIn.model_validate(
+            {**asdict(AmesRoom()), "adult": asdict(ROOM_ADULT), "child": asdict(ROOM_CHILD)}
+        ),
+        pipes=OrganPipesIn.model_validate(
+            {"pipe": asdict(OrganPipe()), "tin": [asdict(p) for p in PIPES_TIN], "pressure_pa": PIPES_START_PA}
+        ),
+        forks=ForkBalanceIn.model_validate(asdict(ForkBalance())),
+        moon=MoonWalkerIn.model_validate(MoonWalker()),
+        thermal=ThermalSceneIn.model_validate(
+            {**asdict(ThermalScene()), "cups": {name: asdict(cup) for name, cup in THERMAL_CUPS}}
+        ),
         meter_range_a=METER_RANGE_A,
         settle_s=PAGE_SETTLE_S,
     )
@@ -438,3 +504,13 @@ def cannon(payload: BallStackIn) -> CannonFiguresOut:
 @router.post("/wave", response_model=WaveFiguresOut, dependencies=[Depends(limit_run)])
 def wave(payload: WaveIn) -> WaveFiguresOut:
     return WaveFiguresOut.model_validate(wave_figures(PendulumWave(**payload.model_dump())))
+
+
+@router.post("/pi", response_model=PiDateOut, dependencies=[Depends(limit_run)])
+def pi(payload: PiDateIn) -> PiDateOut:
+    """A date among the first million decimals of π, and the page's table
+    beside it. The decimals are computed by the process's first question
+    (some five seconds), once: a question meanwhile waits for them
+    (``pi_digits.million``), and an answer asked before is kept by the answer
+    cache. After that a search is a millisecond."""
+    return PiDateOut.model_validate(pi_date_search(payload.day, payload.month, payload.year))

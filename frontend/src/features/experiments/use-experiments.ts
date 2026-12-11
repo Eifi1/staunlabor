@@ -4,6 +4,7 @@ import { useSettledQuery } from "@eifi1/ui-kit/offline";
 import type {
   CoilExhibitRequest,
   ElephantRequest,
+  PiDateRequest,
   PlatformExhibitRequest,
   RaceRequest,
   SmokeExhibitRequest,
@@ -94,4 +95,10 @@ export function useCannonFigures(build: BallStackRequest | null) {
  *  have held still. */
 export function useWaveFigures(build: WaveRequest | null) {
   return useExhibitQuery("wave", experimentsApi.wave, build);
+}
+
+/** Where a date stands among the first million decimals of π, once its field
+ *  has held still: the server keeps the digits, the browser never loads them. */
+export function usePiDate(date: PiDateRequest | null) {
+  return useExhibitQuery("pi", experimentsApi.pi, date);
 }
