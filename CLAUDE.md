@@ -105,8 +105,9 @@ backend/alembic/        the migrations (0001: the accounts' tables, 0002: the fe
 frontend/src/
   app/                  routes (every page but the overview lazy), router link
   features/experiments/ the pages, the views, the overview, the page of every
-                        exhibit, the weekly pick, simulate/ (the time loops,
-                        ported from the engine)
+                        exhibit (a long one as <id>-page: the play, -sections:
+                        the text, -views: the drawings), the weekly pick,
+                        simulate/ (the time loops, ported from the engine)
   features/course/      the basics: the course's lessons 0–6 and its cheat sheet
   features/site/        the footer, the about page, the imprint, the privacy policy
   shared/               api, i18n, state, charts, ui, lib (storage-keys.ts)
