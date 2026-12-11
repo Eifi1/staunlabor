@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.25](https://github.com/Eifi1/staunlabor/compare/v0.1.24...v0.1.25) (2026-12-11)
+
+### Added
+
+* **exhibits:** the sixth series, fifteen exhibits for the thin topics ([#21](https://github.com/Eifi1/staunlabor/issues/21)) ([0576d8f](https://github.com/Eifi1/staunlabor/commit/0576d8f1f49e42bebf225a6a0e490e8e1b220515))
+
 ## [0.1.24](https://github.com/Eifi1/staunlabor/compare/v0.1.23...v0.1.24) (2026-12-09)
 
 ### Added
