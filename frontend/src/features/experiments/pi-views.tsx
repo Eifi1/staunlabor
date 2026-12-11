@@ -37,8 +37,6 @@ export interface DigitRow {
  */
 export function DigitsView({ rows }: { rows: DigitRow[] }) {
   const { t } = useTranslation();
-  const locale = useLocale();
-  const hue = useChartHue();
   const height = VIEW.top + rows.length * VIEW.row;
   return (
     <svg
@@ -47,116 +45,124 @@ export function DigitsView({ rows }: { rows: DigitRow[] }) {
       aria-label={t("experiments.pi.view")}
       className={`select-none ${VIEW_FRAME}`}
     >
-      {rows.map((row, r) => {
-        const y = VIEW.top + r * VIEW.row;
-        const k = row.string.length;
-        const start = Math.floor((VIEW.slots - k) / 2);
-        const side = Math.min(start, VIEW.slots - start - k);
-        const before = row.first ? row.before.slice(-side) : "";
-        const after = row.first ? row.after.slice(0, side) : "";
-        const x = (slot: number) => VIEW.margin + (slot + 0.5) * SLOT;
-        const fade = (distance: number) => 1 - (0.75 * distance) / side;
-        const colour = hue(row.hue);
-        const where =
-          row.first === undefined
-            ? t("experiments.pi.view_searching")
-            : row.first === null
-              ? t("experiments.pi.view_absent")
-              : t("experiments.pi.view_place", { place: formatNumber(row.first, 0, locale) });
-        // "3." ahead of the first decimal, where the strip reaches back to it.
-        const lead = row.first !== null && row.first !== undefined && row.first - 1 < side ? "3." : "";
-        return (
-          <g key={r}>
-            <text x={VIEW.margin} y={y + 15} fontSize={11} className="fill-current">
-              {row.label}
-            </text>
-            <text x={VIEW.width - VIEW.margin} y={y + 15} fontSize={11} textAnchor="end" fill={colour}>
-              {where}
-            </text>
-            <rect
-              x={VIEW.margin + start * SLOT - 1.5}
-              y={y + 23}
-              width={k * SLOT + 3}
-              height={24}
-              rx={4}
-              fill={row.lit ? colour : "none"}
-              fillOpacity={row.lit ? 0.22 : 0}
-              stroke={row.first === null ? "currentColor" : colour}
-              strokeWidth={row.lit ? 2 : 1.25}
-              strokeDasharray={row.first === null ? "3 3" : undefined}
-              vectorEffect="non-scaling-stroke"
-            />
-            {row.first !== null &&
-              [...row.string].map((digit, i) => (
-                <text
-                  key={`m${i}`}
-                  x={x(start + i)}
-                  y={y + 40}
-                  fontSize={14}
-                  textAnchor="middle"
-                  fontFamily="ui-monospace, monospace"
-                  fontWeight={row.lit ? 700 : 400}
-                  className="fill-current"
-                >
-                  {row.first === undefined ? "·" : digit}
-                </text>
-              ))}
-            {row.first === null && (
-              <text
-                x={x(start + (k - 1) / 2)}
-                y={y + 40}
-                fontSize={13}
-                textAnchor="middle"
-                fontFamily="ui-monospace, monospace"
-                className="fill-current"
-                opacity={0.6}
-              >
-                {row.string}
-              </text>
-            )}
-            {[...before].map((digit, i) => (
-              <text
-                key={`b${i}`}
-                x={x(start - before.length + i)}
-                y={y + 40}
-                fontSize={13}
-                textAnchor="middle"
-                fontFamily="ui-monospace, monospace"
-                className="fill-current"
-                opacity={fade(before.length - i)}
-              >
-                {digit}
-              </text>
-            ))}
-            {lead && (
-              <text
-                x={VIEW.margin + (start - before.length) * SLOT - 1}
-                y={y + 40}
-                fontSize={13}
-                textAnchor="end"
-                fontFamily="ui-monospace, monospace"
-                className="fill-current"
-              >
-                {lead}
-              </text>
-            )}
-            {[...after].map((digit, i) => (
-              <text
-                key={`a${i}`}
-                x={x(start + k + i)}
-                y={y + 40}
-                fontSize={13}
-                textAnchor="middle"
-                fontFamily="ui-monospace, monospace"
-                className="fill-current"
-                opacity={fade(i + 1)}
-              >
-                {digit}
-              </text>
-            ))}
-          </g>
-        );
-      })}
+      {rows.map((row, r) => (
+        <DigitStrip key={r} row={row} y={VIEW.top + r * VIEW.row} />
+      ))}
     </svg>
+  );
+}
+
+/** One searched string's strip at height `y`: its label, where it stands, its digits
+ *  boxed, and the digits of π either side of it fading out. */
+function DigitStrip({ row, y }: { row: DigitRow; y: number }) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const hue = useChartHue();
+  const k = row.string.length;
+  const start = Math.floor((VIEW.slots - k) / 2);
+  const side = Math.min(start, VIEW.slots - start - k);
+  const before = row.first ? row.before.slice(-side) : "";
+  const after = row.first ? row.after.slice(0, side) : "";
+  const x = (slot: number) => VIEW.margin + (slot + 0.5) * SLOT;
+  const fade = (distance: number) => 1 - (0.75 * distance) / side;
+  const colour = hue(row.hue);
+  const where =
+    row.first === undefined
+      ? t("experiments.pi.view_searching")
+      : row.first === null
+        ? t("experiments.pi.view_absent")
+        : t("experiments.pi.view_place", { place: formatNumber(row.first, 0, locale) });
+  // "3." ahead of the first decimal, where the strip reaches back to it.
+  const lead = row.first !== null && row.first !== undefined && row.first - 1 < side ? "3." : "";
+  return (
+    <g>
+      <text x={VIEW.margin} y={y + 15} fontSize={11} className="fill-current">
+        {row.label}
+      </text>
+      <text x={VIEW.width - VIEW.margin} y={y + 15} fontSize={11} textAnchor="end" fill={colour}>
+        {where}
+      </text>
+      <rect
+        x={VIEW.margin + start * SLOT - 1.5}
+        y={y + 23}
+        width={k * SLOT + 3}
+        height={24}
+        rx={4}
+        fill={row.lit ? colour : "none"}
+        fillOpacity={row.lit ? 0.22 : 0}
+        stroke={row.first === null ? "currentColor" : colour}
+        strokeWidth={row.lit ? 2 : 1.25}
+        strokeDasharray={row.first === null ? "3 3" : undefined}
+        vectorEffect="non-scaling-stroke"
+      />
+      {row.first !== null &&
+        [...row.string].map((digit, i) => (
+          <text
+            key={`m${i}`}
+            x={x(start + i)}
+            y={y + 40}
+            fontSize={14}
+            textAnchor="middle"
+            fontFamily="ui-monospace, monospace"
+            fontWeight={row.lit ? 700 : 400}
+            className="fill-current"
+          >
+            {row.first === undefined ? "·" : digit}
+          </text>
+        ))}
+      {row.first === null && (
+        <text
+          x={x(start + (k - 1) / 2)}
+          y={y + 40}
+          fontSize={13}
+          textAnchor="middle"
+          fontFamily="ui-monospace, monospace"
+          className="fill-current"
+          opacity={0.6}
+        >
+          {row.string}
+        </text>
+      )}
+      {[...before].map((digit, i) => (
+        <text
+          key={`b${i}`}
+          x={x(start - before.length + i)}
+          y={y + 40}
+          fontSize={13}
+          textAnchor="middle"
+          fontFamily="ui-monospace, monospace"
+          className="fill-current"
+          opacity={fade(before.length - i)}
+        >
+          {digit}
+        </text>
+      ))}
+      {lead && (
+        <text
+          x={VIEW.margin + (start - before.length) * SLOT - 1}
+          y={y + 40}
+          fontSize={13}
+          textAnchor="end"
+          fontFamily="ui-monospace, monospace"
+          className="fill-current"
+        >
+          {lead}
+        </text>
+      )}
+      {[...after].map((digit, i) => (
+        <text
+          key={`a${i}`}
+          x={x(start + k + i)}
+          y={y + 40}
+          fontSize={13}
+          textAnchor="middle"
+          fontFamily="ui-monospace, monospace"
+          className="fill-current"
+          opacity={fade(i + 1)}
+        >
+          {digit}
+        </text>
+      ))}
+    </g>
   );
 }
