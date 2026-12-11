@@ -15,7 +15,17 @@ import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { coilFieldT, figures, magnetFieldT, periodS, poles, trace, type Magnet, type Tube } from "./simulate/beam";
+import {
+  coilFieldT,
+  figures,
+  magnetFieldT,
+  periodS,
+  poles,
+  trace,
+  type BeamFigures,
+  type Magnet,
+  type Tube,
+} from "./simulate/beam";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 
@@ -149,26 +159,6 @@ function BeamPlay({ build, preview = false, paused = false }: { build: BeamReque
   if (preview) return view_;
 
   const under = magnet ? -magnetFieldT(poles(tube, magnet), magnet.x_m, magnet.y_m, 0)[2] : 0;
-  const pole = t(north ? "experiments.beam.play.north_in" : "experiments.beam.play.south_in");
-  let status: string;
-  if (magnet) {
-    status = t("experiments.beam.play.status_magnet", {
-      pole,
-      gap: formatNumber(cm(gap), 1, locale),
-      mt: formatNumber(Math.abs(under) * 1000, 2, locale),
-    });
-  } else if (current <= 0) {
-    status = t("experiments.beam.play.status_straight");
-  } else if (tilt > 0) {
-    status = t("experiments.beam.play.status_helix", {
-      d: formatNumber(cm(2 * (shown.helix_radius_m ?? 0)), 1, locale),
-      p: formatNumber(cm(shown.pitch_m ?? 0), 2, locale),
-    });
-  } else {
-    status = t(shown.closes ? "experiments.beam.play.status_circle" : "experiments.beam.play.status_open", {
-      d: formatNumber(cm(2 * (shown.radius_m ?? 0)), 1, locale),
-    });
-  }
   return (
     <WidgetCard
       title={t("experiments.beam.play.title")}
@@ -268,64 +258,8 @@ function BeamPlay({ build, preview = false, paused = false }: { build: BeamReque
               />
             </>
           )}
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
-          <Figures
-            tiles={[
-              {
-                key: "speed",
-                label: t("experiments.beam.play.speed"),
-                value: shown.speed_m_s / 1000,
-                digits: 0,
-                unit: "km/s",
-              },
-              {
-                key: "field",
-                label: t("experiments.beam.play.field"),
-                value: shown.field_t * 1000,
-                digits: 3,
-                unit: "mT",
-              },
-              {
-                key: "radius",
-                label: t("experiments.beam.play.radius"),
-                value: shown.radius_m === null ? null : cm(shown.radius_m),
-                digits: 2,
-                unit: "cm",
-              },
-              ...(tilt > 0 && shown.pitch_m !== null
-                ? [
-                    {
-                      key: "pitch",
-                      label: t("experiments.beam.play.pitch"),
-                      value: cm(shown.pitch_m),
-                      digits: 2,
-                      unit: "cm",
-                    },
-                  ]
-                : []),
-              ...(magnet
-                ? [
-                    {
-                      key: "magnet",
-                      label: t("experiments.beam.play.magnet_field"),
-                      value: Math.abs(under) * 1000,
-                      digits: 2,
-                      unit: "mT",
-                    },
-                  ]
-                : []),
-              {
-                key: "period",
-                label: t("experiments.beam.play.period"),
-                value: shown.period_s === null ? null : shown.period_s * 1e9,
-                digits: 1,
-                unit: "ns",
-                held: !answer.shown,
-              },
-            ]}
-          />
+          <BeamStatus tube={tube} shown={shown} magnet={magnet} under={under} north={north} gap={gap} />
+          <BeamTiles shown={shown} magnet={magnet} under={under} tilted={tilt > 0} held={!answer.shown} />
           <HeldAnswer held={answer}>
             <p className="text-sm text-secondary">
               {t("experiments.beam.play.verdict", {
@@ -338,5 +272,124 @@ function BeamPlay({ build, preview = false, paused = false }: { build: BeamReque
         </div>
       </div>
     </WidgetCard>
+  );
+}
+
+/** What the beam does now, in words: bent by the magnet, straight, a helix or a circle. */
+function BeamStatus({
+  tube,
+  shown,
+  magnet,
+  under,
+  north,
+  gap,
+}: {
+  tube: Tube;
+  shown: BeamFigures;
+  magnet: Magnet | null;
+  under: number;
+  north: boolean;
+  gap: number;
+}) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  let status: string;
+  const pole = t(north ? "experiments.beam.play.north_in" : "experiments.beam.play.south_in");
+  if (magnet) {
+    status = t("experiments.beam.play.status_magnet", {
+      pole,
+      gap: formatNumber(cm(gap), 1, locale),
+      mt: formatNumber(Math.abs(under) * 1000, 2, locale),
+    });
+  } else if (tube.current_a <= 0) {
+    status = t("experiments.beam.play.status_straight");
+  } else if (tube.tilt_deg > 0) {
+    status = t("experiments.beam.play.status_helix", {
+      d: formatNumber(cm(2 * (shown.helix_radius_m ?? 0)), 1, locale),
+      p: formatNumber(cm(shown.pitch_m ?? 0), 2, locale),
+    });
+  } else {
+    status = t(shown.closes ? "experiments.beam.play.status_circle" : "experiments.beam.play.status_open", {
+      d: formatNumber(cm(2 * (shown.radius_m ?? 0)), 1, locale),
+    });
+  }
+  return (
+    <p className="text-sm font-medium text-primary" role="status">
+      {status}
+    </p>
+  );
+}
+
+/** The figures beside the bulb; the pitch only for a tilted gun, the magnet's field only with it held there. */
+function BeamTiles({
+  shown,
+  magnet,
+  under,
+  tilted,
+  held,
+}: {
+  shown: BeamFigures;
+  magnet: Magnet | null;
+  under: number;
+  tilted: boolean;
+  held: boolean;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Figures
+      tiles={[
+        {
+          key: "speed",
+          label: t("experiments.beam.play.speed"),
+          value: shown.speed_m_s / 1000,
+          digits: 0,
+          unit: "km/s",
+        },
+        {
+          key: "field",
+          label: t("experiments.beam.play.field"),
+          value: shown.field_t * 1000,
+          digits: 3,
+          unit: "mT",
+        },
+        {
+          key: "radius",
+          label: t("experiments.beam.play.radius"),
+          value: shown.radius_m === null ? null : cm(shown.radius_m),
+          digits: 2,
+          unit: "cm",
+        },
+        ...(tilted && shown.pitch_m !== null
+          ? [
+              {
+                key: "pitch",
+                label: t("experiments.beam.play.pitch"),
+                value: cm(shown.pitch_m),
+                digits: 2,
+                unit: "cm",
+              },
+            ]
+          : []),
+        ...(magnet
+          ? [
+              {
+                key: "magnet",
+                label: t("experiments.beam.play.magnet_field"),
+                value: Math.abs(under) * 1000,
+                digits: 2,
+                unit: "mT",
+              },
+            ]
+          : []),
+        {
+          key: "period",
+          label: t("experiments.beam.play.period"),
+          value: shown.period_s === null ? null : shown.period_s * 1e9,
+          digits: 1,
+          unit: "ns",
+          held,
+        },
+      ]}
+    />
   );
 }
