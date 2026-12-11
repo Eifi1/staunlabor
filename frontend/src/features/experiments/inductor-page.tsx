@@ -10,7 +10,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { ExhibitFrame } from "./exhibit-frame";
-import { HeldAnswer, useHeld } from "./held";
+import { HeldAnswer, useHeld, type Held } from "./held";
 import {
   InductorBuild,
   InductorComputed,
@@ -37,6 +37,7 @@ import {
   type Coil,
   type Meter,
   type Needle,
+  type InductorFigures,
 } from "./simulate/inductor";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
@@ -373,59 +374,89 @@ function InductorPlay({ build, preview = false, paused = false }: { build: Induc
               {status}
             </p>
             {offScale && <p className="text-sm text-danger">{t("experiments.inductor.play.off_scale")}</p>}
-            <Figures
-              tiles={[
-                {
-                  key: "voltage",
-                  label: t("experiments.inductor.play.voltage"),
-                  value: shown.voltage * 1000,
-                  digits: 1,
-                  unit: "mV",
-                },
-                {
-                  key: "current",
-                  label: t("experiments.inductor.play.current"),
-                  value: currentA(coil, meter, axle, shown.theta, shown.rate) * 1000,
-                  digits: 2,
-                  unit: "mA",
-                },
-                {
-                  key: "across",
-                  label: t("experiments.inductor.play.across"),
-                  value: acrossT(axle) * 1e6,
-                  digits: 1,
-                  unit: "µT",
-                },
-                {
-                  key: "peak",
-                  label: t("experiments.inductor.play.peak"),
-                  value: shownFigures.peak_voltage_v * 1000,
-                  digits: 1,
-                  unit: "mV",
-                },
-                {
-                  key: "swing",
-                  label: t("experiments.inductor.play.swing"),
-                  value: shownFigures.swing * 100,
-                  digits: 0,
-                  unit: "%",
-                },
-              ]}
-            />
-            <HeldAnswer held={answer}>
-              <p className="text-sm text-secondary">
-                {t("experiments.inductor.play.verdict", {
-                  eastWest: b(acrossT(preset("east_west"))),
-                  northSouth: b(acrossT(preset("north_south"))),
-                  upright: b(acrossT(preset("vertical"))),
-                  total: b(totalT()),
-                })}
-              </p>
-            </HeldAnswer>
+            <InductorTiles coil={coil} meter={meter} axle={axle} shown={shown} figures={shownFigures} />
+            <InductorVerdict held={answer} />
           </div>
         </div>
       </WidgetCard>
       <InductorBuild coil={coil} meter={meter} axle={axle} speed={speed} onCoil={setCoil} onMeter={setMeter} />
     </>
+  );
+}
+
+/** The figures beside the meter: the voltage and current now, the field across the axle, the peak and the swing. */
+function InductorTiles({
+  coil,
+  meter,
+  axle,
+  shown,
+  figures,
+}: {
+  coil: Coil;
+  meter: Meter;
+  axle: Axle;
+  shown: Sim;
+  figures: InductorFigures;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Figures
+      tiles={[
+        {
+          key: "voltage",
+          label: t("experiments.inductor.play.voltage"),
+          value: shown.voltage * 1000,
+          digits: 1,
+          unit: "mV",
+        },
+        {
+          key: "current",
+          label: t("experiments.inductor.play.current"),
+          value: currentA(coil, meter, axle, shown.theta, shown.rate) * 1000,
+          digits: 2,
+          unit: "mA",
+        },
+        {
+          key: "across",
+          label: t("experiments.inductor.play.across"),
+          value: acrossT(axle) * 1e6,
+          digits: 1,
+          unit: "µT",
+        },
+        {
+          key: "peak",
+          label: t("experiments.inductor.play.peak"),
+          value: figures.peak_voltage_v * 1000,
+          digits: 1,
+          unit: "mV",
+        },
+        {
+          key: "swing",
+          label: t("experiments.inductor.play.swing"),
+          value: figures.swing * 100,
+          digits: 0,
+          unit: "%",
+        },
+      ]}
+    />
+  );
+}
+
+/** The answer once every asked axle was tried: the field across each, and the whole field. */
+function InductorVerdict({ held }: { held: Held }) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const b = (tesla: number) => formatNumber(tesla * 1e6, 1, locale);
+  return (
+    <HeldAnswer held={held}>
+      <p className="text-sm text-secondary">
+        {t("experiments.inductor.play.verdict", {
+          eastWest: b(acrossT(preset("east_west"))),
+          northSouth: b(acrossT(preset("north_south"))),
+          upright: b(acrossT(preset("vertical"))),
+          total: b(totalT()),
+        })}
+      </p>
+    </HeldAnswer>
   );
 }
