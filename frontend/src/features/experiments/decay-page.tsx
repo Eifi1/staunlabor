@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { type Dispatch, type SetStateAction, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Dices, Shuffle, SkipForward, StepForward } from "lucide-react";
 import { Button, ToggleGroup, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
@@ -23,6 +23,8 @@ import {
   EXHIBIT_MARKED,
   EXHIBIT_SIDES,
   MOST_DICE,
+  type Curve,
+  type Run,
   chance,
   curve,
   expected,
@@ -168,7 +170,6 @@ function DecayPlay({
 } & PreviewMode) {
   const { t } = useTranslation();
   const locale = useLocale();
-  const hue = useChartHue();
   const { dice, sides, marked } = build;
   const p = chance(sides, marked);
   const start = preview ? PREVIEW_START_S : 0;
@@ -218,12 +219,7 @@ function DecayPlay({
 
   const left = run.counts[thrown];
   const outNow = thrown > 0 ? run.counts[thrown - 1] - left : null;
-  let stay: number | null = null;
-  if (done) {
-    let sum = 0;
-    for (const life of run.lifetimes) sum += life;
-    stay = sum / dice;
-  }
+  const stay = done ? averageStay(run, dice) : null;
   const average = curve(dice, p, last);
   const f = figures(dice, sides, marked);
   const answer = held?.shown ?? false;
@@ -245,65 +241,21 @@ function DecayPlay({
     setRunning(false);
   };
 
-  // The chart's frame: four half-lives, a sixteenth left on average, and on
-  // with the throws past them; not the run's own end, which would tell the
-  // reader beforehand when the box is empty.
-  const shownTo = Math.min(last, Math.max(thrown, Math.ceil(CHART_HALF_LIVES * f.half_life)));
-  const rows = [];
-  for (let j = 0; j <= shownTo * PER_THROW; j++) {
-    const x = j / PER_THROW;
-    const k = j % PER_THROW === 0 ? j / PER_THROW : null;
-    rows.push({
-      x,
-      count: k !== null && k <= thrown ? run.counts[k] : undefined,
-      expected: expected(dice, p, x),
-      upper: k !== null ? average.mean[k] + average.spread[k] : undefined,
-      lower: k !== null ? average.mean[k] - average.spread[k] : undefined,
-    });
-  }
-  const status =
-    thrown === 0
-      ? t("experiments.decay.play.waiting", { dice })
-      : done
-        ? t("experiments.decay.play.done", {
-            count: last,
-            throws: last,
-            stay: formatNumber(stay ?? 0, 2, locale),
-          })
-        : t("experiments.decay.play.status", { throw: thrown, out: outNow ?? 0, left });
   return (
     <WidgetCard
       title={t("experiments.decay.play.title")}
       hint={t("experiments.decay.play.hint")}
       actions={
-        <>
-          {!done && (
-            <Button size="sm" onClick={once}>
-              <StepForward className="size-4" aria-hidden />
-              {t("experiments.decay.play.once")}
-            </Button>
-          )}
-          {!done &&
-            (on ? (
-              <RunPauseButton running onRunningChange={setRunning} />
-            ) : (
-              <Button variant="secondary" size="sm" onClick={() => setRunning(true)}>
-                <Dices className="size-4" aria-hidden />
-                {t("experiments.decay.play.until")}
-              </Button>
-            ))}
-          {!done && (
-            <Button variant="secondary" size="sm" onClick={all}>
-              <SkipForward className="size-4" aria-hidden />
-              {t("experiments.decay.play.all")}
-            </Button>
-          )}
-          {thrown > 0 && <RestartButton onClick={restart} labels={{ restart: t("experiments.decay.play.again") }} />}
-          <Button variant="secondary" size="sm" onClick={onNewDice}>
-            <Shuffle className="size-4" aria-hidden />
-            {t("experiments.decay.play.new")}
-          </Button>
-        </>
+        <DecayActions
+          done={done}
+          running={on}
+          thrown={thrown}
+          setRunning={setRunning}
+          onOnce={once}
+          onAll={all}
+          onRestart={restart}
+          onNewDice={onNewDice}
+        />
       }
     >
       <div className={`${SIDE.grid} ${SIDE.cap.md}`}>
@@ -321,9 +273,7 @@ function DecayPlay({
               })}
             </figcaption>
           </figure>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <DecayStatus dice={dice} thrown={thrown} last={last} left={left} out={outNow} stay={stay} />
         </div>
         <div className={SIDE.column}>
           <Figures
@@ -362,6 +312,157 @@ function DecayPlay({
           )}
         </div>
       </div>
+      <DecayChart
+        run={run}
+        thrown={thrown}
+        dice={dice}
+        p={p}
+        average={average}
+        halfLife={f.half_life}
+        answer={answer}
+      />
+    </WidgetCard>
+  );
+}
+
+/** How long a die stayed in the box on average, in throws, once all are out. */
+function averageStay(run: Run, dice: number): number {
+  let sum = 0;
+  for (const life of run.lifetimes) sum += life;
+  return sum / dice;
+}
+
+/** The play's buttons: one throw, until empty (or pause), all at once while
+ *  dice are left; again once one is thrown; new dice always. */
+function DecayActions({
+  done,
+  running,
+  thrown,
+  setRunning,
+  onOnce,
+  onAll,
+  onRestart,
+  onNewDice,
+}: {
+  done: boolean;
+  running: boolean;
+  thrown: number;
+  setRunning: Dispatch<SetStateAction<boolean>>;
+  onOnce: () => void;
+  onAll: () => void;
+  onRestart: () => void;
+  onNewDice?: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <>
+      {!done && (
+        <Button size="sm" onClick={onOnce}>
+          <StepForward className="size-4" aria-hidden />
+          {t("experiments.decay.play.once")}
+        </Button>
+      )}
+      {!done &&
+        (running ? (
+          <RunPauseButton running onRunningChange={setRunning} />
+        ) : (
+          <Button variant="secondary" size="sm" onClick={() => setRunning(true)}>
+            <Dices className="size-4" aria-hidden />
+            {t("experiments.decay.play.until")}
+          </Button>
+        ))}
+      {!done && (
+        <Button variant="secondary" size="sm" onClick={onAll}>
+          <SkipForward className="size-4" aria-hidden />
+          {t("experiments.decay.play.all")}
+        </Button>
+      )}
+      {thrown > 0 && <RestartButton onClick={onRestart} labels={{ restart: t("experiments.decay.play.again") }} />}
+      <Button variant="secondary" size="sm" onClick={onNewDice}>
+        <Shuffle className="size-4" aria-hidden />
+        {t("experiments.decay.play.new")}
+      </Button>
+    </>
+  );
+}
+
+/** The line under the box: waiting, the latest throw, or the run's end with
+ *  the average stay. */
+function DecayStatus({
+  dice,
+  thrown,
+  last,
+  left,
+  out,
+  stay,
+}: {
+  dice: number;
+  thrown: number;
+  last: number;
+  left: number;
+  out: number | null;
+  stay: number | null;
+}) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const status =
+    thrown === 0
+      ? t("experiments.decay.play.waiting", { dice })
+      : thrown >= last
+        ? t("experiments.decay.play.done", {
+            count: last,
+            throws: last,
+            stay: formatNumber(stay ?? 0, 2, locale),
+          })
+        : t("experiments.decay.play.status", { throw: thrown, out: out ?? 0, left });
+  return (
+    <p className="text-sm font-medium text-primary" role="status">
+      {status}
+    </p>
+  );
+}
+
+/** The dice left after each throw as dots; once the answer is out, the
+ *  expected curve, its spread and the half mark beside them. */
+function DecayChart({
+  run,
+  thrown,
+  dice,
+  p,
+  average,
+  halfLife,
+  answer,
+}: {
+  run: Run;
+  thrown: number;
+  dice: number;
+  p: number;
+  average: Curve;
+  halfLife: number;
+  answer: boolean;
+}) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const hue = useChartHue();
+  const last = run.counts.length - 1;
+  // The chart's frame: four half-lives, a sixteenth left on average, and on
+  // with the throws past them; not the run's own end, which would tell the
+  // reader beforehand when the box is empty.
+  const shownTo = Math.min(last, Math.max(thrown, Math.ceil(CHART_HALF_LIVES * halfLife)));
+  const rows = [];
+  for (let j = 0; j <= shownTo * PER_THROW; j++) {
+    const x = j / PER_THROW;
+    const k = j % PER_THROW === 0 ? j / PER_THROW : null;
+    rows.push({
+      x,
+      count: k !== null && k <= thrown ? run.counts[k] : undefined,
+      expected: expected(dice, p, x),
+      upper: k !== null ? average.mean[k] + average.spread[k] : undefined,
+      lower: k !== null ? average.mean[k] - average.spread[k] : undefined,
+    });
+  }
+  return (
+    <>
       <p className="text-sm text-secondary">{t("experiments.decay.chart.hint")}</p>
       <SeriesChart
         rows={rows}
@@ -405,7 +506,7 @@ function DecayPlay({
         ]}
         x={{ key: "x", title: t("experiments.decay.chart.throws"), format: (v) => formatNumber(v, 0, locale) }}
       />
-    </WidgetCard>
+    </>
   );
 }
 
