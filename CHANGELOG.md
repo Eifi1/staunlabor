@@ -2,6 +2,8 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.28](https://github.com/Eifi1/staunlabor/compare/v0.1.27...v0.1.28) (2026-12-12)
+
 ## [0.1.27](https://github.com/Eifi1/staunlabor/compare/v0.1.26...v0.1.27) (2026-12-12)
 
 ### Changed
