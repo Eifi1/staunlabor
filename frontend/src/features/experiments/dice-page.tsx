@@ -13,7 +13,6 @@ import {
   useFrameLoop,
 } from "@eifi1/ui-kit";
 import { logX } from "@eifi1/ui-kit/chart";
-import { Equation } from "@eifi1/ui-kit/math";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -21,25 +20,14 @@ import { useChartHue } from "@/shared/state/palette-store";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { DiceComputed, DiceModel, DiceTrick } from "./dice-sections";
+import { STRIP, THEM_HUE, TableView } from "./dice-views";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
-import {
-  FACES,
-  MOST_DICE,
-  MOST_GAMES,
-  NAMES,
-  average,
-  chance,
-  counter,
-  duel,
-  odds,
-  standardError,
-  type Die,
-  type Duel,
-} from "./simulate/dice";
-import { SIDE, VIEW_FRAME } from "./stage";
+import { MOST_DICE, MOST_GAMES, NAMES, chance, counter, duel, odds, standardError, type Die } from "./simulate/dice";
+import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 
 /** What a press rolls: one game, ten, a hundred. */
@@ -49,22 +37,8 @@ const BATCHES = [1, 10, 100] as const;
  *  out: enough for the reader's own count to have said something first. */
 const HELD_UNTIL = 30;
 
-/** The latest games drawn as dots under the dice. */
-const STRIP = 30;
-
 /** The chart: from the first game on, at this many points a decade. */
 const CHART_PER_DECADE = 24;
-
-/** The drawing: its width and height, the big dice's size and centres, the
- *  small faces under them, and the strip of the latest games. */
-const VIEW = { width: 320, height: 186, big: 64, top: 30, small: 19, gap: 3, faces: 116, strip: 168 } as const;
-const CENTRES = [80, 240] as const;
-
-/** The 6 × 6 grid of the trick: a cell's size and the headers' room. */
-const GRID = { cell: 26, head: 24 } as const;
-
-const YOU_HUE = 2;
-const THEM_HUE = 1;
 const CHANCE_HUE = 4;
 
 /** The preview: a game every so many seconds, a strip's worth of them, held a
@@ -72,42 +46,6 @@ const CHANCE_HUE = 4;
 const PREVIEW_GAME_S = 0.4;
 const PREVIEW_HOLD_S = 1.5;
 const PREVIEW_START_S = 12 * PREVIEW_GAME_S + 0.1;
-
-/** Where a face's pips sit, in its half size: none on the blank 0. */
-const PIPS: Record<number, [number, number][]> = {
-  0: [],
-  1: [[0, 0]],
-  2: [
-    [-1, -1],
-    [1, 1],
-  ],
-  3: [
-    [-1, -1],
-    [0, 0],
-    [1, 1],
-  ],
-  4: [
-    [-1, -1],
-    [1, -1],
-    [-1, 1],
-    [1, 1],
-  ],
-  5: [
-    [-1, -1],
-    [1, -1],
-    [0, 0],
-    [-1, 1],
-    [1, 1],
-  ],
-  6: [
-    [-1, -1],
-    [-1, 0],
-    [-1, 1],
-    [1, -1],
-    [1, 0],
-    [1, 1],
-  ],
-};
 
 const isDie = (value: unknown): value is Die => typeof value === "string" && (NAMES as string[]).includes(value);
 
@@ -237,113 +175,6 @@ function DicePreviewPlay({ die, seed, paused }: { die: Die; seed: number; paused
   const runSeed = (seed + round) >>> 0;
   const run = useMemo(() => duel(die, against, STRIP, runSeed), [die, against, runSeed]);
   return <TableView die={die} against={against} run={run} games={games} />;
-}
-
-/** A die's face, `size` across, centred on the origin: its pips, none on a 0. */
-function Face({ face, size, ink }: { face: number; size: number; ink: string }) {
-  return (
-    <>
-      {PIPS[face].map(([x, y], k) => (
-        <circle key={k} cx={x * size * 0.27} cy={y * size * 0.27} r={size * 0.09} fill={ink} />
-      ))}
-    </>
-  );
-}
-
-/** The table: the two dice of the latest game, the face each shows, the winner
- *  ringed in its colour; each die's six faces under it, those of the face
- *  shown tinted; and the latest games as dots, the opponent's wins filled. */
-function TableView({ die, against, run, games }: { die: Die; against: Die; run: Duel | null; games: number }) {
-  const { t } = useTranslation();
-  const hue = useChartHue();
-  const played = run && games > 0 ? games : 0;
-  const shown = played > 0 && run ? [run.first[played - 1], run.second[played - 1]] : null;
-  const winner = shown ? (shown[1] > shown[0] ? 1 : 0) : null;
-  const dice = [die, against] as const;
-  const colours = [hue(YOU_HUE), hue(THEM_HUE)];
-  const labels = [t("experiments.dice.view_you", { die }), t("experiments.dice.view_them", { die: against })];
-  const from = Math.max(0, played - STRIP);
-  const row = VIEW.small * 6 + VIEW.gap * 5;
-  return (
-    <svg
-      viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
-      role="img"
-      aria-label={t("experiments.dice.view")}
-      className={`select-none ${VIEW_FRAME}`}
-    >
-      {dice.map((name, side) => {
-        const cx = CENTRES[side];
-        const won = winner === side;
-        return (
-          <g key={side}>
-            <text x={cx} y={18} textAnchor="middle" fontSize={12} className="fill-current">
-              {labels[side]}
-            </text>
-            <rect
-              x={cx - VIEW.big / 2}
-              y={VIEW.top}
-              width={VIEW.big}
-              height={VIEW.big}
-              rx={10}
-              fill="var(--bg-surface)"
-              stroke={won ? colours[side] : "currentColor"}
-              strokeWidth={won ? 3 : 1}
-              vectorEffect="non-scaling-stroke"
-            />
-            <g transform={`translate(${cx} ${VIEW.top + VIEW.big / 2})`}>
-              {shown ? (
-                <Face face={shown[side]} size={VIEW.big} ink="currentColor" />
-              ) : (
-                <text textAnchor="middle" dominantBaseline="central" fontSize={28} className="fill-current">
-                  {name}
-                </text>
-              )}
-            </g>
-            {FACES[name].map((face, k) => {
-              const x = cx - row / 2 + k * (VIEW.small + VIEW.gap);
-              const lit = shown !== null && shown[side] === face;
-              return (
-                <g key={k}>
-                  <rect
-                    x={x}
-                    y={VIEW.faces}
-                    width={VIEW.small}
-                    height={VIEW.small}
-                    rx={3}
-                    fill={lit ? colours[side] : "var(--bg-surface)"}
-                    fillOpacity={lit ? 0.3 : 1}
-                    stroke="currentColor"
-                    strokeWidth={1}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                  <g transform={`translate(${x + VIEW.small / 2} ${VIEW.faces + VIEW.small / 2})`}>
-                    <Face face={face} size={VIEW.small} ink="currentColor" />
-                  </g>
-                </g>
-              );
-            })}
-          </g>
-        );
-      })}
-      {run &&
-        Array.from({ length: played - from }, (_, k) => {
-          const i = from + k;
-          const theirs = run.second[i] > run.first[i];
-          return (
-            <circle
-              key={i}
-              cx={15 + k * ((VIEW.width - 30) / (STRIP - 1))}
-              cy={VIEW.strip}
-              r={4}
-              fill={theirs ? colours[1] : "var(--bg-surface)"}
-              stroke={theirs ? colours[1] : colours[0]}
-              strokeWidth={1.5}
-              vectorEffect="non-scaling-stroke"
-            />
-          );
-        })}
-    </svg>
-  );
 }
 
 function DicePlay({
@@ -640,158 +471,5 @@ function PairsCard({
         <p className="text-sm text-secondary">{t("experiments.frame.held")}</p>
       )}
     </WidgetCard>
-  );
-}
-
-function DiceModel() {
-  const { t } = useTranslation();
-  const s = (key: string) => t(`experiments.dice.symbols.${key}`);
-  const chanceSymbol = { tex: "P(X > Y)", meaning: s("chance"), unit: "1" };
-  const diceSymbol = { tex: "A, B, C, D", meaning: s("dice") };
-  return (
-    <>
-      <p>{t("experiments.dice.model.intro")}</p>
-      <Equation
-        tex={String.raw`P(X > Y) = \frac{1}{36} \sum_{i=1}^{6} \sum_{j=1}^{6} \bigl[\, x_i > y_j \,\bigr]`}
-        reads={t("experiments.dice.model.count")}
-        symbols={[
-          chanceSymbol,
-          { tex: "x_i", meaning: s("x"), unit: "1" },
-          { tex: "y_j", meaning: s("y"), unit: "1" },
-          { tex: String.raw`[\,\cdot\,]`, meaning: s("bracket"), unit: "1" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`\begin{aligned} P(A > B) &= \tfrac{4}{6} \cdot 1 = \tfrac{2}{3} \\ P(B > C) &= 1 \cdot \tfrac{4}{6} = \tfrac{2}{3} \\ P(C > D) &= \tfrac{2}{6} + \tfrac{4}{6} \cdot \tfrac{3}{6} = \tfrac{2}{3} \\ P(D > A) &= \tfrac{3}{6} + \tfrac{3}{6} \cdot \tfrac{2}{6} = \tfrac{2}{3} \end{aligned}`}
-        reads={t("experiments.dice.model.circle")}
-        symbols={[chanceSymbol, diceSymbol]}
-      />
-      <Equation
-        tex={String.raw`\begin{aligned} P(C > A) &= \tfrac{2}{6} + \tfrac{4}{6} \cdot \tfrac{2}{6} = \tfrac{5}{9} \\ P(B > D) &= \tfrac{3}{6} = \tfrac{1}{2} \end{aligned}`}
-        reads={t("experiments.dice.model.across")}
-        symbols={[chanceSymbol, diceSymbol]}
-      />
-      <p>{t("experiments.dice.model.level")}</p>
-      <Equation
-        tex={String.raw`\hat p_N = \frac{w_N}{N}, \qquad \sigma_N = \sqrt{\frac{p\,(1-p)}{N}}`}
-        reads={t("experiments.dice.model.tally")}
-        symbols={[
-          { tex: String.raw`\hat p_N`, meaning: s("share"), unit: "1" },
-          { tex: "w_N", meaning: s("wins"), unit: "1" },
-          { tex: "N", meaning: s("games"), unit: "1" },
-          { tex: "p", meaning: s("p"), unit: "1" },
-          { tex: String.raw`\sigma_N`, meaning: s("sigma"), unit: "1" },
-        ]}
-      />
-    </>
-  );
-}
-
-function DiceComputed() {
-  const { t } = useTranslation();
-  const c = (key: string) => t(`experiments.dice.computed.${key}`);
-  return (
-    <>
-      <p>{c("system")}</p>
-      <p>{c("random")}</p>
-      <Equation
-        tex={String.raw`a = x_{\lfloor 6u \rfloor + 1}`}
-        reads={c("face")}
-        symbols={[
-          { tex: "a", meaning: c("a"), unit: "1" },
-          { tex: "u", meaning: c("u"), unit: "1" },
-          { tex: "x_k", meaning: c("x"), unit: "1" },
-        ]}
-      />
-      <p>{c("check")}</p>
-      <p>{c("left_out")}</p>
-    </>
-  );
-}
-
-/** The 36 pairs of faces of the two dice, the reader's across the top and the
- *  opponent's down the side, each cell the colour of the pair's winner. */
-function PairsGrid({ die, against }: { die: Die; against: Die }) {
-  const { t } = useTranslation();
-  const hue = useChartHue();
-  const size = GRID.head + 6 * GRID.cell;
-  return (
-    <svg
-      viewBox={`0 0 ${size + 4} ${size + 4}`}
-      role="img"
-      aria-label={t("experiments.dice.sweet.grid", { die, against })}
-      className={`mx-auto max-w-xs select-none ${VIEW_FRAME}`}
-    >
-      {FACES[die].map((face, j) => (
-        <text
-          key={`c${j}`}
-          x={GRID.head + (j + 0.5) * GRID.cell}
-          y={GRID.head / 2 + 2}
-          textAnchor="middle"
-          dominantBaseline="central"
-          fontSize={12}
-          fill={hue(YOU_HUE)}
-        >
-          {face}
-        </text>
-      ))}
-      {FACES[against].map((face, i) => (
-        <g key={`r${i}`}>
-          <text
-            x={GRID.head / 2}
-            y={GRID.head + (i + 0.5) * GRID.cell}
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontSize={12}
-            fill={hue(THEM_HUE)}
-          >
-            {face}
-          </text>
-          {FACES[die].map((mine, j) => {
-            const theirs = face > mine;
-            return (
-              <rect
-                key={j}
-                x={GRID.head + j * GRID.cell + 1.5}
-                y={GRID.head + i * GRID.cell + 1.5}
-                width={GRID.cell - 3}
-                height={GRID.cell - 3}
-                rx={3}
-                fill={theirs ? hue(THEM_HUE) : "var(--bg-surface)"}
-                fillOpacity={theirs ? 0.7 : 1}
-                stroke={theirs ? hue(THEM_HUE) : hue(YOU_HUE)}
-                strokeWidth={1}
-                vectorEffect="non-scaling-stroke"
-              />
-            );
-          })}
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-function DiceTrick({ die, against }: { die: Die; against: Die }) {
-  const { t } = useTranslation();
-  const o = odds(against, die);
-  return (
-    <>
-      <p>{t("experiments.dice.sweet.circle")}</p>
-      <p className="text-sm text-secondary">{t("experiments.dice.sweet.grid_hint")}</p>
-      <PairsGrid die={die} against={against} />
-      <p className="text-sm text-secondary">
-        {t("experiments.dice.sweet.grid_count", { die, against, wins: o.wins, losses: o.losses })}
-      </p>
-      <Figures
-        tiles={NAMES.map((name) => ({
-          key: name,
-          label: t("experiments.dice.sweet.average", { die: name }),
-          value: average(name),
-          digits: 2,
-        }))}
-      />
-      <p>{t("experiments.dice.sweet.averages")}</p>
-      <p>{t("experiments.dice.sweet.two")}</p>
-    </>
   );
 }

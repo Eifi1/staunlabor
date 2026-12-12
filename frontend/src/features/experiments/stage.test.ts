@@ -9,8 +9,10 @@ import { SIDE, STAGE } from "./stage";
 
 // Not `new URL("…", import.meta.url)`: Vite rewrites that into a served URL.
 const DIR = dirname(fileURLToPath(import.meta.url));
+// A page over the size limit stands in three files (2026-12-11): the page, its
+// sections and its views; a grid in any of them is held.
 const PAGES = readdirSync(DIR)
-  .filter((name) => name.endsWith("-page.tsx"))
+  .filter((name) => /-(page|sections|views?)\.tsx$/.test(name))
   .map((name) => ({ name, source: readFileSync(`${DIR}/${name}`, "utf8") }));
 
 /** Each `SIDE.grid` in a page, with the cap its class names, in order. */

@@ -65,9 +65,6 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
   const locale = useLocale();
   const record = useCourseProgress((s) => s.exercises[exercise.key]);
   const attempt = useCourseProgress((s) => s.attempt);
-  const estimate = useCourseProgress((s) => s.estimate);
-  const [estimateText, setEstimateText] = useState("");
-  const [estimateError, setEstimateError] = useState(false);
   const [entries, setEntries] = useState<string[]>(exercise.answers.map(() => ""));
   const [entryError, setEntryError] = useState(false);
   const [verdict, setVerdict] = useState<"right" | "wrong" | null>(null);
@@ -78,17 +75,6 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
   const answers = Object.fromEntries(exercise.answers.map((a, i) => [`a${i + 1}`, formatSig(a.value, locale, 3)]));
   const gated = exercise.estimate_first && record?.estimate == null;
   const first = exercise.answers[0];
-
-  const submitEstimate = (event: FormEvent) => {
-    event.preventDefault();
-    const value = parseEntry(estimateText);
-    if (value === null) {
-      setEstimateError(true);
-      return;
-    }
-    setEstimateError(false);
-    estimate(exercise.key, value, first.value, first.unit);
-  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -121,24 +107,7 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
       <p className="text-sm text-secondary">{t(`course.exercises.${exercise.key}.prompt`, words)}</p>
 
       {gated ? (
-        <form onSubmit={submitEstimate} className="flex flex-wrap items-end gap-2">
-          <Input
-            label={
-              first.unit
-                ? t("course.exercise.estimate_label", { unit: first.unit })
-                : t("course.exercise.estimate_bare")
-            }
-            value={estimateText}
-            inputMode="decimal"
-            onChange={(e) => setEstimateText(e.target.value)}
-            error={estimateError ? t("course.exercise.empty") : undefined}
-            className="w-48"
-          />
-          <Button type="submit" variant="secondary">
-            {t("course.exercise.estimate_submit")}
-          </Button>
-          <p className="w-full text-xs text-muted">{t("course.exercise.estimate_why")}</p>
-        </form>
+        <EstimateForm exerciseKey={exercise.key} first={first} />
       ) : (
         <>
           {record?.estimate != null && (
@@ -162,25 +131,7 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
             </Button>
           </form>
           {entryError && <p className="text-sm text-danger">{t("course.exercise.empty")}</p>}
-          {verdict === "right" && (
-            <p className="flex items-center gap-1 text-sm text-success">
-              <CheckCircle2 className="size-4" aria-hidden />
-              {t("course.exercise.right")}
-            </p>
-          )}
-          {verdict === "wrong" && (
-            <p className="flex items-center gap-1 text-sm text-danger">
-              <XCircle className="size-4" aria-hidden />
-              {t("course.exercise.wrong")}
-            </p>
-          )}
-          {verdict !== null && offBy !== null && (
-            <p className="text-xs text-muted">
-              {isSurprise(offBy)
-                ? t("course.exercise.surprise", { pct: formatSig(offBy * 100, locale, 2) })
-                : t("course.exercise.estimate_close", { pct: formatSig(offBy * 100, locale, 2) })}
-            </p>
-          )}
+          <VerdictLines verdict={verdict} offBy={offBy} />
         </>
       )}
 
@@ -214,5 +165,71 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
         )}
       </div>
     </Card>
+  );
+}
+
+/** The estimate asked before the exercise opens: a number in the first
+ *  answer's unit, kept with the exercise's record. */
+function EstimateForm({ exerciseKey, first }: { exerciseKey: string; first: Answer }) {
+  const { t } = useTranslation();
+  const estimate = useCourseProgress((s) => s.estimate);
+  const [estimateText, setEstimateText] = useState("");
+  const [estimateError, setEstimateError] = useState(false);
+  const submitEstimate = (event: FormEvent) => {
+    event.preventDefault();
+    const value = parseEntry(estimateText);
+    if (value === null) {
+      setEstimateError(true);
+      return;
+    }
+    setEstimateError(false);
+    estimate(exerciseKey, value, first.value, first.unit);
+  };
+  return (
+    <form onSubmit={submitEstimate} className="flex flex-wrap items-end gap-2">
+      <Input
+        label={
+          first.unit ? t("course.exercise.estimate_label", { unit: first.unit }) : t("course.exercise.estimate_bare")
+        }
+        value={estimateText}
+        inputMode="decimal"
+        onChange={(e) => setEstimateText(e.target.value)}
+        error={estimateError ? t("course.exercise.empty") : undefined}
+        className="w-48"
+      />
+      <Button type="submit" variant="secondary">
+        {t("course.exercise.estimate_submit")}
+      </Button>
+      <p className="w-full text-xs text-muted">{t("course.exercise.estimate_why")}</p>
+    </form>
+  );
+}
+
+/** Right or wrong after a check, and how far the estimate was off once there is one. */
+function VerdictLines({ verdict, offBy }: { verdict: "right" | "wrong" | null; offBy: number | null }) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  return (
+    <>
+      {verdict === "right" && (
+        <p className="flex items-center gap-1 text-sm text-success">
+          <CheckCircle2 className="size-4" aria-hidden />
+          {t("course.exercise.right")}
+        </p>
+      )}
+      {verdict === "wrong" && (
+        <p className="flex items-center gap-1 text-sm text-danger">
+          <XCircle className="size-4" aria-hidden />
+          {t("course.exercise.wrong")}
+        </p>
+      )}
+      {verdict !== null && offBy !== null && (
+        <p className="text-xs text-muted">
+          {isSurprise(offBy)
+            ? t("course.exercise.surprise", { pct: formatSig(offBy * 100, locale, 2) })
+            : t("course.exercise.estimate_close", { pct: formatSig(offBy * 100, locale, 2) })}
+        </p>
+      )}
+    </>
   );
 }

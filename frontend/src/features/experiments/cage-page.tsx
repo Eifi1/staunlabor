@@ -9,6 +9,7 @@ import { useChartHue } from "@/shared/state/palette-store";
 import type { CageRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CageComputed, CageModel, CageTrick } from "./cage-sections";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -21,7 +22,6 @@ import {
   centreShare,
   field,
   figures,
-  homogenizedShare,
   pointFields,
   relax,
   start,
@@ -30,7 +30,6 @@ import {
 } from "./simulate/cage";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
-import { Equation } from "@eifi1/ui-kit/math";
 
 /** The drawing shows the cage out to this many of its radii from the middle. */
 const VIEW = 1.6;
@@ -308,6 +307,144 @@ function ColourKey() {
   );
 }
 
+/** The cage's controls: the shell, the bars (off for the shell), the field. */
+function CageControls({
+  build,
+  shown,
+  onShown,
+  fieldKv,
+  onFieldKv,
+}: {
+  build: CageRequest;
+  shown?: { bars: number; shell: boolean };
+  onShown?: (next: { bars: number; shell: boolean }) => void;
+  fieldKv: number;
+  onFieldKv: (kv: number) => void;
+}) {
+  const { t } = useTranslation();
+  const index = Math.max(0, BARS.indexOf(shown?.bars ?? build.bars));
+  return (
+    <>
+      <Switch
+        label={t("experiments.cage.play.shell")}
+        description={t("experiments.cage.play.shell_hint")}
+        checked={shown?.shell ?? false}
+        onCheckedChange={(shell: boolean) => onShown?.({ bars: shown?.bars ?? build.bars, shell })}
+      />
+      <Slider
+        label={t("experiments.cage.play.bars")}
+        hint={t("experiments.cage.play.bars_hint")}
+        readout={
+          <span className="text-sm tabular-nums text-primary">
+            {t("experiments.cage.play.bars_value", { count: BARS[index] })}
+          </span>
+        }
+        value={index}
+        min={0}
+        max={BARS.length - 1}
+        step={1}
+        disabled={shown?.shell ?? false}
+        formatValue={(v) => t("experiments.cage.play.bars_value", { count: BARS[Math.round(v)] })}
+        onChange={(v) => onShown?.({ bars: BARS[Math.round(v)], shell: false })}
+        className="space-y-1"
+      />
+      <SliderField
+        label={t("experiments.cage.play.field")}
+        unit="kV/m"
+        value={fieldKv}
+        min={10}
+        max={1000}
+        step={1}
+        digits={0}
+        log
+        hint={t("experiments.cage.play.field_hint")}
+        onChange={onFieldKv}
+      />
+    </>
+  );
+}
+
+/** What the cage shows beside the picture: its status, the probe's reading,
+ *  the relaxation's progress while it is shown, and the figures. */
+function CageReadings({
+  bars,
+  cage,
+  relaxed,
+  fieldKv,
+  readout,
+  sweepsDone,
+}: {
+  bars: number;
+  cage: CageRequest;
+  relaxed: Relaxed;
+  fieldKv: number;
+  readout: string;
+  /** The sweeps so far while the relaxation is shown, else null. */
+  sweepsDone: number | null;
+}) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const shownFigures = figures(cage);
+  return (
+    <>
+      <p className="text-sm font-medium text-primary" role="status">
+        {bars === SHELL
+          ? t("experiments.cage.play.status_shell")
+          : t("experiments.cage.play.status_bars", {
+              count: bars,
+              share: formatNumber(shownFigures.centre_share * 100, 1, locale),
+            })}
+      </p>
+      <p className="text-sm text-secondary">{readout}</p>
+      {sweepsDone !== null && (
+        <p className="text-sm text-secondary">
+          {t("experiments.cage.play.sweeping", { done: sweepsDone, sweeps: SWEEPS })}
+        </p>
+      )}
+      <Figures
+        tiles={[
+          {
+            key: "centre",
+            label: t("experiments.cage.figures.centre"),
+            // A strength, so no sign: the shell's middle is −10⁻¹⁷, rounding.
+            value: Math.abs(centreShare(relaxed)) * 100,
+            digits: 1,
+            unit: "%",
+          },
+          bars === SHELL
+            ? {
+                key: "surface",
+                label: t("experiments.cage.figures.surface"),
+                value: (shownFigures.surface_share ?? 0) * fieldKv,
+                digits: 0,
+                unit: "kV/m",
+              }
+            : {
+                key: "spacing",
+                label: t("experiments.cage.figures.spacing"),
+                value: (shownFigures.spacing_m ?? 0) * 100,
+                digits: 1,
+                unit: "cm",
+              },
+          {
+            key: "bar",
+            label: t("experiments.cage.figures.bar"),
+            value: shownFigures.bar_radius_m * 200,
+            digits: 1,
+            unit: "cm",
+          },
+          {
+            key: "settled",
+            label: t("experiments.cage.figures.settled"),
+            value: shownFigures.settled_after,
+            digits: 0,
+          },
+        ]}
+      />
+    </>
+  );
+}
+
 function CagePlay({
   build,
   shown,
@@ -382,7 +519,6 @@ function CagePlay({
   if (preview) return picture;
 
   const cage = { ...build, bars, field_v_m: fieldKv * 1000 };
-  const shownFigures = figures(cage);
   const [px, py] = field(relaxed, probe.x, probe.y);
   const probeShare = Math.hypot(px, py);
   const readout = t("experiments.cage.play.probe_reads", {
@@ -394,7 +530,6 @@ function CagePlay({
     work.current = { bars, phi, done: 0 };
     setSweeping({ done: 0, relaxed: partway(bars, phi, 0) });
   };
-  const index = Math.max(0, BARS.indexOf(shown?.bars ?? build.bars));
   return (
     <WidgetCard
       title={t("experiments.cage.play.title")}
@@ -408,41 +543,7 @@ function CagePlay({
     >
       <div className={`${SIDE.grid} ${SIDE.cap.md}`}>
         <div className={`${SIDE.top} space-y-4`}>
-          <Switch
-            label={t("experiments.cage.play.shell")}
-            description={t("experiments.cage.play.shell_hint")}
-            checked={shown?.shell ?? false}
-            onCheckedChange={(shell: boolean) => onShown?.({ bars: shown?.bars ?? build.bars, shell })}
-          />
-          <Slider
-            label={t("experiments.cage.play.bars")}
-            hint={t("experiments.cage.play.bars_hint")}
-            readout={
-              <span className="text-sm tabular-nums text-primary">
-                {t("experiments.cage.play.bars_value", { count: BARS[index] })}
-              </span>
-            }
-            value={index}
-            min={0}
-            max={BARS.length - 1}
-            step={1}
-            disabled={shown?.shell ?? false}
-            formatValue={(v) => t("experiments.cage.play.bars_value", { count: BARS[Math.round(v)] })}
-            onChange={(v) => onShown?.({ bars: BARS[Math.round(v)], shell: false })}
-            className="space-y-1"
-          />
-          <SliderField
-            label={t("experiments.cage.play.field")}
-            unit="kV/m"
-            value={fieldKv}
-            min={10}
-            max={1000}
-            step={1}
-            digits={0}
-            log
-            hint={t("experiments.cage.play.field_hint")}
-            onChange={setFieldKv}
-          />
+          <CageControls build={build} shown={shown} onShown={onShown} fieldKv={fieldKv} onFieldKv={setFieldKv} />
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-md`}>
           <figure className="space-y-2">
@@ -460,59 +561,13 @@ function CagePlay({
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {bars === SHELL
-              ? t("experiments.cage.play.status_shell")
-              : t("experiments.cage.play.status_bars", {
-                  count: bars,
-                  share: formatNumber(shownFigures.centre_share * 100, 1, locale),
-                })}
-          </p>
-          <p className="text-sm text-secondary">{readout}</p>
-          {active && (
-            <p className="text-sm text-secondary">
-              {t("experiments.cage.play.sweeping", { done: active.done, sweeps: SWEEPS })}
-            </p>
-          )}
-          <Figures
-            tiles={[
-              {
-                key: "centre",
-                label: t("experiments.cage.figures.centre"),
-                // A strength, so no sign: the shell's middle is −10⁻¹⁷, rounding.
-                value: Math.abs(centreShare(relaxed)) * 100,
-                digits: 1,
-                unit: "%",
-              },
-              bars === SHELL
-                ? {
-                    key: "surface",
-                    label: t("experiments.cage.figures.surface"),
-                    value: (shownFigures.surface_share ?? 0) * fieldKv,
-                    digits: 0,
-                    unit: "kV/m",
-                  }
-                : {
-                    key: "spacing",
-                    label: t("experiments.cage.figures.spacing"),
-                    value: (shownFigures.spacing_m ?? 0) * 100,
-                    digits: 1,
-                    unit: "cm",
-                  },
-              {
-                key: "bar",
-                label: t("experiments.cage.figures.bar"),
-                value: shownFigures.bar_radius_m * 200,
-                digits: 1,
-                unit: "cm",
-              },
-              {
-                key: "settled",
-                label: t("experiments.cage.figures.settled"),
-                value: shownFigures.settled_after,
-                digits: 0,
-              },
-            ]}
+          <CageReadings
+            bars={bars}
+            cage={cage}
+            relaxed={relaxed}
+            fieldKv={fieldKv}
+            readout={readout}
+            sweepsDone={active?.done ?? null}
           />
         </div>
       </div>
@@ -569,114 +624,5 @@ function CageLine({ build, bars }: { build: CageRequest; bars: number }) {
         }}
       />
     </WidgetCard>
-  );
-}
-
-function CageModel() {
-  const { t } = useTranslation();
-  const s = (key: string) => t(`experiments.cage.symbols.${key}`);
-  return (
-    <>
-      <p>{t("experiments.cage.model.intro")}</p>
-      <Equation
-        tex={String.raw`\frac{\partial^2\varphi}{\partial x^2} + \frac{\partial^2\varphi}{\partial y^2} = 0, \qquad \vec E = -\nabla\varphi`}
-        reads={t("experiments.cage.model.laplace")}
-        symbols={[
-          { tex: String.raw`\varphi`, meaning: s("phi"), unit: "V" },
-          { tex: "x, y", meaning: s("xy"), unit: "m" },
-          { tex: String.raw`\vec E`, meaning: s("e"), unit: "V/m" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`E(R, \theta) = 2E_0\cos\theta, \qquad E = 0 \ (r < R)`}
-        reads={t("experiments.cage.model.shell")}
-        symbols={[
-          { tex: "E_0", meaning: s("e0"), unit: "V/m" },
-          { tex: "R", meaning: s("r_cage"), unit: "m" },
-          { tex: "r", meaning: s("r"), unit: "m" },
-          { tex: String.raw`\theta`, meaning: s("theta"), unit: "°" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`\delta\varphi \propto e^{-2\pi z/a}`}
-        reads={t("experiments.cage.model.ripple")}
-        symbols={[
-          { tex: String.raw`\delta\varphi`, meaning: s("ripple"), unit: "V" },
-          { tex: "z", meaning: s("z"), unit: "m" },
-          { tex: "a", meaning: s("a"), unit: "m" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`\frac{E_\mathrm{i}}{E_0} \approx \frac{1}{1 + \dfrac{n}{2\ln\left(R/(n\,r_\mathrm{s})\right)}}`}
-        reads={t("experiments.cage.model.cage")}
-        symbols={[
-          { tex: String.raw`E_\mathrm{i}`, meaning: s("e_inside"), unit: "V/m" },
-          { tex: "n", meaning: s("n") },
-          { tex: String.raw`r_\mathrm{s}`, meaning: s("r_bar"), unit: "m" },
-        ]}
-      />
-    </>
-  );
-}
-
-/** The field in the middle against the bars: the grid's and Chapman, Hewett and Trefethen's. */
-function CageTrick() {
-  const { t } = useTranslation();
-  const locale = useLocale();
-  const hue = useChartHue();
-  const rows = useMemo(
-    () =>
-      BARS.map((n) => ({
-        bars: n,
-        grid: centreShare(relax(n)) * 100,
-        formula: homogenizedShare(n) * 100,
-      })),
-    [],
-  );
-  return (
-    <>
-      <p>{t("experiments.cage.sweet.holes")}</p>
-      <p>{t("experiments.cage.sweet.linear")}</p>
-      <p>{t("experiments.cage.sweet.thick")}</p>
-      <SeriesChart
-        rows={rows}
-        series={[
-          { key: "grid", label: t("experiments.cage.sweet.grid"), color: hue(0), dot: true },
-          { key: "formula", label: t("experiments.cage.sweet.formula"), color: hue(4), dashed: true },
-        ]}
-        axes={[
-          {
-            id: "y",
-            title: `${t("experiments.cage.sweet.middle")} (%)`,
-            format: (v) => formatNumber(v, 0, locale),
-            includeZero: true,
-          },
-        ]}
-        x={{ key: "bars", title: t("experiments.cage.sweet.bars"), format: (v) => formatNumber(v, 0, locale) }}
-      />
-    </>
-  );
-}
-
-function CageComputed() {
-  const { t } = useTranslation();
-  const s = (key: string) => t(`experiments.cage.symbols.${key}`);
-  const c = (key: string) => t(`experiments.cage.computed.${key}`);
-  return (
-    <>
-      <p>{c("grid")}</p>
-      <Equation
-        tex={String.raw`\varphi_{i,j} \leftarrow \varphi_{i,j} + \omega\left(\tfrac14\left(\varphi_{i+1,j} + \varphi_{i-1,j} + \varphi_{i,j+1} + \varphi_{i,j-1}\right) - \varphi_{i,j}\right), \qquad u = \ln\frac{r}{R}`}
-        reads={c("step")}
-        symbols={[
-          { tex: String.raw`\varphi_{i,j}`, meaning: s("phi_ij"), unit: "V" },
-          { tex: String.raw`\omega`, meaning: s("omega") },
-          { tex: "u", meaning: s("u") },
-        ]}
-      />
-      <p>{c("bars")}</p>
-      <p>{c("check")}</p>
-      <p>{c("left_out")}</p>
-    </>
   );
 }

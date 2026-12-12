@@ -2,23 +2,22 @@ import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Zap } from "lucide-react";
 import { Button, LoadingState, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
-import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import type { CircuitRequest } from "@/shared/types";
-import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CircuitBuild, CircuitComputed, CircuitModel, CircuitTrick } from "./circuit-sections";
+import { CAPACITOR_HUE, COIL_HUE, CircuitView, TwinView } from "./circuit-views";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { useRunning } from "./play";
 import { SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { energies, figures, rates, state, type Circuit } from "./simulate/circuit";
-import { SIDE, VIEW_FRAME } from "./stage";
+import { energies, figures, state, type Circuit } from "./simulate/circuit";
+import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
-import { Equation } from "@eifi1/ui-kit/math";
 
 /** Real time, and a quarter of it for a quick circuit whose needle would blur. */
 const SPEEDS = [1, 0.25] as const;
@@ -28,22 +27,6 @@ type Speed = (typeof SPEEDS)[number];
  *  over and over: this long a run, the first part of it charged. */
 const PREVIEW_LOOP_S = 14;
 const PREVIEW_CHARGED_S = 1.5;
-
-/** The meter's needle at full scale, either side of zero. */
-const NEEDLE_DEG = 50;
-/** The twin's block at full charge, in the drawing's units. */
-const TWIN_REACH = 70;
-
-const CHART_POINTS = 601;
-/** The charts span three of the slowest decay's time constants: the needle's
- *  swings are a twentieth of the first by then. Never under two swings, never
- *  over half a minute. */
-const CHART_DECAYS = 3;
-const CHART_MAX_S = 30;
-
-const CAPACITOR_HUE = 0;
-const COIL_HUE = 1;
-const LEFT_HUE = 2;
 const HEAT_HUE = 3;
 
 /** The meter's full scale: the first round value (1, 2 or 5 a power of ten)
@@ -53,14 +36,6 @@ function meterRangeMa(peakA: number): number {
   const p = 10 ** Math.floor(Math.log10(ma));
   for (const m of [1, 2, 5]) if (m * p >= ma) return m * p;
   return 10 * p;
-}
-
-/** How long the charts run: by the slowest decay, `γ`, or `γ − β` when it creeps. */
-function chartSpanS(circuit: Circuit): number {
-  const [omega0, gamma] = rates(circuit);
-  const slowest = gamma - Math.sqrt(Math.max(0, gamma * gamma - omega0 * omega0));
-  const natural = (2 * Math.PI) / omega0;
-  return Math.min(CHART_MAX_S, Math.max(CHART_DECAYS / slowest, 2 * natural));
 }
 
 /**
@@ -125,148 +100,6 @@ export function CircuitPreview({ paused }: PreviewProps) {
   const defaults = useExperimentsDefaults();
   const circuit = defaults.data?.circuit;
   return circuit ? <CircuitPlay circuit={circuit} preview paused={paused} /> : <PreviewPending />;
-}
-
-/** `charge` is `q/q₀` (−1 to 1), `needle` the current over the meter's range (clamped). */
-function CircuitView({ charge, needle, thrown }: { charge: number; needle: number; thrown: boolean }) {
-  const { t } = useTranslation();
-  const hue = useChartHue();
-  const lever = thrown ? [136, 26] : [84, 26];
-  const angle = Math.max(-1, Math.min(1, needle)) * NEEDLE_DEG;
-  const sign = charge >= 0 ? ["+", "−"] : ["−", "+"];
-  const loops = Array.from({ length: 6 }, () => "a 4 4 0 0 1 0 8").join(" ");
-  return (
-    <svg viewBox="0 0 260 150" role="img" aria-label={t("experiments.circuit.view")} className={VIEW_FRAME}>
-      <g fill="none" stroke="currentColor" strokeWidth={1.5} vectorEffect="non-scaling-stroke">
-        {/* The battery's branch, the capacitor's and the coil's, and the wire under them all. */}
-        <polyline points="82,24 30,24 30,74" />
-        <line x1={30} y1={82} x2={30} y2={130} />
-        <line x1={110} y1={40} x2={110} y2={72} />
-        <line x1={110} y1={84} x2={110} y2={130} />
-        <polyline points="138,24 230,24 230,40" />
-        <line x1={230} y1={88} x2={230} y2={96} />
-        <line x1={230} y1={112} x2={230} y2={130} />
-        <polyline points="30,130 153,130" />
-        <polyline points="187,130 230,130" />
-        {/* The coil, with its iron core beside it. */}
-        <path d={`M 230 40 ${loops}`} stroke={hue(COIL_HUE)} strokeOpacity={0.35 + 0.65 * Math.abs(needle)} />
-        <rect x={224} y={96} width={12} height={16} />
-      </g>
-      <g stroke="currentColor" strokeWidth={3} vectorEffect="non-scaling-stroke">
-        <line x1={20} y1={74} x2={40} y2={74} strokeWidth={1.5} />
-        <line x1={25} y1={82} x2={35} y2={82} />
-        <line x1={95} y1={72} x2={125} y2={72} />
-        <line x1={95} y1={84} x2={125} y2={84} />
-        <line x1={242} y1={38} x2={242} y2={90} strokeWidth={1.5} />
-        <line x1={245} y1={38} x2={245} y2={90} strokeWidth={1.5} />
-      </g>
-      {/* The charge on the plates: the signs fade as it flows off and come back the other way round. */}
-      <g fontSize={9} textAnchor="middle" fill={hue(CAPACITOR_HUE)} fillOpacity={Math.abs(charge)}>
-        {[100, 110, 120].map((x) => (
-          <text key={`top-${x}`} x={x} y={68}>
-            {sign[0]}
-          </text>
-        ))}
-        {[100, 110, 120].map((x) => (
-          <text key={`bottom-${x}`} x={x} y={95}>
-            {sign[1]}
-          </text>
-        ))}
-      </g>
-      {/* The switch: on the battery, or thrown over to the coil. */}
-      <g stroke="currentColor" strokeWidth={2} vectorEffect="non-scaling-stroke" className="text-primary">
-        <line x1={110} y1={40} x2={lever[0]} y2={lever[1]} />
-      </g>
-      {[
-        [82, 24],
-        [138, 24],
-        [110, 40],
-      ].map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r={2.5} className="fill-current" />
-      ))}
-      {/* The meter, its zero in the middle. */}
-      {/* The dial in the card's own colour, light or dark. */}
-      <circle
-        cx={170}
-        cy={130}
-        r={17}
-        fill="var(--bg-surface)"
-        stroke="currentColor"
-        strokeWidth={1.5}
-        vectorEffect="non-scaling-stroke"
-      />
-      {[-NEEDLE_DEG, 0, NEEDLE_DEG].map((deg) => (
-        <line
-          key={deg}
-          x1={170}
-          y1={117}
-          x2={170}
-          y2={120}
-          transform={`rotate(${deg} 170 136)`}
-          stroke="currentColor"
-          vectorEffect="non-scaling-stroke"
-        />
-      ))}
-      <line
-        x1={170}
-        y1={136}
-        x2={170}
-        y2={119}
-        transform={`rotate(${angle} 170 136)`}
-        stroke="currentColor"
-        strokeWidth={2}
-        vectorEffect="non-scaling-stroke"
-        className="text-danger"
-      />
-      <g fontSize={9} fill="currentColor" fontStyle="italic">
-        <text x={44} y={81}>
-          U₀
-        </text>
-        <text x={130} y={81}>
-          C
-        </text>
-        <text x={250} y={68}>
-          L
-        </text>
-        <text x={240} y={108}>
-          R
-        </text>
-        <text x={170} y={144} fontSize={6} fontStyle="normal" textAnchor="middle">
-          A
-        </text>
-      </g>
-    </svg>
-  );
-}
-
-/** The spring that obeys the circuit's equation: its block is out as far as the capacitor is charged. */
-function TwinView({ charge }: { charge: number }) {
-  const { t } = useTranslation();
-  const block = 130 + TWIN_REACH * charge;
-  const left = block - 14;
-  const coils = 12;
-  const points = Array.from({ length: coils + 1 }, (_, k) => {
-    const x = 12 + ((left - 12) * k) / coils;
-    const y = k === 0 || k === coils ? 28 : k % 2 ? 22 : 34;
-    return `${x},${y}`;
-  }).join(" ");
-  return (
-    <svg viewBox="0 0 260 44" role="img" aria-label={t("experiments.circuit.twin")} className={VIEW_FRAME}>
-      <rect x={6} y={8} width={6} height={32} className="fill-current" fillOpacity={0.4} />
-      <line x1={12} y1={40} x2={254} y2={40} stroke="currentColor" vectorEffect="non-scaling-stroke" />
-      <line
-        x1={130}
-        y1={6}
-        x2={130}
-        y2={40}
-        stroke="currentColor"
-        strokeDasharray="3 3"
-        vectorEffect="non-scaling-stroke"
-      />
-      <polyline points={points} fill="none" stroke="currentColor" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-      <rect x={left} y={18} width={28} height={22} rx={2} className="fill-current text-primary" />
-    </svg>
-  );
 }
 
 /** Where the energy is: in the capacitor, in the coil, and what has turned into heat. */
@@ -418,243 +251,5 @@ function CircuitPlay({ circuit, preview = false, paused = false }: { circuit: Ci
         </div>
       </div>
     </WidgetCard>
-  );
-}
-
-function CircuitBuild({ circuit, onChange }: { circuit: Circuit; onChange: (next: Circuit) => void }) {
-  const { t } = useTranslation();
-  const locale = useLocale();
-  const hue = useChartHue();
-  const shown = figures(circuit);
-  const span = chartSpanS(circuit);
-  const rows = useMemo(
-    () =>
-      Array.from({ length: CHART_POINTS }, (_, k) => {
-        const s = (span * k) / (CHART_POINTS - 1);
-        return { s, current: state(circuit, s)[1] * 1000 };
-      }),
-    [circuit, span],
-  );
-  return (
-    <WidgetCard title={t("experiments.circuit.change.title")} hint={t("experiments.circuit.change.hint")}>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <SliderField
-          label={t("experiments.circuit.change.inductance")}
-          unit="H"
-          value={circuit.inductance_h}
-          min={20}
-          max={400}
-          step={5}
-          digits={0}
-          hint={t("experiments.circuit.change.inductance_hint")}
-          onChange={(v) => onChange({ ...circuit, inductance_h: v })}
-        />
-        <SliderField
-          label={t("experiments.circuit.change.capacitance")}
-          unit="µF"
-          value={circuit.capacitance_f * 1e6}
-          min={20}
-          max={1000}
-          step={5}
-          digits={0}
-          hint={t("experiments.circuit.change.capacitance_hint")}
-          onChange={(v) => onChange({ ...circuit, capacitance_f: v * 1e-6 })}
-        />
-        <SliderField
-          label={t("experiments.circuit.change.resistance")}
-          unit="Ω"
-          value={circuit.resistance_ohm}
-          min={10}
-          max={4000}
-          step={10}
-          digits={0}
-          hint={t("experiments.circuit.change.resistance_hint")}
-          onChange={(v) => onChange({ ...circuit, resistance_ohm: v })}
-        />
-        <SliderField
-          label={t("experiments.circuit.change.voltage")}
-          unit="V"
-          value={circuit.voltage_v}
-          min={1}
-          max={20}
-          step={1}
-          digits={0}
-          hint={t("experiments.circuit.change.voltage_hint")}
-          onChange={(v) => onChange({ ...circuit, voltage_v: v })}
-        />
-      </div>
-      <p className={`text-sm font-medium ${shown.regime === "swings" ? "text-primary" : "text-danger"}`} role="status">
-        {t(`experiments.circuit.change.${shown.regime}`)}
-      </p>
-      <Figures
-        tiles={[
-          {
-            key: "period",
-            label: t("experiments.circuit.figures.period"),
-            value: shown.period_s,
-            digits: 2,
-            unit: "s",
-          },
-          { key: "swings", label: t("experiments.circuit.figures.swings"), value: shown.swings, digits: 0 },
-          {
-            key: "peak",
-            label: t("experiments.circuit.figures.peak"),
-            value: shown.peak_current_a * 1000,
-            digits: 1,
-            unit: "mA",
-          },
-          { key: "quality", label: t("experiments.circuit.figures.quality"), value: shown.quality, digits: 1 },
-          {
-            key: "critical",
-            label: t("experiments.circuit.figures.critical"),
-            value: shown.critical_ohm,
-            digits: 0,
-            unit: "Ω",
-          },
-        ]}
-      />
-      <SeriesChart
-        rows={rows}
-        series={[{ key: "current", label: t("experiments.circuit.chart.current"), color: hue(COIL_HUE) }]}
-        axes={[
-          {
-            id: "y",
-            title: `${t("experiments.circuit.chart.current")} (mA)`,
-            format: (v) => formatNumber(v, 1, locale),
-            includeZero: true,
-          },
-        ]}
-        x={{
-          key: "s",
-          title: `${t("experiments.circuit.chart.time")} (s)`,
-          format: (v) => formatNumber(v, 1, locale),
-        }}
-      />
-    </WidgetCard>
-  );
-}
-
-function CircuitModel() {
-  const { t } = useTranslation();
-  const s = (key: string) => t(`experiments.circuit.symbols.${key}`);
-  return (
-    <>
-      <p>{t("experiments.circuit.model.intro")}</p>
-      <Equation
-        tex={String.raw`u_C = \frac{q}{C}`}
-        reads={t("experiments.circuit.model.capacitor")}
-        symbols={[
-          { tex: "u_C", meaning: s("uc"), unit: "V" },
-          { tex: "q", meaning: s("q"), unit: "C" },
-          { tex: "C", meaning: s("c"), unit: "F" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`u_L = L\,\frac{di}{dt}`}
-        reads={t("experiments.circuit.model.coil")}
-        symbols={[
-          { tex: "u_L", meaning: s("ul"), unit: "V" },
-          { tex: "L", meaning: s("l"), unit: "H" },
-          { tex: "i", meaning: s("i"), unit: "A" },
-          { tex: "t", meaning: s("t"), unit: "s" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`L\,\frac{di}{dt} + R\,i = \frac{q}{C}, \qquad i = -\frac{dq}{dt}`}
-        reads={t("experiments.circuit.model.loop")}
-        symbols={[{ tex: "R", meaning: s("r"), unit: "Ω" }]}
-      />
-      <Equation
-        tex={String.raw`L\,\ddot q + R\,\dot q + \frac{q}{C} = 0 \quad\Longleftrightarrow\quad m\,\ddot x + b\,\dot x + k\,x = 0`}
-        reads={t("experiments.circuit.model.twin")}
-        symbols={[
-          { tex: "m", meaning: s("m"), unit: "kg" },
-          { tex: "b", meaning: s("b"), unit: "N·s/m" },
-          { tex: "k", meaning: s("k"), unit: "N/m" },
-          { tex: "x", meaning: s("x"), unit: "m" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`T_0 = 2\pi\sqrt{L\,C}, \qquad T = \frac{2\pi}{\sqrt{\dfrac{1}{LC} - \left(\dfrac{R}{2L}\right)^2}}`}
-        reads={t("experiments.circuit.model.period")}
-        symbols={[
-          { tex: "T_0", meaning: s("t0"), unit: "s" },
-          { tex: "T", meaning: s("period"), unit: "s" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`R_\mathrm{c} = 2\,\sqrt{\frac{L}{C}}`}
-        reads={t("experiments.circuit.model.critical")}
-        symbols={[{ tex: String.raw`R_\mathrm{c}`, meaning: s("rc"), unit: "Ω" }]}
-      />
-    </>
-  );
-}
-
-function CircuitTrick({ circuit }: { circuit: Circuit }) {
-  const { t } = useTranslation();
-  const locale = useLocale();
-  const hue = useChartHue();
-  const span = chartSpanS(circuit);
-  const rows = useMemo(
-    () =>
-      Array.from({ length: CHART_POINTS }, (_, k) => {
-        const s = (span * k) / (CHART_POINTS - 1);
-        const [inCapacitor, inCoil] = energies(circuit, s);
-        return { s, capacitor: inCapacitor * 1000, coil: inCoil * 1000, left: (inCapacitor + inCoil) * 1000 };
-      }),
-    [circuit, span],
-  );
-  return (
-    <>
-      <p>{t("experiments.circuit.sweet.inertia")}</p>
-      <p>{t("experiments.circuit.sweet.twin")}</p>
-      <p>{t("experiments.circuit.sweet.numbers")}</p>
-      <p>{t("experiments.circuit.sweet.critical")}</p>
-      <p className="text-sm text-secondary">{t("experiments.circuit.chart.energy_hint")}</p>
-      <SeriesChart
-        rows={rows}
-        series={[
-          { key: "capacitor", label: t("experiments.circuit.chart.capacitor"), color: hue(CAPACITOR_HUE) },
-          { key: "coil", label: t("experiments.circuit.chart.coil"), color: hue(COIL_HUE) },
-          { key: "left", label: t("experiments.circuit.chart.left"), color: hue(LEFT_HUE), dashed: true },
-        ]}
-        axes={[
-          {
-            id: "y",
-            title: `${t("experiments.circuit.chart.energy")} (mJ)`,
-            format: (v) => formatNumber(v, 1, locale),
-            includeZero: true,
-          },
-        ]}
-        x={{
-          key: "s",
-          title: `${t("experiments.circuit.chart.time")} (s)`,
-          format: (v) => formatNumber(v, 1, locale),
-        }}
-      />
-    </>
-  );
-}
-
-function CircuitComputed() {
-  const { t } = useTranslation();
-  const c = (key: string) => t(`experiments.circuit.computed.${key}`);
-  return (
-    <>
-      <p>{c("system")}</p>
-      <Equation
-        tex={String.raw`q(t) = q_0\,e^{-\gamma t}\left(\cos\omega_d t + \frac{\gamma}{\omega_d}\,\sin\omega_d t\right), \qquad i(t) = q_0\,\frac{\omega_0^2}{\omega_d}\,e^{-\gamma t}\,\sin\omega_d t`}
-        reads={c("exact")}
-        symbols={[
-          { tex: "q_0 = C\\,U_0", meaning: c("q0"), unit: "C" },
-          { tex: String.raw`\omega_0 = 1/\sqrt{LC}`, meaning: c("omega0"), unit: "1/s" },
-          { tex: String.raw`\gamma = R/2L`, meaning: c("gamma"), unit: "1/s" },
-          { tex: String.raw`\omega_d = \sqrt{\omega_0^2 - \gamma^2}`, meaning: c("omega_d"), unit: "1/s" },
-        ]}
-      />
-      <p>{c("check")}</p>
-      <p>{c("left_out")}</p>
-    </>
   );
 }

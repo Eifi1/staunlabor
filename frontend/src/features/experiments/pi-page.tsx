@@ -6,18 +6,11 @@ import {
   Button,
   Input,
   StaticLegend,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeaderCell,
-  TableRow,
   seriesLegendEntries,
   useDescribeApiFailure,
   useFrameLoop,
 } from "@eifi1/ui-kit";
 import { logX } from "@eifi1/ui-kit/chart";
-import { Equation } from "@eifi1/ui-kit/math";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -28,28 +21,23 @@ import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
+import { PiComputed, PiModel, PiTrick } from "./pi-sections";
+import { type DigitRow, DigitsView } from "./pi-views";
 import { useRunning } from "./play";
 import type { PreviewProps } from "./preview-mode";
 import {
   DECIMALS,
-  EXAMPLES,
   FIRST_YEAR,
   LAST_YEAR,
   LONG_DATE,
   SHORT_DATE,
   STATION_DECIMALS,
-  borders,
   dateStrings,
   decimals,
-  expectedWait,
   foundChance,
 } from "./simulate/pi";
-import { SIDE, VIEW_FRAME } from "./stage";
+import { SIDE } from "./stage";
 import { useExperimentsDefaults, usePiDate } from "./use-experiments";
-
-/** The strip of digits: slots across, a slot's width, the margin, a row's height. */
-const VIEW = { width: 320, margin: 8, slots: 34, row: 58, top: 4 } as const;
-const SLOT = (VIEW.width - 2 * VIEW.margin) / VIEW.slots;
 
 const SHORT_HUE = 2;
 const LONG_HUE = 4;
@@ -190,151 +178,6 @@ export function PiPreview({ paused }: PreviewProps) {
 
 /** The digits either side the strip has room for. */
 const CONTEXT_SHOWN = 14;
-
-/** One search in the strip: its digits, where they stand (`undefined` while
- *  the server is asked, `null` where they are not there), the decimals round
- *  them, and whether they are found (lit) or only being looked at. */
-interface DigitRow {
-  label: string;
-  string: string;
-  first: number | null | undefined;
-  before: string;
-  after: string;
-  lit: boolean;
-  hue: number;
-}
-
-/**
- * The decimals round each search as a strip: the digits searched for in the
- * middle, boxed and lit in their colour where they stand, the decimals before
- * and after them fading out, "3." ahead of the first; a dashed, empty box where
- * they are not among the million.
- */
-function DigitsView({ rows }: { rows: DigitRow[] }) {
-  const { t } = useTranslation();
-  const locale = useLocale();
-  const hue = useChartHue();
-  const height = VIEW.top + rows.length * VIEW.row;
-  return (
-    <svg
-      viewBox={`0 0 ${VIEW.width} ${height}`}
-      role="img"
-      aria-label={t("experiments.pi.view")}
-      className={`select-none ${VIEW_FRAME}`}
-    >
-      {rows.map((row, r) => {
-        const y = VIEW.top + r * VIEW.row;
-        const k = row.string.length;
-        const start = Math.floor((VIEW.slots - k) / 2);
-        const side = Math.min(start, VIEW.slots - start - k);
-        const before = row.first ? row.before.slice(-side) : "";
-        const after = row.first ? row.after.slice(0, side) : "";
-        const x = (slot: number) => VIEW.margin + (slot + 0.5) * SLOT;
-        const fade = (distance: number) => 1 - (0.75 * distance) / side;
-        const colour = hue(row.hue);
-        const where =
-          row.first === undefined
-            ? t("experiments.pi.view_searching")
-            : row.first === null
-              ? t("experiments.pi.view_absent")
-              : t("experiments.pi.view_place", { place: formatNumber(row.first, 0, locale) });
-        // "3." ahead of the first decimal, where the strip reaches back to it.
-        const lead = row.first !== null && row.first !== undefined && row.first - 1 < side ? "3." : "";
-        return (
-          <g key={r}>
-            <text x={VIEW.margin} y={y + 15} fontSize={11} className="fill-current">
-              {row.label}
-            </text>
-            <text x={VIEW.width - VIEW.margin} y={y + 15} fontSize={11} textAnchor="end" fill={colour}>
-              {where}
-            </text>
-            <rect
-              x={VIEW.margin + start * SLOT - 1.5}
-              y={y + 23}
-              width={k * SLOT + 3}
-              height={24}
-              rx={4}
-              fill={row.lit ? colour : "none"}
-              fillOpacity={row.lit ? 0.22 : 0}
-              stroke={row.first === null ? "currentColor" : colour}
-              strokeWidth={row.lit ? 2 : 1.25}
-              strokeDasharray={row.first === null ? "3 3" : undefined}
-              vectorEffect="non-scaling-stroke"
-            />
-            {row.first !== null &&
-              [...row.string].map((digit, i) => (
-                <text
-                  key={`m${i}`}
-                  x={x(start + i)}
-                  y={y + 40}
-                  fontSize={14}
-                  textAnchor="middle"
-                  fontFamily="ui-monospace, monospace"
-                  fontWeight={row.lit ? 700 : 400}
-                  className="fill-current"
-                >
-                  {row.first === undefined ? "·" : digit}
-                </text>
-              ))}
-            {row.first === null && (
-              <text
-                x={x(start + (k - 1) / 2)}
-                y={y + 40}
-                fontSize={13}
-                textAnchor="middle"
-                fontFamily="ui-monospace, monospace"
-                className="fill-current"
-                opacity={0.6}
-              >
-                {row.string}
-              </text>
-            )}
-            {[...before].map((digit, i) => (
-              <text
-                key={`b${i}`}
-                x={x(start - before.length + i)}
-                y={y + 40}
-                fontSize={13}
-                textAnchor="middle"
-                fontFamily="ui-monospace, monospace"
-                className="fill-current"
-                opacity={fade(before.length - i)}
-              >
-                {digit}
-              </text>
-            ))}
-            {lead && (
-              <text
-                x={VIEW.margin + (start - before.length) * SLOT - 1}
-                y={y + 40}
-                fontSize={13}
-                textAnchor="end"
-                fontFamily="ui-monospace, monospace"
-                className="fill-current"
-              >
-                {lead}
-              </text>
-            )}
-            {[...after].map((digit, i) => (
-              <text
-                key={`a${i}`}
-                x={x(start + k + i)}
-                y={y + 40}
-                fontSize={13}
-                textAnchor="middle"
-                fontFamily="ui-monospace, monospace"
-                className="fill-current"
-                opacity={fade(i + 1)}
-              >
-                {digit}
-              </text>
-            ))}
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
 
 /** A find as a row of the strip, or the strings waiting for their answer. */
 function rowOf(label: string, string: string, find: PiFind | null, hue: number): DigitRow {
@@ -525,150 +368,5 @@ function ChanceCard({ held }: { held: Held }) {
         <p className="text-sm text-secondary">{t("experiments.frame.held")}</p>
       )}
     </WidgetCard>
-  );
-}
-
-function PiModel() {
-  const { t } = useTranslation();
-  const s = (key: string) => t(`experiments.pi.symbols.${key}`);
-  const n = { tex: "N", meaning: s("N"), unit: "1" };
-  const k = { tex: "k", meaning: s("k"), unit: "1" };
-  const lambda = { tex: String.raw`\lambda`, meaning: s("lambda"), unit: "1" };
-  return (
-    <>
-      <p>{t("experiments.pi.model.intro")}</p>
-      <Equation
-        tex={String.raw`\lambda = \frac{N - k + 1}{10^{k}}`}
-        reads={t("experiments.pi.model.finds")}
-        symbols={[lambda, n, k]}
-      />
-      <Equation
-        tex={String.raw`P = 1 - e^{-\lambda}`}
-        reads={t("experiments.pi.model.chance")}
-        symbols={[{ tex: "P", meaning: s("P"), unit: "1" }, lambda]}
-      />
-      <Figures
-        tiles={[
-          {
-            key: "six_page",
-            label: t("experiments.pi.model.six_page"),
-            value: 100 * foundChance(DECIMALS, SHORT_DATE),
-            digits: 1,
-          },
-          {
-            key: "eight_page",
-            label: t("experiments.pi.model.eight_page"),
-            value: 100 * foundChance(DECIMALS, LONG_DATE),
-            digits: 1,
-          },
-          {
-            key: "six_station",
-            label: t("experiments.pi.model.six_station"),
-            value: 100 * foundChance(STATION_DECIMALS, SHORT_DATE),
-            digits: 3,
-          },
-          {
-            key: "eight_station",
-            label: t("experiments.pi.model.eight_station"),
-            value: 100 * foundChance(STATION_DECIMALS, LONG_DATE),
-            digits: 1,
-          },
-        ]}
-      />
-      <p>{t("experiments.pi.model.station")}</p>
-      <p>{t("experiments.pi.model.real")}</p>
-    </>
-  );
-}
-
-function PiComputed() {
-  const { t } = useTranslation();
-  const c = (key: string) => t(`experiments.pi.computed.${key}`);
-  return (
-    <>
-      <p>{c("system")}</p>
-      {/* On two lines and three: on one, each ran past a phone's screen. */}
-      <Equation
-        tex={String.raw`\begin{aligned} \frac{1}{\pi} &= \frac{\sqrt{10005}}{4270934400} \sum_{j=0}^{\infty} t_j, \\ t_j &= \frac{(-1)^j\,(6j)!\,(A + B\,j)}{(3j)!\,(j!)^3\,C^{3j}} \end{aligned}`}
-        reads={c("series")}
-        symbols={[
-          { tex: "t_j", meaning: c("t"), unit: "1" },
-          { tex: "j", meaning: c("j"), unit: "1" },
-          { tex: "A, B, C", meaning: c("abc"), unit: "1" },
-        ]}
-      />
-      <p>{c("split")}</p>
-      <Equation
-        tex={String.raw`\begin{aligned} P_{ab} &= P_{am}\,P_{mb}, \quad Q_{ab} = Q_{am}\,Q_{mb}, \\ T_{ab} &= Q_{mb}\,T_{am} + P_{am}\,T_{mb}, \\ \pi &= \frac{426880\,\sqrt{10005}\;Q_{0n}}{T_{0n}} \end{aligned}`}
-        reads={c("join")}
-        symbols={[
-          { tex: "P, Q, T", meaning: c("PQT"), unit: "1" },
-          { tex: "a, m, b", meaning: c("amb"), unit: "1" },
-          { tex: "n", meaning: c("n"), unit: "1" },
-        ]}
-      />
-      <p>{c("kept")}</p>
-      <p>{c("check")}</p>
-      <p>{c("left_out")}</p>
-    </>
-  );
-}
-
-/** The strings the page tabulates: their borders, their wait, and where the
- *  server found them in the million. */
-function PiTrick({ examples }: { examples: PiFind[] | null }) {
-  const { t } = useTranslation();
-  const locale = useLocale();
-  const s = (key: string) => t(`experiments.pi.symbols.${key}`);
-  return (
-    <>
-      <p>{t("experiments.pi.sweet.trick")}</p>
-      <Equation
-        tex={String.raw`W = \sum_{L \in R} 10^{L}`}
-        reads={t("experiments.pi.sweet.wait")}
-        symbols={[
-          { tex: "W", meaning: s("W"), unit: "1" },
-          { tex: "R", meaning: s("R") },
-          { tex: "L", meaning: s("L"), unit: "1" },
-        ]}
-      />
-      <Table density="compact" aria-label={t("experiments.pi.sweet.table")}>
-        <TableHead>
-          <TableRow>
-            <TableHeaderCell>{t("experiments.pi.sweet.string")}</TableHeaderCell>
-            <TableHeaderCell>{t("experiments.pi.sweet.borders")}</TableHeaderCell>
-            <TableHeaderCell align="end">{t("experiments.pi.sweet.waits")}</TableHeaderCell>
-            <TableHeaderCell align="end">{t("experiments.pi.sweet.first")}</TableHeaderCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {EXAMPLES.map((string) => {
-            const found = examples?.find((e) => e.string === string);
-            const ends = borders(string);
-            return (
-              <TableRow key={string}>
-                <TableHeaderCell scope="row" size="sm">
-                  <span className="font-mono">{string}</span>
-                </TableHeaderCell>
-                <TableCell className="tabular-nums">{ends.length > 0 ? ends.join(", ") : "–"}</TableCell>
-                <TableCell align="end" className="tabular-nums">
-                  {formatNumber(expectedWait(string), 0, locale)}
-                </TableCell>
-                <TableCell align="end" className="tabular-nums">
-                  {found === undefined
-                    ? "…"
-                    : found.first === null
-                      ? t("experiments.pi.sweet.none")
-                      : formatNumber(found.first, 0, locale)}
-                </TableCell>
-              </TableRow>
-            );
-          })}
-        </TableBody>
-      </Table>
-      <p>{t("experiments.pi.sweet.clumps")}</p>
-      <p>{t("experiments.pi.sweet.luck")}</p>
-      <p>{t("experiments.pi.sweet.nines")}</p>
-    </>
   );
 }

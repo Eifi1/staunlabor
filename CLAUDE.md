@@ -51,7 +51,7 @@ Test Task* is `npm run check`; `.vscode/tasks.json` has the rest, and
 | `npm run check:versioning` | The versions agree across the release's files; the branch's commits are Conventional Commits |
 | `npm run check:security` | server-kit's dependency audit + the UI kit's `eifi1-npm-audit` (`npm audit`, high and up; `--ignore-until-fixed ID=reason` as server-kit's) |
 | `npm run check:deadcode` | vulture and ts-prune against their baselines (empty, and to stay so) |
-| `npm run check:size` | Files, functions and complexity against the two `.code-size-baseline` ratchets (`scripts/check-code-size.py`, `.cjs`) |
+| `npm run check:size` | Files, functions and complexity against the two `.code-size-baseline` ratchets, both empty (`scripts/check-code-size.py`, `.cjs`) |
 | `npm run check:frontend` | prettier + eslint + tsc + vitest with coverage + build |
 | `npm run check:backend` | `scripts/check-backend.sh`: ruff check + ruff format + pytest with coverage (the accounts' tests on PostgreSQL) |
 | `npm run format` | Prettier rewrites the frontend (120 columns) |
@@ -105,8 +105,9 @@ backend/alembic/        the migrations (0001: the accounts' tables, 0002: the fe
 frontend/src/
   app/                  routes (every page but the overview lazy), router link
   features/experiments/ the pages, the views, the overview, the page of every
-                        exhibit, the weekly pick, simulate/ (the time loops,
-                        ported from the engine)
+                        exhibit (a long one as <id>-page: the play, -sections:
+                        the text, -views: the drawings), the weekly pick,
+                        simulate/ (the time loops, ported from the engine)
   features/course/      the basics: the course's lessons 0–6 and its cheat sheet
   features/site/        the footer, the about page, the imprint, the privacy policy
   shared/               api, i18n, state, charts, ui, lib (storage-keys.ts)
@@ -149,8 +150,8 @@ frontend/src/
 * **Size limits** (Marcel, 2026-12-11), in code lines (comments and docstrings
   are free): a file 600 (aim 400), a function 100 (50), a component 250 (150);
   complexity at most 15 in Python, 20 in TypeScript. What was over on that day
-  is listed in `backend/` and `frontend/.code-size-baseline`: it may shrink, not
-  grow, so split before adding to it, then `--update` (the scripts' docstrings).
+  was listed in `backend/` and `frontend/.code-size-baseline`; both are empty
+  since 2026-12-12 and stay so: split before a file or function reaches a limit.
 * **Conventional Commits**, headers of at most 100 characters; a release is
   cut by `release.yml` on main, a deploy is `deploy.yml`, by hand.
 

@@ -10,13 +10,10 @@ import {
   seriesLegendEntries,
   useFrameLoop,
 } from "@eifi1/ui-kit";
-import { logAxis } from "@eifi1/ui-kit/chart";
-import { Equation } from "@eifi1/ui-kit/math";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
@@ -24,45 +21,31 @@ import { settingNumber, useCheckSetting, useTakeCheckRequest } from "./check-set
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
 import { SpeedToggle } from "./play-controls";
-import { G } from "./simulate/constants";
+import { RingBuild, RingComputed, RingModel, RingTrick } from "./ring-sections";
+import { FlightView, HUE, KINDS, type Kind, ringFill } from "./ring-views";
 import {
   PRESS_S,
   RAMP_S,
   STEP_S,
   advance,
   close,
-  figures,
   floatHeightM,
   lagDeg,
   letGo,
-  massKg,
   rest,
-  steady,
   type Coil,
   type Ring,
   type State,
 } from "./simulate/ring";
-import { SIDE, STAGE, VIEW_FRAME } from "./stage";
+import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
-
-/** The exhibit's four rings, in the order the defaults give them. */
-const KINDS = ["aluminium", "copper", "slit", "cold"] as const;
-type Kind = (typeof KINDS)[number];
 
 /** Real time, a quarter, and a twentieth: at that the mains' 50 Hz is 2.5 Hz,
  *  and the currents' directions can be followed in the close-up. */
 const SPEEDS = [1, 0.25, 0.05] as const;
 type Speed = (typeof SPEEDS)[number];
-
-/** The hues: the coil's current, the ring's, and each ring's line. */
-const HUE = { coil: 1, ring: 0, aluminium: 2, copper: 3, slit: 6, cold: 4 } as const;
-
-/** The tall view: up to this height above the coil, m. */
-const FLIGHT_TOP_M = 3;
 /** The close-up: this far above the coil's top, m. */
 const CLOSE_TOP_M = 0.16;
-/** The voltage slider, V. */
-const VOLTS = { min: 20, max: 230 } as const;
 
 /** The scope: a point every this many steps (0.5 ms), the last this many
  *  points kept, two cycles of 50 Hz shown from a rising zero of the coil's
@@ -83,11 +66,6 @@ const QUIET_A = 1e-3;
 /** The preview: the rings in turn, each pressed, flown, landed and rested. */
 const PREVIEW_ORDER: Kind[] = ["aluminium", "copper", "cold", "slit"];
 const PREVIEW_REST_S = 0.8;
-
-/** The trick's chart: heights from the coil's top, cm, and the rings that
- *  feel a push (the slit ring feels none, nothing a logarithmic axis can draw). */
-const CHART_CM = Array.from({ length: 81 }, (_, k) => k * 0.2);
-const LIFTING = ["aluminium", "copper", "cold"] as const;
 
 type Mode = "idle" | "press" | "hold";
 
@@ -236,87 +214,6 @@ export function RingPreview({ paused }: PreviewProps) {
     <RingPlay coil={data.coil} rings={data.rings as Ring[]} kind="aluminium" preview paused={paused} />
   ) : (
     <PreviewPending />
-  );
-}
-
-/** A ring's colour in the drawings. */
-function ringFill(kind: Kind, hue: (i: number) => string): string {
-  return kind === "slit" ? hue(HUE.aluminium) : hue(HUE[kind]);
-}
-
-/** The coil with its core standing up out of it and the ring, up to three
- *  metres, with the highest point of this flight. */
-function FlightView({ kind, z, peak }: { kind: Kind; z: number; peak: number }) {
-  const { t } = useTranslation();
-  const locale = useLocale();
-  const hue = useChartHue();
-  const ground = 200;
-  const scale = 174 / FLIGHT_TOP_M;
-  const top = ground - 12;
-  const y = (m: number) => top - Math.min(m, FLIGHT_TOP_M) * scale;
-  const above = z > FLIGHT_TOP_M;
-  return (
-    <svg
-      viewBox="0 0 160 210"
-      role="img"
-      aria-label={t("experiments.ring.view")}
-      className={`${VIEW_FRAME} ${STAGE.wide}`}
-    >
-      {[0, 1, 2, 3].map((m) => (
-        <g key={m}>
-          <line x1={26} x2={30} y1={y(m)} y2={y(m)} stroke="currentColor" vectorEffect="non-scaling-stroke" />
-          <text x={23} y={y(m) + 3} fontSize={8} textAnchor="end" fill="currentColor">
-            {`${m} m`}
-          </text>
-        </g>
-      ))}
-      <line x1={30} x2={30} y1={y(0)} y2={y(FLIGHT_TOP_M)} stroke="currentColor" strokeOpacity={0.4} />
-      <line x1={8} x2={152} y1={ground} y2={ground} stroke="currentColor" />
-      {/* The core, a long iron rod, and the coil round its foot. */}
-      <rect x={75} y={y(0.6)} width={10} height={ground - y(0.6)} className="fill-current" fillOpacity={0.3} />
-      <rect x={62} y={top} width={36} height={ground - top} rx={1.5} fill={hue(HUE.coil)} fillOpacity={0.55} />
-      {peak > 0.005 && (
-        <g>
-          <line
-            x1={40}
-            x2={150}
-            y1={y(peak)}
-            y2={y(peak)}
-            stroke="currentColor"
-            strokeDasharray="3 2"
-            vectorEffect="non-scaling-stroke"
-          />
-          <text x={150} y={y(peak) - 3} fontSize={8} textAnchor="end" fill="currentColor">
-            {`${formatNumber(peak, 2, locale)} m`}
-          </text>
-        </g>
-      )}
-      {/* The ring edge on; the slit one in two pieces, its cut a gap. */}
-      {(kind === "slit"
-        ? [
-            [64, 21],
-            [87, 9],
-          ]
-        : [[64, 32]]
-      ).map(([x, width]) => (
-        <rect
-          key={x}
-          x={x}
-          y={y(z) - 4}
-          width={width}
-          height={4}
-          rx={1}
-          fill={ringFill(kind, hue)}
-          stroke="currentColor"
-          strokeWidth={0.6}
-        />
-      ))}
-      {above && (
-        <text x={80} y={y(FLIGHT_TOP_M) - 8} fontSize={8} textAnchor="middle" fill="currentColor">
-          {`↑ ${formatNumber(z, 2, locale)} m`}
-        </text>
-      )}
-    </svg>
   );
 }
 
@@ -474,6 +371,61 @@ function ScopeChart({ rows, lag }: { rows: { ms: number; coil: number; ring: num
   );
 }
 
+/** The preview's turn while idle: once the last ring has rested, the next is
+ *  pressed. Returns that ring, or null while the last still rests. */
+function previewTurn(s: Sim, dt: number): Kind | null {
+  s.rested += dt;
+  if (s.rested < PREVIEW_REST_S) return null;
+  s.rested = 0;
+  const next = PREVIEW_ORDER[s.turn % PREVIEW_ORDER.length];
+  s.turn += 1;
+  s.state = close(rest(), 0.0);
+  s.mode = "press";
+  s.peak = 0;
+  return next;
+}
+
+/** One step of the twin: a press lets go after PRESS_S; the scope keeps every
+ *  SCOPE_EVERY-th step, the latest SCOPE_KEPT of them. */
+function step(s: Sim, coil: Coil, ring: Ring) {
+  if (s.mode === "press" && s.state.closed && !s.state.opening && s.state.since_s >= PRESS_S) {
+    s.state = letGo(s.state);
+  }
+  s.state = advance(coil, ring, s.state);
+  s.steps += 1;
+  s.peak = Math.max(s.peak, s.state.z_m);
+  if (s.steps % SCOPE_EVERY !== 0) return;
+  s.scope.t.push(s.steps * STEP_S);
+  s.scope.coil.push(s.state.coil_a);
+  s.scope.ring.push(s.state.ring_a);
+  if (s.scope.t.length > SCOPE_KEPT) {
+    s.scope.t.shift();
+    s.scope.coil.shift();
+    s.scope.ring.shift();
+  }
+}
+
+/** The line under the drawings: waiting, the slit ring still, the held ring
+ *  released, ramping, too heavy or floating, or how high the last one flew. */
+function RingStatus({ kind, shown, float }: { kind: Kind; shown: Shown; float: number | null }) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const held = shown.mode === "hold";
+  let status = t("experiments.ring.play.waiting");
+  if (kind === "slit" && shown.mode !== "idle") status = t("experiments.ring.play.still");
+  else if (held && !shown.closed) status = t("experiments.ring.play.released");
+  else if (held && shown.since < RAMP_S) status = t("experiments.ring.play.ramping");
+  else if (held && float === null) status = t("experiments.ring.play.too_heavy");
+  else if (held && float !== null)
+    status = t("experiments.ring.play.floating", { cm: formatNumber(float * 100, 1, locale) });
+  else if (shown.peak > 0) status = t("experiments.ring.play.flew", { m: formatNumber(shown.peak, 2, locale) });
+  return (
+    <p className="text-sm font-medium text-primary" role="status">
+      {status}
+    </p>
+  );
+}
+
 function RingPlay({
   coil,
   rings,
@@ -544,39 +496,14 @@ function RingPlay({
   useFrameLoop(running, (dt) => {
     const s = sim.current;
     if (preview && s.mode === "idle") {
-      // The preview presses the next ring once the last has rested.
-      s.rested += dt;
-      if (s.rested < PREVIEW_REST_S) return;
-      s.rested = 0;
-      const next = PREVIEW_ORDER[s.turn % PREVIEW_ORDER.length];
-      s.turn += 1;
-      s.state = close(rest(), 0.0);
-      s.mode = "press";
-      s.peak = 0;
-      setPreviewKind(next);
+      const next = previewTurn(s, dt);
+      if (next !== null) setPreviewKind(next);
       return;
     }
     s.owed += (dt * speed) / STEP_S;
     const steps = Math.min(Math.floor(s.owed), MOST_STEPS);
     s.owed = Math.min(s.owed - steps, 1);
-    for (let n = 0; n < steps; n++) {
-      if (s.mode === "press" && s.state.closed && !s.state.opening && s.state.since_s >= PRESS_S) {
-        s.state = letGo(s.state);
-      }
-      s.state = advance(coil, ring, s.state);
-      s.steps += 1;
-      s.peak = Math.max(s.peak, s.state.z_m);
-      if (s.steps % SCOPE_EVERY === 0) {
-        s.scope.t.push(s.steps * STEP_S);
-        s.scope.coil.push(s.state.coil_a);
-        s.scope.ring.push(s.state.ring_a);
-        if (s.scope.t.length > SCOPE_KEPT) {
-          s.scope.t.shift();
-          s.scope.coil.shift();
-          s.scope.ring.shift();
-        }
-      }
-    }
+    for (let n = 0; n < steps; n++) step(s, coil, ring);
     const st = s.state;
     const quiet = !st.closed && st.z_m === 0 && st.v_m_s === 0 && Math.abs(st.ring_a) < QUIET_A;
     if (s.mode === "press" && !preview) {
@@ -631,14 +558,6 @@ function RingPlay({
   if (preview) return views;
 
   const held = shown.mode === "hold";
-  let status = t("experiments.ring.play.waiting");
-  if (kind === "slit" && shown.mode !== "idle") status = t("experiments.ring.play.still");
-  else if (held && !shown.closed) status = t("experiments.ring.play.released");
-  else if (held && shown.since < RAMP_S) status = t("experiments.ring.play.ramping");
-  else if (held && float === null) status = t("experiments.ring.play.too_heavy");
-  else if (held && float !== null)
-    status = t("experiments.ring.play.floating", { cm: formatNumber(float * 100, 1, locale) });
-  else if (shown.peak > 0) status = t("experiments.ring.play.flew", { m: formatNumber(shown.peak, 2, locale) });
   return (
     <WidgetCard
       title={t("experiments.ring.play.title")}
@@ -671,9 +590,7 @@ function RingPlay({
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-2xl`}>
           {views}
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <RingStatus kind={kind} shown={shown} float={float} />
           <ScopeChart rows={scopeRows} lag={lag} />
         </div>
         <div className={SIDE.column}>
@@ -717,245 +634,5 @@ function RingPlay({
         </div>
       </div>
     </WidgetCard>
-  );
-}
-
-function RingBuild({
-  coil,
-  ring,
-  kind,
-  onVoltage,
-}: {
-  coil: Coil;
-  ring: Ring;
-  kind: Kind;
-  onVoltage: (next: number) => void;
-}) {
-  const { t } = useTranslation();
-  const locale = useLocale();
-  const shown = useMemo(() => figures(coil, ring), [coil, ring]);
-  return (
-    <WidgetCard title={t("experiments.ring.change.title")} hint={t("experiments.ring.change.hint")}>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <SliderField
-          label={t("experiments.ring.change.voltage")}
-          unit="V"
-          value={coil.voltage_v}
-          min={VOLTS.min}
-          max={VOLTS.max}
-          step={5}
-          digits={0}
-          hint={t("experiments.ring.change.voltage_hint")}
-          onChange={onVoltage}
-        />
-      </div>
-      <p className="text-sm font-medium text-primary" role="status">
-        {shown.float_height_m === null
-          ? t(kind === "slit" ? "experiments.ring.change.slit" : "experiments.ring.change.heavy", {
-              ring: t(`experiments.ring.kinds.${kind}`),
-            })
-          : t("experiments.ring.change.status", {
-              ring: t(`experiments.ring.kinds.${kind}`),
-              m: formatNumber(shown.launch_height_m, 2, locale),
-              cm: formatNumber(shown.float_height_m * 100, 1, locale),
-            })}
-      </p>
-      <Figures
-        tiles={[
-          { key: "mass", label: t("experiments.ring.figures.mass"), value: shown.mass_kg * 1000, digits: 0, unit: "g" },
-          {
-            key: "resistance",
-            label: t("experiments.ring.figures.resistance"),
-            value: shown.resistance_ohm === null ? null : shown.resistance_ohm * 1e6,
-            digits: 1,
-            unit: "µΩ",
-          },
-          {
-            key: "inductance",
-            label: t("experiments.ring.figures.inductance"),
-            value: shown.self_inductance_h * 1e6,
-            digits: 3,
-            unit: "µH",
-          },
-          { key: "lag", label: t("experiments.ring.figures.lag"), value: shown.lag_deg, digits: 1, unit: "°" },
-          {
-            key: "push",
-            label: t("experiments.ring.figures.push"),
-            value: shown.push_per_weight,
-            digits: 0,
-            unit: "×",
-          },
-          {
-            key: "float",
-            label: t("experiments.ring.figures.float"),
-            value: shown.float_height_m === null ? null : shown.float_height_m * 100,
-            digits: 1,
-            unit: "cm",
-          },
-          {
-            key: "launch",
-            label: t("experiments.ring.figures.launch"),
-            value: shown.launch_height_m,
-            digits: 2,
-            unit: "m",
-          },
-          {
-            key: "tau",
-            label: t("experiments.ring.figures.tau"),
-            value: shown.time_constant_s === null ? null : shown.time_constant_s * 1000,
-            digits: 1,
-            unit: "ms",
-          },
-        ]}
-      />
-    </WidgetCard>
-  );
-}
-
-function RingModel() {
-  const { t } = useTranslation();
-  const s = (key: string) => t(`experiments.ring.symbols.${key}`);
-  return (
-    <>
-      <p>{t("experiments.ring.model.intro")}</p>
-      <Equation
-        tex={String.raw`L_2\,\frac{dI_2}{dt} + R\,I_2 = -M\,\frac{dI_1}{dt}`}
-        reads={t("experiments.ring.model.ring")}
-        symbols={[
-          { tex: "I_1", meaning: s("i1"), unit: "A" },
-          { tex: "I_2", meaning: s("i2"), unit: "A" },
-          { tex: "L_2", meaning: s("l2"), unit: "H" },
-          { tex: "R", meaning: s("r"), unit: "Ω" },
-          { tex: "M", meaning: s("m_mutual"), unit: "H" },
-          { tex: "t", meaning: s("t"), unit: "s" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`\varphi = \arctan\frac{\omega\,L_2}{R}`}
-        reads={t("experiments.ring.model.lag")}
-        symbols={[
-          { tex: String.raw`\varphi`, meaning: s("phi"), unit: "°" },
-          { tex: String.raw`\omega`, meaning: s("omega"), unit: "1/s" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`F = I_1\,I_2\,\frac{dM}{dz}`}
-        reads={t("experiments.ring.model.force")}
-        symbols={[
-          { tex: "F", meaning: s("f"), unit: "N" },
-          { tex: "z", meaning: s("z"), unit: "m" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`\langle F\rangle = I_1^2\,\frac{\omega^2 L_2\,M\,\left(-\frac{dM}{dz}\right)}{R^2 + \omega^2 L_2^2}`}
-        reads={t("experiments.ring.model.mean")}
-        symbols={[
-          { tex: String.raw`\langle F\rangle`, meaning: s("mean"), unit: "N" },
-          { tex: "I_1", meaning: s("i1_rms"), unit: "A" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`M(z) = k\,\sqrt{L_1 L_2}\;e^{-z/\ell}, \qquad \langle F\rangle(z_s) = m\,g`}
-        reads={t("experiments.ring.model.float")}
-        symbols={[
-          { tex: "k", meaning: s("k"), unit: "1" },
-          { tex: "L_1", meaning: s("l1"), unit: "H" },
-          { tex: String.raw`\ell`, meaning: s("ell"), unit: "m" },
-          { tex: "z_s", meaning: s("zs"), unit: "m" },
-          { tex: "m", meaning: s("m"), unit: "kg" },
-          { tex: "g", meaning: s("g"), unit: "m/s²" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`R = \rho\,\frac{2\pi a}{w\,h}`}
-        reads={t("experiments.ring.model.cold")}
-        symbols={[
-          { tex: String.raw`\rho`, meaning: s("rho"), unit: "Ω·m" },
-          { tex: "a", meaning: s("a"), unit: "m" },
-          { tex: "w", meaning: s("w"), unit: "m" },
-          { tex: "h", meaning: s("h"), unit: "m" },
-        ]}
-      />
-    </>
-  );
-}
-
-/** How the engine computes the press: both circuits and the ring as one system. */
-function RingComputed() {
-  const { t } = useTranslation();
-  const s = (key: string) => t(`experiments.ring.symbols.${key}`);
-  return (
-    <>
-      <p>{t("experiments.ring.computed.intro")}</p>
-      <Equation
-        tex={String.raw`\begin{aligned} L_1\dot I_1 + M\dot I_2 &= u(t) - R_1 I_1 - M'\,v\,I_2 \\ M\dot I_1 + L_2\dot I_2 &= -R\,I_2 - M'\,v\,I_1 \end{aligned}`}
-        reads={t("experiments.ring.computed.circuits")}
-        symbols={[
-          { tex: "u", meaning: s("u"), unit: "V" },
-          { tex: "R_1", meaning: s("r1"), unit: "Ω" },
-          { tex: "M'", meaning: s("m_prime"), unit: "H/m" },
-          { tex: "v", meaning: s("v"), unit: "m/s" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`\dot z = v, \qquad m\,\dot v = I_1 I_2\,M'(z) - m\,g - \mu\,m\,g\,\operatorname{sgn} v`}
-        reads={t("experiments.ring.computed.motion")}
-        symbols={[
-          { tex: "z", meaning: s("z"), unit: "m" },
-          { tex: "m", meaning: s("m"), unit: "kg" },
-          { tex: String.raw`\mu`, meaning: s("mu"), unit: "1" },
-        ]}
-      />
-      <p>{t("experiments.ring.computed.switch")}</p>
-      <p>{t("experiments.ring.computed.build")}</p>
-      <p>{t("experiments.ring.computed.left_out")}</p>
-    </>
-  );
-}
-
-/** The trick: the held ring's average push over its weight against its height,
- *  on a logarithmic scale; where a line crosses 1 the ring floats. */
-function RingTrick({ coil, rings }: { coil: Coil; rings: Ring[] }) {
-  const { t } = useTranslation();
-  const locale = useLocale();
-  const hue = useChartHue();
-  const rows = useMemo(
-    () =>
-      CHART_CM.map((cm) => {
-        const row: Record<string, number | null> = { cm };
-        for (const k of LIFTING) {
-          const ring = rings[KINDS.indexOf(k)];
-          // The kit's logarithmic axis takes the logarithm: 0 is the weight.
-          const share = steady(coil, ring, cm / 100).force_n / (massKg(ring) * G);
-          row[k] = share > 0 ? Math.log10(share) : null;
-        }
-        return row;
-      }),
-    [coil, rings],
-  );
-  const series = LIFTING.map((k) => ({ key: k, label: t(`experiments.ring.kinds.${k}`), color: hue(HUE[k]) }));
-  return (
-    <>
-      <p>{t("experiments.ring.sweet.lag")}</p>
-      <p>{t("experiments.ring.sweet.copper")}</p>
-      <p>{t("experiments.ring.sweet.cold")}</p>
-      <figure className="space-y-1">
-        <SeriesChart
-          rows={rows}
-          series={series}
-          axes={[logAxis({ id: "y", title: t("experiments.ring.chart.push"), locale })]}
-          x={{
-            key: "cm",
-            title: `${t("experiments.ring.chart.height")} (cm)`,
-            format: (v) => formatNumber(v, 0, locale),
-          }}
-          references={[{ axis: "y", value: 0, label: t("experiments.ring.chart.weight") }]}
-        />
-        <StaticLegend entries={seriesLegendEntries(series)} />
-        <figcaption className="text-center text-caption text-muted">
-          {t("experiments.ring.chart.caption", { v: formatNumber(coil.voltage_v, 0, locale) })}
-        </figcaption>
-      </figure>
-    </>
   );
 }
