@@ -1,4 +1,4 @@
-import { type Dispatch, type SetStateAction, useId, useMemo, useRef, useState } from "react";
+import { type Dispatch, type SetStateAction, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Shuffle, SkipForward } from "lucide-react";
 import { Button, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
@@ -6,9 +6,10 @@ import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import type { BrownianRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { BrownianComputed, BrownianModel, BrownianTrick, type Build, LINE_HUE } from "./brownian-sections";
+import { DROPLET_HUE, MicroscopeView } from "./brownian-views";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -27,15 +28,12 @@ import {
   STEP_S,
   WARMEST_C,
   type BrownianFigures,
-  diffusionUm2S,
   figures,
-  spreadUm,
   squares,
   walk,
 } from "./simulate/brownian";
-import { SIDE, STAGE, VIEW_FRAME } from "./stage";
+import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
-import { Equation } from "@eifi1/ui-kit/math";
 
 /** Real time, and faster for the whole run. */
 const SPEEDS = [1, 5] as const;
@@ -51,26 +49,9 @@ const PREVIEW_SPEED = 5;
 const PREVIEW_HOLD_S = 1.5;
 const PREVIEW_START = 0.25;
 
-/** The drawing: a square of 300 units, the field's circle 280 wide, so the
- *  field's 40 µm are 7 units each. */
-const VIEW = 300;
-const CIRCLE = 140;
-const PER_UM = (2 * CIRCLE) / FIELD_UM;
-/** The scale bar's length. */
-const BAR_UM = 5;
-
 /** The plot's points: every second picture; it is redrawn every fourth. */
 const CHART_STRIDE = 2;
 const CHART_EVERY = 4;
-
-const DROPLET_HUE = 2;
-const TRACK_HUE = 0;
-const LINE_HUE = 4;
-const HEAT_HUE = 6;
-
-/** The droplet and the water the reader set: the defaults' without their seed,
- *  which the run keeps apart. */
-type Build = Omit<BrownianRequest, "seed">;
 
 /**
  * Brownian motion (`experiments.brownian`): droplets of fat in water under a
@@ -160,95 +141,6 @@ export function BrownianPreview({ paused }: PreviewProps) {
     />
   ) : (
     <PreviewPending />
-  );
-}
-
-/** Where a droplet is drawn: its place in the field wrapped into the field's
- *  square, so a droplet that leaves on one side comes back on the other. */
-function wrapped(um: number): number {
-  return ((um % FIELD_UM) + FIELD_UM) % FIELD_UM;
-}
-
-/** The field of view: the droplets at the picture `step`, the first one from
- *  the middle with its track, and a scale bar. */
-function MicroscopeView({
-  run,
-  radiusUm,
-  spanUm,
-  step,
-}: {
-  run: ReturnType<typeof walk>;
-  radiusUm: number;
-  /** One step's spread, µm: the walk's unit. */
-  spanUm: number;
-  step: number;
-}) {
-  const { t } = useTranslation();
-  const hue = useChartHue();
-  const clip = useId();
-  const c = VIEW / 2;
-  const r = Math.max(1.2, radiusUm * PER_UM);
-  const droplets = [];
-  for (let i = 1; i < DRAWN; i++) {
-    const [sx, sy] = run.starts[i];
-    const x = wrapped(sx * FIELD_UM + run.xs[i][step] * spanUm);
-    const y = wrapped(sy * FIELD_UM + run.ys[i][step] * spanUm);
-    droplets.push(
-      <circle
-        key={i}
-        cx={c + (x - FIELD_UM / 2) * PER_UM}
-        cy={c + (y - FIELD_UM / 2) * PER_UM}
-        r={r}
-        fill={hue(DROPLET_HUE)}
-        fillOpacity={0.55}
-        stroke={hue(DROPLET_HUE)}
-        strokeWidth={0.8}
-      />,
-    );
-  }
-  // The first droplet, unwrapped, from the middle: its way as a line.
-  const track = run.xs[0]
-    .slice(0, step + 1)
-    .map((x, j) => `${j === 0 ? "M" : "L"}${c + x * spanUm * PER_UM},${c + run.ys[0][j] * spanUm * PER_UM}`)
-    .join(" ");
-  const bar = BAR_UM * PER_UM;
-  return (
-    <svg
-      viewBox={`0 0 ${VIEW} ${VIEW}`}
-      role="img"
-      aria-label={t("experiments.brownian.view")}
-      className={`select-none ${VIEW_FRAME} ${STAGE.wide}`}
-    >
-      <defs>
-        <clipPath id={clip}>
-          <circle cx={c} cy={c} r={CIRCLE} />
-        </clipPath>
-      </defs>
-      {/* The dark round the field, as an eyepiece shows it. */}
-      <path
-        d={`M0,0 H${VIEW} V${VIEW} H0 Z M${c - CIRCLE},${c} a${CIRCLE},${CIRCLE} 0 1,0 ${2 * CIRCLE},0 a${CIRCLE},${CIRCLE} 0 1,0 ${-2 * CIRCLE},0 Z`}
-        fillRule="evenodd"
-        className="fill-current"
-        fillOpacity={0.35}
-      />
-      <g clipPath={`url(#${clip})`}>
-        {droplets}
-        <path d={track} fill="none" stroke={hue(TRACK_HUE)} strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
-        <circle
-          cx={c + run.xs[0][step] * spanUm * PER_UM}
-          cy={c + run.ys[0][step] * spanUm * PER_UM}
-          r={r}
-          fill={hue(TRACK_HUE)}
-          fillOpacity={0.8}
-        />
-      </g>
-      <circle cx={c} cy={c} r={CIRCLE} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
-      {/* The scale bar, under the field. */}
-      <line x1={c - bar / 2} y1={VIEW - 14} x2={c + bar / 2} y2={VIEW - 14} stroke="currentColor" strokeWidth={2} />
-      <text x={c} y={VIEW - 18} textAnchor="middle" fontSize={10} className="fill-current">
-        {t("experiments.brownian.play.scale", { length: BAR_UM })}
-      </text>
-    </svg>
   );
 }
 
@@ -583,129 +475,5 @@ function BrownianChange({ build, onChange }: { build: Build; onChange: (next: Bu
         })}
       </p>
     </WidgetCard>
-  );
-}
-
-function BrownianModel() {
-  const { t } = useTranslation();
-  const s = (key: string) => t(`experiments.brownian.symbols.${key}`);
-  return (
-    <>
-      <p>{t("experiments.brownian.model.intro")}</p>
-      <Equation
-        tex={String.raw`\langle x^2 \rangle = 2\,D\,t`}
-        reads={t("experiments.brownian.model.squares")}
-        symbols={[
-          { tex: String.raw`\langle x^2 \rangle`, meaning: s("squares"), unit: "µm²" },
-          { tex: "x", meaning: s("x"), unit: "µm" },
-          { tex: "D", meaning: s("D"), unit: "µm²/s" },
-          { tex: "t", meaning: s("t"), unit: "s" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`D = \frac{k_\mathrm{B}\,T}{6\pi\,\eta\,r}`}
-        reads={t("experiments.brownian.model.diffusion")}
-        symbols={[
-          { tex: String.raw`k_\mathrm{B}`, meaning: s("kB"), unit: "J/K" },
-          { tex: "T", meaning: s("T"), unit: "K" },
-          { tex: String.raw`\eta`, meaning: s("eta"), unit: "Pa·s" },
-          { tex: "r", meaning: s("r"), unit: "m" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`\eta = A\,e^{B/(T - C)}`}
-        reads={t("experiments.brownian.model.viscosity")}
-        symbols={[
-          { tex: "A", meaning: s("A"), unit: "mPa·s" },
-          { tex: "B", meaning: s("B"), unit: "K" },
-          { tex: "C", meaning: s("C"), unit: "K" },
-        ]}
-      />
-      <p>{t("experiments.brownian.model.history")}</p>
-    </>
-  );
-}
-
-function BrownianComputed() {
-  const { t } = useTranslation();
-  const c = (key: string) => t(`experiments.brownian.computed.${key}`);
-  return (
-    <>
-      <p>{c("system")}</p>
-      <Equation
-        tex={String.raw`x_{j+1} = x_j + \sqrt{2\,D\,\Delta t}\;\xi_j`}
-        reads={c("step")}
-        symbols={[
-          { tex: "x_j", meaning: c("xj"), unit: "µm" },
-          { tex: String.raw`\Delta t`, meaning: c("dt"), unit: "s" },
-          { tex: String.raw`\xi_j`, meaning: c("xi"), unit: "1" },
-        ]}
-      />
-      <p>{c("random")}</p>
-      <Equation
-        tex={String.raw`\overline{x^2} = \frac{1}{2N}\sum_{i=1}^{N}\left(x_i^2 + y_i^2\right), \qquad \sigma_{\overline{x^2}} = \frac{2\,D\,t}{\sqrt{N}}`}
-        reads={c("measured")}
-        symbols={[
-          { tex: String.raw`\overline{x^2}`, meaning: c("mean"), unit: "µm²" },
-          { tex: "N", meaning: c("n"), unit: "1" },
-          { tex: "x_i, y_i", meaning: c("xy"), unit: "µm" },
-          { tex: String.raw`\sigma_{\overline{x^2}}`, meaning: c("error"), unit: "µm²" },
-        ]}
-      />
-      <p>{c("check")}</p>
-      <p>{c("left_out")}</p>
-    </>
-  );
-}
-
-function BrownianTrick({ build }: { build: Build }) {
-  const { t } = useTranslation();
-  const locale = useLocale();
-  const hue = useChartHue();
-  const { radius_um: radius, celsius } = build;
-  const chartRows = useMemo(() => {
-    // D as it is, and as it would be if the water stayed as thick as at 20 °C
-    // and only k_B·T grew: D(20 °C)·T/T(20 °C).
-    const at20 = diffusionUm2S(radius, 20);
-    return Array.from({ length: WARMEST_C - COLDEST_C + 1 }, (_, i) => {
-      const c = COLDEST_C + i;
-      return { c, full: diffusionUm2S(radius, c), heat: (at20 * (c + 273.15)) / (20 + 273.15) };
-    });
-  }, [radius]);
-  return (
-    <>
-      <p>{t("experiments.brownian.sweet.root")}</p>
-      <Figures
-        tiles={[1, 4, 16].map((seconds) => ({
-          key: `s${seconds}`,
-          label: t("experiments.brownian.sweet.after", { seconds }),
-          value: spreadUm(radius, celsius, seconds),
-          digits: 2,
-          unit: "µm",
-        }))}
-      />
-      <p>{t("experiments.brownian.sweet.warm")}</p>
-      <p className="text-sm text-secondary">{t("experiments.brownian.chart.heat_hint")}</p>
-      <SeriesChart
-        rows={chartRows}
-        series={[
-          { key: "full", label: t("experiments.brownian.chart.full"), color: hue(LINE_HUE) },
-          { key: "heat", label: t("experiments.brownian.chart.heat"), color: hue(HEAT_HUE), dashed: true },
-        ]}
-        axes={[
-          {
-            id: "y",
-            title: `${t("experiments.brownian.chart.diffusion")} (µm²/s)`,
-            format: (v) => formatNumber(v, 2, locale),
-            includeZero: true,
-          },
-        ]}
-        x={{
-          key: "c",
-          title: `${t("experiments.brownian.chart.celsius")} (°C)`,
-          format: (v) => formatNumber(v, 0, locale),
-        }}
-      />
-    </>
   );
 }
