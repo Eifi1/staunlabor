@@ -116,6 +116,59 @@ export function SlotPreview({ paused }: PreviewProps) {
   );
 }
 
+/** The rod's crossing of the pane and the room left at this turn, and the
+ *  slot's verdict, which the answer holds back. */
+function SlotReadings({
+  rod,
+  slot,
+  turn,
+  shown,
+  held,
+}: {
+  rod: Rod;
+  slot: Slot;
+  turn: number;
+  shown: SlotFigures;
+  held?: Held;
+}) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const cross = inPane(rod, turn) ? crossing(rod, turn) : null;
+  const room = roomM(rod, slot, turn);
+  const mm = (m: number) => formatNumber(m * 1000, 1, locale);
+  const cm = (m: number) => formatNumber(m * 100, 1, locale);
+  const tiles: Tile[] = [
+    { key: "turn", label: t("experiments.slot.play.turn"), value: turn * TO_DEG, digits: 0, unit: "°" },
+    { key: "height", label: t("experiments.slot.play.height"), value: cross && cross[1] * 100, digits: 1, unit: "cm" },
+    { key: "out", label: t("experiments.slot.play.out"), value: cross && cross[0] * 100, digits: 1, unit: "cm" },
+    {
+      key: "room",
+      label: t("experiments.slot.play.room"),
+      value: room === null ? null : room * 1000,
+      digits: 1,
+      unit: "mm",
+      tone: room !== null && room < 0 ? "danger" : undefined,
+      held: held ? !held.shown : false,
+    },
+  ];
+  const verdict =
+    slot === "hyperbola"
+      ? t("experiments.slot.play.passes", { room: mm(shown.hyperbola_room_m) })
+      : shown.arc_room_m < 0
+        ? t("experiments.slot.play.stuck", { depth: mm(-shown.arc_room_m), height: cm(shown.arc_tight_z_m) })
+        : t("experiments.slot.play.squeezes", { room: mm(shown.arc_room_m) });
+  return (
+    <>
+      {held && (
+        <HeldAnswer held={held}>
+          <p className="text-sm font-medium text-primary">{verdict}</p>
+        </HeldAnswer>
+      )}
+      <Figures tiles={tiles} />
+    </>
+  );
+}
+
 function SlotPlay({
   rod,
   shown,
@@ -136,7 +189,6 @@ function SlotPlay({
   held?: Held;
 } & PreviewMode) {
   const { t } = useTranslation();
-  const locale = useLocale();
   const { running, setRunning } = useRunning({ preview, paused });
   const [speed, setSpeed] = useState<Speed>(1);
   const [turn, setTurn] = useState(START_RAD);
@@ -183,30 +235,6 @@ function SlotPlay({
   );
   if (preview) return views;
 
-  const cross = inPane(rod, turn) ? crossing(rod, turn) : null;
-  const room = roomM(rod, slot, turn);
-  const mm = (m: number) => formatNumber(m * 1000, 1, locale);
-  const cm = (m: number) => formatNumber(m * 100, 1, locale);
-  const tiles: Tile[] = [
-    { key: "turn", label: t("experiments.slot.play.turn"), value: turn * TO_DEG, digits: 0, unit: "°" },
-    { key: "height", label: t("experiments.slot.play.height"), value: cross && cross[1] * 100, digits: 1, unit: "cm" },
-    { key: "out", label: t("experiments.slot.play.out"), value: cross && cross[0] * 100, digits: 1, unit: "cm" },
-    {
-      key: "room",
-      label: t("experiments.slot.play.room"),
-      value: room === null ? null : room * 1000,
-      digits: 1,
-      unit: "mm",
-      tone: room !== null && room < 0 ? "danger" : undefined,
-      held: held ? !held.shown : false,
-    },
-  ];
-  const verdict =
-    slot === "hyperbola"
-      ? t("experiments.slot.play.passes", { room: mm(shown.hyperbola_room_m) })
-      : shown.arc_room_m < 0
-        ? t("experiments.slot.play.stuck", { depth: mm(-shown.arc_room_m), height: cm(shown.arc_tight_z_m) })
-        : t("experiments.slot.play.squeezes", { room: mm(shown.arc_room_m) });
   return (
     <WidgetCard
       title={t("experiments.slot.play.title")}
@@ -247,12 +275,7 @@ function SlotPlay({
             checked={guides}
             onCheckedChange={(on: boolean) => onGuides?.(on)}
           />
-          {held && (
-            <HeldAnswer held={held}>
-              <p className="text-sm font-medium text-primary">{verdict}</p>
-            </HeldAnswer>
-          )}
-          <Figures tiles={tiles} />
+          <SlotReadings rod={rod} slot={slot} turn={turn} shown={shown} held={held} />
         </div>
       </div>
     </WidgetCard>
