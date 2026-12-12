@@ -160,7 +160,15 @@ def _hessenberg(a: list[list[float]], n: int) -> None:
                         a[j][m] += y * a[j][i]
 
 
-def _hqr(a: list[list[float]], n: int) -> tuple[list[float], list[float]]:  # noqa: C901 — the published algorithm, kept in its published shape
+def _hqr(a: list[list[float]], n: int) -> tuple[list[float], list[float]]:
+    """The eigenvalues of the upper Hessenberg ``a[1..n][1..n]``, as real parts
+    ``wr[1..n]`` and imaginary parts ``wi[1..n]``: EISPACK's ``hqr``.
+
+    Its sections are functions of their own since the size limits (Marcel,
+    2026-12-11), each named after the published section it holds and still
+    checkable line by line against it; the statements and their order are
+    the published ones, so the floats are too.
+    """
     wr = [0.0] * (n + 1)
     wi = [0.0] * (n + 1)
     anorm = 0.0
@@ -169,21 +177,10 @@ def _hqr(a: list[list[float]], n: int) -> tuple[list[float], list[float]]:  # no
             anorm += abs(a[i][j])
     nn = n
     t = 0.0
-    p = q = r = x = y = z = w = 0.0
     while nn >= 1:
         its = 0
         while True:
-            # Look for a single small subdiagonal element.
-            low = nn
-            while low >= 2:
-                s = abs(a[low - 1][low - 1]) + abs(a[low][low])
-                if s == 0.0:
-                    s = anorm
-                if abs(a[low][low - 1]) + s == s:
-                    a[low][low - 1] = 0.0
-                    break
-                low -= 1
-            low = max(low, 1)
+            low = _small_subdiagonal(a, nn, anorm)
             x = a[nn][nn]
             if low == nn:  # one root found
                 wr[nn] = x + t
@@ -193,20 +190,7 @@ def _hqr(a: list[list[float]], n: int) -> tuple[list[float], list[float]]:  # no
                 y = a[nn - 1][nn - 1]
                 w = a[nn][nn - 1] * a[nn - 1][nn]
                 if low == nn - 1:  # two roots found
-                    p = 0.5 * (y - x)
-                    q = p * p + w
-                    z = math.sqrt(abs(q))
-                    x += t
-                    if q >= 0.0:
-                        z = p + math.copysign(z, p)
-                        wr[nn - 1] = wr[nn] = x + z
-                        if z:
-                            wr[nn] = x - w / z
-                        wi[nn - 1] = wi[nn] = 0.0
-                    else:
-                        wr[nn - 1] = wr[nn] = x + p
-                        wi[nn] = z
-                        wi[nn - 1] = -z
+                    _two_roots(wr, wi, nn, x, y, w, t)
                     nn -= 2
                 else:
                     if its == _MAX_SWEEPS:
@@ -219,72 +203,138 @@ def _hqr(a: list[list[float]], n: int) -> tuple[list[float], list[float]]:  # no
                         y = x = 0.75 * s
                         w = -0.4375 * s * s
                     its += 1
-                    m = nn - 2
-                    while m >= low:
-                        z = a[m][m]
-                        r = x - z
-                        s = y - z
-                        p = (r * s - w) / a[m + 1][m] + a[m][m + 1]
-                        q = a[m + 1][m + 1] - z - r - s
-                        r = a[m + 2][m + 1]
-                        s = abs(p) + abs(q) + abs(r)
-                        p /= s
-                        q /= s
-                        r /= s
-                        if m == low:
-                            break
-                        u = abs(a[m][m - 1]) * (abs(q) + abs(r))
-                        v = abs(p) * (abs(a[m - 1][m - 1]) + abs(z) + abs(a[m + 1][m + 1]))
-                        if u + v == v:
-                            break
-                        m -= 1
-                    for i in range(m + 2, nn + 1):
-                        a[i][i - 2] = 0.0
-                        if i != m + 2:
-                            a[i][i - 3] = 0.0
-                    for k in range(m, nn):
-                        if k != m:
-                            p = a[k][k - 1]
-                            q = a[k + 1][k - 1]
-                            r = 0.0
-                            if k != nn - 1:
-                                r = a[k + 2][k - 1]
-                            x = abs(p) + abs(q) + abs(r)
-                            if x != 0.0:
-                                p /= x
-                                q /= x
-                                r /= x
-                        s = math.copysign(math.sqrt(p * p + q * q + r * r), p)
-                        if s != 0.0:
-                            if k == m:
-                                if low != m:
-                                    a[k][k - 1] = -a[k][k - 1]
-                            else:
-                                a[k][k - 1] = -s * x
-                            p += s
-                            x = p / s
-                            y = q / s
-                            z = r / s
-                            q /= p
-                            r /= p
-                            for j in range(k, nn + 1):
-                                p = a[k][j] + q * a[k + 1][j]
-                                if k != nn - 1:
-                                    p += r * a[k + 2][j]
-                                    a[k + 2][j] -= p * z
-                                a[k + 1][j] -= p * y
-                                a[k][j] -= p * x
-                            mmin = min(nn, k + 3)
-                            for i in range(low, mmin + 1):
-                                p = x * a[i][k] + y * a[i][k + 1]
-                                if k != nn - 1:
-                                    p += z * a[i][k + 2]
-                                    a[i][k + 2] -= p * r
-                                a[i][k + 1] -= p * q
-                                a[i][k] -= p
+                    m, p, q, r = _double_shift_start(a, nn, low, x, y, w)
+                    _double_shift_step(a, nn, low, m, p, q, r)
             if low >= nn - 1:
                 break
     return wr, wi
+
+
+def _small_subdiagonal(a: list[list[float]], nn: int, anorm: float) -> int:
+    """Look for a single small subdiagonal element: the row the active block
+    ending at ``nn`` starts at, the element that splits it off set to zero."""
+    low = nn
+    while low >= 2:
+        s = abs(a[low - 1][low - 1]) + abs(a[low][low])
+        if s == 0.0:
+            s = anorm
+        if abs(a[low][low - 1]) + s == s:
+            a[low][low - 1] = 0.0
+            break
+        low -= 1
+    return max(low, 1)
+
+
+def _two_roots(wr: list[float], wi: list[float], nn: int, x: float, y: float, w: float, t: float) -> None:
+    """Two roots found: the eigenvalues of the 2×2 block ending at ``nn``,
+    real or a complex pair, the shifts ``t`` taken so far added back."""
+    p = 0.5 * (y - x)
+    q = p * p + w
+    z = math.sqrt(abs(q))
+    x += t
+    if q >= 0.0:
+        z = p + math.copysign(z, p)
+        wr[nn - 1] = wr[nn] = x + z
+        if z:
+            wr[nn] = x - w / z
+        wi[nn - 1] = wi[nn] = 0.0
+    else:
+        wr[nn - 1] = wr[nn] = x + p
+        wi[nn] = z
+        wi[nn - 1] = -z
+
+
+def _double_shift_start(
+    a: list[list[float]], nn: int, low: int, x: float, y: float, w: float
+) -> tuple[int, float, float, float]:
+    """Look for two consecutive small subdiagonal elements: the row ``m`` the
+    double-shift step starts at, and its first column ``p, q, r``, scaled."""
+    p = q = r = 0.0
+    m = nn - 2
+    while m >= low:
+        z = a[m][m]
+        r = x - z
+        s = y - z
+        p = (r * s - w) / a[m + 1][m] + a[m][m + 1]
+        q = a[m + 1][m + 1] - z - r - s
+        r = a[m + 2][m + 1]
+        s = abs(p) + abs(q) + abs(r)
+        p /= s
+        q /= s
+        r /= s
+        if m == low:
+            break
+        u = abs(a[m][m - 1]) * (abs(q) + abs(r))
+        v = abs(p) * (abs(a[m - 1][m - 1]) + abs(z) + abs(a[m + 1][m + 1]))
+        if u + v == v:
+            break
+        m -= 1
+    return m, p, q, r
+
+
+def _double_shift_step(a: list[list[float]], nn: int, low: int, m: int, p: float, q: float, r: float) -> None:
+    """The double QR step on rows and columns ``m..nn``: a reflection per
+    column ``k``, the first from ``p, q, r``, the rest from the column itself."""
+    for i in range(m + 2, nn + 1):
+        a[i][i - 2] = 0.0
+        if i != m + 2:
+            a[i][i - 3] = 0.0
+    x = 0.0
+    for k in range(m, nn):
+        if k != m:
+            p, q, r, x = _next_column(a, nn, k)
+        s = math.copysign(math.sqrt(p * p + q * q + r * r), p)
+        if s != 0.0:
+            _reflect(a, nn, low, m, k, p, q, r, s, x)
+
+
+def _next_column(a: list[list[float]], nn: int, k: int) -> tuple[float, float, float, float]:
+    """The column under ``a[k][k − 1]`` the next reflection zeroes, as
+    ``p, q, r`` scaled by their sum ``x``, which is returned too."""
+    p = a[k][k - 1]
+    q = a[k + 1][k - 1]
+    r = 0.0
+    if k != nn - 1:
+        r = a[k + 2][k - 1]
+    x = abs(p) + abs(q) + abs(r)
+    if x != 0.0:
+        p /= x
+        q /= x
+        r /= x
+    return p, q, r, x
+
+
+def _reflect(
+    a: list[list[float]], nn: int, low: int, m: int, k: int, p: float, q: float, r: float, s: float, x: float
+) -> None:
+    """One reflection of the step, ``s`` its signed norm: the row modification,
+    then the column modification."""
+    if k == m:
+        if low != m:
+            a[k][k - 1] = -a[k][k - 1]
+    else:
+        a[k][k - 1] = -s * x
+    p += s
+    x = p / s
+    y = q / s
+    z = r / s
+    q /= p
+    r /= p
+    for j in range(k, nn + 1):
+        p = a[k][j] + q * a[k + 1][j]
+        if k != nn - 1:
+            p += r * a[k + 2][j]
+            a[k + 2][j] -= p * z
+        a[k + 1][j] -= p * y
+        a[k][j] -= p * x
+    mmin = min(nn, k + 3)
+    for i in range(low, mmin + 1):
+        p = x * a[i][k] + y * a[i][k + 1]
+        if k != nn - 1:
+            p += z * a[i][k + 2]
+            a[i][k + 2] -= p * r
+        a[i][k + 1] -= p * q
+        a[i][k] -= p
 
 
 def null_vector(matrix: list[list[complex]]) -> list[complex]:
