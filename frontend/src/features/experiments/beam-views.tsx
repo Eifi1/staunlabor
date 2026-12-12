@@ -6,16 +6,7 @@
  * this file the drawings. Each view's own comment says what it shows.
  */
 
-import {
-  useId,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type MouseEvent,
-  type PointerEvent,
-  type ReactNode,
-} from "react";
+import { useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { holdTouch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import {
@@ -138,7 +129,6 @@ export function BulbView({
   label: string;
   grip: string;
 }) {
-  const { t } = useTranslation();
   const glowId = useId();
   const [clock, setClock] = useState(0);
   const [held, setHeld] = useState(false);
@@ -208,71 +198,14 @@ export function BulbView({
     const next = inside(tube, magnet.x_m + move[0], magnet.y_m + move[1]);
     onSpot({ x: round(next.x), y: round(next.y) });
   };
-  let bar: ReactNode = null;
-  if (magnet) {
-    const at = poles(tube, magnet);
-    const half = (from: number, to: number) => {
-      const corners: [number, number][] = [];
-      for (const dx of [-BAR_HALF_M, BAR_HALF_M])
-        for (const dy of [-BAR_HALF_M, BAR_HALF_M])
-          for (const z of [from, to]) corners.push(onScreen([magnet.x_m + dx, magnet.y_m + dy, z], psi));
-      return hull(corners)
-        .map((c) => c.join(","))
-        .join(" ");
-    };
-    const nearZ = at.near[2];
-    const midZ = nearZ + magnet.length_m / 2;
-    const farZ = nearZ + magnet.length_m;
-    const [fx, fy] = onScreen([magnet.x_m, magnet.y_m, 0], psi);
-    const [px, py] = onScreen(at.near, psi);
-    const [qx, qy] = onScreen([magnet.x_m, magnet.y_m, farZ], psi);
-    const inner = magnet.north_in ? NORTH : SOUTH;
-    const outer = magnet.north_in ? SOUTH : NORTH;
-    bar = (
-      <>
-        <line
-          x1={fx}
-          y1={fy}
-          x2={px}
-          y2={py}
-          stroke="#ffffff"
-          strokeOpacity={0.5}
-          strokeWidth={0.1}
-          strokeDasharray="0.3 0.3"
-        />
-        <polygon points={half(nearZ, midZ)} fill={inner} stroke={ROOM} strokeWidth={0.08} />
-        <polygon points={half(midZ, farZ)} fill={outer} stroke={ROOM} strokeWidth={0.08} />
-        <text x={qx} y={qy + 0.45} fontSize={1.2} textAnchor="middle" fill="#ffffff" fontWeight={600}>
-          {magnet.north_in ? "S" : "N"}
-        </text>
-        <g
-          transform={`translate(${fx} ${fy})`}
-          role={onSpot ? "slider" : undefined}
-          tabIndex={onSpot ? 0 : undefined}
-          aria-label={onSpot ? t("experiments.beam.play.grip") : undefined}
-          aria-valuetext={onSpot ? grip : undefined}
-          aria-valuenow={onSpot ? Math.round(cm(magnet.x_m) * 10) / 10 : undefined}
-          aria-valuemin={onSpot ? -rb : undefined}
-          aria-valuemax={onSpot ? rb : undefined}
-          className={onSpot && !held ? "cursor-grab outline-none" : "outline-none"}
-          ref={onSpot ? holdTouch : undefined}
-          onKeyDown={keys}
-          onPointerDown={(e: PointerEvent<SVGGElement>) => {
-            const svg = e.currentTarget.ownerSVGElement;
-            if (!onSpot || !svg) return;
-            e.stopPropagation();
-            svg.setPointerCapture?.(e.pointerId);
-            holding.current = true;
-            setHeld(true);
-          }}
-        >
-          <circle r={1.6} fill="transparent" />
-          <circle r={0.9} fill="none" stroke="#ffffff" strokeWidth={0.12} strokeDasharray="0.35 0.25" />
-          <path d="M -1.3 0 h 0.8 M 0.5 0 h 0.8 M 0 -1.3 v 0.8 M 0 0.5 v 0.8" stroke="#ffffff" strokeWidth={0.1} />
-        </g>
-      </>
-    );
-  }
+  const grab = (e: PointerEvent<SVGGElement>) => {
+    const svg = e.currentTarget.ownerSVGElement;
+    if (!onSpot || !svg) return;
+    e.stopPropagation();
+    svg.setPointerCapture?.(e.pointerId);
+    holding.current = true;
+    setHeld(true);
+  };
   return (
     <svg
       viewBox={`${VIEW.left} ${VIEW.top} ${VIEW.width} ${VIEW.height}`}
@@ -330,7 +263,102 @@ export function BulbView({
         <circle key={i} cx={x} cy={y} r={0.28} fill="#ffffff" />
       ))}
       {coil(1)}
-      {bar}
+      {magnet && (
+        <MagnetBar
+          tube={tube}
+          magnet={magnet}
+          psi={psi}
+          rb={rb}
+          grip={grip}
+          held={held}
+          movable={onSpot !== undefined}
+          onKeyDown={keys}
+          onGrab={grab}
+        />
+      )}
     </svg>
+  );
+}
+
+/** The bar magnet held to the bulb: its two halves, the far pole's letter,
+ *  and the grip in the bulb's middle plane with a dashed line to the near
+ *  end; the grip is a slider for the keyboard when the magnet can be moved. */
+function MagnetBar({
+  tube,
+  magnet,
+  psi,
+  rb,
+  grip,
+  held,
+  movable,
+  onKeyDown,
+  onGrab,
+}: {
+  tube: Tube;
+  magnet: Magnet;
+  psi: number;
+  /** The bulb's radius in the drawing's centimetres. */
+  rb: number;
+  grip: string;
+  held: boolean;
+  movable: boolean;
+  onKeyDown: (e: KeyboardEvent<SVGGElement>) => void;
+  onGrab: (e: PointerEvent<SVGGElement>) => void;
+}) {
+  const { t } = useTranslation();
+  const at = poles(tube, magnet);
+  const half = (from: number, to: number) => {
+    const corners: [number, number][] = [];
+    for (const dx of [-BAR_HALF_M, BAR_HALF_M])
+      for (const dy of [-BAR_HALF_M, BAR_HALF_M])
+        for (const z of [from, to]) corners.push(onScreen([magnet.x_m + dx, magnet.y_m + dy, z], psi));
+    return hull(corners)
+      .map((c) => c.join(","))
+      .join(" ");
+  };
+  const nearZ = at.near[2];
+  const midZ = nearZ + magnet.length_m / 2;
+  const farZ = nearZ + magnet.length_m;
+  const [fx, fy] = onScreen([magnet.x_m, magnet.y_m, 0], psi);
+  const [px, py] = onScreen(at.near, psi);
+  const [qx, qy] = onScreen([magnet.x_m, magnet.y_m, farZ], psi);
+  const inner = magnet.north_in ? NORTH : SOUTH;
+  const outer = magnet.north_in ? SOUTH : NORTH;
+  return (
+    <>
+      <line
+        x1={fx}
+        y1={fy}
+        x2={px}
+        y2={py}
+        stroke="#ffffff"
+        strokeOpacity={0.5}
+        strokeWidth={0.1}
+        strokeDasharray="0.3 0.3"
+      />
+      <polygon points={half(nearZ, midZ)} fill={inner} stroke={ROOM} strokeWidth={0.08} />
+      <polygon points={half(midZ, farZ)} fill={outer} stroke={ROOM} strokeWidth={0.08} />
+      <text x={qx} y={qy + 0.45} fontSize={1.2} textAnchor="middle" fill="#ffffff" fontWeight={600}>
+        {magnet.north_in ? "S" : "N"}
+      </text>
+      <g
+        transform={`translate(${fx} ${fy})`}
+        role={movable ? "slider" : undefined}
+        tabIndex={movable ? 0 : undefined}
+        aria-label={movable ? t("experiments.beam.play.grip") : undefined}
+        aria-valuetext={movable ? grip : undefined}
+        aria-valuenow={movable ? Math.round(cm(magnet.x_m) * 10) / 10 : undefined}
+        aria-valuemin={movable ? -rb : undefined}
+        aria-valuemax={movable ? rb : undefined}
+        className={movable && !held ? "cursor-grab outline-none" : "outline-none"}
+        ref={movable ? holdTouch : undefined}
+        onKeyDown={onKeyDown}
+        onPointerDown={onGrab}
+      >
+        <circle r={1.6} fill="transparent" />
+        <circle r={0.9} fill="none" stroke="#ffffff" strokeWidth={0.12} strokeDasharray="0.35 0.25" />
+        <path d="M -1.3 0 h 0.8 M 0.5 0 h 0.8 M 0 -1.3 v 0.8 M 0 0.5 v 0.8" stroke="#ffffff" strokeWidth={0.1} />
+      </g>
+    </>
   );
 }
