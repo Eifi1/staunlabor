@@ -134,6 +134,120 @@ function contour(values: number[], cols: number, rows: number, level: number): [
   return out;
 }
 
+/** Where the close-up draws its plate, in the canvas's pixels. */
+interface Place {
+  plateW: number;
+  plateH: number;
+  left: number;
+  top: number;
+}
+
+type Hue = (index: number) => string;
+
+/** The field behind the plate, row by row: north one colour, south the other,
+ *  as strong as it is. */
+function drawField(ctx: CanvasRenderingContext2D, column: MagnetColumn, fallen: number, top: number, hue: Hue) {
+  const { width, height, scale } = CLOSE;
+  const k = (2 * Math.PI) / column.pitch_m;
+  for (let row = 0; row < height; row += 2) {
+    const field = Math.cos(k * (fallen + (row + 1 - top) / scale));
+    ctx.fillStyle = rgba(hue(field >= 0 ? NORTH_HUE : SOUTH_HUE), 0.22 * Math.abs(field));
+    ctx.fillRect(0, row, width, 2);
+  }
+}
+
+/** The plate hides the field behind it: the card's colour first, then the metal's tint. */
+function drawPlate(
+  ctx: CanvasRenderingContext2D,
+  plate: Plate,
+  { plateW, plateH, left, top }: Place,
+  style: CSSStyleDeclaration,
+  ink: string,
+  hue: Hue,
+) {
+  ctx.fillStyle = style.getPropertyValue("--bg-surface").trim() || "#ffffff";
+  ctx.fillRect(left, top, plateW, plateH);
+  ctx.fillStyle = plate.material === "copper" ? rgba(hue(COPPER_HUE), 0.3) : ink;
+  if (plate.material !== "copper") ctx.globalAlpha = plate.material === "plastic" ? 0.04 : 0.14;
+  ctx.fillRect(left, top, plateW, plateH);
+  ctx.globalAlpha = 1;
+}
+
+/** The currents, from the stream function at the grid's nodes, the edges'
+ *  included (zero there): faintly filled, and their lines drawn, which close
+ *  into loops inside the plate or each tooth. */
+function drawCurrents(
+  ctx: CanvasRenderingContext2D,
+  column: MagnetColumn,
+  plate: Plate,
+  fallen: number,
+  speed: number,
+  { plateW, plateH, left, top }: Place,
+  hue: Hue,
+) {
+  const { scale, cell, terms } = CLOSE;
+  const cols = Math.round(plateW / cell);
+  const rows = Math.round(plateH / cell);
+  const values: number[] = [];
+  let peak = 0;
+  for (let j = 0; j <= rows; j++)
+    for (let i = 0; i <= cols; i++) {
+      const psi = stream(
+        column,
+        plate,
+        fallen,
+        speed,
+        (i * cell - plateW / 2) / scale,
+        plate.height_m - (j * cell) / scale,
+        terms,
+      );
+      values.push(psi);
+      peak = Math.max(peak, Math.abs(psi));
+    }
+  if (!(peak > 0)) return;
+  const at = (i: number, j: number) => values[j * (cols + 1) + i];
+  for (let j = 0; j < rows; j++)
+    for (let i = 0; i < cols; i++) {
+      const psi = (at(i, j) + at(i + 1, j) + at(i, j + 1) + at(i + 1, j + 1)) / 4;
+      ctx.fillStyle = rgba(hue(psi > 0 ? ANTICLOCKWISE_HUE : CLOCKWISE_HUE), (0.3 * Math.abs(psi)) / peak);
+      ctx.fillRect(left + i * cell, top + j * cell, cell, cell);
+    }
+  ctx.lineWidth = 1.6;
+  for (const share of LOOP_LEVELS) {
+    for (const sign of [1, -1]) {
+      ctx.strokeStyle = hue(sign > 0 ? ANTICLOCKWISE_HUE : CLOCKWISE_HUE);
+      ctx.beginPath();
+      for (const [x0, y0, x1, y1] of contour(values, cols + 1, rows + 1, sign * share * peak)) {
+        ctx.moveTo(left + x0 * cell, top + y0 * cell);
+        ctx.lineTo(left + x1 * cell, top + y1 * cell);
+      }
+      ctx.stroke();
+    }
+  }
+}
+
+/** The slots, cut from the right edge to a spine at the left, and the plate's outline. */
+function drawEdges(
+  ctx: CanvasRenderingContext2D,
+  plate: Plate,
+  { plateW, plateH, left, top }: Place,
+  style: CSSStyleDeclaration,
+  ink: string,
+) {
+  const { scale } = CLOSE;
+  if (plate.tooth_m > 0) {
+    ctx.fillStyle = style.getPropertyValue("--bg-surface-2").trim() || "#ffffff";
+    const pitch = plate.tooth_m + plate.slot_m;
+    for (let y = plate.tooth_m; y + plate.slot_m <= plate.height_m; y += pitch)
+      ctx.fillRect(left + 3, top + plateH - (y + plate.slot_m) * scale, plateW - 3, plate.slot_m * scale);
+  }
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 1.5;
+  if (plate.material === "plastic") ctx.setLineDash([5, 4]);
+  ctx.strokeRect(left, top, plateW, plateH);
+  ctx.setLineDash([]);
+}
+
 /** One plate up close, riding along with it: the magnets' field passing behind
  *  it in bands, and its eddy currents in front, coloured by the way they turn. */
 function CloseUp({
@@ -155,82 +269,17 @@ function CloseUp({
     const el = canvas.current;
     const ctx = el?.getContext?.("2d");
     if (!el || !ctx) return;
-    const { width, height, scale, cell, terms } = CLOSE;
+    const { width, height, scale } = CLOSE;
     const plateW = plate.width_m * scale;
     const plateH = plate.height_m * scale;
-    const left = (width - plateW) / 2;
-    const top = (height - plateH) / 2;
-    const k = (2 * Math.PI) / column.pitch_m;
-    ctx.clearRect(0, 0, width, height);
-    // The field behind the plate, row by row: north one colour, south the other, as strong as it is.
-    for (let row = 0; row < height; row += 2) {
-      const field = Math.cos(k * (fallen + (row + 1 - top) / scale));
-      ctx.fillStyle = rgba(hue(field >= 0 ? NORTH_HUE : SOUTH_HUE), 0.22 * Math.abs(field));
-      ctx.fillRect(0, row, width, 2);
-    }
+    const at: Place = { plateW, plateH, left: (width - plateW) / 2, top: (height - plateH) / 2 };
     const style = getComputedStyle(el);
     const ink = style.color || "#888888";
-    // The plate hides the field behind it: the card's colour first, then the metal's tint.
-    ctx.fillStyle = style.getPropertyValue("--bg-surface").trim() || "#ffffff";
-    ctx.fillRect(left, top, plateW, plateH);
-    ctx.fillStyle = plate.material === "copper" ? rgba(hue(COPPER_HUE), 0.3) : ink;
-    if (plate.material !== "copper") ctx.globalAlpha = plate.material === "plastic" ? 0.04 : 0.14;
-    ctx.fillRect(left, top, plateW, plateH);
-    ctx.globalAlpha = 1;
-    // The currents, from the stream function at the grid's nodes, the edges'
-    // included (zero there): faintly filled, and their lines drawn, which close
-    // into loops inside the plate or each tooth.
-    const cols = Math.round(plateW / cell);
-    const rows = Math.round(plateH / cell);
-    const values: number[] = [];
-    let peak = 0;
-    for (let j = 0; j <= rows; j++)
-      for (let i = 0; i <= cols; i++) {
-        const psi = stream(
-          column,
-          plate,
-          fallen,
-          speed,
-          (i * cell - plateW / 2) / scale,
-          plate.height_m - (j * cell) / scale,
-          terms,
-        );
-        values.push(psi);
-        peak = Math.max(peak, Math.abs(psi));
-      }
-    if (peak > 0) {
-      const at = (i: number, j: number) => values[j * (cols + 1) + i];
-      for (let j = 0; j < rows; j++)
-        for (let i = 0; i < cols; i++) {
-          const psi = (at(i, j) + at(i + 1, j) + at(i, j + 1) + at(i + 1, j + 1)) / 4;
-          ctx.fillStyle = rgba(hue(psi > 0 ? ANTICLOCKWISE_HUE : CLOCKWISE_HUE), (0.3 * Math.abs(psi)) / peak);
-          ctx.fillRect(left + i * cell, top + j * cell, cell, cell);
-        }
-      ctx.lineWidth = 1.6;
-      for (const share of LOOP_LEVELS) {
-        for (const sign of [1, -1]) {
-          ctx.strokeStyle = hue(sign > 0 ? ANTICLOCKWISE_HUE : CLOCKWISE_HUE);
-          ctx.beginPath();
-          for (const [x0, y0, x1, y1] of contour(values, cols + 1, rows + 1, sign * share * peak)) {
-            ctx.moveTo(left + x0 * cell, top + y0 * cell);
-            ctx.lineTo(left + x1 * cell, top + y1 * cell);
-          }
-          ctx.stroke();
-        }
-      }
-    }
-    // The slots, cut from the right edge to a spine at the left, and the plate's outline.
-    if (plate.tooth_m > 0) {
-      ctx.fillStyle = style.getPropertyValue("--bg-surface-2").trim() || "#ffffff";
-      const pitch = plate.tooth_m + plate.slot_m;
-      for (let y = plate.tooth_m; y + plate.slot_m <= plate.height_m; y += pitch)
-        ctx.fillRect(left + 3, top + plateH - (y + plate.slot_m) * scale, plateW - 3, plate.slot_m * scale);
-    }
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 1.5;
-    if (plate.material === "plastic") ctx.setLineDash([5, 4]);
-    ctx.strokeRect(left, top, plateW, plateH);
-    ctx.setLineDash([]);
+    ctx.clearRect(0, 0, width, height);
+    drawField(ctx, column, fallen, at.top, hue);
+    drawPlate(ctx, plate, at, style, ink, hue);
+    drawCurrents(ctx, column, plate, fallen, speed, at, hue);
+    drawEdges(ctx, plate, at, style, ink);
   }, [column, plate, fallen, speed, hue]);
   return (
     <canvas
