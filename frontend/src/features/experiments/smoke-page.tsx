@@ -108,6 +108,52 @@ export function SmokePreview({ paused }: PreviewProps) {
   );
 }
 
+/** The latest ring's verdict and figures; none before the first press. */
+function RingReadings({ ring }: { ring: Ring | null }) {
+  const { t } = useTranslation();
+  const verdict = ring?.verdict ?? "none";
+  return (
+    <>
+      <Chip tone={verdict === "ring" ? "success" : verdict === "none" ? "neutral" : "danger"}>
+        {t(`experiments.smoke.play.verdict.${verdict}`)}
+      </Chip>
+      <Figures
+        tiles={[
+          {
+            key: "last",
+            label: t("experiments.smoke.play.last"),
+            value: ring?.duration_s ?? null,
+            digits: 2,
+            unit: "s",
+          },
+          {
+            key: "jet",
+            label: t("experiments.smoke.play.jet"),
+            value: ring?.peak_jet_m_s ?? null,
+            digits: 1,
+            unit: "m/s",
+          },
+          { key: "re", label: t("experiments.smoke.play.reynolds"), value: ring?.reynolds ?? null, digits: 0 },
+          {
+            key: "speed",
+            label: t("experiments.smoke.play.speed"),
+            value: ring?.speed_m_s ?? null,
+            digits: 2,
+            unit: "m/s",
+          },
+          {
+            key: "force",
+            label: t("experiments.smoke.play.force"),
+            value: ring?.peak_force_n ?? null,
+            digits: 0,
+            unit: "N",
+          },
+        ]}
+      />
+    </>
+  );
+}
+
 function SmokePlay({
   exhibit,
   figures,
@@ -205,7 +251,6 @@ function SmokePlay({
   };
 
   const n = (value: number, digits: number) => formatNumber(value, digits, locale);
-  const verdict = ring?.verdict ?? "none";
   if (preview) return <SmokeView drum={exhibit.drum} pressM={view.depth} puffs={view.puffs} ring={view.ring} />;
   return (
     <WidgetCard
@@ -286,42 +331,7 @@ function SmokePlay({
               sim.current.drum.autoNext = 0;
             }}
           />
-          <Chip tone={verdict === "ring" ? "success" : verdict === "none" ? "neutral" : "danger"}>
-            {t(`experiments.smoke.play.verdict.${verdict}`)}
-          </Chip>
-          <Figures
-            tiles={[
-              {
-                key: "last",
-                label: t("experiments.smoke.play.last"),
-                value: ring?.duration_s ?? null,
-                digits: 2,
-                unit: "s",
-              },
-              {
-                key: "jet",
-                label: t("experiments.smoke.play.jet"),
-                value: ring?.peak_jet_m_s ?? null,
-                digits: 1,
-                unit: "m/s",
-              },
-              { key: "re", label: t("experiments.smoke.play.reynolds"), value: ring?.reynolds ?? null, digits: 0 },
-              {
-                key: "speed",
-                label: t("experiments.smoke.play.speed"),
-                value: ring?.speed_m_s ?? null,
-                digits: 2,
-                unit: "m/s",
-              },
-              {
-                key: "force",
-                label: t("experiments.smoke.play.force"),
-                value: ring?.peak_force_n ?? null,
-                digits: 0,
-                unit: "N",
-              },
-            ]}
-          />
+          <RingReadings ring={ring} />
         </div>
       </div>
     </WidgetCard>
