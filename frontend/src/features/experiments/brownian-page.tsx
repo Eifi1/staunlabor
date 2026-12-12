@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from "react";
+import { type Dispatch, type SetStateAction, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Shuffle, SkipForward } from "lucide-react";
 import { Button, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
@@ -26,6 +26,7 @@ import {
   STEPS,
   STEP_S,
   WARMEST_C,
+  type BrownianFigures,
   diffusionUm2S,
   figures,
   spreadUm,
@@ -251,6 +252,185 @@ function MicroscopeView({
   );
 }
 
+/** The play's buttons: pause and to the end while it runs, again and new droplets always. */
+function BrownianActions({
+  done,
+  running,
+  setRunning,
+  onRestart,
+  onEnd,
+  onNewDroplets,
+}: {
+  done: boolean;
+  running: boolean;
+  setRunning: Dispatch<SetStateAction<boolean>>;
+  onRestart: () => void;
+  onEnd: () => void;
+  onNewDroplets?: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <>
+      {!done && <RunPauseButton running={running} onRunningChange={setRunning} />}
+      <RestartButton onClick={onRestart} onRunningChange={setRunning} />
+      {!done && (
+        <Button variant="secondary" size="sm" onClick={onEnd}>
+          <SkipForward className="size-4" aria-hidden />
+          {t("experiments.brownian.play.end")}
+        </Button>
+      )}
+      <Button variant="secondary" size="sm" onClick={onNewDroplets}>
+        <Shuffle className="size-4" aria-hidden />
+        {t("experiments.brownian.play.new")}
+      </Button>
+    </>
+  );
+}
+
+/** The line under the microscope: waiting, moving, or the run's spread at its end. */
+function BrownianStatus({ done, waiting, measured }: { done: boolean; waiting: boolean; measured: number }) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  return (
+    <p className="text-sm font-medium text-primary" role="status">
+      {done
+        ? t("experiments.brownian.play.done", {
+            seconds: formatNumber(END_S, 0, locale),
+            spread: formatNumber(Math.sqrt(measured), 1, locale),
+          })
+        : waiting
+          ? t("experiments.brownian.play.waiting")
+          : t("experiments.brownian.play.moving")}
+    </p>
+  );
+}
+
+/** The run's figures beside the microscope, the expected square held back with the answer. */
+function RunFigures({ step, measured, f, held }: { step: number; measured: number; f: BrownianFigures; held?: Held }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <Figures
+        tiles={[
+          {
+            key: "time",
+            label: t("experiments.brownian.figures.time"),
+            value: step * STEP_S,
+            digits: 1,
+            unit: "s",
+          },
+          {
+            key: "measured",
+            label: t("experiments.brownian.figures.measured"),
+            value: measured,
+            digits: 2,
+            unit: "µm²",
+          },
+          {
+            key: "spread",
+            label: t("experiments.brownian.figures.spread"),
+            value: Math.sqrt(measured),
+            digits: 2,
+            unit: "µm",
+          },
+          {
+            key: "diffusion",
+            label: t("experiments.brownian.figures.diffusion"),
+            value: f.diffusion_um2_s,
+            digits: 3,
+            unit: "µm²/s",
+          },
+          {
+            key: "viscosity",
+            label: t("experiments.brownian.figures.viscosity"),
+            value: f.viscosity_mpa_s,
+            digits: 3,
+            unit: "mPa·s",
+          },
+          {
+            key: "expected",
+            label: t("experiments.brownian.figures.expected"),
+            value: 2 * f.diffusion_um2_s * step * STEP_S,
+            digits: 2,
+            unit: "µm²",
+            held: !(held?.shown ?? true),
+          },
+        ]}
+      />
+      {held && (
+        <HeldAnswer held={held}>
+          <p className="text-sm text-secondary">{t("experiments.brownian.play.expected")}</p>
+        </HeldAnswer>
+      )}
+    </>
+  );
+}
+
+/** The mean square against time, every fourth picture, and the line it
+ *  follows once the answer is out. */
+function BrownianChart({
+  unit,
+  variance,
+  step,
+  showLine,
+}: {
+  unit: number[];
+  variance: number;
+  step: number;
+  showLine: boolean;
+}) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const hue = useChartHue();
+  // Redrawn every fourth picture: a plot of 200 points each frame would cost
+  // more than the droplets.
+  const chartStep = step - (step % CHART_EVERY);
+  const chartRows = useMemo(() => {
+    const d = variance / (2 * STEP_S);
+    return Array.from({ length: STEPS / CHART_STRIDE + 1 }, (_, k) => {
+      const j = k * CHART_STRIDE;
+      return {
+        t: j * STEP_S,
+        measured: j <= chartStep ? unit[j] * variance : undefined,
+        line: 2 * d * j * STEP_S,
+      };
+    });
+  }, [unit, variance, chartStep]);
+
+  return (
+    <>
+      <p className="text-sm text-secondary">{t("experiments.brownian.chart.hint", { droplets: DROPLETS })}</p>
+      <SeriesChart
+        rows={chartRows}
+        series={[
+          {
+            key: "measured",
+            label: t("experiments.brownian.chart.measured"),
+            color: hue(DROPLET_HUE),
+            curve: "linear",
+          },
+          ...(showLine
+            ? [{ key: "line", label: t("experiments.brownian.chart.line"), color: hue(LINE_HUE), dashed: true }]
+            : []),
+        ]}
+        axes={[
+          {
+            id: "y",
+            title: `${t("experiments.brownian.chart.squares")} (µm²)`,
+            format: (v) => formatNumber(v, 1, locale),
+            includeZero: true,
+          },
+        ]}
+        x={{
+          key: "t",
+          title: `${t("experiments.brownian.chart.time")} (s)`,
+          format: (v) => formatNumber(v, 0, locale),
+        }}
+      />
+    </>
+  );
+}
+
 function BrownianPlay({
   build,
   seed,
@@ -273,7 +453,6 @@ function BrownianPlay({
 } & PreviewMode) {
   const { t } = useTranslation();
   const locale = useLocale();
-  const hue = useChartHue();
   const { radius_um: radius, celsius } = build;
   const loop = END_S + PREVIEW_HOLD_S;
   const start = preview ? PREVIEW_START * END_S : 0;
@@ -308,22 +487,6 @@ function BrownianPlay({
     setTime(clock.current);
   });
 
-  // Redrawn every fourth picture: a plot of 200 points each frame would cost
-  // more than the droplets.
-  const chartStep = step - (step % CHART_EVERY);
-  const showLine = held?.shown ?? false;
-  const chartRows = useMemo(() => {
-    const d = variance / (2 * STEP_S);
-    return Array.from({ length: STEPS / CHART_STRIDE + 1 }, (_, k) => {
-      const j = k * CHART_STRIDE;
-      return {
-        t: j * STEP_S,
-        measured: j <= chartStep ? unit[j] * variance : undefined,
-        line: 2 * d * j * STEP_S,
-      };
-    });
-  }, [unit, variance, chartStep]);
-
   const view = <MicroscopeView run={run} radiusUm={radius} spanUm={span} step={step} />;
   if (preview) return view;
 
@@ -345,20 +508,14 @@ function BrownianPlay({
       title={t("experiments.brownian.play.title")}
       hint={t("experiments.brownian.play.hint")}
       actions={
-        <>
-          {!done && <RunPauseButton running={on} onRunningChange={setRunning} />}
-          <RestartButton onClick={restart} onRunningChange={setRunning} />
-          {!done && (
-            <Button variant="secondary" size="sm" onClick={toEnd}>
-              <SkipForward className="size-4" aria-hidden />
-              {t("experiments.brownian.play.end")}
-            </Button>
-          )}
-          <Button variant="secondary" size="sm" onClick={onNewDroplets}>
-            <Shuffle className="size-4" aria-hidden />
-            {t("experiments.brownian.play.new")}
-          </Button>
-        </>
+        <BrownianActions
+          done={done}
+          running={on}
+          setRunning={setRunning}
+          onRestart={restart}
+          onEnd={toEnd}
+          onNewDroplets={onNewDroplets}
+        />
       }
     >
       <div className={`${SIDE.grid} ${SIDE.cap.md}`}>
@@ -378,100 +535,13 @@ function BrownianPlay({
               })}
             </figcaption>
           </figure>
-          <p className="text-sm font-medium text-primary" role="status">
-            {done
-              ? t("experiments.brownian.play.done", {
-                  seconds: formatNumber(END_S, 0, locale),
-                  spread: formatNumber(Math.sqrt(measured), 1, locale),
-                })
-              : step === 0 && !on
-                ? t("experiments.brownian.play.waiting")
-                : t("experiments.brownian.play.moving")}
-          </p>
+          <BrownianStatus done={done} waiting={step === 0 && !on} measured={measured} />
         </div>
         <div className={SIDE.column}>
-          <Figures
-            tiles={[
-              {
-                key: "time",
-                label: t("experiments.brownian.figures.time"),
-                value: step * STEP_S,
-                digits: 1,
-                unit: "s",
-              },
-              {
-                key: "measured",
-                label: t("experiments.brownian.figures.measured"),
-                value: measured,
-                digits: 2,
-                unit: "µm²",
-              },
-              {
-                key: "spread",
-                label: t("experiments.brownian.figures.spread"),
-                value: Math.sqrt(measured),
-                digits: 2,
-                unit: "µm",
-              },
-              {
-                key: "diffusion",
-                label: t("experiments.brownian.figures.diffusion"),
-                value: f.diffusion_um2_s,
-                digits: 3,
-                unit: "µm²/s",
-              },
-              {
-                key: "viscosity",
-                label: t("experiments.brownian.figures.viscosity"),
-                value: f.viscosity_mpa_s,
-                digits: 3,
-                unit: "mPa·s",
-              },
-              {
-                key: "expected",
-                label: t("experiments.brownian.figures.expected"),
-                value: 2 * f.diffusion_um2_s * step * STEP_S,
-                digits: 2,
-                unit: "µm²",
-                held: !(held?.shown ?? true),
-              },
-            ]}
-          />
-          {held && (
-            <HeldAnswer held={held}>
-              <p className="text-sm text-secondary">{t("experiments.brownian.play.expected")}</p>
-            </HeldAnswer>
-          )}
+          <RunFigures step={step} measured={measured} f={f} held={held} />
         </div>
       </div>
-      <p className="text-sm text-secondary">{t("experiments.brownian.chart.hint", { droplets: DROPLETS })}</p>
-      <SeriesChart
-        rows={chartRows}
-        series={[
-          {
-            key: "measured",
-            label: t("experiments.brownian.chart.measured"),
-            color: hue(DROPLET_HUE),
-            curve: "linear",
-          },
-          ...(showLine
-            ? [{ key: "line", label: t("experiments.brownian.chart.line"), color: hue(LINE_HUE), dashed: true }]
-            : []),
-        ]}
-        axes={[
-          {
-            id: "y",
-            title: `${t("experiments.brownian.chart.squares")} (µm²)`,
-            format: (v) => formatNumber(v, 1, locale),
-            includeZero: true,
-          },
-        ]}
-        x={{
-          key: "t",
-          title: `${t("experiments.brownian.chart.time")} (s)`,
-          format: (v) => formatNumber(v, 0, locale),
-        }}
-      />
+      <BrownianChart unit={unit} variance={variance} step={step} showLine={held?.shown ?? false} />
     </WidgetCard>
   );
 }
