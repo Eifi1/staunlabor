@@ -160,7 +160,6 @@ function CannonPlay({
   onDropHeight?: (heightM: number) => void;
 } & PreviewMode) {
   const { t } = useTranslation();
-  const locale = useLocale();
   const { running, setRunning } = useRunning({ preview, paused });
   const [slow, setSlow] = useState(false);
   const [auto, setAuto] = useState(preview);
@@ -272,7 +271,7 @@ function CannonPlay({
   const up = last && reached ? last.launch : null;
   const impact = last && struck ? last : null;
   const climbTop = Math.max(stackTop, last?.launch.apex_m ?? 2) * 1.15;
-  const n = (value: number, digits: number) => formatNumber(value, digits, locale);
+  const apex = up?.apex_m ?? null;
   if (preview) {
     return (
       <CannonView
@@ -280,7 +279,7 @@ function CannonPlay({
         y={frame.y}
         closeTopM={Math.max(0.6, stackTop + 0.25)}
         climbTopM={climbTop}
-        apexM={up?.apex_m ?? null}
+        apexM={apex}
       />
     );
   }
@@ -312,7 +311,7 @@ function CannonPlay({
             zoomed ? frame.balls.reduce((sum, b) => sum + b.diameter_m, 0) * 1.2 : Math.max(0.6, stackTop + 0.25)
           }
           climbTopM={climbTop}
-          apexM={up?.apex_m ?? null}
+          apexM={apex}
           svgRef={svg}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -357,45 +356,64 @@ function CannonPlay({
               autoState.current = { next: 0, at: 0 };
             }}
           />
-          <Figures
-            tiles={[
-              {
-                key: "launch",
-                label: t("experiments.cannon.play.launch"),
-                value: up?.launch_m_s ?? null,
-                digits: 2,
-                unit: "m/s",
-              },
-              {
-                key: "apex",
-                label: t("experiments.cannon.play.apex"),
-                value: up?.apex_m ?? null,
-                digits: 2,
-                unit: "m",
-              },
-              {
-                key: "times",
-                label: t("experiments.cannon.play.times"),
-                value: up?.times_drop ?? null,
-                digits: 1,
-                unit: "×",
-              },
-            ]}
-          />
-          {last && (
-            <p className="text-caption text-muted">
-              {t("experiments.cannon.play.of", { count: last.stack.balls.length, height: n(last.stack.drop_m, 2) })}
-            </p>
-          )}
+          <LaunchFigures up={up} last={last} />
         </div>
       </div>
-      {impact && (
-        <div className="mt-4 space-y-3">
-          <SectionLabel as="h4">{t("experiments.cannon.forces.title")}</SectionLabel>
-          <ContactTable stack={impact.stack} contacts={firstContacts(impact.drop.contacts)} />
-          <ForceChart stack={impact.stack} impact={impact.drop.impact} />
-        </div>
-      )}
+      {impact && <ImpactForces stack={impact.stack} played={impact.drop} />}
     </WidgetCard>
+  );
+}
+
+/** The latest drop's launch beside the drawing, once the top ball is at its
+ *  apex: speed, height, times the drop; and which drop it was. */
+function LaunchFigures({ up, last }: { up: Launch | null; last: { stack: BallStack } | null }) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const n = (value: number, digits: number) => formatNumber(value, digits, locale);
+  return (
+    <>
+      <Figures
+        tiles={[
+          {
+            key: "launch",
+            label: t("experiments.cannon.play.launch"),
+            value: up?.launch_m_s ?? null,
+            digits: 2,
+            unit: "m/s",
+          },
+          {
+            key: "apex",
+            label: t("experiments.cannon.play.apex"),
+            value: up?.apex_m ?? null,
+            digits: 2,
+            unit: "m",
+          },
+          {
+            key: "times",
+            label: t("experiments.cannon.play.times"),
+            value: up?.times_drop ?? null,
+            digits: 1,
+            unit: "×",
+          },
+        ]}
+      />
+      {last && (
+        <p className="text-caption text-muted">
+          {t("experiments.cannon.play.of", { count: last.stack.balls.length, height: n(last.stack.drop_m, 2) })}
+        </p>
+      )}
+    </>
+  );
+}
+
+/** The forces in the first contacts of the latest drop, once it struck. */
+function ImpactForces({ stack, played }: { stack: BallStack; played: Drop }) {
+  const { t } = useTranslation();
+  return (
+    <div className="mt-4 space-y-3">
+      <SectionLabel as="h4">{t("experiments.cannon.forces.title")}</SectionLabel>
+      <ContactTable stack={stack} contacts={firstContacts(played.contacts)} />
+      <ForceChart stack={stack} impact={played.impact} />
+    </div>
   );
 }
