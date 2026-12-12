@@ -371,6 +371,61 @@ function ScopeChart({ rows, lag }: { rows: { ms: number; coil: number; ring: num
   );
 }
 
+/** The preview's turn while idle: once the last ring has rested, the next is
+ *  pressed. Returns that ring, or null while the last still rests. */
+function previewTurn(s: Sim, dt: number): Kind | null {
+  s.rested += dt;
+  if (s.rested < PREVIEW_REST_S) return null;
+  s.rested = 0;
+  const next = PREVIEW_ORDER[s.turn % PREVIEW_ORDER.length];
+  s.turn += 1;
+  s.state = close(rest(), 0.0);
+  s.mode = "press";
+  s.peak = 0;
+  return next;
+}
+
+/** One step of the twin: a press lets go after PRESS_S; the scope keeps every
+ *  SCOPE_EVERY-th step, the latest SCOPE_KEPT of them. */
+function step(s: Sim, coil: Coil, ring: Ring) {
+  if (s.mode === "press" && s.state.closed && !s.state.opening && s.state.since_s >= PRESS_S) {
+    s.state = letGo(s.state);
+  }
+  s.state = advance(coil, ring, s.state);
+  s.steps += 1;
+  s.peak = Math.max(s.peak, s.state.z_m);
+  if (s.steps % SCOPE_EVERY !== 0) return;
+  s.scope.t.push(s.steps * STEP_S);
+  s.scope.coil.push(s.state.coil_a);
+  s.scope.ring.push(s.state.ring_a);
+  if (s.scope.t.length > SCOPE_KEPT) {
+    s.scope.t.shift();
+    s.scope.coil.shift();
+    s.scope.ring.shift();
+  }
+}
+
+/** The line under the drawings: waiting, the slit ring still, the held ring
+ *  released, ramping, too heavy or floating, or how high the last one flew. */
+function RingStatus({ kind, shown, float }: { kind: Kind; shown: Shown; float: number | null }) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const held = shown.mode === "hold";
+  let status = t("experiments.ring.play.waiting");
+  if (kind === "slit" && shown.mode !== "idle") status = t("experiments.ring.play.still");
+  else if (held && !shown.closed) status = t("experiments.ring.play.released");
+  else if (held && shown.since < RAMP_S) status = t("experiments.ring.play.ramping");
+  else if (held && float === null) status = t("experiments.ring.play.too_heavy");
+  else if (held && float !== null)
+    status = t("experiments.ring.play.floating", { cm: formatNumber(float * 100, 1, locale) });
+  else if (shown.peak > 0) status = t("experiments.ring.play.flew", { m: formatNumber(shown.peak, 2, locale) });
+  return (
+    <p className="text-sm font-medium text-primary" role="status">
+      {status}
+    </p>
+  );
+}
+
 function RingPlay({
   coil,
   rings,
@@ -441,39 +496,14 @@ function RingPlay({
   useFrameLoop(running, (dt) => {
     const s = sim.current;
     if (preview && s.mode === "idle") {
-      // The preview presses the next ring once the last has rested.
-      s.rested += dt;
-      if (s.rested < PREVIEW_REST_S) return;
-      s.rested = 0;
-      const next = PREVIEW_ORDER[s.turn % PREVIEW_ORDER.length];
-      s.turn += 1;
-      s.state = close(rest(), 0.0);
-      s.mode = "press";
-      s.peak = 0;
-      setPreviewKind(next);
+      const next = previewTurn(s, dt);
+      if (next !== null) setPreviewKind(next);
       return;
     }
     s.owed += (dt * speed) / STEP_S;
     const steps = Math.min(Math.floor(s.owed), MOST_STEPS);
     s.owed = Math.min(s.owed - steps, 1);
-    for (let n = 0; n < steps; n++) {
-      if (s.mode === "press" && s.state.closed && !s.state.opening && s.state.since_s >= PRESS_S) {
-        s.state = letGo(s.state);
-      }
-      s.state = advance(coil, ring, s.state);
-      s.steps += 1;
-      s.peak = Math.max(s.peak, s.state.z_m);
-      if (s.steps % SCOPE_EVERY === 0) {
-        s.scope.t.push(s.steps * STEP_S);
-        s.scope.coil.push(s.state.coil_a);
-        s.scope.ring.push(s.state.ring_a);
-        if (s.scope.t.length > SCOPE_KEPT) {
-          s.scope.t.shift();
-          s.scope.coil.shift();
-          s.scope.ring.shift();
-        }
-      }
-    }
+    for (let n = 0; n < steps; n++) step(s, coil, ring);
     const st = s.state;
     const quiet = !st.closed && st.z_m === 0 && st.v_m_s === 0 && Math.abs(st.ring_a) < QUIET_A;
     if (s.mode === "press" && !preview) {
@@ -528,14 +558,6 @@ function RingPlay({
   if (preview) return views;
 
   const held = shown.mode === "hold";
-  let status = t("experiments.ring.play.waiting");
-  if (kind === "slit" && shown.mode !== "idle") status = t("experiments.ring.play.still");
-  else if (held && !shown.closed) status = t("experiments.ring.play.released");
-  else if (held && shown.since < RAMP_S) status = t("experiments.ring.play.ramping");
-  else if (held && float === null) status = t("experiments.ring.play.too_heavy");
-  else if (held && float !== null)
-    status = t("experiments.ring.play.floating", { cm: formatNumber(float * 100, 1, locale) });
-  else if (shown.peak > 0) status = t("experiments.ring.play.flew", { m: formatNumber(shown.peak, 2, locale) });
   return (
     <WidgetCard
       title={t("experiments.ring.play.title")}
@@ -568,9 +590,7 @@ function RingPlay({
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-2xl`}>
           {views}
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <RingStatus kind={kind} shown={shown} float={float} />
           <ScopeChart rows={scopeRows} lag={lag} />
         </div>
         <div className={SIDE.column}>
