@@ -79,6 +79,56 @@ function layoutOf(d: Dishes) {
 
 /** The two dishes in section through their axis: the near one with the mouth,
  *  the far one with the ear, the rays between them and the beam's width. */
+/** The mouth, the handle the hand drags: a slider for the keyboard across the
+ *  dishes' axis when it can be moved. */
+function MouthHandle({
+  mx,
+  my,
+  aside,
+  reach,
+  readout,
+  held,
+  movable,
+  onKeyDown,
+  onGrab,
+}: {
+  /** Where the mouth is drawn, in the drawing's units. */
+  mx: number;
+  my: number;
+  /** How far it sits off the axis, and the most either way, metres. */
+  aside: number;
+  reach: number;
+  readout: string;
+  held: boolean;
+  movable: boolean;
+  onKeyDown: (e: KeyboardEvent<SVGGElement>) => void;
+  onGrab: (e: PointerEvent<SVGGElement>) => void;
+}) {
+  const { t } = useTranslation();
+  const hue = useChartHue();
+  return (
+    <g
+      role={movable ? "slider" : undefined}
+      tabIndex={movable ? 0 : undefined}
+      aria-label={movable ? t("experiments.whisper.mouth") : undefined}
+      aria-valuetext={movable ? readout : undefined}
+      aria-valuenow={movable ? Math.round(aside * 1000) : undefined}
+      aria-valuemin={movable ? Math.round(-reach * 1000) : undefined}
+      aria-valuemax={movable ? Math.round(reach * 1000) : undefined}
+      className={movable && !held ? "cursor-grab outline-none" : "outline-none"}
+      ref={movable ? holdTouch : undefined}
+      onKeyDown={onKeyDown}
+      onPointerDown={onGrab}
+    >
+      <circle cx={mx} cy={my} r={16} fill="transparent" />
+      <circle cx={mx} cy={my} r={5} fill={hue(RAY_HUE)} stroke="currentColor" strokeWidth={1} />
+      <text x={mx} y={my - 10} fontSize={9} textAnchor="middle" className="fill-current">
+        {t("experiments.whisper.play.mouth_label")}
+      </text>
+    </g>
+  );
+}
+
 export function DishesView({
   dishes: d,
   mouth,
@@ -155,6 +205,14 @@ export function DishesView({
     e.preventDefault();
     const round = (v: number) => Math.round(v * 1e4) / 1e4;
     onMouth({ forward_m: round(mouth.forward_m + along), aside_m: round(mouth.aside_m + across) });
+  };
+  const grab = (e: PointerEvent<SVGGElement>) => {
+    const svg = e.currentTarget.ownerSVGElement;
+    if (!onMouth || !svg) return;
+    e.stopPropagation();
+    svg.setPointerCapture?.(e.pointerId);
+    holding.current = true;
+    setHeld(true);
   };
   const mx = px(mouth.forward_m);
   const my = py(mouth.aside_m);
@@ -239,32 +297,17 @@ export function DishesView({
         </text>
       </g>
       {/* The mouth, the handle the hand drags. */}
-      <g
-        role={onMouth ? "slider" : undefined}
-        tabIndex={onMouth ? 0 : undefined}
-        aria-label={onMouth ? t("experiments.whisper.mouth") : undefined}
-        aria-valuetext={onMouth ? readout : undefined}
-        aria-valuenow={onMouth ? Math.round(mouth.aside_m * 1000) : undefined}
-        aria-valuemin={onMouth ? Math.round(-reach * 1000) : undefined}
-        aria-valuemax={onMouth ? Math.round(reach * 1000) : undefined}
-        className={onMouth && !held ? "cursor-grab outline-none" : "outline-none"}
-        ref={onMouth ? holdTouch : undefined}
+      <MouthHandle
+        mx={mx}
+        my={my}
+        aside={mouth.aside_m}
+        reach={reach}
+        readout={readout}
+        held={held}
+        movable={onMouth !== undefined}
         onKeyDown={keys}
-        onPointerDown={(e: PointerEvent<SVGGElement>) => {
-          const svg = e.currentTarget.ownerSVGElement;
-          if (!onMouth || !svg) return;
-          e.stopPropagation();
-          svg.setPointerCapture?.(e.pointerId);
-          holding.current = true;
-          setHeld(true);
-        }}
-      >
-        <circle cx={mx} cy={my} r={16} fill="transparent" />
-        <circle cx={mx} cy={my} r={5} fill={hue(RAY_HUE)} stroke="currentColor" strokeWidth={1} />
-        <text x={mx} y={my - 10} fontSize={9} textAnchor="middle" className="fill-current">
-          {t("experiments.whisper.play.mouth_label")}
-        </text>
-      </g>
+        onGrab={grab}
+      />
     </svg>
   );
 }
