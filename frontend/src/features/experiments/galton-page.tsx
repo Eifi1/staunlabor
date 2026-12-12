@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { type Dispatch, type SetStateAction, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, Shuffle, SkipForward } from "lucide-react";
 import { Button, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
@@ -16,7 +16,7 @@ import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
 import { SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { MOST_BALLS, MOST_ROWS, drop, figures, normal, paths, shares } from "./simulate/galton";
+import { type Drop, MOST_BALLS, MOST_ROWS, drop, figures, normal, paths, shares } from "./simulate/galton";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { Equation } from "@eifi1/ui-kit/math";
@@ -365,13 +365,6 @@ function GaltonPlay({
   if (preview) return view;
 
   const landed = landedBy(Math.max(0, runTime), balls, flightOf(rows));
-  let sum = 0;
-  for (let i = 0; i < landed; i++) sum += run.bins[i];
-  const mean = landed > 0 ? sum / landed : null;
-  let squares = 0;
-  if (mean !== null) for (let i = 0; i < landed; i++) squares += (run.bins[i] - mean) ** 2;
-  const spread = mean !== null ? Math.sqrt(squares / landed) : null;
-  const expected = figures(rows, p);
 
   const restart = () => {
     clock.current = 0;
@@ -390,35 +383,19 @@ function GaltonPlay({
       title={t("experiments.galton.play.title")}
       hint={t("experiments.galton.play.hint")}
       actions={
-        <>
-          {dropped ? (
-            <>
-              {!done && <RunPauseButton running={on} onRunningChange={setRunning} />}
-              <RestartButton onClick={restart} labels={{ restart: t("experiments.galton.play.again") }} />
-            </>
-          ) : (
-            <Button
-              size="sm"
-              onClick={() => {
-                setDropped(true);
-                setRunning(true);
-              }}
-            >
-              <ArrowDown className="size-4" aria-hidden />
-              {t("experiments.galton.play.drop")}
-            </Button>
-          )}
-          {!done && (
-            <Button variant="secondary" size="sm" onClick={all}>
-              <SkipForward className="size-4" aria-hidden />
-              {t("experiments.galton.play.all")}
-            </Button>
-          )}
-          <Button variant="secondary" size="sm" onClick={onNewBalls}>
-            <Shuffle className="size-4" aria-hidden />
-            {t("experiments.galton.play.new")}
-          </Button>
-        </>
+        <GaltonActions
+          dropped={dropped}
+          done={done}
+          running={on}
+          setRunning={setRunning}
+          onDrop={() => {
+            setDropped(true);
+            setRunning(true);
+          }}
+          onRestart={restart}
+          onAll={all}
+          onNewBalls={onNewBalls}
+        />
       }
     >
       <div className={`${SIDE.grid} ${SIDE.cap.md}`}>
@@ -437,47 +414,152 @@ function GaltonPlay({
               })}
             </figcaption>
           </figure>
-          <p className="text-sm font-medium text-primary" role="status">
-            {!dropped
-              ? t("experiments.galton.play.waiting")
-              : done
-                ? t("experiments.galton.play.done", {
-                    balls,
-                    mean: formatNumber(run.mean, 2, locale),
-                  })
-                : t("experiments.galton.play.falling")}
-          </p>
+          <GaltonStatus dropped={dropped} done={done} balls={balls} mean={run.mean} />
         </div>
         <div className={SIDE.column}>
-          <Figures
-            tiles={[
-              { key: "landed", label: t("experiments.galton.figures.landed"), value: landed, digits: 0 },
-              { key: "mean", label: t("experiments.galton.figures.mean"), value: mean, digits: 2 },
-              { key: "spread", label: t("experiments.galton.figures.spread"), value: spread, digits: 2 },
-              {
-                key: "expected_mean",
-                label: t("experiments.galton.figures.expected_mean"),
-                value: expected.mean,
-                digits: 2,
-                held: !(held?.shown ?? true),
-              },
-              {
-                key: "expected_spread",
-                label: t("experiments.galton.figures.expected_spread"),
-                value: expected.spread,
-                digits: 2,
-                held: !(held?.shown ?? true),
-              },
-            ]}
-          />
-          {held && (
-            <HeldAnswer held={held}>
-              <p className="text-sm text-secondary">{t("experiments.galton.play.expected")}</p>
-            </HeldAnswer>
-          )}
+          <LandedFigures run={run} landed={landed} rows={rows} p={p} held={held} />
         </div>
       </div>
     </WidgetCard>
+  );
+}
+
+/** The landed balls' mean bin and spread, null before the first lands. */
+function landedFigures(bins: readonly number[], landed: number): { mean: number | null; spread: number | null } {
+  if (landed === 0) return { mean: null, spread: null };
+  let sum = 0;
+  for (let i = 0; i < landed; i++) sum += bins[i];
+  const mean = sum / landed;
+  let squares = 0;
+  for (let i = 0; i < landed; i++) squares += (bins[i] - mean) ** 2;
+  return { mean, spread: Math.sqrt(squares / landed) };
+}
+
+/** The play's buttons: drop, or pause and again once dropped; all at once
+ *  until the heap is full; new balls always. */
+function GaltonActions({
+  dropped,
+  done,
+  running,
+  setRunning,
+  onDrop,
+  onRestart,
+  onAll,
+  onNewBalls,
+}: {
+  dropped: boolean;
+  done: boolean;
+  running: boolean;
+  setRunning: Dispatch<SetStateAction<boolean>>;
+  onDrop: () => void;
+  onRestart: () => void;
+  onAll: () => void;
+  onNewBalls?: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <>
+      {dropped ? (
+        <>
+          {!done && <RunPauseButton running={running} onRunningChange={setRunning} />}
+          <RestartButton onClick={onRestart} labels={{ restart: t("experiments.galton.play.again") }} />
+        </>
+      ) : (
+        <Button size="sm" onClick={onDrop}>
+          <ArrowDown className="size-4" aria-hidden />
+          {t("experiments.galton.play.drop")}
+        </Button>
+      )}
+      {!done && (
+        <Button variant="secondary" size="sm" onClick={onAll}>
+          <SkipForward className="size-4" aria-hidden />
+          {t("experiments.galton.play.all")}
+        </Button>
+      )}
+      <Button variant="secondary" size="sm" onClick={onNewBalls}>
+        <Shuffle className="size-4" aria-hidden />
+        {t("experiments.galton.play.new")}
+      </Button>
+    </>
+  );
+}
+
+/** The landed balls' figures beside the board, and the expected ones the
+ *  answer holds back. */
+function LandedFigures({
+  run,
+  landed,
+  rows,
+  p,
+  held,
+}: {
+  run: Drop;
+  landed: number;
+  rows: number;
+  p: number;
+  held?: Held;
+}) {
+  const { t } = useTranslation();
+  const { mean, spread } = landedFigures(run.bins, landed);
+  const expected = figures(rows, p);
+  const hidden = !(held?.shown ?? true);
+  return (
+    <>
+      <Figures
+        tiles={[
+          { key: "landed", label: t("experiments.galton.figures.landed"), value: landed, digits: 0 },
+          { key: "mean", label: t("experiments.galton.figures.mean"), value: mean, digits: 2 },
+          { key: "spread", label: t("experiments.galton.figures.spread"), value: spread, digits: 2 },
+          {
+            key: "expected_mean",
+            label: t("experiments.galton.figures.expected_mean"),
+            value: expected.mean,
+            digits: 2,
+            held: hidden,
+          },
+          {
+            key: "expected_spread",
+            label: t("experiments.galton.figures.expected_spread"),
+            value: expected.spread,
+            digits: 2,
+            held: hidden,
+          },
+        ]}
+      />
+      {held && (
+        <HeldAnswer held={held}>
+          <p className="text-sm text-secondary">{t("experiments.galton.play.expected")}</p>
+        </HeldAnswer>
+      )}
+    </>
+  );
+}
+
+/** The line under the board: waiting, falling, or the run's mean bin. */
+function GaltonStatus({
+  dropped,
+  done,
+  balls,
+  mean,
+}: {
+  dropped: boolean;
+  done: boolean;
+  balls: number;
+  mean: number;
+}) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  return (
+    <p className="text-sm font-medium text-primary" role="status">
+      {!dropped
+        ? t("experiments.galton.play.waiting")
+        : done
+          ? t("experiments.galton.play.done", {
+              balls,
+              mean: formatNumber(mean, 2, locale),
+            })
+          : t("experiments.galton.play.falling")}
+    </p>
   );
 }
 
