@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.27](https://github.com/Eifi1/staunlabor/compare/v0.1.26...v0.1.27) (2026-12-12)
+
+### Changed
+
+* **exhibits:** every file and function under the size limits, the baselines empty ([#23](https://github.com/Eifi1/staunlabor/issues/23)) ([bbab6fc](https://github.com/Eifi1/staunlabor/commit/bbab6fcb85f7ebc6b73ff51fc4ef019c6f43922d))
+
 ## [0.1.26](https://github.com/Eifi1/staunlabor/compare/v0.1.25...v0.1.26) (2026-12-11)
 
 ## [0.1.25](https://github.com/Eifi1/staunlabor/compare/v0.1.24...v0.1.25) (2026-12-11)
