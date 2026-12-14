@@ -75,7 +75,8 @@ beforeEach(() => {
   mockExperiments();
 });
 
-describe("the overview", () => {
+// Each of these may be a run's first list, which loads all 120 page modules.
+describe("the overview", { timeout: 90_000 }, () => {
   // A Wednesday long after the epoch, in Zurich; only the clock is faked, so
   // the previews' frames and the queries run as ever.
   const DAY = "2027-04-07";
@@ -98,8 +99,9 @@ describe("the overview", () => {
   const renderList = async (address = "/exhibits") => {
     const view = renderWithProviders(<ExhibitsPage />, { initialEntries: [address] });
     // Every card's preview loads its page's module: with 65, the first list
-    // of a run outlasts waitFor's one second while the modules are fetched.
-    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 20_000 });
+    // of a run outlasts waitFor's one second while the modules are fetched;
+    // with 120, CI's runner took 21 s for the first (2026-12-14), past 20.
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 60_000 });
     return view;
   };
 
