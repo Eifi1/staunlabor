@@ -2324,6 +2324,20 @@ def test_to_hit_the_other_seat_a_rider_aims_well_ahead_of_it():
     assert x.lead_deg(x.Carousel(rpm=20), 1.0, x.ThrownBody.PUCK) is None
 
 
+def test_a_throw_that_cancels_its_seat_s_speed_creeps_through_and_spirals():
+    # 20 turns a minute, 4.2 m/s aimed 83° ahead: across, u·sin α all but cancels
+    # the seat's ΩR, so from outside the puck creeps through the middle (the
+    # check case "spiral"); the page says 7.8 s, 2.6 turns and six crossings.
+    c = x.Carousel(rpm=20.0)
+    throw = x.Throw(4.2, 83.0, x.ThrownBody.PUCK)
+    leaves = x.coriolis_leaves_s(c, throw)
+    assert round(leaves, 1) == 7.8
+    assert round(c.rate * leaves / (2 * math.pi), 1) == 2.6
+    # The line between the seats, y′ = 0, crossed after the throw, sampled at 100 a second.
+    ys = [x.turning(c, throw, n / 100)[1] for n in range(1, int(leaves * 100) + 1)]
+    assert sum((a > 0) != (b > 0) for a, b in itertools.pairwise(ys)) == 6
+
+
 def test_the_carousel_refuses_what_it_cannot_be():
     with pytest.raises(ValueError, match="60 times a minute"):
         x.Carousel(rpm=100)

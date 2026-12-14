@@ -3,6 +3,8 @@
 Guidance for Claude Code in this repository. Read the document a change
 touches before making it:
 
+* [`docs/page.md`](docs/page.md) — the one shape every exhibit's page has: its
+  parts' order, the bars that name them, the stage on a phone;
 * [`docs/experiments.md`](docs/experiments.md) — each exhibit: what it is, how
   it is modelled, what checking the models found, the overview and the weekly
   pick;
@@ -20,8 +22,9 @@ document it points to.
 ## What this is
 
 **Staunlabor** (staunlabor.app): hands-on exhibits, computed. The exhibits,
-each a page in one shape (at the exhibit, try it, what happens, how it is
-computed, the trick), and an overview with the experiment of the week. Free,
+each a page in one shape (at the exhibit, try it with its examples to work out,
+the trick, the mathematical background, how it is computed), and an overview
+with the experiment of the week. Free,
 open source (code MIT, texts and drawings CC BY 4.0), **no cookies, no
 tracking, and no account needed for any exhibit**. A FastAPI backend holds the
 exhibits' engine behind a few public routes; a React SPA on `@eifi1/ui-kit`

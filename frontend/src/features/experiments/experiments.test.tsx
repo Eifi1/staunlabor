@@ -342,18 +342,19 @@ describe("the bar of an exhibit's parts", () => {
   it("links every part a moving exhibit has, in the page's order, each to its heading", async () => {
     renderWithProviders(<CradlePage />);
     const parts = await partsOf();
+    // The play and its examples, the trick, then the formulas (Marcel, 2026-12-14).
     expect(parts).toEqual([
       [E.frame.try_it, "#try-it"],
+      [E.checks.title, "#check-it"],
+      [E.frame.sweet_spot, "#sweet-spot"],
       [E.frame.what_happens, "#what-happens"],
       [E.frame.computed, "#computed"],
-      [E.frame.sweet_spot, "#sweet-spot"],
-      [E.checks.title, "#check-it"],
     ]);
     for (const [name, href] of parts) {
-      expect(screen.getByRole("heading", { level: 2, name: name as string })).toHaveAttribute(
-        "id",
-        (href as string).slice(1),
-      );
+      // The anchor is the heading, or the button in it that folds the part open.
+      const heading = screen.getByRole("heading", { level: 2, name: name as string });
+      const target = document.getElementById((href as string).slice(1));
+      expect(target === heading || heading.contains(target)).toBe(true);
     }
   });
 
@@ -390,10 +391,10 @@ describe("the bar along a phone's foot", () => {
     const at = EXHIBITS.findIndex((entry) => entry.exhibit === "cradle");
     expect(await cellsOf()).toEqual([
       [E.frame.bar.try_it, "#try-it"],
+      [E.frame.bar.checks, "#check-it"],
+      [E.frame.bar.sweet_spot, "#sweet-spot"],
       [E.frame.bar.what_happens, "#what-happens"],
       [E.frame.bar.computed, "#computed"],
-      [E.frame.bar.sweet_spot, "#sweet-spot"],
-      [E.frame.bar.checks, "#check-it"],
       [E.frame.bar.random, "/random?from=cradle"],
       [E.frame.bar.next, EXHIBITS[(at + 1) % EXHIBITS.length].path],
     ]);
@@ -519,16 +520,21 @@ describe("the check of the calculations", () => {
     const cases = within(section).getAllByRole("heading", { level: 3 });
     expect(cases).toHaveLength(8);
     expect(cases[0]).toHaveTextContent(E.checks.cases.sphere.small_swing.title);
+    // Folded, the tick for agreement: the sphere's first case, 7.6 · 10⁻⁵ apart, is alike to 4 digits.
+    expect(within(cases[0].closest("li") as HTMLElement).getByText("to 4 digits")).toBeInTheDocument();
     // By hand 0.9928421 Hz, the page's time loop 0.9927665 Hz: seven digits show where they part.
     expect(within(section).getByText("0.9928421 Hz")).toBeInTheDocument();
     expect(within(section).getByText("0.9927665 Hz")).toBeInTheDocument();
-    // The source, a link a reader can open, and its words as it has them.
+    // The source, a link a reader can open once the tile is open, and its words as it has them.
+    for (const tile of cases) fireEvent.click(within(tile).getByRole("button"));
     expect(within(section).getAllByRole("link", { name: /Ball Rolling in a Bowl/ })[0]).toHaveAttribute(
       "href",
       expect.stringContaining("libretexts.org"),
     );
-    // A case no source states as used says so, and gives the step.
+    // Folded, a case shows how close the page came and "derived" where no
+    // source states the formula, as chips.
     expect(within(section).getAllByText(E.checks.derived).length).toBeGreaterThan(0);
+    // A case no source states as used says so, and gives the step.
     expect(within(section).getByText(E.checks.cases.sphere.hollow_ball.step)).toBeInTheDocument();
   });
 

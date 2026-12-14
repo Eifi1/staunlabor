@@ -8,6 +8,7 @@ import {
   dockLayout,
   dockProgress,
   laidOut,
+  footShift,
   shrinkScale,
   stageOrder,
   usePhoneStage,
@@ -27,6 +28,35 @@ describe("the scale of the stuck view", () => {
 
   it("is whole for a view with no height", () => {
     expect(shrinkScale(100, 0)).toBe(1);
+  });
+});
+
+describe("a stuck view at the part's foot", () => {
+  // A view 400 px tall stuck at 60 px, shrunk to 260, its row of buttons
+  // 40 px tall 16 px under it: the stage reaches down to 60 + 260 + 16 + 40.
+  const one = { offset: 300, height: 400, top: 60, row: document.createElement("div"), rowHeight: 40, gap: 16 };
+  const stage = 260;
+
+  it("is not moved while it stands where it scrolls to", () => {
+    expect(footShift(one, { top: 0, bottom: 2000 }, stage)).toBe(0);
+  });
+
+  it("is not moved while it sticks and the foot is far", () => {
+    expect(footShift(one, { top: -500, bottom: 1500 }, stage)).toBe(0);
+  });
+
+  it("stays stuck while the browser has pushed its unshrunk box up", () => {
+    // The foot at 420: the box is pushed up to 420 − 400 = 20, but the stage
+    // ends at 60 + 260 + 16 + 40 = 376, above the foot: the picture stays at 60.
+    expect(footShift(one, { top: -1500, bottom: 420 }, stage)).toBe(40);
+  });
+
+  it("leaves with its row, not by its unshrunk height before it", () => {
+    // The foot at 350: the box stands at 350 − 400 = −50; the stage has to end
+    // at the foot, so the picture's top stands at 350 − 40 − 16 − 260 = 34.
+    const part = { top: -1500, bottom: 350 };
+    expect(footShift(one, part, stage)).toBe(84);
+    expect(-50 + footShift(one, part, stage) + stage + one.gap + one.rowHeight).toBe(part.bottom);
   });
 });
 

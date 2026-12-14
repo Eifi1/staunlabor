@@ -141,6 +141,75 @@ const SETTLE = {
   // steel one: the steel mug near the room's colour with the warm hand in it,
   // the painted mugs and the glass bright.
   thermal: 2400,
+  // The bicycle that steers itself 0.4 s after its push at 5 m/s: leaned 6°
+  // to the right, the handlebar turned to the right with it.
+  bicycle: 400,
+  // The three doors 1.5 s in: the fourth game over, every door open, the car
+  // behind door 2, where the switch went, framed in the switch's colour.
+  doors: 1500,
+  // The sticker album 1.5 s in, its first album at forty packets a second:
+  // 160 packets opened, some two thirds of the 680 places filled, the last
+  // packet's five ringed on the page and its cards under it.
+  album: 1500,
+  // The breakfast egg 3 s in, six minutes in the water at two a second: the
+  // white set nearly to the yolk, the yolk's edge setting, its middle still
+  // runny and cooler on the heat picture.
+  egg: 3000,
+  // The forest fire 1.5 s in: the first forest of 50 × 50 at 60 %, its fire at
+  // step 48 of the 71 it burns, a ragged red front between the ash and the green.
+  forest: 1500,
+  // The theremin 3 s into its six-second swing of the hand: the hand 1 cm
+  // from the antenna, the field between them at its darkest, the A's crowding
+  // on the ruler towards the antenna.
+  theremin: 3000,
+  // The blind spot does not move: the eye from above at the distance the dot
+  // vanishes, the dot hollow in the spot's wedge and its picture on the optic
+  // disc. Half a second for the drawing to stand.
+  blindspot: 500,
+  // How many in the jar 1.5 s in: the jar of 659 beside its first crowd,
+  // grown to some 350 guesses, the median among them.
+  guess: 1500,
+  // When the ice holds 2.5 s in, at two days a second: day 5 of the week at
+  // −10 °C, the ice 15.4 cm against the ruler and the group of ten on it.
+  ice: 2500,
+  // The dancing hose 3 s in at 120 L/min: nudged at the start, its third mode
+  // grown to the drawing's cap, the jet flung aside.
+  hose: 3000,
+  // The spikes in the ferrofluid 2 s into the field's swing: a quarter past
+  // the onset, 21.5 mT, the spikes risen in their hexagons, 11.5 mm apart.
+  ferrofluid: 2000,
+  // The hollow face 1.5 s into the visitor's walk: at the swing's end, 30° to
+  // the right, the hollow mask taken for a raised face turned 60°, its gaze
+  // past the visitor.
+  mask: 1500,
+  // Coriolis at the billiard table 2.4 s into the shot at a quarter of real
+  // time: 0.38 s after the hit, the cue ball's parabola done and its straight
+  // run begun, the object ball off on its line.
+  billiards: 2400,
+  // Galileo's bells 3 s into the ball's run past six bells evenly spaced: 1.1 m
+  // down the track, the third bell, passed 0.14 s before, still lit.
+  ramp: 3000,
+  // The warm front 3 s in, half its way to the walls: the cold air under the
+  // warm, each front 2000 m from the gate, the cloud's puffs on the cold air's
+  // top above the dashed cloud base at 627 m.
+  front: 3000,
+  // The ball launcher 1.5 s into the page's throw at half speed: 0.75 s in the
+  // air, past the 15 m mark, the spinning ball bent right of the dashed one.
+  launcher: 1500,
+  // The slanting mortar lines 2 s into the mortar's swing from black to white
+  // and back in 8 s: mid-grey, the framed line filtered into leaning bright and
+  // dark pieces, the model's line rising through them.
+  tiles: 2000,
+  // The compass needles 2.5 s after the page's first stir on the square disc:
+  // most needles turned out of their random start, rows beginning to form.
+  compass: 2500,
+  // The felt temperature 2 s into the wind's swing from 5 to 80 km/h and back
+  // in 8 s, at −5 °C: a strong breeze of 42.5 km/h past the face, the heat
+  // arrows long, the thermometer in the wind still asking its question.
+  chill: 2000,
+  // The coloured shadows 2.5 s into the hand's way to the wall and back in
+  // 10 s, 45 cm out: the three lamps' shadows of the hand overlapping.
+  shadows: 2500,
 };
 /** JPEG at this quality: a card is 60–150 kB, under WhatsApp's limit for a
  *  large picture, which a PNG of the same card is not. */

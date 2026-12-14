@@ -2,8 +2,6 @@ import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Crosshair, Send } from "lucide-react";
 import { Button, ToggleGroup, holdTouch, svgPoint, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/index";
-import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
@@ -12,7 +10,6 @@ import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
 import { settingNumber, useCheckSetting } from "./check-setting";
-import { HeldAnswer, useHeld } from "./held";
 import { leadDeg, path, rateOf, type Body, type Carousel, type Throw } from "./simulate/coriolis";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
@@ -321,15 +318,14 @@ function CoriolisPlay({
   paused = false,
 }: { c: Carousel; onChange?: (next: Carousel) => void } & PreviewMode) {
   const { t } = useTranslation();
-  const locale = useLocale();
   const [throwOf, setThrow] = useState<Throw>({ speed_m_s: 3, aim_deg: 0, body: "puck" });
   const [frameHere, setFrame] = useState<Frame>("riding");
   const [time, setTime] = useState(0);
   const { running, setRunning } = useRunning({ preview, paused });
   const clock = useRef(0);
-  // The aim that hits, and the button that sets it, once the reader has thrown
-  // with an aim of their own: before, the twin throws straight at the other seat.
-  const held = useHeld();
+  // The button that sets the aim that hits stands from the start, no answer
+  // held back behind "Show the answer" (Marcel, 2026-12-14): pressing it is
+  // the answer, the slider then says by how much.
   const frame = preview ? "riding" : frameHere;
   const route = useMemo(() => path(c, throwOf), [c, throwOf]);
   const lead = useMemo(() => leadDeg(c, throwOf.speed_m_s, throwOf.body), [c, throwOf.speed_m_s, throwOf.body]);
@@ -342,11 +338,10 @@ function CoriolisPlay({
   });
 
   // A throw is thrown to be watched: it sets the carousel going.
-  const throwAgain = (aimDeg = throwOf.aim_deg) => {
+  const throwAgain = () => {
     clock.current = 0;
     setTime(0);
     setRunning(true);
-    if (aimDeg !== 0) held.show();
   };
   // A check case's "Set it up": the platform's turn, the throw and the view,
   // and the throw thrown from its start.
@@ -377,7 +372,7 @@ function CoriolisPlay({
     },
     onThrow: (next) => {
       setThrow({ ...throwOf, ...next });
-      throwAgain(next.aim_deg);
+      throwAgain();
     },
     onTurn: (radians) => {
       setRunning(false);
@@ -405,20 +400,18 @@ function CoriolisPlay({
             <Send className="size-4" aria-hidden />
             {t("experiments.coriolis.play.throw")}
           </Button>
-          {held.shown && (
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={lead === null}
-              onClick={() => {
-                if (lead !== null) setThrow({ ...throwOf, aim_deg: Math.round(lead * 10) / 10 });
-                throwAgain();
-              }}
-            >
-              <Crosshair className="size-4" aria-hidden />
-              {t("experiments.coriolis.play.aim_lead")}
-            </Button>
-          )}
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={lead === null}
+            onClick={() => {
+              if (lead !== null) setThrow({ ...throwOf, aim_deg: Math.round(lead * 10) / 10 });
+              throwAgain();
+            }}
+          >
+            <Crosshair className="size-4" aria-hidden />
+            {t("experiments.coriolis.play.aim_lead")}
+          </Button>
           <RunPauseButton running={running} onRunningChange={setRunning} />
         </>
       }
@@ -500,13 +493,7 @@ function CoriolisPlay({
               },
             ]}
           />
-          <HeldAnswer held={held}>
-            <p className="text-sm text-secondary">
-              {lead === null
-                ? t("experiments.coriolis.play.no_lead")
-                : t("experiments.coriolis.play.lead", { lead: formatNumber(lead, 1, locale) })}
-            </p>
-          </HeldAnswer>
+          {lead === null && <p className="text-sm text-secondary">{t("experiments.coriolis.play.no_lead")}</p>}
         </div>
       </div>
     </WidgetCard>

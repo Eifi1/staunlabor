@@ -32,7 +32,12 @@ let asked = 0;
 export function askCheckSetting(exhibit: string, setting: CheckSetting): void {
   asked += 1;
   useRequests.setState({ request: { exhibit, setting, nonce: asked, done: false } });
-  document.getElementById("try-it")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  // On a phone the examples stand under the play's stuck picture, which shows
+  // the case at once; from `md` up nothing sticks, and the page goes up to the
+  // play so the picture is in sight (Marcel, 2026-12-14).
+  if (window.matchMedia?.("(min-width: 48rem)").matches !== false) {
+    document.getElementById("try-it")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }
 }
 
 /**
