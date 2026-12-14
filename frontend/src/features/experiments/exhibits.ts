@@ -110,7 +110,27 @@ export type Exhibit =
   | "pipes"
   | "dance"
   | "moon"
-  | "thermal";
+  | "thermal"
+  | "bicycle"
+  | "theremin"
+  | "ferrofluid"
+  | "compass"
+  | "front"
+  | "egg"
+  | "ice"
+  | "chill"
+  | "mask"
+  | "blindspot"
+  | "tiles"
+  | "guess"
+  | "doors"
+  | "album"
+  | "forest"
+  | "ramp"
+  | "launcher"
+  | "hose"
+  | "shadows"
+  | "billiards";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -219,6 +239,16 @@ export const FIFTH_SERIES = "2026-12-04";
  * round, so no week already drawn moves.
  */
 export const SIXTH_SERIES = "2026-12-11";
+
+/**
+ * The day the seventh series ships (`docs/plan.md`, "The seventh series"):
+ * twenty exhibits that bring every topic but oscillation and energy to twelve
+ * or thirteen, one release, deployed on Monday 2026-12-14. A Monday is when a
+ * round of the weekly pick may begin, so the day after, as the third series
+ * did: a new exhibit joins the weekly pick's next round, and no week already
+ * drawn moves.
+ */
+export const SEVENTH_SERIES = "2026-12-15";
 
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
@@ -590,6 +620,51 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "dance", path: "/dance", topics: ["electricity", "momentum"], lessons: [], since: SIXTH_SERIES },
   { exhibit: "moon", path: "/moon", topics: ["energy"], lessons: [], since: SIXTH_SERIES },
   { exhibit: "thermal", path: "/thermal", topics: ["heat", "light"], lessons: [], since: SIXTH_SERIES },
+  // The seventh series: from SEVENTH_SERIES on.
+  {
+    exhibit: "bicycle",
+    path: "/bicycle",
+    topics: ["equilibrium", "angular_momentum"],
+    lessons: ["eigenvalues"],
+    since: SEVENTH_SERIES,
+  },
+  { exhibit: "theremin", path: "/theremin", topics: ["electricity", "sound"], lessons: [], since: SEVENTH_SERIES },
+  {
+    exhibit: "ferrofluid",
+    path: "/ferrofluid",
+    topics: ["electricity", "equilibrium"],
+    lessons: [],
+    since: SEVENTH_SERIES,
+  },
+  { exhibit: "compass", path: "/compass", topics: ["electricity"], lessons: ["numerics"], since: SEVENTH_SERIES },
+  { exhibit: "front", path: "/front", topics: ["heat", "flow"], lessons: [], since: SEVENTH_SERIES },
+  { exhibit: "egg", path: "/egg", topics: ["heat"], lessons: [], since: SEVENTH_SERIES },
+  { exhibit: "ice", path: "/ice", topics: ["heat"], lessons: ["first_order"], since: SEVENTH_SERIES },
+  { exhibit: "chill", path: "/chill", topics: ["heat", "perception"], lessons: [], since: SEVENTH_SERIES },
+  { exhibit: "mask", path: "/mask", topics: ["perception"], lessons: [], since: SEVENTH_SERIES },
+  { exhibit: "blindspot", path: "/blindspot", topics: ["perception"], lessons: [], since: SEVENTH_SERIES },
+  { exhibit: "tiles", path: "/tiles", topics: ["perception"], lessons: [], since: SEVENTH_SERIES },
+  { exhibit: "guess", path: "/guess", topics: ["chance"], lessons: [], since: SEVENTH_SERIES },
+  { exhibit: "doors", path: "/doors", topics: ["chance"], lessons: [], since: SEVENTH_SERIES },
+  { exhibit: "album", path: "/album", topics: ["chance"], lessons: [], since: SEVENTH_SERIES },
+  { exhibit: "forest", path: "/forest", topics: ["chance", "geometry"], lessons: [], since: SEVENTH_SERIES },
+  { exhibit: "ramp", path: "/ramp", topics: ["sound", "momentum"], lessons: [], since: SEVENTH_SERIES },
+  {
+    exhibit: "launcher",
+    path: "/launcher",
+    topics: ["momentum", "flow"],
+    lessons: ["numerics"],
+    since: SEVENTH_SERIES,
+  },
+  { exhibit: "hose", path: "/hose", topics: ["momentum", "flow"], lessons: ["eigenvalues"], since: SEVENTH_SERIES },
+  { exhibit: "shadows", path: "/shadows", topics: ["light"], lessons: [], since: SEVENTH_SERIES },
+  {
+    exhibit: "billiards",
+    path: "/billiards",
+    topics: ["momentum", "angular_momentum"],
+    lessons: [],
+    since: SEVENTH_SERIES,
+  },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

@@ -127,12 +127,19 @@
     top: var(--stage-top);
     z-index: 10;
     transform-origin: top center;
+    /* The covers beside reach up to the header as the one above does: they
+       began at the view's top, and beside a shrunk view the text scrolling
+       past showed between it and the header (Marcel, 2026-12-14). */
     box-shadow:
       0 -0.75rem 0 0 var(--cover, var(--bg-page)),
       calc(-1 * var(--view-w, 3rem)) 0 0 0 var(--cover, var(--bg-page)),
       var(--view-w, 3rem) 0 0 0 var(--cover, var(--bg-page)),
       calc(-2 * var(--view-w, 3rem)) 0 0 0 var(--cover, var(--bg-page)),
       calc(2 * var(--view-w, 3rem)) 0 0 0 var(--cover, var(--bg-page)),
+      calc(-1 * var(--view-w, 3rem)) -0.75rem 0 0 var(--cover, var(--bg-page)),
+      var(--view-w, 3rem) -0.75rem 0 0 var(--cover, var(--bg-page)),
+      calc(-2 * var(--view-w, 3rem)) -0.75rem 0 0 var(--cover, var(--bg-page)),
+      calc(2 * var(--view-w, 3rem)) -0.75rem 0 0 var(--cover, var(--bg-page)),
       0 0.5rem 0.75rem -0.5rem rgb(0 0 0 / 0.35);
     &:is(svg, canvas),
     & :is(svg, canvas) {
@@ -155,9 +162,16 @@
     position: sticky;
     z-index: 11;
     background: var(--cover, var(--bg-page));
+    /* A band of the page's colour under the buttons too, a hairline at its
+       foot and the shadow under that: what scrolls past began right under
+       them (Marcel, 2026-12-14: "Ein paar Pixel Abstand würden besser
+       aussehen", "als Abgrenzung nach unten wäre eine Borderlinie hilfreich").
+       Within the column's gap, so it hides nothing while the row is not stuck. */
     box-shadow:
       0 -1rem 0 0 var(--cover, var(--bg-page)),
-      0 0.5rem 0.75rem -0.5rem rgb(0 0 0 / 0.35);
+      0 0.5rem 0 0 var(--cover, var(--bg-page)),
+      0 calc(0.5rem + 1px) 0 0 var(--border),
+      0 1rem 0.75rem -0.5rem rgb(0 0 0 / 0.35);
   }
   /* The stage while a picture docks beside the view (`phone-stage.ts`, Marcel,
      2026-12-08: "das weitere Bild daneben"): the two stand smaller than the

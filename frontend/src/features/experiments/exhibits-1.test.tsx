@@ -1031,20 +1031,17 @@ describe("the Coriolis carousel", () => {
     // The other seat is ringed and named in the drawing: what the throw is for.
     expect(within(screen.getByRole("img", { name: E.coriolis.view })).getByText(E.coriolis.target)).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: E.coriolis.play.frames.outside })).toBeInTheDocument();
-    // The aim that hits, and the button that sets it, wait for a throw with
-    // an aim of the reader's own.
-    expect(screen.queryByText("Aiming 50.4° ahead hits it.")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: E.coriolis.play.aim_lead })).not.toBeInTheDocument();
-    setSlider(E.coriolis.play.aim, "20");
-    fireEvent.click(screen.getByRole("button", { name: E.coriolis.play.throw }));
-    expect(screen.getByText("Aiming 50.4° ahead hits it.")).toBeInTheDocument();
-    expect(legends()).toHaveLength(7);
+    // The button that sets the aim that hits stands from the start: pressing
+    // it is the answer, no "Show the answer" before it (Marcel, 2026-12-14).
+    expect(screen.getByRole("button", { name: E.coriolis.play.aim_lead })).toBeEnabled();
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
+    // Three on the page, five in the examples (the spiral the fifth, 2026-12-14).
+    expect(legends()).toHaveLength(8);
   });
 
   it("aims ahead when asked, and then misses by nothing", async () => {
     renderWithProviders(<CoriolisPage />);
     await screen.findByRole("img", { name: E.coriolis.view });
-    showAnswer();
     fireEvent.click(screen.getByRole("button", { name: E.coriolis.play.aim_lead }));
     expect((await screen.findAllByDisplayValue("50.4")).length).toBeGreaterThan(0);
   });

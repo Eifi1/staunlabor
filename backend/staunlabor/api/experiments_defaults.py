@@ -73,19 +73,32 @@ from staunlabor.domain.experiments.ames_room import CHILD as ROOM_CHILD
 from staunlabor.domain.experiments.ames_room import AmesRoom
 from staunlabor.domain.experiments.ames_window import Trapezoid
 from staunlabor.domain.experiments.balance_forks import ForkBalance
+from staunlabor.domain.experiments.ball_launcher import Launcher as BallLauncher
 from staunlabor.domain.experiments.beam import Magnet as BeamMagnet
 from staunlabor.domain.experiments.beam import Tube as BeamTube
 from staunlabor.domain.experiments.bell import Bell as WaterBell
+from staunlabor.domain.experiments.bicycle import BENCHMARK as BICYCLE_BENCHMARK
+from staunlabor.domain.experiments.bicycle import PUSH_RAD_S as BICYCLE_PUSH_RAD_S
+from staunlabor.domain.experiments.bicycle import SKATE as BICYCLE_SKATE
+from staunlabor.domain.experiments.bicycle import START_SPEED_M_S as BICYCLE_SPEED_M_S
+from staunlabor.domain.experiments.billiards import Shot as BilliardsShot
+from staunlabor.domain.experiments.blind_spot import BlindSpot
+from staunlabor.domain.experiments.boiled_egg import Egg as BoiledEgg
 from staunlabor.domain.experiments.brownian import EXHIBIT_CELSIUS as BROWNIAN_CELSIUS
 from staunlabor.domain.experiments.brownian import EXHIBIT_RADIUS_UM as BROWNIAN_RADIUS_UM
 from staunlabor.domain.experiments.brownian import EXHIBIT_SEED as BROWNIAN_SEED
 from staunlabor.domain.experiments.buckling import Ruler as BucklingRuler
+from staunlabor.domain.experiments.cafe_wall import Wall as CafeWall
 from staunlabor.domain.experiments.cage import Cage
 from staunlabor.domain.experiments.caustic import Caustic
 from staunlabor.domain.experiments.coffee import Cups as CoffeeCups
+from staunlabor.domain.experiments.coloured_shadows import Scene as ShadowsScene
+from staunlabor.domain.experiments.compass_needles import Disc as CompassDisc
 from staunlabor.domain.experiments.contact import MATERIALS as CONTACT_MATERIALS
 from staunlabor.domain.experiments.contact import Table as ContactTable
 from staunlabor.domain.experiments.convection import Layer as ConvectionLayer
+from staunlabor.domain.experiments.crowd_guess import EXHIBIT_JAR as GUESS_JAR
+from staunlabor.domain.experiments.crowd_guess import EXHIBIT_SEED as GUESS_SEED
 from staunlabor.domain.experiments.decay import EXHIBIT_DICE as DECAY_DICE
 from staunlabor.domain.experiments.decay import EXHIBIT_MARKED as DECAY_MARKED
 from staunlabor.domain.experiments.decay import EXHIBIT_SEED as DECAY_SEED
@@ -96,7 +109,15 @@ from staunlabor.domain.experiments.doppler import Pass as DopplerPass
 from staunlabor.domain.experiments.edge_mill import Mill as EdgeMill
 from staunlabor.domain.experiments.electrostatic_dance import Box as DanceBox
 from staunlabor.domain.experiments.euler_disk import Disc as EulerDisc
+from staunlabor.domain.experiments.ferrofluid import Dish as FerrofluidDish
+from staunlabor.domain.experiments.forest_fire import EXHIBIT_DENSITY as FOREST_DENSITY
+from staunlabor.domain.experiments.forest_fire import EXHIBIT_LATTICE as FOREST_LATTICE
+from staunlabor.domain.experiments.forest_fire import EXHIBIT_SEED as FOREST_SEED
+from staunlabor.domain.experiments.forest_fire import EXHIBIT_SIZE as FOREST_SIZE
+from staunlabor.domain.experiments.galileo_ramp import BELLS as RAMP_BELLS
+from staunlabor.domain.experiments.galileo_ramp import Ramp
 from staunlabor.domain.experiments.glass import Glass as SingingGlass
+from staunlabor.domain.experiments.hollow_face import Mask as HollowMask
 from staunlabor.domain.experiments.inductor import START_TURNS_PER_S as INDUCTOR_START_TURNS_PER_S
 from staunlabor.domain.experiments.inductor import Axle as InductorAxle
 from staunlabor.domain.experiments.inductor import Coil as InductorCoil
@@ -105,6 +126,7 @@ from staunlabor.domain.experiments.jet import Jet as WaterJet
 from staunlabor.domain.experiments.kaleidoscope import Hinge as KaleidoscopeHinge
 from staunlabor.domain.experiments.kapitza import KapitzaPendulum
 from staunlabor.domain.experiments.kelvin import Dropper as KelvinDropper
+from staunlabor.domain.experiments.lake_ice import Lake as IceLake
 from staunlabor.domain.experiments.lasso import Lasso
 from staunlabor.domain.experiments.leidenfrost import PLATE_C as LEIDENFROST_PLATE_C
 from staunlabor.domain.experiments.leidenfrost import Hotplate as LeidenfrostHotplate
@@ -112,6 +134,10 @@ from staunlabor.domain.experiments.leonardo_bridge import Bridge as LeonardoBrid
 from staunlabor.domain.experiments.mirage import Coin as MirageCoin
 from staunlabor.domain.experiments.mirage import Mirage
 from staunlabor.domain.experiments.moire import Moire
+from staunlabor.domain.experiments.monty_hall import EXHIBIT_DOORS as DOORS_DOORS
+from staunlabor.domain.experiments.monty_hall import EXHIBIT_HOST as DOORS_HOST
+from staunlabor.domain.experiments.monty_hall import EXHIBIT_OPENED as DOORS_OPENED
+from staunlabor.domain.experiments.monty_hall import EXHIBIT_SEED as DOORS_SEED
 from staunlabor.domain.experiments.moon_walk import Walker as MoonWalker
 from staunlabor.domain.experiments.mozart_dice import BAR_S as MOZART_BAR_S
 from staunlabor.domain.experiments.mozart_dice import EXHIBIT_SEED as MOZART_SEED
@@ -151,26 +177,42 @@ from staunlabor.domain.experiments.snake import EXHIBIT_SEED as SNAKE_SEED
 from staunlabor.domain.experiments.snake import EXHIBIT_SIDES as SNAKE_SIDES
 from staunlabor.domain.experiments.snake import EXHIBIT_STARTS as SNAKE_STARTS
 from staunlabor.domain.experiments.spring import WilberforceSpring
+from staunlabor.domain.experiments.sticker_album import EXHIBIT_COLLECTORS as ALBUM_COLLECTORS
+from staunlabor.domain.experiments.sticker_album import EXHIBIT_PACKET as ALBUM_PACKET
+from staunlabor.domain.experiments.sticker_album import EXHIBIT_PRICE_CHF as ALBUM_PRICE_CHF
+from staunlabor.domain.experiments.sticker_album import EXHIBIT_SEED as ALBUM_SEED
+from staunlabor.domain.experiments.sticker_album import EXHIBIT_STICKERS as ALBUM_STICKERS
 from staunlabor.domain.experiments.stirling import StirlingEngine
 from staunlabor.domain.experiments.strobe import Strobe
 from staunlabor.domain.experiments.swivel import Chair as SwivelChair
 from staunlabor.domain.experiments.swivel import Wheel as SwivelWheel
+from staunlabor.domain.experiments.theremin import START_GAP_M as THEREMIN_START_GAP_M
+from staunlabor.domain.experiments.theremin import Theremin
 from staunlabor.domain.experiments.thermal_image import CUPS as THERMAL_CUPS
 from staunlabor.domain.experiments.thermal_image import Scene as ThermalScene
 from staunlabor.domain.experiments.unstir import Couette
+from staunlabor.domain.experiments.warm_front import Front as WarmFront
+from staunlabor.domain.experiments.water_hose import START_FLOW_L_MIN as HOSE_START_FLOW_L_MIN
+from staunlabor.domain.experiments.water_hose import Hose as HangingHose
 from staunlabor.domain.experiments.wheels import Wheel as SquareWheel
 from staunlabor.domain.experiments.whisper import Dishes as WhisperDishes
+from staunlabor.domain.experiments.wind_chill import Chill as WindChill
 from staunlabor.domain.experiments.window import Pool as SkyWindowPool
 from staunlabor.domain.schemas.experiments import (
     AmesRoomIn,
     BallStackIn,
     BeamIn,
     BeatsIn,
+    BicycleExhibitIn,
+    BilliardsShotIn,
+    BlindSpotIn,
     BodyIn,
+    BoiledEggIn,
     BounceIn,
     BrownianIn,
     BucklingRulerIn,
     BuffonNeedleIn,
+    CafeWallIn,
     CageIn,
     CarouselIn,
     CausticIn,
@@ -178,12 +220,14 @@ from staunlabor.domain.schemas.experiments import (
     CircuitIn,
     CoffeeIn,
     CoilExhibitIn,
+    CompassDiscIn,
     ConeExhibitIn,
     ContactTableIn,
     ConvectionIn,
     CouetteIn,
     CoupledPendulumsIn,
     CradleIn,
+    CrowdGuessIn,
     DiceDecayIn,
     DiceSnakeIn,
     DiverExhibitIn,
@@ -196,26 +240,33 @@ from staunlabor.domain.schemas.experiments import (
     ElephantIn,
     EulerDiskIn,
     ExperimentsDefaultsOut,
+    FerrofluidDishIn,
     FilmIn,
+    ForestFireIn,
     ForkBalanceIn,
     FoucaultPendulumIn,
     FunnelIn,
     GaltonIn,
     GyroWheelIn,
     HarmonographIn,
+    HoseExhibitIn,
     InductorIn,
     JumpingRingExhibitIn,
     KaleidoscopeIn,
     KapitzaPendulumIn,
     KelvinDropperIn,
+    LakeIceIn,
     LassoIn,
+    LauncherIn,
     LeidenfrostIn,
     LeonardoBridgeIn,
     LevitationIn,
+    MaskIn,
     MaxwellWheelIn,
     MetronomesIn,
     MirageIn,
     MoireIn,
+    MontyHallIn,
     MoonWalkerIn,
     MozartDiceIn,
     OloidIn,
@@ -232,11 +283,13 @@ from staunlabor.domain.schemas.experiments import (
     PulfrichIn,
     RaceIn,
     RainbowIn,
+    RampIn,
     ReactionIn,
     ResonanceRackIn,
     RijkeTubeIn,
     RollerIn,
     RubensTubeIn,
+    ShadowsSceneIn,
     ShepardEnvelopeIn,
     ShipIn,
     SingingGlassIn,
@@ -249,14 +302,17 @@ from staunlabor.domain.schemas.experiments import (
     SmokeExhibitIn,
     SphereIn,
     SquareWheelIn,
+    StickerAlbumIn,
     StirlingEngineIn,
     StoneArchIn,
     StringCordIn,
     StrobeIn,
     SwivelIn,
+    ThereminIn,
     ThermalSceneIn,
     TrapezoidIn,
     VesselIn,
+    WarmFrontIn,
     WaterBellIn,
     WaterJetIn,
     WaterRocketIn,
@@ -264,6 +320,7 @@ from staunlabor.domain.schemas.experiments import (
     WaveIn,
     WhisperDishesIn,
     WilberforceSpringIn,
+    WindChillIn,
 )
 from staunlabor.security import PAGE_SETTLE_S
 
@@ -368,6 +425,7 @@ DEFAULTS = ExperimentsDefaultsOut(
     bell=WaterBellIn.model_validate(WaterBell()),
     window=SkyWindowIn.model_validate(SkyWindowPool()),
     siren=SirenDiscIn.model_validate({**asdict(SirenDisc()), "turns_per_s": SIREN_TURNS_PER_S}),
+    theremin=ThereminIn.model_validate({**asdict(Theremin()), "gap_m": THEREMIN_START_GAP_M}),
     mozart=MozartDiceIn(seed=MOZART_SEED, bar_s=MOZART_BAR_S),
     disk=EulerDiskIn.model_validate(EulerDisc()),
     swivel=SwivelIn.model_validate({"wheel": asdict(SwivelWheel()), "chair": asdict(SwivelChair())}),
@@ -388,6 +446,38 @@ DEFAULTS = ExperimentsDefaultsOut(
     thermal=ThermalSceneIn.model_validate(
         {**asdict(ThermalScene()), "cups": {name: asdict(cup) for name, cup in THERMAL_CUPS}}
     ),
+    bicycle=BicycleExhibitIn.model_validate(
+        {
+            "benchmark": asdict(BICYCLE_BENCHMARK),
+            "skate": asdict(BICYCLE_SKATE),
+            "speed_m_s": BICYCLE_SPEED_M_S,
+            "push_rad_s": BICYCLE_PUSH_RAD_S,
+        }
+    ),
+    doors=MontyHallIn(doors=DOORS_DOORS, opened=DOORS_OPENED, host=DOORS_HOST, seed=DOORS_SEED),
+    album=StickerAlbumIn(
+        stickers=ALBUM_STICKERS,
+        packet=ALBUM_PACKET,
+        collectors=ALBUM_COLLECTORS,
+        price_chf=ALBUM_PRICE_CHF,
+        seed=ALBUM_SEED,
+    ),
+    egg=BoiledEggIn.model_validate(BoiledEgg()),
+    forest=ForestFireIn(lattice=FOREST_LATTICE, size=FOREST_SIZE, density=FOREST_DENSITY, seed=FOREST_SEED),
+    blindspot=BlindSpotIn.model_validate(asdict(BlindSpot())),
+    guess=CrowdGuessIn(jar=GUESS_JAR, seed=GUESS_SEED),
+    ice=LakeIceIn.model_validate(IceLake()),
+    hose=HoseExhibitIn.model_validate({"hose": asdict(HangingHose()), "flow_l_min": HOSE_START_FLOW_L_MIN}),
+    ferrofluid=FerrofluidDishIn.model_validate(asdict(FerrofluidDish())),
+    mask=MaskIn.model_validate(asdict(HollowMask())),
+    billiards=BilliardsShotIn.model_validate(asdict(BilliardsShot())),
+    front=WarmFrontIn.model_validate(asdict(WarmFront())),
+    chill=WindChillIn.model_validate(asdict(WindChill())),
+    ramp=RampIn.model_validate({**asdict(Ramp()), "count": RAMP_BELLS}),
+    tiles=CafeWallIn.model_validate(asdict(CafeWall())),
+    launcher=LauncherIn.model_validate(asdict(BallLauncher())),
+    compass=CompassDiscIn.model_validate(asdict(CompassDisc())),
+    shadows=ShadowsSceneIn.model_validate(asdict(ShadowsScene())),
     meter_range_a=METER_RANGE_A,
     settle_s=PAGE_SETTLE_S,
 )

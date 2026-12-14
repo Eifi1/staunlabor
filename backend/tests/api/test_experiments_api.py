@@ -109,6 +109,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "mozart",
         "disk",
         "siren",
+        "theremin",
         "swivel",
         "pi",
         "dance",
@@ -121,6 +122,25 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "forks",
         "moon",
         "thermal",
+        "bicycle",
+        "doors",
+        "album",
+        "egg",
+        "forest",
+        "blindspot",
+        "guess",
+        "ice",
+        "hose",
+        "ferrofluid",
+        "mask",
+        "billiards",
+        "front",
+        "ramp",
+        "tiles",
+        "launcher",
+        "compass",
+        "chill",
+        "shadows",
         "meter_range_a",
         "settle_s",
     }
@@ -217,6 +237,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["buckling"] == {"length_m": 0.30, "width_m": 0.025, "thickness_m": 0.0008, "youngs_gpa": 200.0}
     assert body["strobe"] == {"rpm": 300.0, "flash_hz": 30.5, "spokes": 6}
     assert body["pulfrich"] == {"length_m": 1.0, "amplitude_m": 0.2, "distance_m": 2.0, "density": 1.0, "eye": "left"}
+    assert body["blindspot"] == {"separation_mm": 80.0, "dot_mm": 6.0, "eye": "right"}
     assert body["moire"] == {"period_m": 1e-3, "top_period_m": 1e-3, "angle_deg": 5.0, "x_m": 0.0, "y_m": 0.0}
     stirling = body["stirling"]
     assert (stirling["plate_c"], stirling["room_c"], stirling["phase_deg"]) == (80.0, 20.0, 90.0)
@@ -267,6 +288,9 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["decay"] == {"dice": 100, "sides": 6, "marked": 1, "seed": 1907}
     assert body["dice"] == {"die": "A", "seed": 1970}
     assert body["snake"] == {"dice": 60, "sides": 6, "starts": [1, 5], "seed": 1975}
+    assert body["doors"] == {"doors": 3, "opened": 1, "host": "knows", "seed": 1975}
+    assert body["album"] == {"stickers": 680, "packet": 5, "collectors": 1, "price_chf": 1.0, "seed": 2010}
+    assert body["guess"] == {"jar": 659, "seed": 1906}
     assert body["caustic"] == {"light": "sun", "from_deg": 180.0, "distance": 1.0, "reflections": 1}
     assert body["kaleidoscope"] == {"angle_deg": 60.0, "block_deg": 20.0, "block_m": 0.2, "eye_deg": 30.0}
     assert body["orbit"] == {"height_m": 200000.0, "speed_m_s": 6000.0}
@@ -303,6 +327,35 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "white": 0.9,
         "glass": 0.95,
     }
+    assert body["theremin"] == {"coil_h": 1.35e-3, "tank_f": 220e-12, "antenna_f": 12e-12, "hand_m": 0.05, "gap_m": 0.3}
+    assert body["egg"] == {"mass_g": 58.0, "start_c": 4.0, "altitude_m": 408.0}
+    assert body["ice"] == {"air_c": -10.0, "days": 7.0, "snow_m": 0.0, "wind_w_m2_k": 17.5}
+    assert body["hose"]["flow_l_min"] == 40.0 and body["hose"]["hose"]["length_m"] == 1.0
+    assert body["ferrofluid"] == {"fluid": "thick", "field_mt": 10.0}
+    assert body["mask"] == {"distance_m": 2.0, "hollow": True, "light": "below"}
+    assert body["billiards"] == {"cut_deg": 30.0, "tip": 0.4, "speed_m_s": 2.0, "friction": 0.2}
+    assert body["launcher"] == {
+        "wheel1_m_s": 30.0,
+        "wheel2_m_s": 20.0,
+        "layout": "side",
+        "elevation_deg": 10.0,
+        "height_m": 1.0,
+        "distance_m": 15.0,
+        "air_kg_m3": 1.23,
+    }
+    assert body["front"] == {"depth_m": 2000.0, "warm_c": 20.0, "contrast_k": 8.0, "dew_c": 15.0}
+    assert body["chill"] == {"air_c": -5.0, "wind_kmh": 30.0}
+    assert body["ramp"] == {
+        "angle_deg": 2.0,
+        "length_m": 2.0,
+        "ball_m": 0.04,
+        "groove_m": 0.0,
+        "mass_kg": 0.26,
+        "count": 6,
+    }
+    assert body["tiles"] == {"offset": 0.5, "grey": 0.5, "mortar": 0.04}
+    assert body["compass"] == {"lattice": "square", "spacing_m": 0.025}
+    assert body["forest"] == {"lattice": "square", "size": 50, "density": 0.55, "seed": 1957}
     assert body["room"] == {
         "width_m": 4.0,
         "depth_m": 3.0,

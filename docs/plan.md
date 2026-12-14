@@ -533,6 +533,90 @@ recommended answer to each):
 - **The Ames family:** the window and the room are kin to the chair (the
   perspective) but show other illusions; both stay.
 
+## The seventh series: twenty more exhibits, every topic to twelve (decided 2026-12-13)
+
+Twenty exhibits, built the way the 100 are (a pure Python engine, a port to
+`simulate/` where a hand must be answered at 60 frames a second, check cases
+against a result in the literature), in one release. Marcel, 2026-12-13:
+"Evaluiere [welche] 20 Exponate als nächstes hinzugefügt werden können? Für
+eine gleichmässigere Verteilung der Themen", then "Ja, beginnen". The 100
+leave heat, momentum, chance and perception at eight each and electricity at
+nine, against oscillation's 20 and energy's 15. So the twenty bring nothing
+to those two, and after them the eleven others stand at 12 or 13:
+
+| Topic | 100 | +20 | 120 |
+| --- | --- | --- | --- |
+| heat | 8 | 4 | 12 |
+| momentum | 8 | 4 | 12 |
+| chance | 8 | 4 | 12 |
+| perception | 8 | 4 | 12 |
+| electricity | 9 | 3 | 12 |
+| flow | 10 | 3 | 13 |
+| sound | 10 | 2 | 12 |
+| light | 11 | 1 | 12 |
+| geometry | 11 | 1 | 12 |
+| equilibrium | 11 | 2 | 13 |
+| angular momentum | 11 | 2 | 13 |
+| energy | 15 | 0 | 15 |
+| oscillation | 20 | 0 | 20 |
+
+The museum's own exhibits for chance, heat and momentum are nearly all
+used by the 100 (of chance's, only the sweets in the jar are left), so seven
+of the twenty are classics without a model there, more than in the fifth
+series (two) and the sixth (none). Checked as each was built: nine show what
+an exhibit there shows (the theremin in «Klangwelten»), the bicycle, the warm
+front, the jar and the ball launcher only in part, so the site's line "most …
+inspired by" holds of 74 of 120 clearly, 86 with those in part. Chosen from
+the museum's Explorer list as saved on 2026-12-03. The rows give what the
+sources said, where the plan's first wording, written from memory, did not
+hold.
+
+| # | Exhibit | At the exhibit | Checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The bicycle that steers itself | A bicycle nobody steers (its rider sits stiffly, hands off), pushed off, stays upright between 4.29 and 6.02 m/s; slower it falls over, faster it slowly topples. | The benchmark's linearised Whipple bicycle and its eigenvalues (Meijaard, Papadopoulos, Ruina & Schwab, *Proc. R. Soc. A* 2007); without the wheels' spin it is unstable at every speed, while Kooijman et al.'s skate bicycle is stable without it (*Science* 2011 and its supplement) | equilibrium, angular momentum | Velokreisel, in part (a spinning wheel balanced on a rod) |
+| 2 | The theremin | A hand near the antenna raises the tone, nothing touched. | Two oscillating circuits, f = 1/(2π√(LC)), the hand a ball before a wall; a player's instrument by its maker's guide: about 285 kHz, a difference up to about 3 kHz, the hand less than a picofarad (Moog 2003) | electricity, sound | Theremin (Klangwelten) |
+| 3 | The spikes in the ferrofluid | Above a certain field the flat surface of a magnetic liquid breaks into spikes about a centimetre apart. | The Rosensweig instability: onset 17.22 mT and λ_c = 9.98 mm for the fluid APG512a, measured 16.75 mT (Gollwitzer et al., *J. Fluid Mech.* 2007); the growth rates (Lange et al.) | electricity, equilibrium | Ferrofluid-Aquarium |
+| 4 | The compass needles | Compass needles close together turn one another into rows and patches. | The dipole field; the ground-state energies of dipoles on the square and the triangular lattice, −2.549 and −2.759 (Batle & Ciftja, *Sci. Rep.* 2020) | electricity | 847 Kompassnadeln |
+| 5 | The warm front | Cold air pushes under warm; where the warm air is lifted, a cloud forms. | A lock-exchange current at ½·√(g′H) (Benjamin 1968, through Politis & Priede); the lapse rate g/c_p; the cloud base 125 m per kelvin of dew-point spread (Espy; Lawrence, *Bull. Am. Meteorol. Soc.* 2005) | heat, flow | Warmfront, in part (the fog already in the warm air) |
+| 6 | The breakfast egg | How long for a soft egg, and why longer on the Jungfraujoch, where water boils at 88.5 °C? | Heat conduction into a sphere; Williams's formula t = β·M^(2/3)·ln(0.76·(T_egg − T_water)/(T_yolk − T_water)), β = 27 s/g^(2/3) (University of Exeter); the boiling point by the barometric formula and Antoine's | heat | – |
+| 7 | When does the ice hold? | Ice on a lake grows with the square root of the frost days; the Swiss Lifesaving Society waits for 10 to 12 cm before ice is opened. | The Stefan problem (Stefan 1889) with the air's heat transfer and snow (Zhaka et al., *J. Glaciol.* 2022); the Corps of Engineers' rule of thumb (CRREL 2004); Neumann's exact solution. What ice carries is not said: Gold's formula is for ice roads | heat | – |
+| 8 | The felt temperature | At −5 °C and 30 km/h of wind, the face feels −13 °C. | The wind chill index of 2001 and its face model, calm being a walking pace (Bluestein & Osczevski 2002); Environment Canada's chart and risk bands; the NWS formula | heat, perception | – |
+| 9 | The hollow face | A hollow mask looks raised and turns to follow the visitor, overtaking. | A hollow face turned one way gives the picture of a raised one turned the other, so it seems to turn twice as fast (Gregory, *Phil. Trans. R. Soc. B* 1997) | perception | Hohlkopf |
+| 10 | The blind spot | One eye on a cross: at one distance the dot beside it vanishes. | The optic disc 15.5° to the temple side and 1.5° below the fovea (Rohrschneider, *IOVS* 2004), about 5.5° × 7.5°; the screen measured against a bank card (85.60 mm, ISO/IEC 7810) | perception | Blinder Fleck |
+| 11 | The slanting mortar lines | Parallel rows of tiles look slanted, most with grey mortar. | Gregory & Heard, *Perception* 1979; a difference-of-Gaussians filter at the eye's scale (Nematzadeh & Powers); wide mortar reverses the tilt (Earle & Maskell 1993) | perception | Schiefe Kacheln |
+| 12 | How many in the jar? | One guess is far off; the middle of many is close, though not exact. | Galton's ox (*Nature* 1907) as Wallis re-read it (2014): median 1208 lb, the ox 1197 lb; guesses of a count log-normal and leaning (Kao et al., *J. R. Soc. Interface* 2018) | chance | Weisst Du wieviele Smarties stehn, in part (it counts a hundredth and multiplies) |
+| 13 | The three doors | Behind one door a car: switching after the host opens a goat's door wins two times in three. | Selvin 1975 and vos Savant, as Wikipedia gives them; n doors (Ferguson); "Monty Fall", 1/2 (Rosenthal, *Math Horizons* 2008) | chance | – |
+| 14 | The sticker album | How many packets of five to fill an album of 680, alone or swapping? | The coupon collector, n·Hₙ, and the exact chain: 963 packets for 680; Sardy & Velenik (Geneva, 2010): 931 for their 660 | chance | – |
+| 15 | The forest fire | Trees planted at random: past a density near 59.3 % the fire crosses the forest. | The site-percolation threshold 0.592746 (Newman & Ziff, *Phys. Rev. Lett.* 2000); a square crossed with chance 1/2 at it (Cardy 1992; Langlands et al. 1994); the triangular lattice's 1/2 | chance, geometry | – |
+| 16 | Galileo's bells | A ball rolls past bells down a slope: an even beat needs spacings 1 : 3 : 5 : 7. | Galileo's *Discorsi* (1638, in Crew & de Salvio's translation); a rolling ball's a = g·sin α/(1 + (2/5)·(r/r_c)²) in a groove | sound, momentum | Im Rhythmus ist die Kraft |
+| 17 | The ball launcher | Two wheels throw a ball; turning at different speeds, they give it spin and it curves. | Rolling contact, v = (v₁ + v₂)/2 and ω = (v₁ − v₂)/(2r); a baseball's lift (Sawicki et al.'s fit, through Nathan, *Am. J. Phys.* 2008, and Meyer & Bohn) and drag (Kagan & Nathan 2014); Nathan's 21 in after 55 ft | momentum, flow | Zwei Räder und ein Ball, in part (no flight) |
+| 18 | The dancing hose | With little water the hose's end sways; turned full on, it whips. | The flutter of a hanging pipe conveying fluid, u_cr ≈ 6.1 (Dehrouyeh-Semnani, after Païdoussis); Beck's column, 20.05; a garden hose's stiffness as measured by Guo et al. | momentum, flow | Tanzender Wasserschlauch |
+| 19 | The coloured shadows | Red, green and blue lamps throw shadows of six colours. | Additive mixing of the sRGB primaries, the sRGB curve, mixtures on a line in the CIE 1931 chart | light | Farbige Schatten |
+| 20 | Coriolis at the billiard table | Struck without spin, the balls part at a right angle; rolling, the cue ball bends to at most 33.7°. | Coriolis's parabola (1835); Alciatore's technical proofs (the 90° and 30° rules, the maximum 33.75° at a cut of 28.1°); the sliding distance 12/49·v²/(μg) | momentum, angular momentum | – |
+
+In reserve, each with a model: the depth amplifier (Tiefenverstärker), the
+tea-leaf paradox (Teetassen-Experiment), the vortex street (Strömungswanne),
+superconducting levitation, the terrella, the vestibular illusion (Steigend
+sinken), the Hermann grid; and the sixth series' reserve.
+
+The open points, settled with the series' start:
+
+- **One release** for the twenty, as with the fourth to sixth series, and one
+  start date, `SEVENTH_SERIES`, the deploy's day (or the day after, if that
+  is a round's Monday).
+- **No new topic:** the twenty fit under the thirteen there are.
+- **"Inspired by" only where it holds,** checked per exhibit against the
+  museum's own description; the seven classics stand without the line.
+- **The sources are read before an exhibit is built:** the references above
+  were written from memory; each check case quotes its source, and a
+  reference that does not hold is replaced or its claim dropped.
+- **Sound** (the theremin, Galileo's bells): muted until the reader turns it
+  on, as Doppler's and Rubens' are.
+- **No brand in a title:** the jar's sweets and the album's stickers are
+  named as what they are, not by their makers.
+- **The size limits hold from the first line:** each page is split into its
+  play, its text and its drawings, as the 100 are since 2026-12-12.
+
 ## The sidebar and the topics (decided 2026-12-05)
 
 Marcel, 2026-12-05: "eine Sidebar, damit man einen weiteren Eintrag hat, in

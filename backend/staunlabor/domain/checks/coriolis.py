@@ -1,7 +1,7 @@
 """The Coriolis carousel, checked: where a throw meets the rim, from outside a
 chord and Euclid's angles, the riders' push at the throw against the equation
-of motion in a turning frame, and the rolled ball's turn against the ball on a
-turning plate.
+of motion in a turning frame, the rolled ball's turn against the ball on a
+turning plate, and how long a throw that cancels its seat's speed stays on.
 
 The page draws the browser port (``simulate/coriolis.ts``), held to this engine
 by ``engine-cases.json``; what is measured here is the engine the port copies,
@@ -120,6 +120,25 @@ def _ball_turn_hand() -> float:
     return math.degrees(_rate(_SPIN.rpm) / (1 + 1 / (2 / 5)))
 
 
+#: The spiral (Marcel, 2026-12-14: "Das ergibt auch eine schöne Linienform"):
+#: a fast platform and a throw 83° ahead whose part across, u·sin α, all but
+#: cancels the seat's ΩR, so from outside the puck creeps through the middle.
+_FAST = engine.Carousel(rpm=20.0)
+_SPIRAL = engine.Throw(speed_m_s=4.2, aim_deg=83.0, body=engine.Body.PUCK)
+
+
+def _spiral_hand() -> float:
+    """The spiral's time on the platform by hand: from outside it leaves with
+    v₀ = u + Ω × r, (−u·cos α, ΩR − u·sin α); its chord leans β off the
+    diameter, cos β = u·cos α/|v₀|, and is 2R·cos β long (III.31), crossed
+    at |v₀|: t = 2R·u·cos α/|v₀|²."""
+    r, u, w = _FAST.radius_m, _SPIRAL.speed_m_s, _rate(_FAST.rpm)
+    a = math.radians(_SPIRAL.aim_deg)
+    inward = u * math.cos(a)
+    speed2 = inward**2 + (w * r - u * math.sin(a)) ** 2
+    return 2 * r * inward / speed2
+
+
 def _setting(c: engine.Carousel, throw: engine.Throw, frame: str) -> dict[str, float | str]:
     """What the page's "Set it up" sets: the carousel's turns a minute, the
     throw (speed, aim, what is thrown) and the view."""
@@ -175,5 +194,16 @@ CASES: tuple[Case, ...] = (
         tolerance=1e-9,
         sources=(_TURNTABLE,),
         setting=_setting(_SPIN, _ROLLED, "outside"),
+    ),
+    Case(
+        key="spiral",
+        unit="s",
+        expected=_spiral_hand,
+        measured=lambda: engine.leaves_s(_FAST, _SPIRAL),
+        # The rim is found by halving the time sixty times: exact to rounding.
+        tolerance=1e-9,
+        sources=(_ROTATING, _NEWTON, _SEMICIRCLE),
+        derived=True,
+        setting=_setting(_FAST, _SPIRAL, "riding"),
     ),
 )

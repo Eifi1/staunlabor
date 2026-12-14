@@ -168,7 +168,7 @@ function toRect(inner: Rect, left: number, top: number, target: Rect): string {
  *  not a chart's, not within a control, and not within another. */
 function picturesIn(root: Element): Box[] {
   const all = [...root.querySelectorAll<Box>("svg, canvas")].filter((el) => {
-    if (el.closest(".recharts-wrapper, button, [role=slider], [role=radiogroup]")) return false;
+    if (el.closest(".recharts-wrapper, button, [role=slider], [role=radiogroup], [data-no-dock]")) return false;
     const box = el.getBoundingClientRect();
     return box.width >= PICTURE.width && box.height >= PICTURE.height;
   });
@@ -657,11 +657,11 @@ function drawStage(s: PhoneState) {
   if (s.stages.some(({ view, dock }) => !view.isConnected || (dock && !dock.box.isConnected))) return measureStage(s);
   const part = s.section.getBoundingClientRect();
   for (const one of s.stages) {
-    const { view, offset, height, top, row, rowHeight, gap, dock } = one;
+    const { offset, height, top, row, rowHeight, gap, dock } = one;
     const scale = shrinkScale(top - (part.top + offset), height);
     let stage = height * scale;
     const p = dock ? dockProgress(part.top + dock.offset + dock.picture.y, top + stage + gap + rowHeight, top) : 0;
-    if (!dock || p <= 0) drawUndocked(s, view, scale, dock);
+    if (!dock || p <= 0) drawUndocked(s, one, part, scale);
     else {
       stage = lerp(stage, dock.stage, p);
       drawDocking(s, one, dock, part, scale, stage, p);
@@ -671,9 +671,29 @@ function drawStage(s: PhoneState) {
   }
 }
 
+/** Where a stuck view's picture is drawn at the part's foot: up with the
+ *  row under it, as far as the foot pushes the row (that is the row's own
+ *  sticking), since the browser lets the view's box go by its unshrunk
+ *  height, before the row, and the picture had left while its row of buttons
+ *  stayed (Marcel, 2026-12-14: "Es scheint als würde das Bild zu früh
+ *  überscrollt werden"). 0 while the view stands where it scrolls to. */
+export function footShift(
+  { offset, height, top, row, rowHeight, gap }: Pick<Stage, "offset" | "height" | "top" | "row" | "rowHeight" | "gap">,
+  part: { top: number; bottom: number },
+  stage: number,
+): number {
+  if (part.top + offset > top) return 0;
+  const shift = Math.min(0, part.bottom - (top + stage + (row ? gap + rowHeight : 0)));
+  const boxTop = Math.min(top, part.bottom - height);
+  return top + shift - boxTop;
+}
+
 /** A view shrunk, and nothing docked beside it (yet, or any more). */
-function drawUndocked(s: PhoneState, view: Box, scale: number, dock: Dock | null) {
-  view.style.transform = scale < 1 ? `scale(${scale})` : "";
+function drawUndocked(s: PhoneState, one: Stage, part: DOMRect, scale: number) {
+  const { view, height, dock } = one;
+  const dy = footShift(one, part, height * scale);
+  const moves = [dy !== 0 ? `translateY(${dy}px)` : "", scale < 1 ? `scale(${scale})` : ""].filter(Boolean);
+  view.style.transform = moves.join(" ");
   view.style.removeProperty("transform-origin");
   view.style.removeProperty("box-shadow");
   if (!dock) return;

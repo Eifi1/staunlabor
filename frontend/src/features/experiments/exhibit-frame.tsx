@@ -1,8 +1,9 @@
 /**
  * The shape every exhibit's page has, in the order a visit goes: what stands
- * at the exhibit, the exhibit's twin to play with, what happens (the
- * computation), the one insight that explains the trick, and where to go on.
- * `docs/experiments.md` ("The page") is the plan this follows.
+ * at the exhibit, the exhibit's twin to play with and its examples to work out,
+ * the one insight that explains the trick, the mathematical background (folded)
+ * and how it is computed, and where to go on. `docs/page.md` is the plan this
+ * follows (the order since 2026-12-14: the formulas last).
  *
  * The frame owns the header and the order; an exhibit's page is only its own
  * drawing, model and insight.
@@ -17,6 +18,7 @@ import {
   Card,
   CardHeader,
   CardTitle,
+  Disclosure,
   PageContents,
   PageHeader,
   SectionLabel,
@@ -50,6 +52,30 @@ const PARTS = {
   computed: "computed",
   sweetSpot: "sweet-spot",
 } as const;
+
+/** The model's formulas, folded until the reader opens them (Marcel,
+ *  2026-12-14: a wall of formulas after the play put readers off). The kit's
+ *  disclosure, bare inside the part's card, its button in the heading; the
+ *  button carries the part's anchor, so the bars still jump to it. Kept
+ *  mounted while shut, so the browser's find still finds a formula's words. */
+function Background({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <Card padding="md" density="compact">
+      <Disclosure
+        variant="bare"
+        headingAs="h2"
+        title={t("experiments.frame.what_happens")}
+        triggerProps={{ id: PARTS.whatHappens }}
+        headerClassName={PART_TARGET}
+        bodyClassName={`space-y-3 pt-3 text-sm text-secondary ${PROSE}`}
+        keepMounted
+      >
+        {children}
+      </Disclosure>
+    </Card>
+  );
+}
 
 /** The exhibit after `exhibit` in the list, the first after the last. */
 function nextExhibit(exhibit: Exhibit) {
@@ -90,12 +116,12 @@ export function ExhibitFrame({
   // phone's bar has an icon and a short word for each.
   const barParts: BarPart[] = [
     { id: PARTS.tryIt, label: t("experiments.frame.bar.try_it"), icon: Hand },
-    { id: PARTS.whatHappens, label: t("experiments.frame.bar.what_happens"), icon: Eye },
-    ...(computed ? [{ id: PARTS.computed, label: t("experiments.frame.bar.computed"), icon: Cpu }] : []),
-    { id: PARTS.sweetSpot, label: t("experiments.frame.bar.sweet_spot"), icon: Lightbulb },
     ...(checkCases(exhibit).length > 0
       ? [{ id: CHECKS_ANCHOR, label: t("experiments.frame.bar.checks"), icon: ClipboardCheck }]
       : []),
+    { id: PARTS.sweetSpot, label: t("experiments.frame.bar.sweet_spot"), icon: Lightbulb },
+    { id: PARTS.whatHappens, label: t("experiments.frame.bar.what_happens"), icon: Eye },
+    ...(computed ? [{ id: PARTS.computed, label: t("experiments.frame.bar.computed"), icon: Cpu }] : []),
   ];
   const names: Record<string, string> = {
     [PARTS.tryIt]: t("experiments.frame.try_it"),
@@ -182,16 +208,26 @@ export function ExhibitFrame({
           {t("experiments.frame.try_it")}
         </SectionLabel>
         {children}
+        {/* The examples are settings like the sliders: right under the play,
+            and on a phone under its stuck picture, which stays in sight while
+            the reader sets the exhibit to one (Marcel, 2026-12-14). */}
+        <CheckSection exhibit={exhibit} />
       </section>
 
+      {/* The trick after the play and its examples, the formulas last (Marcel, 2026-12-14). */}
       <Card padding="md" density="compact" className="space-y-3">
         <CardHeader>
-          <CardTitle as="h2" id={PARTS.whatHappens} className={PART_TARGET}>
-            {t("experiments.frame.what_happens")}
-          </CardTitle>
+          <div className="flex items-center gap-2">
+            <Lightbulb className="size-5 shrink-0 text-success" aria-hidden />
+            <CardTitle as="h2" id={PARTS.sweetSpot} className={PART_TARGET}>
+              {t("experiments.frame.sweet_spot")}
+            </CardTitle>
+          </div>
         </CardHeader>
-        <div className={`space-y-3 text-sm text-secondary ${PROSE}`}>{whatHappens}</div>
+        <div className={`space-y-3 text-sm text-secondary ${PROSE}`}>{sweetSpot}</div>
       </Card>
+
+      <Background>{whatHappens}</Background>
 
       {computed && (
         <Card padding="md" density="compact" className="space-y-3">
@@ -219,20 +255,6 @@ export function ExhibitFrame({
           )}
         </Card>
       )}
-
-      <Card padding="md" density="compact" className="space-y-3">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Lightbulb className="size-5 shrink-0 text-success" aria-hidden />
-            <CardTitle as="h2" id={PARTS.sweetSpot} className={PART_TARGET}>
-              {t("experiments.frame.sweet_spot")}
-            </CardTitle>
-          </div>
-        </CardHeader>
-        <div className={`space-y-3 text-sm text-secondary ${PROSE}`}>{sweetSpot}</div>
-      </Card>
-
-      <CheckSection exhibit={exhibit} />
 
       {/* Where to go on: back to the list, on to the next exhibit, or to any;
           on a phone the last two are in the bar along its foot. */}

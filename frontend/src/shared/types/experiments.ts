@@ -829,6 +829,30 @@ export interface DiceSnakeRequest {
   seed: number;
 }
 
+// ── the three doors ──────────────────────────────────────────────────────────
+
+/** The exhibit's doors, how many the host opens, who he is, and its first
+ *  games' seed. No route: the page asks the port (`simulate/doors.ts`). */
+export interface MontyHallRequest {
+  doors: number;
+  opened: number;
+  host: "knows" | "random";
+  seed: number;
+}
+
+// ── the sticker album ────────────────────────────────────────────────────────
+
+/** The exhibit's album: its stickers, a packet's, the collectors who swap, a
+ *  packet's price and the first collection's seed. No route: the page asks
+ *  the port (`simulate/album.ts`). */
+export interface StickerAlbumRequest {
+  stickers: number;
+  packet: number;
+  collectors: number;
+  price_chf: number;
+  seed: number;
+}
+
 // ── the soap film between two rings ──────────────────────────────────────────
 
 /** The engine's `Rings`: their radius and where the hand starts them. No
@@ -1375,6 +1399,18 @@ export interface SirenDiscRequest {
   turns_per_s: number;
 }
 
+// ── the theremin ─────────────────────────────────────────────────────────────
+
+/** The engine's `Theremin` (`theremin.py`) and where the hand starts. No
+ *  route: the page asks the port (`simulate/theremin.ts`). */
+export interface ThereminRequest {
+  coil_h: number;
+  tank_f: number;
+  antenna_f: number;
+  hand_m: number;
+  gap_m: number;
+}
+
 // ── Mozart's dice game ───────────────────────────────────────────────────────
 
 /** The first waltz's seed and how long the page plays a bar (`mozart_dice.py`).
@@ -1556,6 +1592,246 @@ export interface ThermalSceneRequest {
   cups: Record<"black" | "metal" | "white" | "glass", { emissivity: number }>;
 }
 
+// ── the bicycle that steers itself ───────────────────────────────────────────
+
+/** The engine's `Wheel` (`bicycle.py`): a skate's radius is naught. */
+export interface BicycleWheelRequest {
+  radius_m: number;
+  mass_kg: number;
+  diameter_kg_m2: number;
+  axle_kg_m2: number;
+}
+
+/** The engine's `Body`: a frame's centre of mass from the rear contact, `z` down. */
+export interface BicycleBodyRequest {
+  x_m: number;
+  z_m: number;
+  mass_kg: number;
+  xx_kg_m2: number;
+  xz_kg_m2: number;
+  zz_kg_m2: number;
+}
+
+/** The engine's `Bicycle`: the benchmark's 25 parameters and gravity. */
+export interface BicycleRequest {
+  wheelbase_m: number;
+  trail_m: number;
+  steer_tilt_rad: number;
+  gravity_m_s2: number;
+  rear: BicycleWheelRequest;
+  frame: BicycleBodyRequest;
+  fork: BicycleBodyRequest;
+  front: BicycleWheelRequest;
+}
+
+/** The page's two bicycles, the speed it starts at and the push. No route:
+ *  the page asks the port (`simulate/bicycle.ts`). */
+export interface BicycleExhibitRequest {
+  benchmark: BicycleRequest;
+  skate: BicycleRequest;
+  speed_m_s: number;
+  push_rad_s: number;
+}
+
+// ── the breakfast egg ────────────────────────────────────────────────────────
+
+/** The engine's `Egg` (`boiled_egg.py`). No route: the page asks the port (`simulate/egg.ts`). */
+export interface BoiledEggRequest {
+  mass_g: number;
+  start_c: number;
+  altitude_m: number;
+}
+
+// ── the forest fire ──────────────────────────────────────────────────────────
+
+/** The exhibit's forest: its grid, side, density and seed. No route: the page
+ *  asks the port (`simulate/forest.ts`). */
+export interface ForestFireRequest {
+  lattice: "square" | "triangular";
+  size: number;
+  density: number;
+  seed: number;
+}
+
+// ── the blind spot ───────────────────────────────────────────────────────────
+
+/** The engine's `BlindSpot` (`blind_spot.py`): the dot's distance from the
+ *  cross and its width, and the open eye. No route: the page asks the port
+ *  (`simulate/blindspot.ts`). */
+export interface BlindSpotRequest {
+  separation_mm: number;
+  dot_mm: number;
+  eye: "right" | "left";
+}
+
+// ── how many in the jar ──────────────────────────────────────────────────────
+
+/** The exhibit's jar, its count one of the four the page offers, and its
+ *  first crowd's seed (`crowd_guess.py`). No route: the page asks the port
+ *  (`simulate/guess.ts`). */
+export interface CrowdGuessRequest {
+  jar: 54 | 139 | 659 | 5897;
+  seed: number;
+}
+
+// ── when the ice holds ───────────────────────────────────────────────────────
+
+/** The engine's `Lake` (`lake_ice.py`): the air, the frost's days, the snow
+ *  on the ice and the wind's heat transfer. No route: the page asks the port
+ *  (`simulate/ice.ts`). */
+export interface LakeIceRequest {
+  air_c: number;
+  days: number;
+  snow_m: number;
+  wind_w_m2_k: number;
+}
+
+// ── the dancing hose ─────────────────────────────────────────────────────────
+
+/** The engine's `Hose` (`water_hose.py`): its length below the clamp, its
+ *  bore, its bending stiffness, its own mass per metre and gravity. */
+export interface HoseRequest {
+  length_m: number;
+  inner_m: number;
+  stiffness_n_m2: number;
+  mass_kg_m: number;
+  gravity_m_s2: number;
+}
+
+/** The page's hose and the flow it starts at, L/min. No route: the page asks
+ *  the port (`simulate/hose.ts`). */
+export interface HoseExhibitRequest {
+  hose: HoseRequest;
+  flow_l_min: number;
+}
+
+// ── the spikes in the ferrofluid ─────────────────────────────────────────────
+
+/** The engine's `Dish` (`ferrofluid.py`): which of its three fluids, and the
+ *  applied field in mT. No route: the page asks the port
+ *  (`simulate/ferrofluid.ts`). */
+export interface FerrofluidDishRequest {
+  fluid: "thick" | "medium" | "thin";
+  field_mt: number;
+}
+
+// ── the hollow face ──────────────────────────────────────────────────────────
+
+/** The engine's `Mask` (`hollow_face.py`): the eye's distance from the mask,
+ *  its hollow side or a raised face, and the lamp above or below. No route:
+ *  the page asks the port (`simulate/mask.ts`). */
+export interface MaskRequest {
+  distance_m: number;
+  hollow: boolean;
+  light: "above" | "below";
+}
+
+// ── Coriolis at the billiard table ───────────────────────────────────────────
+
+/** The engine's `Shot` (`billiards.py`): the cut angle, the cue's height over
+ *  the ball's radius, the cue ball's speed at the hit and the cloth's sliding
+ *  friction. No route: the page asks the port (`simulate/billiards.ts`). */
+export interface BilliardsRequest {
+  cut_deg: number;
+  tip: number;
+  speed_m_s: number;
+  friction: number;
+}
+
+// ── Galileo's bells ──────────────────────────────────────────────────────────
+
+/** The engine's `Ramp` (`galileo_ramp.py`): the slope, the track's length, the
+ *  ball's diameter, the groove's width and the ball's mass; and how many bells
+ *  the page starts with. No route: the page asks the port (`simulate/ramp.ts`). */
+export interface RampRequest {
+  angle_deg: number;
+  length_m: number;
+  ball_m: number;
+  groove_m: number;
+  mass_kg: number;
+  count: number;
+}
+
+// ── the warm front ───────────────────────────────────────────────────────────
+
+/** The engine's `Front` (`warm_front.py`): the channel's depth, the warm air's
+ *  temperature, how much colder the cold air is and the warm air's dew point.
+ *  No route: the page asks the port (`simulate/front.ts`). */
+export interface WarmFrontRequest {
+  depth_m: number;
+  warm_c: number;
+  contrast_k: number;
+  dew_c: number;
+}
+
+// ── the felt temperature ─────────────────────────────────────────────────────
+
+/** The engine's `Chill` (`wind_chill.py`): the air, °C, and the wind at 10 m,
+ *  km/h. No route: the page asks the port (`simulate/chill.ts`). */
+export interface WindChillRequest {
+  air_c: number;
+  wind_kmh: number;
+}
+
+// ── the slanting mortar lines ────────────────────────────────────────────────
+
+/** The engine's `Wall` (`cafe_wall.py`): how far the row below is shifted, in
+ *  tiles, the mortar's grey (0 black, 1 white) and its width in tile heights.
+ *  No route: the page asks the port (`simulate/tiles.ts`). */
+export interface TilesRequest {
+  offset: number;
+  grey: number;
+  mortar: number;
+}
+
+// ── the ball launcher ────────────────────────────────────────────────────────
+
+/** The engine's `Launcher` (`ball_launcher.py`): the two rims' speeds, the
+ *  wheels side by side or one above the other, the throw's angle and height,
+ *  where the bend is read, and the air's density. No route: the page asks the
+ *  port (`simulate/launcher.ts`). */
+export interface LauncherRequest {
+  wheel1_m_s: number;
+  wheel2_m_s: number;
+  layout: "side" | "stacked";
+  elevation_deg: number;
+  height_m: number;
+  distance_m: number;
+  air_kg_m3: number;
+}
+
+// ── the compass needles ──────────────────────────────────────────────────────
+
+/** The engine's `Disc` (`compass_needles.py`): the lattice and the needles'
+ *  spacing in m. No route: the page asks the port (`simulate/compass.ts`). */
+export interface CompassDiscRequest {
+  lattice: "square" | "triangular";
+  spacing_m: number;
+}
+
+// ── the coloured shadows ─────────────────────────────────────────────────────
+
+/** The engine's `Lamp` (`coloured_shadows.py`): along the wall and before it,
+ *  m, and its brightness, a share of its full light. */
+export interface ShadowsLampRequest {
+  x_m: number;
+  distance_m: number;
+  brightness: number;
+}
+
+/** The engine's `Scene`: the red, green and blue lamps, their discs across in
+ *  m, and the object, a hand or a rod, along the wall and before it in m. No
+ *  route: the page asks the port (`simulate/shadows.ts`). */
+export interface ShadowsSceneRequest {
+  red: ShadowsLampRequest;
+  green: ShadowsLampRequest;
+  blue: ShadowsLampRequest;
+  lamp_m: number;
+  shape: "hand" | "rod";
+  object_x_m: number;
+  object_distance_m: number;
+}
+
 // ── the pages' starting point ────────────────────────────────────────────────
 
 export interface ExperimentsDefaults {
@@ -1647,6 +1923,7 @@ export interface ExperimentsDefaults {
   swivel: SwivelRequest;
   pi: PiDateRequest;
   siren: SirenDiscRequest;
+  theremin: ThereminRequest;
   mozart: MozartDiceRequest;
   dance: ElectrostaticDanceRequest;
   mill: EdgeMillRequest;
@@ -1658,6 +1935,25 @@ export interface ExperimentsDefaults {
   forks: ForkBalanceRequest;
   moon: MoonWalkerRequest;
   thermal: ThermalSceneRequest;
+  bicycle: BicycleExhibitRequest;
+  doors: MontyHallRequest;
+  album: StickerAlbumRequest;
+  egg: BoiledEggRequest;
+  forest: ForestFireRequest;
+  blindspot: BlindSpotRequest;
+  ice: LakeIceRequest;
+  guess: CrowdGuessRequest;
+  hose: HoseExhibitRequest;
+  ferrofluid: FerrofluidDishRequest;
+  mask: MaskRequest;
+  billiards: BilliardsRequest;
+  front: WarmFrontRequest;
+  chill: WindChillRequest;
+  ramp: RampRequest;
+  tiles: TilesRequest;
+  launcher: LauncherRequest;
+  compass: CompassDiscRequest;
+  shadows: ShadowsSceneRequest;
   meter_range_a: number;
   settle_s: number;
 }
