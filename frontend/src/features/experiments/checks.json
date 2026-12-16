@@ -974,6 +974,183 @@
    ]
   }
  ],
+ "bird": [
+  {
+   "key": "wet_bulb",
+   "unit": "°C",
+   "expected": 13.699341969,
+   "measured": 13.7142807288,
+   "deviation": 0.00109047280267,
+   "tolerance": 0.022,
+   "derived": false,
+   "setting": {
+    "air_c": 20.0,
+    "humidity_pct": 50.0
+   },
+   "sources": [
+    {
+     "cite": "R. Stull, Practical Meteorology: An Algebra-based Survey of Atmospheric Science (University of British Columbia, 2015), ch. 4 “Water Vapor”, eq. (4.19) and its sample application, p. 95",
+     "url": "https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet/Ch04-Moist.pdf",
+     "quote": "The empirical approximation for Tw (in °C) at sea level is a function of air temperature T (in °C) and relative humidity RH% (e.g., using 65.8 to represent 65.8%): Tw ≈ T·atan[0.151977(RH% + 8.313659)^1/2] + atan(T + RH%) − atan(RH% − 1.676331) + 0.00391838·(RH%)^3/2·atan(0.023101·RH%) − 4.686035 (4.19) where the arctangent (atan) function returns values in radians. … Given: T = 20°C, RH% = 50 … Tw = 13.7 °C"
+    },
+    {
+     "cite": "R. Stull, “Wet-Bulb Temperature from Relative Humidity and Air Temperature”, J. Appl. Meteorol. Climatol. 50, 2267–2269 (2011), abstract",
+     "url": "https://doi.org/10.1175/JAMC-D-11-0143.1",
+     "quote": "An equation is presented for wet-bulb temperature as a function of air temperature and relative humidity at standard sea level pressure. It was found as an empirical fit using gene-expression programming. … Over the valid range, errors in wet-bulb temperature range from −1° to +0.65°C, with mean absolute error of less than 0.3°C."
+    },
+    {
+     "cite": "R. Stull, Practical Meteorology (2015), ch. 4, Tables 4-2a to 4-2c: eqs. (4.4), (4.14a), (4.17), (4.18), and p. 94",
+     "url": "https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet/Ch04-Moist.pdf",
+     "quote": "Relationship to Vapor Pressure: r = ε·e/(P − e) (4.4) … RH = e/es (4.14a) … Wet-bulb Temperature … Cp·(T − Tw) = − Lv·(r − rw) (4.17) r = rw − β·(T − Tw) (4.18a) where rw = ε/[b·P·exp(−c·Tw(°C)/(Tw(°C) + α)) − 1] (4.18b) … If Saturated: … Tw = T, for T = dry-bulb temperature … ε = 622 g kg–1, b = 1.631 kPa–1, c = 17.67, α = 243.5°C, β = 0.40224 (g kg–1)/°C. … I assumed a standard sea-level pressure of P = 101.325 kPa for the figures here."
+    }
+   ]
+  },
+  {
+   "key": "vapour",
+   "unit": "Pa",
+   "expected": 57300.0,
+   "measured": 57266.5963138,
+   "deviation": 0.00058296136527,
+   "tolerance": 0.001,
+   "derived": false,
+   "setting": {
+    "air_c": 25.0,
+    "humidity_pct": 50.0
+   },
+   "sources": [
+    {
+     "cite": "NIST Chemistry WebBook, SRD 69, methylene chloride (dichloromethane), phase change data: Antoine equation parameters",
+     "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75092&Mask=4&Type=ANTOINE&Plot=on",
+     "quote": "log10(P) = A − (B / (T + C)) P = vapor pressure (bar) T = temperature (K) Temperature (K) | A | B | C | Reference | Comment … 233. to 313. | 4.53691 | 1327.016 | -20.474 | Ganeff and Jungers, 1948 | Coefficents calculated by NIST from author's data."
+    },
+    {
+     "cite": "Wikipedia, “Dichloromethane”, infobox",
+     "url": "https://en.wikipedia.org/wiki/Dichloromethane",
+     "quote": "Boiling point 39.6 °C (103.3 °F; 312.8 K) … Vapor pressure 0.13 kPa (−70.5 °C) 2 kPa (−40 °C) 19.3 kPa (0 °C) 57.3 kPa (25 °C) 79.99 kPa (35 °C)"
+    }
+   ]
+  },
+  {
+   "key": "column",
+   "unit": "m",
+   "expected": 0.962566045273,
+   "measured": 0.962566045273,
+   "deviation": 0.0,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "air_c": 22.5,
+    "humidity_pct": 50.0
+   },
+   "sources": [
+    {
+     "cite": "R. Stull, Practical Meteorology (2015), ch. 4, Tables 4-2a to 4-2c: eqs. (4.4), (4.14a), (4.17), (4.18), and p. 94",
+     "url": "https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet/Ch04-Moist.pdf",
+     "quote": "Relationship to Vapor Pressure: r = ε·e/(P − e) (4.4) … RH = e/es (4.14a) … Wet-bulb Temperature … Cp·(T − Tw) = − Lv·(r − rw) (4.17) r = rw − β·(T − Tw) (4.18a) where rw = ε/[b·P·exp(−c·Tw(°C)/(Tw(°C) + α)) − 1] (4.18b) … If Saturated: … Tw = T, for T = dry-bulb temperature … ε = 622 g kg–1, b = 1.631 kPa–1, c = 17.67, α = 243.5°C, β = 0.40224 (g kg–1)/°C. … I assumed a standard sea-level pressure of P = 101.325 kPa for the figures here."
+    },
+    {
+     "cite": "NIST Chemistry WebBook, SRD 69, methylene chloride (dichloromethane), phase change data: Antoine equation parameters",
+     "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75092&Mask=4&Type=ANTOINE&Plot=on",
+     "quote": "log10(P) = A − (B / (T + C)) P = vapor pressure (bar) T = temperature (K) Temperature (K) | A | B | C | Reference | Comment … 233. to 313. | 4.53691 | 1327.016 | -20.474 | Ganeff and Jungers, 1948 | Coefficents calculated by NIST from author's data."
+    },
+    {
+     "cite": "J. Güémez, R. Valiente, C. Fiolhais and M. Fiolhais, “Experiments with the drinking bird”, Am. J. Phys. 71, 1257–1263 (2003), §2, eqs. (4)–(5), and Table 2 (quoted from the authors' manuscript in the Universidade de Coimbra's repository, hdl 10316/12328)",
+     "url": "https://doi.org/10.1119/1.1603272",
+     "quote": "At any time, the pressure difference between head and body (a negative quantity) is given by −ρI g z, where ρI is the internal liquid density and z is the height of the level of the internal liquid in the tube with respect to its surface level in the body. … CH2Cl2 density ρI = 1.336 g cm−3"
+    }
+   ]
+  },
+  {
+   "key": "carnot",
+   "unit": "",
+   "expected": 0.0228037020682,
+   "measured": 0.0228037020682,
+   "deviation": 4.5643206637e-16,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "air_c": 22.5,
+    "humidity_pct": 50.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Carnot cycle”, §Efficiency",
+     "url": "https://en.wikipedia.org/wiki/Carnot_cycle#Efficiency",
+     "quote": "The efficiency η is defined to be: η = W/Q_H = (Q_H − Q_C)/Q_H = 1 − T_C/T_H where … T_C is the absolute temperature of the cold reservoir, and T_H is the absolute temperature of the hot reservoir."
+    },
+    {
+     "cite": "Wikipedia, “Drinking bird”, §Physical and chemical principles",
+     "url": "https://en.wikipedia.org/wiki/Drinking_bird",
+     "quote": "By considering the difference between the wet and dry bulb temperatures, it is possible to develop a mathematical expression to calculate the maximum work that can be produced from a given amount of water \"drunk\". Such analysis is based on the definition of the Carnot heat engine efficiency and the psychrometric concepts."
+    },
+    {
+     "cite": "R. Stull, Practical Meteorology (2015), ch. 4, Tables 4-2a to 4-2c: eqs. (4.4), (4.14a), (4.17), (4.18), and p. 94",
+     "url": "https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet/Ch04-Moist.pdf",
+     "quote": "Relationship to Vapor Pressure: r = ε·e/(P − e) (4.4) … RH = e/es (4.14a) … Wet-bulb Temperature … Cp·(T − Tw) = − Lv·(r − rw) (4.17) r = rw − β·(T − Tw) (4.18a) where rw = ε/[b·P·exp(−c·Tw(°C)/(Tw(°C) + α)) − 1] (4.18b) … If Saturated: … Tw = T, for T = dry-bulb temperature … ε = 622 g kg–1, b = 1.631 kPa–1, c = 17.67, α = 243.5°C, β = 0.40224 (g kg–1)/°C. … I assumed a standard sea-level pressure of P = 101.325 kPa for the figures here."
+    }
+   ]
+  },
+  {
+   "key": "heat",
+   "unit": "J",
+   "expected": 1.26,
+   "measured": 1.21744488815,
+   "deviation": 0.0337738982957,
+   "tolerance": 0.08,
+   "derived": false,
+   "setting": {
+    "air_c": 22.5,
+    "humidity_pct": 50.0
+   },
+   "sources": [
+    {
+     "cite": "J. Güémez, R. Valiente, C. Fiolhais and M. Fiolhais, “Experiments with the drinking bird”, Am. J. Phys. 71, 1257–1263 (2003), §2, eq. (1), Table 1 (quoted from the authors' manuscript in the Universidade de Coimbra's repository, hdl 10316/12328)",
+     "url": "https://doi.org/10.1119/1.1603272",
+     "quote": "C ΔT = −ΔmE ΔhEv, (1) where C is some effective heat capacity of the head, which is a characteristic of a given bird … H2O (H = 50%) | 2257.104 | 0 | −0.644 | 9 ± 0.5 | −1.30 ± 0.07 … 45 | −0.541 | 10 ± 0.5 | −1.22 ± 0.06 … On the other hand, for water CΔT ≈ −1.26 J, so that C = 4.75 J °C−1, a value we are going to use in Sec. 4."
+    },
+    {
+     "cite": "J. Güémez, R. Valiente, C. Fiolhais and M. Fiolhais, “Experiments with the drinking bird”, Am. J. Phys. 71, 1257–1263 (2003), §2 and Table 2 (quoted from the authors' manuscript in the Universidade de Coimbra's repository, hdl 10316/12328)",
+     "url": "https://doi.org/10.1119/1.1603272",
+     "quote": "We observed that the period, excluding the short time taken by the dip, is the time needed for the internal liquid to reach the top of the tube and fill approximately half of the head: zmax ≈ L + dHi/2. We also observed that, after a dip, the internal liquid does not completely return to the body, the tube being half filled when a new cycle starts: Δz0 = L/2. … tube length L = 6.68 cm … head internal diameter dHi = 1.41 cm"
+    },
+    {
+     "cite": "NIST Chemistry WebBook, SRD 69, methylene chloride (dichloromethane), phase change data: Antoine equation parameters",
+     "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75092&Mask=4&Type=ANTOINE&Plot=on",
+     "quote": "log10(P) = A − (B / (T + C)) P = vapor pressure (bar) T = temperature (K) Temperature (K) | A | B | C | Reference | Comment … 233. to 313. | 4.53691 | 1327.016 | -20.474 | Ganeff and Jungers, 1948 | Coefficents calculated by NIST from author's data."
+    }
+   ]
+  },
+  {
+   "key": "interval",
+   "unit": "s",
+   "expected": 19.5,
+   "measured": 13.930759942,
+   "deviation": 0.285602054255,
+   "tolerance": 0.35,
+   "derived": false,
+   "setting": {
+    "air_c": 22.5,
+    "humidity_pct": 65.0
+   },
+   "sources": [
+    {
+     "cite": "J. Güémez, R. Valiente, C. Fiolhais and M. Fiolhais, “Experiments with the drinking bird”, Am. J. Phys. 71, 1257–1263 (2003), §§3–4 and Fig. 4 (quoted from the authors' manuscript in the Universidade de Coimbra's repository, hdl 10316/12328)",
+     "url": "https://doi.org/10.1119/1.1603272",
+     "quote": "Up to ln(100 − H) = 3.2, i.e. approximately 75% relative humidity, the linear fit to the data leads to β = 1.82 and ln κ = 9.44. We interpret this power law as due to forced air convection. … The period is 19.0 s, in agreement with the experimental value 19.5 ± 0.5 s obtained from the data fit in Fig. 4."
+    },
+    {
+     "cite": "J. Güémez, R. Valiente, C. Fiolhais and M. Fiolhais, “Experiments with the drinking bird”, Am. J. Phys. 71, 1257–1263 (2003), §3, eqs. (8)–(9), and note 5 (quoted from the authors' manuscript in the Universidade de Coimbra's repository, hdl 10316/12328)",
+     "url": "https://doi.org/10.1119/1.1603272",
+     "quote": "According to Fick's law, the evaporation rate of water is given by [9, 10] ṁE = −η0 (100 − H) (8) where η0 > 0 is a diffusion coefficient depending on the substance and on the evaporation area and H = 100 PE/PEv(TR) is the relative humidity. … However, due to the motion of the bird, this equation is not exactly observed. … The time interval between consecutive dips experimentally measured should be corrected for the time elapsed while the bird is at rest in the horizontal position (approximately 1 s) in order to be compared with Eq. (6)."
+    },
+    {
+     "cite": "J. Güémez, R. Valiente, C. Fiolhais and M. Fiolhais, “Experiments with the drinking bird”, Am. J. Phys. 71, 1257–1263 (2003), §2, eq. (1), Table 1 (quoted from the authors' manuscript in the Universidade de Coimbra's repository, hdl 10316/12328)",
+     "url": "https://doi.org/10.1119/1.1603272",
+     "quote": "C ΔT = −ΔmE ΔhEv, (1) where C is some effective heat capacity of the head, which is a characteristic of a given bird … H2O (H = 50%) | 2257.104 | 0 | −0.644 | 9 ± 0.5 | −1.30 ± 0.07 … 45 | −0.541 | 10 ± 0.5 | −1.22 ± 0.06 … On the other hand, for water CΔT ≈ −1.26 J, so that C = 4.75 J °C−1, a value we are going to use in Sec. 4."
+    }
+   ]
+  }
+ ],
  "blindspot": [
   {
    "key": "position",
@@ -1773,6 +1950,143 @@
      "cite": "P. Patrício, “The Hertz contact in chain elastic collisions”, arXiv:physics/0402036, §III.A, Eq. (9)",
      "url": "https://arxiv.org/abs/physics/0402036",
      "quote": "The collision time corresponds to the time in which the deformation goes from 0 to hM and back to 0 again. It is given by: τ = 2 (25µ²/(16e²rν))^{1/5} ∫₀¹ dx/√(1 − x^{5/2}) ≈ 3.21 (µ²/(e²rν))^{1/5}"
+    }
+   ]
+  }
+ ],
+ "cartpole": [
+  {
+   "key": "pole",
+   "unit": "1/s",
+   "expected": 7.00237459723,
+   "measured": 7.00237459723,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "links": 1
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Inverted pendulum”, §“Stationary pivot point”",
+     "url": "https://en.wikipedia.org/wiki/Inverted_pendulum",
+     "quote": "θ̈ = (g/ℓ) sin θ. Thus, the inverted pendulum accelerates away from the vertical unstable equilibrium in the direction initially displaced, and the acceleration is inversely proportional to the length. Tall pendulums fall more slowly than short ones."
+    }
+   ]
+  },
+  {
+   "key": "double",
+   "unit": "1/s",
+   "expected": 12.9387011387,
+   "measured": 12.9387011387,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "links": 2
+   },
+   "sources": [
+    {
+     "cite": "S. Anlage, University of Maryland, Phys 410 (Fall 2015), Lecture #23 Summary, p. 3",
+     "url": "https://www.physics.umd.edu/courses/Phys410/Anlage_Fall15/Phys%20410%20F15%20Lecture%2023%20Summary.pdf",
+     "quote": "We then considered the special case of a double pendulum with equal masses (m) and equal lengths (L), and introduce the natural frequency (ω₀² ≡ g/L). The determinant yields two normal mode frequency solutions: ω₁ = ω₀√(2 − √2), and ω₂ = ω₀√(2 + √2)."
+    }
+   ]
+  },
+  {
+   "key": "hold",
+   "unit": "–",
+   "expected": 1.2553491741,
+   "measured": 1.2553491741,
+   "deviation": 2.83006015546e-15,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "links": 1,
+    "rate_hz": 10.0,
+    "latency_ms": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Discretization”, §“Discretization of linear state space models”",
+     "url": "https://en.wikipedia.org/wiki/Discretization",
+     "quote": "A_d = e^(AT) … B_d = (∫₀ᵀ e^(Aτ) dτ) B … A clever trick to compute A_d and B_d in one step is by utilizing the following property: e^([[A, B], [0, 0]]T) = [[A_d, B_d], [0, I]]"
+    }
+   ]
+  },
+  {
+   "key": "riccati",
+   "unit": "m/s²/rad",
+   "expected": -118.681903647,
+   "measured": -118.681903647,
+   "deviation": 1.08962507286e-14,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "links": 1,
+    "rate_hz": 100.0,
+    "latency_ms": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Linear–quadratic regulator”, §“Infinite-horizon, discrete-time”",
+     "url": "https://en.wikipedia.org/wiki/Linear%E2%80%93quadratic_regulator",
+     "quote": "u_k = −F x_k, where F = (R + BᵀPB)⁻¹(BᵀPA + Nᵀ), and P is the unique positive definite solution to the discrete time algebraic Riccati equation (DARE) P = AᵀPA − (AᵀPB + N)(R + BᵀPB)⁻¹(BᵀPA + Nᵀ) + Q. … The algebraic Riccati equation can be solved by iterating the dynamic Riccati equation of the finite-horizon case until it converges."
+    },
+    {
+     "cite": "Wikipedia, “Discretization”, §“Discretization of linear state space models”",
+     "url": "https://en.wikipedia.org/wiki/Discretization",
+     "quote": "A_d = e^(AT) … B_d = (∫₀ᵀ e^(Aτ) dτ) B … A clever trick to compute A_d and B_d in one step is by utilizing the following property: e^([[A, B], [0, 0]]T) = [[A_d, B_d], [0, I]]"
+    },
+    {
+     "cite": "Wikipedia, “Inverted pendulum”, §“Inverted pendulum on a cart”, Lagrange's equations",
+     "url": "https://en.wikipedia.org/wiki/Inverted_pendulum",
+     "quote": "ℓθ̈ − g sin θ = ẍ cos θ."
+    }
+   ]
+  },
+  {
+   "key": "energy",
+   "unit": "W",
+   "expected": 0.51273191395,
+   "measured": 0.512731914858,
+   "deviation": 1.7700963631e-09,
+   "tolerance": 1e-08,
+   "derived": false,
+   "setting": {
+    "links": 1,
+    "start": "swing"
+   },
+   "sources": [
+    {
+     "cite": "K. J. Åström and K. Furuta, “Swinging up a pendulum by energy control”, IFAC 13th World Congress, San Francisco, 1996, Eqs. (2)–(4) (the journal version: Automatica 36, 287–295, 2000)",
+     "url": "https://doi.org/10.1016/S1474-6670(17)57951-3",
+     "quote": "E = mgl(½(θ̇/ω₀)² + cos θ − 1) … dE/dt = J_p θ̇θ̈ − mglθ̇ sin θ = −mulθ̇ cos θ (3) … Let the desired energy be E₀. The following control law is a simple strategy for achieving the desired energy: u = sat_ng(k(E − E₀)) sign(θ̇ cos θ) (4)"
+    }
+   ]
+  },
+  {
+   "key": "swing",
+   "unit": "°",
+   "expected": 0.0,
+   "measured": 1.88031136657e-06,
+   "deviation": 1.88031136657e-06,
+   "tolerance": 0.01,
+   "derived": true,
+   "setting": {
+    "links": 3,
+    "start": "swing"
+   },
+   "sources": [
+    {
+     "cite": "T. Glück, A. Eder and A. Kugi, “Swing-up control of a triple pendulum on a cart with experimental validation”, Automatica 49, 801–808 (2013), Eqs. (10)–(11)",
+     "url": "https://doi.org/10.1016/j.automatica.2012.12.006",
+     "quote": "The swing-up maneuver performed in a finite transition time T corresponds to a point-to-point motion from the initial setpoint y(0) = s₀ = 0, ẏ(0) = 0, η(0) = η₀ᵀ = [π π π], η̇(0) = η̇₀ = 0, to the terminal setpoint y(T) = s_T = 0, ẏ(T) = 0, η(T) = η_Tᵀ = [0 0 0], η̇(T) = η̇_T = 0."
+    },
+    {
+     "cite": "B. Käpernick and K. Graichen, “Transformation of output constraints in optimal control applied to a double pendulum on a cart”, 9th IFAC Symposium on Nonlinear Control Systems, Toulouse, 2013, §3.1",
+     "url": "https://doi.org/10.3182/20130904-3-FR-2041.00199",
+     "quote": "In Graichen et al. (2007) a swing-up maneuver of the double pendulum without direct incorporation of constraints is demonstrated. Thereby, an inversion-based feedforward control design was used to compute the required trajectories."
     }
    ]
   }
@@ -2851,6 +3165,168 @@
      "cite": "OpenStax, University Physics Volume 2, §14.4 RL Circuits, Eq. 14.24 and 14.25",
      "url": "https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits",
      "quote": "I(t) = ε/R (1 − e^(−t/τ_L)) … τ_L = L/R … the inductive time constant of the circuit"
+    }
+   ]
+  }
+ ],
+ "coins": [
+  {
+   "key": "lift",
+   "unit": "N",
+   "expected": 1.70313493386,
+   "measured": 1.70313493386,
+   "deviation": 5.21496213861e-16,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "coin": "copper",
+    "sweep_m_s": 10.0
+   },
+   "sources": [
+    {
+     "cite": "Y. Kraftmakher, “Maglev for students”, European Journal of Physics 29, 663–669 (2008), §2, eqs. (1)–(3), quoting Reitz (1970)",
+     "url": "https://doi.org/10.1088/0143-0807/29/4/001",
+     "quote": "Reitz [6] considered a magnetic dipole (a magnet or a current-carrying coil) moving with velocity v at fixed height h above a plate of conductivity σ and thickness d. … The penetration of the magnetic field into the plate is characterized by the parameter w = 2/µ0σd, which has the dimensions of a velocity. … A magnetic dipole of moment m oriented vertically was considered constructed of two monopoles. For the dipole, the lift force is F_L = (3µ0m²/32πh⁴)[1 − w/(v² + w²)^1/2]. (2) In both cases, the lift-to-drag ratio equals F_L/F_D = (v/w). (3)"
+    },
+    {
+     "cite": "J. R. Reitz, “Forces on Moving Magnets due to Eddy Currents”, Journal of Applied Physics 41, 2067–2071 (1970), the abstract",
+     "url": "https://doi.org/10.1063/1.1659166",
+     "quote": "A magnet or a current-carrying coil, moving with constant velocity above a conducting plate, will experience magnetic lift and drag forces from the eddy currents induced in the plate. The lift and drag forces are calculated for various coil geometries on the assumption that the conducting plate is thin. For this model, the lift at high speeds approaches the force between the coil and its ``image'' located directly below it, and the drag force falls off as (velocity)−1. The ratio of lift to drag is found to be independent of coil geometry"
+    },
+    {
+     "cite": "Y. Kraftmakher, “Maglev for students”, European Journal of Physics 29, 663–669 (2008), §3",
+     "url": "https://doi.org/10.1088/0143-0807/29/4/001",
+     "quote": "We use a cylindrical NdFeB permanent magnet, 18 mm in diameter and 18 mm in height, magnetized along the axis of the cylinder up to about 1.3 T."
+    },
+    {
+     "cite": "Wikipedia, “Electrical resistivity and conductivity”, §Resistivity-density product, the table",
+     "url": "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity",
+     "quote": "a material with a low resistivity–density product (or equivalently a high conductivity/density ratio) is desirable. … Material | Resistivity (nΩ·m) | … | Density (g/cm³) | … Aluminium | 26.50 | … | 2.70 | … Copper | 16.78 | … | 8.96 | … Silver | 15.87 | … | 10.49"
+    }
+   ]
+  },
+  {
+   "key": "speed",
+   "unit": "m/s",
+   "expected": 1.15521446773,
+   "measured": 1.15521446773,
+   "deviation": 7.68842881134e-16,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "coin": "copper",
+    "sweep_m_s": 10.0
+   },
+   "sources": [
+    {
+     "cite": "Y. Kraftmakher, “Maglev for students”, European Journal of Physics 29, 663–669 (2008), §2, eqs. (1)–(3), quoting Reitz (1970)",
+     "url": "https://doi.org/10.1088/0143-0807/29/4/001",
+     "quote": "Reitz [6] considered a magnetic dipole (a magnet or a current-carrying coil) moving with velocity v at fixed height h above a plate of conductivity σ and thickness d. … The penetration of the magnetic field into the plate is characterized by the parameter w = 2/µ0σd, which has the dimensions of a velocity. … A magnetic dipole of moment m oriented vertically was considered constructed of two monopoles. For the dipole, the lift force is F_L = (3µ0m²/32πh⁴)[1 − w/(v² + w²)^1/2]. (2) In both cases, the lift-to-drag ratio equals F_L/F_D = (v/w). (3)"
+    },
+    {
+     "cite": "J. R. Reitz, “Forces on Moving Magnets due to Eddy Currents”, Journal of Applied Physics 41, 2067–2071 (1970), the abstract",
+     "url": "https://doi.org/10.1063/1.1659166",
+     "quote": "A magnet or a current-carrying coil, moving with constant velocity above a conducting plate, will experience magnetic lift and drag forces from the eddy currents induced in the plate. The lift and drag forces are calculated for various coil geometries on the assumption that the conducting plate is thin. For this model, the lift at high speeds approaches the force between the coil and its ``image'' located directly below it, and the drag force falls off as (velocity)−1. The ratio of lift to drag is found to be independent of coil geometry"
+    },
+    {
+     "cite": "Wikipedia, “Eddy current”, §Repulsive effects and levitation",
+     "url": "https://en.wikipedia.org/wiki/Eddy_current",
+     "quote": "Ferrous metals cling to the magnet, and aluminum (and other non-ferrous conductors) are forced away from the magnet; this can separate a waste stream into ferrous and non-ferrous scrap metal. With a very strong handheld magnet, such as those made from neodymium, one can easily observe a very similar effect by rapidly sweeping the magnet over a coin with only a small separation."
+    }
+   ]
+  },
+  {
+   "key": "slow",
+   "unit": "m/s",
+   "expected": 0.0712481058463,
+   "measured": 0.071235863651,
+   "deviation": 0.000171824852985,
+   "tolerance": 0.001,
+   "derived": true,
+   "setting": {
+    "coin": "cupronickel",
+    "sweep_m_s": 5.0
+   },
+   "sources": [
+    {
+     "cite": "Y. Kraftmakher, “Maglev for students”, European Journal of Physics 29, 663–669 (2008), §2, eqs. (1)–(3), quoting Reitz (1970)",
+     "url": "https://doi.org/10.1088/0143-0807/29/4/001",
+     "quote": "Reitz [6] considered a magnetic dipole (a magnet or a current-carrying coil) moving with velocity v at fixed height h above a plate of conductivity σ and thickness d. … The penetration of the magnetic field into the plate is characterized by the parameter w = 2/µ0σd, which has the dimensions of a velocity. … A magnetic dipole of moment m oriented vertically was considered constructed of two monopoles. For the dipole, the lift force is F_L = (3µ0m²/32πh⁴)[1 − w/(v² + w²)^1/2]. (2) In both cases, the lift-to-drag ratio equals F_L/F_D = (v/w). (3)"
+    },
+    {
+     "cite": "Wikipedia, “Cupronickel”, table “Properties of some Cu–Ni alloys”, the 70–30 alloy (C71500)",
+     "url": "https://en.wikipedia.org/wiki/Cupronickel",
+     "quote": "Alloy UNS No. | Common name | … | Density g/cm³ | … | Electrical resistivity μOhm·cm … C71500 | 70–30 | Cu70Ni30 | 29–33 | 0.4–1.0 | 1 | Balance | 8.95 | 1170–1240 | 377 | 29 | 16 | 34"
+    },
+    {
+     "cite": "Swissmint, Prägeprogramm der Umlaufmünzen 2024",
+     "url": "https://www.swissmint.ch/dam/fr/sd-web/S1E5wjBIGr0H/2024-praegeprogramm-umlaufmuenzen-dfie.pdf",
+     "quote": "Nominalwert … Legierung … 5.00 Cu 75 - Ni 25 … 2.00 Cu 75 - Ni 25 … 1.00 Cu 75 - Ni 25 … 0.50 Cu 75 - Ni 25 … 0.20 Cu 75 - Ni 25 … 0.10 Cu 75 - Ni 25 … 0.05 Cu 92 - Al 6 - Ni 2"
+    },
+    {
+     "cite": "Schweizerische Nationalbank, Münzen, die 20-Rappen-Münze",
+     "url": "https://www.snb.ch/de/the-snb/mandates-goals/cash/coins",
+     "quote": "Die 20-Rappen-Münze … Legierung: Kupfer 75% / Nickel 25% Durchmesser: 21,05 mm Gewicht: 4,00 g Dicke: 1,65 mm Randprägung: glatt"
+    }
+   ]
+  },
+  {
+   "key": "aluminium",
+   "unit": "",
+   "expected": 2.10131097135,
+   "measured": 2.10131097135,
+   "deviation": 2.113391192e-16,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "coin": "aluminium",
+    "sweep_m_s": 5.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Electrical resistivity and conductivity”, §Resistivity-density product, the table",
+     "url": "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity",
+     "quote": "a material with a low resistivity–density product (or equivalently a high conductivity/density ratio) is desirable. … Material | Resistivity (nΩ·m) | … | Density (g/cm³) | … Aluminium | 26.50 | … | 2.70 | … Copper | 16.78 | … | 8.96 | … Silver | 15.87 | … | 10.49"
+    },
+    {
+     "cite": "Y. Kraftmakher, “Maglev for students”, European Journal of Physics 29, 663–669 (2008), §2, eqs. (1)–(3), quoting Reitz (1970)",
+     "url": "https://doi.org/10.1088/0143-0807/29/4/001",
+     "quote": "Reitz [6] considered a magnetic dipole (a magnet or a current-carrying coil) moving with velocity v at fixed height h above a plate of conductivity σ and thickness d. … The penetration of the magnetic field into the plate is characterized by the parameter w = 2/µ0σd, which has the dimensions of a velocity. … A magnetic dipole of moment m oriented vertically was considered constructed of two monopoles. For the dipole, the lift force is F_L = (3µ0m²/32πh⁴)[1 − w/(v² + w²)^1/2]. (2) In both cases, the lift-to-drag ratio equals F_L/F_D = (v/w). (3)"
+    }
+   ]
+  },
+  {
+   "key": "cupronickel",
+   "unit": "",
+   "expected": 20.2396028435,
+   "measured": 20.2396028435,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "coin": "cupronickel",
+    "sweep_m_s": 5.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Cupronickel”, table “Properties of some Cu–Ni alloys”, the 70–30 alloy (C71500)",
+     "url": "https://en.wikipedia.org/wiki/Cupronickel",
+     "quote": "Alloy UNS No. | Common name | … | Density g/cm³ | … | Electrical resistivity μOhm·cm … C71500 | 70–30 | Cu70Ni30 | 29–33 | 0.4–1.0 | 1 | Balance | 8.95 | 1170–1240 | 377 | 29 | 16 | 34"
+    },
+    {
+     "cite": "Wikipedia, “Electrical resistivity and conductivity”, §Resistivity-density product, the table",
+     "url": "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity",
+     "quote": "a material with a low resistivity–density product (or equivalently a high conductivity/density ratio) is desirable. … Material | Resistivity (nΩ·m) | … | Density (g/cm³) | … Aluminium | 26.50 | … | 2.70 | … Copper | 16.78 | … | 8.96 | … Silver | 15.87 | … | 10.49"
+    },
+    {
+     "cite": "Swissmint, Prägeprogramm der Umlaufmünzen 2024",
+     "url": "https://www.swissmint.ch/dam/fr/sd-web/S1E5wjBIGr0H/2024-praegeprogramm-umlaufmuenzen-dfie.pdf",
+     "quote": "Nominalwert … Legierung … 5.00 Cu 75 - Ni 25 … 2.00 Cu 75 - Ni 25 … 1.00 Cu 75 - Ni 25 … 0.50 Cu 75 - Ni 25 … 0.20 Cu 75 - Ni 25 … 0.10 Cu 75 - Ni 25 … 0.05 Cu 92 - Al 6 - Ni 2"
+    },
+    {
+     "cite": "Schweizerische Nationalbank, Münzen, die 20-Rappen-Münze",
+     "url": "https://www.snb.ch/de/the-snb/mandates-goals/cash/coins",
+     "quote": "Die 20-Rappen-Münze … Legierung: Kupfer 75% / Nickel 25% Durchmesser: 21,05 mm Gewicht: 4,00 g Dicke: 1,65 mm Randprägung: glatt"
     }
    ]
   }
@@ -4119,6 +4595,200 @@
    ]
   }
  ],
+ "depth": [
+  {
+   "key": "vergence",
+   "unit": "″",
+   "expected": 3093.91408369,
+   "measured": 3093.91408369,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "base_m": 3.0,
+    "acuity_arcsec": 30.0,
+    "chosen": "house",
+    "distance_m": 200.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Angular diameter”, §Formulation",
+     "url": "https://en.wikipedia.org/wiki/Angular_diameter",
+     "quote": "The angular diameter of a circle whose plane is perpendicular to the displacement vector between the point of view and the center of said circle can be calculated using the formula δ = 2 arctan(d/(2D)), in which δ is the angular diameter (in units of angle, normally radians, sometimes in degrees, depending on the arctangent implementation), d is the linear diameter of the object (in units of length), and D is the distance to the object (also in units of length)."
+    },
+    {
+     "cite": "H. Helmholtz, „Das Telestereoskop“, Ann. Phys. Chem. 178 (1857) 167–175, p. 171 (Wikisource's transcription)",
+     "url": "https://doi.org/10.1002/andp.18571780907",
+     "quote": "Durch das Instrument wird also die Augendistanz des Beobachters bis zur Größe b b künstlich vergrößert."
+    }
+   ]
+  },
+  {
+   "key": "step",
+   "unit": "m",
+   "expected": 0.0794864293482,
+   "measured": 0.0794888353182,
+   "deviation": 3.02689409562e-05,
+   "tolerance": 0.0001,
+   "derived": false,
+   "setting": {
+    "base_m": 0.065,
+    "acuity_arcsec": 30.0,
+    "chosen": "post",
+    "distance_m": 6.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Stereoscopic acuity”, §Specification and measurement",
+     "url": "https://en.wikipedia.org/wiki/Stereoscopic_acuity",
+     "quote": "For the average interocular distance of 6.5 cm, a target distance of 6m and a typical stereoacuity of 0.5 minute of arc, the just detectable depth interval is 8 cm."
+    },
+    {
+     "cite": "Wikipedia, “Stereoscopic acuity”, §Specification and measurement",
+     "url": "https://en.wikipedia.org/wiki/Stereoscopic_acuity",
+     "quote": "Taking into account that a small angle expressed in radians can be approximated by its tangent, the formula to calculate stereoacuity dγ is this: dγ = c a dz/(z (z - dz)) where a is the interocular separation of the observer, z the distance of the fixed peg from the eye and dz the position difference. To transfer dγ into the usual unit of minutes of arc, a multiplicative constant c is inserted whose value is 3437.75 (1 radian in arcminutes)."
+    }
+   ]
+  },
+  {
+   "key": "farthest",
+   "unit": "m",
+   "expected": 446.907080202,
+   "measured": 446.907079414,
+   "deviation": 1.76283238305e-09,
+   "tolerance": 1e-08,
+   "derived": true,
+   "setting": {
+    "base_m": 0.065,
+    "acuity_arcsec": 30.0,
+    "chosen": "tower",
+    "distance_m": 800.0
+   },
+   "sources": [
+    {
+     "cite": "B. E. Coutant and G. Westheimer, “Population distribution of stereoscopic ability”, Ophthalmic Physiol. Opt. 13 (1993) 3–7, abstract",
+     "url": "https://doi.org/10.1111/j.1475-1313.1993.tb00419.x",
+     "quote": "At least 80% could detect depth differences at 30 sec arc disparity."
+    },
+    {
+     "cite": "Wikipedia, “Stereopsis”, §Horizontal disparity",
+     "url": "https://en.wikipedia.org/wiki/Stereopsis",
+     "quote": "The horizontal distance of approximately 6.5 cm between the two eyes ensures that points in space that are at different depths relative to the fixation point have a horizontal difference in direction."
+    },
+    {
+     "cite": "Wikipedia, “Angular diameter”, §Formulation",
+     "url": "https://en.wikipedia.org/wiki/Angular_diameter",
+     "quote": "When D ≫ d, we have: δ ≈ d / D, and the result obtained is necessarily in radians."
+    },
+    {
+     "cite": "H. Helmholtz, „Das Telestereoskop“, Ann. Phys. Chem. 178 (1857) 167–175, pp. 167–168 (Wikisource's transcription, the page break joined)",
+     "url": "https://doi.org/10.1002/andp.18571780907",
+     "quote": "Bei sehr entfernten Gegenständen gegen deren Entfernung die Distanz der Augen verschwindend klein ist, verschwindet auch der Unterschied der Bilder, und für solche geht uns also dieses Hülfsmittel, die Entfernungen der Gegenstände zu schätzen und ihre körperliche Gestalt zu erkennen, verloren."
+    }
+   ]
+  },
+  {
+   "key": "reach",
+   "unit": "m",
+   "expected": 20626.4806247,
+   "measured": 20626.4805883,
+   "deviation": 1.76283215919e-09,
+   "tolerance": 1e-08,
+   "derived": true,
+   "setting": {
+    "base_m": 3.0,
+    "acuity_arcsec": 30.0,
+    "chosen": "mountain",
+    "distance_m": 10000.0
+   },
+   "sources": [
+    {
+     "cite": "H. Helmholtz, „Das Telestereoskop“, Ann. Phys. Chem. 178 (1857) 167–175, p. 172 (Wikisource's transcription)",
+     "url": "https://doi.org/10.1002/andp.18571780907",
+     "quote": "Je größer der Abstand der beiden größeren Spiegel ist, desto weiter hinaus in die Ferne zeigt das Instrument die körperlichen Formen der Objecte."
+    },
+    {
+     "cite": "H. Helmholtz, „Das Telestereoskop“, Ann. Phys. Chem. 178 (1857) 167–175, p. 171 (Wikisource's transcription)",
+     "url": "https://doi.org/10.1002/andp.18571780907",
+     "quote": "Durch das Instrument wird also die Augendistanz des Beobachters bis zur Größe b b künstlich vergrößert."
+    },
+    {
+     "cite": "B. E. Coutant and G. Westheimer, “Population distribution of stereoscopic ability”, Ophthalmic Physiol. Opt. 13 (1993) 3–7, abstract",
+     "url": "https://doi.org/10.1111/j.1475-1313.1993.tb00419.x",
+     "quote": "At least 80% could detect depth differences at 30 sec arc disparity."
+    },
+    {
+     "cite": "Wikipedia, “Angular diameter”, §Formulation",
+     "url": "https://en.wikipedia.org/wiki/Angular_diameter",
+     "quote": "When D ≫ d, we have: δ ≈ d / D, and the result obtained is necessarily in radians."
+    }
+   ]
+  },
+  {
+   "key": "house",
+   "unit": "m",
+   "expected": 0.26,
+   "measured": 0.26,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "base_m": 3.0,
+    "acuity_arcsec": 30.0,
+    "chosen": "house",
+    "distance_m": 200.0
+   },
+   "sources": [
+    {
+     "cite": "H. Helmholtz, „Das Telestereoskop“, Ann. Phys. Chem. 178 (1857) 167–175, p. 168 (Wikisource's transcription)",
+     "url": "https://doi.org/10.1002/andp.18571780907",
+     "quote": "Der Beschauer glaubt dann im Stereoskope ein verkleinertes Modell der Landschaft zu sehen, dessen Dimensionen sich zu denen der Landschaft verhalten, wie die Augendistanz des Beobachters zur Distanz der beiden Standorte der photographirenden Camera obscura."
+    },
+    {
+     "cite": "H. Helmholtz, „Das Telestereoskop“, Ann. Phys. Chem. 178 (1857) 167–175, p. 171 (Wikisource's transcription)",
+     "url": "https://doi.org/10.1002/andp.18571780907",
+     "quote": "Dem Beobachter erscheint die Landschaft durch das Telestereoskop wie ein verkleinertes Modell."
+    },
+    {
+     "cite": "Wikipedia, “Stereo photography techniques”, §Longer base line for distant objects – “Hyper Stereo”",
+     "url": "https://en.wikipedia.org/wiki/Stereo_photography_techniques",
+     "quote": "This will effectively render the captured image as though it was seen by a giant, and thus will enhance the depth perception of these distant objects, and reduce the apparent scale of the scene proportionately."
+    }
+   ]
+  },
+  {
+   "key": "disparity",
+   "unit": "×",
+   "expected": 46.1538461538,
+   "measured": 46.1527109086,
+   "deviation": 2.45969796579e-05,
+   "tolerance": 0.0001,
+   "derived": true,
+   "setting": {
+    "base_m": 3.0,
+    "acuity_arcsec": 30.0,
+    "chosen": "house",
+    "distance_m": 200.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Computer stereo vision”, §Detailed definition",
+     "url": "https://en.wikipedia.org/wiki/Computer_stereo_vision",
+     "quote": "So assuming the cameras are level, and image planes are flat on the same plane, the displacement in the y axis between the same pixel in the two images is, d = k/z Where k is the distance between the two cameras times the distance from the lens to the image."
+    },
+    {
+     "cite": "Wikipedia, “Binocular disparity”, §Application",
+     "url": "https://en.wikipedia.org/wiki/Binocular_disparity",
+     "quote": "Disparity and distance from the cameras are inversely related. As the distance from the cameras increases, the disparity decreases."
+    },
+    {
+     "cite": "H. Helmholtz, „Das Telestereoskop“, Ann. Phys. Chem. 178 (1857) 167–175, p. 171 (Wikisource's transcription)",
+     "url": "https://doi.org/10.1002/andp.18571780907",
+     "quote": "Durch das Instrument wird also die Augendistanz des Beobachters bis zur Größe b b künstlich vergrößert."
+    }
+   ]
+  }
+ ],
  "dice": [
   {
    "key": "a_beats_b",
@@ -4890,6 +5560,365 @@
      "cite": "Wikipedia, “Sonic boom”, the lead's figure",
      "url": "https://en.wikipedia.org/wiki/Sonic_boom",
      "quote": "A sonic boom produced by an aircraft moving at M=2.92, calculated from the cone angle of 20 degrees. Observers hear nothing until the shock wave, on the edges of the cone, crosses their location."
+    }
+   ]
+  }
+ ],
+ "drum": [
+  {
+   "key": "first_zero",
+   "unit": "",
+   "expected": 2.40483,
+   "measured": 2.4048255577,
+   "deviation": 1.84724251907e-06,
+   "tolerance": 3e-06,
+   "derived": false,
+   "setting": {
+    "excitation": "mode",
+    "m": 0.0,
+    "n": 1.0,
+    "tension_n_m": 400.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Bessel function”, §Zeros of the Bessel function, Numerical values",
+     "url": "https://en.wikipedia.org/wiki/Bessel_function",
+     "quote": "The first zeros in J0 (i.e., j0,1, j0,2 and j0,3) occur at arguments of approximately 2.40483, 5.52008 and 8.65373, respectively."
+    },
+    {
+     "cite": "Wikipedia, “Bessel function”, §Bessel functions of the first kind",
+     "url": "https://en.wikipedia.org/wiki/Bessel_function",
+     "quote": "It is possible to define the function by x^α times a Maclaurin series (note that α need not be an integer, and non-integer powers are not permitted in a Taylor series), which can be found by applying the Frobenius method to Bessel's equation: J_α(x) = Σ_{m=0}^∞ (−1)^m/(m! Γ(m+α+1)) (x/2)^(2m+α)"
+    }
+   ]
+  },
+  {
+   "key": "fundamental",
+   "unit": "Hz",
+   "expected": 102.064155146,
+   "measured": 102.063966608,
+   "deviation": 1.84724251919e-06,
+   "tolerance": 3e-06,
+   "derived": false,
+   "setting": {
+    "excitation": "mode",
+    "m": 0.0,
+    "n": 1.0,
+    "tension_n_m": 400.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Vibration of a circular membrane”, §The problem",
+     "url": "https://en.wikipedia.org/wiki/Vibration_of_a_circular_membrane",
+     "quote": "Here, c is a positive constant, which gives the speed at which transverse vibration waves propagate in the membrane. In terms of the physical parameters, the wave speed, c, is given by c = √(N*_rr/(ρh)) where N*_rr, is the radial membrane resultant at the membrane boundary (r = a), h, is the membrane thickness, and ρ is the membrane density."
+    },
+    {
+     "cite": "Wikipedia, “Vibration of a circular membrane”, §Animations of several vibration modes",
+     "url": "https://en.wikipedia.org/wiki/Vibration_of_a_circular_membrane",
+     "quote": "The analogous wave functions of the hydrogen atom are also indicated as well as the associated angular frequencies ω_mn = λ_mn c = (α_mn/a) c = α_mn c/a. The values of α_mn are the roots of the Bessel function J_m. … Mode u_01 (1s) with α_01 = 2.40483 … Mode u_02 (2s) with α_02 = 5.52008 … Mode u_11 (2p) with α_11 = 3.83171 … Mode u_21 (3d) with α_21 = 5.13562"
+    }
+   ]
+  },
+  {
+   "key": "ratio_11",
+   "unit": "",
+   "expected": 1.59333923812,
+   "measured": 1.5933405057,
+   "deviation": 7.95548404163e-07,
+   "tolerance": 4e-06,
+   "derived": false,
+   "setting": {
+    "excitation": "mode",
+    "m": 1.0,
+    "n": 1.0,
+    "tension_n_m": 400.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Vibration of a circular membrane”, §Animations of several vibration modes",
+     "url": "https://en.wikipedia.org/wiki/Vibration_of_a_circular_membrane",
+     "quote": "The analogous wave functions of the hydrogen atom are also indicated as well as the associated angular frequencies ω_mn = λ_mn c = (α_mn/a) c = α_mn c/a. The values of α_mn are the roots of the Bessel function J_m. … Mode u_01 (1s) with α_01 = 2.40483 … Mode u_02 (2s) with α_02 = 5.52008 … Mode u_11 (2p) with α_11 = 3.83171 … Mode u_21 (3d) with α_21 = 5.13562"
+    },
+    {
+     "cite": "D. A. Russell, “Vibrational Modes of a Circular Membrane”, Acoustics and Vibration Animations, Penn State, §The (1,1) Mode",
+     "url": "https://www.acs.psu.edu/drussell/Demos/MembraneCircle/Circle.html",
+     "quote": "The next mode is the (1,1) mode with one nodal diameter and one circlular node (the outside edge). The frequency of the (1,1) mode is 1.593 times the frequency of the (0,1) mode."
+    }
+   ]
+  },
+  {
+   "key": "ratio_02",
+   "unit": "",
+   "expected": 2.29541381303,
+   "measured": 2.29541726743,
+   "deviation": 1.50491082405e-06,
+   "tolerance": 4e-06,
+   "derived": false,
+   "setting": {
+    "excitation": "mode",
+    "m": 0.0,
+    "n": 2.0,
+    "tension_n_m": 400.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Vibration of a circular membrane”, §Animations of several vibration modes",
+     "url": "https://en.wikipedia.org/wiki/Vibration_of_a_circular_membrane",
+     "quote": "The analogous wave functions of the hydrogen atom are also indicated as well as the associated angular frequencies ω_mn = λ_mn c = (α_mn/a) c = α_mn c/a. The values of α_mn are the roots of the Bessel function J_m. … Mode u_01 (1s) with α_01 = 2.40483 … Mode u_02 (2s) with α_02 = 5.52008 … Mode u_11 (2p) with α_11 = 3.83171 … Mode u_21 (3d) with α_21 = 5.13562"
+    },
+    {
+     "cite": "D. A. Russell, “Vibrational Modes of a Circular Membrane”, Acoustics and Vibration Animations, Penn State, §The (0,2) Mode",
+     "url": "https://www.acs.psu.edu/drussell/Demos/MembraneCircle/Circle.html",
+     "quote": "The (0,2) mode, shown at right does not have any diameter nodes, but has two circular nodes - one at the outside edge and one at a distance of 0.436 a from the center of the membrane (with a being the radius of the circular membrane). The frequency of the (0,2) mode is 2.295 times the frequency of the (0,1) mode."
+    }
+   ]
+  },
+  {
+   "key": "nodal_ring",
+   "unit": "",
+   "expected": 0.435651294909,
+   "measured": 0.435650639293,
+   "deviation": 1.50490855925e-06,
+   "tolerance": 4e-06,
+   "derived": true,
+   "setting": {
+    "excitation": "mode",
+    "m": 0.0,
+    "n": 2.0,
+    "tension_n_m": 400.0
+   },
+   "sources": [
+    {
+     "cite": "D. A. Russell, “Vibrational Modes of a Circular Membrane”, Acoustics and Vibration Animations, Penn State, §The (0,2) Mode",
+     "url": "https://www.acs.psu.edu/drussell/Demos/MembraneCircle/Circle.html",
+     "quote": "The (0,2) mode, shown at right does not have any diameter nodes, but has two circular nodes - one at the outside edge and one at a distance of 0.436 a from the center of the membrane (with a being the radius of the circular membrane). The frequency of the (0,2) mode is 2.295 times the frequency of the (0,1) mode."
+    },
+    {
+     "cite": "Wikipedia, “Vibration of a circular membrane”, §The general case",
+     "url": "https://en.wikipedia.org/wiki/Vibration_of_a_circular_membrane",
+     "quote": "where λ_mn = α_mn/a, with α_mn the n-th positive root of J_m. We showed that all solutions in separated variables of the vibrating drum head problem are of the form u_mn(r, θ, t) = (A cos cλ_mn t + B sin cλ_mn t) J_m(λ_mn r)(C cos mθ + D sin mθ)"
+    },
+    {
+     "cite": "Wikipedia, “Bessel function”, §Zeros of the Bessel function, Numerical values",
+     "url": "https://en.wikipedia.org/wiki/Bessel_function",
+     "quote": "The first zeros in J0 (i.e., j0,1, j0,2 and j0,3) occur at arguments of approximately 2.40483, 5.52008 and 8.65373, respectively."
+    }
+   ]
+  },
+  {
+   "key": "strobe",
+   "unit": "Hz",
+   "expected": 0.96248235776,
+   "measured": 0.962580050913,
+   "deviation": 0.000101501239991,
+   "tolerance": 0.0002,
+   "derived": true,
+   "setting": {
+    "excitation": "mode",
+    "m": 2.0,
+    "n": 1.0,
+    "tension_n_m": 400.0,
+    "lamp_hz": 217.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Aliasing”, §Sampling sinusoidal functions",
+     "url": "https://en.wikipedia.org/wiki/Aliasing",
+     "quote": "thus, we can write all the alias frequencies as positive values: f_N(f) ≜ |f+Nf_s|. … Aliasing matters when one attempts to reconstruct the original waveform from its samples. The most common reconstruction technique produces the smallest of the f_N(f) frequencies."
+    },
+    {
+     "cite": "Wikipedia, “Stroboscopic effect”, §Explanation",
+     "url": "https://en.wikipedia.org/wiki/Stroboscopic_effect",
+     "quote": "For example, an object is rotating at 60 revolutions per second: if it is viewed with a series of short flashes at 60 times per second, each flash illuminates the object at the same position in its rotational cycle, so it appears that the object is stationary."
+    },
+    {
+     "cite": "Wikipedia, “Vibration of a circular membrane”, §Animations of several vibration modes",
+     "url": "https://en.wikipedia.org/wiki/Vibration_of_a_circular_membrane",
+     "quote": "The analogous wave functions of the hydrogen atom are also indicated as well as the associated angular frequencies ω_mn = λ_mn c = (α_mn/a) c = α_mn c/a. The values of α_mn are the roots of the Bessel function J_m. … Mode u_01 (1s) with α_01 = 2.40483 … Mode u_02 (2s) with α_02 = 5.52008 … Mode u_11 (2p) with α_11 = 3.83171 … Mode u_21 (3d) with α_21 = 5.13562"
+    }
+   ]
+  }
+ ],
+ "echo": [
+  {
+   "key": "delay",
+   "unit": "s",
+   "expected": 0.286499694662,
+   "measured": 0.286516990146,
+   "deviation": 6.03682463022e-05,
+   "tolerance": 0.0001,
+   "derived": true,
+   "setting": {
+    "length_m": 50.0,
+    "diameter_m": 0.4,
+    "air_c": 30.0,
+    "hz": 250.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Speed of sound”, §Speed of sound in ideal gases and air",
+     "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+     "quote": "In addition, we switch to the Celsius temperature θ = T − 273.15 K, which is useful to calculate air speed in the region near 0 °C (273.15 K). Then, for dry air, … c_air ≈ 331.32 m/s × √(1 + θ/273.15)"
+    }
+   ]
+  },
+  {
+   "key": "wall",
+   "unit": "Np/m",
+   "expected": 0.0046534534843,
+   "measured": 0.00465325522359,
+   "deviation": 4.26050686701e-05,
+   "tolerance": 0.0001,
+   "derived": false,
+   "setting": {
+    "length_m": 50.0,
+    "diameter_m": 0.4,
+    "air_c": 20.0,
+    "hz": 1000.0
+   },
+   "sources": [
+    {
+     "cite": "S. W. Rienstra and A. Hirschberg, “An Introduction to Acoustics”, Eindhoven University of Technology (the authors' edition of 6 September 2026), §2.1, pp. 12–13, Eq. (2.13) (the formula transcribed from the page)",
+     "url": "https://www.win.tue.nl/~sjoerdr/papers/boek.pdf",
+     "quote": "In the presence of walls the viscous dissipation and thermal conduction will result into a significant attenuation of the waves over quite short distances. The amplitude of a plane wave travelling along a tube of cross-sectional surface area A and perimeter Lp will decrease with the distance x along the tube following an exponential factor e^(−αx), where the damping coefficient α is given at reasonably high frequencies (A/Lp ≫ √(ν/ω) but ω√A/c0 < 1) by [185]: α = (Lp/(2Ac))·√(πfν)·(1 + (γ − 1)/√(ν/a)). (2.13) (This equation will be derived in section 4.5.) For air γ = CP/CV = 1.4 while ν/a = 0.72."
+    },
+    {
+     "cite": "S. W. Rienstra and A. Hirschberg, “An Introduction to Acoustics”, Eindhoven University of Technology (the authors' edition of 6 September 2026), §2.1, p. 12",
+     "url": "https://www.win.tue.nl/~sjoerdr/papers/boek.pdf",
+     "quote": "For air ν = 1.5·10⁻⁵ m²/s so that for f = 1kHz we have Re_t = 4·10⁷."
+    },
+    {
+     "cite": "S. W. Rienstra and A. Hirschberg, “An Introduction to Acoustics”, Eindhoven University of Technology (the authors' edition of 6 September 2026), §4.5.3, p. 95, Eq. (4.80) (the formula transcribed from the page)",
+     "url": "https://www.win.tue.nl/~sjoerdr/papers/boek.pdf",
+     "quote": "Expanding this expression for small δT and δV (using the fact that δV/δT = √Pr = O(1)) and retaining the first order term, we obtain the result of Kirchhoff k − k0 = ¼(1 − i)(Lp/A)δV k0 (1 + (γ − 1)δT/δV), (4.80) which corresponds to equation (2.13)."
+    },
+    {
+     "cite": "Wikipedia, “Speed of sound”, §Speed of sound in ideal gases and air, Tables",
+     "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+     "quote": "T20 is 293.15 K (= 20 °C = 68 °F), giving a value of 343.2 m/s (= 1126.0 ft/s = 1236 km/h = 767.8 mph = 667.2 kn);"
+    }
+   ]
+  },
+  {
+   "key": "reflection",
+   "unit": "",
+   "expected": 0.000261851586004,
+   "measured": 0.000261654209608,
+   "deviation": 0.000753772009134,
+   "tolerance": 0.001,
+   "derived": false,
+   "setting": {
+    "length_m": 50.0,
+    "diameter_m": 0.05,
+    "air_c": 20.0,
+    "hz": 50.0
+   },
+   "sources": [
+    {
+     "cite": "F. Silva, Ph. Guillemain, J. Kergomard, B. Mallaroni and A. N. Norris, “Approximation formulae for the acoustic radiation impedance of a cylindrical pipe”, J. Sound Vib. 322 (2009) 255–263 (read in the authors' preprint, arXiv:0811.3625), §3.1",
+     "url": "https://doi.org/10.1016/j.jsv.2008.11.008",
+     "quote": "The first requirement on the reflection coefficient is satisfaction of the following asymptotic forms in the low frequency domain: |R|(ω → 0) = 1 − β(ka)² + o(ka)² with β = 1/2 for the unflanged case, 1 for the flanged case, … Concerning the length correction as defined in Eq. (2), it becomes: L/a(ω → 0) = η = 0.6133 for the unflanged case, 0.8216 for the flanged case, these static values being the ones given by [1] and [4]."
+    },
+    {
+     "cite": "F. Silva, Ph. Guillemain, J. Kergomard, B. Mallaroni and A. N. Norris, “Approximation formulae for the acoustic radiation impedance of a cylindrical pipe”, J. Sound Vib. 322 (2009) 255–263 (read in the authors' preprint, arXiv:0811.3625), §4.1 and Table 1",
+     "url": "https://doi.org/10.1016/j.jsv.2008.11.008",
+     "quote": "The value of A leads to the following expression: R(ω) = −(1 − jka/α)^−(ν+1). … Unflanged case β = 1/2, η = 0.6133 … α = 1.2266, ν = 0.504 … This table summarises the results for the approximate radiation models corresponding to time dependency exp(−jωt). For the opposite convention exp(+jωt), complex conjugation of the expressions is needed."
+    }
+   ]
+  },
+  {
+   "key": "end",
+   "unit": "m",
+   "expected": 0.0153325,
+   "measured": 0.0153251421318,
+   "deviation": 0.000479887052289,
+   "tolerance": 0.001,
+   "derived": false,
+   "setting": {
+    "length_m": 50.0,
+    "diameter_m": 0.05,
+    "air_c": 20.0,
+    "hz": 50.0
+   },
+   "sources": [
+    {
+     "cite": "F. Silva, Ph. Guillemain, J. Kergomard, B. Mallaroni and A. N. Norris, “Approximation formulae for the acoustic radiation impedance of a cylindrical pipe”, J. Sound Vib. 322 (2009) 255–263 (read in the authors' preprint, arXiv:0811.3625), §3.1",
+     "url": "https://doi.org/10.1016/j.jsv.2008.11.008",
+     "quote": "The first requirement on the reflection coefficient is satisfaction of the following asymptotic forms in the low frequency domain: |R|(ω → 0) = 1 − β(ka)² + o(ka)² with β = 1/2 for the unflanged case, 1 for the flanged case, … Concerning the length correction as defined in Eq. (2), it becomes: L/a(ω → 0) = η = 0.6133 for the unflanged case, 0.8216 for the flanged case, these static values being the ones given by [1] and [4]."
+    },
+    {
+     "cite": "Wikipedia, “End correction”",
+     "url": "https://en.wikipedia.org/wiki/End_correction",
+     "quote": "A finite diameter pipe acts acoustically as though it were somewhat longer than its physical length. … The end correction for ideal cylindrical tubes was calculated to be 0.6133⋅r by Levine and Schwinger."
+    },
+    {
+     "cite": "F. Silva, Ph. Guillemain, J. Kergomard, B. Mallaroni and A. N. Norris, “Approximation formulae for the acoustic radiation impedance of a cylindrical pipe”, J. Sound Vib. 322 (2009) 255–263 (read in the authors' preprint, arXiv:0811.3625), §4.1 and Table 1",
+     "url": "https://doi.org/10.1016/j.jsv.2008.11.008",
+     "quote": "The value of A leads to the following expression: R(ω) = −(1 − jka/α)^−(ν+1). … Unflanged case β = 1/2, η = 0.6133 … α = 1.2266, ν = 0.504 … This table summarises the results for the approximate radiation models corresponding to time dependency exp(−jωt). For the opposite convention exp(+jωt), complex conjugation of the expressions is needed."
+    }
+   ]
+  },
+  {
+   "key": "cutoff",
+   "unit": "Hz",
+   "expected": 502.844453177,
+   "measured": 502.866910578,
+   "deviation": 4.46607308041e-05,
+   "tolerance": 0.0001,
+   "derived": false,
+   "setting": {
+    "length_m": 50.0,
+    "diameter_m": 0.4,
+    "air_c": 20.0,
+    "hz": 600.0
+   },
+   "sources": [
+    {
+     "cite": "S. W. Rienstra and A. Hirschberg, “An Introduction to Acoustics”, Eindhoven University of Technology (the authors' edition of 6 September 2026), §7.2, pp. 181–183, Eqs. (7.18) and (7.20)",
+     "url": "https://www.win.tue.nl/~sjoerdr/papers/boek.pdf",
+     "quote": "All others are greater, the smallest being given by j′11 = 1.84118··· . … we can say that a mode propagates or decays exponentially depending on the frequency being lower or higher than the cut-off or resonance frequency fc = j′mµ c0/(2πa). (7.18) … The axial group velocity (C.21) of a cut-on mode is given by vg = (dkmµ/dω)⁻¹ = kmµ/ω. (7.20)"
+    },
+    {
+     "cite": "Wikipedia, “Cutoff frequency”, §Waveguides",
+     "url": "https://en.wikipedia.org/wiki/Cutoff_frequency",
+     "quote": "The dominant mode TE11 cutoff frequency is given by ω_c = c χ11/r = c 1.8412/r"
+    },
+    {
+     "cite": "Wikipedia, “Speed of sound”, §Speed of sound in ideal gases and air, Tables",
+     "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+     "quote": "T20 is 293.15 K (= 20 °C = 68 °F), giving a value of 343.2 m/s (= 1126.0 ft/s = 1236 km/h = 767.8 mph = 667.2 kn);"
+    }
+   ]
+  },
+  {
+   "key": "damping",
+   "unit": "dB",
+   "expected": 4.91268899605,
+   "measured": 4.91240380161,
+   "deviation": 5.8052615312e-05,
+   "tolerance": 0.0001,
+   "derived": true,
+   "setting": {
+    "length_m": 50.0,
+    "diameter_m": 0.4,
+    "air_c": 20.0,
+    "hz": 250.0
+   },
+   "sources": [
+    {
+     "cite": "S. W. Rienstra and A. Hirschberg, “An Introduction to Acoustics”, Eindhoven University of Technology (the authors' edition of 6 September 2026), §2.1, pp. 12–13, Eq. (2.13) (the formula transcribed from the page)",
+     "url": "https://www.win.tue.nl/~sjoerdr/papers/boek.pdf",
+     "quote": "In the presence of walls the viscous dissipation and thermal conduction will result into a significant attenuation of the waves over quite short distances. The amplitude of a plane wave travelling along a tube of cross-sectional surface area A and perimeter Lp will decrease with the distance x along the tube following an exponential factor e^(−αx), where the damping coefficient α is given at reasonably high frequencies (A/Lp ≫ √(ν/ω) but ω√A/c0 < 1) by [185]: α = (Lp/(2Ac))·√(πfν)·(1 + (γ − 1)/√(ν/a)). (2.13) (This equation will be derived in section 4.5.) For air γ = CP/CV = 1.4 while ν/a = 0.72."
+    },
+    {
+     "cite": "F. Silva, Ph. Guillemain, J. Kergomard, B. Mallaroni and A. N. Norris, “Approximation formulae for the acoustic radiation impedance of a cylindrical pipe”, J. Sound Vib. 322 (2009) 255–263 (read in the authors' preprint, arXiv:0811.3625), §4.1 and Table 1",
+     "url": "https://doi.org/10.1016/j.jsv.2008.11.008",
+     "quote": "The value of A leads to the following expression: R(ω) = −(1 − jka/α)^−(ν+1). … Unflanged case β = 1/2, η = 0.6133 … α = 1.2266, ν = 0.504 … This table summarises the results for the approximate radiation models corresponding to time dependency exp(−jωt). For the opposite convention exp(+jωt), complex conjugation of the expressions is needed."
+    },
+    {
+     "cite": "Wikipedia, “Speed of sound”, §Speed of sound in ideal gases and air, Tables",
+     "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+     "quote": "T20 is 293.15 K (= 20 °C = 68 °F), giving a value of 343.2 m/s (= 1126.0 ft/s = 1236 km/h = 767.8 mph = 667.2 kn);"
     }
    ]
   }
@@ -6696,6 +7725,163 @@
    ]
   }
  ],
+ "hermann": [
+  {
+   "key": "gaze",
+   "unit": "",
+   "expected": 0.0,
+   "measured": 1.88737914186e-15,
+   "deviation": 1.88737914186e-15,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "square": 1.5,
+    "line": 1.0,
+    "eccentricity": 0.0,
+    "discs": 0.0,
+    "wavy": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Difference of Gaussians”, §Formulation and §Details and applications",
+     "url": "https://en.wikipedia.org/wiki/Difference_of_Gaussians",
+     "quote": "The difference of Gaussians with variances t_1 < t_2 is the kernel function K_{t_1, t_2} = Φ_{t_1} − Φ_{t_2} … Because convolution is bilinear, convolving against the difference of Gaussians is equivalent to applying two different Gaussian blurs and then taking the difference. In practice, this is faster because Gaussian blur is a separable filter. … the DoG as the difference of two Multivariate normal distribution has always a total null sum and convolving it with a uniform signal generates no response."
+    },
+    {
+     "cite": "Wikipedia, “Grid illusion”, §Hermann grid illusion",
+     "url": "https://en.wikipedia.org/wiki/Grid_illusion",
+     "quote": "The illusion is characterized by \"ghostlike\" grey blobs perceived at the intersections of a white (or light-colored) grid on a black background. The grey blobs disappear when looking directly at an intersection."
+    },
+    {
+     "cite": "L. Spillmann, “The Hermann grid illusion: a tool for studying human perspective field organization”, Perception 23 (1994) 691, abstract",
+     "url": "https://doi.org/10.1068/p230691",
+     "quote": "(a) For a strong Hermann grid illusion to be seen bar width must be matched to the mean size of receptive-field centers at any given retinal eccentricity. (b) With the use of this rationale, the diameter of foveal perceptive-field centers (the psychophysical correlate of receptive-field centers) has been found to be in the order of 4-5 min arc and that of total fields (centers plus surrounds) 18 min arc. These small diameters explain why the illusion tends to be absent in foveal vision. (c) With increasing distance from the fovea, perceptive-field centers increase to 1.7 deg at 15 deg eccentricity and then to 3.4 deg at 60 deg eccentricity."
+    }
+   ]
+  },
+  {
+   "key": "line",
+   "unit": "",
+   "expected": 0.519353633656,
+   "measured": 0.519353633656,
+   "deviation": 2.13770146713e-16,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "square": 4.0,
+    "line": 0.3,
+    "eccentricity": 2.0,
+    "discs": 0.0,
+    "wavy": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Difference of Gaussians”, §Formulation and §Details and applications",
+     "url": "https://en.wikipedia.org/wiki/Difference_of_Gaussians",
+     "quote": "The difference of Gaussians with variances t_1 < t_2 is the kernel function K_{t_1, t_2} = Φ_{t_1} − Φ_{t_2} … Because convolution is bilinear, convolving against the difference of Gaussians is equivalent to applying two different Gaussian blurs and then taking the difference. In practice, this is faster because Gaussian blur is a separable filter. … the DoG as the difference of two Multivariate normal distribution has always a total null sum and convolving it with a uniform signal generates no response."
+    },
+    {
+     "cite": "Wikipedia, “Error function”, §Applications",
+     "url": "https://en.wikipedia.org/wiki/Error_function",
+     "quote": "The probability for X being in the interval [L_a, L_b] can be derived as Pr[L_a ≤ X ≤ L_b] = ∫_{L_a}^{L_b} 1/(√(2π)σ)·exp(−(x − μ)²/(2σ²)) dx = ½(erf((L_b − μ)/(√2σ)) − erf((L_a − μ)/(√2σ)))."
+    },
+    {
+     "cite": "L. Spillmann, “The Hermann grid illusion: a tool for studying human perspective field organization”, Perception 23 (1994) 691, abstract",
+     "url": "https://doi.org/10.1068/p230691",
+     "quote": "(a) For a strong Hermann grid illusion to be seen bar width must be matched to the mean size of receptive-field centers at any given retinal eccentricity. (b) With the use of this rationale, the diameter of foveal perceptive-field centers (the psychophysical correlate of receptive-field centers) has been found to be in the order of 4-5 min arc and that of total fields (centers plus surrounds) 18 min arc. These small diameters explain why the illusion tends to be absent in foveal vision. (c) With increasing distance from the fovea, perceptive-field centers increase to 1.7 deg at 15 deg eccentricity and then to 3.4 deg at 60 deg eccentricity."
+    }
+   ]
+  },
+  {
+   "key": "crossing",
+   "unit": "",
+   "expected": 0.236781166868,
+   "measured": 0.236781166868,
+   "deviation": 9.37762947375e-16,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "square": 4.0,
+    "line": 0.3,
+    "eccentricity": 2.0,
+    "discs": 0.0,
+    "wavy": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Grid illusion”, §Theories",
+     "url": "https://en.wikipedia.org/wiki/Grid_illusion",
+     "quote": "In the center of a so-called on-center receptive field, the individual photoreceptors excite the ganglion cell when they detect increased luminance; the photoreceptors in the surrounding area inhibit the ganglion cell. Thus, since a point at an intersection is surrounded by more areas of intensity than a point at the middle of a line, the intersection appears darker due to the increased inhibition."
+    },
+    {
+     "cite": "J. Geier, L. Bernáth, M. Hudák & L. Séra, “Straightness as the main factor of the Hermann grid illusion”, Perception 37 (2008) 651, abstract",
+     "url": "https://doi.org/10.1068/p5622",
+     "quote": "The generally accepted explanation of the Hermann grid illusion is Baumgartner's hypothesis that the illusory effect is generated by the response of retinal ganglion cells with concentric ON-OFF or OFF-ON receptive fields. To challenge this explanation, we have introduced some simple distortions to the grid lines which make the illusion disappear totally, while all preconditions of Baumgartner's hypothesis remain unchanged."
+    },
+    {
+     "cite": "Wikipedia, “Error function”, §Applications",
+     "url": "https://en.wikipedia.org/wiki/Error_function",
+     "quote": "The probability for X being in the interval [L_a, L_b] can be derived as Pr[L_a ≤ X ≤ L_b] = ∫_{L_a}^{L_b} 1/(√(2π)σ)·exp(−(x − μ)²/(2σ²)) dx = ½(erf((L_b − μ)/(√2σ)) − erf((L_a − μ)/(√2σ)))."
+    }
+   ]
+  },
+  {
+   "key": "fovea",
+   "unit": "′",
+   "expected": 4.5,
+   "measured": 5.41674319639,
+   "deviation": 0.203720710309,
+   "tolerance": 0.25,
+   "derived": false,
+   "setting": {
+    "square": 4.0,
+    "line": 0.09,
+    "eccentricity": 0.0,
+    "discs": 0.0,
+    "wavy": 0.0
+   },
+   "sources": [
+    {
+     "cite": "L. Spillmann, “The Hermann grid illusion: a tool for studying human perspective field organization”, Perception 23 (1994) 691, abstract",
+     "url": "https://doi.org/10.1068/p230691",
+     "quote": "(a) For a strong Hermann grid illusion to be seen bar width must be matched to the mean size of receptive-field centers at any given retinal eccentricity. (b) With the use of this rationale, the diameter of foveal perceptive-field centers (the psychophysical correlate of receptive-field centers) has been found to be in the order of 4-5 min arc and that of total fields (centers plus surrounds) 18 min arc. These small diameters explain why the illusion tends to be absent in foveal vision. (c) With increasing distance from the fovea, perceptive-field centers increase to 1.7 deg at 15 deg eccentricity and then to 3.4 deg at 60 deg eccentricity."
+    }
+   ]
+  },
+  {
+   "key": "wavy",
+   "unit": "",
+   "expected": 1.0,
+   "measured": 1.00636363138,
+   "deviation": 0.00636363137809,
+   "tolerance": 0.1,
+   "derived": false,
+   "setting": {
+    "square": 1.5,
+    "line": 0.3,
+    "eccentricity": 2.0,
+    "discs": 0.0,
+    "wavy": 1.0
+   },
+   "sources": [
+    {
+     "cite": "J. Geier, L. Bernáth, M. Hudák & L. Séra, “Straightness as the main factor of the Hermann grid illusion”, Perception 37 (2008) 651, abstract",
+     "url": "https://doi.org/10.1068/p5622",
+     "quote": "The generally accepted explanation of the Hermann grid illusion is Baumgartner's hypothesis that the illusory effect is generated by the response of retinal ganglion cells with concentric ON-OFF or OFF-ON receptive fields. To challenge this explanation, we have introduced some simple distortions to the grid lines which make the illusion disappear totally, while all preconditions of Baumgartner's hypothesis remain unchanged."
+    },
+    {
+     "cite": "J. Geier, “Stopping the Hermann grid illusion by sine distortion” (the author's page)",
+     "url": "https://www.geier.hu/Hermann/index.html",
+     "quote": "The essence of Baumgartner's hypothesis is that a relative increase in lateral inhibition in the receptive fields is a sufficient condition for the perception of illusory spots; this model does not require any further conditions. The stimuli to the signed receptive fields on the left and right sides are pairwise equivalent. So, if Baumgartner's hypothesis were correct, illusory spots would also appear in the sinusoidal grating - but this is not the case."
+    },
+    {
+     "cite": "Wikipedia, “Grid illusion”, §Theories",
+     "url": "https://en.wikipedia.org/wiki/Grid_illusion",
+     "quote": "There is strong evidence that the retinal ganglion cell theory is untenable. For example, making the lines of the grid wavy rather than straight eliminates both the Hermann grid and scintillating grid illusions."
+    }
+   ]
+  }
+ ],
  "hose": [
   {
    "key": "root",
@@ -7169,6 +8355,147 @@
      "cite": "OpenStax, University Physics Volume 2, §13.6 Electric Generators and Back Emf",
      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf",
      "quote": "Lenz’s law tells us the emf opposes any change, so that the input emf that powers the motor is opposed by the motor’s self-generated emf, called the back emf of the motor"
+    }
+   ]
+  }
+ ],
+ "ink": [
+  {
+   "key": "dimension",
+   "unit": "",
+   "expected": 1.71,
+   "measured": 1.7289354518,
+   "deviation": 0.0110733636232,
+   "tolerance": 0.14210526315789473,
+   "derived": false,
+   "setting": {
+    "particles": 2000,
+    "sticking": 1,
+    "seed": 1981
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Diffusion-limited aggregation”, the introduction",
+     "url": "https://en.wikipedia.org/wiki/Diffusion-limited_aggregation",
+     "quote": "The clusters formed in DLA processes are referred to as Brownian trees. These clusters are an example of a fractal. In 2D these fractals exhibit a dimension of approximately 1.71 for free particles that are unrestricted by a lattice, however computer simulation of DLA on a lattice will change the fractal dimension slightly for a DLA in the same embedding dimension."
+    },
+    {
+     "cite": "T. C. Halsey, “Diffusion-limited aggregation: a model for pattern formation”, Physics Today 53 (11), 36–41 (2000), “The basic concept” and “DLA, fractals, and multifractals”",
+     "url": "https://doi.org/10.1063/1.1333284",
+     "quote": "Fix a seed particle at the origin of some coordinate system. Now introduce another particle at a large distance from the seed, and let it perform a random walk. Ultimately, that second particle will either escape to infinity or contact the seed, to which it will stick irreversibly. […] The fractal dimension D connects the number of particles n with the size r of the cluster: n = r^D. In two dimensions, one finds D ≈ 1.71 […] However, if one studies precisely the same problem on a square lattice, one finds, for large clusters, that D crosses over to a value of 3/2."
+    },
+    {
+     "cite": "T. A. Witten and L. M. Sander, “Diffusion-limited aggregation, a kinetic critical phenomenon”, Phys. Rev. Lett. 47, 1400 (1981), abstract",
+     "url": "https://doi.org/10.1103/PhysRevLett.47.1400",
+     "quote": "A model for random aggregates is studied by computer simulation. […] The radius of gyration of the model aggregates has power-law behavior."
+    }
+   ]
+  },
+  {
+   "key": "sticking",
+   "unit": "",
+   "expected": 0.5,
+   "measured": 0.492846571288,
+   "deviation": 0.0143068574248,
+   "tolerance": 0.0670820393249937,
+   "derived": true,
+   "setting": {
+    "particles": 1000,
+    "sticking": 0.5,
+    "seed": 1981
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Binomial distribution”, §Properties, Expected value and variance",
+     "url": "https://en.wikipedia.org/wiki/Binomial_distribution",
+     "quote": "If X ~ B(n, p), that is, X is a binomially distributed random variable, n being the total number of experiments and p the probability of each experiment yielding a successful result, then the expected value of X is: \\operatorname{E}[X] = np. […] The variance is: \\operatorname{Var}(X) = npq = np(1 - p)."
+    },
+    {
+     "cite": "Wikipedia, “Standard error”, §Standard error of the sample mean, Exact value",
+     "url": "https://en.wikipedia.org/wiki/Standard_error",
+     "quote": "The mean value calculated from the sample, \\bar{x}, will have an associated standard error on the mean, {\\sigma}_\\bar{x}, given by: {\\sigma}_\\bar{x} = \\frac{\\sigma}{\\sqrt{n}}."
+    }
+   ]
+  },
+  {
+   "key": "fastest",
+   "unit": "mm",
+   "expected": 20.3163297311,
+   "measured": 20.3163299656,
+   "deviation": 1.15439098149e-08,
+   "tolerance": 1e-06,
+   "derived": true,
+   "setting": {
+    "gap_mm": 0.508,
+    "speed_mm_s": 2.5
+   },
+   "sources": [
+    {
+     "cite": "I. Bischofberger, R. Ramachandran and S. R. Nagel, “An island of stability in a sea of fingers: emergent large-scale features of the viscous flow instability”, arXiv:1410.7623 (2015), (1)",
+     "url": "https://arxiv.org/abs/1410.7623",
+     "quote": "Saffman and Taylor showed that there is a most unstable wavelength, λc, that depends on the difference in viscosity, ∆η ≡ ηout − ηin, the interfacial tension, σ, the interfacial velocity, V, and the plate separation, b [1]: λc = πb √(σ/(∆ηV)). (1)"
+    },
+    {
+     "cite": "L. Ristroph, M. Thrasher, M. B. Mineev-Weinstein and H. L. Swinney, “Fjords in viscous fingering: selection of width and opening angle”, Phys. Rev. E 74, 015201(R) (2006), (2)",
+     "url": "https://doi.org/10.1103/PhysRevE.74.015201",
+     "quote": "The most unstable (critical) wavelength of a curved interface between a less viscous fluid forced into a more viscous fluid is given by [12, 13] λc = π/√(Ca/b² + κ²/12) ≈ πb/√Ca = πb √(σ/(µV)), (2) where b is the cell gap thickness and κ is the interface curvature"
+    },
+    {
+     "cite": "Wikipedia, “Saffman–Taylor instability”, §Derivation for a planar interface",
+     "url": "https://en.wikipedia.org/wiki/Saffman%E2%80%93Taylor_instability",
+     "quote": "There are problems with this basic case: namely that the most unstable mode has infinite wavenumber k and grows at an infinitely fast rate, which can be rectified by the introduction of surface tension (which provides a jump condition in pressures across the fluid interface through the Young–Laplace equation) […] This suppresses small-wavelength (high-wavenumber) disturbances, and we would expect to see instabilities with wavenumber k close to the value of k which results in the maximal value of σ"
+    },
+    {
+     "cite": "Wikipedia, “Hele-Shaw flow”, §Depth-averaged form",
+     "url": "https://en.wikipedia.org/wiki/Hele-Shaw_flow",
+     "quote": "Then the two-dimensional depth-averaged velocity vector \\mathbf u \\equiv \\langle \\mathbf v_{xy} \\rangle, where \\mathbf v_{xy}=(v_x,v_y), satisfies the Darcy's law, -\\frac{12\\mu}{h^2}\\mathbf u = \\nabla p \\quad \\text{with} \\quad \\nabla\\cdot\\mathbf u=0."
+    }
+   ]
+  },
+  {
+   "key": "fjord",
+   "unit": "mm",
+   "expected": 10.8,
+   "measured": 10.1581648655,
+   "deviation": 0.0594291791169,
+   "tolerance": 0.10816653826391967,
+   "derived": false,
+   "setting": {
+    "gap_mm": 0.508,
+    "speed_mm_s": 2.5
+   },
+   "sources": [
+    {
+     "cite": "L. Ristroph, M. Thrasher, M. B. Mineev-Weinstein and H. L. Swinney, “Fjords in viscous fingering: selection of width and opening angle”, Phys. Rev. E 74, 015201(R) (2006), the apparatus, figure 2 and figure 3",
+     "url": "https://doi.org/10.1103/PhysRevE.74.015201",
+     "quote": "In the rectangular geometry, two pieces of glass (each 1.91 cm thick), separated by a gap of 0.0508 cm, […] The cell was filled with silicone oil (viscosity µ = 50.6 mPa s and surface tension σ = 20.5 mN/m at 24 °C) […] here V0 = 0.25 ± 0.01 cm/s. […] here W0 = 1.08 ± 0.06 cm. […] FIG. 3: The measured fjord base width W0 [Fig. 2(d)] versus the predicted width, λc/2, where λc is the instability wavelength, Eq. (2). […] The uncertainties in λc and W0 are 9% and 6%, respectively."
+    },
+    {
+     "cite": "L. Ristroph, M. Thrasher, M. B. Mineev-Weinstein and H. L. Swinney, “Fjords in viscous fingering: selection of width and opening angle”, Phys. Rev. E 74, 015201(R) (2006), (2)",
+     "url": "https://doi.org/10.1103/PhysRevE.74.015201",
+     "quote": "The most unstable (critical) wavelength of a curved interface between a less viscous fluid forced into a more viscous fluid is given by [12, 13] λc = π/√(Ca/b² + κ²/12) ≈ πb/√Ca = πb √(σ/(µV)), (2) where b is the cell gap thickness and κ is the interface curvature"
+    }
+   ]
+  },
+  {
+   "key": "finger",
+   "unit": "",
+   "expected": 0.5,
+   "measured": 0.499974312546,
+   "deviation": 5.13749085616e-05,
+   "tolerance": 0.0001,
+   "derived": false,
+   "setting": {},
+   "sources": [
+    {
+     "cite": "P. G. Saffman, “Viscous fingering in Hele-Shaw cells”, J. Fluid Mech. 173, 73–94 (1986), §1",
+     "url": "https://doi.org/10.1017/S0022112086001088",
+     "quote": "The width of the finger was not predicted by the calculation. However, if the experimentally observed width was chosen, then the observed and calculated shapes agreed exactly in the limit of relatively large capillary number […] This width was half the cell width."
+    },
+    {
+     "cite": "B. P. J. Gardiner, S. W. McCue, M. C. Dallaston and T. J. Moroney, “Saffman–Taylor fingers with kinetic undercooling”, Phys. Rev. E 91, 023016 (2015), §I and (16)",
+     "url": "https://doi.org/10.1103/PhysRevE.91.023016",
+     "quote": "a single finger of air propagating steadily along the Hele-Shaw cell and occupying a fraction λ ∈ (1/2, 1) of the channel width. As the finger speed increases (via higher injection rates), the ratio λ is observed to decrease towards roughly λ = 1/2 [1]. […] on y = ±1, […] recover the analytic formula for the shape of the finger given by Saffman and Taylor, namely that x(ξ) = ((1 − λ)/π) log ξ, y(ξ) = (2λ/π) cos⁻¹ √ξ. Combining the two results gives x = (2(1 − λ)/π) log cos(πy/2λ), (16) which is often referred to in the literature as the ZST solution"
     }
    ]
   }
@@ -13555,6 +14882,148 @@
    ]
   }
  ],
+ "sinking": [
+  {
+   "key": "specific_force",
+   "unit": "m/s²",
+   "expected": 9.50665,
+   "measured": 9.50665,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "drop_m": 0.6,
+    "accel_m_s2": 0.3,
+    "top_m_s": 0.1,
+    "eyes_open": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Specific force”, §Type of acceleration",
+     "url": "https://en.wikipedia.org/wiki/Specific_force",
+     "quote": "Accelerometers on the surface of the Earth measure a constant 9.8 m/s^2 even when they are not accelerating (that is, when they do not undergo coordinate acceleration). … Accelerometers measure specific force (proper acceleration), which is the acceleration relative to free-fall, not the \"standard\" acceleration that is relative to a coordinate system."
+    },
+    {
+     "cite": "A. Nesti, M. Barnett-Cowan, P. R. MacNeilage, H. H. Bülthoff, “Human sensitivity to vertical self-motion”, Exp. Brain Res. 232, 303–314 (2014), Introduction",
+     "url": "https://doi.org/10.1007/s00221-013-3741-8",
+     "quote": "The downward force of gravity is equivalent to an upward acceleration that is detected by the otolith organs of the vestibular system. At rest, the otoliths indicate an upward acceleration at the rate of 9.8 m/s². But when at rest we do not feel as though we are moving, suggesting that the brain must compensate for gravity’s constant influence."
+    }
+   ]
+  },
+  {
+   "key": "threshold",
+   "unit": "m/s²",
+   "expected": 0.067,
+   "measured": 0.067,
+   "deviation": 0.0,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "drop_m": 0.6,
+    "accel_m_s2": 0.06,
+    "top_m_s": 0.1,
+    "eyes_open": 0.0
+   },
+   "sources": [
+    {
+     "cite": "A. Nesti, M. Barnett-Cowan, P. R. MacNeilage, H. H. Bülthoff, “Human sensitivity to vertical self-motion”, Exp. Brain Res. 232, 303–314 (2014), Results and Methods",
+     "url": "https://doi.org/10.1007/s00221-013-3741-8",
+     "quote": "The absolute detection thresholds obtained with a pedestal acceleration of 0 m/s² were 0.065 m/s² for upward movements and 0.067 m/s² for downward movements and not significantly different … Accelerations during each interval were single-cycle sinusoidal profiles with 1 s duration (i.e. 1 Hz, see Fig. 2) with amplitudes ranging from 0 to 3.3 m/s². … Participants were seated in a chair with a 5-point harness (Fig. 1). They wore light-proof goggles to eliminate visual information"
+    },
+    {
+     "cite": "A. J. Benson, M. B. Spencer, J. R. R. Stott, “Thresholds for the detection of the direction of whole-body, linear movement in the horizontal plane”, Aviat. Space Environ. Med. 57, 1088–1096 (1986), abstract, as PubMed holds it",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/3790028/",
+     "quote": "Thresholds in the Z body axis (mean 0.154 m X s-2) were significantly higher than thresholds for movement in the X (mean 0.063 m X s-2) and Y (mean 0.057 m X s-2) body axes."
+    }
+   ]
+  },
+  {
+   "key": "leak",
+   "unit": "s",
+   "expected": 2.0,
+   "measured": 2.0,
+   "deviation": 0.0,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "drop_m": 0.6,
+    "accel_m_s2": 0.3,
+    "top_m_s": 0.1,
+    "eyes_open": 0.0
+   },
+   "sources": [
+    {
+     "cite": "B. J. Correia Grácio, K. N. de Winkel, E. L. Groen, M. Wentink, J. E. Bos, “The time constant of the somatogravic illusion”, Exp. Brain Res. 224, 313–321 (2013), abstract",
+     "url": "https://doi.org/10.1007/s00221-012-3313-3",
+     "quote": "Without visual feedback, humans perceive tilt when experiencing a sustained linear acceleration. … Results showed that the time constant of the somatogravic illusion was on the order of two seconds, in contrast to the higher time constant found in fixed-radius centrifugation studies."
+    },
+    {
+     "cite": "J. E. Bos, B. J. Correia Grácio, “Perceived radial translation during centrifugation”, J. Vestib. Res. 25, 119–124 (2015), Introduction",
+     "url": "https://doi.org/10.3233/VES-150555",
+     "quote": "His basic idea was that gravity is constant, at least in an Earth-fixed frame of reference, and this perceived tilt may be the result of CNS low-pass filtering of otolith afferents. Because linear acceleration generally is variable, perceived translation may then be the result of high-pass filtering of otolith afferents, the two perceptions thus showing opposite behavior."
+    },
+    {
+     "cite": "S. H. Seidman, “Translational motion perception and vestiboocular responses in the absence of non-inertial cues”, Exp. Brain Res. 184, 13–29 (2008), abstract",
+     "url": "https://doi.org/10.1007/s00221-007-1072-3",
+     "quote": "In the near absence of such cues, perceptual responses, like the LVOR, showed high-pass characteristics."
+    }
+   ]
+  },
+  {
+   "key": "start",
+   "unit": "m/s",
+   "expected": 0.0921109650656,
+   "measured": 0.0921109650656,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "drop_m": 0.6,
+    "accel_m_s2": 0.3,
+    "top_m_s": 0.1,
+    "eyes_open": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Vestibular system”, §Experience from the vestibular system",
+     "url": "https://en.wikipedia.org/wiki/Vestibular_system",
+     "quote": "When the vestibular system is stimulated without any other inputs, one experiences a sense of self-motion. … A person in an elevator, with essentially constant visual input, will sense they are descending as the elevator starts to descend."
+    },
+    {
+     "cite": "J. E. Bos, B. J. Correia Grácio, “Perceived radial translation during centrifugation”, J. Vestib. Res. 25, 119–124 (2015), Introduction",
+     "url": "https://doi.org/10.3233/VES-150555",
+     "quote": "Path integration then refers to the process that integrates the estimated inertial acceleration component over time into velocity and position or distance travelled."
+    }
+   ]
+  },
+  {
+   "key": "stop",
+   "unit": "m/s",
+   "expected": 0.0875250301505,
+   "measured": 0.0875250301505,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "drop_m": 0.6,
+    "accel_m_s2": 0.3,
+    "top_m_s": 0.1,
+    "eyes_open": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Motion simulator”, §Simulator operations, Linear movements",
+     "url": "https://en.wikipedia.org/wiki/Motion_simulator",
+     "quote": "In principle, velocity cannot be directly perceived by relative cues alone, like those from the vestibular system. For such a system, flying in space with some constant velocity is not different from sitting in a chair. However, changing the velocity is perceived as acceleration, or force acting on the human body."
+    },
+    {
+     "cite": "G. Melvill Jones, L. R. Young, “Subjective detection of vertical acceleration: a velocity-dependent response?”, Acta Oto-Laryngol. 85, 45–53 (1978), abstract",
+     "url": "https://doi.org/10.3109/00016487809121422",
+     "quote": "The results also confirmed a previously reported difficulty in the subjective detection of the direction of vertical movement."
+    }
+   ]
+  }
+ ],
  "siren": [
   {
    "key": "ports",
@@ -15218,6 +16687,358 @@
    ]
   }
  ],
+ "sundial": [
+  {
+   "key": "hour",
+   "unit": "°",
+   "expected": 53.5999758639,
+   "measured": 53.5999758639,
+   "deviation": 2.65128005865e-16,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "year": 2026,
+    "day": 121,
+    "clock_h": 16.369749016949587
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Analemmatic sundial”, §Construction",
+     "url": "https://en.wikipedia.org/wiki/Analemmatic_sundial",
+     "quote": "the ratio of the short to long axes equals the sine sin(Φ) of the local geographical latitude, denoted Φ. All the hour lines converge to a single centre; the angle θ of a given hour line with the noon hour is given by the formula tan θ = tan(15° × t)/sin ϕ where t is the time (in hours) before or after noon."
+    },
+    {
+     "cite": "C. J. Budd, C. J. Sangwin, “Analemmatic sundials: How to build one and why they work”, Plus 11 (2000), §Laying out the hour points, Eqs. 7 and 8",
+     "url": "https://plus.maths.org/content/os/issue11/features/sundials/index",
+     "quote": "Let Θ be the angle of the hour. The distance of the point from O along WE is given by x = M sin(Θ) … The distance of the point from O along NS is given by y = m cos(Θ) = M sin(ϕ) cos(Θ)"
+    }
+   ]
+  },
+  {
+   "key": "solstice",
+   "unit": "m",
+   "expected": 0.585840662039,
+   "measured": 0.58571514149,
+   "deviation": 0.000214257146323,
+   "tolerance": 0.001,
+   "derived": false,
+   "setting": {
+    "year": 2026,
+    "day": 172,
+    "clock_h": 10.4
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Analemmatic sundial”, §Construction",
+     "url": "https://en.wikipedia.org/wiki/Analemmatic_sundial",
+     "quote": "to show the correct time, the gnomon must be moved daily northwards from the centre by the distance Y = W cos ϕ tan δ where W is half the width of the ellipse and δ is the Sun's declination at that time of year."
+    },
+    {
+     "cite": "Wikipedia, “Position of the Sun”, §Declination of the Sun as seen from Earth",
+     "url": "https://en.wikipedia.org/wiki/Position_of_the_Sun",
+     "quote": "Its declination reaches a maximum equal to the angle of Earth's axial tilt (23.44° or 23°26') on the June solstice, then decreases until reaching its minimum (−23.44° or -23°26') on the December solstice"
+    },
+    {
+     "cite": "U.S. Naval Observatory, Astronomical Applications, “Earth's Seasons and Apsides”, 2026, in UT (the data service's answer)",
+     "url": "https://aa.usno.navy.mil/api/seasons?year=2026",
+     "quote": "\"day\": 20, \"month\": 3, \"phenom\": \"Equinox\", \"time\": \"14:46\", \"year\": 2026 … \"day\": 21, \"month\": 6, \"phenom\": \"Solstice\", \"time\": \"08:24\", \"year\": 2026"
+    }
+   ]
+  },
+  {
+   "key": "equinox",
+   "unit": "°",
+   "expected": 0.0,
+   "measured": 0.00156659102378,
+   "deviation": 0.00156659102378,
+   "tolerance": 0.016666666666666666,
+   "derived": false,
+   "setting": {
+    "year": 2026,
+    "day": 79,
+    "clock_h": 15.766666666666667
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Position of the Sun”, §Calculations",
+     "url": "https://en.wikipedia.org/wiki/Position_of_the_Sun",
+     "quote": "At the moment of each equinox, the center of the Sun appears to pass through the celestial equator, and δ☉ is 0°."
+    },
+    {
+     "cite": "U.S. Naval Observatory, Astronomical Applications, “Earth's Seasons and Apsides”, 2026, in UT (the data service's answer)",
+     "url": "https://aa.usno.navy.mil/api/seasons?year=2026",
+     "quote": "\"day\": 20, \"month\": 3, \"phenom\": \"Equinox\", \"time\": \"14:46\", \"year\": 2026 … \"day\": 21, \"month\": 6, \"phenom\": \"Solstice\", \"time\": \"08:24\", \"year\": 2026"
+    },
+    {
+     "cite": "U.S. Naval Observatory, Astronomical Applications, “Computing Approximate Solar Coordinates”",
+     "url": "https://aa.usno.navy.mil/faq/sun_approx",
+     "quote": "Given below is a simple algorithm for computing the Sun's angular coordinates to an accuracy of about 1 arcminute within two centuries of 2000. … The Equation of Time, EqT, apparent solar time minus mean solar time, can be computed from EqT = q/15 – RA where Eqt and RA are in hours and q is in degrees."
+    }
+   ]
+  },
+  {
+   "key": "fast",
+   "unit": "min",
+   "expected": 16.4907001705,
+   "measured": 16.448196844,
+   "deviation": 0.00257741188189,
+   "tolerance": 0.004042682601545059,
+   "derived": false,
+   "setting": {
+    "year": 2026,
+    "day": 307,
+    "clock_h": 12.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Equation of time”, §Final calculation, Eqs. 1 and 2",
+     "url": "https://en.wikipedia.org/wiki/Equation_of_time",
+     "quote": "1) Δt_ey = −2e sin M + y sin(2M + 2λ_p) = −7.659 sin M + 9.863 sin(2M + 3.5932) minutes … 2) Δt_e²y² = Δt_ey − (5/4)e² sin 2M + 4ey sin M cos(2M + 2λ_p) − (1/2)y² sin(4M + 4λ_p)"
+    },
+    {
+     "cite": "Wikipedia, “Equation of time”, §Right ascension calculation and §Final calculation, Eq. 4",
+     "url": "https://en.wikipedia.org/wiki/Equation_of_time",
+     "quote": "where y = tan²(ε/2). … 4) M = 6.240 040 77 + 0.017 201 97D … For the values given here, in radians, M_D is that measured for the actual Sun at the epoch, 1 January 2000 at 12 noon UT1, and D is the number of days past that epoch."
+    },
+    {
+     "cite": "Wikipedia, “Equation of time”, §Secular change",
+     "url": "https://en.wikipedia.org/wiki/Equation_of_time",
+     "quote": "e = 1.6709 × 10⁻² − 4.193 × 10⁻⁵ (D/36 525) − 1.26 × 10⁻⁷ (D/36525)², ε = 23.4393 − 0.013 (D/36 525) − 2 × 10⁻⁷ (D/36 525)² + 5 × 10⁻⁷ (D/36 525)³ degrees, λ_p = 282.938 07 + 1.7195 (D/36 525) + 3.025 × 10⁻⁴ (D/36 525)² degrees"
+    },
+    {
+     "cite": "U.S. Naval Observatory, Astronomical Applications, “Computing Approximate Solar Coordinates”",
+     "url": "https://aa.usno.navy.mil/faq/sun_approx",
+     "quote": "Given below is a simple algorithm for computing the Sun's angular coordinates to an accuracy of about 1 arcminute within two centuries of 2000. … The Equation of Time, EqT, apparent solar time minus mean solar time, can be computed from EqT = q/15 – RA where Eqt and RA are in hours and q is in degrees."
+    }
+   ]
+  },
+  {
+   "key": "slow",
+   "unit": "min",
+   "expected": -14.2243230141,
+   "measured": -14.1991512657,
+   "deviation": 0.00176962716051,
+   "tolerance": 0.004686807702604054,
+   "derived": false,
+   "setting": {
+    "year": 2026,
+    "day": 42,
+    "clock_h": 12.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Equation of time”, §Final calculation, Eqs. 1 and 2",
+     "url": "https://en.wikipedia.org/wiki/Equation_of_time",
+     "quote": "1) Δt_ey = −2e sin M + y sin(2M + 2λ_p) = −7.659 sin M + 9.863 sin(2M + 3.5932) minutes … 2) Δt_e²y² = Δt_ey − (5/4)e² sin 2M + 4ey sin M cos(2M + 2λ_p) − (1/2)y² sin(4M + 4λ_p)"
+    },
+    {
+     "cite": "Wikipedia, “Equation of time”, §Right ascension calculation and §Final calculation, Eq. 4",
+     "url": "https://en.wikipedia.org/wiki/Equation_of_time",
+     "quote": "where y = tan²(ε/2). … 4) M = 6.240 040 77 + 0.017 201 97D … For the values given here, in radians, M_D is that measured for the actual Sun at the epoch, 1 January 2000 at 12 noon UT1, and D is the number of days past that epoch."
+    },
+    {
+     "cite": "Wikipedia, “Equation of time”, §Secular change",
+     "url": "https://en.wikipedia.org/wiki/Equation_of_time",
+     "quote": "e = 1.6709 × 10⁻² − 4.193 × 10⁻⁵ (D/36 525) − 1.26 × 10⁻⁷ (D/36525)², ε = 23.4393 − 0.013 (D/36 525) − 2 × 10⁻⁷ (D/36 525)² + 5 × 10⁻⁷ (D/36 525)³ degrees, λ_p = 282.938 07 + 1.7195 (D/36 525) + 3.025 × 10⁻⁴ (D/36 525)² degrees"
+    },
+    {
+     "cite": "U.S. Naval Observatory, Astronomical Applications, “Computing Approximate Solar Coordinates”",
+     "url": "https://aa.usno.navy.mil/faq/sun_approx",
+     "quote": "Given below is a simple algorithm for computing the Sun's angular coordinates to an accuracy of about 1 arcminute within two centuries of 2000. … The Equation of Time, EqT, apparent solar time minus mean solar time, can be computed from EqT = q/15 – RA where Eqt and RA are in hours and q is in degrees."
+    }
+   ]
+  },
+  {
+   "key": "zone",
+   "unit": "min",
+   "expected": 25.0855555556,
+   "measured": 25.0855555556,
+   "deviation": 6.79794618081e-15,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "year": 2026,
+    "day": 335,
+    "clock_h": 12.234799270091056
+   },
+   "sources": [
+    {
+     "cite": "U.S. Naval Observatory, Astronomical Applications, “The Equation of Time”, §Is Civil Time the Same as Mean Solar Time?",
+     "url": "https://aa.usno.navy.mil/faq/eqtime",
+     "quote": "For other places in the same time zone, mean solar time is 4 minutes earlier (later) than civil time for each degree of longitude east (west) of the defining meridian."
+    },
+    {
+     "cite": "Wikipedia, “Central European Time”",
+     "url": "https://en.wikipedia.org/wiki/Central_European_Time",
+     "quote": "The 15th meridian east is the central axis per UTC+01:00 in the world system of time zones."
+    },
+    {
+     "cite": "Wikipedia, “Winterthur”, the infobox",
+     "url": "https://en.wikipedia.org/wiki/Winterthur",
+     "quote": "Coordinates: 47°29′56″N 8°43′43″E"
+    }
+   ]
+  }
+ ],
+ "superconductor": [
+  {
+   "key": "dipoles",
+   "unit": "N",
+   "expected": 2.8512737755,
+   "measured": 2.85127377555,
+   "deviation": 1.67384218602e-11,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "cooling_gap_m": 0.01,
+    "mass_kg": 0.02,
+    "side": "above",
+    "temperature_k": 77.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Magnetic dipole–dipole interaction”, §In classical magnetostatics (the formula written out)",
+     "url": "https://en.wikipedia.org/wiki/Magnetic_dipole%E2%80%93dipole_interaction",
+     "quote": "If two or more magnets are small enough or sufficiently distant that their shape and size is not important then both magnets can be modeled as being magnetic dipoles having a magnetic moments m1 and m2. … As an example the magnetic force for two magnets pointing in the z-direction and aligned on the z-axis and separated by the distance z is: F(z, m1, m2) = −3μ0m1m2/(2πz⁴), z-direction."
+    },
+    {
+     "cite": "A. A. Kordyuk, “Magnetic levitation for hard superconductors”, Journal of Applied Physics 83, 610–612 (1998), p. 610, eqs. 1–2 (read from the author's own copy)",
+     "url": "https://doi.org/10.1063/1.366648",
+     "quote": "To describe the FC behavior of the PM, the advanced mirror image method was applied. … Its distinction from the usual one, which is applied to the type-I superconductors, is in the using of the frozen PM image that creates the same magnetic field distribution outside the HTS as the frozen magnetic flux does. … For the PM with initial position r0 = (x0, y0, z0) and magnetic moment μ0 … the normal magnetic field component on HTS surface ρ = (x, y, 0) is equal to the same component of its reverse image with r0* = (x0, y0, −z0) and μ0* (the operation * maps any vector symmetrically about ρ surface) … This image moves with PM to r1* position … Thus, the interaction between the PM and shielding current can be described by the interaction of the PM with net field of two images H_im(r) = H(r − r0*, −μ0*) + H(r − r1*, μ1*), (2)"
+    }
+   ]
+  },
+  {
+   "key": "hold",
+   "unit": "g",
+   "expected": 56.4345022436,
+   "measured": 56.4345022361,
+   "deviation": 1.32032179804e-10,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "cooling_gap_m": 0.01,
+    "mass_kg": 0.02,
+    "side": "below",
+    "temperature_k": 77.0
+   },
+   "sources": [
+    {
+     "cite": "A. A. Kordyuk, “Magnetic levitation for hard superconductors”, Journal of Applied Physics 83, 610–612 (1998), p. 611, eq. 6 (the formula written out; Gaussian units)",
+     "url": "https://doi.org/10.1063/1.366648",
+     "quote": "The exact solutions were obtained for the point magnetic dipole over a flat ideally hard superconductor. … For the case of the point magnetic dipole, the analytical solution can be obtained. … For example, for r1 = (x0, y0, z1) and μ∥z F_z(z1) = 6μ²[(2z1)^−4 − (z1 + z0)^−4]. (6) The F_z(z1) dependencies for different z0 are presented in Fig. 2."
+    },
+    {
+     "cite": "A. A. Kordyuk, “Magnetic levitation for hard superconductors”, Journal of Applied Physics 83, 610–612 (1998), p. 610, eqs. 1–2 (read from the author's own copy)",
+     "url": "https://doi.org/10.1063/1.366648",
+     "quote": "To describe the FC behavior of the PM, the advanced mirror image method was applied. … Its distinction from the usual one, which is applied to the type-I superconductors, is in the using of the frozen PM image that creates the same magnetic field distribution outside the HTS as the frozen magnetic flux does. … For the PM with initial position r0 = (x0, y0, z0) and magnetic moment μ0 … the normal magnetic field component on HTS surface ρ = (x, y, 0) is equal to the same component of its reverse image with r0* = (x0, y0, −z0) and μ0* (the operation * maps any vector symmetrically about ρ surface) … This image moves with PM to r1* position … Thus, the interaction between the PM and shielding current can be described by the interaction of the PM with net field of two images H_im(r) = H(r − r0*, −μ0*) + H(r − r1*, μ1*), (2)"
+    }
+   ]
+  },
+  {
+   "key": "frequency",
+   "unit": "Hz",
+   "expected": 36.5234959297,
+   "measured": 36.5234959273,
+   "deviation": 6.60165643555e-11,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {},
+   "sources": [
+    {
+     "cite": "A. A. Kordyuk, “Magnetic levitation for hard superconductors”, Journal of Applied Physics 83, 610–612 (1998), p. 611, eq. 8, Table I and the text after eq. 12 (the formula written out)",
+     "url": "https://doi.org/10.1063/1.366648",
+     "quote": "The elastic properties of PM-HTS system (oscillation frequencies ω and nonlinearities γ) can be obtained from the expansion of F(δr) on δ = δs/z0 (for any mode s = x, y, z) … ω = ω0[1 + γ(A/z0)²], ω0 = μ√(k0/(m z0⁵)), … where m is PM mass and A is the PM amplitude. … TABLE I. … μ∥z … z … 3/4 … The experimental values of resonance frequencies that we obtained for PM over the single domain HTS sample system (m = 0.021 g, μ = 1.2 G cm³, z0 = 2.5 mm) are in complete agreement with theoretical ones."
+    },
+    {
+     "cite": "A. A. Kordyuk, “Magnetic levitation for hard superconductors”, Journal of Applied Physics 83, 610–612 (1998), p. 611, eq. 6 (the formula written out; Gaussian units)",
+     "url": "https://doi.org/10.1063/1.366648",
+     "quote": "The exact solutions were obtained for the point magnetic dipole over a flat ideally hard superconductor. … For the case of the point magnetic dipole, the analytical solution can be obtained. … For example, for r1 = (x0, y0, z1) and μ∥z F_z(z1) = 6μ²[(2z1)^−4 − (z1 + z0)^−4]. (6) The F_z(z1) dependencies for different z0 are presented in Fig. 2."
+    }
+   ]
+  },
+  {
+   "key": "cold",
+   "unit": "K",
+   "expected": 16.0,
+   "measured": 16.0,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "cooling_gap_m": 0.01,
+    "mass_kg": 0.02,
+    "side": "above",
+    "temperature_k": 77.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Yttrium barium copper oxide”, the lead and §History",
+     "url": "https://en.wikipedia.org/wiki/Yttrium_barium_copper_oxide",
+     "quote": "Yttrium barium copper oxide (YBCO) is a family of crystalline chemical compounds that display high-temperature superconductivity; it includes the first material ever discovered to become superconducting above the boiling point of liquid nitrogen [77 K (−196.2 °C; −321.1 °F)] at about 93 K (−180.2 °C; −292.3 °F). … YBCO has a superconducting transition critical temperature (Tc) of 93 K."
+    },
+    {
+     "cite": "Wikipedia, “Liquid nitrogen”, the lead",
+     "url": "https://en.wikipedia.org/wiki/Liquid_nitrogen",
+     "quote": "Liquid nitrogen (LN2) is nitrogen in a liquid state at low temperature. It has a boiling point of about −196 °C (−321 °F; 77 K)."
+    }
+   ]
+  },
+  {
+   "key": "floating",
+   "unit": "mm",
+   "expected": 9.47941550463,
+   "measured": 9.47941550457,
+   "deviation": 6.39171849842e-12,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "cooling_gap_m": 0.01,
+    "mass_kg": 0.02,
+    "side": "above",
+    "temperature_k": 77.0
+   },
+   "sources": [
+    {
+     "cite": "A. A. Kordyuk, “Magnetic levitation for hard superconductors”, Journal of Applied Physics 83, 610–612 (1998), p. 611, eq. 6 (the formula written out; Gaussian units)",
+     "url": "https://doi.org/10.1063/1.366648",
+     "quote": "The exact solutions were obtained for the point magnetic dipole over a flat ideally hard superconductor. … For the case of the point magnetic dipole, the analytical solution can be obtained. … For example, for r1 = (x0, y0, z1) and μ∥z F_z(z1) = 6μ²[(2z1)^−4 − (z1 + z0)^−4]. (6) The F_z(z1) dependencies for different z0 are presented in Fig. 2."
+    },
+    {
+     "cite": "Wikipedia, “Magnetic dipole–dipole interaction”, §In classical magnetostatics (the formula written out)",
+     "url": "https://en.wikipedia.org/wiki/Magnetic_dipole%E2%80%93dipole_interaction",
+     "quote": "If two or more magnets are small enough or sufficiently distant that their shape and size is not important then both magnets can be modeled as being magnetic dipoles having a magnetic moments m1 and m2. … As an example the magnetic force for two magnets pointing in the z-direction and aligned on the z-axis and separated by the distance z is: F(z, m1, m2) = −3μ0m1m2/(2πz⁴), z-direction."
+    }
+   ]
+  },
+  {
+   "key": "bounce",
+   "unit": "Hz",
+   "expected": 17.0918107589,
+   "measured": 17.0918104211,
+   "deviation": 1.97604307666e-08,
+   "tolerance": 1e-07,
+   "derived": true,
+   "setting": {
+    "cooling_gap_m": 0.01,
+    "mass_kg": 0.02,
+    "side": "below",
+    "temperature_k": 77.0
+   },
+   "sources": [
+    {
+     "cite": "A. A. Kordyuk, “Magnetic levitation for hard superconductors”, Journal of Applied Physics 83, 610–612 (1998), p. 611, eq. 6 (the formula written out; Gaussian units)",
+     "url": "https://doi.org/10.1063/1.366648",
+     "quote": "The exact solutions were obtained for the point magnetic dipole over a flat ideally hard superconductor. … For the case of the point magnetic dipole, the analytical solution can be obtained. … For example, for r1 = (x0, y0, z1) and μ∥z F_z(z1) = 6μ²[(2z1)^−4 − (z1 + z0)^−4]. (6) The F_z(z1) dependencies for different z0 are presented in Fig. 2."
+    },
+    {
+     "cite": "A. A. Kordyuk, “Magnetic levitation for hard superconductors”, Journal of Applied Physics 83, 610–612 (1998), p. 611, eq. 8, Table I and the text after eq. 12 (the formula written out)",
+     "url": "https://doi.org/10.1063/1.366648",
+     "quote": "The elastic properties of PM-HTS system (oscillation frequencies ω and nonlinearities γ) can be obtained from the expansion of F(δr) on δ = δs/z0 (for any mode s = x, y, z) … ω = ω0[1 + γ(A/z0)²], ω0 = μ√(k0/(m z0⁵)), … where m is PM mass and A is the PM amplitude. … TABLE I. … μ∥z … z … 3/4 … The experimental values of resonance frequencies that we obtained for PM over the single domain HTS sample system (m = 0.021 g, μ = 1.2 G cm³, z0 = 2.5 mm) are in complete agreement with theoretical ones."
+    }
+   ]
+  }
+ ],
  "swivel": [
   {
    "key": "wheel",
@@ -15381,6 +17202,336 @@
      "cite": "R. Nave, HyperPhysics (Georgia State University), “Rotating Stool”",
      "url": "https://hyperphysics.gsu.edu/hbase/rstoo.html",
      "quote": "Begin with the wheel rotating so that its angular momentum is upward. The man and the stool are at rest. The stool is on a bearing mount so that it can freely rotate. If the wheel is turned over, its angular momentum is now downward. But since there is nothing to exert a significant torque on the system, the angular momentum must have the original value upward. The man and the stool begin to rotate with angular momentum twice that of the wheel."
+    }
+   ]
+  }
+ ],
+ "teacup": [
+  {
+   "key": "floor",
+   "unit": "°",
+   "expected": 45.0,
+   "measured": 44.9999713513,
+   "deviation": 6.36638185054e-07,
+   "tolerance": 1e-06,
+   "derived": false,
+   "setting": {
+    "speed_rpm": 30.0,
+    "depth_m": 0.1,
+    "press": "stir"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Ekman transport”, §Bottom Ekman spiral",
+     "url": "https://en.wikipedia.org/wiki/Ekman_transport",
+     "quote": "u = ū[1 − e^(−z/d) cos(z/d)] − v̄ e^(−z/d) sin(z/d), v = ū e^(−z/d) sin(z/d) + v̄[1 − e^(−z/d) cos(z/d)], Here, d = √(2ν_E/f). […] When z → 0, it appears that the flow has a transverse component with respect to the interior flow, which differs 45 degrees to the left on the Northern Hemisphere, f > 0, and 45 degrees to the right on the Southern Hemisphere, f < 0."
+    },
+    {
+     "cite": "P. A. Davidson & A. Pothérat, “A note on Bödewadt–Hartmann layers”, Eur. J. Mech. B/Fluids 21 (5), 541–559 (2002), read from arXiv 2006.05339v1, eqs. (19), (20) and (41)",
+     "url": "https://doi.org/10.1016/S0997-7546(02)01196-2",
+     "quote": "If we let A → 0 we capture the conventional Ekman solution, ur/(∆Ωr) = − exp[−z/δΩ] sin[z/δΩ], uθ/(∆Ωr) = − exp[−z/δΩ] cos[z/δΩ] (19) (uz)∞ = ∆ΩδΩ (20) […] F″ = 2(1 − G), G″ = 2F (41) Of course, this leads to the Ekman solutions (19), with ∆Ω set equal to Ω. Such a procedure is usually called the linear, or Ekman, approximation."
+    },
+    {
+     "cite": "A. Einstein, „Die Ursache der Mäanderbildung der Flußläufe und des sogenannten Baerschen Gesetzes“, Die Naturwissenschaften 14 (11), 223–224 (1926), p. 223",
+     "url": "https://doi.org/10.1007/BF01510300",
+     "quote": "Es liege eine mit Tee gefüllte Tasse mit flachem Boden vor. Am Boden sollen sich einige Teeblättchen befinden, die dadurch am Boden festgehalten sind, daß sie etwas schwerer sind als die von ihnen verdrängte Flüssigkeit. Versetzt man die Flüssigkeit mit einem Löffel in Rotation, so sammeln sich die Teeblättchen alsbald in der Mitte des Bodens der Tasse. […] Im besonderen wird die Winkelgeschwindigkeit des Umlaufens und damit die Zentrifugalkraft in der Nähe des Bodens geringer sein als in größerer Höhe. […] Die Teeblättchen werden durch diese Zirkulationsbewegung nach der Mitte der Tasse mitgenommen und dienen zu deren Nachweis."
+    },
+    {
+     "cite": "Wikipedia, “Tea leaf paradox”, §Explanation",
+     "url": "https://en.wikipedia.org/wiki/Tea_leaf_paradox",
+     "quote": "The stirring makes the water spin in the cup, causing a centrifugal force outwards. Near the bottom however, the water is slowed by friction. Thus the centrifugal force is weaker near the bottom than higher up, leading to a secondary circular (helical) flow that goes outwards at the top, down along the outer edge, inwards along the bottom, bringing the leaves to the center, and then up again."
+    }
+   ]
+  },
+  {
+   "key": "parallel",
+   "unit": "mm",
+   "expected": 1.77546988987,
+   "measured": 1.77546988987,
+   "deviation": 1.25062444704e-16,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "speed_rpm": 30.0,
+    "depth_m": 0.1,
+    "press": "stir"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Ekman transport”, §Bottom Ekman spiral",
+     "url": "https://en.wikipedia.org/wiki/Ekman_transport",
+     "quote": "Note that the velocity vector will approach the values of the interior flow, when the z takes the order of d. This is the reason why d is defined as the thickness of the Ekman layer. […] When z/d takes the value of π, the resulting flow is in line with the interior flow, but will be increased with e^(−π), with respect to the interior flow."
+    },
+    {
+     "cite": "P. A. Davidson & A. Pothérat, “A note on Bödewadt–Hartmann layers”, Eur. J. Mech. B/Fluids 21 (5), 541–559 (2002), read from arXiv 2006.05339v1, §1",
+     "url": "https://doi.org/10.1016/S0997-7546(02)01196-2",
+     "quote": "In the Bödewadt problem there is no magnetic field and the fluid is in a state of rigid-body rotation above a plane surface. A boundary layer develops, of approximate thickness, δΩ = (ν/Ω)^1/2 where ν is the fluid viscosity and Ω is the core rotation rate. […] The result is a radial inflow within the boundary layer. By continuity there is an upward flux of mass out of the Bödewadt layer and into the core, […] This kind of motion is seen, for example, in the spin-down of a stirred cup of tea."
+    },
+    {
+     "cite": "P. A. Davidson & A. Pothérat, “A note on Bödewadt–Hartmann layers”, Eur. J. Mech. B/Fluids 21 (5), 541–559 (2002), read from arXiv 2006.05339v1, eqs. (19), (20) and (41)",
+     "url": "https://doi.org/10.1016/S0997-7546(02)01196-2",
+     "quote": "If we let A → 0 we capture the conventional Ekman solution, ur/(∆Ωr) = − exp[−z/δΩ] sin[z/δΩ], uθ/(∆Ωr) = − exp[−z/δΩ] cos[z/δΩ] (19) (uz)∞ = ∆ΩδΩ (20) […] F″ = 2(1 − G), G″ = 2F (41) Of course, this leads to the Ekman solutions (19), with ∆Ω set equal to Ω. Such a procedure is usually called the linear, or Ekman, approximation."
+    }
+   ]
+  },
+  {
+   "key": "catch_up",
+   "unit": "s",
+   "expected": 56.3231179366,
+   "measured": 56.3231179366,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "speed_rpm": 30.0,
+    "depth_m": 0.1,
+    "press": "turn"
+   },
+   "sources": [
+    {
+     "cite": "H. P. Greenspan & L. N. Howard, “On a time-dependent motion of a rotating fluid”, J. Fluid Mech. 17 (3), 385–404 (1963), abstract",
+     "url": "https://doi.org/10.1017/S0022112063001415",
+     "quote": "The Ekman layer plays the significant role in the transient process by inducing a small circulatory secondary flow. Low angular momentum fluid entering the layer from the geostrophic interior is replaced by fluid with greater angular momentum convected inward to conserve mass. […] The spin-up time is T = (L²/νΩ)^½."
+    },
+    {
+     "cite": "H. P. Greenspan & L. N. Howard, “On a time-dependent motion of a rotating fluid”, J. Fluid Mech. 17 (3), 385–404 (1963), §3 and eq. (3.21)",
+     "url": "https://doi.org/10.1017/S0022112063001415",
+     "quote": "that of two parallel coaxial infinite disks whose separation distance is 2L; thus in dimensionless form the fluid is contained in |z| < 1. […] it is already clear from all of these results that the ‘spin-up time’ T (the time required for the interior flow to approach the final state of rigid rotation within e^−1) is R^½ in dimensionless units. Dimensionally T = (L²/νΩ)^½ (3.21)"
+    },
+    {
+     "cite": "P. A. Davidson & A. Pothérat, “A note on Bödewadt–Hartmann layers”, Eur. J. Mech. B/Fluids 21 (5), 541–559 (2002), read from arXiv 2006.05339v1, §4 and §5, eqs. (85) and (86)",
+     "url": "https://doi.org/10.1016/S0997-7546(02)01196-2",
+     "quote": "In particular, we consider a pool of depth W […] For simplicity, we model the free surface at z = W as a symmetry plane. […] it is convenient to introduce t̂ = Ω0 t, Ω̂ = Ω/Ω0, ε0 = (Re)0^−1/2 = (ν/Ω0 W²)^1/2 […] When A0 = 0 we have R = 1 and (84) simplifies to ∂Ω̂/∂t̂ + ε0 Ω̂^3/2 = 0 (85) This integrates to give Ω/Ω0 = (1 + t/tE)^−2, tE^−1 = ½ ε0 Ω0 (86) where tE is the typical friction time associated to a linear Ekman boundary layer."
+    }
+   ]
+  },
+  {
+   "key": "spin_down",
+   "unit": "1/min",
+   "expected": 12.7714555116,
+   "measured": 12.7714555116,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "speed_rpm": 30.0,
+    "depth_m": 0.1,
+    "press": "stir"
+   },
+   "sources": [
+    {
+     "cite": "P. A. Davidson & A. Pothérat, “A note on Bödewadt–Hartmann layers”, Eur. J. Mech. B/Fluids 21 (5), 541–559 (2002), read from arXiv 2006.05339v1, §4 and §5, eqs. (85) and (86)",
+     "url": "https://doi.org/10.1016/S0997-7546(02)01196-2",
+     "quote": "In particular, we consider a pool of depth W […] For simplicity, we model the free surface at z = W as a symmetry plane. […] it is convenient to introduce t̂ = Ω0 t, Ω̂ = Ω/Ω0, ε0 = (Re)0^−1/2 = (ν/Ω0 W²)^1/2 […] When A0 = 0 we have R = 1 and (84) simplifies to ∂Ω̂/∂t̂ + ε0 Ω̂^3/2 = 0 (85) This integrates to give Ω/Ω0 = (1 + t/tE)^−2, tE^−1 = ½ ε0 Ω0 (86) where tE is the typical friction time associated to a linear Ekman boundary layer."
+    },
+    {
+     "cite": "P. A. Davidson & A. Pothérat, “A note on Bödewadt–Hartmann layers”, Eur. J. Mech. B/Fluids 21 (5), 541–559 (2002), read from arXiv 2006.05339v1, §1",
+     "url": "https://doi.org/10.1016/S0997-7546(02)01196-2",
+     "quote": "In the Bödewadt problem there is no magnetic field and the fluid is in a state of rigid-body rotation above a plane surface. A boundary layer develops, of approximate thickness, δΩ = (ν/Ω)^1/2 where ν is the fluid viscosity and Ω is the core rotation rate. […] The result is a radial inflow within the boundary layer. By continuity there is an upward flux of mass out of the Bödewadt layer and into the core, […] This kind of motion is seen, for example, in the spin-down of a stirred cup of tea."
+    }
+   ]
+  },
+  {
+   "key": "bodewadt",
+   "unit": "mm/s",
+   "expected": 2.39510888143,
+   "measured": 1.77546988987,
+   "deviation": 0.258710155671,
+   "tolerance": 0.3,
+   "derived": false,
+   "setting": {
+    "speed_rpm": 30.0,
+    "depth_m": 0.1,
+    "press": "stir"
+   },
+   "sources": [
+    {
+     "cite": "P. A. Davidson & A. Pothérat, “A note on Bödewadt–Hartmann layers”, Eur. J. Mech. B/Fluids 21 (5), 541–559 (2002), read from arXiv 2006.05339v1, §3.1, after eq. (40)",
+     "url": "https://doi.org/10.1016/S0997-7546(02)01196-2",
+     "quote": "On integration these yield F∞ = 0, G∞ = 1 and H∞ = 1.349. […] However, the linear approximation over-estimates the exponential-like decay of F and G − 1 by a factor of about 2. It also underestimates H∞ by around 35%."
+    },
+    {
+     "cite": "P. A. Davidson & A. Pothérat, “A note on Bödewadt–Hartmann layers”, Eur. J. Mech. B/Fluids 21 (5), 541–559 (2002), read from arXiv 2006.05339v1, eq. (57)",
+     "url": "https://doi.org/10.1016/S0997-7546(02)01196-2",
+     "quote": "u = [Ωc r F(z/l), Ωc r G(z/l), Ωc l H(z/l)] (57) […] In the boundary layer we take l = δΩ"
+    },
+    {
+     "cite": "P. A. Davidson & A. Pothérat, “A note on Bödewadt–Hartmann layers”, Eur. J. Mech. B/Fluids 21 (5), 541–559 (2002), read from arXiv 2006.05339v1, eqs. (19), (20) and (41)",
+     "url": "https://doi.org/10.1016/S0997-7546(02)01196-2",
+     "quote": "If we let A → 0 we capture the conventional Ekman solution, ur/(∆Ωr) = − exp[−z/δΩ] sin[z/δΩ], uθ/(∆Ωr) = − exp[−z/δΩ] cos[z/δΩ] (19) (uz)∞ = ∆ΩδΩ (20) […] F″ = 2(1 − G), G″ = 2F (41) Of course, this leads to the Ekman solutions (19), with ∆Ω set equal to Ω. Such a procedure is usually called the linear, or Ekman, approximation."
+    }
+   ]
+  },
+  {
+   "key": "arrival",
+   "unit": "s",
+   "expected": 5.86423753715,
+   "measured": 5.86424503707,
+   "deviation": 1.27892576977e-06,
+   "tolerance": 1e-05,
+   "derived": true,
+   "setting": {
+    "speed_rpm": 30.0,
+    "depth_m": 0.1,
+    "press": "stir"
+   },
+   "sources": [
+    {
+     "cite": "P. A. Davidson & A. Pothérat, “A note on Bödewadt–Hartmann layers”, Eur. J. Mech. B/Fluids 21 (5), 541–559 (2002), read from arXiv 2006.05339v1, §4 and §5, eqs. (85) and (86)",
+     "url": "https://doi.org/10.1016/S0997-7546(02)01196-2",
+     "quote": "In particular, we consider a pool of depth W […] For simplicity, we model the free surface at z = W as a symmetry plane. […] it is convenient to introduce t̂ = Ω0 t, Ω̂ = Ω/Ω0, ε0 = (Re)0^−1/2 = (ν/Ω0 W²)^1/2 […] When A0 = 0 we have R = 1 and (84) simplifies to ∂Ω̂/∂t̂ + ε0 Ω̂^3/2 = 0 (85) This integrates to give Ω/Ω0 = (1 + t/tE)^−2, tE^−1 = ½ ε0 Ω0 (86) where tE is the typical friction time associated to a linear Ekman boundary layer."
+    },
+    {
+     "cite": "Wikipedia, “Ekman transport”, §Bottom Ekman spiral",
+     "url": "https://en.wikipedia.org/wiki/Ekman_transport",
+     "quote": "u = ū[1 − e^(−z/d) cos(z/d)] − v̄ e^(−z/d) sin(z/d), v = ū e^(−z/d) sin(z/d) + v̄[1 − e^(−z/d) cos(z/d)], Here, d = √(2ν_E/f). […] When z → 0, it appears that the flow has a transverse component with respect to the interior flow, which differs 45 degrees to the left on the Northern Hemisphere, f > 0, and 45 degrees to the right on the Southern Hemisphere, f < 0."
+    },
+    {
+     "cite": "A. Einstein, „Die Ursache der Mäanderbildung der Flußläufe und des sogenannten Baerschen Gesetzes“, Die Naturwissenschaften 14 (11), 223–224 (1926), p. 223",
+     "url": "https://doi.org/10.1007/BF01510300",
+     "quote": "Es liege eine mit Tee gefüllte Tasse mit flachem Boden vor. Am Boden sollen sich einige Teeblättchen befinden, die dadurch am Boden festgehalten sind, daß sie etwas schwerer sind als die von ihnen verdrängte Flüssigkeit. Versetzt man die Flüssigkeit mit einem Löffel in Rotation, so sammeln sich die Teeblättchen alsbald in der Mitte des Bodens der Tasse. […] Im besonderen wird die Winkelgeschwindigkeit des Umlaufens und damit die Zentrifugalkraft in der Nähe des Bodens geringer sein als in größerer Höhe. […] Die Teeblättchen werden durch diese Zirkulationsbewegung nach der Mitte der Tasse mitgenommen und dienen zu deren Nachweis."
+    }
+   ]
+  }
+ ],
+ "terrella": [
+  {
+   "key": "gyroradius",
+   "unit": "mm",
+   "expected": 3.13789026208,
+   "measured": 3.13789026208,
+   "deviation": 3.92023623691e-14,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "field_t": 0.034,
+    "energy_ev": 1000.0,
+    "tilt_deg": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Cyclotron motion”, §Relativistic case",
+     "url": "https://en.wikipedia.org/wiki/Cyclotron_motion",
+     "quote": "For relativistic particles the classical equation needs to be interpreted in terms of particle momentum p=γmv: r_c = p⊥/(|q| B) = γ m v⊥/(|q| B) where γ is the Lorentz factor. This equation is correct also in the non-relativistic case."
+    },
+    {
+     "cite": "Wikipedia, “Kinetic energy”, §Relativistic kinetic energy",
+     "url": "https://en.wikipedia.org/wiki/Kinetic_energy",
+     "quote": "E = γmc², where γ = 1/√(1 − v²/c²) and m is the object's (rest) mass, v speed, and c the speed of light in vacuum. … The kinetic energy can then be defined as the total energy minus the rest energy: (kinetic energy) = (energy) − (rest energy)."
+    },
+    {
+     "cite": "NIST, The NIST Reference on Constants, Units and Uncertainty, CODATA 2022, “electron mass”",
+     "url": "https://physics.nist.gov/cgi-bin/cuu/Value?me",
+     "quote": "electron mass Numerical value 9.109 383 7139 x 10⁻³¹ kg"
+    }
+   ]
+  },
+  {
+   "key": "dipole",
+   "unit": "mT",
+   "expected": 56.4898746686,
+   "measured": 56.4898746686,
+   "deviation": 5.0312927046e-16,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "field_t": 0.034,
+    "energy_ev": 1000.0,
+    "tilt_deg": 30.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Magnetic dipole”, §External magnetic field produced by a magnetic dipole moment",
+     "url": "https://en.wikipedia.org/wiki/Magnetic_dipole",
+     "quote": "The magnetic flux density (strength of the B-field) is then B(r) = ∇ × A = μ0/(4π) [3r(m·r)/r^5 − m/r^3]. … with the magnetic moment aligned with the z-axis, then the field strength can more simply be expressed as H(r) = |m|/(4π r^3) (2 cos θ r̂ + sin θ θ̂)."
+    }
+   ]
+  },
+  {
+   "key": "stormer",
+   "unit": "cm",
+   "expected": 19.9588783343,
+   "measured": 19.9588783343,
+   "deviation": 1.94021820517e-14,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "field_t": 0.034,
+    "energy_ev": 1000.0,
+    "tilt_deg": 0.0
+   },
+   "sources": [
+    {
+     "cite": "S. G. Shepherd and B. T. Kress, “Störmer theory applied to magnetic spacecraft shielding”, Space Weather 5, S04001 (2007), §2, Eq. (4)",
+     "url": "https://doi.org/10.1029/2006SW000273",
+     "quote": "From equation (3), we see that the extent of the surface bounding the forbidden region for a given M is determined by the so-called rigidity of the particle R ≡ γmvc/q. The factor C_st ≡ √(Mqμ0/(4πγmv)) = √((M/R)(μ0c/4π)) (4) has the dimensions of length and is called the Störmer length."
+    },
+    {
+     "cite": "Wikipedia, “Magnetic dipole”, §External magnetic field produced by a magnetic dipole moment",
+     "url": "https://en.wikipedia.org/wiki/Magnetic_dipole",
+     "quote": "The magnetic flux density (strength of the B-field) is then B(r) = ∇ × A = μ0/(4π) [3r(m·r)/r^5 − m/r^3]. … with the magnetic moment aligned with the z-axis, then the field strength can more simply be expressed as H(r) = |m|/(4π r^3) (2 cos θ r̂ + sin θ θ̂)."
+    },
+    {
+     "cite": "Wikipedia, “Kinetic energy”, §Relativistic kinetic energy",
+     "url": "https://en.wikipedia.org/wiki/Kinetic_energy",
+     "quote": "E = γmc², where γ = 1/√(1 − v²/c²) and m is the object's (rest) mass, v speed, and c the speed of light in vacuum. … The kinetic energy can then be defined as the total energy minus the rest energy: (kinetic energy) = (energy) − (rest energy)."
+    }
+   ]
+  },
+  {
+   "key": "ring",
+   "unit": "°",
+   "expected": 42.2763418841,
+   "measured": 43.590901409,
+   "deviation": 0.0310944482487,
+   "tolerance": 0.05,
+   "derived": true,
+   "setting": {
+    "field_t": 0.034,
+    "energy_ev": 1000.0,
+    "tilt_deg": 0.0
+   },
+   "sources": [
+    {
+     "cite": "S. G. Shepherd and B. T. Kress, “Störmer theory applied to magnetic spacecraft shielding”, Space Weather 5, S04001 (2007), §2, Eq. (3)",
+     "url": "https://doi.org/10.1029/2006SW000273",
+     "quote": "Störmer shows the existence of an inner forbidden region that a particle arriving from a large distance away cannot access. The boundary of this region is defined by the equation r = √(Mqμ0/(4πγmv)) · cos²λ/(1 + √(1 + cos³λ)), (3) where λ is the magnetic latitude (π/2 − θ) and r is the radial distance from the center of the dipole in spherical coordinates."
+    },
+    {
+     "cite": "S. G. Shepherd and B. T. Kress, “Störmer theory applied to magnetic spacecraft shielding”, Space Weather 5, S04001 (2007), §2, Eq. (4)",
+     "url": "https://doi.org/10.1029/2006SW000273",
+     "quote": "From equation (3), we see that the extent of the surface bounding the forbidden region for a given M is determined by the so-called rigidity of the particle R ≡ γmvc/q. The factor C_st ≡ √(Mqμ0/(4πγmv)) = √((M/R)(μ0c/4π)) (4) has the dimensions of length and is called the Störmer length."
+    }
+   ]
+  },
+  {
+   "key": "speed",
+   "unit": "Mm/s",
+   "expected": 18.7278966225,
+   "measured": 18.7278966225,
+   "deviation": 3.98373553414e-14,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "field_t": 0.034,
+    "energy_ev": 1000.0,
+    "tilt_deg": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Particle-in-cell”, §The particle mover",
+     "url": "https://en.wikipedia.org/wiki/Particle-in-cell",
+     "quote": "(v_{k+1/2} − v_{k−1/2})/Δt = q/m (E_k + (v_{k+1/2} + v_{k−1/2})/2 × B_k) … The equations of the Boris scheme which are substitute in the above equations are: x_{k+1} = x_k + Δt v_{k+1/2}, v_{k+1/2} = u′ + q′E_k, where u′ = u + (u + (u × h)) × s, u = v_{k−1/2} + q′E_k, h = q′B_k, s = 2h/(1 + h²), q′ = Δt·q/(2m)."
+    },
+    {
+     "cite": "S. G. Shepherd and B. T. Kress, “Störmer theory applied to magnetic spacecraft shielding”, Space Weather 5, S04001 (2007), §2",
+     "url": "https://doi.org/10.1029/2006SW000273",
+     "quote": "While γ is more generally part of the derivative in equation (1), the Lorentz force in the case of a static magnetic field with no electric field is always perpendicular to the particle trajectory and the speed of the particle is therefore constant."
+    },
+    {
+     "cite": "Wikipedia, “Kinetic energy”, §Relativistic kinetic energy",
+     "url": "https://en.wikipedia.org/wiki/Kinetic_energy",
+     "quote": "E = γmc², where γ = 1/√(1 − v²/c²) and m is the object's (rest) mass, v speed, and c the speed of light in vacuum. … The kinetic energy can then be defined as the total energy minus the rest energy: (kinetic energy) = (energy) − (rest energy)."
     }
    ]
   }
@@ -15811,6 +17962,130 @@
    ]
   }
  ],
+ "tornado": [
+  {
+   "key": "heskestad",
+   "unit": "m",
+   "expected": 1.53,
+   "measured": 1.53013916377,
+   "deviation": 9.09567114877e-05,
+   "tolerance": 0.0033,
+   "derived": false,
+   "setting": {},
+   "sources": [
+    {
+     "cite": "U.S. Nuclear Regulatory Commission, NUREG-1805 Supplement 1, Vol. 1 (2013), Example 19.11-6, the sheet “Chapter 9. Estimating centerline temperature of a buoyant fire plume” (SI units), pp. 19-110 and 19-111 (the exponent written out)",
+     "url": "https://www.nrc.gov/docs/ML1321/ML13211A097.pdf",
+     "quote": "INPUT PARAMETERS Heat Release Rate of the Fire (Q) 250.00 kW … Area of Combustible Fuel (Ac) 0.28 m2 … Mean Flame Height Calculation L = -1.02D + 0.235 (Q^(2/5)) Where, L = mean flame height (m) Q = heat release rate of fire (kW) D = fire diameter (m) L = 1.53 m … The above calculations are based on principles developed in the SFPE Handbook of Fire Protection Engineering, 2nd Edition, 1995."
+    },
+    {
+     "cite": "M. De la Cruz-Ávila et al., “Luminous Flame Height Correlation Based on Fuel Mass Flow for a Laminar to Transition-to-Turbulent Regime Diffusion Flame”, arXiv:2008.12209, Table 6 and reference [33] (the formula written out)",
+     "url": "https://arxiv.org/abs/2008.12209",
+     "quote": "Table 6: Compared flame height correlations. … Heskestad … h_Flame = 0.235 Q̇^(2/5) − 1.02D (18) … [33] G. Heskestad, Luminous heights of turbulent diffusion flames, Fire Saf. J. 5 (1983) 103–108."
+    }
+   ]
+  },
+  {
+   "key": "rankine",
+   "unit": "m/s",
+   "expected": 2.67777751264,
+   "measured": 2.67777751264,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "angle_deg": 55.0,
+    "power_kw": 1.5
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Rankine vortex” (the formula written out from its markup)",
+     "url": "https://en.wikipedia.org/wiki/Rankine_vortex",
+     "quote": "The Rankine vortex model assumes a solid-body rotation inside a cylinder of radius a and a potential vortex outside the cylinder. The radius a is referred to as the vortex-core radius. … v_θ(r) = Γ/(2π) · { r/a² for r ≤ a; 1/r for r > a } … where Γ is the circulation strength of the Rankine vortex. Since solid-body rotation is characterized by an azimuthal velocity Ωr, where Ω is the constant angular velocity, the parameter Ω = Γ/(2πa²) can also be used to characterize the vortex. … At all points inside the core of the Rankine vortex, the vorticity is uniform at twice the angular velocity of the core"
+    }
+   ]
+  },
+  {
+   "key": "hartl",
+   "unit": "m",
+   "expected": 0.493742510465,
+   "measured": 0.498432007146,
+   "deviation": 0.0094978588669,
+   "tolerance": 0.015,
+   "derived": false,
+   "setting": {
+    "angle_deg": 55.0,
+    "power_kw": 1.5
+   },
+   "sources": [
+    {
+     "cite": "K. Hartl, H. M. Blackburn and A. J. Smits, “Experimental and Numerical Studies of a Laboratory Fire Whirl”, 19th Australasian Fluid Mechanics Conference, Melbourne, 8–11 December 2014, paper 487, the experimental setup and eqs. (6) and (7) (the formulas written out)",
+     "url": "https://people.eng.unimelb.edu.au/imarusic/proceedings/19/487.pdf",
+     "quote": "Our experiments indicate that the height only depends on the circulation, independent of the heat release rate. … The experimental rig is assembled from a DME burner 40 mm in diameter and two offset 900 mm long, 300 mm diameter semi-cylinders … Maximum heating rate in the experiments was 1.9 kW. … that the ratio of whirl diameter to burner diameter is a constant of order unity … this suggests that the dimensionless flame height H∗ = H/Do, dimensionless swirl circulation Γ∗ = Γ/D0√(gD0) … (if one ignores H∗ values for the smallest heat release rate on the basis that the circulation was too small to affect whirl height). Power-law fits to the data of figure 5 provide Γ∗ = 6.6(S∗/√q∗)^−0.65, H∗ = 8.7(S∗/√q∗)^−0.32. (6) Substituting the first of these relationships into the second, one obtains H∗ = 3.4√Γ∗, (7) suggesting that the dimensionless whirl height is only a weak function of dimensionless heat release rate, at best."
+    }
+   ]
+  },
+  {
+   "key": "rayleigh",
+   "unit": "1/s²",
+   "expected": 71704.9240789,
+   "measured": 71704.9240721,
+   "deviation": 9.45076915963e-11,
+   "tolerance": 1e-08,
+   "derived": false,
+   "setting": {
+    "angle_deg": 55.0,
+    "power_kw": 1.5
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Taylor–Couette flow”, §Rayleigh's criterion (the formula written out from its markup)",
+     "url": "https://en.wikipedia.org/wiki/Taylor%E2%80%93Couette_flow#Rayleigh's_criterion",
+     "quote": "The criterion states that in the absence of viscosity the necessary and sufficient condition for distribution of azimuthal velocity v_θ(r) to be stable is Φ ≡ (1/r³) d/dr (r v_θ)² ≥ 0 everywhere in the interval; and, further, that the distribution is unstable if (r v_θ)² should decrease anywhere in the interval. Since |r v_θ| represents angular momentum per unit mass, of a fluid element about the axis of rotation, an alternative way of stating the criterion is: a stratification of angular momentum about an axis is stable if and if only it increases monotonically outward."
+    },
+    {
+     "cite": "Wikipedia, “Rankine vortex” (the formula written out from its markup)",
+     "url": "https://en.wikipedia.org/wiki/Rankine_vortex",
+     "quote": "The Rankine vortex model assumes a solid-body rotation inside a cylinder of radius a and a potential vortex outside the cylinder. The radius a is referred to as the vortex-core radius. … v_θ(r) = Γ/(2π) · { r/a² for r ≤ a; 1/r for r > a } … where Γ is the circulation strength of the Rankine vortex. Since solid-body rotation is characterized by an azimuthal velocity Ωr, where Ω is the constant angular velocity, the parameter Ω = Γ/(2πa²) can also be used to characterize the vortex. … At all points inside the core of the Rankine vortex, the vorticity is uniform at twice the angular velocity of the core"
+    },
+    {
+     "cite": "A. Tohidi, M. J. Gollner and H. Xiao, “Fire Whirls”, Annu. Rev. Fluid Mech. 50, 187–213 (2018), §5.1.1 and §5.3 (as in the authors' preprint)",
+     "url": "https://doi.org/10.1146/annurev-fluid-122316-045209",
+     "quote": "Relative to non-swirling fires, the most conspicuous feature of fire whirls is the increase in flame height, where a 10- (Emmons and Ying 1967) to 30- (Battaglia et al. 2000b) fold increase in height has been documented. A major cause of this increase is related to the intensified burning rate (Chuah and Kushida 2007), due to increased heat transfer at the fuel surface, and circulation, which modifies entrainment and mixing. … In Emmons and Ying (1967)’s theory, the mixing coefficient decreases with increasing circulation strength. This suppresses molecular entrainment of oxygen from the ambient to the vortex core and results in flame elongation. … The second mechanism results from stable stratification in the radial direction (Lei et al. 2015b). In fact, the density gradient and the centrifugal acceleration are both radially outward (Ellison and Turner 1959). Hence, contrary to the role of buoyancy in increasing mixing through the gravity field, this stable stratification reduces turbulent fluctuations and subsequently mixing at the vortex core interface in the r direction."
+    }
+   ]
+  },
+  {
+   "key": "ratio",
+   "unit": "",
+   "expected": 2.11577821584,
+   "measured": 2.11577821584,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "angle_deg": 55.0,
+    "power_kw": 1.5
+   },
+   "sources": [
+    {
+     "cite": "K. Hartl, H. M. Blackburn and A. J. Smits, “Experimental and Numerical Studies of a Laboratory Fire Whirl”, 19th Australasian Fluid Mechanics Conference, Melbourne, 8–11 December 2014, paper 487, the experimental setup and eqs. (6) and (7) (the formulas written out)",
+     "url": "https://people.eng.unimelb.edu.au/imarusic/proceedings/19/487.pdf",
+     "quote": "Our experiments indicate that the height only depends on the circulation, independent of the heat release rate. … The experimental rig is assembled from a DME burner 40 mm in diameter and two offset 900 mm long, 300 mm diameter semi-cylinders … Maximum heating rate in the experiments was 1.9 kW. … that the ratio of whirl diameter to burner diameter is a constant of order unity … this suggests that the dimensionless flame height H∗ = H/Do, dimensionless swirl circulation Γ∗ = Γ/D0√(gD0) … (if one ignores H∗ values for the smallest heat release rate on the basis that the circulation was too small to affect whirl height). Power-law fits to the data of figure 5 provide Γ∗ = 6.6(S∗/√q∗)^−0.65, H∗ = 8.7(S∗/√q∗)^−0.32. (6) Substituting the first of these relationships into the second, one obtains H∗ = 3.4√Γ∗, (7) suggesting that the dimensionless whirl height is only a weak function of dimensionless heat release rate, at best."
+    },
+    {
+     "cite": "U.S. Nuclear Regulatory Commission, NUREG-1805 Supplement 1, Vol. 1 (2013), Example 19.11-6, the sheet “Chapter 9. Estimating centerline temperature of a buoyant fire plume” (SI units), pp. 19-110 and 19-111 (the exponent written out)",
+     "url": "https://www.nrc.gov/docs/ML1321/ML13211A097.pdf",
+     "quote": "INPUT PARAMETERS Heat Release Rate of the Fire (Q) 250.00 kW … Area of Combustible Fuel (Ac) 0.28 m2 … Mean Flame Height Calculation L = -1.02D + 0.235 (Q^(2/5)) Where, L = mean flame height (m) Q = heat release rate of fire (kW) D = fire diameter (m) L = 1.53 m … The above calculations are based on principles developed in the SFPE Handbook of Fire Protection Engineering, 2nd Edition, 1995."
+    },
+    {
+     "cite": "A. Tohidi, M. J. Gollner and H. Xiao, “Fire Whirls”, Annu. Rev. Fluid Mech. 50, 187–213 (2018), §5.1.1 and §5.3 (as in the authors' preprint)",
+     "url": "https://doi.org/10.1146/annurev-fluid-122316-045209",
+     "quote": "Relative to non-swirling fires, the most conspicuous feature of fire whirls is the increase in flame height, where a 10- (Emmons and Ying 1967) to 30- (Battaglia et al. 2000b) fold increase in height has been documented. A major cause of this increase is related to the intensified burning rate (Chuah and Kushida 2007), due to increased heat transfer at the fuel surface, and circulation, which modifies entrainment and mixing. … In Emmons and Ying (1967)’s theory, the mixing coefficient decreases with increasing circulation strength. This suppresses molecular entrainment of oxygen from the ambient to the vortex core and results in flame elongation. … The second mechanism results from stable stratification in the radial direction (Lei et al. 2015b). In fact, the density gradient and the centrifugal acceleration are both radially outward (Ellison and Turner 1959). Hence, contrary to the role of buoyancy in increasing mixing through the gravity field, this stable stratification reduces turbulent fluctuations and subsequently mixing at the vortex core interface in the r direction."
+    }
+   ]
+  }
+ ],
  "trapezoid": [
   {
    "key": "farthest",
@@ -16211,6 +18486,186 @@
      "cite": "Wikipedia, “Torricelli's law”, introduction",
      "url": "https://en.wikipedia.org/wiki/Torricelli%27s_law",
      "quote": "The law states that the speed v of efflux of a fluid through a sharp-edged hole in the wall of the tank filled to a height h above the hole is the same as the speed that a body would acquire in falling freely from a height h, v = √(2gh)"
+    }
+   ]
+  }
+ ],
+ "wander": [
+  {
+   "key": "line",
+   "unit": "",
+   "expected": 0.24609375,
+   "measured": 0.24609375,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "dimension": 1,
+    "steps": 10
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Random walk”, §Lattice random walk, One-dimensional random walk",
+     "url": "https://en.wikipedia.org/wiki/Random_walk",
+     "quote": "the number of walks which satisfy S_n=k equals the number of ways of choosing (n + k)/2 elements from an n element set, denoted n \\choose (n+k)/2. […] Therefore, the probability that S_n=k is equal to 2^{-n}{n\\choose (n+k)/2}."
+    },
+    {
+     "cite": "E. W. Weisstein, “1-Dimensional Random Walk”, MathWorld, (9)",
+     "url": "https://mathworld.wolfram.com/1-DimensionalRandomWalk.html",
+     "quote": "For a random walk with p=1/2, the probability P_N(d) of traveling a given distance d after N steps is given in the following table. […] The coefficients in this triangle are given by P_N(d)=1/(2^N)(N; (d+N)/2) (9)"
+    }
+   ]
+  },
+  {
+   "key": "grid",
+   "unit": "",
+   "expected": 0.0605621337891,
+   "measured": 0.0605621337891,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "dimension": 2,
+    "steps": 10
+   },
+   "sources": [
+    {
+     "cite": "R. Durrett, Probability: Theory and Examples, 5th ed., Cambridge University Press (2019), §5.4, quoted from the author’s version of 11 January 2019, Example 5.4.2 and the proof of Theorem 5.4.4 (the sums written on one line)",
+     "url": "https://doi.org/10.1017/9781108591034",
+     "quote": "Simple random walk on Z^d. P(Xi = ej) = P(Xi = −ej) = 1/2d for each of the d unit vectors ej. […] Simple random walk is recurrent in two dimensions. Note that in order for S2n = 0 we must for some 0 ≤ m ≤ n have m up steps, m down steps, n − m to the left and n − m to the right so ρ2(2n) = 4^−2n Σ_{m=0}^{n} 2n!/(m! m! (n − m)! (n − m)!) = 4^−2n (2n n) Σ_{m=0}^{n} (n m)(n n−m) = 4^−2n (2n n)² = ρ1(2n)²"
+    }
+   ]
+  },
+  {
+   "key": "space",
+   "unit": "",
+   "expected": 0.340537329551,
+   "measured": 0.34053733182,
+   "deviation": 6.66178617452e-09,
+   "tolerance": 1e-07,
+   "derived": false,
+   "setting": {
+    "dimension": 3
+   },
+   "sources": [
+    {
+     "cite": "E. W. Weisstein, “Pólya’s Random Walk Constants”, MathWorld, (1)–(3), (8) and (9)",
+     "url": "https://mathworld.wolfram.com/PolyasRandomWalkConstants.html",
+     "quote": "For each positive integer d, Pólya's random walk constant p(d) is the probability that a simple symmetric random walk on the integer lattice Z^d returns to its starting point at the origin after at least one step. Each step independently chooses one of the 2d nearest neighbors with equal probability. Pólya (1921) proved that p(1)=p(2)=1, (1) but p(d)<1 (2) for d>2. Watson (1939), McCrea and Whipple (1940), Domb (1954), and Glasser and Zucker (1977) showed that p(3)=1-1/(u(3))=0.3405373295... (3) […] = (sqrt(6))/(32pi^3)Gamma(1/(24))Gamma(5/(24))Gamma(7/(24))Gamma((11)/(24)) (8) = 1.5163860592... (9)"
+    },
+    {
+     "cite": "Wikipedia, “Random walk”, §Lattice random walk, Higher dimensions",
+     "url": "https://en.wikipedia.org/wiki/Random_walk",
+     "quote": "In 1921 George Pólya proved that the person almost surely would in a 2-dimensional random walk, but for 3 dimensions or higher, the probability of returning to the origin decreases as the number of dimensions increases. In 3 dimensions, the probability decreases to roughly 34%."
+    },
+    {
+     "cite": "R. Durrett, Probability: Theory and Examples, 5th ed., Cambridge University Press (2019), §5.4, quoted from the author’s version of 11 January 2019, Theorems 5.4.3 and 5.4.4 (the sums written on one line)",
+     "url": "https://doi.org/10.1017/9781108591034",
+     "quote": "Let V = Σ_{m=0}^∞ 1(Sm=0) = Σ_{n=0}^∞ 1(τn<∞) be the number of visits to 0, counting the visit at time 0. Taking expected value and using Fubini’s theorem to put the expected value inside the sum: EV = Σ_{m=0}^∞ P(Sm = 0) = Σ_{n=0}^∞ P(τn < ∞) = Σ_{n=0}^∞ P(τ1 < ∞)^n = 1/(1 − P(τ1 < ∞)) […] Theorem 5.4.4. Simple random walk is recurrent in d ≤ 2 and transient in d ≥ 3. To steal a joke from Kakutani (U.C.L.A. colloquium talk): “A drunk man will eventually find his way home, but a drunk bird may get lost forever.”"
+    }
+   ]
+  },
+  {
+   "key": "town",
+   "unit": "",
+   "expected": 0.678223130015,
+   "measured": 0.678223130015,
+   "deviation": 6.5478334518e-16,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "dimension": 2,
+    "steps": 1000
+   },
+   "sources": [
+    {
+     "cite": "R. Durrett, Probability: Theory and Examples, 5th ed., Cambridge University Press (2019), §5.4, quoted from the author’s version of 11 January 2019, Example 5.4.2 and the proof of Theorem 5.4.4 (the sums written on one line)",
+     "url": "https://doi.org/10.1017/9781108591034",
+     "quote": "Simple random walk on Z^d. P(Xi = ej) = P(Xi = −ej) = 1/2d for each of the d unit vectors ej. […] Simple random walk is recurrent in two dimensions. Note that in order for S2n = 0 we must for some 0 ≤ m ≤ n have m up steps, m down steps, n − m to the left and n − m to the right so ρ2(2n) = 4^−2n Σ_{m=0}^{n} 2n!/(m! m! (n − m)! (n − m)!) = 4^−2n (2n n) Σ_{m=0}^{n} (n m)(n n−m) = 4^−2n (2n n)² = ρ1(2n)²"
+    },
+    {
+     "cite": "J. Novak, “Pólya’s Random Walk Theorem”, Amer. Math. Monthly 121, 711–716 (2014), quoted from arXiv 1301.3916v2, §2",
+     "url": "https://doi.org/10.4169/amer.math.monthly.121.08.711",
+     "quote": "Since any non-trivial loop is the concatenation of an indecomposable loop followed by a (possibly trivial) loop, the counts ℓn and rn are related by ℓn = Σ_{k=0}^{n} rk ℓn−k for all n ≥ 1. Dividing both sides of this equation by (2d)^n, the total number of length n walks emanating from a given point of Z^d, we obtain the relation qn = Σ_{k=0}^{n} pk qn−k for all n ≥ 1, where as above pn is the probability that the random walk returns to its initial position for the first time after n steps, while qn is the probability that the random walk is located at its original position after n steps."
+    }
+   ]
+  },
+  {
+   "key": "walkers",
+   "unit": "",
+   "expected": 0.331465883932,
+   "measured": 0.37,
+   "deviation": 0.116253641582,
+   "tolerance": 0.13517665209912275,
+   "derived": true,
+   "setting": {
+    "dimension": 3,
+    "steps": 1000,
+    "walkers": 1000,
+    "seed": 1921
+   },
+   "sources": [
+    {
+     "cite": "J. Novak, “Pólya’s Random Walk Theorem”, Amer. Math. Monthly 121, 711–716 (2014), quoted from arXiv 1301.3916v2, §3 (the sums written on one line)",
+     "url": "https://doi.org/10.4169/amer.math.monthly.121.08.711",
+     "quote": "Thus, the number of length n loops on Z2 which take k horizontal and n − k vertical steps is (n k) ℓ(1)_k ℓ(1)_{n−k}, since specifying the times at which the k horizontal steps occur uniquely determines the times at which the n − k vertical steps occur. […] The same reasoning applies for any d […] Counting loops in one dimension is easy, ℓ(1)_n = (2k k), if n = 2k is even, 0, if n is odd."
+    },
+    {
+     "cite": "R. Durrett, Probability: Theory and Examples, 5th ed., Cambridge University Press (2019), §5.4, quoted from the author’s version of 11 January 2019, the proof of Theorem 5.4.4 (the sum written on one line)",
+     "url": "https://doi.org/10.1017/9781108591034",
+     "quote": "Simple random walk is transient in three dimensions. Intuitively, this holds since the probability of being back at 0 after 2n steps is ∼ cn^−3/2 and this is summable. […] Again, since the number of steps in the directions ±ei must be equal for i = 1, 2, 3 ρ3(2n) = 6^−2n Σ_{j,k} (2n)!/(j!k!(n − j − k)!)²"
+    },
+    {
+     "cite": "R. Durrett, Probability: Theory and Examples, 5th ed., Cambridge University Press (2019), §5.4, quoted from the author’s version of 11 January 2019, Example 5.4.2 and the proof of Theorem 5.4.4 (the sums written on one line)",
+     "url": "https://doi.org/10.1017/9781108591034",
+     "quote": "Simple random walk on Z^d. P(Xi = ej) = P(Xi = −ej) = 1/2d for each of the d unit vectors ej. […] Simple random walk is recurrent in two dimensions. Note that in order for S2n = 0 we must for some 0 ≤ m ≤ n have m up steps, m down steps, n − m to the left and n − m to the right so ρ2(2n) = 4^−2n Σ_{m=0}^{n} 2n!/(m! m! (n − m)! (n − m)!) = 4^−2n (2n n) Σ_{m=0}^{n} (n m)(n n−m) = 4^−2n (2n n)² = ρ1(2n)²"
+    },
+    {
+     "cite": "J. Novak, “Pólya’s Random Walk Theorem”, Amer. Math. Monthly 121, 711–716 (2014), quoted from arXiv 1301.3916v2, §2",
+     "url": "https://doi.org/10.4169/amer.math.monthly.121.08.711",
+     "quote": "Since any non-trivial loop is the concatenation of an indecomposable loop followed by a (possibly trivial) loop, the counts ℓn and rn are related by ℓn = Σ_{k=0}^{n} rk ℓn−k for all n ≥ 1. Dividing both sides of this equation by (2d)^n, the total number of length n walks emanating from a given point of Z^d, we obtain the relation qn = Σ_{k=0}^{n} pk qn−k for all n ≥ 1, where as above pn is the probability that the random walk returns to its initial position for the first time after n steps, while qn is the probability that the random walk is located at its original position after n steps."
+    },
+    {
+     "cite": "Wikipedia, “Binomial distribution”, §Properties, Expected value and variance",
+     "url": "https://en.wikipedia.org/wiki/Binomial_distribution",
+     "quote": "If X ~ B(n, p), that is, X is a binomially distributed random variable, n being the total number of experiments and p the probability of each experiment yielding a successful result, then the expected value of X is: \\operatorname{E}[X] = np. […] The variance is: \\operatorname{Var}(X) = npq = np(1 - p)."
+    },
+    {
+     "cite": "Wikipedia, “Standard error”, §Standard error of the sample mean, Exact value",
+     "url": "https://en.wikipedia.org/wiki/Standard_error",
+     "quote": "The mean value calculated from the sample, \\bar{x}, will have an associated standard error on the mean, {\\sigma}_\\bar{x}, given by: {\\sigma}_\\bar{x} = \\frac{\\sigma}{\\sqrt{n}}."
+    }
+   ]
+  },
+  {
+   "key": "distance",
+   "unit": "",
+   "expected": 31.6227766017,
+   "measured": 31.9358419335,
+   "deviation": 0.00989999504901,
+   "tolerance": 0.04741044188783733,
+   "derived": true,
+   "setting": {
+    "dimension": 2,
+    "steps": 1000,
+    "walkers": 1000,
+    "seed": 1921
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Random walk”, §Lattice random walk, One-dimensional random walk",
+     "url": "https://en.wikipedia.org/wiki/Random_walk",
+     "quote": "A similar calculation, using the independence of the random variables and the fact that E(Z_n^2)=1, shows that: E(S_n^2)=\\sum_{i=1}^n E(Z_i^2)+2\\sum_{1 \\le i < j \\le n}E(Z_i Z_j)=n."
+    },
+    {
+     "cite": "Wikipedia, “Random walk”, §Gaussian random walk",
+     "url": "https://en.wikipedia.org/wiki/Random_walk",
+     "quote": "For steps distributed according to any distribution with zero mean and a finite variance (not necessarily just a normal distribution), the root mean square translation distance after n steps is \\sqrt{Var(S_n)} = \\sqrt{E[S_n^2]} = \\sigma \\sqrt{n}."
+    },
+    {
+     "cite": "Wikipedia, “Standard error”, §Standard error of the sample mean, Exact value",
+     "url": "https://en.wikipedia.org/wiki/Standard_error",
+     "quote": "The mean value calculated from the sample, \\bar{x}, will have an associated standard error on the mean, {\\sigma}_\\bar{x}, given by: {\\sigma}_\\bar{x} = \\frac{\\sigma}{\\sqrt{n}}."
     }
    ]
   }

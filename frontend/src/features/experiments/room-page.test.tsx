@@ -1,14 +1,14 @@
 /**
  * The distorted room's page against a mocked engine whose answer is the real
  * engine's (`src/test/experiments.ts`): the two views and every equation
- * explained, the answer held until asked, the child seeming taller than the
+ * explained, the readouts open from the start, the child seeming taller than the
  * adult, a rectangular room showing both as they are, the adult walked to the
  * near corner, the room distorted to the slider's end, and a check case's
  * "Set it up".
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { E, legends, mockExperiments, setSlider, showAnswer, sliderText } from "@/test/experiments";
+import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { RoomPage } from "./room-page";
 import { useTried } from "./tried";
@@ -43,16 +43,14 @@ describe("the distorted room", () => {
     expect(legends()).toHaveLength(11);
   });
 
-  it("holds back who seems taller until asked, then says the child seems 1.60 m and the adult 1.20 m", async () => {
+  it("says from the start that the child seems 1.60 m and the adult 1.20 m, holding nothing back", async () => {
     renderWithProviders(<RoomPage />);
     await screen.findByRole("img", { name: R.view_peep });
     const answer = said(R.status.child_taller, { child: "1.60", adult: "1.20" });
-    expect(screen.queryByText(answer)).not.toBeInTheDocument();
-    expect(screen.queryByText(R.figures.child_seems)).not.toBeInTheDocument();
-    // Where they really stand is no answer: 5.41 m and 2.70 m from the hole.
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
+    // Where they really stand: 5.41 m and 2.70 m from the hole.
     expect(tile(R.figures.adult_distance)).toMatch(/5\.41/);
     expect(tile(R.figures.child_distance)).toMatch(/2\.70/);
-    showAnswer();
     expect(await screen.findByText(answer)).toBeInTheDocument();
     expect(tile(R.figures.adult_seems)).toMatch(/1\.20/);
     expect(tile(R.figures.child_seems)).toMatch(/1\.60/);

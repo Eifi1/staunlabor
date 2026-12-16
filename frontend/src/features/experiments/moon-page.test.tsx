@@ -1,14 +1,14 @@
 /**
  * The moon walk's page against a mocked engine whose answer is the real
  * engine's (`src/test/experiments.ts`): the walker and every equation
- * explained, the answer held until asked, a usual Earth pace walking on Earth
+ * explained, the gait and the limit open from the start, a usual Earth pace walking on Earth
  * and past the limit on the Moon, the change and the jump on each world, the
  * check cases' "Set it up", a shorter leg, and the energy chart giving way
  * where no step can be walked.
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { E, legends, mockExperiments, setSlider, showAnswer, sliderText } from "@/test/experiments";
+import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { MoonPage } from "./moon-page";
 import { useTried } from "./tried";
@@ -44,12 +44,10 @@ describe("the moon walk", () => {
     expect(legends()).toHaveLength(12);
   });
 
-  it("holds back the change and the limit until asked, then says a usual pace walks on Earth", async () => {
+  it("says from the start that a usual pace walks on Earth, with the change and the limit", async () => {
     renderWithProviders(<MoonPage />);
     await screen.findByRole("img", { name: M.view });
-    expect(screen.queryByText(M.figures.change)).not.toBeInTheDocument();
-    expect(screen.queryByText(status(M.status.walk, "0.22", "0.42"))).not.toBeInTheDocument();
-    showAnswer();
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
     expect(await screen.findByText(status(M.status.walk, "0.22", "0.42"))).toBeInTheDocument();
     expect(tile(M.figures.change)).toMatch(/1\.93/);
     expect(tile(M.figures.limit)).toMatch(/2\.97/);
@@ -89,7 +87,6 @@ describe("the moon walk", () => {
   it("changes to running sooner with a shorter leg, and calls a moved gravity the reader's own", async () => {
     renderWithProviders(<MoonPage />);
     await screen.findByRole("img", { name: M.view });
-    showAnswer();
     setSlider(M.change.leg, "0.5");
     await waitFor(() => expect(tile(M.figures.change)).toMatch(/1\.44/));
     setSlider(M.play.gravity, "5");

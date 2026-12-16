@@ -23,6 +23,7 @@ import {
   PageHeader,
   SectionLabel,
   TextLink,
+  usePageSeo,
   useScrollSpy,
   type PageContentsItem,
 } from "@eifi1/ui-kit";
@@ -105,7 +106,16 @@ export function ExhibitFrame({
   children: ReactNode;
 }) {
   const { t } = useTranslation();
-  const { lessons } = exhibitEntry(exhibit);
+  const { lessons, path } = exhibitEntry(exhibit);
+  // The page's own address as canonical, and its title in the reader's
+  // language once it has loaded, also after a step from another page, which
+  // left that page's title in the tab (Marcel, 2026-12-15: found by Google).
+  // The page as sent has the German ones (`link-pages.ts`).
+  usePageSeo({
+    canonicalPath: path,
+    title: `${t(`experiments.exhibits.${exhibit}.title`)} — ${t("app.name")}`,
+    description: t(`experiments.exhibits.${exhibit}.summary`),
+  });
   const mark = useTried((state) => state.mark);
   const tried = () => mark(exhibit);
   const next = nextExhibit(exhibit);

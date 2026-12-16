@@ -617,6 +617,94 @@ The open points, settled with the series' start:
 - **The size limits hold from the first line:** each page is split into its
   play, its text and its drawings, as the 100 are since 2026-12-12.
 
+## The eighth series: fifteen more exhibits, the inverted pendulum among them (decided 2026-12-15)
+
+Fifteen exhibits, built as the 120 are, in one release with the uniform held
+answers (below). Marcel, 2026-12-15: "Zusammen mit 14 neuen Experimenten. Das
+inverse Pendel ist das 15.", then, on the proposal: "Vorschläge passen", and
+for the pendulum "Gleich alle Stufen mit dem aufschaukeln von 2 und 3
+Gliedern." The 120 leave eight topics at twelve and three at thirteen; after
+the fifteen, the eleven stand at 14 or 15, oscillation and energy unchanged:
+
+| Topic | 120 | +15 | 135 |
+| --- | --- | --- | --- |
+| perception | 12 | 3 | 15 |
+| electricity | 12 | 3 | 15 |
+| light | 12 | 3 | 15 |
+| geometry | 12 | 3 | 15 |
+| equilibrium | 13 | 2 | 15 |
+| angular momentum | 13 | 2 | 15 |
+| momentum | 12 | 2 | 14 |
+| chance | 12 | 2 | 14 |
+| heat | 12 | 2 | 14 |
+| sound | 12 | 2 | 14 |
+| flow | 13 | 1 | 14 |
+| energy | 15 | 0 | 15 |
+| oscillation | 20 | 0 | 20 |
+
+Twelve of the fifteen have a model in the museum's Explorer list (as saved on
+2026-12-03); the random walk, the drinking bird and the pendulum are classics.
+Checked as each was built: ten show what an exhibit there shows, the
+superconductor and the sinking platform only in part, so with Kapitza's now in
+part the line "most … inspired by" holds of 84 of 135 clearly, 99 with those in
+part. Two titles were the museum's own words and were renamed («Mensch als
+Zeiger» → the sundial you stand in, «Tinten-Fraktale» → the branching ink),
+three more before they were built (the depth amplifier, rising while sinking,
+the fire tornado).
+The museum's «Invertiertes Doppel-Pendel» is held up by a shaking base, which
+is the Kapitza pendulum's mechanism, not a controller's: the Kapitza page may
+now name it, and the controlled pendulum stands without the line. The rows were
+written from memory; each builder reads the sources first, and the rows are
+rewritten from what they said at integration.
+
+| # | Exhibit (id) | At the exhibit | Checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The inverted pendulum (cartpole) | One, two or three links on a cart, upright: a controller moves the cart so they stay up, and swings them up from hanging. | Lagrange's equations of the n-link pendulum on a cart, √(g/l) for one link; the zero-order hold and the discrete Riccati equation (solved by doubling: plain iteration drifts); the latency planned into the gain, so the verdict is a run, not the eigenvalues; energy swing-up of one link (Åström & Furuta, IFAC 1996), with a centring term for the rail; two and three links on paths found offline and held by a time-varying LQR (Glück, Eder & Kugi, *Automatica* 2013; Käpernick & Graichen 2013): 42 cm of rail for two, 30 cm for three | equilibrium | – (see above) |
+| 2 | Eyes three metres apart (depth) | Mirrors set far apart widen the eyes' distance from 65 mm to almost 3 m: the world looks like a model, depth seen out to 20 km instead of 450 m. | Helmholtz's telestereoscope (*Ann. Phys.* 1857): a base b shows the scene shrunk by 65 mm / b; the vergence angle; a stereo acuity of 30″ (Coutant & Westheimer 1993) | perception, light | Tiefenverstärker |
+| 3 | The sparkling grid (hermann) | Grey spots at a white grid's crossings; with white discs on them, black dots flash. | A difference of Gaussians, today's form of Baumgartner's account, with Spillmann's field sizes (*Perception* 1994); wavy lines undo the spots (Geier et al., *Perception* 2008), and the filter explains neither that nor the flashing dots, and far out makes the crossings brighter: the page says so | perception | Szintillierendes Hermann-Gitter |
+| 4 | Sinking with closed eyes (sinking) | On a sinking platform, eyes closed: the start is felt, the steady sinking not, and the stop as rising. | The otoliths sense the specific force; upright thresholds 0.065 m/s² up, 0.067 down (Nesti et al. 2014; Benson's 0.154 was lying down); the felt speed leaks with 2 s, a tilt's time constant (Correia Grácio et al. 2013), assumed for up-and-down | perception, momentum | Steigend sinken, in part (it also names the feet's and the joints' senses) |
+| 5 | The floating superconductor (superconductor) | A cooled superconductor floats above a magnet, or hangs below it, locked in place. | Kordyuk's frozen-image model (*J. Appl. Phys.* 1998): a mirror image pushes, the frozen one pulls back; the dipole force; YBCO's 93 K against nitrogen's 77 K | electricity, equilibrium | Supraleitung, in part (its text names neither floating nor hanging) |
+| 6 | The terrella (terrella) | Electrons rain on a magnetised globe; light glows in patches within two bands round its poles. | The gyroradius; the dipole field; Störmer's length and forbidden region (Shepherd & Kress, *Space Weather* 2007), held by a Boris step turned over the mean of two steps | electricity, light | Terrella |
+| 7 | The coin sorter (coins) | Magnets swept under coins throw them off; aluminium flies farthest, not silver. | The eddy-current lift and drag on a thin plate, w = 2/(μ₀σd) (Reitz 1970; Kraftmakher, *Eur. J. Phys.* 2008); slow sweeps sort by σ/ρ, fast ones by less; the Swiss coins' alloys (Swissmint) | electricity, momentum | Sortiermaschine |
+| 8 | The sundial you stand in (sundial) | One stands on today's date on a scale; the shadow shows the true local time, 25 min 5 s and the equation of time off the clock in Winterthur. | The analemmatic sundial (Budd & Sangwin; Wikipedia): hour points at M·sin H, M·sin φ·cos H, the date at M·tan δ·cos φ; the Sun and the equation of time after the US Naval Observatory's approximation | geometry, light | Mensch als Zeiger |
+| 9 | The branching ink (ink) | Ink between two plates grows branching fingers. | Diffusion-limited aggregation (Witten & Sander 1981), dimension about 1.71 off the lattice (Halsey 2000; a square lattice drifts to 3/2); the fastest-growing finger λc = πb√(σ/µV) (Saffman & Taylor, through Ristroph et al. 2006); the finger's half width (Saffman 1986) | chance, geometry | Tinten-Fraktale |
+| 10 | The random walk (wander) | A walker who steps at random comes home for sure on a line or a street grid; a bird in space, only one time in three. | Pólya's recurrence theorem (1921), the return chance in space 0.3405 (MathWorld); the exact home chances and the first returns by Novak's renewal (*Am. Math. Monthly* 2014); Durrett's sums | chance | – |
+| 11 | The fire whirl (tornado) | A flame in a ring of slanted slats turns into a whirl twice as tall as the plain flame and more. | Heskestad's flame height (NRC NUREG-1805); the Rankine vortex; the whirl's height 3.4·D·√Γ* measured on a tabletop (Hartl, Blackburn & Smits 2014; Lei et al.'s constants could not be read); Rayleigh's criterion on angular momentum (Tohidi, Gollner & Xiao 2018) | heat, angular momentum | Feuer-Tornado (far taller there; the page stays at tabletop scale) |
+| 12 | The drinking bird (bird) | A toy bird dips its beak into water again and again, by itself; in saturated air it stops. | Güémez et al.'s measured bird (*Am. J. Phys.* 2003); Stull's psychrometric wet bulb; NIST's Antoine for dichloromethane; Carnot's limit; the model dips too often in humid air, as they found the bird fans itself | heat | – |
+| 13 | The echo tube (echo) | A shout into a long tube comes back late and changed; a clap returns with a falling whistle. | The delay 2L/c; Kirchhoff's wall loss (Rienstra & Hirschberg); the open end's reflection and 0.6133·a (Silva et al. 2009); the first cross mode's cut-off 1.841·c/(π·d), 503 Hz in a 40 cm tube | sound | Echorohr |
+| 14 | The vibrating drumhead (drum) | A round membrane rings; under a strobe its rings and spokes stand still. | The circular membrane's modes, f = j_mn·c/(2πa), 1 : 1.593 : 2.136 : 2.295 (Wikipedia; Russell, Penn State); the strobe's aliasing | sound, geometry | Schwingendes Trommelfell |
+| 15 | The tea leaves (teacup) | Stirred tea: the leaves gather in the middle of the bottom, not at the rim; a cup spun up sends them out. | Einstein 1926; the Ekman spiral's inflow at the floor, 45°, and its thickness; a stirred cup stops as ω₀/(1 + t/2τ)² (Davidson & Pothérat 2002), a turning cylinder by Greenspan & Howard (1963) | flow, angular momentum | Teetassen-Experiment |
+
+In reserve: the laser's conic sections, the light spiral, the vortex street
+(Strömungswanne), the oscillating reaction in a drum (Chembongo), Euler's
+disk's ring, the Penrose tiling, the standing water bell, the birthday
+paradox.
+
+The open points, settled with the series' start:
+
+- **One release** for the fifteen and the held answers, one start date,
+  `EIGHTH_SERIES`, the deploy's day (or the day after, if that is a round's
+  Monday).
+- **The pendulum in full:** swing-up of one link by energy control, balance of
+  two and three, and their swing-up on a precomputed trajectory, all in this
+  release. Derived from the literature; nothing is taken from Kurvenschmiede's
+  unpublished code.
+- **"Inspired by" only where it holds,** checked per exhibit against the
+  museum's own description.
+- **The sources are read before an exhibit is built,** as in the seventh.
+- **The size limits hold from the first line.**
+
+**The held answers, made one rule.** Of the 78 pages that hold back an answer
+behind «Antwort zeigen», five have a button that sets the answer (the
+overhang's "farthest", the ramp's "space for an even beat", the resonance's
+sweep, the elephant's tilt, the caustic's curve): there the button stands from
+the start, as Coriolis's aim since 2026-12-14. Seven hold back a readout that
+gives nothing away (the cradle, the metronomes, Kelvin's thunderstorm, the
+hollow face, the moon walk, the distorted room, the pulsing reaction): it
+stands open. The 66 others hold a real answer and no button sets it; they keep
+«Antwort zeigen». The metronomes' "now they agree" waits for them to agree
+(Marcel, 2026-12-15: "Ja").
+
 ## The sidebar and the topics (decided 2026-12-05)
 
 Marcel, 2026-12-05: "eine Sidebar, damit man einen weiteren Eintrag hat, in

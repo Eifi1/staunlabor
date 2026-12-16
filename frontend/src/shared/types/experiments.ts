@@ -1653,6 +1653,16 @@ export interface ForestFireRequest {
   seed: number;
 }
 
+// ── the random walk ──────────────────────────────────────────────────────────
+
+/** The exhibit's walk: its steps, its seed and the crowd sent out. No route:
+ *  the page asks the port (`simulate/wander.ts`). */
+export interface RandomWalkRequest {
+  steps: number;
+  seed: number;
+  walkers: number;
+}
+
 // ── the blind spot ───────────────────────────────────────────────────────────
 
 /** The engine's `BlindSpot` (`blind_spot.py`): the dot's distance from the
@@ -1832,6 +1842,192 @@ export interface ShadowsSceneRequest {
   object_distance_m: number;
 }
 
+// ── the vibrating drumhead ───────────────────────────────────────────────────
+
+/** The engine's `Membrane` (`drum_membrane.py`): its radius, its tension per
+ *  metre of edge and its mass per area; and the page's start, the mode
+ *  `(m, n)` it swings in under the lamp's flashes a second. No route: the
+ *  page asks the port (`simulate/drum.ts`). */
+export interface DrumMembraneRequest {
+  radius_m: number;
+  tension_n_m: number;
+  density_kg_m2: number;
+  m: number;
+  n: number;
+  lamp_hz: number;
+}
+
+// ── the inverted pendulum ────────────────────────────────────────────────────
+
+/** A stored swing-up path for two or three links (`cart_pole_swing.SwingPath`). */
+export interface CartPolePathRequest {
+  links: number;
+  duration_s: number;
+  harmonics: number[];
+  coefficients: number[];
+}
+
+/** One point of the map: the most latency `links` links hold at a sample rate. */
+export interface CartPoleLimitRequest {
+  links: number;
+  rate_hz: number;
+  latency_s: number | null;
+}
+
+/** The page's links, the controller's start, the nudge, the stored paths and
+ *  the map (`cart_pole_paths.py`). No route: the page asks the port
+ *  (`simulate/cartpole.ts`). */
+export interface CartPoleExhibitRequest {
+  chain: { length_m: number; weight_kg: number };
+  rate_hz: number;
+  latency_s: number;
+  nudge_n_s: number;
+  paths: CartPolePathRequest[];
+  limits: CartPoleLimitRequest[];
+}
+
+// ── the tea leaves in the cup ────────────────────────────────────────────────
+
+/** The engine's `Cup` (`tea_leaves.py`): how fast a stir or the cup turns,
+ *  turns a minute, and how deep the water stands. No route: the page asks the
+ *  port (`simulate/teacup.ts`). */
+export interface TeacupRequest {
+  speed_rpm: number;
+  depth_m: number;
+}
+
+// ── the terrella ─────────────────────────────────────────────────────────────
+
+/** The engine's `Terrella` (`terrella.py`): the magnet's field at the globe's
+ *  equator, T; the electrons' energy, eV; the magnet's tilt towards the stream,
+ *  °. No route: the page asks the port (`simulate/terrella.ts`). */
+export interface TerrellaRequest {
+  field_t: number;
+  energy_ev: number;
+  tilt_deg: number;
+}
+
+// ── the sparkling grid ───────────────────────────────────────────────────────
+
+/** The engine's `Grid` (`hermann_grid.py`): a square's side and a line's width
+ *  in degrees of visual angle, how far from where one looks the field is read,
+ *  °, and the discs and the waves. No route: the page asks the port
+ *  (`simulate/hermann.ts`). */
+export interface HermannRequest {
+  square_deg: number;
+  line_deg: number;
+  eccentricity_deg: number;
+  discs: boolean;
+  wavy: boolean;
+}
+
+// ── the depth amplifier ──────────────────────────────────────────────────────
+
+/** The engine's `Device` and scene (`depth_amplifier.py`): the viewpoints'
+ *  distance, m, the stereoacuity, ″, the scene's things and the one the page
+ *  starts looking at. No route: the page asks the port (`simulate/depth.ts`). */
+export interface DepthRequest {
+  base_m: number;
+  acuity_arcsec: number;
+  scene: { kind: "post" | "tree" | "house" | "tower" | "mountain"; distance_m: number; height_m: number }[];
+  chosen: "post" | "tree" | "house" | "tower" | "mountain";
+}
+
+// ── the sundial you stand in ─────────────────────────────────────────────────
+
+/** The engine's `Dial` and `Moment` (`analemmatic_sundial.py`): half the
+ *  ellipse's width and the raised hand's height, m; the dial's latitude and
+ *  longitude, °; the page's first year, day of the year and the Swiss clock's
+ *  hour. No route: the page asks the port (`simulate/sundial.ts`). */
+export interface SundialRequest {
+  half_width_m: number;
+  hand_m: number;
+  latitude_deg: number;
+  longitude_deg: number;
+  year: number;
+  day: number;
+  clock_h: number;
+}
+
+// ── the echo tube ────────────────────────────────────────────────────────────
+
+/** The engine's `Tube` (`echo_tube.py`): its length and inside diameter, m,
+ *  and the air's temperature, °C; the page's start, the frequency its figures
+ *  are for, the call and where it is made. No route: the page asks the port
+ *  (`simulate/echo.ts`). */
+export interface EchoTubeRequest {
+  length_m: number;
+  diameter_m: number;
+  air_c: number;
+  hz: number;
+  call: "clap" | "shout" | "whistle";
+  place: "rim" | "middle";
+}
+
+// ── the branching ink ────────────────────────────────────────────────────────
+
+/** The exhibit's run, its particles, sticking probability and seed, and its
+ *  cell, the plates' gap, mm, and the boundary's speed, mm/s. No route: the
+ *  page asks the port (`simulate/ink.ts`). */
+export interface InkFractalRequest {
+  particles: number;
+  sticking: number;
+  seed: number;
+  gap_mm: number;
+  speed_mm_s: number;
+}
+
+// ── the floating superconductor ──────────────────────────────────────────────
+
+/** The engine's `Setup` (`superconductor.py`): the gap at the cooling, m; the
+ *  disc's mass, kg; floating above the magnet or hanging below it; its
+ *  temperature, K. No route: the page asks the port (`simulate/superconductor.ts`). */
+export interface SuperconductorRequest {
+  cooling_gap_m: number;
+  mass_kg: number;
+  side: "above" | "below";
+  temperature_k: number;
+}
+
+// ── the drinking bird ────────────────────────────────────────────────────────
+
+/** The engine's `Air` (`drinking_bird.py`): the room's temperature, °C, and its
+ *  relative humidity, %. No route: the page asks the port (`simulate/bird.ts`). */
+export interface BirdRequest {
+  air_c: number;
+  humidity_pct: number;
+}
+
+// ── the coin sorter ──────────────────────────────────────────────────────────
+
+/** The engine's `Sorter` (`eddy_sorter.py`): how fast the magnet sweeps under
+ *  the coins, m/s. No route: the page asks the port (`simulate/coins.ts`). */
+export interface CoinSorterRequest {
+  sweep_m_s: number;
+}
+
+// ── sinking with closed eyes ─────────────────────────────────────────────────
+
+/** The engine's `Platform` (`vestibular.py`): how far it sinks, m, how fast it
+ *  starts and brakes, m/s², its top speed, m/s, and whether the visitor's eyes
+ *  are open. No route: the page asks the port (`simulate/sinking.ts`). */
+export interface SinkingPlatformRequest {
+  drop_m: number;
+  accel_m_s2: number;
+  top_m_s: number;
+  eyes_open: boolean;
+}
+
+// ── the fire whirl ───────────────────────────────────────────────────────────
+
+/** The engine's `Whirl` (`fire_whirl.py`): the slats' angle from the radius,
+ *  degrees, and the fire's heat release, kW. No route: the page asks the port
+ *  (`simulate/tornado.ts`). */
+export interface FireWhirlRequest {
+  angle_deg: number;
+  power_kw: number;
+}
+
 // ── the pages' starting point ────────────────────────────────────────────────
 
 export interface ExperimentsDefaults {
@@ -1940,6 +2136,7 @@ export interface ExperimentsDefaults {
   album: StickerAlbumRequest;
   egg: BoiledEggRequest;
   forest: ForestFireRequest;
+  wander: RandomWalkRequest;
   blindspot: BlindSpotRequest;
   ice: LakeIceRequest;
   guess: CrowdGuessRequest;
@@ -1954,6 +2151,20 @@ export interface ExperimentsDefaults {
   launcher: LauncherRequest;
   compass: CompassDiscRequest;
   shadows: ShadowsSceneRequest;
+  drum: DrumMembraneRequest;
+  cartpole: CartPoleExhibitRequest;
+  teacup: TeacupRequest;
+  terrella: TerrellaRequest;
+  sundial: SundialRequest;
+  hermann: HermannRequest;
+  depth: DepthRequest;
+  echo: EchoTubeRequest;
+  ink: InkFractalRequest;
+  superconductor: SuperconductorRequest;
+  coins: CoinSorterRequest;
+  bird: BirdRequest;
+  sinking: SinkingPlatformRequest;
+  tornado: FireWhirlRequest;
   meter_range_a: number;
   settle_s: number;
 }

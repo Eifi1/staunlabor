@@ -1,14 +1,14 @@
 /**
  * The hollow face's page against a mocked engine whose answer is the real
  * engine's (`src/test/experiments.ts`): the two views and every equation
- * explained, the answer held until the visitor walks or asks, the face turned
+ * explained, what the face does said from the start, the face turned
  * twice as far as the visitor and the raised face not at all, what
  * perspective adds as the eye steps back, the lamp, and the check cases'
  * "Set it up".
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { E, legends, mockExperiments, setSlider, showAnswer, sliderText } from "@/test/experiments";
+import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { MaskPage } from "./mask-page";
 import { useTried } from "./tried";
@@ -53,11 +53,10 @@ describe("the hollow face", () => {
     expect(legends()).toHaveLength(11);
   });
 
-  it("holds back what the face does until the visitor walks, then says it turns twice as far", async () => {
+  it("says from the start what the face does, and that it turns twice as far", async () => {
     renderWithProviders(<MaskPage />);
     await screen.findByRole("img", { name: M.view_plan });
-    expect(screen.queryByText(M.figures.turn)).not.toBeInTheDocument();
-    showAnswer();
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
     expect(await screen.findByText(M.status.front)).toBeInTheDocument();
     setSlider(M.play.view, "20");
     expect(await screen.findByText(status("hollow", { turn: "40", view: "20", past: "20" }))).toBeInTheDocument();
@@ -68,7 +67,7 @@ describe("the hollow face", () => {
     expect(tile(M.figures.widest)).toMatch(/43\.4/);
   });
 
-  it("walking itself lets the answer out, and a raised face does not turn at all", async () => {
+  it("turns the hollow face the other way as the visitor walks, and a raised face not at all", async () => {
     renderWithProviders(<MaskPage />);
     await screen.findByRole("img", { name: M.view_plan });
     setSlider(M.play.view, "-15");

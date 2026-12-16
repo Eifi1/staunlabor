@@ -3,14 +3,13 @@
  * engine's (`src/test/experiments.ts`): the track, the chart, the table and
  * the trick's triangles; six bells evenly spaced ringing faster and faster,
  * and spaced for an even beat, every 0.67 s, their gaps the odd numbers; seven
- * bells; a bell slid along the track by a finger; the answer held back until
- * the ball has rung an even beat; the check cases' "Set it up"; the sound off
+ * bells; a bell slid along the track by a finger; the answer open from the
+ * start, beside the button that spaces the bells; the check cases' "Set it up"; the sound off
  * until asked; and the preview.
  */
-import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { E, legends, mockExperiments, showAnswer, sliderText } from "@/test/experiments";
+import { E, legends, mockExperiments, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { RampPage, RampPreview } from "./ramp-page";
 import { useTried } from "./tried";
@@ -29,12 +28,6 @@ const rows = () =>
     .getAllByRole("row")
     .slice(1)
     .map((row) => [...row.querySelectorAll("td")].map((cell) => cell.textContent));
-
-const frames = async (ms: number) => {
-  await act(async () => {
-    vi.advanceTimersByTime(ms);
-  });
-};
 
 beforeEach(() => {
   useTried.getState().forget();
@@ -106,30 +99,14 @@ describe("Galileo's bells", () => {
     expect(rows()[1][1]).toBe("66.7");
   });
 
-  it("holds back the answer until the ball has rung an even beat to the foot", async () => {
-    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
+  it("shows the answer from the start, beside the button that spaces the bells: a beat of 0.674 s, the last gap eleven times the first", async () => {
     renderWithProviders(<RampPage />);
     await screen.findByRole("group", { name: track(6) });
-    fireEvent.click(screen.getByRole("button", { name: R.play.release }));
-    await frames(4500);
-    expect(screen.queryByText(R.play.verdict)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: R.play.even }));
-    fireEvent.click(screen.getByRole("button", { name: R.play.push }));
-    await frames(3000);
-    expect(screen.queryByText(R.play.verdict)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: R.play.release }));
-    await frames(4500);
     expect(screen.getByText(R.play.verdict)).toBeInTheDocument();
     expect(screen.getByText("0.674")).toBeInTheDocument();
     expect(screen.getByText("11.0", { selector: ":not(td)" })).toBeInTheDocument();
-  });
-
-  it("shows the answer when asked: a beat of 0.674 s, the last gap eleven times the first", async () => {
-    renderWithProviders(<RampPage />);
-    await screen.findByRole("group", { name: track(6) });
-    showAnswer();
-    expect(await screen.findByText(R.play.verdict)).toBeInTheDocument();
-    expect(screen.getByText("0.674")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: R.play.even })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
   });
 
   it("sets up the groove's case and the push's", async () => {

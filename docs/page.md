@@ -42,6 +42,28 @@ The parts' bars follow this order: under the header Try it, Examples to work out
 trick, Mathematical background, How it is computed; on a phone Probieren, Beispiele,
 Trick, Hintergrund, Rechnung (en: Try it, Examples, Trick, Background, Method).
 
+**Held answers, one rule since 2026-12-15** (Marcel: "Wenn es einfach umsetzbar ist
+sollte es einheitlich sein", then "Ja"). An answer stands behind «Antwort zeigen»
+(`held.tsx`) only if it gives away the answer to the page's question and no button of
+the page sets it; the page's own moment of "tried" lets it out too. Where a button sets
+the answer, the button stands from the start and nothing is held (Coriolis's aim since
+2026-12-14; the overhang's furthest stack, the ramp's even spacing, the resonance's
+sweep, the elephant's tilt, the caustic's curve since 2026-12-15). A readout that gives
+nothing away stands open (the cradle, the metronomes, Kelvin's thunderstorm, the hollow
+face, the moon walk, the distorted room, the pulsing reaction). The 66 others hold a
+real answer that no button sets, and keep «Antwort zeigen»: on some (the hot-air organ's
+howl, the beam's two voltages, the inductor's three axles) it is the only way to the
+answer for a reader who cannot hit the try. The metronomes' "now they agree" stands
+while they are in step, no longer when asked: it let the words out before they were.
+
+**The page as it is sent, since 2026-12-15.** Every address the router has is a file of
+its own (`frontend/link-pages.ts`, written by the build): the shell with the page's
+German title, description and canonical address in its head and, for the exhibits and
+the lists, its words in its body (an exhibit's sections in the order above, without the
+play's numbers), which the app replaces as it starts. Any other address is `404.html`
+with a 404 (`deploy/Caddyfile`). Search engines' crawlers read the site in Swiss German
+(`main.tsx`): the addresses are German pages, and a crawler's browser says "en-US".
+
 ## Before 2026-12-14, and what still holds
 
 Every exhibit gets one page in one shape:
@@ -219,6 +241,12 @@ means in words, and a legend of every symbol in it with its meaning and unit.
   too early, so picture and row leave together, as docked pictures already did. Measured
   at 390 and 640 px on the carousel, the egg and the hose: the gap between the picture's
   foot and the row stays 16 px to the end.
+- **A card's own view leaves with its row too** (2026-12-15). Where a card keeps its view
+  (`SIDE.own`, /contact), the view sticks in its card, not in the part, and the correction
+  took the part's foot for every view: the picture left its card 16 px before its row (the
+  gap grew from 16 to 32 px). Each view is now held to the foot of the box it sticks in
+  (`footOf` in `phone-stage.ts`); measured at 390 px, the gap stays 16 px on /contact, as
+  on /coriolis and /egg.
 - **A band and a line under the row** (Marcel: "Ein paar Pixel Abstand würden besser
   aussehen", "als Abgrenzung nach unten wäre eine Borderlinie hilfreich"): 8 px of the
   page's colour under the buttons, a hairline (`--border`) at its foot, the shadow under

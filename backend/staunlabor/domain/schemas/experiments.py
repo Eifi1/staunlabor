@@ -2126,6 +2126,19 @@ class ForestFireIn(_In):
     seed: int = Field(ge=0, le=2**32 - 1, default=1957)
 
 
+# ── the random walk ──────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/wander.ts``).
+
+
+class RandomWalkIn(_In):
+    """The exhibit's walk: its steps, its seed and the crowd sent out, bounded
+    as the engine's ``walk`` and ``crowd`` (``random_walk.py``)."""
+
+    steps: int = Field(ge=1, le=4000, default=1000)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1921)
+    walkers: int = Field(ge=1, le=10_000, default=1000)
+
+
 # ── the bicycle that steers itself ───────────────────────────────────────────
 # No route: the page asks the port (``simulate/bicycle.ts``).
 
@@ -2402,6 +2415,253 @@ class ShadowsSceneIn(_In):
     object_distance_m: float = Field(ge=0.1, le=2.8, default=0.35)
 
 
+# ── the vibrating drumhead ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/drum.ts``).
+
+
+class DrumMembraneIn(_In):
+    """The membrane, bounded as the engine's ``Membrane`` (``drum_membrane.py``):
+    its radius, its tension per metre of edge and its mass per area; and how the
+    page starts, the mode ``(m, n)`` it swings in (on the ladder: ``m`` to 7,
+    ``n`` to 4) under the lamp's flashes a second."""
+
+    radius_m: float = Field(ge=0.05, le=1, default=0.15)
+    tension_n_m: float = Field(ge=10, le=10_000, default=400.0)
+    density_kg_m2: float = Field(ge=0.01, le=5, default=0.25)
+    m: int = Field(ge=0, le=7, default=2)
+    n: int = Field(ge=1, le=4, default=1)
+    lamp_hz: float = Field(ge=0.5, le=5000, default=217.0)
+
+
+# ── the inverted pendulum ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/cartpole.ts``).
+
+
+class CartPoleChainIn(_In):
+    """The page's links, bounded as the engine's ``Chain`` (``cart_pole.py``):
+    their length and the weight at each end."""
+
+    length_m: float = Field(ge=0.05, le=1, default=0.2)
+    weight_kg: float = Field(ge=0.01, le=1, default=0.1)
+
+
+class CartPolePathIn(_In):
+    """A swing-up path (``cart_pole_swing.SwingPath``) for ``links`` links:
+    ``a(t) = Σ pᵢ·sin(hᵢ·π·t/T)``."""
+
+    links: int = Field(ge=2, le=3)
+    duration_s: float = Field(ge=0.5, le=10)
+    harmonics: list[int] = Field(min_length=1, max_length=20)
+    coefficients: list[float] = Field(min_length=1, max_length=20)
+
+
+class CartPoleLimitIn(_In):
+    """One point of the map: the most latency ``links`` links hold at a sample
+    rate, ``None`` where not even none."""
+
+    links: int = Field(ge=1, le=3)
+    rate_hz: float = Field(gt=0, le=1000)
+    latency_s: float | None = Field(ge=0, le=1)
+
+
+class CartPoleExhibitIn(_In):
+    """The page's links, the controller's start (``cart_pole_control.py``), the
+    nudge, the stored swing-up paths and the map of the controller's limits
+    (``cart_pole_paths.py``)."""
+
+    chain: CartPoleChainIn
+    rate_hz: float = Field(ge=2, le=200, default=100.0)
+    latency_s: float = Field(ge=0, le=0.2, default=0.01)
+    nudge_n_s: float = Field(gt=0, le=0.1, default=0.005)
+    paths: list[CartPolePathIn] = Field(max_length=2)
+    limits: list[CartPoleLimitIn] = Field(max_length=100)
+
+
+# ── the tea leaves in the cup ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/teacup.ts``).
+
+
+class TeacupIn(_In):
+    """The cup, bounded as the engine's ``Cup`` (``tea_leaves.py``): how fast a
+    stir or the cup turns, turns a minute, and how deep the water stands."""
+
+    speed_rpm: float = Field(ge=10, le=90, default=30.0)
+    depth_m: float = Field(ge=0.02, le=0.2, default=0.1)
+
+
+# ── the terrella ─────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/terrella.ts``).
+
+
+class TerrellaIn(_In):
+    """The magnet and the electrons, bounded as the engine's ``Terrella``
+    (``terrella.py``): the field at the globe's equator, the electrons' energy
+    and the magnet's tilt towards the stream."""
+
+    field_t: float = Field(ge=0.005, le=0.06, default=0.034)
+    energy_ev: float = Field(ge=250, le=5000, default=1000.0)
+    tilt_deg: float = Field(ge=-60, le=60, default=0.0)
+
+
+# ── the sparkling grid ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/hermann.ts``).
+
+
+class HermannGridIn(_In):
+    """The grid, bounded as the engine's ``Grid`` (``hermann_grid.py``, which
+    also keeps a line no wider than a square): a square's side and a line's
+    width in degrees of visual angle, how far from where one looks the field
+    is read, and the discs and the waves."""
+
+    square_deg: float = Field(ge=0.5, le=4, default=1.5)
+    line_deg: float = Field(ge=0.05, le=1, default=0.3)
+    eccentricity_deg: float = Field(ge=0, le=20, default=2.0)
+    discs: bool = False
+    wavy: bool = False
+
+
+# ── the depth amplifier ──────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/depth.ts``).
+
+
+class DepthThingIn(_In):
+    """A thing of the scene, bounded as the engine's ``Thing``
+    (``depth_amplifier.py``): what it is, how far away, how tall."""
+
+    kind: Literal["post", "tree", "house", "tower", "mountain"]
+    distance_m: float = Field(ge=2, le=50_000)
+    height_m: float = Field(gt=0, le=2_000)
+
+
+class DepthIn(_In):
+    """The mirrors and the scene, bounded as the engine's ``Device``: the
+    viewpoints' distance, the stereoacuity in arcseconds, the scene's things and
+    the one the page starts looking at."""
+
+    base_m: float = Field(ge=0.065, le=3, default=3.0)
+    acuity_arcsec: float = Field(ge=5, le=300, default=30.0)
+    scene: list[DepthThingIn] = Field(min_length=1, max_length=5)
+    chosen: Literal["post", "tree", "house", "tower", "mountain"] = "house"
+
+
+# ── the sundial you stand in ─────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/sundial.ts``).
+
+
+class SundialIn(_In):
+    """The dial and where the page starts, bounded as the engine's ``Dial`` and
+    ``Moment`` (``analemmatic_sundial.py``): half the ellipse's width, the
+    raised hand's height, the dial's latitude and longitude; the year, the day
+    of the year and the Swiss clock's time."""
+
+    half_width_m: float = Field(ge=0.5, le=10, default=2.0)
+    hand_m: float = Field(ge=0.3, le=5, default=2.1)
+    latitude_deg: float = Field(ge=25, le=80)
+    longitude_deg: float = Field(ge=-180, le=180)
+    year: int = Field(ge=1996, le=2100, default=2026)
+    day: int = Field(ge=1, le=366, default=172)
+    clock_h: float = Field(ge=0, le=24, default=12.0)
+
+
+# ── the echo tube ────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/echo.ts``).
+
+
+class EchoTubeIn(_In):
+    """The tube, bounded as the engine's ``Tube`` (``echo_tube.py``): its length
+    and diameter, the air's temperature; and how the page starts, the frequency
+    its figures are for, the call and where it is made."""
+
+    length_m: float = Field(ge=10, le=100, default=50.0)
+    diameter_m: float = Field(ge=0.05, le=0.6, default=0.4)
+    air_c: float = Field(ge=-10, le=40, default=20.0)
+    hz: float = Field(ge=20, le=4000, default=250.0)
+    call: Literal["clap", "shout", "whistle"] = "clap"
+    place: Literal["rim", "middle"] = "rim"
+
+
+# ── the branching ink ────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/ink.ts``).
+
+
+class InkFractalIn(_In):
+    """The exhibit's run and its cell, bounded as the engine's ``grow`` and
+    ``fastest_wavelength_m`` (``ink_fractal.py``): the particles, the sticking
+    probability and the seed; the plates' gap and the boundary's speed."""
+
+    particles: int = Field(ge=1, le=5000, default=2000)
+    sticking: float = Field(ge=0.05, le=1, default=1.0)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1981)
+    gap_mm: float = Field(ge=0.05, le=2, default=0.508)
+    speed_mm_s: float = Field(ge=0.1, le=100, default=2.5)
+
+
+# ── the floating superconductor ──────────────────────────────────────────────
+# No route: the page asks the port (``simulate/superconductor.ts``).
+
+
+class SuperconductorIn(_In):
+    """The page's exhibit, bounded as the engine's ``Setup``
+    (``superconductor.py``): the gap at the cooling, m; the disc's mass, kg;
+    floating above the magnet or hanging below it; its temperature, K."""
+
+    cooling_gap_m: float = Field(ge=0.002, le=0.02, default=0.01)
+    mass_kg: float = Field(ge=0.005, le=0.1, default=0.02)
+    side: Literal["above", "below"] = "above"
+    temperature_k: float = Field(ge=77, le=100, default=77.0)
+
+
+# ── the drinking bird ────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/bird.ts``).
+
+
+class BirdIn(_In):
+    """The room, bounded as the engine's ``Air`` (``drinking_bird.py``): the
+    air's temperature, °C, and its relative humidity, %."""
+
+    air_c: float = Field(ge=10, le=35, default=22.5)
+    humidity_pct: float = Field(ge=0, le=100, default=50.0)
+
+
+# ── the coin sorter ──────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/coins.ts``).
+
+
+class CoinSorterIn(_In):
+    """The page's exhibit, bounded as the engine's ``Sorter``
+    (``eddy_sorter.py``): how fast the magnet sweeps under the coins, m/s."""
+
+    sweep_m_s: float = Field(ge=5, le=40, default=10.0)
+
+
+# ── sinking with closed eyes ─────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/sinking.ts``).
+
+
+class SinkingPlatformIn(_In):
+    """The platform, bounded as the engine's ``Platform`` (``vestibular.py``):
+    how far it sinks, how fast it starts and brakes, its top speed, and whether
+    the visitor's eyes are open."""
+
+    drop_m: float = Field(ge=0.1, le=3.0, default=0.6)
+    accel_m_s2: float = Field(ge=0.01, le=2.0, default=0.3)
+    top_m_s: float = Field(ge=0.02, le=1.0, default=0.1)
+    eyes_open: bool = False
+
+
+# ── the fire whirl ───────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/tornado.ts``).
+
+
+class FireWhirlIn(_In):
+    """The slats and the fire, bounded as the engine's ``Whirl``
+    (``fire_whirl.py``): the slats' angle from the radius, degrees, and the
+    fire's heat release, kW, up to the measurements' 1.9 kW."""
+
+    angle_deg: float = Field(ge=0, le=70, default=55.0)
+    power_kw: float = Field(ge=0.4, le=1.9, default=1.5)
+
+
 # ── the pages' starting point ────────────────────────────────────────────────
 
 
@@ -2511,6 +2771,7 @@ class ExperimentsDefaultsOut(_Out):
     album: StickerAlbumIn
     egg: BoiledEggIn
     forest: ForestFireIn
+    wander: RandomWalkIn
     blindspot: BlindSpotIn
     guess: CrowdGuessIn
     ice: LakeIceIn
@@ -2525,6 +2786,20 @@ class ExperimentsDefaultsOut(_Out):
     launcher: LauncherIn
     compass: CompassDiscIn
     shadows: ShadowsSceneIn
+    drum: DrumMembraneIn
+    cartpole: CartPoleExhibitIn
+    teacup: TeacupIn
+    terrella: TerrellaIn
+    sundial: SundialIn
+    hermann: HermannGridIn
+    depth: DepthIn
+    echo: EchoTubeIn
+    ink: InkFractalIn
+    superconductor: SuperconductorIn
+    bird: BirdIn
+    coins: CoinSorterIn
+    sinking: SinkingPlatformIn
+    tornado: FireWhirlIn
     #: The exhibit's meter: digital, ± this many amperes.
     meter_range_a: float
     #: How long a page waits after the last slider step before asking.

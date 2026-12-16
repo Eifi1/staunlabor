@@ -68,6 +68,7 @@ import * as decay from "./decay";
 import * as dice from "./dice";
 import * as snake from "./snake";
 import * as forest from "./forest";
+import * as wander from "./wander";
 import * as mirage from "./mirage";
 import * as caustic from "./caustic";
 import * as kaleidoscope from "./kaleidoscope";
@@ -117,12 +118,18 @@ import * as pi from "./pi";
 import * as mill from "./mill";
 import * as leonardo from "./leonardo";
 import * as pluck from "./pluck";
+import * as drum from "./drum";
+import * as terrella from "./terrella";
 import * as trapezoid from "./trapezoid";
 import * as room from "./room";
 import * as pipes from "./pipes";
 import * as thermal from "./thermal";
 import * as bicycle from "./bicycle";
+import * as cartpole from "./cartpole";
+import * as cartpoleRun from "./cartpole-run";
+import * as cartpoleSwing from "./cartpole-swing";
 import * as moon from "./moon";
+import * as sinking from "./sinking";
 import * as doors from "./doors";
 import * as album from "./album";
 import * as guess from "./guess";
@@ -140,6 +147,16 @@ import * as compass from "./compass";
 import * as tiles from "./tiles";
 import * as chill from "./chill";
 import * as shadows from "./shadows";
+import * as teacup from "./teacup";
+import * as sundial from "./sundial";
+import * as hermann from "./hermann";
+import * as echo from "./echo";
+import * as ink from "./ink";
+import * as superconductor from "./superconductor";
+import * as bird from "./bird";
+import * as coins from "./coins";
+import * as depth from "./depth";
+import * as tornado from "./tornado";
 
 interface Thinned {
   length: number;
@@ -3679,6 +3696,63 @@ describe("the forest fire's port (forest)", () => {
   });
 });
 
+describe("the random walk's port (wander)", () => {
+  const c = cases.wander;
+  const points = (path: number[][]) => path.map((p) => p.join(",")).join(";");
+
+  it("keeps the engine's dimensions and bounds", () => {
+    // The exhibit's walk and crowd come with the defaults the page fetches; the
+    // most walkers of a crowd bound only the engine's refusals.
+    expectEngineConstants([wander], c.constants, ["EXHIBIT_STEPS", "EXHIBIT_SEED", "EXHIBIT_WALKERS", "MOST_WALKERS"]);
+  });
+
+  it("draws the generator's numbers as the engine does, bit for bit", () => {
+    for (const d of c.draws) expect(wander.uniforms(d.seed, d.draws.length)).toEqual(d.draws);
+  });
+
+  it("walks every walker step for step as the engine does", () => {
+    for (const w of c.walks) {
+      const { path, dimension, steps, seed, ...figures } = wander.walk(w.dimension, w.steps, w.seed);
+      expect([dimension, steps, seed]).toEqual([w.dimension, w.steps, w.seed]);
+      expect(points(path)).toBe(w.path);
+      expect(figures).toEqual(w.walk);
+    }
+  });
+
+  it("sends every crowd out and counts it home as the engine does", () => {
+    for (const k of c.crowds) {
+      const port = wander.crowd(k.dimension, k.steps, k.walkers, k.seed);
+      expect(port.first_returns.join(",")).toBe(k.first_returns);
+      expect(port.squares.join(",")).toBe(k.squares);
+      expect([port.home, port.rms]).toEqual([k.home, k.rms]);
+      const at = [1, 2, Math.floor(k.steps / 2), k.steps];
+      expect(at.map((n) => wander.homeBy(port.first_returns, n))).toEqual(k.home_by);
+    }
+  });
+
+  it("works out the exact chances at every step as the engine does, bit for bit", () => {
+    for (const e of c.exact) {
+      const tables = {
+        home: wander.homeChances(e.dimension, wander.MOST_STEPS),
+        first: wander.firstReturns(e.dimension, wander.MOST_STEPS),
+        by: wander.returnedBy(e.dimension, wander.MOST_STEPS),
+        visits: wander.expectedVisits(e.dimension, wander.MOST_STEPS),
+      };
+      for (const [key, table] of Object.entries(tables)) {
+        expect(
+          c.steps.map((n) => table[n]),
+          `${key} in ${e.dimension}`,
+        ).toEqual(e[key as keyof typeof tables]);
+      }
+    }
+  });
+
+  it("finds the chance ever to return as the engine does", () => {
+    expect(wander.DIMENSIONS.map((d) => wander.returnLimit(d))).toEqual(c.limits);
+    expect(wander.spaceVisits()).toBe(c.space_visits);
+  });
+});
+
 describe("the floating image's port (mirage)", () => {
   const c = cases.mirage;
   /** Every number below a picometre as nought: on the axis an image's x is
@@ -4673,6 +4747,84 @@ describe("the plucked string's port (pluck)", () => {
   });
 });
 
+describe("the vibrating drumhead's port (drum)", () => {
+  const c = cases.drum;
+  const places = c.places as [number, number][];
+  const membranes = c.membranes.map((k) => k.membrane as drum.Membrane);
+
+  it("keeps the engine's constants: the ladder's top, the series' bounds, the still and the strike's reach", () => {
+    expectEngineConstants([drum], c.constants, [
+      "RADIUS_M",
+      "TENSION_N_M",
+      "DENSITY_KG_M2",
+      "START_M",
+      "START_N",
+      "LAMP_HZ",
+    ]);
+  });
+
+  it("sums Bessel's series, finds its zeros and the ladder, and draws every mode's shape as the engine does", () => {
+    const bessel = c.bessel.map((_, m) => c.xs.map((x) => drum.besselJ(m, x)));
+    expect(differences(c.bessel, bessel)).toEqual([]);
+    expect(drum.ladder().map((mode) => [...mode])).toEqual(c.ladder);
+    const zeros = c.zeros.map(([m, n]) => [m, n, drum.besselZero(m, n)]);
+    expect(differences(c.zeros, zeros)).toEqual([]);
+    for (const k of c.modes) {
+      const [m, n] = k.mode;
+      expect(
+        differences(k, {
+          mode: k.mode,
+          ratio: drum.ratio(m, n),
+          circles: drum.nodalCircles(m, n),
+          diameters: drum.nodalDiameters(m),
+          norm_sq: drum.normSq(m, n),
+          shapes: places.map(([rho, angle]) => drum.shape(m, n, rho, angle)),
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("answers every membrane's figures under every lamp, and every strike's swings and shares, as the engine does", () => {
+    c.membranes.forEach((k, i) => {
+      const looks = k.looks.map((look) => ({
+        ...look,
+        figures: drum.figures(membranes[i], look.m, look.n, look.lamp_hz),
+      }));
+      expect(differences(k.looks, looks)).toEqual([]);
+    });
+    for (const k of c.strikes) {
+      expect(differences(k, { rho0: k.rho0, struck: drum.struck(k.rho0), shares: drum.shares(k.rho0) })).toEqual([]);
+    }
+    const seen = c.seen.map(([f, lamp]) => [f, lamp, drum.seenHz(f, lamp), drum.lastFlashS(f / 100, lamp)]);
+    expect(differences(c.seen, seen)).toEqual([]);
+  });
+
+  it("weighs the modes' shapes, driven and struck, seconds and an hour on, as the engine does", () => {
+    const modes: drum.Mode[] = [
+      [2, 1],
+      [0, 2],
+      [7, 1],
+    ];
+    const both = membranes.slice(0, 2);
+    const driven = both.flatMap((mb) => modes.map(([m, n]) => c.times.map((t) => drum.drivenWeight(mb, m, n, t))));
+    expect(differences(c.driven, driven)).toEqual([]);
+    const struck = both.flatMap((mb) => [0.3, 0.0].map((r) => c.times.map((t) => drum.struckWeights(mb, r, t))));
+    expect(differences(c.struck, struck)).toEqual([]);
+  });
+
+  it("refuses an order, a count, an argument, a place, a strike, a lamp and a time the engine refuses", () => {
+    expect(() => drum.besselJ(11, 1)).toThrow(/whole number from 0/);
+    expect(() => drum.besselJ(1.5, 1)).toThrow(/whole number from 0/);
+    expect(() => drum.besselZero(0, 0)).toThrow(/counted from 1/);
+    expect(() => drum.besselJ(0, 21)).toThrow(/from 0 to 20/);
+    expect(() => drum.shape(0, 1, 1.2, 0)).toThrow(/within the rim/);
+    expect(() => drum.shares(0.97)).toThrow(/middle to 0.95/);
+    expect(() => drum.seenHz(100, 0.1)).toThrow(/0.5 to 5000/);
+    expect(() => drum.seenHz(-1, 100)).toThrow(/naught or more/);
+    expect(() => drum.lastFlashS(-0.1, 100)).toThrow(/from naught on/);
+  });
+});
+
 describe("the window to the sky's port (window)", () => {
   it("sees the sky, the mirror, the light let in and the rim's colours as the engine does", () => {
     const c = cases.window;
@@ -5056,6 +5208,46 @@ describe("the moon walk's port (moon)", () => {
   });
 });
 
+describe("sinking with closed eyes' port (sinking)", () => {
+  const c = cases.sinking;
+
+  it("keeps the engine's constants: the threshold, the time constant, the line, the bounds", () => {
+    expectEngineConstants([sinking, shared], c.constants);
+  });
+
+  it("answers every platform's phases, figures, states and felt directions as the engine does", () => {
+    expect(
+      differences(
+        { platforms: c.platforms, directions: c.directions },
+        {
+          platforms: c.platforms.map((k) => {
+            const p = sinking.makePlatform(k.platform as sinking.Platform);
+            const stop = sinking.figures(p).stop_s;
+            const states = c.shares.map((share) => sinking.state(p, share * stop));
+            return {
+              platform: p,
+              phases: sinking.phases(p).slice(0, 3),
+              figures: sinking.figures(p),
+              states,
+              felt: states.map((s) => sinking.feltDirection(p, s)),
+            };
+          }),
+          directions: c.directions.map(([v]) => [v, sinking.direction(v as number), sinking.direction(v as number, 0)]),
+        },
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const p = c.platforms[0].platform as sinking.Platform;
+    expect(() => sinking.makePlatform({ ...p, drop_m: 0.05 })).toThrow(/sinks/);
+    expect(() => sinking.makePlatform({ ...p, drop_m: Number.NaN })).toThrow(/sinks/);
+    expect(() => sinking.makePlatform({ ...p, accel_m_s2: 0 })).toThrow(/brakes/);
+    expect(() => sinking.makePlatform({ ...p, top_m_s: 1.5 })).toThrow(/top speed/);
+    expect(() => sinking.state(p, -1)).toThrow(/naught/);
+  });
+});
+
 describe("the heat picture's port (thermal)", () => {
   const c = cases.thermal;
   /** The engine's cups: the page has them from the defaults it fetches. */
@@ -5151,6 +5343,118 @@ describe("the heat picture's port (thermal)", () => {
     expect(() => thermal.exitanceWM2(300, 1.2)).toThrow(/emissivity/);
     expect(() => thermal.apparentK(1e9, s.band)).toThrow(/1000 K/);
     expect(() => thermal.seenRadiance(s, -0.1, 60)).toThrow(/emissivity/);
+  });
+});
+
+describe("the inverted pendulum's port (cartpole)", () => {
+  const c = cases.cartpole;
+  const chainOf = (links: number): cartpole.Chain => ({ links, length_m: 0.2, weight_kg: 0.1 });
+  const pathOf = (links: number) => c.paths.find((p) => p.links === links)?.path as cartpoleSwing.SwingPath | undefined;
+  /** A run as the engine writes it: each link's angles a curve, the modes where they change. */
+  const asWritten = (run: cartpoleRun.CartPoleRun) => ({
+    t: run.t,
+    x_m: run.x_m,
+    accel: run.accel,
+    angles_deg: run.angles_deg[0].map((_, k) => run.angles_deg.map((a) => a[k])),
+    modes: run.modes.flatMap((m, i) => (i === 0 || m !== run.modes[i - 1] ? [[i, m]] : [])),
+    failed: run.failed,
+  });
+
+  it("keeps the engine's constants", () => {
+    expectEngineConstants([cartpole, cartpoleRun, cartpoleSwing], c.constants);
+  });
+
+  it("builds every chain's plant, its push, its stop and its poles as the engine does", () => {
+    for (const k of c.chains) {
+      const chain = chainOf(k.links);
+      const states = k.states as number[][];
+      const n = k.links;
+      const port = {
+        accelerations: states.flatMap((y) =>
+          [
+            [0, [0, 0]],
+            [7.5, [0.3, -0.2]],
+          ].map(([a, f]) =>
+            cartpole.accelerations(chain, y.slice(1, n + 1), y.slice(n + 2), a as number, f as [number, number]),
+          ),
+        ),
+        energy: states.map((y) => cartpole.energy(chain, y)),
+        top: states.map((y) => cartpole.topWeight(chain, y)),
+        pushed: states.map((y) => cartpole.pushed(chain, y, cartpoleRun.NUDGE_N_S)),
+        stopped: states.map((y) => cartpole.stopped(chain, y)),
+        upright: (([m0, g0, b0]) => ({ m0, g0, b0 }))(cartpole.uprightMatrices(chain)),
+        continuous: cartpole.continuous(chain),
+      };
+      // The engine's answers but the inputs the port was given.
+      const engine = Object.fromEntries(
+        Object.entries(k).filter(([key]) => !["links", "states", "designs"].includes(key)),
+      );
+      expect(differences(engine, port), `${n} links`).toEqual([]);
+    }
+  });
+
+  it("designs every controller, its gain planned for the latency and its verdict, as the engine does", () => {
+    for (const k of c.chains) {
+      const chain = chainOf(k.links);
+      for (const d of k.designs) {
+        const ctrl = { rate_hz: d.rate_hz, latency_s: d.latency_s };
+        const dz = cartpole.design(chain, ctrl);
+        const [q, r] = cartpole.weights(chain);
+        const port = {
+          rate_hz: d.rate_hz,
+          latency_s: d.latency_s,
+          delay: dz.delay,
+          phi: dz.phi,
+          gamma: dz.gamma,
+          p: cartpole.dare(dz.phi, dz.gamma, q, r),
+          gain: dz.gain,
+          planned: dz.planned,
+          largest: cartpole.largestEigenvalue(dz),
+          holds: cartpoleRun.holds(chain, ctrl),
+        };
+        expect(differences(d, port), `${k.links} links at ${d.rate_hz} Hz, ${d.latency_s} s`).toEqual([]);
+      }
+    }
+  });
+
+  it("swings one link by its energy and follows the stored paths as the engine does", () => {
+    const one = chainOf(1);
+    const lawStates = [...(c.chains[0].states as number[][]), [0, Math.PI, 0, 0]];
+    const laws = lawStates.map((y) => cartpoleSwing.energyLaw(one, y));
+    expect(differences(c.energy_law, laws)).toEqual([]);
+    for (const p of c.paths) {
+      const chain = chainOf(p.links);
+      const path = p.path as cartpoleSwing.SwingPath;
+      const track = cartpoleSwing.tracking(chain, path, { rate_hz: 50, latency_s: 0.02 });
+      // Each component a curve of its own, as the engine writes it.
+      const curves = (rows: number[][]) => rows[0].map((_, i) => rows.map((row) => row[i]));
+      const port = {
+        links: p.links,
+        path,
+        times: p.times,
+        accel: p.times.map((t) => cartpoleSwing.pathAccel(path, t)),
+        cart: p.times.map((t) => cartpoleSwing.pathCart(path, t)),
+        states: curves(cartpoleSwing.pathStates(chain, path, 0.05)),
+        tracking: { inputs: track.inputs, gains: curves(track.gains), gammas: curves(track.gammas) },
+      };
+      expect(differences(p, port), `${p.links} links`).toEqual([]);
+    }
+  });
+
+  it("runs every mode, every fall and every swing-up as the engine does", () => {
+    for (const r of c.runs) {
+      const ctrl = { rate_hz: r.rate_hz, latency_s: r.latency_s };
+      const start = r.start as "upright" | "hanging" | "swing";
+      const port = cartpoleRun.run(chainOf(r.links), ctrl, start, r.duration_s, pathOf(r.links) ?? null);
+      expect(differences(r.run, asWritten(port)), `${r.links} links, ${r.start}`).toEqual([]);
+      // To the bit: the sine, the sums and the order of every step are the engine's.
+      expect(worst(r.run, asWritten(port)), `${r.links} links, ${r.start}`).toBe(0);
+    }
+  });
+
+  it("finds the least rate and the most latency as the engine does", () => {
+    expect(differences(c.least_rate_two, cartpoleRun.leastRateHz(chainOf(2)))).toEqual([]);
+    expect(differences(c.most_latency_three, cartpoleRun.mostLatencyS(chainOf(3), 100))).toEqual([]);
   });
 });
 
@@ -5821,6 +6125,96 @@ describe("the hollow face's port (mask)", () => {
   });
 });
 
+describe("the tea leaves' port (teacup)", () => {
+  const c = cases.teacup;
+  const cupOf = (k: { speed_rpm: number; depth_m: number }) => teacup.makeCup(k.speed_rpm, k.depth_m);
+  const omega = teacup.rateRadS(30.0);
+  const pairs = [
+    [omega, omega],
+    [-omega, omega],
+    [0.4, 2.0],
+    [1.0, 0.0],
+  ] as const;
+
+  it("turns the water as the engine does, for every cup and every press", () => {
+    expectEngineConstants([teacup], c.constants);
+    for (const k of c.cups) {
+      const cup = cupOf(k.cup);
+      for (const s of k.spins) {
+        const spin = teacup.makeSpin(s.spin.cup_rad_s, s.spin.water_rad_s);
+        const port = {
+          name: s.name,
+          spin,
+          rates: c.times.map((t) => teacup.waterRate(cup, spin, t)),
+          turned: c.times.map((t) => teacup.waterTurnedRad(cup, spin, t)),
+          figures: c.times.map((t) => teacup.figures(cup, spin, t)),
+        };
+        expect(differences(s, port), s.name).toEqual([]);
+      }
+    }
+  });
+
+  it("draws the layer, its upflow, the flow above it and a flake's slide as the engine does", () => {
+    expect(differences(c.spirals, c.zetas.map(teacup.spiral))).toEqual([]);
+    const at = <T>(f: (lag: number, rate: number, x: number) => T, xs: number[]) =>
+      pairs.flatMap(([lag, rate]) => xs.map((x) => f(lag, rate, x)));
+    expect(
+      differences(
+        c.layers,
+        at((l, r, z) => teacup.layerFlow(l, r, 0.07, z), [1e-4, 6e-4, 3e-3]),
+      ),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.upflows,
+        pairs.map(([l, r]) => teacup.upflowMS(l, r)),
+      ),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.cores,
+        at((l, r, z) => teacup.coreFlow(0.1, l, r, 0.07, z), [0.0, 0.03, 0.1]),
+      ),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.flakes,
+        at((l, r, x) => teacup.flakeVelocity(l, r, x), [0.0, 0.002, 0.05]),
+      ),
+    ).toEqual([]);
+  });
+
+  it("scatters the flakes from the same draws and steps them press by press as the engine does", () => {
+    for (const [seed, draws] of Object.entries(c.draws)) expect(teacup.uniforms(Number(seed), 6)).toEqual(draws);
+    expect(differences(c.scatters, [teacup.scatter(teacup.SEED, 48), teacup.scatter(7, 3)])).toEqual([]);
+    for (const run of c.runs) {
+      const cup = cupOf(run.cup);
+      let spin = teacup.brake(0.0);
+      let tea = teacup.scatter();
+      const kept = run.steps.map((step) => {
+        const [button, seconds, dt] = step as [teacup.Press, number, number];
+        [spin, tea] = teacup.press(cup, button, spin, tea);
+        for (let k = 0; k < roundHalfEven(seconds / dt); k++) tea = teacup.advance(cup, spin, tea, dt);
+        return { spin, tea };
+      });
+      expect(differences(run.kept, kept), run.name).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    expect(() => teacup.makeCup(5, 0.1)).toThrow(/turns a minute/);
+    expect(() => teacup.makeCup(30, 0.3)).toThrow(/20 cm deep/);
+    expect(() => teacup.makeSpin(-1, 0)).toThrow(/naught/);
+    expect(() => teacup.waterRate(cupOf(c.cups[0].cup), teacup.brake(0), -1)).toThrow(/from the press on/);
+    expect(() => teacup.advance(cupOf(c.cups[0].cup), teacup.brake(0), teacup.scatter(), -1)).toThrow(/forwards/);
+    expect(() => teacup.scatter(1, 0)).toThrow(/flakes/);
+    expect(() => teacup.uniforms(-1, 3)).toThrow(/2³² − 1/);
+    expect(() =>
+      teacup.press(cupOf(c.cups[0].cup), "shake" as teacup.Press, teacup.brake(0), teacup.scatter()),
+    ).toThrow(/buttons/);
+  });
+});
+
 describe("Coriolis at the billiard table's port (billiards)", () => {
   const c = cases.billiards;
   const places = (r: billiards.Run) =>
@@ -5965,6 +6359,67 @@ describe("the warm front's port (front)", () => {
     expect(() => front.frontM(f, -1)).toThrow(/from the gate/);
     expect(() => front.cloudBaseM(10, 11)).toThrow(/dew point/);
     expect(() => front.parcelC(f, -1)).toThrow(/height/);
+  });
+});
+
+describe("the fire whirl's port (tornado)", () => {
+  const c = cases.tornado;
+
+  it("keeps the engine's constants, its exhibit and its bounds", () => {
+    // The start comes with the defaults, the pools' growth is prose: neither is the page's.
+    expectEngineConstants([tornado], c.constants, ["POOL_GROWTH", "ANGLE_DEG", "POWER_KW"]);
+  });
+
+  it("answers the circulation, the heights and the vortex as the engine does", () => {
+    const gamma = tornado.circulationM2S(c.constants.ANGLE_DEG);
+    // Rayleigh's discriminant is not ported (the page states it in words):
+    // rebuilt here from the port's core, 4Ω² inside it and naught outside.
+    const rayleigh = (r: number) => (r <= tornado.CORE_M ? (gamma / (Math.PI * tornado.CORE_M ** 2)) ** 2 : 0);
+    expect(
+      differences(
+        {
+          scale: c.scale,
+          angles: c.angles,
+          stars: c.stars,
+          fires: c.fires,
+          swirls: c.swirls,
+          rayleigh: c.rayleigh,
+          turns: c.turns,
+          pulls: c.pulls,
+        },
+        {
+          scale: tornado.circulationScaleM2S(),
+          angles: c.angles.map(([a]) => {
+            const g = tornado.circulationM2S(a as number);
+            return [a, g, tornado.whirlLawM(g), tornado.inFit(g)];
+          }),
+          stars: c.stars.map(([s]) => [s, tornado.angleDeg(s)]),
+          fires: c.fires.map(([q, d]) => [q, d, tornado.plainHeightM(q, d)]),
+          swirls: c.radii.map((r) => tornado.swirlMS(gamma, r)),
+          rayleigh: c.radii.slice(1).map(rayleigh),
+          turns: c.turns.map(([a, r]) => [a, r, tornado.inflowTurnRad(a, r)]),
+          pulls: c.angles.map(([a]) => tornado.corePullG(tornado.circulationM2S(a as number))),
+        },
+      ),
+    ).toEqual([]);
+  });
+
+  it("states every whirl's figures as the engine does", () => {
+    for (const k of c.whirls) {
+      const w = k.whirl as tornado.Whirl;
+      expect(differences(k, { whirl: w, flame_m: tornado.flameHeightM(w), figures: tornado.figures(w) })).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    expect(() => tornado.circulationM2S(71)).toThrow(/0 to 70°/);
+    expect(() => tornado.circulationScaleM2S(0)).toThrow(/wider than naught/);
+    expect(() => tornado.angleDeg(-1)).toThrow(/naught or more/);
+    expect(() => tornado.plainHeightM(0)).toThrow(/more than naught/);
+    expect(() => tornado.plainHeightM(0.01, 1)).toThrow(/too wide/);
+    expect(() => tornado.whirlLawM(-1)).toThrow(/naught or more/);
+    expect(() => tornado.swirlMS(1, -1)).toThrow(/naught or more/);
+    expect(() => tornado.inflowTurnRad(55, 0.2)).toThrow(/inside the ring/);
   });
 });
 
@@ -6403,5 +6858,601 @@ describe("the coloured shadows' port (shadows)", () => {
     expect(() => shadows.makeScene({ ...s, red: { ...s.red, distance_m: 3.1 } })).toThrow(/before the wall/);
     expect(() => shadows.makeScene({ ...s, blue: { ...s.blue, brightness: 1.1 } })).toThrow(/brightness/);
     expect(() => shadows.encode(1.5)).toThrow(/0 to 1/);
+  });
+});
+
+// An electron's path is chaotic: the port flies it on the engine's bits, step
+// for step, and the cases hold every flight to naught, as the pit's are. Held
+// as JSON's shortest round trip of each number, which is the number to the
+// bit, but for naught's sign: the JSON import reads the engine's −0.0 as 0.
+describe("the terrella's port (terrella)", () => {
+  const c = cases.terrella;
+  const bits = (x: unknown) => JSON.stringify(x);
+  /** Electrons `first` to `first + count − 1`, sent as the page sends them: launched and flown. */
+  const sent = (f: terrella.Frame, first: number, count: number, keep = 0) =>
+    Array.from({ length: count }, (_, i) => terrella.fly(f, ...terrella.launch(f, terrella.SEED, first + i), keep));
+
+  it("keeps the engine's constants", () => {
+    // The page's start comes with the defaults, and it sends its stream one by one.
+    expectEngineConstants([terrella], c.constants, ["FIELD_T", "ENERGY_EV", "TILT_DEG", "MOST_ELECTRONS"]);
+  });
+
+  it("sums the tilt's series, halves Störmer's boundary and draws the stream's numbers as the engine does", () => {
+    expect(bits(c.series.map(([deg]) => [deg, ...terrella.cosSin((deg * Math.PI) / 180)]))).toBe(bits(c.series));
+    expect(bits(c.cosines.map(([r]) => [r, terrella.stormerCosine(r)]))).toBe(bits(c.cosines));
+    for (const [seed, draws] of Object.entries(c.uniforms)) {
+      const draw = terrella.uniforms(Number(seed));
+      expect(bits(draws.map(() => draw()))).toBe(bits(draws));
+    }
+  });
+
+  it("answers every setting's figures, window and launches, and flies its first electrons, bit for bit", () => {
+    const starts = [
+      [1, 0],
+      [1, 1],
+      [1, 39],
+      [0, 7],
+      [2 ** 32 - 1, 2],
+    ] as const;
+    for (const k of c.settings) {
+      const t = k.terrella as terrella.Terrella;
+      const f = terrella.frame(t);
+      // The figures go through `acos`, which V8 and glibc may round apart.
+      expect(differences(k.figures, terrella.figures(t))).toEqual([]);
+      expect(bits(f)).toBe(bits(k.frame));
+      expect(bits(terrella.window(f))).toBe(bits(k.window));
+      const launches = starts.map(([seed, n]) => terrella.launch(f, seed, n));
+      expect(bits(launches)).toBe(bits(k.launches));
+      // Every step of every flight takes the field: the flights hold it to the bit.
+      expect(bits(sent(f, 0, k.flights.length))).toBe(bits(k.flights));
+    }
+  });
+
+  it("flies the page's stream to the same strikes, the same lowest latitude and the same kept paths", () => {
+    const f = terrella.frame(c.settings[0].terrella as terrella.Terrella);
+    const flown = sent(f, 0, 3000);
+    const struck = flown.flatMap((fl, n) => (fl.strike ? [[n, fl] as const] : []));
+    expect(bits(struck)).toBe(bits(c.struck));
+    const latitudes = struck.map(([, fl]) => terrella.latitudeDeg(f, fl.strike!));
+    expect(differences(c.latitudes, latitudes)).toEqual([]);
+    // The page's lowest strike, as it keeps it: the least of the strikes' latitudes, north or south.
+    expect(Math.min(...latitudes.map(Math.abs))).toBeCloseTo(c.lowest!, 12);
+    const kept = [c.struck[0][0] as number, 0].map((n) => sent(f, n, 1, 5)[0]);
+    expect(bits(kept)).toBe(bits(c.kept));
+  });
+
+  it("refuses what the engine refuses", () => {
+    const f = terrella.frame(c.settings[0].terrella as terrella.Terrella);
+    expect(() => terrella.cosSin(2)).toThrow(/right angle/);
+    expect(() => terrella.stormerCosine(0)).toThrow(/more than nothing/);
+    expect(() => terrella.gyroradiusM(1000, 0)).toThrow(/needs a field/);
+    expect(() => terrella.uniforms(-1)).toThrow(/2³² − 1/);
+    expect(() => terrella.launch(f, 1, -1)).toThrow(/from naught/);
+  });
+});
+
+describe("the standing sundial's port (sundial)", () => {
+  const c = cases.sundial;
+  const SUNDIAL_DAYS = [1, 42, 79, 121, 172, 266, 307, 355, 365];
+
+  it("keeps the engine's constants: the years, the summer time's months, the clock's rounds", () => {
+    expectEngineConstants([sundial], c.constants, [
+      "WINTERTHUR_LATITUDE_DEG",
+      "WINTERTHUR_LONGITUDE_DEG",
+      "ZONE_MERIDIAN_DEG",
+    ]);
+  });
+
+  it("counts the calendar, the summer time and the days since 2000 as the engine does", () => {
+    expect(
+      differences(
+        c.calendar,
+        c.calendar.map(({ year: y }) => ({
+          year: y,
+          leap: sundial.isLeap(y),
+          days: sundial.daysInYear(y),
+          to_year: sundial.daysToYear(y),
+          months: Array.from({ length: 12 }, (_, m) => sundial.monthStart(y, m + 1)),
+          sundays: Array.from({ length: 12 }, (_, m) => sundial.lastSunday(y, m + 1)),
+          weekdays: [1, 59, 60, 200, 365].map((d) => sundial.weekday(y, d)),
+          zones: SUNDIAL_DAYS.map((d) => sundial.zoneH(y, d)),
+          j2000: [1, 200].flatMap((d) => [-2.0, 0.0, 11.5, 23.0].map((h) => sundial.daysSinceJ2000(y, d, h))),
+        })),
+      ),
+    ).toEqual([]);
+  });
+
+  it("places the Sun, reads every dial at every moment and finds every true time's clock as the engine does", () => {
+    const ds = [-1461.5, -0.5, 0.0, 100.25, 9497.5, 9576.0, 9668.35, 36524.5];
+    expect(differences(c.suns, ds.map(sundial.sun))).toEqual([]);
+    for (const k of c.dials) {
+      const dial = sundial.makeDial(k.dial as sundial.Dial);
+      const points = [-180, -150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150, 180].map((h) =>
+        sundial.hourPoint(dial, h),
+      );
+      const port = {
+        dial: k.dial,
+        readings: c.moments.map((m) => sundial.reading(dial, sundial.makeMoment(m))),
+        points,
+        read: points.map(([x, y]) => sundial.timeReadH(dial, x, y)),
+        offsets: [-23.44, 0.0, 10.0, 23.44].map((dec) => sundial.dateOffsetM(dial, dec)),
+        clocks: SUNDIAL_DAYS.map((day) => [6.0, 12.0, 15.0].map((t) => sundial.clockForH(dial, 2026, day, t))),
+        sky: [-120.0, -45.0, 0.0, 60.0].flatMap((h) =>
+          [-23.0, 0.0, 23.0].map((dec) => sundial.skyPosition(dial, h, dec)),
+        ),
+      };
+      expect(differences(k, port)).toEqual([]);
+    }
+  });
+
+  it("draws the year's true noons, equations of time and declinations as the engine does, leap years too", () => {
+    const dial = c.dials[0].dial as sundial.Dial;
+    const curve = sundial.yearCurve(dial, 2026);
+    const leap = sundial.yearCurve(dial, 2028);
+    expect([curve.length, leap.length]).toEqual([c.curve_length, c.leap_length]);
+    expect(
+      differences(
+        c.curve,
+        curve.filter((_, i) => i % 7 === 0),
+      ),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.leap_curve,
+        leap.filter((_, i) => i % 61 === 0),
+      ),
+    ).toEqual([]);
+  });
+
+  it("finds the Swiss date and clock of a moment of the browser's clock", () => {
+    // 15 December 2026, 14:30 UTC: 15:30 CET; 21 June 2026, 22:30 UTC: 00:30 CEST the next day.
+    expect(sundial.momentAt(Date.UTC(2026, 11, 15, 14, 30))).toEqual({ year: 2026, day: 349, clock_h: 15.5 });
+    expect(sundial.momentAt(Date.UTC(2026, 5, 21, 22, 30))).toEqual({ year: 2026, day: 173, clock_h: 0.5 });
+    expect(sundial.momentAt(Date.UTC(2026, 11, 31, 23, 30))).toEqual({ year: 2027, day: 1, clock_h: 0.5 });
+  });
+
+  it("refuses what the engine refuses", () => {
+    const dial = c.dials[0].dial as sundial.Dial;
+    expect(() => sundial.makeDial({ ...dial, half_width_m: 0.4 })).toThrow(/0.5 to 10 m/);
+    expect(() => sundial.makeDial({ ...dial, hand_m: 6 })).toThrow(/hand/);
+    expect(() => sundial.makeDial({ ...dial, latitude_deg: 20 })).toThrow(/25° and 80° north/);
+    expect(() => sundial.makeDial({ ...dial, longitude_deg: 200 })).toThrow(/longitude/);
+    expect(() => sundial.makeMoment({ year: 1995, day: 1, clock_h: 12 })).toThrow(/1996 to 2100/);
+    expect(() => sundial.makeMoment({ year: 2026, day: 366, clock_h: 12 })).toThrow(/one of the year's/);
+    expect(() => sundial.makeMoment({ year: 2026, day: 1, clock_h: 24.5 })).toThrow(/0 to 24 h/);
+  });
+});
+
+describe("the sparkling grid's port (hermann)", () => {
+  const c = cases.hermann;
+  const gridOf = (k: (typeof c.grids)[number]) => k.grid as hermann.Grid;
+
+  it("keeps the engine's constants: Spillmann's fields, the surround, the bounds, the raster, the picture", () => {
+    expectEngineConstants([hermann], c.constants);
+  });
+
+  it("sums the engine's error function, sizes the field and wraps a Gaussian on the raster as the engine does", () => {
+    expect(
+      differences(
+        { erf: c.erf, fields: c.fields, weights: c.weights },
+        {
+          erf: c.erf.map(([x]) => [x, hermann.erf(x)]),
+          fields: c.fields.map(([e]) => [e, hermann.centreDeg(e), ...hermann.spreads(e)]),
+          weights: c.weights.map(([p, x, s]) => [
+            p,
+            x,
+            s,
+            Array.from(hermann.weights(p as number, x as number, s as number)),
+          ]),
+        },
+      ),
+    ).toEqual([]);
+  });
+
+  it("filters every grid, straight in closed form and on the raster, and gives its figures as the engine does", () => {
+    expect(
+      differences(
+        c.grids,
+        c.grids.map((k, i) => {
+          const g = gridOf(k);
+          const [xs, values] = hermann.profile(g);
+          const h = (s: number) => hermann.spreads(g.eccentricity_deg)[s];
+          const port: Record<string, unknown> = {
+            grid: g,
+            figures: hermann.figures(g),
+            xs,
+            profile: values,
+            picture: hermann
+              .picture(g)
+              .flat()
+              .filter((_, n) => n % c.stride === 0),
+            lines: [0.0, 0.33, -1.1].flatMap((x) => [hermann.onLines(g, x, h(0)), hermann.onLines(g, x, h(1))]),
+            luminance: c.points.map(([x, y, step]) => hermann.luminance(g, x, y, step)),
+          };
+          if (!hermann.exact(g))
+            port.cells = hermann
+              .raster(g)
+              .flatMap((row) => Array.from(row))
+              .filter((_, n) => n % c.cell_stride === 0);
+          if (c.paths.includes(i)) port.path = hermann.eccentricityPath(g)[1];
+          return port;
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses a field beyond Spillmann's last figure", () => {
+    expect(() => hermann.centreDeg(61)).toThrow(/beyond 60/);
+  });
+});
+
+describe("the echo tube's port (echo)", () => {
+  const c = cases.echo;
+  const tubes = c.tubes.map((k) => k.tube as echo.Tube);
+  const page = tubes[0];
+  const first = (pair: unknown) => (pair as number[])[0];
+
+  it("keeps the engine's constants: the air, the open end's fit, the bounds, the transform and the calls", () => {
+    expectEngineConstants([echo], c.constants, [
+      "LENGTH_M",
+      "DIAMETER_M",
+      "AIR_C",
+      "CHOSEN_HZ",
+      "START_CALL",
+      "START_PLACE",
+    ]);
+  });
+
+  it("sums the series, finds j′₁₁, turns the wave at the open end, fades and transforms as the engine does", () => {
+    const bessel = [0, 1, 2].map((m) => c.xs.map((x) => echo.besselJ(m, x)));
+    expect(differences(c.bessel, bessel)).toEqual([]);
+    expect(differences(c.cross_zero, echo.crossZero())).toEqual([]);
+    const turned = c.reflections.map((k) => [first(k), echo.reflection(first(k))]);
+    expect(differences(c.reflections, turned)).toEqual([]);
+    expect(
+      differences(
+        c.fades,
+        c.fades.map(([t]) => [t, echo.fade(t)]),
+      ),
+    ).toEqual([]);
+    for (const call of echo.CALLS) {
+      expect(differences(c.lines[call], echo.lines(call))).toEqual([]);
+      const sent = c.calls[call].map((k) => [first(k), echo.callSpectrum(call, first(k))]);
+      expect(differences(c.calls[call], sent)).toEqual([]);
+    }
+    const values = c.transform.values.map(([re, im]): echo.Complex => [re, im]);
+    expect(differences(c.transform.result, echo.inverseFft(values))).toEqual([]);
+  });
+
+  it("answers every tube's figures, damping, reflection, speed and round trips at every frequency as the engine does", () => {
+    c.tubes.forEach((k, i) => {
+      const t = tubes[i];
+      const at = k.at.map(({ hz }) => ({
+        hz,
+        figures: echo.figures(t, hz),
+        wall_np_m: echo.wallNpM(t, hz),
+        reflection: echo.endReflection(t, hz),
+        end_correction_m: echo.endCorrectionM(t, hz),
+        group_speed_m_s: echo.groupSpeedMS(t, hz),
+        plane: echo.planeEcho(t, hz),
+        cross: echo.crossEcho(t, hz),
+      }));
+      const sweeps = Object.fromEntries(echo.CALLS.map((call) => [call, echo.sweep(t, call, "rim")]));
+      const port = {
+        tube: k.tube,
+        delay_s: echo.delayS(t),
+        cutoff_hz: echo.cutoffHz(t),
+        at,
+        sweeps,
+        spectrum: echo.spectrum(t, "shout", "rim"),
+      };
+      expect(differences(k, port)).toEqual([]);
+    });
+  });
+
+  it("draws the spectra and the traces and follows the clap's parts as the engine does", () => {
+    for (const s of c.spectra) expect(differences(s.levels, echo.spectrum(page, s.call, s.place))).toEqual([]);
+    expect(differences(c.middle_sweep, echo.sweep(page, "clap", "middle"))).toEqual([]);
+    for (const k of c.traces) expect(differences(k.trace, echo.trace(tubes[k.tube], k.call, k.place))).toEqual([]);
+  });
+
+  it("refuses a tube, a frequency, a call, a place, an order and a length the engine refuses", () => {
+    expect(() => echo.figures({ ...page, length_m: 5 }, 250)).toThrow(/10 to 100 m long/);
+    expect(() => echo.figures({ ...page, diameter_m: 0.7 }, 250)).toThrow(/5 to 60 cm across/);
+    expect(() => echo.trace({ ...page, air_c: 45 }, "clap", "rim")).toThrow(/-10 to 40 °C/);
+    expect(() => echo.figures(page, 10)).toThrow(/20 to 4000 Hz/);
+    expect(() => echo.lines("song")).toThrow(/a clap, a shout or a whistle/);
+    expect(() => echo.spectrum(page, "clap", "side")).toThrow(/rim or in its middle/);
+    expect(() =>
+      echo.inverseFft([
+        [1, 0],
+        [2, 0],
+        [3, 0],
+      ]),
+    ).toThrow(/power of two/);
+    expect(() => echo.besselJ(3, 1)).toThrow(/orders here/);
+    expect(() => echo.besselJ(0, 4)).toThrow(/from 0 to 3/);
+    expect(() => echo.reflection(-1)).toThrow(/naught or more/);
+    expect(() => echo.callSpectrum("clap", -1)).toThrow(/naught or more/);
+    expect(() => echo.soundMS(-300)).toThrow(/absolute zero/);
+  });
+});
+
+describe("the branching ink's port (ink)", () => {
+  const c = cases.ink;
+
+  it("keeps the engine's bounds and cell", () => {
+    // The exhibit's run comes with the defaults the page fetches.
+    expectEngineConstants([ink], c.constants, ["EXHIBIT_PARTICLES", "EXHIBIT_SEED"]);
+    expect(ink.ladder(ink.MOST_PARTICLES)).toEqual(c.ladder);
+  });
+
+  it("draws the generator's numbers as the engine does, bit for bit", () => {
+    for (const d of c.words) {
+      const stream = new ink.Growth(1, d.seed);
+      expect(d.words.map(() => stream.word())).toEqual(d.words);
+    }
+  });
+
+  it("grows every cluster place for place as the engine does, with the same walkers and steps", () => {
+    for (const r of c.runs) {
+      const run = ink.grow(r.particles, r.sticking, r.seed);
+      expect(run.xs.join(",")).toBe(r.xs);
+      expect(run.ys.join(",")).toBe(r.ys);
+      const counts = { walkers: run.walkers, killed: run.killed, contacts: run.contacts, steps: run.steps };
+      expect(counts).toEqual(r.counts);
+      const radii = ink.gyrationRadii(run.xs, run.ys);
+      const at = [...new Set([1, ...ink.ladder(r.particles), r.particles])].sort((a, b) => a - b);
+      const newest = ink.newestPlaces(run.xs, run.ys);
+      const port = {
+        radius: Math.sqrt(run.reach2),
+        gyration: at.map((n) => radii[n - 1]),
+        dimension: ink.fit(run.xs, run.ys)?.dimension ?? null,
+        newest: [newest.inside, newest.outside, newest.allInside],
+      };
+      const engine = { radius: r.radius, gyration: r.gyration, dimension: r.dimension, newest: r.newest };
+      expect(differences(engine, port)).toEqual([]);
+    }
+  });
+
+  it("grows a cluster in parts as in one go", () => {
+    const parts = new ink.Growth(0.5, 7);
+    for (const n of [10, 11, 150, 400]) parts.grow(n);
+    const whole = ink.grow(400, 0.5, 7);
+    expect([parts.xs, parts.ys, parts.steps]).toEqual([whole.xs, whole.ys, whole.steps]);
+  });
+
+  it("finds the fastest-growing wavelength and Saffman and Taylor's finger as the engine does", () => {
+    const engine = c.cells.map((cell) => cell.fastest_m);
+    const port = c.cells.map((cell) => ink.fastestWavelengthM(cell.gap_m, cell.speed_m_s));
+    expect(differences(engine, port)).toEqual([]);
+    const finger = c.finger.map(([x]) => [x, ink.fingerHalfWidth(x)]);
+    expect(differences(c.finger, finger)).toEqual([]);
+  });
+
+  it("scatters by 0.081 in the dimension over 64 clusters of 2000, about a mean of 1.707", () => {
+    // The check's tolerance stands on this scatter: 64 runs of the engine take
+    // minutes, the port grows the same clusters place for place in seconds.
+    const dims = Array.from({ length: 64 }, (_, seed) => {
+      const run = ink.grow(c.constants.EXHIBIT_PARTICLES, 1, seed);
+      return ink.fit(run.xs, run.ys)!.dimension;
+    });
+    const mean = dims.reduce((a, b) => a + b, 0) / dims.length;
+    const spread = Math.sqrt(dims.reduce((a, d) => a + (d - mean) ** 2, 0) / dims.length);
+    expect(mean.toFixed(3)).toBe("1.707");
+    expect(spread.toFixed(3)).toBe("0.081");
+  }, 60_000);
+});
+
+describe("the drinking bird's port (bird)", () => {
+  const c = cases.bird;
+
+  it("keeps the engine's constants: the air, the vapour, the bird and the measured fits", () => {
+    expectEngineConstants([bird], c.constants, ["AIR_C", "HUMIDITY_PCT"]);
+  });
+
+  it("finds the vapour pressures, the mixing ratios, the heads, the columns and the measured fits as the engine does", () => {
+    const vapours = c.vapours.map(([t]) => [
+      t,
+      bird.saturationKpa(t),
+      bird.mixingRatioGKg(bird.saturationKpa(t)),
+      bird.vapourPa(t),
+    ]);
+    expect(differences(c.vapours, vapours)).toEqual([]);
+    const heads = c.heads.map(([t, z]) => [t, z, bird.headC(t, z), bird.columnM(1000 * z)]);
+    expect(differences(c.heads, heads)).toEqual([]);
+    expect(
+      differences(
+        c.measured,
+        c.measured.map(([h]) => [h, bird.measuredIntervalS(h as number)]),
+      ),
+    ).toEqual([]);
+  });
+
+  it("gives every room's wet bulb, evaporation, figures and moments round the interval as the engine does", () => {
+    const airs = c.airs.map(({ air }) => {
+      const f = bird.figures(air);
+      return {
+        air,
+        wet_c: bird.wetBulbC(air),
+        evaporation_kg_s: bird.evaporationKgS(air),
+        cooling_s: bird.coolingS(air),
+        figures: f,
+        moments: c.times.map((t) => bird.momentOf(f, t)),
+      };
+    });
+    expect(differences(c.airs, airs)).toEqual([]);
+    expect(new Set(c.airs.map(({ figures }) => figures.works))).toEqual(new Set([true, false]));
+    expect(c.airs.some(({ moments }) => moments.some((m) => m.dipping))).toBe(true);
+  });
+
+  it("refuses what the engine refuses", () => {
+    expect(() => bird.vapourC(0)).toThrow(/above nothing/);
+    expect(() => bird.momentOf(bird.figures({ air_c: 22.5, humidity_pct: 50 }), -1)).toThrow(/from the rise on/);
+  });
+});
+
+describe("the floating superconductor's port (superconductor)", () => {
+  const c = cases.superconductor;
+  const s = superconductor;
+  const moment = s.MOMENT_A_M2;
+
+  it("keeps the engine's constants", () => {
+    expectEngineConstants([s], c.constants);
+  });
+
+  it("answers the magnets, the images' forces, the stiffness and the strongest pull as the engine does", () => {
+    const moments = c.moments.map(([b, d, h]) => [b, d, h, s.momentAM2(b, d, h)]);
+    expect(differences(c.moments, moments)).toEqual([]);
+    const forces = c.forces.map(({ distance_m: z, cooled_m: z0 }) => ({
+      distance_m: z,
+      cooled_m: z0,
+      push: s.mirrorPushN(moment, z),
+      pull: s.frozenPullN(moment, z, z0),
+      force: s.forceN(moment, z, z0),
+      stiffness: s.stiffnessNM(moment, z, z0),
+    }));
+    expect(differences(c.forces, forces)).toEqual([]);
+    const strongest = c.strongest.map(([z0]) => [z0, s.strongestPullM(z0), s.strongestPullN(moment, z0)]);
+    expect(differences(c.strongest, strongest)).toEqual([]);
+    const heaviest = c.heaviest.map(([gap]) => [gap, s.heaviestKg(gap)]);
+    expect(differences(c.heaviest, heaviest)).toEqual([]);
+  });
+
+  it("finds every balance and every setup's figures as the engine does, none where it finds none", () => {
+    const balances = c.balances.map((b) => {
+      const [mu, z0, weight, side] = b as [number, number, number, superconductor.Side];
+      return [mu, z0, weight, side, s.balanceM(mu, z0, weight, side)];
+    });
+    expect(differences(c.balances, balances)).toEqual([]);
+    const setups = c.setups.map(({ setup }) => ({ setup, figures: s.figures(setup as superconductor.Setup) }));
+    expect(differences(c.setups, setups)).toEqual([]);
+  });
+
+  it("bounces after a push and falls once warm as the engine does", () => {
+    const bounces = c.bounces.map(([hz, t]) => [hz, t, s.bounceM(hz, t)]);
+    expect(differences(c.bounces, bounces)).toEqual([]);
+    const falls = c.falls.map((f) => {
+      const [gap, side, t] = f as [number, superconductor.Side, number];
+      return [gap, side, t, s.fallenGapM(gap, side, t)];
+    });
+    expect(differences(c.falls, falls)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    expect(() => s.momentAM2(1.3, 0, 0.01)).toThrow(/remanence and size/);
+    expect(() => s.mirrorPushN(0, 0.01)).toThrow(/some moment/);
+    expect(() => s.frozenPullN(moment, 0.01, 0)).toThrow(/then and now/);
+    expect(() => s.balanceM(moment, 0.015, 0.1, "beside" as superconductor.Side)).toThrow(/above or hangs below/);
+    expect(() => s.balanceM(moment, 0.015, 0, "above")).toThrow(/some weight/);
+    expect(() => s.bounceHz(0, 0.02)).toThrow(/some stiffness/);
+    expect(() => s.bounceM(10, -1)).toThrow(/from naught on/);
+    expect(() => s.fallenGapM(0.01, "beside" as superconductor.Side, 0.1)).toThrow(/above or hangs below/);
+    expect(() => s.fallenGapM(-0.01, "above", 0.1)).toThrow(/from naught on/);
+  });
+});
+
+describe("the coin sorter's port (coins)", () => {
+  const c = cases.coins;
+  const k = coins;
+
+  it("keeps the engine's constants and metals", () => {
+    expectEngineConstants([k], c.constants, ["SWEEP_M_S"]);
+  });
+
+  it("answers the forces, the slow limit and G as the engine does", () => {
+    const forces = c.forces.map((f) => {
+      const [name, v] = f as [string, number];
+      return [name, v, k.liftN(k.metal(name), v), k.dragN(k.metal(name), v)];
+    });
+    expect(differences(c.forces, forces)).toEqual([]);
+    const slow = c.slow.map((f) => {
+      const m = k.metal(f[0] as string);
+      return [m.name, k.slowMS(m), k.perDensity(m), k.ownSpeedMS(m)];
+    });
+    expect(differences(c.slow, slow)).toEqual([]);
+    expect(
+      differences(
+        c.areas,
+        c.areas.map(([x]) => [x, k.sweepArea(x)]),
+      ),
+    ).toEqual([]);
+  });
+
+  it("throws every coin, places its flight and gives every sweep's figures as the engine does", () => {
+    const throws = c.throws.map((t) => ({ coin: t.coin, v: t.v, throw: k.throwCoin(k.metal(t.coin), t.v) }));
+    expect(differences(c.throws, throws)).toEqual([]);
+    const places = c.places.map((p) => ({
+      coin: p.coin,
+      throw: k.throwCoin(k.metal(p.coin), 10.0),
+      at: p.at.map(([s]) => [s, ...k.placeM(p.throw, s)]),
+    }));
+    expect(differences(c.places, places)).toEqual([]);
+    expect(
+      differences(
+        c.landings,
+        c.landings.map(([u, up]) => [u, up, k.landingM(u, up)]),
+      ),
+    ).toEqual([]);
+    const sorters = c.sorters.map(({ sorter }) => ({ sorter, figures: k.figures(k.makeSorter(sorter)) }));
+    expect(differences(c.sorters, sorters)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    for (const [name, v] of c.caught)
+      expect(() => k.throwCoin(k.metal(name as string), v as number)).toThrow(/keeps up/);
+    expect(() => k.makeSorter({ sweep_m_s: 4.9 })).toThrow(/5 to 40/);
+    expect(() => k.makeSorter({ sweep_m_s: Number.NaN })).toThrow(/5 to 40/);
+    expect(() => k.throwCoin(k.metal("steel"), 10)).toThrow(/magnetic/);
+    expect(() => k.liftN(k.metal("copper"), 0)).toThrow(/above naught/);
+    expect(() => k.metal("gold")).toThrow(/no coin/);
+    expect(() => k.placeM(k.throwCoin(k.metal("copper"), 10), -0.1)).toThrow(/starts as the coin leaves/);
+  });
+});
+
+describe("the depth amplifier's port (depth)", () => {
+  const c = cases.depth;
+  const scene = c.scene as depth.Thing[];
+  const edges = c.edges as depth.Thing[];
+
+  it("reads every device's scene, reach, steps and curves as the engine does", () => {
+    // The stereoacuity and the thing looked at come with the defaults; the
+    // page checks no thing's height.
+    expectEngineConstants([depth], c.constants, ["ACUITY_ARCSEC", "TALLEST_M", "START_KIND"]);
+    for (const k of c.devices) {
+      const d = k.device as depth.Device;
+      expect(
+        differences(k, {
+          device: k.device,
+          figures: depth.figures(d, scene),
+          edges: depth.figures(d, edges),
+          steps: c.distances.map((x) => depth.stepM(d.base_m, d.acuity_arcsec, x)),
+          curve: depth.disparityCurve(d.base_m),
+          reach: depth.reachCurve(d.acuity_arcsec),
+        }),
+      ).toEqual([]);
+    }
+  });
+
+  it("gives the angles, the seen places, the reach and the disparities as the engine does", () => {
+    const angles = c.angles.map(([b, x]) => [
+      b,
+      x,
+      depth.vergenceRad(b, x),
+      depth.seenDistanceM(b, x),
+      depth.farthestM(b, 30),
+      depth.baseForM(x, 30),
+    ]);
+    expect(differences(c.angles, angles)).toEqual([]);
+    // The engine's disparity, the difference of two angles, from the port's angles.
+    const gap = (b: number, near: number, far: number) => depth.vergenceRad(b, near) - depth.vergenceRad(b, far);
+    const disparities = c.disparities.map(([b]) => [b, gap(b, 200, 800), gap(b, 800, 15)]);
+    expect(differences(c.disparities, disparities)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    expect(() => depth.vergenceRad(0, 10)).toThrow(/more than nothing/);
+    expect(() => depth.vergenceRad(3, -1)).toThrow(/more than nothing/);
+    expect(() => depth.stepM(3, 300, 1e-9)).toThrow(/near enough/);
   });
 });

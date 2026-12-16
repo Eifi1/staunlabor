@@ -4,10 +4,11 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { kitManualChunks } from "@eifi1/ui-kit/vite";
 import path from "node:path";
-import { readFileSync, writeFileSync } from "node:fs";
-import { EXHIBITS } from "./src/features/experiments/exhibits";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { EXHIBITS, EXHIBITS_PATH } from "./src/features/experiments/exhibits";
 import de from "./src/shared/i18n/locales/de-CH.json";
-import { exhibitPages, linkPages } from "./link-pages";
+import { exhibitPages, notFoundPage, shellPages, sitePages } from "./link-pages";
+import { SITE_ROUTES } from "./site-routes";
 
 /** The dev server's port and the API's: off the sibling apps' (Keksdose's
  *  5174/8000, Kurvenschmiede's 5175/8001), so all of them can run at once. */
@@ -18,9 +19,10 @@ const API_TARGET = "http://localhost:8002";
 const APP_VERSION = (JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "utf8")) as { version: string })
   .version;
 
-/** One page per exhibit for the link previews (`link-pages.ts`), written beside
- *  the built index.html once the bundle is on disk: the page each one copies
- *  must name the bundle's hashed files. */
+/** One page per address (`link-pages.ts`), written beside the built
+ *  index.html once the bundle is on disk: the page each one copies must name
+ *  the bundle's hashed files. The overview's is index.html itself, rewritten
+ *  last, and 404.html is the shell as built. */
 function linkPagesPlugin(): Plugin {
   let outDir = "";
   return {
@@ -31,8 +33,11 @@ function linkPagesPlugin(): Plugin {
     },
     closeBundle() {
       const index = readFileSync(path.join(outDir, "index.html"), "utf8");
-      for (const page of linkPages(index, exhibitPages(EXHIBITS, de.experiments.exhibits))) {
-        writeFileSync(path.join(outDir, page.file), page.html);
+      const pages = [...exhibitPages(EXHIBITS, de, EXHIBITS_PATH), ...sitePages(EXHIBITS, de, SITE_ROUTES)];
+      for (const page of [notFoundPage(index), ...shellPages(index, pages)]) {
+        const file = path.join(outDir, page.file);
+        mkdirSync(path.dirname(file), { recursive: true });
+        writeFileSync(file, page.html);
       }
     },
   };

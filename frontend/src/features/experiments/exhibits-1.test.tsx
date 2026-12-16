@@ -1103,10 +1103,9 @@ describe("Newton's cradle", () => {
     expect(await screen.findByRole("img", { name: E.cradle.view })).toBeInTheDocument();
     for (const n of ["1", "2", "3", "4"]) expect(screen.getByRole("radio", { name: n })).toBeInTheDocument();
     expect(screen.queryByRole("radio", { name: "5" })).not.toBeInTheDocument();
-    // What leaves the other end waits for the balls to be let go, or for the
-    // reader asking.
-    expect(screen.queryByText(/0\.09 · 0\.59 m\/s$/)).not.toBeInTheDocument();
-    showAnswer();
+    // What leaves the other end stands open from the start: a readout that
+    // gives no answer away (Marcel, 2026-12-15).
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
     expect(await screen.findByText(/0\.09 · 0\.59 m\/s$/)).toBeInTheDocument();
     expect(legends()).toHaveLength(8);
   });
@@ -1115,7 +1114,6 @@ describe("Newton's cradle", () => {
     renderWithProviders(<CradlePage />);
     await screen.findByRole("img", { name: E.cradle.view });
     fireEvent.click(screen.getByRole("radio", { name: E.cradle.play.spacings.gap }));
-    showAnswer();
     expect(await screen.findByText(/0\.01 · 0\.01 · 0\.01 · 0\.01 · 0\.59 m\/s$/)).toBeInTheDocument();
   });
 
@@ -1174,13 +1172,12 @@ describe("the gravity well", () => {
 });
 
 describe("the resonance rods", () => {
-  it("starts the beat low, and holds the rods' frequencies back until the answer is asked for", async () => {
+  it("starts the beat low, the rods' frequencies written under them from the start", async () => {
     renderWithProviders(<ResonancePage />);
     expect(await screen.findByRole("img", { name: E.resonance.view })).toBeInTheDocument();
     // Off every rod's beat: in step with one, "Find the beat" would be found already.
     expect((await screen.findAllByDisplayValue("1")).length).toBeGreaterThan(0);
-    expect(screen.queryByText("2.09 Hz")).toBeNull();
-    showAnswer();
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
     for (const hz of ["1.27 Hz", "2.09 Hz", "5.58 Hz"]) expect(screen.getByText(hz)).toBeInTheDocument();
     // No Web Audio in the test runner: the switch is off, and says why it cannot turn on.
     expect(screen.getByRole("switch", { name: E.play.sound })).not.toBeChecked();
@@ -1188,16 +1185,14 @@ describe("the resonance rods", () => {
     expect(legends()).toHaveLength(8);
   });
 
-  it("shakes when asked, and sweeps from 1 Hz with the frequencies out", async () => {
+  it("shakes when asked, and sweeps from 1 Hz", async () => {
     renderWithProviders(<ResonancePage />);
     await screen.findByRole("img", { name: E.resonance.view });
     fireEvent.click(screen.getByRole("button", { name: E.resonance.play.shake }));
     expect(await screen.findByRole("button", { name: E.resonance.play.stop })).toBeInTheDocument();
     setSlider(E.resonance.play.beat, "3");
-    expect(screen.queryByText("2.09 Hz")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: E.resonance.play.sweep }));
-    // The beat drops to the sweep's start and climbs from there; the sweep is
-    // a search, so the frequencies and the curves are out.
+    // The beat drops to the sweep's start and climbs from there.
     expect((await screen.findAllByDisplayValue(/^1\.0\d$/)).length).toBeGreaterThan(0);
     expect(screen.getByText("2.09 Hz")).toBeInTheDocument();
   });

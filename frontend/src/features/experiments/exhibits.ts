@@ -130,7 +130,22 @@ export type Exhibit =
   | "launcher"
   | "hose"
   | "shadows"
-  | "billiards";
+  | "billiards"
+  | "cartpole"
+  | "depth"
+  | "hermann"
+  | "sinking"
+  | "superconductor"
+  | "terrella"
+  | "coins"
+  | "sundial"
+  | "ink"
+  | "wander"
+  | "tornado"
+  | "bird"
+  | "echo"
+  | "drum"
+  | "teacup";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -249,6 +264,15 @@ export const SIXTH_SERIES = "2026-12-11";
  * drawn moves.
  */
 export const SEVENTH_SERIES = "2026-12-15";
+
+/**
+ * The day the eighth series ships (`docs/plan.md`, "The eighth series"):
+ * fifteen exhibits, the inverted pendulum among them, that bring every topic
+ * but oscillation and energy to fourteen or fifteen, one release, deployed on
+ * Wednesday 2026-12-16 (no round's Monday). A new exhibit joins the weekly
+ * pick's next round, so no week already drawn moves.
+ */
+export const EIGHTH_SERIES = "2026-12-16";
 
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
@@ -664,6 +688,52 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     topics: ["momentum", "angular_momentum"],
     lessons: [],
     since: SEVENTH_SERIES,
+  },
+  // The eighth series: from EIGHTH_SERIES on.
+  {
+    exhibit: "cartpole",
+    path: "/cartpole",
+    topics: ["equilibrium"],
+    lessons: ["eigenvalues", "numerics"],
+    since: EIGHTH_SERIES,
+  },
+  { exhibit: "depth", path: "/depth", topics: ["perception", "light"], lessons: [], since: EIGHTH_SERIES },
+  { exhibit: "hermann", path: "/hermann", topics: ["perception"], lessons: [], since: EIGHTH_SERIES },
+  {
+    exhibit: "sinking",
+    path: "/sinking",
+    topics: ["perception", "momentum"],
+    lessons: ["first_order"],
+    since: EIGHTH_SERIES,
+  },
+  {
+    exhibit: "superconductor",
+    path: "/superconductor",
+    topics: ["electricity", "equilibrium"],
+    lessons: ["second_order"],
+    since: EIGHTH_SERIES,
+  },
+  {
+    exhibit: "terrella",
+    path: "/terrella",
+    topics: ["electricity", "light"],
+    lessons: ["numerics"],
+    since: EIGHTH_SERIES,
+  },
+  { exhibit: "coins", path: "/coins", topics: ["electricity", "momentum"], lessons: [], since: EIGHTH_SERIES },
+  { exhibit: "sundial", path: "/sundial", topics: ["geometry", "light"], lessons: [], since: EIGHTH_SERIES },
+  { exhibit: "ink", path: "/ink", topics: ["chance", "geometry"], lessons: [], since: EIGHTH_SERIES },
+  { exhibit: "wander", path: "/wander", topics: ["chance"], lessons: [], since: EIGHTH_SERIES },
+  { exhibit: "tornado", path: "/tornado", topics: ["heat", "angular_momentum"], lessons: [], since: EIGHTH_SERIES },
+  { exhibit: "bird", path: "/bird", topics: ["heat"], lessons: ["first_order"], since: EIGHTH_SERIES },
+  { exhibit: "echo", path: "/echo", topics: ["sound"], lessons: [], since: EIGHTH_SERIES },
+  { exhibit: "drum", path: "/drum", topics: ["sound", "geometry"], lessons: ["eigenvalues"], since: EIGHTH_SERIES },
+  {
+    exhibit: "teacup",
+    path: "/teacup",
+    topics: ["flow", "angular_momentum"],
+    lessons: ["first_order"],
+    since: EIGHTH_SERIES,
   },
 ];
 

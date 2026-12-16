@@ -37,7 +37,15 @@ function Root() {
   );
 }
 
-void initI18n().then(() => {
+/** A search engine's crawler reads the site in Swiss German, the language
+ *  every address stands for: it asks for no language of its own, and the
+ *  browser it renders with says "en-US", so Google would read the English
+ *  words under the German titles the pages are sent with (`link-pages.ts`).
+ *  Every visitor without a language of their own gets the same: the fallback.
+ *  A reader still gets their own (Marcel, 2026-12-15). */
+const CRAWLER = /bot\b|crawler|spider|Google-InspectionTool/i;
+
+void initI18n(CRAWLER.test(navigator.userAgent) ? { language: "de-CH" } : undefined).then(() => {
   ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
       <Root />

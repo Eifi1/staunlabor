@@ -279,6 +279,11 @@ with SciPy before it was written (``docs/experiments.md``).
   on the triangular one) a chain of trees crosses an endless forest. Each
   seeded forest's own crossing density by invasion from the edge, the
   S-curve of many, and small forests counted exactly.
+* :mod:`random_walk` — the random walk (the page ``wander``, Pólya 1921): a
+  walker stepping at random on a line, a street grid or a lattice in space
+  comes home for certain in the first two and with the chance 0.3405 in space;
+  the chances to be home and to have come home by each step exact (the
+  renewal equation), the distance √N, seeded walkers and crowds to watch.
 * :mod:`blind_spot` — the blind spot (the page ``blindspot``): the optic
   disc's picture in the field of view, an ellipse 5.5° wide and 7.5° high,
   its middle 15.5° to the temple side and 1.5° below; a dot ``s`` beside the
@@ -365,6 +370,90 @@ with SciPy before it was written (``docs/experiments.md``).
   ``D·d/(L − d)`` (a disc against the outline, exactly); the light that is
   left adds up (Grassmann): the yellow shadow keeps 93 % of the wall's
   brightness, and sRGB's curve shows half the light as 188 of 255.
+* :mod:`drum_membrane` — the vibrating drumhead (the page ``drum``): the
+  ideal membrane's modes ``J_m(j_mn·r/a)·cos(mφ)`` at ``f_mn = j_mn·c/(2πa)``,
+  ``c = √(T/σ)``, Bessel's function by its series and its zeros by halving,
+  the tones ``1 : 1.593 : 2.136 : 2.295 …`` and no whole multiples; a lamp at
+  ``f_s`` shows a swing at ``|f − n·f_s|``, still where ``f`` is a multiple of
+  it; a strike gives each mode ``J_m(j_mn·ρ₀)/(N_mn·j_mn)``.
+* :mod:`cart_pole` — the inverted pendulum (the page ``cartpole``): one, two
+  or three links on a driven cart, Lagrange's equations; a discrete LQR at the
+  controller's rate that plans for its latency (``cart_pole_control``), a
+  swing-up by energy for one link and along a stored path held by a
+  time-varying LQR for two and three (``cart_pole_swing``, ``cart_pole_paths``),
+  the loop and the verdict against a nudge (``cart_pole_run``).
+* :mod:`tea_leaves` — the tea leaves in the cup (the page ``teacup``, Einstein
+  1926): the floor's layer in the linear (Ekman) approximation, ``δ = √(ν/Ω)``,
+  its spiral 45° inwards at the floor; stirred water slowing as ``ω₀/(1 +
+  t/2τ)²`` (Davidson & Pothérat), a spun cup's water catching up as
+  ``1 − e^(−t/τ)`` (Greenspan & Howard), ``τ = H/√(ν·Ω)``; flakes sliding with
+  the water at their middle, slower by their friction, stepped by Runge–Kutta.
+* :mod:`terrella` — the terrella (Birkeland's magnetised globe, Störmer's
+  theory): electrons from a stream on one side flown through a dipole's field
+  by Boris's rotation, ``dv̂/ds = (q/p)·v̂ × B``, until they strike the globe or
+  fly off; Störmer's length ``C_st = √(μ₀M|q|/(4πp))`` and his boundary
+  ``r = C_st·cos²λ/(1 + √(1 + cos³λ))``, below whose latitude none strikes.
+* :mod:`superconductor` — the floating superconductor (Kordyuk's frozen images,
+  1998): a point dipole over a flat, ideally hard superconductor cooled at
+  ``z₀``, ``F = 3μ₀μ²/(2π)·[1/(2z)⁴ − 1/(z + z₀)⁴]``, the mirror image's push
+  less the frozen image's pull; the disc floating or hanging where it carries
+  its weight, halved, the strongest pull at ``z₀/(2^{4/5} − 1)``, the bounce
+  ``√(k/m)/2π``; above 93 K it falls.
+* :mod:`eddy_sorter` — the coin sorter (the page ``coins``): Reitz's lift and
+  drag on a thin plate under a moving dipole (1970), ``F_D = (w/v)·F_L``,
+  ``w = 2/(μ₀σd)``; each coin a piece of that plate while the magnet's axis
+  is under it, its run solved in closed form, slow sweeps giving speeds in
+  proportion to ``σ/ρ``; its flight onto a tray; a steel coin pulled, not thrown.
+* :mod:`analemmatic_sundial` — the sundial you stand in (the page ``sundial``): hour
+  marks on an ellipse of half-axes ``M`` and ``M·sin φ``, the person standing
+  at ``M·tan δ·cos φ`` for the day's declination, so the shadow's line crosses
+  the ellipse at the true local time; the Sun by the USNO's approximate
+  coordinates, the equation of time ``q − α``, Winterthur's clock 25 minutes
+  ahead of its mean sun (an hour more in summer time).
+* :mod:`ink_fractal` — the branching ink (the page ``ink``): diffusion-limited
+  aggregation (Witten and Sander 1981) on a square lattice, walkers launched on
+  a ring five spacings beyond the cluster, removed at three times that, far
+  steps taken at once as two binomial counts, all from Mulberry32; the
+  dimension from ``ln N`` against ``ln R_g``; the ink's fastest-growing ripple
+  ``λc = π·b·√(σ/(µ·V))`` and Saffman and Taylor's finger of width one half.
+* :mod:`hermann_grid` — the sparkling grid (the page ``hermann``, Hermann
+  1870): a white grid on black filtered by a difference of Gaussians of equal
+  weight, the surround four times the centre, the centre's diameter
+  Spillmann's 4.5′ at the fovea, 1.7° at 15° out; the straight grid in closed
+  form, ``a_s(x)·a_s(y) − a_c(x)·a_c(y)``, discs and wavy lines on a raster
+  filtered exactly per cell: darker crossings where the centre is about as
+  wide as a line, none where one looks, the same with wavy lines.
+* :mod:`echo_tube` — the echo tube (the page ``echo``): a call into a tube
+  open at its far end, back after ``2L/c``; the walls damp it by Kirchhoff's
+  ``α = (1/(a·c))·√(π·f·ν)·(1 + (γ − 1)/√Pr)``, the open end lets the highs out
+  (Silva et al.'s fit to Levine and Schwinger, ``|R| = 1 − (ka)²/2``, ``0.6133·a``);
+  above ``f_c = 1.841·c/(π·d)`` the first cross mode comes back at
+  ``c·√(1 − (f_c/f)²)``, a clap's falling whistle; the echo in time by an
+  inverse transform of its own.
+* :mod:`drinking_bird` — the drinking bird (the page ``bird``): a heat engine
+  between the air and the wet head; the wet bulb from Stull's psychrometric
+  equation, dichloromethane's vapour by Antoine's, ``p(T) − p(T_h) = ρ·g·z``;
+  Güémez et al.'s bird, whose head cools towards the wet bulb as a first-order
+  system and tips at ``z = L + d/2``, a dip every ``τ·ln((T₀ − T_w)/(T_k −
+  T_w))`` plus a second; in saturated air it stands still.
+* :mod:`vestibular` — sinking with closed eyes (the page ``sinking``): the
+  inner ear feels the specific force ``g + a``; an acceleration under 0.067
+  m/s² goes unnoticed (Nesti et al. 2014), and the felt speed leaks as
+  ``dv̂/dt = â − v̂/τ``, τ = 2 s (the somatogravic illusion's); a platform's
+  start, steady sinking and braking in closed form, so its stop is felt as
+  rising.
+* :mod:`depth_amplifier` — the depth amplifier (the page ``depth``): mirrors
+  set the eyes' viewpoints ``b`` apart instead of ``e`` = 65 mm; the lines of
+  sight meet at ``2·atan(b/(2D))``, every disparity ``b/e`` times larger, read
+  by a brain that knows only ``e`` as a world shrunk by ``e/b`` (Helmholtz's
+  telestereoscope, 1857); stereo vision reaches ``b/(2·tan(η/2))``, 447 m for
+  the eyes, 20.6 km for 3 m at 30″. Closed forms.
+* :mod:`fire_whirl` — the fire whirl (the page ``tornado``): slats at the
+  angle ``α`` give the inflow the circulation ``Γ = 2πR·u·tan α``, carried in
+  as a Rankine vortex round a core as wide as the burner, stable by Rayleigh's
+  criterion; the flame without swirl by Heskestad's ``0.235·Q^(2/5) −
+  1.02·D``, the whirl by Hartl, Blackburn & Smits' ``H = 3.4·D·√Γ*``, the
+  taller of the two shown. Closed forms.
 * :mod:`leidenfrost` — the dancing drop: above the Leidenfrost point a drop
   floats on a film of its own vapour, ``e⁴ = 9μkΔT·r/(8ρ_v·L·ρ_w·g)``, and
   lives minutes; below it, touching, a second. One first-order equation for
@@ -439,6 +528,9 @@ the assumptions its module states.
 
 from staunlabor.domain.experiments.ames_window import believed_path_deg as trapezoid_believed_path_deg
 from staunlabor.domain.experiments.ames_window import mullions as trapezoid_mullions
+from staunlabor.domain.experiments.analemmatic_sundial import hour_point as sundial_hour_point
+from staunlabor.domain.experiments.analemmatic_sundial import least_hand_m as sundial_least_hand_m
+from staunlabor.domain.experiments.analemmatic_sundial import year_curve as sundial_year_curve
 from staunlabor.domain.experiments.arch import Arch as StoneArch
 from staunlabor.domain.experiments.arch import Load as ArchLoad
 from staunlabor.domain.experiments.arch import Shape as ArchShape
@@ -472,6 +564,16 @@ from staunlabor.domain.experiments.cannon import Ball, BallStack
 from staunlabor.domain.experiments.cannon import drop as cannon_drop
 from staunlabor.domain.experiments.cannon import figures as cannon_figures
 from staunlabor.domain.experiments.cannon import launch as cannon_launch
+from staunlabor.domain.experiments.cart_pole import top_weight as cart_pole_top_weight
+from staunlabor.domain.experiments.cart_pole_control import largest_eigenvalue as cart_pole_largest_eigenvalue
+from staunlabor.domain.experiments.cart_pole_control import riccati_residual as cart_pole_riccati_residual
+from staunlabor.domain.experiments.cart_pole_control import solve_planned as cart_pole_solve_planned
+from staunlabor.domain.experiments.cart_pole_run import least_rate_hz as cart_pole_least_rate_hz
+from staunlabor.domain.experiments.cart_pole_run import most_latency_s as cart_pole_most_latency_s
+from staunlabor.domain.experiments.cart_pole_run import run as run_cart_pole
+from staunlabor.domain.experiments.cart_pole_swing import find_path as cart_pole_find_path
+from staunlabor.domain.experiments.cart_pole_swing import path_limits as cart_pole_path_limits
+from staunlabor.domain.experiments.cart_pole_swing import polish as cart_pole_polish
 from staunlabor.domain.experiments.caustic import crossing as caustic_crossing
 from staunlabor.domain.experiments.chaos import DoublePendulum, lyapunov
 from staunlabor.domain.experiments.chaos import mode_rates as double_mode_rates
@@ -544,6 +646,9 @@ from staunlabor.domain.experiments.crowd_guess import band as guess_band
 from staunlabor.domain.experiments.crowd_guess import beaten as guess_beaten
 from staunlabor.domain.experiments.crowd_guess import within as guess_within
 from staunlabor.domain.experiments.decay import continuous as decay_continuous
+from staunlabor.domain.experiments.depth_amplifier import base_for_m as depth_base_for_m
+from staunlabor.domain.experiments.depth_amplifier import disparity_curve as depth_disparity_curve
+from staunlabor.domain.experiments.depth_amplifier import reach_curve as depth_reach_curve
 from staunlabor.domain.experiments.dice import average as dice_average
 from staunlabor.domain.experiments.dice import standard_error as dice_standard_error
 from staunlabor.domain.experiments.diver import Bottle, Diver
@@ -556,6 +661,19 @@ from staunlabor.domain.experiments.diver import step as diver_step
 from staunlabor.domain.experiments.doppler import mach as doppler_mach
 from staunlabor.domain.experiments.doppler import pitch_hz as doppler_pitch_hz
 from staunlabor.domain.experiments.doppler import window_s as doppler_window_s
+from staunlabor.domain.experiments.drinking_bird import measured_interval_s as bird_measured_interval_s
+from staunlabor.domain.experiments.drum_membrane import driven as drum_driven
+from staunlabor.domain.experiments.drum_membrane import figures as drum_figures
+from staunlabor.domain.experiments.drum_membrane import last_flash_s as drum_last_flash_s
+from staunlabor.domain.experiments.drum_membrane import nodal_diameters as drum_nodal_diameters
+from staunlabor.domain.experiments.drum_membrane import shares as drum_shares
+from staunlabor.domain.experiments.drum_membrane import struck_swing as drum_struck_swing
+from staunlabor.domain.experiments.echo_tube import cross_echo as echo_cross
+from staunlabor.domain.experiments.echo_tube import echo as echo_round_trip
+from staunlabor.domain.experiments.echo_tube import plane_echo as echo_plane
+from staunlabor.domain.experiments.echo_tube import spectrum as echo_spectrum
+from staunlabor.domain.experiments.echo_tube import sweep as echo_sweep
+from staunlabor.domain.experiments.echo_tube import trace as echo_trace
 from staunlabor.domain.experiments.electrostatic_dance import run as dance_run
 from staunlabor.domain.experiments.elephant import Elephant, ElephantRun, FloatingBall, Jet
 from staunlabor.domain.experiments.elephant import Move as ElephantMove
@@ -564,6 +682,7 @@ from staunlabor.domain.experiments.elephant import run as run_elephant
 from staunlabor.domain.experiments.film import Rings as FilmRings
 from staunlabor.domain.experiments.film import radius_at as film_radius_at
 from staunlabor.domain.experiments.film import tears as film_tears
+from staunlabor.domain.experiments.fire_whirl import inflow_turn_rad as tornado_inflow_turn_rad
 from staunlabor.domain.experiments.forest_fire import CHART_FORESTS as FOREST_CHART_FORESTS
 from staunlabor.domain.experiments.forest_fire import CHART_SIZES as FOREST_CHART_SIZES
 from staunlabor.domain.experiments.forest_fire import SWEEP_FORESTS as FOREST_SWEEP_FORESTS
@@ -600,11 +719,19 @@ from staunlabor.domain.experiments.gyroscope import suitcase_torque_n_m as gyro_
 from staunlabor.domain.experiments.harmonograph import Harmonograph, HarmonographPendulum, nearest_ratio
 from staunlabor.domain.experiments.harmonograph import draw as harmonograph_draw
 from staunlabor.domain.experiments.harmonograph import figures as harmonograph_figures
+from staunlabor.domain.experiments.hermann_grid import eccentricity_path as hermann_eccentricity_path
+from staunlabor.domain.experiments.hermann_grid import filtered as hermann_filtered
+from staunlabor.domain.experiments.hermann_grid import picture as hermann_picture
+from staunlabor.domain.experiments.hermann_grid import profile as hermann_profile
 from staunlabor.domain.experiments.hollow_face import eye_points as mask_eye_points
 from staunlabor.domain.experiments.hollow_face import gap_path_arcmin as mask_gap_path_arcmin
 from staunlabor.domain.experiments.hollow_face import turn_path_deg as mask_turn_path_deg
 from staunlabor.domain.experiments.inductor import flux_wb as inductor_flux_wb
 from staunlabor.domain.experiments.inductor import total_t as inductor_total_t
+from staunlabor.domain.experiments.ink_fractal import DLA_DIMENSION as INK_DLA_DIMENSION
+from staunlabor.domain.experiments.ink_fractal import newest_places as ink_newest_places
+from staunlabor.domain.experiments.ink_fractal import radius as ink_radius
+from staunlabor.domain.experiments.ink_fractal import words as ink_words
 from staunlabor.domain.experiments.jet import axis_normal as jet_axis_normal
 from staunlabor.domain.experiments.jet import axis_y as jet_axis_y
 from staunlabor.domain.experiments.kaleidoscope import extremes as kaleidoscope_extremes
@@ -725,6 +852,8 @@ from staunlabor.domain.experiments.rainbow import profile as rainbow_profile
 from staunlabor.domain.experiments.rainbow import ray_share as rainbow_ray_share
 from staunlabor.domain.experiments.rainbow import ring as rainbow_ring
 from staunlabor.domain.experiments.rainbow import trace as rainbow_trace
+from staunlabor.domain.experiments.random_walk import expected_visits as wander_expected_visits
+from staunlabor.domain.experiments.random_walk import home_by as wander_home_by
 from staunlabor.domain.experiments.reaction import blue_share as reaction_blue_share
 from staunlabor.domain.experiments.reaction import layer_poke as reaction_layer_poke
 from staunlabor.domain.experiments.reaction import layer_start as reaction_layer_start
@@ -782,11 +911,17 @@ from staunlabor.domain.experiments.string import Cord as StringCord
 from staunlabor.domain.experiments.string import figures as string_figures
 from staunlabor.domain.experiments.string import half_waves as string_half_waves
 from staunlabor.domain.experiments.string import strobe_m as string_strobe_m
+from staunlabor.domain.experiments.superconductor import bounce_m as superconductor_bounce_m
+from staunlabor.domain.experiments.superconductor import fallen_gap_m as superconductor_fallen_gap_m
+from staunlabor.domain.experiments.tea_leaves import core_flow as teacup_core_flow
+from staunlabor.domain.experiments.tea_leaves import press as teacup_press
+from staunlabor.domain.experiments.terrella import stormer_integral as terrella_stormer_integral
 from staunlabor.domain.experiments.thermal_image import spectral_radiance as thermal_spectral_radiance
 from staunlabor.domain.experiments.unstir import cranked as unstir_cranked
 from staunlabor.domain.experiments.vessel import DrainingVessel
 from staunlabor.domain.experiments.vessel import jet_path as vessel_jet_path
 from staunlabor.domain.experiments.vessel import level_exact as vessel_level_exact
+from staunlabor.domain.experiments.vestibular import felt_direction as sinking_felt_direction
 from staunlabor.domain.experiments.warm_front import parcel_c as front_parcel_c
 from staunlabor.domain.experiments.water_hose import LENGTH_MAX_M as HOSE_LENGTH_MAX_M
 from staunlabor.domain.experiments.water_hose import LENGTH_MIN_M as HOSE_LENGTH_MIN_M
@@ -831,6 +966,7 @@ __all__ = [
     "GLASS_BEAD",
     "HOSE_LENGTH_MAX_M",
     "HOSE_LENGTH_MIN_M",
+    "INK_DLA_DIMENSION",
     "LASER_NM",
     "METER_RANGE_A",
     "MODE_ROOT",
@@ -937,6 +1073,7 @@ __all__ = [
     "bicycle_figures",
     "bicycle_stable",
     "binocular_gap",
+    "bird_measured_interval_s",
     "blindspot_mm_per_px",
     "blindspot_side",
     "blocks_for_reach",
@@ -948,6 +1085,15 @@ __all__ = [
     "cannon_drop",
     "cannon_figures",
     "cannon_launch",
+    "cart_pole_find_path",
+    "cart_pole_largest_eigenvalue",
+    "cart_pole_least_rate_hz",
+    "cart_pole_most_latency_s",
+    "cart_pole_path_limits",
+    "cart_pole_polish",
+    "cart_pole_riccati_residual",
+    "cart_pole_solve_planned",
+    "cart_pole_top_weight",
     "caustic_crossing",
     "chair_analysis",
     "chill_freeze_minutes",
@@ -978,6 +1124,9 @@ __all__ = [
     "dance_run",
     "decay_continuous",
     "degrees_per_hour",
+    "depth_base_for_m",
+    "depth_disparity_curve",
+    "depth_reach_curve",
     "dice_average",
     "dice_standard_error",
     "diver_bubble_m3",
@@ -992,7 +1141,19 @@ __all__ = [
     "doppler_pitch_hz",
     "doppler_window_s",
     "double_mode_rates",
+    "drum_driven",
+    "drum_figures",
+    "drum_last_flash_s",
+    "drum_nodal_diameters",
+    "drum_shares",
+    "drum_struck_swing",
     "dry_rate",
+    "echo_cross",
+    "echo_plane",
+    "echo_round_trip",
+    "echo_spectrum",
+    "echo_sweep",
+    "echo_trace",
     "elephant_figures",
     "ellipk",
     "even_stack",
@@ -1024,6 +1185,10 @@ __all__ = [
     "harmonograph_draw",
     "harmonograph_figures",
     "height_at",
+    "hermann_eccentricity_path",
+    "hermann_filtered",
+    "hermann_picture",
+    "hermann_profile",
     "hopf_rho",
     "hose_figures",
     "hose_loci",
@@ -1032,6 +1197,9 @@ __all__ = [
     "inductor_total_t",
     "inertia",
     "inertia_ratio",
+    "ink_newest_places",
+    "ink_radius",
+    "ink_words",
     "jacobi",
     "jet_axis_normal",
     "jet_axis_y",
@@ -1134,6 +1302,7 @@ __all__ = [
     "roll",
     "rotation_share",
     "run_bicycle",
+    "run_cart_pole",
     "run_chaos",
     "run_coil",
     "run_compass",
@@ -1154,6 +1323,7 @@ __all__ = [
     "shepard_direction",
     "shepard_figures",
     "shepard_nearest_step",
+    "sinking_felt_direction",
     "siren_open_share",
     "sky_air_mass",
     "sky_brightness",
@@ -1198,9 +1368,17 @@ __all__ = [
     "string_figures",
     "string_half_waves",
     "string_strobe_m",
+    "sundial_hour_point",
+    "sundial_least_hand_m",
+    "sundial_year_curve",
+    "superconductor_bounce_m",
+    "superconductor_fallen_gap_m",
     "surface",
     "swing",
     "swing_hz",
+    "teacup_core_flow",
+    "teacup_press",
+    "terrella_stormer_integral",
     "thermal_spectral_radiance",
     "threshold_deg",
     "tiles_offset_path_deg",
@@ -1209,6 +1387,7 @@ __all__ = [
     "tiles_zoom",
     "timing_curve",
     "tolerance",
+    "tornado_inflow_turn_rad",
     "trapezoid_believed_path_deg",
     "trapezoid_mullions",
     "turning",
@@ -1216,6 +1395,8 @@ __all__ = [
     "vertical_rate",
     "vessel_jet_path",
     "vessel_level_exact",
+    "wander_expected_visits",
+    "wander_home_by",
     "water_spin",
     "waterwheel_behaviour",
     "wave_figures",

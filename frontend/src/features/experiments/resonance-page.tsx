@@ -11,7 +11,6 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
-import { HeldAnswer, useHeld } from "./held";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
 import { SoundSwitch, SpeedToggle } from "./play-controls";
@@ -33,9 +32,6 @@ const SWEEP_TO_HZ = 6.5;
  *  step with a rod, as the overview's preview is, it would be the answer to
  *  the card's "Find the beat" before the reader had looked for it. */
 const PLAY_START_HZ = SWEEP_FROM_HZ;
-/** A swing this wide, twenty times the table's millimetre, is a rod plainly
- *  found: the frequencies and the curves come out then. */
-const FOUND_M = 0.02;
 /** The sweep's pace: the one "The trick" quotes (half the swing, late). */
 const SWEEP_HZ_PER_S = 0.05;
 /** A sweep's recorded point every 100 ms of the run, and the chart redrawn
@@ -185,8 +181,6 @@ function ResonancePlay({
   const [frame, setFrame] = useState(() => ({ s: start(rack), drive: first, sweeping: false }));
   const [recorded, setRecorded] = useState<Sim["recorded"]>([]);
   const [chartDrive, setChartDrive] = useState(first);
-  const held = useHeld();
-  const { show } = held;
   const { running, setRunning } = useRunning({ preview, paused, initially: false });
   const [speedHere, setSpeed] = useState<Speed>(1);
   const [sound, setSound] = useState(false);
@@ -213,7 +207,6 @@ function ResonancePlay({
       }
     }
     setFrame({ s: m.s, drive: m.drive, sweeping: m.sweeping });
-    if (!preview && rack.lengths_m.some((_, rod) => swingM(m.s, rod, m.drive) >= FOUND_M)) show();
     if (noted) {
       setRecorded([...m.recorded]);
       setChartDrive(m.drive);
@@ -292,7 +285,10 @@ function ResonancePlay({
     setRunning(true);
     return true;
   });
-  const view = <RodsView rack={rack} s={frame.s} labels={preview || held.shown} />;
+  // The rods' own frequencies and the curves stand from the start, beside the
+  // sweep that finds them (Marcel, 2026-12-15: a button that sets the answer
+  // holds nothing back).
+  const view = <RodsView rack={rack} s={frame.s} labels />;
   if (preview) return view;
 
   const setDrive = (hz: number) => {
@@ -312,8 +308,6 @@ function ResonancePlay({
     setRecorded([]);
     setChartDrive(SWEEP_FROM_HZ);
     setRunning(true);
-    // The sweep is a search of its own: its record is drawn over the curves.
-    show();
   };
   const widest = Math.max(...swings);
   return (
@@ -391,14 +385,12 @@ function ResonancePlay({
           />
         </div>
       </div>
-      <HeldAnswer held={held}>
-        <figure className="space-y-1">
-          {chart}
-          <figcaption className="text-center text-caption text-muted">
-            {t("experiments.resonance.chart.caption")}
-          </figcaption>
-        </figure>
-      </HeldAnswer>
+      <figure className="space-y-1">
+        {chart}
+        <figcaption className="text-center text-caption text-muted">
+          {t("experiments.resonance.chart.caption")}
+        </figcaption>
+      </figure>
     </WidgetCard>
   );
 }

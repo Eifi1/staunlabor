@@ -23,7 +23,6 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { impact, start, step, STEP_S, type Cradle, type Pull } from "./simulate/cradle";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
-import { HeldAnswer, useHeld } from "./held";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { useRunning } from "./play";
 import { SpeedToggle } from "./play-controls";
@@ -245,10 +244,8 @@ function CradlePlay({
   const [rows, setRows] = useState(() => begin(cr, pull).rows);
   const { running, setRunning } = useRunning({ preview, paused, initially: false });
   const [speedHere, setSpeed] = useState<Speed>(1);
-  // What leaves the other end after the first knock, once the reader has let
-  // the balls go and seen it: the chart's first second.
-  const held = useHeld();
-  const show = held.show;
+  // What leaves the other end after the first knock stands open from the
+  // start: a readout that gives no answer away (Marcel, 2026-12-15).
   const speed = preview ? 1 : speedHere;
 
   useFrameLoop(running, (dt) => {
@@ -274,10 +271,7 @@ function CradlePlay({
     }
     if (preview && s.i * STEP_S > PREVIEW_S) sim.current = begin(cr, pull);
     setTh(sim.current.th);
-    if (closed) {
-      setRows([...sim.current.rows]);
-      show();
-    }
+    if (closed) setRows([...sim.current.rows]);
   });
 
   // "Set it up" (a check case's button): the build and the pull it names, the
@@ -408,9 +402,7 @@ function CradlePlay({
         <div className={`${SIDE.views} mx-auto w-full max-w-xl space-y-2`}>
           {view}
           <p className="text-sm text-secondary">{t("experiments.cradle.play.drag_hint")}</p>
-          <HeldAnswer held={held}>
-            <p className="text-sm text-secondary">{t("experiments.cradle.play.after", { speeds: after })}</p>
-          </HeldAnswer>
+          <p className="text-sm text-secondary">{t("experiments.cradle.play.after", { speeds: after })}</p>
         </div>
         <div className={SIDE.column}>
           <SliderField
@@ -442,7 +434,6 @@ function CradlePlay({
                 value: im.far_share * 100,
                 digits: 1,
                 unit: "%",
-                held: !held.shown,
               },
               {
                 key: "duration",
@@ -454,7 +445,7 @@ function CradlePlay({
               { key: "peak", label: t("experiments.cradle.play.peak"), value: im.peak_n, digits: 0, unit: "N" },
             ]}
           />
-          {held.shown && <p className="text-sm text-secondary">{t("experiments.cradle.play.far_hint")}</p>}
+          <p className="text-sm text-secondary">{t("experiments.cradle.play.far_hint")}</p>
         </div>
       </div>
       {/* One point is no line: the chart waits for the first second. */}

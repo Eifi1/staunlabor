@@ -26,7 +26,6 @@ import {
 } from "./simulate/elephant";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { HeldAnswer, useHeld } from "./held";
 import { STAGE } from "./stage";
 import { useElephantFigures, useExperimentsDefaults } from "./use-experiments";
 import { G } from "./simulate/constants";
@@ -136,9 +135,9 @@ function ElephantPlay({
   const locale = useLocale();
   const [tilt, setTilt] = useState(0);
   const [auto, setAuto] = useState(preview);
-  // How far it tilts before the ball falls, once the reader has seen it fall.
-  const held = useHeld();
-  const show = held.show;
+  // How far it tilts before the ball falls stands from the start, beside the
+  // switch that tilts it until it does (Marcel, 2026-12-15: a button that sets
+  // the answer holds nothing back).
   const { running, setRunning } = useRunning({ preview, paused });
   // The ball set on the trunk, once: a state's initialiser, so the render never
   // reads the ref the loop then steps.
@@ -175,7 +174,6 @@ function ElephantPlay({
     }
     moveStreaks(el, current, dt);
     setView(viewOf(el, current));
-    if (current.down !== null) show();
     if (auto) setTilt(Math.round(current.tilt));
   });
 
@@ -320,12 +318,9 @@ function ElephantPlay({
                 value: limit,
                 digits: 0,
                 unit: "°",
-                held: !held.shown,
               },
             ]}
           />
-          {/* The tile itself is the answer: until then, where it will be. */}
-          <HeldAnswer held={held}>{null}</HeldAnswer>
         </div>
       </div>
     </WidgetCard>
