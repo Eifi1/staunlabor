@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.30](https://github.com/Eifi1/staunlabor/compare/v0.1.29...v0.1.30) (2026-12-16)
+
+### Added
+
+* **exhibits:** the eighth series, fifteen exhibits with the inverted pendulum; held answers ([#26](https://github.com/Eifi1/staunlabor/issues/26)) ([bdd68b1](https://github.com/Eifi1/staunlabor/commit/bdd68b11823044734cb1fab325fd71e53de303c1))
+
 ## [0.1.29](https://github.com/Eifi1/staunlabor/compare/v0.1.28...v0.1.29) (2026-12-14)
 
 ### Added
