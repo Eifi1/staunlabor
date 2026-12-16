@@ -2,12 +2,12 @@
  * Kelvin's thunderstorm's page against a mocked engine whose answer is the real
  * engine's (`src/test/experiments.ts`): the water running with no spark yet,
  * every equation explained, the build's figures with the time between sparks
- * held back, the sliders changing the running twin, and a check case's
+ * among them, the sliders changing the running twin, and a check case's
  * "Set it up".
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { fireEvent, screen } from "@testing-library/react";
-import { E, legends, mockExperiments, setSlider, showAnswer, sliderText } from "@/test/experiments";
+import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { KelvinPage } from "./kelvin-page";
 import { useTried } from "./tried";
@@ -34,7 +34,7 @@ describe("Kelvin's thunderstorm", () => {
     expect(legends()).toHaveLength(14);
   });
 
-  it("gives the exhibit's 15 kV and first spark at 9.6 s, and the 5.0 s between sparks once asked", async () => {
+  it("gives the exhibit's 15 kV, the first spark at 9.6 s and the 5.0 s between sparks, all from the start", async () => {
     renderWithProviders(<KelvinPage />);
     await screen.findByRole("img", { name: E.kelvin.view });
     expect(screen.getByText("15.0")).toBeInTheDocument();
@@ -42,9 +42,8 @@ describe("Kelvin's thunderstorm", () => {
     expect(screen.getAllByText("9.6")).toHaveLength(2);
     expect(screen.getByText("0.56")).toBeInTheDocument();
     expect(screen.getByText("7.6")).toBeInTheDocument();
-    expect(screen.queryByText(E.kelvin.figures.interval)).not.toBeInTheDocument();
-    showAnswer();
     expect(screen.getByText(E.kelvin.figures.interval)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
     expect(screen.getByText("5.0")).toBeInTheDocument();
   });
 

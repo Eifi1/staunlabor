@@ -1,13 +1,13 @@
 /**
  * The heart in the coffee cup's page against a mocked engine whose answer is
  * the real engine's (`src/test/experiments.ts`): the sun's point half the
- * radius from the middle, held back until the light is tried, the lamp on
+ * radius from the middle, said from the start beside the curve's switch, the lamp on
  * the rim's a third, the second reflection's on the light's side, the lamp
  * moved away, and the check cases' "Set it up".
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { E, legends, mockExperiments, setSlider, showAnswer, sliderText } from "@/test/experiments";
+import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { CausticPage } from "./caustic-page";
 import { useTried } from "./tried";
@@ -43,18 +43,16 @@ describe("the heart in the coffee cup", () => {
     expect(cup.querySelectorAll("polyline")).toHaveLength(2);
   });
 
-  it("holds back where the point lies until the light is tried, then says half the radius", async () => {
+  it("says from the start that the point lies half the radius from the middle, holding nothing back", async () => {
     renderWithProviders(<CausticPage />);
     await screen.findByRole("img", { name: E.caustic.cup_view });
-    expect(screen.queryByText(status("0.50"))).not.toBeInTheDocument();
-    setSlider(E.caustic.play.rays, "800");
-    expect(await screen.findByText(status("0.50"))).toBeInTheDocument();
+    expect(screen.getByText(status("0.50"))).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
   });
 
   it("keeps the point where it is as the light goes round the cup", async () => {
     renderWithProviders(<CausticPage />);
     await screen.findByRole("img", { name: E.caustic.cup_view });
-    showAnswer();
     setSlider(E.caustic.play.direction, "90");
     expect(sliderText(E.caustic.play.direction)).toContain("90");
     expect(screen.getByText(status("0.50"))).toBeInTheDocument();

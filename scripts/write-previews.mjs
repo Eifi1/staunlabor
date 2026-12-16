@@ -210,6 +210,61 @@ const SETTLE = {
   // The coloured shadows 2.5 s into the hand's way to the wall and back in
   // 10 s, 45 cm out: the three lamps' shadows of the hand overlapping.
   shadows: 2500,
+  // The vibrating drumhead 0.5 s in: the (2, 1) mode under 217 flashes,
+  // seeming to swing at 0.96 Hz, half a swing from its start, its two nodal
+  // diameters dashed between the red and blue quarters.
+  drum: 500,
+  // The random walk 1.5 s in: the town's walker from the seed 1921, started a
+  // third of the way into his 300 steps, at step 190 at sixty a second, his
+  // way across the streets round the house.
+  wander: 1500,
+  // The inverted pendulum 0.3 s after the preview's nudge: two links on the
+  // cart at the page's controller, the top link leaning, the cart running
+  // under it to catch it.
+  cartpole: 300,
+  // The tea leaves 4 s after the preview's stir: the flakes on their way from
+  // the floor's edge spiralling in, most within a few centimetres of the middle.
+  teacup: 4000,
+  // The terrella 3 s in: electrons flying in from the left, most of them
+  // turned away by the field, the first strikes glowing round both poles.
+  terrella: 3000,
+  // The sundial you stand in 1.5 s into its day on 21 June, two hours a second from
+  // noon by the clock: the shadow near 1:30 p.m. true time, short, to the
+  // north-east of the person on the date scale's summer end.
+  sundial: 1500,
+  // The sparkling grid holds still: the page's grid, black squares and white
+  // lines, whose grey spots are the viewer's own.
+  hermann: 500,
+  // The branching ink 4.5 s in: the first cluster of 2000 nearly grown, its
+  // newest tenth in colour at the tips, the dashed launch ring round it.
+  ink: 4500,
+  // The echo tube 2.4 s in, its clock six times slower: 0.25 s after the clap,
+  // the plane wave on its way back 14 m from the opening, the cross mode's
+  // parts strung out behind it.
+  echo: 2400,
+  // The floating superconductor 1.2 s in, a tenth of real time: the disc 9.5 mm
+  // over the magnet, pushed every 0.25 s of its own time, half-way through a
+  // bounce, the two images faint behind it.
+  superconductor: 1200,
+  // The coin sorter 1 s in, a quarter of real time: the magnet gone past the
+  // track's end, the aluminium coin two thirds of the way to its 88 cm, the
+  // copper and silver coins short of theirs, the cupronickel coin down.
+  coins: 1000,
+  // The drinking bird 6 s into its first rise in the page's room: upright and
+  // leaning a little, the red column two thirds of the way up the neck, the
+  // glass of water in front; it tips at 8.8 s.
+  bird: 6000,
+  // Sinking with closed eyes 7 s in: the platform stopped 60 cm down 0.7 s
+  // before, the felt figure 13 cm down and rising, its arrow up.
+  sinking: 7000,
+  // Eyes three metres apart 4 s into the mirrors' opening and closing in 8 s:
+  // the mirrors wide open, 3 m, the house a toy 26 cm tall 4.3 m away, the
+  // church tower and the mountain named at the edge with their seeming distances.
+  depth: 4000,
+  // The fire whirl 3 s into the slats' turn from radial to 65° and back in
+  // 8 s: the slats at 55°, the flame grown into a slender whirling column
+  // twice the dashed plain flame's 24 cm.
+  tornado: 3000,
 };
 /** JPEG at this quality: a card is 60–150 kB, under WhatsApp's limit for a
  *  large picture, which a PNG of the same card is not. */

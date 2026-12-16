@@ -10,7 +10,6 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { ExhibitFrame } from "./exhibit-frame";
-import { HeldAnswer, useHeld, type Held } from "./held";
 import { KelvinComputed, KelvinModel, KelvinTrick } from "./kelvin-sections";
 import { type Drop, KelvinView, NEGATIVE_HUE, POSITIVE_HUE, TRACE_S, TraceView } from "./kelvin-views";
 import { useRunning } from "./play";
@@ -96,7 +95,6 @@ export function KelvinPage() {
   const [build, setBuild] = useState<KelvinDropperRequest | null>(null);
   // A check case's "Set it up" starts the water anew: a new play.
   const [run, setRun] = useState(0);
-  const held = useHeld();
   const dropper = build ?? defaults.data?.kelvin ?? null;
   useTakeCheckRequest("kelvin", dropper, (setting, current) => {
     const next = dropperOf(current, setting);
@@ -124,8 +122,8 @@ export function KelvinPage() {
       ) : (
         <>
           {/* The sliders change the running twin; only a case's "Set it up" starts it anew. */}
-          <KelvinPlay key={run} dropper={dropper} onChange={setBuild} onSpark={held.show} />
-          <KelvinFigures dropper={dropper} held={held} />
+          <KelvinPlay key={run} dropper={dropper} onChange={setBuild} />
+          <KelvinFigures dropper={dropper} />
         </>
       )}
     </ExhibitFrame>
@@ -142,13 +140,11 @@ export function KelvinPreview({ paused }: PreviewProps) {
 function KelvinPlay({
   dropper,
   onChange,
-  onSpark,
   preview = false,
   paused = false,
 }: {
   dropper: Dropper;
   onChange?: (next: Dropper) => void;
-  onSpark?: () => void;
 } & PreviewMode) {
   const { t } = useTranslation();
   const locale = useLocale();
@@ -195,7 +191,6 @@ function KelvinPlay({
     if (step.sparks.length > 0) {
       s.sparks += step.sparks.length;
       s.glow = SPARK_GLOW_S;
-      onSpark?.();
     } else {
       s.glow = Math.max(0, s.glow - dt);
     }
@@ -321,7 +316,9 @@ function KelvinPlay({
 }
 
 /** What the build gives: the growth, the breakdown, the waits, the spark. */
-function KelvinFigures({ dropper, held }: { dropper: Dropper; held: Held }) {
+/** The figures, the time between sparks among them, open from the start: a
+ *  readout that gives no answer away (Marcel, 2026-12-15). */
+function KelvinFigures({ dropper }: { dropper: Dropper }) {
   const { t } = useTranslation();
   const shown = figures(dropper);
   return (
@@ -355,7 +352,6 @@ function KelvinFigures({ dropper, held }: { dropper: Dropper; held: Held }) {
             value: shown.interval_s,
             digits: 1,
             unit: "s",
-            held: !held.shown,
           },
           {
             key: "spark",
@@ -380,7 +376,6 @@ function KelvinFigures({ dropper, held }: { dropper: Dropper; held: Held }) {
           },
         ]}
       />
-      <HeldAnswer held={held}>{null}</HeldAnswer>
     </WidgetCard>
   );
 }

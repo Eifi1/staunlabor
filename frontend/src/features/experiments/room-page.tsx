@@ -9,7 +9,6 @@ import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { ExhibitFrame } from "./exhibit-frame";
-import { HeldAnswer, useHeld, type Held } from "./held";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { RoomBuild, RoomComputed, RoomModel, RoomTrick } from "./room-sections";
 import { type Build, PeepholeView, PlanView, RATIO, type Who, along, clamp, realRoom } from "./room-views";
@@ -41,11 +40,7 @@ export function RoomPage() {
   const [built, setBuilt] = useState<Build | null>(null);
   const data = defaults.data?.room;
   const b = built ?? (data ? buildFrom(data) : null);
-  const held = useHeld();
-  const change = (next: Build) => {
-    setBuilt(next);
-    held.show();
-  };
+  const change = (next: Build) => setBuilt(next);
   return (
     <ExhibitFrame
       exhibit="room"
@@ -64,7 +59,7 @@ export function RoomPage() {
         <BuildPending pending={defaults.isPending} error={defaults.error} />
       ) : (
         <>
-          <RoomPlay b={b} onBuild={change} held={held} />
+          <RoomPlay b={b} onBuild={change} />
           <RoomBuild b={b} onBuild={change} />
         </>
       )}
@@ -89,10 +84,9 @@ function statusKey(b: Build, adult: number, child: number): string {
 function RoomPlay({
   b,
   onBuild,
-  held,
   preview = false,
   paused = false,
-}: { b: Build; onBuild?: (next: Build) => void; held?: Held } & PreviewMode) {
+}: { b: Build; onBuild?: (next: Build) => void } & PreviewMode) {
   const { t } = useTranslation();
   const locale = useLocale();
   const [time, setTime] = useState(0);
@@ -145,7 +139,8 @@ function RoomPlay({
   const room = realRoom(b);
   const adult = seen(room, b.adult);
   const child = seen(room, b.child);
-  const answer = !(held?.shown ?? true);
+  // How tall the two seem, open from the start: a readout of the room as
+  // built, which gives no answer away (Marcel, 2026-12-15).
   const tiles: Tile[] = [
     {
       key: "adult",
@@ -153,7 +148,6 @@ function RoomPlay({
       value: adult.apparent_m,
       digits: 2,
       unit: "m",
-      held: answer,
     },
     {
       key: "child",
@@ -161,7 +155,6 @@ function RoomPlay({
       value: child.apparent_m,
       digits: 2,
       unit: "m",
-      held: answer,
     },
     {
       key: "ratio",
@@ -169,7 +162,6 @@ function RoomPlay({
       value: child.apparent_m / adult.apparent_m,
       digits: 2,
       unit: "×",
-      held: answer,
     },
     {
       key: "adult_distance",
@@ -192,16 +184,12 @@ function RoomPlay({
       <div className={`${SIDE.grid} ${STAGE.twoWithSide}`}>
         <div className={SIDE.views}>{views}</div>
         <div className={SIDE.column}>
-          {held && (
-            <HeldAnswer held={held}>
-              <p className="text-sm font-medium text-primary" role="status">
-                {t(`experiments.room.status.${statusKey(b, adult.apparent_m, child.apparent_m)}`, {
-                  adult: formatNumber(adult.apparent_m, 2, locale),
-                  child: formatNumber(child.apparent_m, 2, locale),
-                })}
-              </p>
-            </HeldAnswer>
-          )}
+          <p className="text-sm font-medium text-primary" role="status">
+            {t(`experiments.room.status.${statusKey(b, adult.apparent_m, child.apparent_m)}`, {
+              adult: formatNumber(adult.apparent_m, 2, locale),
+              child: formatNumber(child.apparent_m, 2, locale),
+            })}
+          </p>
           <Switch
             label={t("experiments.room.play.distorted")}
             description={t("experiments.room.play.distorted_hint")}

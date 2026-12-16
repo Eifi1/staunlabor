@@ -11,7 +11,6 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { useGlidingTones, type Voice } from "./doppler-sound";
 import { ExhibitFrame } from "./exhibit-frame";
-import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
 import { SoundSwitch } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -112,7 +111,6 @@ export function RampPage() {
   const [chosen, setShares] = useState<number[] | null>(null);
   const ramp = built ?? (start ? rampOf(start) : null);
   const shares = chosen ?? (start ? sharesOf(rampOf(start), "equal", start.count) : null);
-  const held = useHeld();
   return (
     <ExhibitFrame
       exhibit="ramp"
@@ -130,7 +128,7 @@ export function RampPage() {
         <BuildPending pending={defaults.isPending} error={defaults.error} />
       ) : (
         <>
-          <RampPlay ramp={ramp} shares={shares} onShares={setShares} onRamp={setBuilt} held={held} />
+          <RampPlay ramp={ramp} shares={shares} onShares={setShares} onRamp={setBuilt} />
           <RampBuild ramp={ramp} onChange={setBuilt} />
         </>
       )}
@@ -167,7 +165,6 @@ function RampPlay({
   shares,
   onShares,
   onRamp,
-  held,
   preview = false,
   paused = false,
 }: {
@@ -175,7 +172,6 @@ function RampPlay({
   shares: readonly number[];
   onShares?: (next: number[]) => void;
   onRamp?: (next: Ramp) => void;
-  held?: Held;
 } & PreviewMode) {
   const { t } = useTranslation();
   const [run, setRun] = useState<Run | null>(preview ? { pushed: false } : null);
@@ -201,8 +197,6 @@ function RampPlay({
     const after = preview ? (before + step) % (end + PREVIEW_REST_S) : before + step;
     ticked.current = after;
     setClock(after);
-    // Arrived with the bells ringing an even beat: the answer is out.
-    if (!preview && before < end && after >= end && shown.unevenness < EVEN_WITHIN) held?.show();
   });
 
   const roll = (next: boolean) => {
@@ -295,11 +289,13 @@ function RampPlay({
           sound={{ on: soundOn, setOn: setSound, volume, setVolume, available: tones.available }}
         />
       </div>
-      {held && (
-        <HeldAnswer held={held}>
+      {/* Open from the start, beside the button that spaces the bells so
+          (Marcel, 2026-12-15: a button that sets the answer holds nothing back). */}
+      {!preview && (
+        <div>
           <p className="text-sm font-medium text-primary">{t("experiments.ramp.play.verdict")}</p>
           <EvenAnswer ramp={ramp} count={bells.length} />
-        </HeldAnswer>
+        </div>
       )}
     </WidgetCard>
   );

@@ -10,7 +10,6 @@ import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { ExhibitFrame } from "./exhibit-frame";
-import { HeldAnswer, useHeld, type Held } from "./held";
 import { DISTANCE_M, MaskBuild, MaskComputed, MaskModel, MaskTrick, clamp } from "./mask-sections";
 import { BELIEVED_HUE, FaceView, PlanView, VISITOR_HUE, clampView } from "./mask-views";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -38,11 +37,7 @@ export function MaskPage() {
   const [built, setBuilt] = useState<Mask | null>(null);
   const [view, setView] = useState(START_DEG);
   const m = built ?? defaults.data?.mask ?? null;
-  const held = useHeld();
-  const build = (next: Mask) => {
-    setBuilt(makeMask(next));
-    held.show();
-  };
+  const build = (next: Mask) => setBuilt(makeMask(next));
   return (
     <ExhibitFrame
       exhibit="mask"
@@ -61,7 +56,7 @@ export function MaskPage() {
         <BuildPending pending={defaults.isPending} error={defaults.error} />
       ) : (
         <>
-          <MaskPlay m={m} viewDeg={view} onView={setView} onBuild={build} held={held} />
+          <MaskPlay m={m} viewDeg={view} onView={setView} onBuild={build} />
           <MaskBuild m={m} viewDeg={view} onBuild={build} />
         </>
       )}
@@ -87,7 +82,6 @@ function MaskPlay({
   viewDeg,
   onView,
   onBuild,
-  held,
   preview = false,
   paused = false,
 }: {
@@ -95,7 +89,6 @@ function MaskPlay({
   viewDeg: number;
   onView?: (deg: number) => void;
   onBuild?: (next: Mask) => void;
-  held?: Held;
 } & PreviewMode) {
   const { t } = useTranslation();
   const locale = useLocale();
@@ -105,7 +98,7 @@ function MaskPlay({
   const at = preview ? PREVIEW_SWING_DEG * Math.sin((2 * Math.PI * time) / PREVIEW_WALK_S) : viewDeg;
   const now = seen(m, at);
   // A check case's "Set it up": the visitor's place, the eye's distance, the
-  // mask's side and the lamp if the case names one; the answer comes out.
+  // mask's side and the lamp if the case names one.
   useCheckSetting("mask", (setting) => {
     if (preview) return false;
     const side = SIDES.find((s) => s === setting.side);
@@ -116,14 +109,9 @@ function MaskPlay({
       light,
     });
     onView?.(clampView(settingNumber(setting, "view_deg", viewDeg)));
-    held?.show();
     return true;
   });
-  const walk = (deg: number) => {
-    onView?.(deg);
-    // A step along the arc is the exhibit tried: the answer comes out.
-    held?.show();
-  };
+  const walk = (deg: number) => onView?.(deg);
   const views = (
     <div className="view-group grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-start">
       <figure className="space-y-1">
@@ -146,7 +134,9 @@ function MaskPlay({
   );
   if (preview) return views;
 
-  const answer = !(held?.shown ?? true);
+  // How far it seems to turn, and the words for it, open from the start: a
+  // readout of where the visitor stands, which gives no answer away (Marcel,
+  // 2026-12-15).
   const tiles: Tile[] = [
     {
       key: "turn",
@@ -154,7 +144,6 @@ function MaskPlay({
       value: now.apparent_deg,
       digits: 1,
       unit: "°",
-      held: answer,
     },
     {
       key: "past",
@@ -162,7 +151,6 @@ function MaskPlay({
       value: now.past_deg,
       digits: 1,
       unit: "°",
-      held: answer,
     },
   ];
   const words = {
@@ -175,13 +163,9 @@ function MaskPlay({
       <div className={`${SIDE.grid} ${STAGE.twoWithSide}`}>
         <div className={SIDE.views}>{views}</div>
         <div className={SIDE.column}>
-          {held && (
-            <HeldAnswer held={held}>
-              <p className="text-sm font-medium text-primary" role="status">
-                {t(`experiments.mask.status.${statusKey(m, viewDeg)}`, words)}
-              </p>
-            </HeldAnswer>
-          )}
+          <p className="text-sm font-medium text-primary" role="status">
+            {t(`experiments.mask.status.${statusKey(m, viewDeg)}`, words)}
+          </p>
           <ToggleGroup
             label={t("experiments.mask.play.side")}
             labelPlacement="above"

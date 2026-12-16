@@ -1,13 +1,13 @@
 /**
  * The pulsing reaction's page against a mocked engine whose answer is the
  * real engine's (`src/test/experiments.ts`): the beaker and the layer it
- * draws, what it says the beaker does as the factor moves, the period it
- * holds back, the tap on the layer, what the layer does with a whole wave and
+ * draws, what it says the beaker does as the factor moves, the period open
+ * from the start, the tap on the layer, what the layer does with a whole wave and
  * a broken one, and how many equations it explains.
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { E, legends, mockExperiments, setSlider, showAnswer } from "@/test/experiments";
+import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { ReactionPage } from "./reaction-page";
 import { useTried } from "./tried";
@@ -50,12 +50,11 @@ describe("the pulsing reaction", () => {
     expect(legends()).toHaveLength(12);
   });
 
-  it("holds back how often the beaker turns blue until asked", async () => {
+  it("says from the start how often the beaker turns blue, holding nothing back", async () => {
     renderWithProviders(<ReactionPage />);
     await screen.findByRole("img", { name: E.reaction.play.view });
-    expect(screen.queryByText(E.reaction.figures.period)).not.toBeInTheDocument();
-    showAnswer();
     expect(screen.getByText(E.reaction.figures.period)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
   });
 
   it("says the page's beaker keeps switching, every 6.2 minutes", async () => {

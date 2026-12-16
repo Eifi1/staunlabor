@@ -149,6 +149,7 @@ UNROUTED = (
     "album",
     "egg",
     "forest",
+    "wander",
     "blindspot",
     "guess",
     "ice",
@@ -163,6 +164,20 @@ UNROUTED = (
     "launcher",
     "chill",
     "shadows",
+    "drum",
+    "cartpole",
+    "teacup",
+    "terrella",
+    "hermann",
+    "sundial",
+    "ink",
+    "echo",
+    "superconductor",
+    "coins",
+    "bird",
+    "sinking",
+    "depth",
+    "tornado",
 )
 
 

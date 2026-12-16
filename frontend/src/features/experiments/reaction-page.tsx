@@ -21,12 +21,10 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
-import { HeldAnswer, useHeld, type Held } from "./held";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
 import { SpeedToggle } from "./play-controls";
 import {
-  FLASH_X,
   LAYER,
   Q,
   STEP_TAU,
@@ -103,7 +101,6 @@ export function ReactionPage() {
   const { t } = useTranslation();
   const defaults = useExperimentsDefaults();
   const [build, setBuild] = useState<Reaction | null>(null);
-  const held = useHeld();
   const r = build ?? defaults.data?.reaction ?? null;
   useTakeCheckRequest("reaction", r, (setting, current) => {
     const next = caseBuild(current, setting);
@@ -126,7 +123,7 @@ export function ReactionPage() {
         <BuildPending pending={defaults.isPending} error={defaults.error} />
       ) : (
         <>
-          <BeakerPlay key={JSON.stringify(r)} r={r} held={held} onChange={setBuild} />
+          <BeakerPlay key={JSON.stringify(r)} r={r} onChange={setBuild} />
           <LayerPlay />
         </>
       )}
@@ -197,28 +194,26 @@ function shownRun(r: Reaction): Beaker {
   return lastRun.beaker;
 }
 
-/** The beaker's state between frames: where it is, its step count, the steps
- *  owed, and the flashes seen. */
+/** The beaker's state between frames: where it is, its step count and the
+ *  steps owed. */
 interface Sim {
   x: number;
   z: number;
   steps: number;
   owed: number;
-  flashes: number;
 }
 
 function startSim(r: Reaction): Sim {
   const [x, z] = start(r);
-  return { x, z, steps: 0, owed: 0, flashes: 0 };
+  return { x, z, steps: 0, owed: 0 };
 }
 
 function BeakerPlay({
   r,
-  held,
   onChange,
   preview = false,
   paused = false,
-}: { r: Reaction; held?: Held; onChange?: (next: Reaction) => void } & PreviewMode) {
+}: { r: Reaction; onChange?: (next: Reaction) => void } & PreviewMode) {
   const { t } = useTranslation();
   const sim = useRef<Sim>(startSim(r));
   const { running, setRunning } = useRunning({ preview, paused });
@@ -226,7 +221,6 @@ function BeakerPlay({
   const speed = preview ? 240 : speedHere;
   const [frame, setFrame] = useState(() => ({ z: start(r)[1], tau: 0 }));
   const eps = epsilon(r);
-  const show = held?.show;
 
   useFrameLoop(running, (dt) => {
     const s = sim.current;
@@ -235,12 +229,10 @@ function BeakerPlay({
     s.owed -= steps;
     for (let k = 0; k < steps; k++) {
       const [nx, nz] = implicitStep(r.f, eps, Q, s.x, s.z, STEP_TAU);
-      if (s.x < FLASH_X && FLASH_X <= nx) s.flashes += 1;
       s.x = nx;
       s.z = nz;
       s.steps += 1;
     }
-    if (s.flashes >= 2) show?.();
     setFrame({ z: s.z, tau: s.steps * STEP_TAU });
   });
 
@@ -300,7 +292,7 @@ function BeakerPlay({
             hint={t("experiments.reaction.play.f_hint")}
             onChange={(f) => onChange?.({ ...r, f })}
           />
-          <BeakerFigures r={r} held={held} />
+          <BeakerFigures r={r} />
         </div>
       </div>
     </WidgetCard>
@@ -313,7 +305,9 @@ function verdictKey(r: Reaction, kind: Behaviour): string {
   return blueShare(r.f, steadyX(r.f, Q)) > 0.5 ? "resting_blue" : "resting_red";
 }
 
-function BeakerFigures({ r, held }: { r: Reaction; held?: Held }) {
+/** The figures, the period among them, open from the start: a readout that
+ *  gives no answer away (Marcel, 2026-12-15). */
+function BeakerFigures({ r }: { r: Reaction }) {
   const { t } = useTranslation();
   // The run is 120 000 steps: while the slider moves, the last one stays.
   const later = useDeferredValue(r);
@@ -343,11 +337,9 @@ function BeakerFigures({ r, held }: { r: Reaction; held?: Held }) {
             value: period === null ? null : (period * tauS(later)) / 60,
             digits: 1,
             unit: "min",
-            held: !held?.shown,
           },
         ]}
       />
-      {held && <HeldAnswer held={held}>{null}</HeldAnswer>}
     </div>
   );
 }

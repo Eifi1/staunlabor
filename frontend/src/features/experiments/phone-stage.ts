@@ -240,6 +240,11 @@ interface Stage {
   gap: number;
   /** The next picture, which docks beside the view, if the part has one. */
   dock: Dock | null;
+  /** How far down the part the view's box may go, from the part's top: the
+   *  foot of the box it sticks in (its content, less the view's margin). The
+   *  part itself, or a card that keeps its own view (`SIDE.own`), whose foot
+   *  comes before the part's. */
+  foot: number;
 }
 
 /** How far a picture has docked, 0 to 1: from when its top (unstuck) rises
@@ -536,6 +541,7 @@ function measureViews(
     const row = rows[i];
     return {
       view,
+      foot: footOf(view) - part.top,
       offset: box.top - part.top,
       height: box.height,
       top: tops[i],
@@ -547,6 +553,25 @@ function measureViews(
   });
   views.forEach((el, i) => (el.style.position = inline[i]));
   return stages;
+}
+
+/** The bottom of the box `view` sticks in, as far as its margin box may go:
+ *  the content edge of its nearest ancestor that makes a box (a card laid
+ *  flat, `display: contents`, makes none), less the view's own margin below.
+ *  On /contact each card keeps its view, and the part's foot, taken for
+ *  every view, came after the card's: the picture left its card 16 px before
+ *  its row of buttons (the gap under it grew from 16 to 32 px; measured at
+ *  390 px, 2026-12-15, and 16 px throughout since). */
+function footOf(view: Box): number {
+  let holder = view.parentElement;
+  while (holder && getComputedStyle(holder).display === "contents") holder = holder.parentElement;
+  if (!holder) return view.getBoundingClientRect().bottom;
+  const style = getComputedStyle(holder);
+  const content =
+    holder.getBoundingClientRect().bottom -
+    (parseFloat(style.borderBottomWidth) || 0) -
+    (parseFloat(style.paddingBottom) || 0);
+  return content - (parseFloat(getComputedStyle(view).marginBottom) || 0);
 }
 
 /** The docked picture's measure, and its box made sticky where it docks:
@@ -690,8 +715,8 @@ export function footShift(
 
 /** A view shrunk, and nothing docked beside it (yet, or any more). */
 function drawUndocked(s: PhoneState, one: Stage, part: DOMRect, scale: number) {
-  const { view, height, dock } = one;
-  const dy = footShift(one, part, height * scale);
+  const { view, height, dock, foot } = one;
+  const dy = footShift(one, { top: part.top, bottom: part.top + foot }, height * scale);
   const moves = [dy !== 0 ? `translateY(${dy}px)` : "", scale < 1 ? `scale(${scale})` : ""].filter(Boolean);
   view.style.transform = moves.join(" ");
   view.style.removeProperty("transform-origin");

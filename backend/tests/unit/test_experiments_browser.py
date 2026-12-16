@@ -484,6 +484,27 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert max(f["size"] for f in woods["fires"]) == woods["constants"]["MOST_SIZE"], "the largest forest"
     assert any(r["seed"] + r["forests"] > 2**32 for r in woods["runs"]), "a run past 2³² − 1"
     assert {e["size"] for e in woods["exact"]} == set(range(1, woods["constants"]["MOST_EXACT"] + 1)), "every count"
+    walks = stored["wander"]
+    assert {w["walk"]["first_return"] < 0 for w in walks["walks"]} == {True, False}, "walkers home again, and not"
+    assert {w["dimension"] for w in walks["walks"]} == {1, 2, 3}, "the street, the town and space"
+    assert max(w["steps"] for w in walks["walks"]) == walks["constants"]["MOST_STEPS"], "the longest walk"
+    assert any(k["seed"] + k["walkers"] > 2**32 for k in walks["crowds"]), "a crowd past 2³² − 1"
+    sinks = stored["sinking"]["platforms"]
+    assert {k["figures"]["noticed"] for k in sinks} == {True, False}, "a start felt, and one under the threshold"
+    assert any(k["phases"][1]["duration_s"] < 1e-9 for k in sinks), "a drop too short for its top speed"
+    assert {d for k in sinks for d in k["felt"]} == {"down", "still", "up"}, "felt sinking, nothing, and rising"
+    assert {k["platform"]["eyes_open"] for k in sinks} == {True, False}, "eyes closed, and open"
+    inks = stored["ink"]
+    assert {r["sticking"] == 1 for r in inks["runs"]} == {True, False}, "sticking at once, and after tries"
+    assert min(r["sticking"] for r in inks["runs"]) == inks["constants"]["LEAST_STICKING"], "the least sticking"
+    assert {r["dimension"] is None for r in inks["runs"]} == {True, False}, "runs too small to fit, and fitted"
+    assert any(r["counts"]["walkers"] == 0 for r in inks["runs"]), "a lone seed"
+    assert all(r["counts"]["killed"] > 0 for r in inks["runs"] if r["particles"] > 1), "walkers removed far away"
+    depth = stored["depth"]
+    things = [t for k in depth["devices"] for f in (k["figures"], k["edges"]) for t in f["things"]]
+    flags = {(t["stands_out"], t["eyes_stand_out"]) for t in things}
+    assert flags >= {(True, True), (True, False), (False, False)}, "deep through the mirrors only, both, neither"
+    assert {k["device"]["base_m"] for k in depth["devices"]} >= {0.065, 3.0}, "the eyes alone, and the widest mirrors"
     spots = stored["blindspot"]["cards"]
     assert {v for k in spots for v in k["covered"]} == {"gone", "partly", "seen"}, "a dot gone, cut, and seen"
     assert {k["range_mm"] is None for k in spots} == {True, False}, "dots that fit the spot, and too wide"
@@ -584,6 +605,93 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert {k["scene"]["lamp_m"] for k in lit["scenes"]} >= {0.0, 0.2}, "point lamps, and the largest"
     assert lit["discs"][-2]["area"] > 0 and lit["discs"][1]["area"] == 0.0, "a disc on a corner, and one outside"
     assert None in lit["chromaticities"] and lit["encoded"][2] == 0.0031308 * 12.92, "black, and the curve's knee"
+    drum = stored["drum"]
+    looks = [k["figures"] for mb in drum["membranes"] for k in mb["looks"]]
+    assert {f["still"] for f in looks} == {True, False}, "a mode frozen by the lamp, and modes moving"
+    assert {s["rho0"] for s in drum["strikes"]} >= {0.0, drum["constants"]["STRIKE_MOST"]}, "the middle, the farthest"
+    assert any(0.0 in s["shares"] for s in drum["strikes"]), "a strike that leaves a mode out"
+    assert {0.0, drum["constants"]["MOST_X"]} <= set(drum["xs"]), "the series from naught to its end"
+    tea = stored["teacup"]
+    inflows = {f["inflow_m_s"] > 0 for k in tea["cups"] for s in k["spins"] for f in s["figures"] if f["inflow_m_s"]}
+    assert inflows == {True, False}, "the floor's water flowing in, and out"
+    assert any(f["layer_m"] == 0.0 for k in tea["cups"] for s in k["spins"] for f in s["figures"]), "nothing turning"
+    wall = tea["constants"]["CUP_RADIUS_M"] - tea["constants"]["FLAKE_HALF_M"]
+    kept = [step["tea"]["r_m"] for run in tea["runs"] for step in run["kept"]]
+    assert any(wall in r for r in kept) and any(max(r) < 0.01 for r in kept), "flakes at the wall, and gathered"
+    assert [0.0, 0.0] in tea["flakes"], "a flake the water is too slow to move"
+    globe = stored["terrella"]
+    kinds = {fl["kind"] for k in globe["settings"] for fl in k["flights"]}
+    assert {"hit", "escaped"} <= kinds, "electrons that strike, and electrons turned away"
+    assert {k["figures"]["stormer_latitude_deg"] == 0.0 for k in globe["settings"]} == {True, False}, "all open, or not"
+    assert {k["terrella"]["tilt_deg"] for k in globe["settings"]} >= {-45.0, 0.0, 60.0}, "upright, tilted both ways"
+    assert any(fl["path"] and fl["kind"] == "hit" for fl in globe["kept"]), "a kept path that ends on the globe"
+    assert len(globe["struck"]) == 40, "the page's first 3000 electrons' strikes"
+    pole = stored["cartpole"]
+    assert {r["run"]["failed"] for r in pole["runs"]} == {"", "fell", "rail", "lost"}, "held, fallen, railed, lost"
+    modes = {m for r in pole["runs"] for _, m in r["run"]["modes"]}
+    assert modes == {"balance", "energy", "track", "off"}, "every mode of the controller"
+    assert {d["holds"] for k in pole["chains"] for d in k["designs"]} == {True, False}, "verdicts both ways"
+    assert {d["delay"] for k in pole["chains"] for d in k["designs"]} >= {0, 2, 10}, "latencies of 0, 2, 10 samples"
+    assert {p["links"] for p in pole["paths"]} == {2, 3}, "both stored paths"
+    dials = stored["sundial"]
+    readings = [r for k in dials["dials"] for r in k["readings"]]
+    assert {r["shadow_m"] is None for r in readings} == {True, False}, "the Sun down, and up"
+    assert {r["summer"] for r in readings} == {True, False}, "summer time, and winter time"
+    assert {r["reaches"] for r in readings if r["shadow_m"] is not None} == {True, False}, "shadows short and long"
+    assert {r["lead_min"] > 0 for r in readings} == {True, False}, "a clock ahead of the Sun, and behind it"
+    assert {m["clock_h"] for m in dials["moments"]} >= {0.0, 24.0}, "midnight, and the clock's last instant"
+    assert {c["leap"] for c in dials["calendar"]} == {True, False} and dials["leap_length"] == 366, "leap years"
+    grids = stored["hermann"]["grids"]
+    assert {(k["grid"]["discs"], k["grid"]["wavy"]) for k in grids} == {(a, b) for a in (0, 1) for b in (0, 1)}
+    assert {k["figures"]["darkening"] > 0 for k in grids} == {True, False}, "crossings darker, and brighter"
+    assert {k["grid"]["eccentricity_deg"] for k in grids} >= {0.0, 20.0}, "the field at the gaze, and the widest"
+    assert any(k["grid"]["line_deg"] == k["grid"]["square_deg"] for k in grids), "lines as wide as the squares"
+    assert any("path" in k and "cells" in k for k in grids), "a raster's darkening against the distance"
+    tubes = stored["echo"]["tubes"]
+    looks = [a["figures"] for k in tubes for a in k["at"]]
+    assert {f["cross_arrival_s"] is None for f in looks} == {True, False}, "below the cut-off, and above it"
+    assert {k["tube"]["diameter_m"] for k in tubes} >= {0.05, 0.6}, "the narrowest tube and the widest"
+    assert {f[1] for f in stored["echo"]["fades"]} >= {0.0, 1.0} and any(0 < f[1] < 1 for f in stored["echo"]["fades"])
+    assert {k["call"] for k in stored["echo"]["traces"]} == {"clap", "shout", "whistle"}, "every call"
+    assert {k["place"] for k in stored["echo"]["traces"]} == {"rim", "middle"}, "at the rim, and in the middle"
+    assert any(not k["sweeps"]["clap"] or k["sweeps"]["clap"][-1]["level"] == 0 for k in tubes), "parts faded out"
+    discs = stored["superconductor"]
+    shown = [k["figures"] for k in discs["setups"]]
+    assert {(k["setup"]["side"], k["figures"]["holds"]) for k in discs["setups"]} == {
+        ("above", True),
+        ("above", False),
+        ("below", True),
+        ("below", False),
+    }, "floating and hanging, held, and warmed or too heavy to hang"
+    assert {f["superconducting"] for f in shown} == {True, False}, "below 93 K, and at or past it"
+    assert {b[-1] is None for b in discs["balances"]} == {True, False}, "balances found, and none"
+    assert {f[-1] for f in discs["falls"]} >= {0.0, discs["constants"]["DROP_M"]}, "landed, and fallen out of sight"
+    assert 0.0 in {b[-1] for b in discs["bounces"]}, "a bounce from rest"
+    birds = stored["bird"]["airs"]
+    assert {k["figures"]["works"] for k in birds} == {True, False}, "a bird that dips, and one that stands still"
+    assert any(k["cooling_s"] is None for k in birds), "saturated air, where nothing evaporates"
+    assert {m["dipping"] for k in birds for m in k["moments"]} == {True, False}, "rising, and tipped"
+    assert any(t > k["figures"]["interval_s"] for k in birds if k["figures"]["works"] for t in stored["bird"]["times"])
+    assert {m is None for _, m in stored["bird"]["measured"]} == {True, False}, "inside the measured, and outside"
+    coins = stored["coins"]
+    assert {t["throw"]["up_m_s"] > 0 for t in coins["throws"]} == {True, False}, "coins lifted, and coins pressed"
+    sweeps = {k["sorter"]["sweep_m_s"] for k in coins["sorters"]}
+    assert {coins["constants"]["SWEEP_MIN_M_S"], coins["constants"]["SWEEP_MAX_M_S"]} <= sweeps, "both ends"
+    assert any(c["magnetic"] and c["speed_m_s"] is None for c in coins["sorters"][0]["figures"]["coins"]), "steel"
+    assert any(z == -coins["constants"]["DROP_M"] for p in coins["places"] for _, _, z in p["at"]), "landed"
+    assert 0.0 in {x for x, _ in coins["areas"]}, "G from naught"
+    from staunlabor.domain.experiments import eddy_sorter as eddy
+
+    for name, v in coins["caught"]:
+        with pytest.raises(ValueError, match="keeps up"):
+            eddy.throw(eddy.metal(name), v)
+    whirls = stored["tornado"]
+    shown = [k["figures"] for k in whirls["whirls"]]
+    assert {f["law_m"] > f["plain_m"] for f in shown} == {True, False}, "a whirl, and a swirl too weak for one"
+    assert {f["in_fit"] for f in shown} == {True, False}, "inside the measurements, and outside"
+    assert {a for a, *_ in whirls["angles"]} >= {0.0, 70.0} and 0.0 in {f[1] for f in whirls["stars"]}, "both ends"
+    assert {r <= whirls["constants"]["CORE_M"] for r in whirls["radii"]} == {True, False}, "in the core, and outside"
+    assert any(q == 250.0 for q, *_ in whirls["fires"]), "the NRC's worked example"
     digits = stored["pi"]
     assert any(s is None for s in (d["strings"] for d in digits["dates"])), "a day the calendar does not have"
     assert {len(s["borders"]) > 0 for s in digits["strings"]} == {True, False}, "strings with borders and without"

@@ -9,7 +9,6 @@ import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { ExhibitFrame } from "./exhibit-frame";
-import { HeldAnswer, useHeld, type Held } from "./held";
 import { GRAVITY, MoonBuild, MoonComputed, MoonModel, MoonTrick, clamp } from "./moon-sections";
 import { CHOICES, type Choice, type Motion, WalkerView } from "./moon-views";
 import { useRunning } from "./play";
@@ -56,7 +55,6 @@ export function MoonPage() {
   const [built, setBuilt] = useState<Walker | null>(null);
   const [choice, setChoice] = useState<Choice | null>(null);
   const w = built ?? defaults.data?.moon ?? null;
-  const held = useHeld();
   const build = (next: Walker, world?: Choice) => {
     setBuilt(makeWalker(next));
     if (world) setChoice(world);
@@ -74,7 +72,6 @@ export function MoonPage() {
       },
       worldOf(gravity),
     );
-    held.show();
     return true;
   });
   return (
@@ -95,7 +92,7 @@ export function MoonPage() {
         <BuildPending pending={defaults.isPending} error={defaults.error} />
       ) : (
         <>
-          <MoonPlay w={w} choice={choice ?? worldOf(w.gravity_m_s2)} onBuild={build} held={held} />
+          <MoonPlay w={w} choice={choice ?? worldOf(w.gravity_m_s2)} onBuild={build} />
           <MoonBuild w={w} onBuild={build} />
         </>
       )}
@@ -202,14 +199,12 @@ function MoonPlay({
   w,
   choice,
   onBuild,
-  held,
   preview = false,
   paused = false,
 }: {
   w: Walker;
   choice: Choice;
   onBuild?: (next: Walker, world?: Choice) => void;
-  held?: Held;
 } & PreviewMode) {
   const { t } = useTranslation();
   const locale = useLocale();
@@ -231,13 +226,13 @@ function MoonPlay({
   );
   if (preview) return view;
 
-  const tried = () => held?.show();
   const jump = () => {
     setMotion((m) => (m.jumping ? m : { ...m, jumping: true, t: 0, y: w.leg_m }));
     setRunning(true);
-    tried();
   };
-  const answer = !(held?.shown ?? true);
+  // The gait, the speed it changes at and the limit, open from the start: a
+  // readout of the walker as built, which gives no answer away (Marcel,
+  // 2026-12-15).
   const tiles: Tile[] = [
     { key: "froude", label: t("experiments.moon.figures.froude"), value: shown.froude, digits: 2 },
     {
@@ -245,7 +240,6 @@ function MoonPlay({
       label: t("experiments.moon.figures.change_froude"),
       value: shown.change_froude,
       digits: 2,
-      held: answer,
     },
     {
       key: "change",
@@ -253,7 +247,6 @@ function MoonPlay({
       value: shown.change_speed_m_s,
       digits: 2,
       unit: "m/s",
-      held: answer,
     },
     {
       key: "limit",
@@ -261,7 +254,6 @@ function MoonPlay({
       value: shown.limit_speed_m_s,
       digits: 2,
       unit: "m/s",
-      held: answer,
     },
     {
       key: "jump_height",
@@ -304,7 +296,6 @@ function MoonPlay({
               const next = CHOICES.find((c) => c === v) ?? "own";
               onBuild?.(next === "own" ? w : { ...w, gravity_m_s2: WORLDS[next] }, next);
               setRunning(true);
-              tried();
             }}
             options={CHOICES.map((c) => ({ value: c, label: t(`experiments.moon.worlds.${c}`) }))}
           />
@@ -322,7 +313,6 @@ function MoonPlay({
             hint={t("experiments.moon.play.gravity_hint")}
             onChange={(v) => {
               onBuild?.({ ...w, gravity_m_s2: clamp(v, GRAVITY) }, "own");
-              tried();
             }}
           />
           <SliderField
@@ -337,19 +327,14 @@ function MoonPlay({
             onChange={(v) => {
               onBuild?.({ ...w, speed_m_s: clamp(v, SPEED) });
               setRunning(true);
-              tried();
             }}
           />
-          {held && (
-            <HeldAnswer held={held}>
-              <p className="text-sm font-medium text-primary" role="status">
-                {t(`experiments.moon.status.${shown.gait as Gait}`, {
-                  fr: formatNumber(shown.froude, 2, locale),
-                  change: formatNumber(shown.change_froude, 2, locale),
-                })}
-              </p>
-            </HeldAnswer>
-          )}
+          <p className="text-sm font-medium text-primary" role="status">
+            {t(`experiments.moon.status.${shown.gait as Gait}`, {
+              fr: formatNumber(shown.froude, 2, locale),
+              change: formatNumber(shown.change_froude, 2, locale),
+            })}
+          </p>
           <Figures tiles={tiles} />
         </div>
       </div>

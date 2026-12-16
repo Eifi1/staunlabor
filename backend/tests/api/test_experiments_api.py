@@ -31,6 +31,9 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "cannon",
         "wave",
         "harmonograph",
+        "hermann",
+        "depth",
+        "ink",
         "cone",
         "parabola",
         "coupled",
@@ -127,6 +130,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "album",
         "egg",
         "forest",
+        "wander",
         "blindspot",
         "guess",
         "ice",
@@ -141,6 +145,17 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "compass",
         "chill",
         "shadows",
+        "drum",
+        "cartpole",
+        "teacup",
+        "terrella",
+        "sundial",
+        "echo",
+        "superconductor",
+        "coins",
+        "bird",
+        "sinking",
+        "tornado",
         "meter_range_a",
         "settle_s",
     }
@@ -334,6 +349,22 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["ferrofluid"] == {"fluid": "thick", "field_mt": 10.0}
     assert body["mask"] == {"distance_m": 2.0, "hollow": True, "light": "below"}
     assert body["billiards"] == {"cut_deg": 30.0, "tip": 0.4, "speed_m_s": 2.0, "friction": 0.2}
+    assert body["drum"] == {
+        "radius_m": 0.15,
+        "tension_n_m": 400.0,
+        "density_kg_m2": 0.25,
+        "m": 2,
+        "n": 1,
+        "lamp_hz": 217.0,
+    }
+    assert body["echo"] == {
+        "length_m": 50.0,
+        "diameter_m": 0.4,
+        "air_c": 20.0,
+        "hz": 250.0,
+        "call": "clap",
+        "place": "rim",
+    }
     assert body["launcher"] == {
         "wheel1_m_s": 30.0,
         "wheel2_m_s": 20.0,
@@ -356,6 +387,24 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["tiles"] == {"offset": 0.5, "grey": 0.5, "mortar": 0.04}
     assert body["compass"] == {"lattice": "square", "spacing_m": 0.025}
     assert body["forest"] == {"lattice": "square", "size": 50, "density": 0.55, "seed": 1957}
+    assert body["wander"] == {"steps": 1000, "seed": 1921, "walkers": 1000}
+    assert body["teacup"] == {"speed_rpm": 30.0, "depth_m": 0.1}
+    assert body["ink"] == {"particles": 2000, "sticking": 1.0, "seed": 1981, "gap_mm": 0.508, "speed_mm_s": 2.5}
+    assert body["terrella"] == {"field_t": 0.034, "energy_ev": 1000.0, "tilt_deg": 0.0}
+    assert body["superconductor"] == {"cooling_gap_m": 0.01, "mass_kg": 0.02, "side": "above", "temperature_k": 77.0}
+    assert body["bird"] == {"air_c": 22.5, "humidity_pct": 50.0}
+    assert body["coins"] == {"sweep_m_s": 10.0}
+    assert body["sinking"] == {"drop_m": 0.6, "accel_m_s2": 0.3, "top_m_s": 0.1, "eyes_open": False}
+    assert body["tornado"] == {"angle_deg": 55.0, "power_kw": 1.5}
+    assert body["sundial"] == {
+        "half_width_m": 2.0,
+        "hand_m": 2.1,
+        "latitude_deg": pytest.approx(47.49889, abs=1e-5),
+        "longitude_deg": pytest.approx(8.72861, abs=1e-5),
+        "year": 2026,
+        "day": 172,
+        "clock_h": 12.0,
+    }
     assert body["room"] == {
         "width_m": 4.0,
         "depth_m": 3.0,

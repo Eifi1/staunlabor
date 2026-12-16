@@ -42,7 +42,11 @@ bash deploy/setup-gcp.sh            # the alert mails go to the project's owner,
 
 * **The image repository** `staunlabor` and **the build's source bucket**
   `gs://staunlabor_cloudbuild`, both in europe-west4; the bucket forgets a
-  source after 30 days.
+  source after 30 days. The repository has a cleanup policy since 2026-12-15
+  (set by the keksdose session on Marcel's word, on all four projects'
+  repositories): it deletes images older than 30 days but keeps the 10 newest
+  of each package and the tag `latest`, so a rollback to one of the last ten
+  releases still finds its image.
 * **Three accounts**, each with only what it does:
   * `staunlabor-build`, the account `cloudbuild.yaml` runs as: deploys Cloud
     Run (`run.admin`) as `staunlabor-run` (`serviceAccountUser` on it alone),

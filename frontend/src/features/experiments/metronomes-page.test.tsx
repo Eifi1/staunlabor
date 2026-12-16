@@ -1,13 +1,13 @@
 /**
  * The metronomes' page against a mocked engine whose answer is the real
  * engine's (`src/test/experiments.ts`): what it draws, the hand that starts and
- * stops each metronome and frees or holds the board, the port's figures it
- * shows and holds back, the trick's two runs, and how many equations it
- * explains.
+ * stops each metronome and frees or holds the board, the port's figures,
+ * "now they agree" only once they do, the trick's two runs, and how many
+ * equations it explains.
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { E, legends, mockExperiments, setSlider, showAnswer, sliderText } from "@/test/experiments";
+import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { MetronomesPage } from "./metronomes-page";
 import { useTried } from "./tried";
@@ -65,12 +65,11 @@ describe("the metronomes", () => {
     await waitFor(() => expect(screen.getByText("0.0000")).toBeInTheDocument());
   });
 
-  it("holds back the answer until asked", async () => {
+  it("says they agree only once they do, with no button to say it before", async () => {
     renderWithProviders(<MetronomesPage />);
     await screen.findByRole("img", { name: E.metronomes.view });
     expect(screen.queryByText(E.metronomes.play.answer)).not.toBeInTheDocument();
-    showAnswer();
-    expect(screen.getByText(E.metronomes.play.answer)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
   });
 
   it("puts as many metronomes on the board as the slider says", async () => {

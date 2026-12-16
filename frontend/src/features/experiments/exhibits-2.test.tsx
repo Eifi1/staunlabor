@@ -7,7 +7,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, within } from "@testing-library/react";
-import { E, legends, mockExperiments, setSlider, showAnswer, sliderText } from "@/test/experiments";
+import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { LevitationPage } from "./levitation-page";
 import { CircuitPage } from "./circuit-page";
@@ -151,10 +151,9 @@ describe("the overhang", () => {
     const holds = (cm: string, lengths: string) =>
       E.overhang.play.holds.replace("{{cm}}", cm).replace("{{lengths}}", lengths);
     expect(screen.getByText(holds("0.0", "0.00"))).toBeInTheDocument();
-    // The furthest stack is the question: its button waits for a stack the
-    // reader has tipped, or for the reader asking.
-    expect(screen.queryByRole("button", { name: E.overhang.play.furthest })).not.toBeInTheDocument();
-    showAnswer();
+    // The button that builds the furthest stack stands from the start, nothing
+    // held back (Marcel, 2026-12-15).
+    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.overhang.play.furthest }));
     expect(screen.getByText(holds("28.3", "1.41"))).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.overhang.play.even }));
@@ -167,13 +166,9 @@ describe("the overhang", () => {
     const top = await screen.findByRole("slider", { name: E.overhang.play.block.replace("{{n}}", "1") });
     for (let i = 0; i < 9; i++) fireEvent.keyDown(top, { key: "ArrowRight", shiftKey: true });
     expect(screen.getByText(new RegExp(`^${E.overhang.play.holds.split("{{cm}}")[0]}9[.,]0 cm`))).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: E.overhang.play.furthest })).not.toBeInTheDocument();
     fireEvent.keyDown(top, { key: "ArrowRight", shiftKey: true });
     fireEvent.keyDown(top, { key: "ArrowRight", shiftKey: true });
     expect(screen.getByText(E.overhang.play.tips_one)).toBeInTheDocument();
-    // Tipped, the reader has found an edge of their own: now the furthest.
-    expect(screen.getByRole("button", { name: E.overhang.play.furthest })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: E.frame.show })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.overhang.play.flush }));
     expect(screen.queryByText(E.overhang.play.tips_one)).not.toBeInTheDocument();
   });

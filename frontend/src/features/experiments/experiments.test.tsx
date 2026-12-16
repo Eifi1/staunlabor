@@ -76,7 +76,7 @@ beforeEach(() => {
 });
 
 // Each of these may be a run's first list, which loads all 120 page modules.
-describe("the overview", { timeout: 90_000 }, () => {
+describe("the overview", { timeout: 180_000 }, () => {
   // A Wednesday long after the epoch, in Zurich; only the clock is faked, so
   // the previews' frames and the queries run as ever.
   const DAY = "2027-04-07";
@@ -100,8 +100,9 @@ describe("the overview", { timeout: 90_000 }, () => {
     const view = renderWithProviders(<ExhibitsPage />, { initialEntries: [address] });
     // Every card's preview loads its page's module: with 65, the first list
     // of a run outlasts waitFor's one second while the modules are fetched;
-    // with 120, CI's runner took 21 s for the first (2026-12-14), past 20.
-    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 60_000 });
+    // with 120, CI's runner took 21 s for the first (2026-12-14), past 20;
+    // with 135 under coverage on a shared machine, more than 60 (2026-12-15).
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 150_000 });
     return view;
   };
 
@@ -132,7 +133,7 @@ describe("the overview", { timeout: 90_000 }, () => {
     }
     // Every card loads its page's module: 65 of them took 34 s when other apps'
     // checks shared the machine (2026-12-02), past vitest's 30 s.
-  }, 90_000);
+  }, 180_000);
 
   it("gives every exhibit in the list its own icon", async () => {
     await renderList();
@@ -501,7 +502,7 @@ describe("the check of the calculations", () => {
     expect(screen.queryByRole("heading", { name: E.checks.title })).toBeNull();
   });
 
-  it("gives a case with nothing to set no button: the overhang's furthest stack, which the page holds back", async () => {
+  it("gives a case with nothing to set no button: the overhang's furthest stack, which the page's own button builds", async () => {
     renderWithProviders(<OverhangPage />);
     const titled = (title: string) => (name: string) => name.endsWith(title);
     const cases = E.checks.cases.overhang;
@@ -861,7 +862,7 @@ describe("setting a check case up", () => {
     expect(slider(E.harmonograph.change.pen_amplitude)).toMatch(/^2\b/);
   });
 
-  it("stacks nine blocks in even steps, and offers no button for the furthest stack it holds back", async () => {
+  it("stacks nine blocks in even steps, the furthest stack's own button beside them", async () => {
     renderWithProviders(<OverhangPage />);
     await screen.findByRole("group", { name: E.overhang.view });
     // Four cases: the furthest stack's two and the count's set nothing.
@@ -870,7 +871,8 @@ describe("setting a check case up", () => {
     await setUp(0);
     await waitFor(() => expect(sliderText(E.overhang.play.count)).toMatch(/^9\b/));
     expect(screen.getByText(/It reaches 18\.0 cm out over the edge/)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: E.overhang.play.furthest })).toBeNull();
+    // The page's own button builds the furthest stack (no case sets it).
+    expect(screen.getByRole("button", { name: E.overhang.play.furthest })).toBeInTheDocument();
   });
 
   it("puts the elephant's trunk upright with the exhibit's air and ball, the ball back on the rim", async () => {

@@ -10,7 +10,6 @@ import { BuildPending } from "./build-pending";
 import { CausticBuild, CausticComputed, CausticModel, CausticTrick } from "./caustic-sections";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { ExhibitFrame } from "./exhibit-frame";
-import { HeldAnswer, useHeld, type Held } from "./held";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { curve, figures, light, meets, toward, type Caustic, type Vec } from "./simulate/caustic";
 import { SIDE } from "./stage";
@@ -57,11 +56,10 @@ export function CausticPage() {
   const data = defaults.data?.caustic;
   const [built, setSetup] = useState<Caustic | null>(null);
   const setup = built ?? data ?? null;
-  const held = useHeld();
-  const change = (next: Caustic) => {
-    setSetup(next);
-    held.show();
-  };
+  // Where the rays meet stands from the start, beside the switch that draws
+  // the curve (Marcel, 2026-12-15: a button that sets the answer holds nothing
+  // back).
+  const change = (next: Caustic) => setSetup(next);
   return (
     <ExhibitFrame
       exhibit="caustic"
@@ -80,7 +78,7 @@ export function CausticPage() {
         <BuildPending pending={defaults.isPending} error={defaults.error} />
       ) : (
         <>
-          <CausticPlay setup={setup} onSetup={change} held={held} />
+          <CausticPlay setup={setup} onSetup={change} />
           <CausticBuild setup={setup} onSetup={change} />
         </>
       )}
@@ -330,10 +328,9 @@ function CupOverlay({
 function CausticPlay({
   setup,
   onSetup,
-  held,
   preview = false,
   paused = false,
-}: { setup: Caustic; onSetup?: (next: Caustic) => void; held?: Held } & PreviewMode) {
+}: { setup: Caustic; onSetup?: (next: Caustic) => void } & PreviewMode) {
   const { t } = useTranslation();
   const [rays, setRays] = useState<number>(RAYS.start);
   const [showCurve, setShowCurve] = useState(false);
@@ -411,10 +408,7 @@ function CausticPlay({
             step={10}
             digits={0}
             hint={t("experiments.caustic.play.rays_hint")}
-            onChange={(v) => {
-              setRays(Math.round(Math.min(RAYS.max, Math.max(RAYS.min, v))));
-              held?.show();
-            }}
+            onChange={(v) => setRays(Math.round(Math.min(RAYS.max, Math.max(RAYS.min, v))))}
           />
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-md`}>
@@ -443,11 +437,7 @@ function CausticPlay({
             checked={showCurve}
             onCheckedChange={setShowCurve}
           />
-          {held ? (
-            <HeldAnswer held={held}>
-              <CausticStatus meet={meet} second={second} />
-            </HeldAnswer>
-          ) : null}
+          {!preview && <CausticStatus meet={meet} second={second} />}
           <Figures
             tiles={[
               {
@@ -456,7 +446,6 @@ function CausticPlay({
                 value: meet,
                 digits: 2,
                 unit: "R",
-                held: !(held?.shown ?? true),
               },
               {
                 key: "length",
@@ -474,7 +463,6 @@ function CausticPlay({
                       value: Math.abs(second),
                       digits: 2,
                       unit: "R",
-                      held: !(held?.shown ?? true),
                     },
                     {
                       key: "length_second",

@@ -23,7 +23,13 @@ what an exhibit there shows (the theremin in «Klangwelten»), the bicycle, the
 warm front, the jar and the ball launcher only in part, and seven are classics
 with no model there (the egg, the lake ice, the wind chill, the three doors,
 the sticker album, the forest fire, the billiard table): 74 of the 120
-clearly, 86 with those in part (counted 2026-12-14). The first eight,
+clearly, 86 with those in part (counted 2026-12-14). Of the eighth series'
+fifteen, ten show what an exhibit there shows (the drumhead in «Klangwelten»),
+the superconductor and the sinking platform only in part, and three are
+classics with no model there (the inverted pendulum, the random walk, the
+drinking bird); the museum's inverted double pendulum, held up by a shaking
+base, turned out to be Kapitza's, which now counts in part: 84 of the 135
+clearly, 99 with those in part (counted 2026-12-15). The first eight,
 which Marcel played with there, were first built from 2026-11-07 as the
 "Experiments" area of an engineering app, Kurvenschmiede, and moved here on
 2026-11-13 (`docs/plan.md`). The overview credits the museum in one line
@@ -2465,9 +2471,13 @@ weight go as the case says.
 **The exhibit.** A stiff rod with a weight at its end on a pivot that a motor
 shakes up and down by a centimetre, some forty times a second. Switched off,
 the rod stood upright falls over; shaken, it stands upside down, and nudged it
-wobbles back to the top. No line names the museum: no Kapitza pendulum was
-found among the Technorama's exhibits (`docs/plan.md`, "inspired by" only where
-it holds).
+wobbles back to the top. No Kapitza pendulum was found among the Technorama's
+exhibits at first; on 2026-12-15, choosing the eighth series, its «Invertiertes
+Doppel-Pendel» turned out to be one: two rods hinged one on the other, held
+upright by a base that shakes ("Gerade durch die schnellen Abwärtsbewegungen,
+das Vibrieren und Schütteln, wird der obere Stab immer wieder in seine vertikale
+Position zurückbewegt"). The page's single rod shows the mechanism, so it counts
+as inspired in part (`docs/plan.md`, "inspired by" only where it holds).
 
 **The model** (`domain/experiments/kapitza.py`). A point mass on a light rod
 of length `l`, the pivot at `y = a·cos ωt` below its middle (y down, as Landau
@@ -2614,7 +2624,9 @@ starts it from its full swing or stops it upright; "Start all at random",
 "Stop all"; the board on the cans or on the table, switched while they swing;
 real time or fourfold. Beside it a dial of the phases with their mean as an
 arrow (R·e^{iψ}), the tiles R, time and β, and R over the last minute. The
-answer ("now they agree") is held until R passes 0.99 or the reader asks. The
+answer ("now they agree") stands while R is above 0.99, and goes below 0.95 or
+on a new start (since 2026-12-15: "Show the answer" let it out before they
+were in step). The
 count (1–7), the board's mass (0–2 kg) and the spread (0–3 %) are sliders.
 The trick's chart is R over two minutes from the scattered start, on the cans
 and on the table, run by the port. **No route**: the port's
@@ -4597,7 +4609,8 @@ the voltage, the sparks, the wait for the next and a drop's charge now;
 "Dosen entladen" starts again from the stray volt; real time or a quarter.
 A second card gives the build's growth rate, breakdown voltage, first spark,
 spark energy, a drop's charge at the spark and the field's share; the time
-between sparks, the page's question, is held until the first spark. "The
+between sparks, the page's question, open since 2026-12-15 (a readout that
+gives nothing away; it was held until the first spark). "The
 trick" charts the voltage from the start on a logarithmic scale: every rise
 a straight line of slope `α`. The preview starts 2.9 s before the first
 spark, so the link preview, held after 3 s, catches its flash. Topic "electricity", lesson `first_order`. **No route**: the defaults
@@ -5202,7 +5215,8 @@ the rays (10–2000, opening at 1000, some four rays a cell: few show each ray,
 many only where they pile up) and one for the light's direction; a switch
 draws the computed curves dashed and rings where the middle rays meet. The
 status
-(**held** until the light is tried, the page's question) says how far from
+(open since 2026-12-15, beside the curve's switch; it was held until the
+light was tried) says how far from
 the middle the middle rays meet, and after a second reflection where they
 meet again; figures: the point and the curve's length for each reflection.
 "Move the lamp away": its distance (1–10 radii; moving it switches to the
@@ -5567,8 +5581,8 @@ liquid red to blue by `4·f·z` (the share of `z` at the top of a swing,
 `1/(4f)`), the clock, a minute or four a second; the factor's slider (0.3 to
 3); the concentrations `x` and `z` over the 25 minutes on a logarithmic axis,
 the play's time marked; what it does in words, the larger real part of the
-eigenvalues, the two edges; how often it turns blue is **held** until the
-play has flashed twice or the reader asks. "The thin layer": the dish as a
+eigenvalues, the two edges; how often it turns blue, open since 2026-12-15
+(it was held until the play had flashed twice). "The thin layer": the dish as a
 canvas of cells (the solution's own red and blue in both appearances), a
 tap starts a wave, a drag wipes (the canvas holds the finger, `holdTouch`),
 "Fresh layer". The trick: the larger real part against `f`, the edges and
@@ -9169,11 +9183,11 @@ ring where the eye takes them to stand. Either person is dragged along the
 back wall in either view (`holdTouch`): in the peephole's view the picture's
 place is the place along the wall (`u = f·x/D`), from above the pointer's
 nearest point on the real wall and the line of sight through it. Beside them
-the answer (held until the room is tried or the reader asks), the switch
+the answer (open since 2026-12-15; it was held until the room was tried), the switch
 "Raum verzogen" (off: the room is the rectangular one and both are as tall as
 they are; the slant is kept), a slider for each person's place (0 to 4 m from
 the far corner as the eye sees the wall), and the tiles: the adult and the
-child as they seem and their ratio (held), each one's distance from the hole.
+child as they seem and their ratio, each one's distance from the hole.
 "Den Raum verziehen": the far corner's distance over the near one's (1 to 3)
 and the tiles: both corners' distances, the wall's slant, the floor's tilt,
 the height in each corner. "The trick" charts how tall the adult and the
@@ -9220,7 +9234,7 @@ all the way along the wall, linearly in the place the eye sees; a rectangular
 room showing everyone as they are; the windows square, halfway up, a quarter
 of the width from the middle; every figure above; the refusals; the checks
 and their words' figures. `room-page.test.tsx`: two views, eleven legends, the
-model's and the trick's words, the answer held until asked and then the child
+model's and the trick's words, the answer from the start: the child
 1.60 m and the adult 1.20 m, the room's tiles, the switch to a rectangular
 room (1.80 m and 1.20 m, the wall at 0°), the adult walked to the near corner
 (2.40 m), the slider's end (36.9°, 2.00 m, the child 1.80 m, the adult
@@ -10164,8 +10178,8 @@ running); the world and its `g` written in a corner; a jump's top dashed with
 its height. Choices Erde, Mond, Mars, Eigene; sliders for `g` (1–10 m/s², its
 move makes the world the reader's own) and speed (0.2–2.5 m/s); a Jump
 button, off while in the air. The status sentence (walks, would run, cannot
-walk) and the change and the limit held until tried (a world chosen, a slider
-moved, a jump) or asked. "Change the walker": the leg (0.5–1.1 m) and the
+walk) and the change and the limit, open since 2026-12-15 (they were held
+until tried). "Change the walker": the leg (0.5–1.1 m) and the
 jump's push (0.5–2.5 m/s), the step's length, time, mean pace and swap, and
 the kinetic and potential energy over one step with their sum (a note
 instead where no step can be walked). "The trick": the pull nobody feels,
@@ -10192,7 +10206,7 @@ and the arc's length over `v` for a fast walker; the fit and its cap (1.1 at
 limit; a usual pace past the Moon's limit; the gaits; a jump as a throw; the
 step's length, rise, swap and mean pace; the flank's 0.82; the running
 stride; the refusals; the checks and the figures their words state.
-`moon-page.test.tsx`: twelve legends, the answer held until asked, Earth
+`moon-page.test.tsx`: twelve legends, the answer from the start, Earth
 walking and the Moon beyond at 1.4 m/s, Mars walking, the check cases' "Set
 it up" (running just short of the Moon's limit), a shorter leg, the reader's
 own world, the Jump button.
@@ -11551,9 +11565,9 @@ takes it for, turned by the turn read (dashed), its gaze an arrow; the arc
 (±35°) and the visitor on it, dragged along it (`holdTouch`), with the line of
 sight. What the visitor sees: the true picture of the mask or of the raised
 face, 1200 cells shaded under the lamp in a plaster's colour that is the same
-in both appearances, the pupils at the eyes. Beside them the answer (held
-until the visitor moves or asks: the status, the face's turn and its gaze
-past the visitor), the switch hollow / raised, the visitor's place (−35° to
+in both appearances, the pupils at the eyes. Beside them the answer (the
+status, the face's turn and its gaze past the visitor; open since 2026-12-15,
+held until the visitor moved before), the switch hollow / raised, the visitor's place (−35° to
 35°). The chart: the turn read against the visitor's place for the mask and
 the raised face, the visitor's own direction dashed, the place marked.
 "Change the light and the distance": the eye's distance (1–5 m) and the lamp
@@ -11597,8 +11611,8 @@ the true picture's reading within 0.1° at 1, 2 and 5 m; the gap falling as
 law; nothing hidden within the arc and a fold a degree past the widest angle;
 the turn curve; the profile and the eyes; every figure above; the refusals;
 the checks and their words' figures. `mask-page.test.tsx` (5 tests): the two
-views and the eleven legends; the held answer, then 40.0° and 20.0° at 20°,
-3.1′, 1.2 %, 43.4°; a walk to −15° letting the answer out and the raised face
+views and the eleven legends; the answer from the start, 40.0° and 20.0° at 20°,
+3.1′, 1.2 %, 43.4°; a walk to −15° and the raised face
 at 0.0°; 0.8′ at 4 m and 12.5′ at 1 m; three "Set it up"s.
 
 **Its checks** (five, `domain/checks/mask.py`; fetched on 2026-12-13:
@@ -12559,9 +12573,9 @@ an even beat (the longest less the shortest interval over their mean, in
 percent) and the ball's momentum now; a table of each bell's place, gap, gap
 over the first and interval. Under it the way against time with each ring a
 dot in its bell's colour (the kit's `SeriesChart`, drawn once per run, not each
-frame). **Held back** until the ball has reached the foot with the bells
-ringing an even beat (within 2 %): the verdict, the beat and the last gap over
-the first. "Change the track": length (0.5–6 m; the bells keep their shares),
+frame). Open from the start beside the button that spaces the bells so (since
+2026-12-15; it was held until the ball had rung an even beat to the foot): the
+verdict, the beat and the last gap over the first. "Change the track": length (0.5–6 m; the bells keep their shares),
 the groove (0–36 mm, half the ball marked), the ball's mass (0.01–5 kg, log);
 the share of `g·sin α`, `a`, the run, the speed at the foot, `F` and the
 momentum at the foot. "The trick": the speed against time in equal beats, the
@@ -12598,8 +12612,8 @@ no time; the bells' tones and fading; every refusal; the six checks and their
 words' figures. `ramp-page.test.tsx` (10 tests): the views and the fourteen
 legends; the evenly spaced bells' places and intervals; the even beat, its
 places and ratios, unchanged at 8°; seven bells, 0.58 s; a bell dragged to
-50 cm; the held answer only after an even beat has run to the foot; the answer
-asked for; two "Set it up"s; the sound off; the preview.
+50 cm; the answer from the start, beside the spacing's button; two "Set it
+up"s; the sound off; the preview.
 
 **Its checks** (six, `domain/checks/ramp.py`; every quote fetched on
 2026-12-13: the *Discorsi* from English Wikisource's wikitext of the third day,
@@ -13160,6 +13174,2014 @@ full hit, 49.95 cm against `12/49·v²/(μg)`; `bend`, where the computed path
 stops bending, read off its positions' second differences alone, 0.2523 s
 against TP A.4's Eq. 36. None derived.
 
+## The inverted pendulum (`experiments.cartpole`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #1). One, two
+or three links stand upright on a cart, hinged one on the other; a controller
+watches their angles and drives the cart under them, as a hand balances a
+broom. Pushed, they recover; from hanging, the controller swings them up and
+catches them at the top; too slow or too late a controller, and they fall. No
+line names the museum: its «Invertiertes Doppel-Pendel» is held up by a
+shaking base ("Gerade durch die schnellen Abwärtsbewegungen, das Vibrieren und
+Schütteln …"), Kapitza's mechanism, not a controller's.
+
+**The model** (`domain/experiments/cart_pole.py`, `cart_pole_matrix.py`,
+`cart_pole_control.py`, `cart_pole_swing.py`, `cart_pole_run.py`, and the
+generated `cart_pole_paths.py`). Point weights of 100 g on light 20 cm links
+(chosen, as the chaotic pendulum's), angles from upright; the drive stiff, so
+the cart's acceleration `a` is the input (Glück, Eder and Kugi's ideal
+subordinate velocity controller), with 20 m/s², 2 m/s and a 1 m rail. Lagrange's
+equations `M(θ)θ'' + C θ' − G(θ) = −b(θ)·a`, the shared RK4 at the sample period
+cut into steps of at most 1 ms; at `a = 0` the energy is kept (10⁻⁸ over 5 s).
+The rail's end stops the cart dead, an impulse `M⁻¹·b·v` on the links. At the
+top `M₀θ'' = G₀θ − b₀a`; the poles from Jacobi's eigenvalues of
+`G₀^(−½)M₀G₀^(−½)`: 7.00, 12.94/5.36, 17.56/10.61/4.52 per second (the triple's
+`λ²l/g` the roots of `x³ − 9x² + 18x − 6`). **The controller**: the zero-order
+hold from one matrix exponential (scaling and squaring, Taylor), the discrete
+Riccati equation by doubling (Chu's structure-preserving form), Bryson's
+weights (50 cm, 0.2 rad, 2 m/s, 2 rad/s, 20 m/s²). The latency is a whole
+number `d` of samples, the inputs in flight part of the state; the gain on that
+state is the undelayed `K` applied to the predicted state `Φᵈz + ΣΦᵈ⁻¹⁻ⁱΓuᵢ`
+(a test holds it to the Riccati equation solved for the augmented state, 10⁻⁸).
+The closed loop's largest eigenvalue by Gelfand's formula (30 squarings).
+**Swing-ups**: one link by Åström and Furuta's energy law, saturated at 8 m/s²,
+with a pull to the middle (`kₓ` 10/s², `kᵥ` 5/s) their pivot did not need, caught
+within 0.35 rad; two and three links along a sine series `Σpᵢ sin(hᵢπt/T)` (10
+and 14 harmonics, 2.0 and 2.5 s) found by multiple shooting (16 pieces,
+Levenberg and Marquardt's damping, a weight on the coefficients of 10⁻⁶ lowered
+step by step to 10⁻¹², then exact, then at the loop's 1 ms) from the straight
+start, and a time-varying LQR
+(the Riccati recursion backwards along the path from the balance's `P`, the plant
+linearised by central differences and held per sample), handed to the balance
+at the path's end; the latency predicted along the path's linearisation. The
+plant's sine and cosine are fdlibm's kernels after a two-part reduction by
+π/2, written out (`cart_pole_matrix.sin`, `cos`, within one ulp of
+`math.sin`, near its zeros within one ulp of one): the browser's `Math.sin` rounds a last bit otherwise now and then,
+and a swing-up magnified that to the ninth digit, past what the port's check
+allows; Python's `sum` (Neumaier's compensation since 3.12) is ported as such.
+
+**What checking found.** The task's premise that the verdict comes from the
+closed loop's eigenvalues does not hold for a controller that plans for its
+latency: its eigenvalues are the undelayed loop's and `d` at naught, inside the
+unit circle at every rate and latency the sliders allow (a test holds the
+largest to 10⁻⁸ across latencies). What fails is the drive: the verdict is the
+loop itself, the top weight pushed by 0.005 N·s and watched for 5 s (holds if
+the controller is still balancing). One link holds everywhere from 5 Hz with
+the slider's 200 ms; two need 5.1 Hz and take 120 ms at 100 Hz (130 at 200);
+three need 22.5 Hz and take 10 ms at 100 Hz (15 at 200). The nudge costs the
+cart 4.1, 14.7 and 20 m/s² (the drive's limit) and 1.9, 5.2 and 15.8 cm. The
+plain iteration of the Riccati equation, as Wikipedia writes it, drifts after
+some 600 steps at 100 Hz to a solution without the cart (rounding in the
+subtracted form); Joseph's form `(A − BF)ᵀP(A − BF) + FᵀRF + Q` converges, and
+the check case uses it. Åström and Furuta's paper was read in its 1996 IFAC
+version (the 2000 *Automatica* text was not open); the law is the same.
+Graichen, Treuer and Zeitz (2007) could not be read; Käpernick and Graichen
+(NOLCOS 2013) describe it and give their double's swing-up in 2.2 s with a
+side-step on ±0.65 m, 2 m/s and 12 m/s². Glück, Eder and Kugi's triple (1.23 m
+tall, the task's "Control Eng. Pract. 21" is *Automatica* 49, 801–808) swings
+up in 3.5 s on ±0.7 m, 3 m/s and 22 m/s² at 1 ms. The page's paths need 12.6
+m/s², 1.76 m/s and 42 cm (two) and 12.2 m/s², 1.70 m/s and 30 cm (three). The
+search needed care for three links: solving for the end conditions straight
+after the weighted first phase crawled, and so did Levenberg's damping added
+evenly with the weight lowered in three steps; the weight lowered from 10⁻⁶
+to 10⁻¹² in six steps of sixty iterations each, with Marquardt's damping
+(scaled by `JᵀJ`'s diagonal), reaches them, as a NumPy copy of the search in a
+scratch directory showed first. Both stored paths are the engine's own:
+`find_path` and `polish` as `scripts/write-cartpole-paths.py` calls them, run
+in this session (the double some 19 minutes of plain Python, the triple some
+73: its first phase 25, each lower weight some 8, the exact phases 5), the map
+re-run with the written-out sine (52 s, unchanged).
+
+**The page.** The cart on its rail from the side, its links, the upright
+dashed; one, two or three links; "swing up", "nudge", "controller off/on",
+"set upright"; the top weight pulled by mouse or finger (a 20 N/m spring with
+1.5 N·s/m to the pointer, the page's own); the sample rate (2–200 Hz, log) and
+the latency (0–200 ms, rounded to samples) as sliders; the status, the
+verdict for the sliders' setting, the angles, the cart, the latency in samples,
+the closed loop's largest eigenvalue; held until a nudge has played 3 s (or
+asked): the least rate and the most latency for these links and the map
+(rate against latency, one area per chain from the stored edges). The chart of
+the angles and the cart over the last ten seconds. The trick: the same nudge's
+acceleration for one, two and three links. **No route**: the port
+(`simulate/cartpole.ts`, `cartpole-matrix.ts`, `cartpole-swing.ts`,
+`cartpole-run.ts`) designs the controller, runs the loop and the verdict; the
+paths and the map come with the defaults. Ten equations, sixteen with the
+checks'.
+
+**Left out, and said:** friction, the rods' and the cart's mass, a drive that
+lags or slips, the sensors' noise (the state is seen exactly, only late), and
+swing-ups for other links than the page's.
+
+**Checked by** `tests/unit/test_experiment_cartpole.py`: Lagrange's equations
+against Wikipedia's one link and the textbook's double, the energy kept, the
+push on the top weight, the rail's stop against a microsecond's braking, the
+written-out sine and cosine against the library's, the poles, the hold in
+closed form, the doubling against the Riccati equation, the
+planned gain against the augmented state, the eigenvalues unmoved by the
+latency, the verdicts and the stored map's edges, the nudge's cost, the energy
+law, the swing-ups of one, two and three links, the stored paths' end
+conditions and limits, the refusals, the checks and their words.
+`cartpole-page.test.tsx`: the view and the sixteen equations, the held limits
+and map, the verdict falling with three links 50 ms late, the swing-up and the
+controller off, a check case's "Set it up".
+
+**Its checks** (six, `domain/checks/cartpole.py`): `pole` (√(g/l), Wikipedia
+"Inverted pendulum", derived), `double` (√((2 + √2)g/l) from Anlage's double
+pendulum upside down, derived), `hold` (`cosh(√(g/l)T)` at 10 Hz from
+Wikipedia "Discretization", derived, 3·10⁻¹⁵), `riccati` (the gain on the angle
+at 100 Hz, −118.68, by the check's own series and Joseph's iteration of
+Wikipedia's equation, derived, 10⁻¹⁴), `energy` (Åström and Furuta's rate
+`−m·u·l·θ'·cos θ` under their law, 0.5127 W, 2·10⁻⁹ by a central difference),
+`swing` (the stored paths' end angles, below 10⁻⁵°, against Glück et al.'s
+boundary conditions and Käpernick and Graichen's account, derived). Every quote
+was read on 2026-12-15.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+## Eyes three metres apart (`experiments.depth`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #2). Outdoors, a
+long bar with a large mirror at each end and a small one before each eye, all
+at 45°: each eye sees the landscape as it looks from its large mirror, so the
+two eyes see it from points almost 3 m apart instead of 65 mm. Depth stands out
+far into the distance, and the world looks like a model, houses like toys. It
+is Helmholtz's telestereoscope (*Ann. Phys. Chem.* 178, 1857, 167–175), "Durch
+das Instrument wird also die Augendistanz des Beobachters bis zur Größe b b
+künstlich vergrößert". The museum's «Tiefenverstärker» ("Technorama Draussen":
+"Der Tiefenverstärker vergrössert künstlich unseren Augenabstand; von
+durchschnittlich 65 Millimetern (bei Erwachsenen) auf fast drei Meter. Tiefe
+nehmen wir so verstärkt wahr. Im Gehirn entsteht der Eindruck einer
+geschrumpften Welt.") shows the same thing, so "inspired by" holds; the page's
+words echo neither its title nor its text. Title "Augen drei Meter
+auseinander", short "Weiter Augenabstand"; the id `depth`, the engine's module
+`depth_amplifier`.
+
+**The model** (`domain/experiments/depth_amplifier.py`). Two viewpoints `b`
+apart look at things straight ahead. The lines of sight meet at a thing `D`
+away at `γ = 2·atan(b/(2D))`, the base seen from the thing (the angular
+diameter's formula), about `b/D`; against the far horizon, whose lines are
+parallel, that angle is the disparity itself, and between two things their
+disparity is the difference of their angles. The brain knows only its own
+eyes' `e` = 65 mm: it puts a thing where lines of sight `e` apart would meet at
+`γ`, `D_s = e/(2·tan(γ/2)) = D·e/b`, and gives it the size that keeps its
+angular size there, `h_s = h·D_s/D = h·e/b`. Exactly so: the two pictures are
+those a pair of eyes `e` apart gets of a model `e/b` the size of the world
+(Helmholtz's ratio). A thing stands out from the horizon while `γ ≥ η`, the
+stereoacuity: up to `D_max = b/(2·tan(η/2))`, about `b/η`; the narrowest base
+for a thing at `D` is `2·D·tan(η/2)`. The smallest depth seen at `D`, how much
+nearer a second thing must stand to be seen in front (the Howard–Dolman peg's
+way), is where the angle has grown by `η`: `Δz = D − b/(2·tan((γ + η)/2))`,
+about `η·D²/b` while that is small against `D`. Closed forms, no time loop.
+The scene: a fence post 15 m away and 1.2 m tall, a tree 60 m and 15 m, a house
+200 m and 12 m, a church tower 800 m and 60 m, a mountain 10 km and 600 m; a
+thing stands 2 m to 50 km away, the base is 65 mm to 3 m, the stereoacuity 5″
+to 300″.
+
+**What checking found.** The plan's row holds: Helmholtz states the ratio for
+stereo photographs ("ein verkleinertes Modell der Landschaft …, dessen
+Dimensionen sich zu denen der Landschaft verhalten, wie die Augendistanz des
+Beobachters zur Distanz der beiden Standorte") and "wie ein verkleinertes
+Modell" for his instrument; Wikipedia's "Stereo photography techniques" says
+the wide base will "reduce the apparent scale of the scene proportionately".
+No source read states the vergence as `2·atan(b/(2D))`; it is the angular
+diameter's formula with the base for the diameter, marked derived. The
+stereoacuity: "At least 80% could detect depth differences at 30 sec arc
+disparity" (Coutant & Westheimer, *Ophthalmic Physiol. Opt.* 13, 1993,
+abstract; 97.3 % at 2.3′), Wikipedia's "typical stereoacuity of 0.5 minute of
+arc"; the task's "some tens of arcseconds" is 30″ here. Wikipedia's worked
+example, 8 cm at 6 m for eyes 6.5 cm apart, stands in a paragraph the article
+marks "citation needed"; the case quotes it as Wikipedia's. `D_max` is stated
+by no source as a formula: Helmholtz says only "Je größer der Abstand der
+beiden größeren Spiegel ist, desto weiter hinaus in die Ferne"; derived. The
+task's "about half a kilometre for the eyes, tens of kilometres with 3 m" holds
+(447 m, 20.6 km). The eyes' 65 mm is the museum's and Wikipedia's ("approximately
+6.5 cm"); Dodgson's mean of 63 mm, which the Pulfrich page uses, is not. Two
+things the task did not say: the mirrors also set each viewpoint back, by the
+light's way from the large mirror to the eye (Helmholtz: "von b um b c + c d
+entfernt"), left out; and where a thing's angle is only a few times the
+stereoacuity the small-step law fails (the house with the eyes alone: 67″
+against 30″, a step of 62 m nearer where `η·D²/b` gives 90 m), so the page
+computes the step exactly.
+
+**What it shows** (the mirrors 3 m apart, 30″). The scale 1 : 46 (46.2). The
+house seems 4.3 m away and 26 cm tall, the church tower 17 m and 1.3 m, the
+mountain 217 m and 13 m, the tree 1.3 m and 32.5 cm, the post 32.5 cm and 2.6 cm.
+The house's angle 67″ for the eyes, 3094″ (51.6′) through the mirrors. Depth
+reaches 447 m with the eyes, 20.6 km through the mirrors: the tower, 16.8″ for
+the eyes, and the mountain, 1.34″, are flat to them; through the mirrors 773″
+and 62″. The tower stands out from a base of 11.6 cm, the mountain from 1.45 m.
+At the house a second one must stand 62 m nearer to be seen in front with the
+eyes alone, 1.9 m through the mirrors.
+
+**The page.** "Looking through the mirrors": two views, a view group. From
+above (320 × 380): the distances on a logarithmic scale from 0.1 m to 100 km,
+each thing where it stands and, dashed, where the brain puts it (the whole
+scene slides nearer by `b/e`, one step on a log scale), the lines of sight from
+the two viewpoints to the thing looked at, how far depth reaches with the eyes
+and through the mirrors dashed across; at the foot below a break, not to scale,
+the eyes, the small and the large mirrors and the light's way. From the side
+(320 × 220), to one scale both ways: the visitor at the left at the true size,
+each thing where the brain puts it and as tall as it seems, wide enough for the
+thing looked at; farther things named at the right edge with their seeming
+distances; a scale bar. A thing is chosen by a tap in either view or with the
+buttons. Beside them a status in two sentences (where and how tall the thing
+seems, the scale; whether it stands out from the horizon: yes or no without the
+mirrors, with the bare eyes too, only through the mirrors, not even through
+them), the button "Durch die Spiegel schauen" / "Spiegel weg", the base (log,
+65 mm to 3 m), the thing, its distance (log, 2 m to 50 km), the stereoacuity
+(log, 5″ to 300″), and ten tiles: the scale, the seeming distance and height,
+both angles, both smallest depths, the narrowest base at which the thing stands
+out, both reaches. Under them the angle against the distance, both axes
+logarithmic, through the mirrors and with the eyes, the stereoacuity across and
+the thing upright. **Nothing held**: the page starts without the mirrors, where
+every figure is the world as it is, and the button that puts them on sets the
+answer (the rule of 2026-12-15). "The trick": the brain's ruler is its own eyes'
+distance, the mirrors swap it for one 46 times longer; the model; how far depth
+reaches, with a chart of the reach against the base, both logarithmic, for the
+reader's stereoacuity, the things the eyes alone cannot tell from the horizon
+across, the reader's base upright. Topics "perception" and "light", no lesson.
+**No route**: the defaults carry the mirrors (3 m, 30″), the scene and the
+house as the thing looked at; the page starts at the eyes' 65 mm. The port
+(`simulate/depth.ts`) is held to the engine over five devices (the page's, the
+eyes alone, a trained eye on a narrow base, a poor one on a middling base, the
+widest at the poorest acuity), each with the page's scene and one of the
+nearest and farthest things allowed, one just inside the eyes' reach and one
+just past it: every figure, the steps at nine distances, the disparity and the
+reach curves; and angles, seeming distances, reaches, narrowest bases and
+disparities directly. The page adds six equations (all in the background),
+twelve with the checks'. The preview opens the mirrors from 65 mm to 3 m and
+closes them in 8 s, both views; its picture is taken 4 s in, wide open.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+**Left out, and said:** that the mirrors set each viewpoint back as well; the
+other cues to distance and size (the haze over far things, the size a house is
+known to have, the eyes' focus), which pull against the model, and how strongly
+a person sees the world shrunk; that stereoacuity depends on the person, the
+light, the contrast and practice (one number here); things off to the side,
+whose angles differ a little from those straight ahead. No stereo pair to
+view: at 3 m the near things' pictures lie too far apart to fuse on a screen
+(stereo photographers' 1 : 30 rule asks for the nearest thing 90 m away), and
+it would not have fitted the size limits beside the two views.
+
+**Checked by** `tests/unit/test_experiment_depth.py` (11 tests, 22 with their
+parameters): the angle as the base seen from the thing and `b/D` within its
+`(b/D)²/12`; every angle through the mirrors that of the eyes on a model `e/b`
+the size, the seeming distance and height `e/b` of the true, the angular size
+kept; the eyes alone seeing the world as it is; the disparity `b/e` times
+larger within the arctangent's bend, never more; the reach where the angle is
+the stereoacuity, `b/η` within `η²/12`, the narrowest base its inverse, the
+flags; the step where the angle grows by `η`, `η·D²/b` within its share
+`η·D/b`, Wikipedia's 8 cm; every figure above; the charts' curves; the
+refusals; the checks and their words' numbers. `depth-page.test.tsx` (5 tests):
+the views and the twelve legends; the start without the mirrors, nothing held,
+the house as it is (67.0″, 447 m); the button (4.3 m, 0.26 m, 1 : 46, 3094″,
+20 626 m) and back; the tower solid only through the mirrors (16.8″, 0.116 m,
+1.30 m); two "Set it up"s.
+
+**Its checks** (six, `domain/checks/depth.py`; fetched on 2026-12-15:
+Wikipedia's "Angular diameter", "Stereoscopic acuity", "Stereopsis",
+"Stereo photography techniques", "Computer stereo vision" and "Binocular
+disparity" from their wikitext; Helmholtz 1857 from Wikisource's proofread
+transcription, cited by its DOI; Coutant & Westheimer 1993 from PubMed's
+abstract, cited by its DOI): `vergence` (derived), the house through the
+mirrors, 3094″, the angular diameter `2·arctan(d/(2D))` with the base for `d`
+(and Helmholtz's eyes' distance enlarged to the mirrors'), exact; `step`, the
+eyes alone at 6 m, Wikipedia's formula `dγ = c·a·dz/(z·(z − dz))` solved for
+`dz`, 7.95 cm ("8 cm"), against the page's exact angles, 3·10⁻⁵ off, 10⁻⁴
+allowed; `farthest` (derived), the eyes' reach `b/η` = 446.9 m by the small
+angle (`δ ≈ d/D`), Coutant & Westheimer's 30″, Wikipedia's 6.5 cm and
+Helmholtz's lost difference beyond, 2·10⁻⁹ off; `reach` (derived), the same
+with 3 m, 20 626 m (Helmholtz's "desto weiter hinaus"); `house`, the house
+seeming 0.26 m, `h·e/b` by Helmholtz's ratio and Wikipedia's "proportionately",
+exact; `disparity` (derived), the disparity between the house and the tower
+through the mirrors over the eyes', 46.15 against `b/e` (the stereo cameras'
+`d = k/z`, `k` the cameras' distance times the focal length; "inversely
+related"), 2.5·10⁻⁵ off, 10⁻⁴ allowed.
+
+## The sparkling grid (`experiments.hermann`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #3). A grid of
+black squares parted by white lines: grey spots sit at the crossings, except at
+the one looked at (Hermann 1870). Grey lines with a white disc on every
+crossing: black dots flash in the discs with every jump of the eyes (the
+scintillating grid, Schrauf, Lingelbach & Wist, *Vision Res.* 37, 1997). Make
+the lines a little wavy and both go (Geier, Bernáth, Hudák & Séra, *Perception*
+37, 2008). The museum's «Szintillierendes Hermann-Gitter» ("OG 2 | Licht und
+Sicht": "Muster erscheinen im Muster … Dunkle Linien erscheinen, irgendwann
+flimmern sie, zittern und strömen hin und her. Szintillierendes Gitter und
+Hermann-Gitter – eine faszinierende Kombination von Phänomenen. Noch kennt die
+Wissenschaft für sie keine zufriedenstellende Erklärung") shows the same two
+illusions in one grid, so "inspired by" holds; its last sentence is the page's
+own conclusion. Title "Das funkelnde Gitter", short "Funkelndes Gitter"; the
+id `hermann`, the engine's module `hermann_grid`.
+
+**The model** (`domain/experiments/hermann_grid.py`). Baumgartner's account in
+today's form: a ganglion cell answers to a difference of two Gaussians of equal
+weight (an even patch gives naught), the surround's spread four times the
+centre's (Spillmann's whole foveal field, 18′, over its centre, 4.5′). The
+centre's diameter is where the difference changes sign, `4kσ_c·√(ln k/(k² −
+1))` = 4.864 `σ_c`; it grows with the distance from the gaze, Spillmann's 4.5′
+(his "4–5 min arc", the middle) at the fovea, 1.7° at 15° and 3.4° at 60°,
+straight lines between. All sizes are degrees of visual angle: squares 0.5–4°,
+lines 0.05–1° and no wider than a square, the field read 0–20° from the gaze.
+**The straight grid in closed form:** its black is the set of places off the
+lines both ways, a product set, and a Gaussian is a product of one along and
+one up, so `F(x, y) = a_s(x)·a_s(y) − a_c(x)·a_c(y)`, `a = 1 − b`, `b(x)` a
+one-dimensional Gaussian's share on the lines, a sum of error-function
+differences (the engine's own series of positive terms, ±1 from 6 on, written
+anew, not `cafe_wall.py`'s). For a lone crossing `F_L = b_c − b_s`, `F_X = (1 −
+b_s)² − (1 − b_c)²`, so the crossing is darker than the line by `(b_c − b_s)(b_c
++ b_s − 1)`: only while `b_c + b_s > 1`. **Discs and wavy lines** have no such
+form: one period of the grid is laid on a raster of 128 × 128 cells, each
+cell's share inside an edge from its middle's distance to it,
+`clamp(½ − d/h_n)` (exact for axis-aligned edges, so the straight raster's
+white area is exact), the up and the across line united as `1 − (1 − c₁)(1 −
+c₂)`, a disc white over lines a quarter of white; the raster is filtered
+exactly cell by cell, each Gaussian wrapped round the period. The discs are
+1.6 lines across; a wavy line swings by 8 % of the period as a sine from
+crossing to crossing, the up line `−A·sin(κy)` and the across line
+`A·sin(κx)`, so the crossings stay at right angles, its width taken across it
+(Geier's own figures, looked at on his page, have one wave a cell). No time
+loop: closed forms and sums.
+
+**What checking found.** The plan's row holds for Hermann 1870, Baumgartner
+(the generally accepted explanation, in Geier and colleagues' abstract;
+Wikipedia "Grid illusion" cites his 1960 note), Schrauf, Lingelbach & Wist 1997
+and Geier et al. 2008. The difference of Gaussians is the modern form of the
+centre–surround field (Spillmann 2014 names it), not Baumgartner's own words;
+the page says "in today's form". Spillmann's numbers (*Perception* 23, 1994,
+abstract): centres "4-5 min arc", "total fields … 18 min arc", "1.7 deg at 15
+deg eccentricity and then to 3.4 deg at 60 deg", and the rule "bar width must
+be matched to the mean size of receptive-field centers". The model meets that
+rule within a fifth: a lone crossing is darkest for lines 1.20 times its
+centre (5.42′ at the fovea). Two things the task did not foresee: the filter
+puts no dark dot in a disc, it reads the disc brighter than the grey line
+(0.524 against 0.127 on the page's grid), so the scintillation is not even
+partly in it; and where the centre is much wider than the lines the model
+makes the crossings brighter than the lines, from 4.25° out on the page's grid
+(the centre 0.54°, 1.8 lines), −0.246 at its most (10°), of which the sources
+read say nothing. The page says both.
+
+**What it shows** (squares 1.5°, lines 0.3°, 2° from the gaze). The centre
+17.5′ across; the filter 0.518 on a line, 0.283 at a crossing: 0.236 darker.
+At the gaze (centre 4.5′) 0.015; the most, 0.245, at 1.5°. Lone crossings
+(squares 4°): the line 0.519, the crossing 0.237 darker. Wavy lines: 0.237,
+the filter's spots kept (1.006 times the straight's). Discs: the disc 0.524,
+the line 0.127, the disc 0.396 brighter. On straight lines the raster meets the
+closed form to a thousandth.
+
+**The page.** "The grid": the grid as it hangs, 12° wide, black and white in
+either appearance and nothing drawn over it; beside it (on a phone, docked
+beside the stuck grid) the grid filtered at the slider's distance from the
+gaze, one period's 64 × 64 points tiled bilinearly into a greyscale BMP (the
+tiles page's `bmpUrl`), mid-grey for naught; the switches "Wellige Linien"
+and "Scheiben auf den Kreuzungen", sliders for the squares, the lines and the
+distance from the gaze; a status sentence (darker, brighter, the disc brighter,
+alike within 0.005), the figures (the centre in ′, the filter on the line and at
+the crossing or in the disc, the darkening), and with waves or discs a note
+that the model fails there; the filter along a line through three crossings
+(on the wavy line's middle when wavy). **Nothing held**: the question (do wavy
+lines keep the spots?) is answered by the switch and the reader's own eyes, and
+the model's readout says the opposite of the eye. "The trick": four arms
+against two, why not where one looks, the turn for wide fields, and the
+darkening against the distance from the gaze for the reader's grid. Topic
+perception, no lesson. **No route**: the defaults carry the grid; the port
+(`simulate/hermann.ts`) is held to the engine over nine grids (the page's, at
+the gaze, the widest field on the largest squares, lines as wide as the
+smallest squares, the thinnest lines, wavy, discs, both on another grid, wavy
+at the gaze with a raster coarser than the centre): figures, the profile, every
+37th point of the picture, the lines' shares, the luminance at five points,
+every 97th raster cell, and the darkening against the distance for the five
+straight ones and the wavy page grid; the error function, the field sizes and three wrapped Gaussians.
+The engine sums in plain loops, not `sum`, which since Python 3.12 compensates
+its rounding where the browser's loop would not. The page adds seven equations
+(five in the background, two in how it is computed), twelve with the checks'.
+The preview is the grid itself, still.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+**Left out, and said:** the straightness of the lines, which Geier and
+colleagues found to be what matters; the jumps of the eyes, without which
+nothing flashes; the cortex's cells tuned to lines and edges (Schiller and
+Carvey's alternative, not modelled); that centre, surround and their weights
+vary from cell to cell and many field sizes work at each place at once (one
+size per eccentricity here); how strongly people see a spot (the numbers are a
+filter's). The field's growth between Spillmann's three figures is a straight
+line by assumption.
+
+**Checked by** `tests/unit/test_experiment_hermann.py` (15 tests, 21 with their
+parameters): the series against `math.erf`; Spillmann's figures and the
+centre's sign change; the closed form against the kernel summed cell by cell at
+two cell sizes (Richardson, 2·10⁻⁵) at four places; the null sum and the gaze;
+the lone crossing by hand; every figure above; the darkening's peak and turn;
+the best line at the fovea and 2° out (1.20 both); the raster's exact area and
+its thousandth; the wavy grid within a hundredth; the discs brighter from 1° to
+20°; the picture's null mean and mirrors and the profile's crossings; the
+refusals; the checks and their words' numbers. `hermann-page.test.tsx` (6
+tests): the views and the twelve legends; 0.236 at once, nothing held; the gaze
+and the brighter crossings far out; wavy and discs with their notes; a line no
+wider than a square; two "Set it up"s.
+
+**Its checks** (five, `domain/checks/hermann.py`; fetched on 2026-12-15:
+Wikipedia's "Difference of Gaussians", "Error function" and "Grid illusion"
+from their wikitext; Spillmann 1994, Schrauf et al. 1997 and Geier et al. 2008
+from PubMed's abstracts, cited by DOI; Geier's own page on the sine-distorted
+grid): `gaze`, lines a degree wide at the fovea, naught on the line and at the
+crossing to 10⁻¹², the null sum (Wikipedia; Spillmann's "absent in foveal
+vision"); `line` (derived), a lone line 2° out by hand with `math.erf` and the
+fields worked from Spillmann's numbers, 0.519, 10⁻⁹; `crossing` (derived), the
+lone crossing's darkening `(b_c − b_s)(b_c + b_s − 1)`, 0.237, 10⁻⁹ (Wikipedia's
+"Theories", Geier's "Baumgartner's hypothesis"); `fovea`, the line width of the
+strongest darkening at the gaze, 5.42′ against Spillmann's 4.5′, a quarter
+allowed ("matched", "in the order of 4-5 min arc"); `wavy`, the darkening with
+wavy lines over straight, 1.006 against 1 (Geier: "all preconditions of
+Baumgartner's hypothesis remain unchanged", "pairwise equivalent"), a tenth
+allowed. No case for the discs: no source gives a number the static filter
+could be held to; the page says why it cannot flash.
+
+## Sinking with closed eyes (`experiments.sinking`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #4). One stands
+on a platform, eyes closed, a hand on a post; the platform sinks. One feels it
+start, then nothing, and as it stops one feels lifted. The museum's «Steigend
+sinken» (OG 1, Kopfwelten) is a sinking platform with a post that grows longer
+("Wenn sich die Plattform senkt und die Säule länger wird"), and its description
+names the feet's touch cells for the start and the stop, the joints' receptors
+and the organ of balance, "mit geschlossenen Augen kaum richtig zu deuten". Its
+title says the illusion the page computes; its text puts it on all the senses
+together, the page on the inner ear alone (the feet lumped with it, the joints
+and the post left out). So "inspired by" holds, with that difference said. Title
+"Sinken mit geschlossenen Augen", short "Sinkende Plattform"; the question: "Sie
+stehen mit geschlossenen Augen auf einer Plattform, die langsam absinkt. Was
+spüren Sie, wenn sie anhält?"
+
+**The sources, read before building** (2026-12-15). The otoliths feel the
+specific force, the acceleration relative to free fall (Wikipedia, "Specific
+force"; Nesti et al.: "At rest, the otoliths indicate an upward acceleration at
+the rate of 9.8 m/s²"). The threshold: Benson, Spencer & Stott 1986 (the plan's
+reference) measured 0.154 m/s² along the body, but **lying down**, for a 3 s
+cosine-bell movement (PubMed's abstract); Nesti, Barnett-Cowan, MacNeilage &
+Bülthoff (*Exp. Brain Res.* 2014, open access, read in full) measured truly
+vertical movements, seated upright in the dark: 0.065 m/s² up and 0.067 m/s²
+down, each a one-second cycle of acceleration, and list Benson's 0.15 as raised
+by lying (MacNeilage 2010). The page takes Nesti's 0.067. The time constant: no
+fetched source gives one for the felt speed of up-and-down movement. Seidman
+(*Exp. Brain Res.* 2008, abstract) found perceived translation on a sled
+high-pass; Bos & Correia Grácio (*J. Vestib. Res.* 2015, read from the first
+author's site, cited by its DOI) state Mayne's frequency segregation, tilt the
+otoliths' low-pass and translation their high-pass; Correia Grácio et al.
+(*Exp. Brain Res.* 2013, abstract) measured the somatogravic illusion's time
+constant "on the order of two seconds" (sideways, in a centrifuge of variable
+radius). The page takes 2 s for the leak, the high-pass's, and says that it
+was measured for tilt, not for up and down. Not used, and why: Melvill Jones &
+Young (1978, abstract) found that people detected a step of vertical
+acceleration (0.005 to 0.06 g) once a speed of 21.6 cm/s was reached, a
+velocity criterion the leaky model with τ = 2 s cannot reproduce for the
+smallest steps (it never reaches that speed below 0.11 m/s²); their sentence
+on the difficulty of telling the direction of vertical movement is quoted.
+The plan's "a high-pass with a time constant of a few seconds" holds as two
+seconds, borrowed from tilt.
+
+**The model** (`domain/experiments/vestibular.py`). The specific force
+`f = g + a` (up positive); the felt acceleration `â = a` where `|a| ≥ 0.067`
+m/s², naught below (a dead zone, for the start and the braking alike); the felt
+speed `dv̂/dt = â − v̂/τ`, τ = 2 s, which is the true speed through a first-order
+high-pass. The platform: down at `a` to the top speed `v_max` (or to
+`√(a·H)` for a drop too short), steady, braking at `a`, at rest; each phase's
+closed form, `v̂ = v̂₀e^(−t/τ) + âτ(1 − e^(−t/τ))` and its integral; at t = 0 it
+still stands. Felt directions: "still" while the felt speed is under
+`v_n = a_s·T/π` = 2.1 cm/s, the peak speed of Nesti's one-second cycle at the
+threshold (the page's line, said so). With open eyes the felt is the true.
+The felt way's integral is `τ·∫â dt`: zero once start and braking are both
+felt, so one feels back where one began.
+
+**What it shows** (0.6 m, 0.3 m/s², 0.1 m/s, eyes closed). The start takes
+0.33 s; the specific force is 9.51 m/s² (3.1 % lighter), the braking's 10.11.
+Felt after the start: 0.092 m/s down, 92 % of the true 0.1. Steady sinking
+fades it under the line in 2.9 s; as it brakes at 6.0 s, 0.0054 m/s are left;
+it stands at 6.33 s with 0.088 m/s felt upwards, felt for 2.8 s. Of the 60 cm,
+19 cm are felt at most. Under 0.067 m/s² nothing at all is felt. The longer the
+steady sinking, the more the stop feels like rising (0.036 m/s after 10 cm,
+0.092 m/s after 2 m), at most what the start built.
+
+**The page.** "Die Plattform": the shaft from the side, to scale, the person on
+the platform with a hand on the post (eyes drawn shut or open), and, dashed in
+the felt colour, the person where they feel to be with its own arrow; the depth
+written at the floor. "Absenken", "Nach oben", Run/Pause; eyes closed or open;
+sliders for the depth (0.1–3 m), the start and braking (0.02–1 m/s²) and the top
+speed (0.05–0.5 m/s). The status "Wirklich: abwärts. Gespürt: still." as it
+runs; a note when the start is under the threshold or the eyes are open; tiles
+for the time, the true and felt speed, the specific force now, the felt speed
+at the stop and the lowest felt point. The chart of the true and the felt speed
+against time with the band under the line shaded and the time now marked.
+**Nothing is held back**: "Absenken" plays the answer. "The trick": the felt
+speed upwards at the stop against the depth, the top speed across, the
+reader's platform marked. Topics perception and momentum, lesson first order.
+**No route**: the defaults carry the platform; the port (`simulate/sinking.ts`)
+is held to the engine over eight platforms (the page's, either side of the
+threshold, open eyes, a drop too short for its top speed, both corners of the
+engine, a long slow one) at fifteen shares of the time to stop and past it,
+their phases, figures and felt directions, and the direction's line either
+side. The page adds eight equations (seven in the background, one in how it is
+computed), thirteen with the checks'. The preview: 7 s in, stopped, the felt
+figure rising.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+**Left out, and said:** the feet's pressure, which follows the specific force
+too, is lumped with the inner ear (one sense, one threshold); the joints and
+the hand on the post (whose growing post the museum names), the sound, the
+draught; that thresholds depend on the movement's shape and duration (a jolt is
+felt sooner) and differ between people; that the time constant was measured
+for tilt, not for up and down.
+
+**Checked by** `tests/unit/test_experiment_sinking.py` (14 tests, 20 with the
+refusals): the phases and their joins, the drop too short; the specific force;
+the threshold either side; the closed forms against Runge–Kutta phase by phase
+to 10⁻¹²; the leak by e in 2 s; every figure above; the felt way back to naught
+and the lowest point against a fine scan; the directions in order and the
+line's crossings; open eyes; the stop's rise with the depth; the refusals; the
+five checks and their words' numbers. `sinking-page.test.tsx` (6 tests): the
+view and the thirteen legends, nothing held; the felt stop and lowest point;
+"Absenken" and "Nach oben"; the threshold's "Set it up"; open eyes; a deeper
+drop. `simulate.test.ts` (3 tests).
+
+**Its checks** (five, `domain/checks/sinking.py`; fetched on 2026-12-15:
+Wikipedia's "Specific force", "Vestibular system" and "Motion simulator" from
+their wikitext; Nesti et al. from Europe PMC's full text, cited by its DOI;
+the abstracts of Benson et al., Seidman, Correia Grácio et al. and Melvill
+Jones & Young from PubMed; Bos & Correia Grácio from the first author's site,
+cited by its DOI): `specific_force`, the start's 9.50665 m/s² against `g − a`,
+exact; `threshold`, the smallest acceleration the engine notices, halved 60
+times, against Nesti's 0.067 m/s², exact; `leak` (derived: the tilt's time
+constant given to the felt speed's high-pass), τ measured from the engine's
+felt speed 1 s and 3 s into the steady sinking, 2 s, exact; `start` (derived:
+the leaky integration is the model's), 0.0921 m/s against `aτ(1 − e^(−t_a/τ))`,
+exact; `stop` (derived), the felt speed upwards at the stop, 0.0875 m/s, by
+hand, exact.
+
+## The floating superconductor (`experiments.superconductor`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #5). A black
+disc of YBCO lies on a spacer over a magnet; liquid nitrogen cools it to 77 K
+and it superconducts. Taken off the spacer it floats; the whole turned over, it
+hangs under the magnet; once the nitrogen has boiled off and it is warmer than
+93 K, it falls. The question, one a visitor can guess at: the disc floats over
+the magnet; what happens when both are turned upside down? The plan names
+«Supraleitung» at the Technorama (EG, Strom und Magnete): "Schweben durch
+Kälte. Gemeinsam mit einem Technorama-Mitarbeiter können hier verschiedene
+Experimente mit Supraleitern durchgeführt werden." Levitation by cold, with a
+member of staff; which experiments is not said, so "inspired by" holds for the
+phenomenon, not for this build; the main session decides. Title "Der schwebende
+Supraleiter", short "Supraleiter".
+
+**The model** (`domain/experiments/superconductor.py`). Kordyuk's frozen images
+(*J. Appl. Phys.* 83, 610, 1998): a point dipole over a flat, ideally hard
+type-II superconductor cooled in its field. Outside, the screening currents act
+as two images of the magnet behind the face (his eqs. 1–2): a mirror image,
+reversed, that moves with the magnet (what a type-I superconductor, the Meissner
+effect, would have alone), and a frozen image, the magnet's way round, where the
+mirror image stood at the cooling. With the coaxial dipole force
+`3μ₀m₁m₂/(2πd⁴)` (Wikipedia, "Magnetic dipole–dipole interaction") the two add
+to his eq. 6 in SI, `F(z) = 3μ₀μ²/(2π)·[1/(2z)⁴ − 1/(z + z₀)⁴]`, positive apart,
+`z` from the magnet's middle to the disc's face, `z₀` the same at the cooling.
+Floating the disc rests where `F = m·g`, below `z₀`; hanging where `F = −m·g`,
+above it, if its weight is less than the strongest pull, at
+`z* = z₀/(2^{4/5} − 1)` = 1.349 `z₀`; both by 64 halvings on a bracket where
+the force only falls. The bounce: `k = −dF/dz`, `f = √(k/m)/2π`, at `z₀`
+Kordyuk's eq. 8 with his `k₀ = 3/4`. The magnet (assumed, as the coil's): a
+neodymium cylinder 15 mm across, 10 mm high, 1.3 T remanence, `μ = B_r·V/μ₀` =
+1.83 A·m². YBCO superconducts below 93 K, liquid nitrogen boils at 77 K
+(Wikipedia). In time, closed forms: a push moves the disc by 1 mm,
+`x = A·e^{−ζωt}·sin(ω√(1 − ζ²)t)` with a drawn damping ratio of 0.02; above
+93 K it falls freely, `g·t²/2`, onto the magnet or away from it (followed 80 mm).
+
+**What checking found.** Kordyuk's eq. 6 is as the plan had it, in Gaussian
+units (`6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴]`, which is the SI form with `μ₀/4π = 10⁻⁷`;
+CODATA 2022 makes it 1.3 · 10⁻¹⁰ smaller, the cases' tolerance). His eq. 7 as
+printed carries an extra `m` (the mass) in front of the force's expansion; eq. 8
+and Table I (`k₀ = 3/4` along z) agree with eq. 6, and the case uses those. The
+plan's "92 K" for YBCO is Wikipedia's "about 93 K" ("a superconducting
+transition critical temperature (Tc) of 93 K"); the page says 93 K. Nitrogen's
+77 K holds. Kordyuk's paper prints no frequency for his own magnet (0.021 g,
+1.2 G·cm³, 2.5 mm), only that the measured ones agree; the case works his eq. 8
+out by hand, 36.52 Hz.
+
+**What it shows** (cooled 10 mm from the magnet's face, 20 g). Floating, the
+disc rests 9.48 mm over the magnet, 0.52 mm below where it was cooled, the
+mirror image pushing with 2.85 N and the frozen one pulling with 2.66 N, their
+difference 0.196 N its weight; it bobs at 23.3 Hz. Turned over it hangs 10.71 mm
+below, 0.71 mm lower, at 17.1 Hz; the magnet holds 56 g upside down at most, a
+disc of 57 g falls off. The strongest pull falls with the fourth power of the
+distance from the magnet's middle: cooled 2 mm away the magnet holds 1.19 kg,
+5 mm 286 g, 15 mm 18 g, 20 mm 7.3 g. The disc may warm by 16 K. A fall of
+9.5 mm takes 44 ms and the disc bobs 23 times a second: the page first runs
+ten times slower.
+
+**The page.** "Disc and magnet": the magnet and the disc from the side, the gap
+to scale (4 px a millimetre), the cooling height dashed, and while it holds the
+two images faint behind the disc's face, drawn side by side (both stand on the
+axis), floating with the axis up, hanging with it down. A toggle above/below,
+sliders for the gap while cooled (2–20 mm), the mass (5–100 g) and the
+temperature (77–100 K, `T_c` marked), "Push", the speed (a tenth first, or real
+time); the status; tiles for the gap, how much lower than cooled, the push, the
+pull, their sum, the weight, the bobbing, the heaviest disc that hangs and the
+warming left. "The forces against the gap": the sum on one axis with the weight
+and the rest marked, the two images' push (up) and pull (down) on another, as
+large as each other at the cooling gap, each cut at its axis's reach. **Nothing is held back**: the
+toggle answers the question, the readouts give nothing more away. "The trick":
+the heaviest disc that hangs against the cooling gap, log scale, the reader's
+disc and gap marked. Topics electricity and equilibrium, lesson `second_order`
+(the bounce as a damped oscillator in "How it is computed"). **No route**: the
+defaults carry the setup; the port (`simulate/superconductor.ts`) is held to the
+engine over two magnets, eighteen distance pairs, three cooling distances' pulls,
+six balances (two none), 48 setups (both sides, five gaps, four masses, 77 K to
+100 K), thirty bounces and twenty falls. The page adds seven equations (five in
+the background, two in how it is computed), thirteen with the checks'. The
+preview: the start, pushed every 0.25 s of its own time.
+
+**Left out, and said:** the disc's finite width and the magnet's size (Kordyuk's
+superconductor is an infinite plane, the magnet a point); the sideways hold
+(his Table I, `x = y`); how deep the currents reach and the losses that damp a
+real bounce (his eqs. 10–12, which need the critical current); flux creep; the
+weakening of the pinning as the disc warms towards 93 K; the larger bounce's
+lower frequency (his `γ`). The damping is drawn.
+
+**Checked by** `tests/unit/test_experiment_superconductor.py` (17 tests): the
+magnet and the start; the force as the two images' and as Kordyuk's eq. 6 in
+his units; the stiffness as the slope and as his `k₀` at `z₀`; the strongest
+pull at 1.35 `z₀` and its fourth power; floating 9.48 mm, 0.52 mm, 2.85 N,
+2.66 N, 0.196 N, 23.3 Hz; hanging 10.71 mm, 0.71 mm, 17.1 Hz; 56 g, 57 g
+falling off; the trick's 1.19 kg, 286 g, 18 g, 7.3 g; Kordyuk's 36.5 Hz; 93 K;
+the bounce against the damped oscillator; the fall and its 44 ms; balances
+that do not exist; the refusals; the six checks and their numbers; the
+sources' words. `superconductor-page.test.tsx` (7 tests): the start's figures
+and thirteen legends, nothing held; hanging; too heavy; warmed and fallen,
+cooled again; a push's bounce, settled after; two cases' "Set it up" and none
+for Kordyuk's magnet; the preview. `simulate.test.ts` (5 tests).
+
+**Its checks** (six, `domain/checks/superconductor.py`; fetched on 2026-12-15:
+Kordyuk's paper from the author's own copy at his institute, cited by its DOI,
+10.1063/1.366648; Wikipedia's "Magnetic dipole–dipole interaction", "Yttrium
+barium copper oxide" and "Liquid nitrogen" as rendered): `dipoles`, the mirror
+image's push at the floating rest, 2.8513 N, against `3μ₀μ²/(2π(2z)⁴)` at the
+rest found by hand, 10⁻⁹; `hold` (derived), the heaviest disc that hangs,
+56.43 g, against the minimum of eq. 6 found by the golden section in his units,
+10⁻⁹; `frequency`, his own magnet's 36.52 Hz against eq. 8 with Table I's
+`k₀`, 10⁻⁹, no setting (not the page's magnet); `cold`, 93 K − 77 K = 16 K,
+exact; `floating` (derived), 9.479 mm by 200 halvings of eq. 6, 10⁻⁹; `bounce`
+(derived), hanging, 17.09 Hz with the stiffness as a difference over ±1 µm,
+10⁻⁷.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+## The terrella (`experiments.terrella`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #6). A small metal
+globe with a magnet inside stands in a large glass sphere of thin gas; at the press
+of a button a voltage sends electrons at it, "a solar wind", and the gas glows round
+the poles, an aurora in miniature; changing the north pole's field moves the glow.
+Inspired by «Terrella» at the Technorama (OG 2, Licht und Sicht, by Bill Parker),
+whose description has exactly this: "Der kleine Metallglobus im Zentrum der grossen
+Glaskugel … Ein Knopfdruck löst elektrische Spannung aus, einen Solarwind. Durch
+Ionisation (Plasma) wird das Gas zu fahlem, künstlichem Polarlicht. Verändern wir das
+magnetische Feld des Nordpols, manipulieren wir auch das Nordlicht." Its build (sizes,
+voltage, magnet) is not published. Wikipedia's "Terrella": Birkeland directed cathode
+rays at a magnetised terrella "and found they indeed produced a glow in regions around
+the poles". Title "Die Terrella", short "Terrella".
+
+**The model** (`domain/experiments/terrella.py`). Störmer's problem: electrons from
+far away, each given its energy, in the field of a point dipole at the globe's centre,
+`B = μ₀/(4π)·[3r(M·r)/r⁵ − M/r³]`, given by its strength at the globe's equator
+`B₀ = μ₀M/(4πa³)`. The path turns as `dv̂/ds = (q/p)·v̂ × B`, `p = γmv` from the
+kinetic energy (`pc = √(E_K² + 2E_K·mc²)`), the speed never changing. In globe radii
+and `B₀` a path depends on `κ = a/r_g0` alone, `r_g0 = p/(eB₀)`; Störmer's length
+`C_st = √(μ₀M|q|/(4πp)) = a√κ`. **The step**: Boris's rotation, `t = −κh̄/2·b`,
+`u' = u + u × t`, `u⁺ = u + u' × 2t/(1 + t²)`, `x⁺ = x + h·u⁺`, the step `h` the
+shorter of `TURN/(κ|b|)` (0.1 rad a step) and 2 % of the distance from the centre,
+the turn over the mean `h̄` of the last step and this one; a strike where the straight
+step enters the globe, an escape beyond 32 radii going out, "caught" after 6000 steps.
+**What building found**: with the step's own length for the turn (Boris with a
+changing step done plainly), Störmer's integral drifted and electrons struck where
+Störmer forbids: at the page's start two of the first 3000 at 38.9° north and 34.6°
+south, below 42.3°, their integral 20 % and 30 % off (the test flies both); the mean
+step keeps it within half a percent at every strike. **The stream**: from 16 globe radii
+left of the centre, each electron's place drawn evenly in a window across the stream,
+`y` from `−(1.5 + C/2)` to `1.5 + 2C`, `z` within `±(1.5 + C)` (`C` the Störmer length
+in radii), its direction within `atan 0.1 = 5.7°` of the stream's (the sideways parts
+evenly in a disc); Mulberry32 from the seed plus the electron's number. Electrons from
+beyond the window do not reach the globe (probed with a window two to three times as
+wide at seven settings; the test flies 60 from outside it). Only `+ − × ÷` and square
+roots in the loop, the tilt's cosine and sine by their series (V8's and glibc's `cos`
+differ in the last bit at 41°, 48°, 53°, 55°, 58° and 63° of the whole degrees), so the
+port lands on the engine's bits: 3000 electrons in 76 ms in Node.
+
+**What it shows** (a globe 10 cm across, 34 mT at its equator, electrons of 1 keV, all
+assumed): 18.7 Mm/s, γ = 1.002, a gyroradius of 3.1 mm at the equator (half at the
+poles), κ = 15.9, the magnet 42.5 A·m², Störmer's length 20 cm (four radii), his
+forbidden ring 8.3 cm out at the equator (0.414 `C_st`), meeting the globe at 42.3°.
+Of the stream's first 3000 electrons 40 strike, 19 north and 21 south, between 43.6°
+and 64.5°; 2960 fly off. As they all come from one side, they land in patches within
+these bands, not in full rings. Leant 30° towards the stream, 7 of 3000 strike, all
+north, 68° to 71°; leant away, 9, all south. A weak magnet with fast electrons (5 mT,
+5 keV, `C_st` 5.1 cm) closes no latitude: 402 of 3000 strike, down to the equator. The
+limit moves poleward with the field and with slower electrons: 50.8° at 60 mT, 58.3° at
+60 mT and 0.25 keV, 24.9° at 17 mT.
+
+**The page.** "Electrons on the terrella": the globe from the side (field lines,
+Störmer's ring dashed, the magnet's axis with its N, the electrons' trails, the
+strikes glowing, fainter behind the globe) and the strikes from above the north pole
+and below the south pole (circles at 30° and 60°, Störmer's latitude dashed), a
+`view-group` on a phone; under them the strikes counted by magnetic latitude in bands
+of 3°, Störmer's limit dashed. The page sends 1000 electrons a second (at most 60 a
+frame), flies each in full as it is sent, draws every hit's path while fewer than ten
+are drawn and every 40th miss (24 trails at most), 10 globe radii a second, a strike
+glowing when its electron arrives. Sliders: the field at the equator (5–60 mT, log),
+the energy (0.25–5 keV, log), the tilt (−60° to 60°); a new setting starts a new
+stream. Figures: the gyroradius at the equator, Störmer's length and limit, the lowest
+strike, the electrons sent and the strikes. **Nothing is held back**: the play answers
+the page's question as it runs, and the readouts give nothing away beyond it. "The
+trick": Störmer's limit over the field for 0.25, 1 and 5 keV, the reader's field
+upright. Topics electricity and light, lesson `numerics` (the Boris step in "How it
+is computed"). **No route**: the defaults carry the field, the energy and the tilt.
+The port (`simulate/terrella.ts`) is held to the engine over the series at ten angles,
+Störmer's boundary halved at six distances, three seeds' draws, six settings (the
+start, the weakest magnet with the fastest electrons, the strongest with the slowest,
+tilted ±, the farthest) with their figures, frames, windows, five launches and their
+first 40 flights, the start's 40 strikes of 3000 and two kept paths, every flight to
+the bit (each step takes the field, so the flights hold it). Only what the page uses
+is ported: the engine's `field`, `stormer_integral`, `electron`, `stream` and
+`lowest_latitude_deg` and its start's three constants have no port; the test sends
+the stream as the page does, by `launch` and `fly`. The page adds six equations (four in
+the background, two in how it is computed), eleven with the checks'. The preview: the
+start, 3 s in.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+**Left out, and said:** the gas, its glow and the discharge (the electrons are given
+their energy, not accelerated by a field); the electric field and the space charge;
+collisions; the magnet's size (a point dipole). Not said on the page: the real globe's
+electrons come from the discharge in the gas round it, not from one side far away.
+
+**Checked by** `tests/unit/test_experiment_terrella.py` (17 tests): the build and every
+figure above; Störmer's length as `a√κ` by hand; the series against `math.cos` and
+`sin`; the field twice as strong at the poles, leaning with the tilt; the boundary
+meeting the globe where its equation says, closed and open; the stream's draws, each
+electron its own; the speed and Störmer's integral at every strike; the plain step's
+two strikes below Störmer's latitude, which the engine's step avoids; a kept path from
+the launch to the strike; the start's 40 strikes; none below Störmer's latitude at four
+settings; the weak magnet; the tilt both ways; electrons from beyond the window; the
+refusals; the five checks and their words' numbers; the sources' words.
+`terrella-page.test.tsx` (5 tests): the views and the eleven legends, the start's
+figures; the stream flown until electrons strike, none below Störmer's latitude; a
+stronger magnet's limit; the dipole's "Set it up"; the preview. `simulate.test.ts`
+(5 tests): the constants, the series and draws, the six settings bit for bit, the
+start's stream, the refusals.
+
+**Its checks** (five, `domain/checks/terrella.py`; fetched on 2026-12-15: Wikipedia's
+"Cyclotron motion" (where "Gyroradius" now redirects), "Kinetic energy", "Magnetic
+dipole" and "Particle-in-cell" from their wikitext; NIST's CODATA 2022 electron mass;
+S. G. Shepherd and B. T. Kress, "Störmer theory applied to magnetic spacecraft
+shielding", *Space Weather* 5, S04001 (2007), from the authors' Dartmouth copy, cited by
+its DOI): `gyroradius`, the page's 3.138 mm against `r_c = γmv/(|q|B)` with `γ = 1 +
+E_K/mc²`, to 10⁻¹²; `dipole`, the field on the globe at 50° magnetic latitude with the
+magnet tilted 30°, 56.49 mT against `μ₀M/(4πr³)·√(4cos²θ + sin²θ)`, to 10⁻¹²;
+`stormer`, 19.96 cm against Shepherd & Kress's Eq. (4), `C_st = √(Mqμ₀/(4πγmv))`, with
+`M` from the dipole's equator, to 10⁻¹²; `ring` (derived), the lowest of the first 3000
+electrons' 40 strikes, 43.59°, against Eq. (3) solved for the latitude at `r = a`,
+42.28°, 3.1 % above, 5 % allowed, upwards only; `speed` (derived), the speed at the end
+of the longest of those flights (3161 steps), 18.728 Mm/s, 4 · 10⁻¹⁴ off, against the
+Boris step (PIC's) and Shepherd & Kress's "the speed of the particle is therefore
+constant". **What checking found**: the plan's row holds. The Störmer length is
+Shepherd & Kress's Eq. (4) as the task wrote it, with `γmv` for `p`; the forbidden
+region's boundary is their Eq. (3), which reaches 0.414 `C_st` on the equator (they say
+"approximately 0.4 C_st"). "Gyroradius" is now a redirect to "Cyclotron motion", whose
+relativistic form `r = p⊥/(|q|B)` the page uses. Birkeland's year was not checked and the
+page names none. The rings the task expected are, for a stream from one side, patches
+within two bands; the page says so.
+
+## The coin sorter (`experiments.coins`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #7). Coins of
+different metals lie on a track; at the press of a button a magnet sweeps under
+them very fast, and each is thrown off at its own speed; a steel coin stays.
+Inspired by «Sortiermaschine» at the Technorama (EG, Strom und Magnete), whose
+description has exactly this: "Die Sortiermaschine sortiert mithilfe von
+Magneten verschiedene Münzen nach ihrer Leitfähigkeit. Dafür werden die Magnete
+sehr schnell unter den Münzen hinweg bewegt. Durch die Magnete werden in den
+Münzen Wirbelströme erzeugt. Sie lassen die Münzen in verschiedenen
+Geschwindigkeiten wegfliegen." Its build (magnets, speed, track) is not
+published. Title "Die Münzsortiermaschine", short "Münzsortierer"; the page's
+question: "Silber leitet von allen Metallen am besten. Fliegt die Silbermünze
+darum am weitesten?"
+
+**The model** (`domain/experiments/eddy_sorter.py`). Reitz's forces on a vertical
+dipole moving at a steady `v` over a thin plate (*J. Appl. Phys.* 41, 2067,
+1970), as Kraftmakher quotes them (*Eur. J. Phys.* 29, 663, 2008, eqs. 2–3):
+lift `F_L = F_I·[1 − w/√(v² + w²)]`, `F_I = 3μ₀m²/(32πh⁴)` (the mirror image's
+push), drag `F_D = (w/v)·F_L`, `w = 2/(μ₀σd)`; the plate feels both the other
+way, pushed up and dragged along. **The coin** is a flat disc of the 20-Rappen
+piece's size (21.05 mm, 1.65 mm, the SNB's figures) in each metal; while the
+magnet's axis is under it, over a run of one diameter `2a`, it feels what a
+plate without end would feel, before and after nothing (stated). Its speed
+grows meanwhile, so the magnet passes at `v − u`: `M·du/ds = F_D(v − u)/(v − u)`
+separates. With `x = (v − u)/w`, `F_D/(v − u) = F_I/(w·r(1 + r))`,
+`r = √(1 + x²)`, and `G(x₀) − G(x₁) = F_I·a/(M·w²)`,
+`G(x) = ½[x + x³/3 + ½(x·r + arsinh x)]`, `x₁` halved 64 times between 0 and
+`x₀ = v/w`, `u = v − w·x₁`. Slow, `G(x) ≈ x` and `u → F_I·a/(M·w) =
+μ₀·F_I·σ/(2π·a·ρ)`: the speed is `σ/ρ` times a number of the magnet and the
+disc, whatever the sweep's speed, the thickness cancelling; the run's speed lies
+between that over `1 + (3/4)(v/w)²` and that itself. The run's time
+`T = (M·w/F_I)·[K(x₀) − K(x₁)]`, `K(x) = 2 ln x + x²/2 + r − ln(1 + r)`; since
+`F_L dt = −M·w·x dx`, the lift's push over it is `M·w·(x₀² − x₁²)/2`, and less
+the weight's `M·g·T` that is the coin's speed upwards, if positive (the lift
+only falls through the run, so a coin lifted at the end was lifted throughout);
+how far it rose, `∫v_z dt`, closed as well with `P(x) = x²/2 + x⁴/4 + r³/3`.
+Each difference is written to keep its digits for small `x` (`log1p`). Then it
+flies from the track's end onto a tray 20 cm lower, in still air:
+`u·(u_z + √(u_z² + 2gH))/g`. The closed forms were held to the run stepped in
+time by Runge–Kutta (the test does it): speed, time and upward speed to 10⁻⁸,
+the rise to 10⁻⁷. Below some speed the coin would keep up with the magnet
+(aluminium below 3.0 m/s, cupronickel below 0.071 m/s): the engine refuses
+it, and the page's slider starts at 5 m/s. **The magnet**: a neodymium cylinder
+10 mm by 10 mm at 1.3 T (Kraftmakher's magnet: "up to about 1.3 T"), `m =
+B_r·V/μ₀` = 0.8125 A·m², its middle 6.825 mm under the coin's (its face 1 mm
+under the coin), `F_I` = 11.4 N; assumed. **The metals**: aluminium, copper and
+silver from Wikipedia's table of resistivity and density (26.50, 16.78, 15.87
+nΩ·m; 2.70, 8.96, 10.49 g/cm³); brass with 30 % zinc from its conductivity
+table (5.99·10⁻⁸ Ω·m) and 8.5 g/cm³, inside the 8.4–8.73 of Wikipedia's
+"Brass"; cupronickel as Wikipedia's "Cupronickel" gives the 70–30 alloy (34
+µΩ·cm, 8.95 g/cm³), the tables' nearest to the Swiss coins' 75–25 (Swissmint's
+Prägeprogramm). Steel is magnetic: pulled, not thrown, and outside the model
+(its numbers, iron's from the same table, are not used).
+
+**What it shows** (10 m/s, the start). The coins weigh 1.55 g (aluminium), 5.15
+(copper), 6.02 (silver), 4.88 (brass), 5.14 (cupronickel); their `w` are 25.6,
+16.2, 15.3, 57.8 and 328 m/s. As the magnet arrives the copper coin is lifted
+with 1.70 N, 34 times its weight (aluminium 52 times), and dragged with 2.76 N.
+They leave at 2.79, 1.16, 1.02, 0.42 and 0.071 m/s and land 88, 32, 28, 8.6 and
+1.4 cm on: aluminium farthest, silver short of copper. The run lasts 2.1 to
+2.5 ms; aluminium leaves upwards at 0.92 m/s, copper at 0.65, and the
+cupronickel coin, lifted with a tenth of its weight, leaves level. Slow, the
+speeds are 3.03, 1.44, 1.30, 0.43 and 0.07 m/s: aluminium 2.10 times copper,
+copper 1.11 times silver and 20.2 times cupronickel. Every coin flies fastest
+at the slowest sweep (aluminium 2.99, copper 1.37 m/s at 5 m/s); faster sweeps
+hold the good conductors back, brass passing silver at 31 m/s and copper at
+37.5 m/s (0.32 against 0.30 m/s at 40).
+
+**The page.** "Den Magneten durchziehen": the track's end from above, enlarged,
+with a coin of each metal in its lane and the magnet sweeping under them, and
+the tray beyond to scale in metres; a coin in flight casts a shadow on the tray,
+the farther aside the higher it flies; each lands with its distance. The
+magnet's speed (5–40 m/s), real time, a quarter (the start) and a twentieth;
+"Durchziehen". A status sentence names the farthest coin. Once a sweep has
+landed them, each coin's speed and landing as figures (the steel coin "angezogen,
+bleibt liegen") and the speeds against `σ/ρ` on logarithmic axes, the slow
+sweep's straight line dashed. **Nothing is held back**: the sweep answers the
+page's question, and the figures come with it. "Eine Münze genauer": the coin
+as a choice, its mass, `σ/ρ`, `w`, lift and drag as the magnet arrives, the lift
+in weights, the run's time, the speed after it and a slow sweep's, upwards, the
+rise and the landing; for steel, why the model says nothing. "The trick": the
+ratios of `σ/ρ` and the speeds over the magnet's speed for the five metals, the
+reader's speed marked. Topics electricity and momentum, no lesson. **No route**:
+the defaults carry the sweep's speed; the port (`simulate/coins.ts`) is held to
+the engine over six sweeps' figures, five coins thrown at up to eight speeds,
+the forces from 10⁻³ to 10⁵ m/s, `G` from naught, two flights placed to the tray
+and past it, four landings and two refusals. The page adds seven equations (five
+in the background, two in how it is computed), twelve with the checks'. The
+preview: 1 s in at a quarter of real time, the coins in flight.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+**Left out, and said:** the coin's rim, where the currents turn back sooner
+than in a plate without end, and the field reaching it before and after the
+run; the coin rising during the run (aluminium 1.2 mm, copper 0.75 mm at the
+start, the forces taken at the track's height, so the push late in the run is
+overstated); the rub of the track (which acts the longer the slower the sweep);
+the air; the skin depth (the plate thin, as Reitz assumes); a magnetic coin's
+pull. The 5-Rappen piece of aluminium bronze is not on the track: no source
+fetched gives its alloy's conductivity (the page says so).
+
+**Checked by** `tests/unit/test_experiment_coins.py` (16 tests): the magnet, the
+disc and the tray; the masses; `w`; Reitz's lift and drag and their ratio, slow
+and fast; the lifts in weights; the closed forms against the run stepped in time;
+a coin pressed on the track; the start's speeds and landings; the slow limit as
+`σ/ρ` and its bounds; every coin fastest at the slowest sweep, brass passing
+silver and copper; the run's time and the rises; the flight; keeping up with the
+magnet; the refusals; the five checks and their words' numbers; the sources'
+words. `coins-page.test.tsx` (6 tests): the track and the twelve legends, the
+coins waiting; a sweep landing them, aluminium farthest; one coin closely and
+steel; 40 m/s; the slow case's "Set it up"; the preview. `simulate.test.ts`
+(4 tests): the constants and metals, the forces and `G`, the throws, flights and
+figures, the refusals.
+
+**Its checks** (five, `domain/checks/coins.py`; fetched on 2026-12-15:
+Kraftmakher's paper from a course copy, cited by its DOI; Reitz's abstract from
+Crossref, cited by its DOI; Wikipedia's "Eddy current", "Electrical resistivity
+and conductivity" and "Cupronickel" from their wikitext; Swissmint's
+Prägeprogramm 2024 as PDF; the SNB's coin page in its HTML): `lift`, the copper
+coin as the magnet arrives at 10 m/s, 1.7031 N, against Kraftmakher's eq. (2)
+with `w = 2/(μ₀σd)`, to 10⁻¹²; `speed` (derived: the coin as a piece of an
+endless plate along one diameter), the copper coin after the pass, 1.1552 m/s,
+against `M·du/ds = F_D(v − u)/(v − u)` stepped by Runge–Kutta in 2000 steps with
+eqs. (2)–(3), to 10⁻⁹; `slow` (derived: the bracket to first order), the
+cupronickel coin at 5 m/s, 0.07124 m/s against `F_I·a/(M·w)` = 0.07125, 1.7·10⁻⁴
+off, 10⁻³ allowed (`(3/4)(v/w)²` the next order); `aluminium`, the slow speeds'
+ratio against the resistivity–density table, 2.1013, to 10⁻¹²; `cupronickel`,
+copper over cupronickel, 20.24, against the tables, with Swissmint's alloys and
+the SNB's 20-Rappen piece, to 10⁻¹². **What checking found**: Reitz's formulas
+as the task wrote them hold, `w = 2/(μ₀σd)` included; Reitz's own paper could
+not be fetched (AIP), its abstract can, and Kraftmakher quotes the monopole's
+and the dipole's lift and the ratio `F_L/F_D = v/w` from it; the abstract says
+the ratio holds for any coil geometry. "Drag grows with σ·d" holds only slow
+(`v ≪ w`); fast, it falls with `σ·d`, which is why good conductors fall behind
+at fast sweeps. Swissmint confirms Cu 75 – Ni 25 for the coins from 10 Rappen to
+5 francs and Cu 92 – Al 6 – Ni 2 for the 5 Rappen; no fetched source gave the
+conductivity of either alloy: the tables' 70–30 cupronickel stands in for the
+75–25 (said on the page), and the 5-Rappen piece was dropped. The task's "the
+default copper coin's speed (derived)" is `speed`.
+
+## The sundial you stand in (`experiments.sundial`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #8). An
+analemmatic sundial on the ground: hour marks on an ellipse and a scale of dates
+along its north–south line. The visitor stands on the day's date and raises an
+arm; where the shadow crosses the ellipse it reads the true local time, the Sun's,
+which is not the clock's. Inspired by «Mensch als Zeiger» outdoors at the
+Technorama, whose description has the same play ("Die Skala am Boden zeigt, wo
+sich die Schattenwerferin oder der Schattenwerfer am heutigen Tag hinstellt. Der
+Schatten des in die Höhe gehaltenen Arms zeigt dann die Wahre Ortszeit (WOZ) an")
+and no numbers; it does not say "ellipse", but a date scale with a moving pointer
+is the analemmatic dial's mark. The page's title is its own, "Die Sonnenuhr zum
+Hineinstehen" (`en` "The sundial you stand in", short "Sonnenuhr"/"Sundial"):
+it was built as the museum's «Mensch als Zeiger», whose words the site does not
+take (renamed 2026-12-15).
+
+**The model** (`domain/experiments/analemmatic_sundial.py`, the page `sundial`).
+**The dial** (Budd & Sangwin, *Plus* 11, 2000, eqs. 7, 8 and 10; Wikipedia,
+"Analemmatic sundial"): the mark of the hour angle `H` at `x = M·sin H`,
+`y = M·sin φ·cos H` (`x` east, `y` north), the person at `Y = M·tan δ·cos φ`.
+The shadow's direction is the Sun's azimuth turned by 180°, and where its line
+from the feet crosses the ellipse is a quadratic's positive root, computed, not
+assumed; the time read there is `atan2(x/M, y/(M sin φ))` at 15° an hour. That it
+is the true local time at every hour of every day is the dial's theorem, tested
+over 400 random dials and moments to 10⁻⁹ h. South of the tropic the noon Sun can
+stand north of the middle and the person outside the ellipse, so the engine takes
+latitudes 25° to 80° north. **The Sun**: the U.S. Naval Observatory's "Computing
+Approximate Solar Coordinates" (about 1′ within two centuries of 2000): from `D`,
+the days since 2000 January 1.5, `g`, `q`, `L = q + 1.915° sin g + 0.020° sin 2g`,
+`ε = 23.439° − 0.00000036°·D`, `sin δ = sin ε sin L`, `α` by `atan2`; the
+equation of time `q − α` (the USNO's `EqT = q/15 − RA`), four minutes a degree.
+Altitude and azimuth by the USNO's "Computing Altitude and Azimuth". **The
+clock**: Central European Time, the mean time of 15° east, and summer time from
+the last Sunday in March to the last in October (the day of a change counts whole
+as its new time); the true local time is the clock less the zone, plus the
+longitude at four minutes a degree, plus the equation of time. Winterthur at
+47°29′56″ N, 8°43′43″ E (Wikipedia). The clock for a given true time, true noon
+among them, by four rounds of a fixed point (to 10⁻¹² h). Closed forms; years 1996
+to 2100. The dial 4 m wide (`M` = 2 m), the hand 2.1 m up, both assumed.
+
+**What it shows** (2026). The ellipse 4 m wide and 2.95 m deep; the person 59 cm
+north of the middle on the longest day, 59 cm south on the shortest. The clock
+runs 25 min 5 s ahead of Winterthur's mean Sun (6.27° west of 15°), 1 h 25 min 5 s
+in summer time; the equation of time +16 min 27 s on 3 November, −14 min 12 s on
+11 February, naught near 15 April, 13 June, 1 September and 25 December, and
+within a minute of Wikipedia's two-sine `Δt_ey` all year. True noon on the clock
+from 12:09 (3 November) to 12:39 (11 February), in summer time from 13:09 to 13:32
+(26 July). The noon shadow of the hand `h·tan(φ − δ)`: 0.94 m on the longest day,
+6.08 m on the shortest; it reaches the ellipse all year from a hand 1.99 m up
+(`M·cos(φ − δ)/cos δ`). The page's start, 21 June at 12:00 CEST: the shadow reads
+10:33, the clock 1 h 27 min ahead, the Sun 60.4° high.
+
+**The page.** The dial from above, north up: the hour marks 4 to 20 h on their
+ellipse with their numbers, the date scale with a tick for each month's first
+(January to June on the west side, July to December on the east), the person,
+the hand's shadow, dashed on to the ellipse where it falls short, the crossing
+ringed and the Sun's direction at the frame's edge. Sliders for the date (its
+readout the date) and the clock (a minute a step, CET or CEST beside it);
+"Now" (the browser's clock as the Swiss date and time), "True noon" and a run
+through the true local times 4 to 20 h at an hour a second; a status sentence
+with the time read, the clock and the lead; tiles for the true local time, the
+clock, the lead, the equation of time, the declination, the Sun's altitude and
+azimuth, the shadow and the person's place; the year's equation of time with the
+day marked. Nothing is held: "True noon" sets the question's answer. "The trick":
+the ellipse as the circle of hours seen from above, the clock's two corrections,
+and the chart of true noon on the clock over the year with the mean Sun's noon
+dashed. Topics geometry and light, no lesson. **No route**: the defaults carry the
+dial and the start; the port (`simulate/sundial.ts`) is held to the engine over
+the calendar of seven years, eight Suns, four dials (the page's; a small one with a
+low hand; 25° north and 5° west; 80° north on the zone's meridian) at fourteen
+moments each (the Sun down, both changes of the clock, midnight, 24:00, a leap
+day, both ends of the years), their hour marks, readings, date offsets, true
+noons and skies, and the year's curve every seventh day (2026) and every 61st
+(2028). The page adds eight equations (seven in the mathematical background, one
+in how it is computed), fourteen with the checks'. The preview runs the start's day
+at two hours a second.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+**Left out, and said:** the air's refraction, which lifts the low Sun; the Sun's
+breadth, which blurs the shadow's edge; ground that is not level; that a person is
+no thin line. Not said on the page: UT1 against UTC (under a second), TT against UT
+(69 s of `D`, a hundredth of a second of the equation of time).
+
+**Checked by** `tests/unit/test_experiment_sundial.py` (20 tests): the dial and
+Winterthur; the calendar, the last Sundays and the zone; the Sun at the USNO's
+seasons of 2026; the equation of time's extremes, its zeros and the two-sine
+formula; the clock's lead; true noon's range; the Sun due south at true noon; the
+page's start; the hour marks on the ellipse and read back; the theorem over random
+dials; the date scale; the noon shadow against Budd & Sangwin's `h·tan(φ − d)`; the
+least hand; the clock for a true time; the refusals; the checks and their words'
+figures. `sundial-page.test.tsx` (5 tests): the views, the trick's and the
+model's numbers and fourteen legends; the start's status; "True noon" on 21 June
+and 3 November; "Now"; the equinox's "Set it up". `simulate.test.ts` (6 tests).
+
+**Its checks** (six, `domain/checks/sundial.py`; fetched on 2026-12-15:
+Wikipedia's "Analemmatic sundial", "Position of the Sun", "Equation of time",
+"Central European Time" and "Winterthur" from their wikitext; Budd & Sangwin on
+plus.maths.org; the USNO's "Computing Approximate Solar Coordinates" and "The
+Equation of Time" pages and its seasons for 2026 from its data service): `hour`,
+where the page's shadow line crosses the ellipse at 15:00 true time on 1 May (the
+person 37 cm north) against Wikipedia's `tan θ = tan(15° × t)/sin φ`, 53.60°,
+exact; `solstice`, the person's place at the USNO's solstice instant against
+`Y = W cos φ tan δ` with Wikipedia's 23.44°, 58.57 against 58.58 cm, 2.1·10⁻⁴
+apart, allowed 10⁻³ (the source's rounding and the USNO's 1′); `equinox`, the
+declination at the USNO's equinox instant, 0.0016°, allowed 1′; `fast` and `slow`,
+the equation of time at noon CET on 3 November and 11 February against Wikipedia's
+second-order `Δt_e²y²` with the secular `e`, `ε` and `λ_p`, 16 min 27 s against
+16 min 29 s (0.26 %) and −14 min 12 s against −14 min 13 s (0.18 %), allowed 4 s,
+the USNO's 1′; `zone` (derived: no source states Winterthur's figure), the clock
+when the page's Sun stands due south on 1 December, found by halving on the
+azimuth, plus the equation of time, less noon, against `(15° − λ)·4 min/°`,
+25.0856 min, exact. **What checking found**: the task's formulas hold, with these
+notes. Wikipedia's article gives the hour line's angle `tan θ = tan(15°t)/sin φ`
+and the date scale `Y = W cos φ tan δ`, not the hour points `x = M sin H`,
+`y = M sin φ cos H`, which are Budd & Sangwin's eqs. 7 and 8 (their `M` is the
+semi-major axis though they call it the major axis's length). Winterthur is
+47°29′56″ N, 8°43′43″ E, so 47.50° and 8.73° hold; the clock's lead is
+25 min 5 s plus the equation of time's opposite, as the task said. The model's
+Sun is the USNO's algorithm, not NOAA's (NOAA's page gives its Meeus formulas only
+as spreadsheets): checked against Meeus as NOAA's spreadsheet has it, the USNO's
+equation of time is 2.6 s short on 3 November 2026. Wikipedia's "as much as
+16 min 33 s … 14 min 6 s" names no year; 2026's extremes are 16 min 27 s and
+−14 min 12 s by the USNO's formulas and 16 min 29.5 s and −14 min 13.6 s by Meeus, so
+the page states the year's own figures and the checks use the second-order formula
+on dated days instead.
+
+## The branching ink (`experiments.ink`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #9). Ink pressed
+thin between two acrylic plates; as it spreads anew, pulled apart, air pushes
+in from the edge, and the boundary grows fingers whose tips split again and
+again, until every small part resembles the larger one: a fractal. The
+museum's «Tinten-Fraktale» (its Explorer list, 2026-12-03) is the same thing:
+ink redistributing between two acrylic plates into finger-like, self-similar
+patterns; its text does not say how the ink is moved, so the plates pulled
+apart are the plan's, and the page stands with the "inspired by" line.
+
+**The model** (`domain/experiments/ink_fractal.py`, the page `ink`). Two halves.
+*The ink*: Hele-Shaw flow, Darcy's law with the permeability `b²/12`, Laplace's
+equation for the pressure; the plane boundary's growth rate with surface
+tension, `s(k) = kV − (σb²/(12µ))k³` (Wikipedia's derivation with the cell's
+permeability, the air's viscosity left out), largest at
+`λc = π·b·√(σ/(µV))` (`fastest_wavelength_m`; `fastest_by_search` finds the
+same by golden sections); Saffman and Taylor's finger in a channel of
+half-width 1, `x = (2(1 − λ)/π)·ln cos(πy/(2λ))`, drawn at the observed
+`λ = 1/2` (`finger_half_width`). The liquid is Ristroph et al.'s silicone oil
+(50.6 mPa·s, 20.5 mN/m) in their cell (gap 0.508 mm, the boundary at 2.5 mm/s
+where a fjord was born): the exhibit's ink is not known. *The walkers*:
+diffusion-limited aggregation (Witten and Sander 1981) on a square lattice,
+the seed at the origin. Each walker starts on the ring of lattice points
+`R_l² ≤ x² + y² < (R_l + 1)²`, `R_l = ⌊r_max⌋ + 6` (five spacings beyond the
+farthest particle), drawn evenly (two coordinates in the bounding square until
+one lies on the ring); it steps to a neighbour with chance 1/4, a step onto
+the cluster is refused; next to the cluster it sticks with the sticking
+probability `s` (a draw below `s`; at `s = 1` none); a walker beyond `3·R_l` is
+removed and another launched. Where `k` steps cannot bring it next to a
+particle — `k = ⌊r⌋ − ⌊r_max⌋ − 2` outside the farthest particle's circle, or
+`d − 2` from a map of every place's lattice distance `d` to the cluster (up to
+16), kept as particles stick — it takes the `k` steps at once: `x + y` and
+`x − y` each move by `2B − k`, `B` the ones among `k` random bits. That is the
+walk exactly, only faster. All draws are Mulberry32 (forest's, galton's,
+written again here), directions two bits at a time, sixteen to a draw;
+integer steps only, so the port grows the same cluster place for place. The
+dimension: `ln N` against `ln R_g(N)` at `N = 50, 59, 71, 84` and their
+doublings, least squares (`dimension`). `newest_places`: of the newest tenth,
+the shares within half and beyond four fifths of the reach as each arrived,
+and the share of all particles within half the final reach. The exhibit:
+2000 particles, `s = 1`, seed 1981. Bounds: 1–5000 particles, `s` 0.05–1,
+seeds 0 to 2³² − 1, gaps 0.05–2 mm, speeds 0.1–100 mm/s. Python grows the
+exhibit's cluster in about four seconds, the port in about 0.1 s.
+
+**What it shows.** The exhibit's cluster reaches 86.4 lattice steps, its
+radius of gyration 41.5, and measures 1.729; 2885 walkers set out, 886 strayed
+too far. 62 % of it lies within half its reach, but only 8 % of its newest 200
+stuck there and 28 % in its outer fifth: the tips catch the walkers. 64
+clusters of 2000 (seeds 0 to 63, grown by the port) measure 1.707 on average
+and scatter by 0.081. A line measures 1 and a filled disc 2. Twice as wide,
+`2^1.71 ≈ 3.3` times the particles, not 4. The measured cell grows ripples of
+20.3 mm fastest; half of that lies 5.9 % under the fjords Ristroph et al.
+measured (10.8 mm).
+
+**The page.** "Let the ink grow": the cluster from above, the newest tenth in
+colour, the launch ring dashed while it grows; "Grow" (all its particles in
+about five seconds, at once under reduced motion), Run/Pause and "Finish"
+while it grows, "New seed"; the particles (100–5000) and the sticking
+probability (0.05–1) as sliders; figures: the particles, the reach, the
+radius of gyration and, **held** until a cluster has grown to its end (or
+asked), the measured dimension. "Mass against radius" (held likewise): `N`
+against `R_g` on log–log axes as the cluster grew, with the slopes 1.71 and 2
+through the fitted points' middle. The background: Darcy and Laplace, the
+growth rate, Saffman and Taylor's finger drawn in its channel, `N ∝ R_g^D`.
+The trick: the tips screen the fjords (the newest tenth's places in the
+exhibit's cluster), `λc` with sliders for the gap and the speed, its value and
+`2λc`. Topics chance and geometry; no lesson. **No route**: the defaults carry
+the run and the cell; the port (`simulate/ink.ts`) is held to the engine over
+the draws of three seeds, five runs place for place (the exhibit's first 800,
+`s = 1/2`, `s = 0.05` from 2³² − 1, a lone seed, one too small to fit) with
+their counts, radii of gyration, dimensions and newest places, `λc` over four
+cells and the finger. The page adds eight equations, four in the background,
+three in how it is computed and one in the trick, thirteen with the checks'.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+**Left out, and said:** the ink itself (its viscosity, surface tension, the
+film it leaves, how fast the plates part); the lattice step stands for the
+width below which surface tension smooths every bump; the square lattice,
+which DLA feels (very large clusters drift towards 3/2, Halsey 2000); walkers
+removed far away, which in the plane would return; the selection of the
+finger's one half by surface tension (drawn, not computed).
+
+**Checked by** `tests/unit/test_experiment_ink.py`: a jump of 1 to 8 steps
+fed every pair of draws lands exactly where all `4^k` single-step walks lead;
+a long jump's two words; the binomial counts; the launch ring against every
+lattice point on it; the distance map against each place's distance to every
+particle; every particle next to an earlier one on a place of its own; the
+radius of gyration directly; the ladder; a line and a filled disc; the
+exhibit's figures; the newest tenth written again; the sticking share; the
+growth rate's maximum at `λc` and its zero at `√3·k`; the measured cell; the
+finger's approach to one half; the refusals; the five checks with the figures
+their words state. `simulate.test.ts`: the port against the cases, a cluster
+grown in parts as in one go, and the 64 clusters' mean 1.707 and scatter
+0.081 (64 engine runs would take minutes; the port grows the same clusters).
+`ink-page.test.tsx`: the seed alone and the answer held, the thirteen
+equations, 800 particles grown as the engine grows them letting the answer
+out, a new seed, a check case's "Set it up" growing the exhibit's cluster at
+once (2885 walkers, 886 removed), the measured cell's 20.3 and 40.6 mm.
+
+**Its checks** (five, `domain/checks/ink.py`; fetched on 2026-12-15: Wikipedia
+from the articles' wikitext; Halsey from AIP's own PDF, Saffman from Caltech's
+repository, the arXiv papers from arXiv, the two abstracts from APS's pages):
+`dimension`, the exhibit's cluster, 1.729 against DLA's 1.71 (Wikipedia
+"Diffusion-limited aggregation"; Halsey, *Physics Today* 53 (11), 2000; Witten
+and Sander's abstract), allowed three times one cluster's scatter, 14 %, it
+lies 1.1 % over; `sticking` (derived), 1000 particles at `s = 1/2`: 999 of 2027
+tries stuck, 1.4 % under one half, allowed three standard errors of a share,
+6.7 %; `fastest` (derived), the growth rate's maximum by golden sections
+against `λc = π·b·√(σ/(µV))` (Bischofberger, Ramachandran and Nagel's (1);
+Ristroph et al.'s (2)), 20.32 mm, to a millionth; `fjord`, half of `λc` in
+Ristroph et al.'s cell, 10.16 mm, against the fjord's measured 10.8 mm, allowed
+their 9 % and 6 % together, 10.8 %, it lies 5.9 % under; `finger`, the drawn
+finger three half-widths behind its tip, 49.997 % of the channel, against the
+half Saffman (1986) and Gardiner et al. (2015) state, allowed 10⁻⁴.
+**What checking found**: the plan's "dimension about 1.71" holds for DLA off
+the lattice; on the square lattice it holds at the page's sizes (64 clusters
+average 1.707) but Halsey reports a crossover to 3/2 for large clusters, and
+the page says so. Wikipedia's "Saffman–Taylor instability" does not state the
+finger's one half (and writes its growth rate with a "mean curvature" `H_f`
+where the permeability belongs); Saffman's 1986 review and Gardiner et al.
+do, so the case cites them. "Viscous fingering" is a redirect. The
+fastest-growing wavelength's formula is confirmed by Bischofberger et al. and
+Ristroph et al. (both citing Saffman and Taylor), not by Paterson 1984, whose
+abstract is about DLA as a model of two-fluid displacement, which the page
+cites for the connection only. The single cluster's dimension needs a wide
+tolerance: one cluster of 2000 scatters by 0.081.
+
+## Does the walker find his way home? (`experiments.wander`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #10). A classic
+of chance, Pólya's question of 1921: a walker who picks a direction at random
+at every crossing, one block a step, with no plan and no memory. On a long
+street (two ways) and in a town's grid of streets (four) he comes home for
+certain; a bird in a lattice in space (six ways) comes home only with the chance
+0.3405. Kakutani's joke, as Durrett quotes him: "A drunk man will eventually
+find his way home, but a drunk bird may get lost forever." The museum's list of
+exhibits (saved 2026-12-03) has nothing on random walks, wandering or Pólya, so
+the page stands without the "inspired by" line. Title "Findet der Spaziergänger
+heim?", short "Zufallsspaziergang".
+
+**The model** (`domain/experiments/random_walk.py`, the page `wander`). The
+simple random walk on the integer lattice in 1, 2 and 3 dimensions. **Exact**,
+for every step up to 4000: the chance to stand at home after `2n` steps,
+`C(2n, n)/4ⁿ` on the street by the recursion `q(2n) = q(2n − 2)·(2n − 1)/(2n)`,
+its square in the town (turned by 45°, two independent walks on lines), in space
+the street's chance times `a(n)/9ⁿ`, `a(n) = Σ_j C(n, j)²·C(2j, j)` (1, 3, 15, 93,
+…; the sum over the steps' split between the axes, Durrett's double sum), kept as
+`b(n) = a(n)/9ⁿ` by the three-term recursion `n²a(n) = (10n² − 10n + 3)a(n − 1) −
+9(n − 1)²a(n − 2)`, stable forward (its other solution falls as `9⁻ⁿ`). The first
+returns from the renewal equation `q(n) = Σ f(k)·q(n − k)` (Novak's loop
+decomposition), solved step by step; the chance to have been home by step `N` as
+their running sum; the expected visits as the running sum of `q`. Only `+ − × ÷`
+of whole numbers and earlier results, in the browser's order, so port and engine
+agree bit for bit. The chance ever to return: one on the street and in the town
+(Pólya's theorem, stated), in space `1 − 1/U` with `U` summed exactly over
+100 000 steps and the rest by the local limit's leading term `2·(3/(4πn))^(3/2)` at
+step `2n`, `Σ_(n > M) ≈ 2c/√(M + ½)`: 0.340537332, 2.3·10⁻⁹ above Watson's
+0.3405373296. **Seeded walkers**: Mulberry32 (galton's, written again in the
+module), step `i` along axis `⌊k/2⌋`, forth for an even `k = ⌊2d·u_i⌋`; walker `j`
+of a crowd from the seed plus `j` (past 2³² − 1 from 0), so the walker shown is the
+crowd's first. The exhibit: 1000 steps, the seed 1921, crowds of 1000. Bounds:
+dimensions 1–3, 1–4000 steps, 1–10 000 walkers, seeds 0 to 2³² − 1. No time loop
+the engine must answer; the port (`simulate/wander.ts`) is there for the walks a
+slider draws, the crowds a press sends out and the exact chances the charts draw.
+
+**What it shows.** After 2 steps one walker in two is home on the street, one in
+four in the town, one in six in space (the step straight back); after 10 steps
+24.6 %, 6.06 % and 1.94 % stand at home (252 of 1024 walks on the street, 63 504
+of 1 048 576 in the town). By step 1000, 97.5 %, 67.8 % and 33.1 % have been home;
+by 4000, 98.7 %, 71.8 % and 33.6 %: in the town more than a quarter are still out,
+though every one comes home in the end. The expected visits, the start counted:
+25 and 50 on the street at 1000 and 4000 steps (as √(2N/π)), 3.0 and 3.5 in the
+town (as ln N/π), 1.516 in space for ever, so `p = 1 − 1/1.516 = 34.05 %`. For many
+steps `q_d(2n) ≈ 2·(d/(4πn))^(d/2)`, within a thousandth at 4000 steps. The root of
+the mean squared distance is √N in every dimension, 31.6 blocks after 1000 steps.
+The exhibit's walkers (seed 1921): home after 4 steps on the street, not home
+within 1000 in the town, after 6 in space; its crowds: 97.6 %, 69.9 % and 37.0 %
+home by 1000, at 32.2, 31.9 and 32.0 blocks.
+
+**The page.** "Three walkers": the street (the house on a line across the top,
+the way drawn step by step downward, a dot where he was home again), the town
+from above (streets, the house, the way) and space (a cube of the lattice in
+perspective round the nest), side by side from `sm` on, a `view-group` on a
+phone; each scaled to the whole walk as set, its caption the distance and the
+first return. "Walk" (from the door, the whole walk in about 8 s, at once under
+reduced motion), Run/Pause and "To the end" while walking, "New walk" (the next
+seed), "1000 walkers"; the steps 10–4000 on a logarithmic slider; figures: the
+step on show, the chance to stand at home at step N in each dimension (open:
+nothing of it is the answer), the root-mean-square distance √N, and once sent out, the
+crowd's share home and root-mean-square distance in each. "Who comes home?": the
+chance to have been home by step N, exact for the three, the crowd's dashed, the
+limits 100 % and 34.05 % drawn, the steps as set dashed upright, with a sentence
+of the three shares and the limit: **held** until the crowd has walked or the
+reader asks (the answer to the page's question; no button sets the chart). "The
+trick": the walker is √n blocks out among some n^(d/2) places, so `q` falls as
+`n^(−d/2)`; its sum, the expected visits, grows without end on the street and in
+the town and stops at 1.516 in space (a chart on logarithmic axes); a return is a
+fresh start, `U = 1/(1 − p)`. Topic chance, no lesson. **No route**: the defaults
+carry the steps, the seed and the crowd's size; the port is held to the engine
+over 64 draws from six seeds, nine walks point for point (the exhibit's three; the
+shortest; short ones that come home; the longest from the last seed and from 7),
+five crowds (the checks' two, short ones, one past 2³² − 1) with every first return
+and square, the exact tables at 96 steps (the first few, the checks', every
+fiftieth) and the limits. The page adds nine equations (six in the mathematical
+background, two in how it is computed, one in the trick), fifteen with the checks'.
+The preview walks the town's walker 300 steps at 60 a second, then the next seed's.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+**Left out, and said:** a walker who remembers where he has been, prefers a
+direction or stops; streets that end or are not square; the time a step takes;
+walks longer than 4000 steps (the chance ever to return in space is computed
+further, to 100 000 steps and the rest by its leading term).
+
+**Checked by** `tests/unit/test_experiment_wander.py` (50 tests): the exhibit's
+constants; the generator against Mulberry32's first draw and galton's; every step
+one block along the axis its draw names; the directions drawn evenly within three
+standard errors; a longer walk keeping the shorter's steps; returns and distance
+from the path; the exhibit's walkers' first returns (4, none, 6); a crowd's walker
+`j` as the walk from the seed plus `j`, past 2³² − 1; the share home by a step; the
+chance to be home against the ways home counted in whole numbers (the binomial,
+Durrett's sums) to 60 steps; the town's as the square of the street's, `a(n)` as
+the sum over the split; the first returns against the decomposition in exact
+fractions to 120 steps; on the street `f(2n) = q(2n)/(2n − 1)` and the share home
+`1 − q(2n)` to 4000 steps; every figure above; the local limit within a thousandth
+and closing in; the visits' growth as √N and ln N/π; the limit against Watson's
+value within 10⁻⁸; the mean square `N` and its scatter `√((2/d)·N(N − 1))` over
+3000 walkers; the refusals; and the six checks with the figures their words state.
+`wander-page.test.tsx` (5 tests): the three walkers where the engine leaves them,
+the held chart and the fifteen legends; a walk from the door and to the end, the
+next seed's; the crowd as the engine sends it and the chart let out; the chance at
+step 10; the thousand birds' "Set it up".
+
+**Its checks** (six, `domain/checks/wander.py`; fetched on 2026-12-15: Wikipedia's
+"Random walk", "Binomial distribution" and "Standard error" from their wikitext;
+MathWorld's "Pólya's Random Walk Constants" and "1-Dimensional Random Walk"; Novak,
+*Amer. Math. Monthly* 121 (2014), from arXiv 1301.3916v2, cited by its DOI; Durrett,
+*Probability: Theory and Examples*, 5th ed. (2019), §5.4, from the author's version
+of 11 January 2019 on his Duke page, cited by the book's DOI): `line`, the street's
+chance at ten steps, 252/1024, against Wikipedia's `2⁻ⁿ·C(n, (n + k)/2)` and
+MathWorld's (9), exact; `grid`, the town's at ten steps against Durrett's sum
+`4⁻²ⁿ Σ (2n)!/(m!m!(n − m)!(n − m)!)` worked in whole numbers, 63 504/4¹⁰, exact;
+`space`, the page's limit against MathWorld's `p(3) = 1 − 1/u(3)` with `u(3)` from
+its (8), four gamma functions, 0.3405373296, allowed 10⁻⁷ (it is 6.7·10⁻⁹ off),
+with Wikipedia's "roughly 34%" and Durrett's Theorem 5.4.3 (`EV = 1/(1 − P(τ₁ <
+∞))`); `town` (derived), the town's share home by step 1000, 67.82 %, against
+Novak's decomposition solved in whole numbers on Durrett's counts, allowed 10⁻⁹;
+`walkers` (derived), 370 of the exhibit's 1000 birds home by step 1000 against the
+exact 33.15 % (the walks home in space as Novak's shuffles of a street's with a
+town's, the decomposition in whole numbers), allowed three standard errors of a
+share, 13.5 % (it lies 11.6 % above); `distance` (derived), the exhibit's 1000
+town walkers' root-mean-square distance after 1000 steps, 31.94 blocks, against
+√1000 (Wikipedia's `E(S_n²) = n` and `σ√n`), allowed three standard errors, 4.7 %
+(the scatter `√((2/d)·N(N − 1))` derived in the case's step). **What checking
+found**: the plan's row holds. Pólya's theorem and 0.3405 are MathWorld's (Watson
+1939, value 0.3405373295…; MathWorld's "3-Dimensional Random Walk" prints
+0.3405373296…); Wikipedia says "roughly 34%". The street's `C(2n, n)/4ⁿ` is
+Wikipedia's binomial formula at `k = 0`; the town's square and the space sum are
+Durrett's (the task's "read it": `ρ₃(2n) = 6⁻²ⁿ Σ_(j,k) (2n)!/(j!k!(n − j −
+k)!)²`); the renewal equation is Novak's; √N is Wikipedia's for the line and
+MathWorld's for unit steps in the plane, and for the lattice in d dimensions a
+step (each step a unit vector of mean naught). Kakutani's words are Durrett's,
+with "eventually", which Wikipedia's quotation leaves out. Durrett also tells
+that Pólya hit on the question in a park near Zürich, meeting the same young
+couple again and again; the page says so, with "so the story goes". The exhibit's
+crowd of birds lies 2.6 standard errors above the exact share: honest, within the
+tolerance, and the case says how far.
+
+## The fire whirl (`experiments.tornado`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #11). A small
+flame on a burner 4 cm across stands in a ring of upright slats, 30 cm across
+and 90 cm tall, that let air in only from the side and at a slant. The fire
+draws air in, the slats give it a swirl, and the flame becomes a slender
+whirling column far taller than the flame alone. The museum's «Feuer-Tornado»
+(OG 1, Wasser, Natur, Chaos; by Ned Kahn: "Spiralförmig windet sie sich
+hinauf, die Flamme, bis auf fünf Meter Höhe") shows the same thing at a larger
+scale, so "inspired by" holds; the page keeps to the table's size, where a
+height law was measured, and says that a whirl of several metres lies far
+outside it. Title "Der Feuerwirbel", short "Feuerwirbel"; the question: "Eine
+Flamme von 24 cm steht in einem Kranz schräger Lamellen. Wie hoch wird sie,
+wenn die Lamellen die Luft drehen?" The id `tornado`, the engine's module
+`fire_whirl`.
+
+**The sources, read before building** (2026-12-15). The plan's row named
+Emmons & Ying 1967 and Lei et al. for the height law. Lei, Liu, Zhang et al.
+(*Proc. Combust. Inst.* 33, 2011) fit `H* = K·(Q̇*·Γ*²)^m`, but neither its
+abstract nor any open text gives `K` and `m`, nor do the later papers of the
+group that could be reached (2015, 2017: titles and abstracts only); the page
+uses none of them. Tohidi, Gollner & Xiao's review (*Annu. Rev. Fluid Mech.*
+50, 2018, read from the authors' preprint, cited by its DOI) gives the forms
+and the physics: Emmons and Ying's mixing coefficient falling with the
+circulation, the radial stable stratification under the centrifugal
+acceleration (Lei et al. 2015b), the "10- (Emmons and Ying 1967) to 30-
+(Battaglia et al. 2000b) fold increase in height" over pools, and Hartl &
+Smits' journal fit `H = 0.7·D₀·Γ*^1.11` (2016), which could not be read in
+full. The law used is the one read in full with its constants and range:
+Hartl, Blackburn & Smits, 19th Australasian Fluid Mechanics Conference
+(2014), eqs. (6)–(7): `Γ* = 6.6(S*/√q*)^−0.65`, `H* = 8.7(S*/√q*)^−0.32`, so
+`H* = 3.4·√Γ*`, `H* = H/D₀`, `Γ* = Γ/(D₀√(gD₀))`, a dimethyl-ether burner of
+40 mm between two offset half cylinders of 300 mm and 900 mm, up to 1.9 kW,
+the height "only a weak function of dimensionless heat release rate, at best";
+their figure 5 spans `Γ*` 6.6 to 20.3 (read off the figure). Their `S*` is
+written `S/D₀` but its values (0.16 to 0.5 for gaps of 50 to 150 mm) fit the
+cylinders' 300 mm, while their `q*` and `H*` fit the burner's 40 mm; the page
+takes `D₀` as the burner's. Within that range the journal's fit and the
+conference's agree to 0.4 % at the page's start and part by 35 % and 29 % at
+the range's ends (as the review quotes the journal's; its `Γ*` may be scaled
+otherwise). Heskestad's flame `L = 0.235·Q^(2/5) − 1.02·D` (Q in kW) is printed by
+the U.S. NRC's NUREG-1805 Supplement 1 (2013), whose worked example (250 kW on
+0.28 m²) gives 1.53 m; an arXiv paper (De la Cruz-Ávila et al.) names it
+Heskestad's. The Rankine vortex and Rayleigh's criterion are Wikipedia's.
+The plan's "Rayleigh's criterion: a fluid spinning faster inside is stable"
+is corrected: the criterion is on the angular momentum `r·v`, which must not
+fall outwards; a free vortex spins faster inside and is only neutral.
+
+**The model** (`domain/experiments/fire_whirl.py`). The slats at `α` from the
+radius give the inflow the swirl `u·tan α`, the circulation `Γ = 2πR·u·tan α`
+round the ring (`R` = 0.15 m); the inflow's speed `u` = 0.25 m/s is taken, not
+computed, and puts the measurements' `Γ*` between 35° and 65°. Inside, the air
+keeps `r·v = Γ/2π` and `r·u`: a logarithmic spiral `φ = tan α·ln(R/r)`, into a
+Rankine vortex whose core is as wide as the burner (Hartl et al.: the ratio "a
+constant of order unity"; the page takes one). Rayleigh's discriminant is `4Ω²`
+in the core and naught outside; the centrifugal pull at the core's edge `v²/a`.
+The plain flame by Heskestad, the whirl by `H = 3.4·D·√Γ*`, the taller of the
+two shown (a swirl too weak for a whirl leaves the plain flame; Hartl et al.
+left out their weakest swirls, "too small to affect whirl height"). Closed
+forms; the port (`simulate/tornado.ts`) draws each frame from them, the
+flame's flicker and twist drawn, not computed.
+
+**What it shows** (55°, 1.5 kW). `Γ` = 0.34 m²/s, `Γ*` 13.4; the swirl 0.36
+m/s at the slats, 2.68 m/s at the core's edge, 7.5 times closer in; the pull
+there 37 times gravity; `Ω` = 134 1/s, `Φ` = 7.17·10⁴ 1/s² in the core; the
+air turns 165° from the slats to the core. The plain flame 24 cm (12 cm at
+0.4 kW, 26 cm at 1.9 kW), the whirl 50 cm, 2.1 times as tall (2.12); at 65°,
+61 cm; below about 18° the plain flame. The whirl's height does not change
+with the fire's power (the law has none), so a weaker fire makes the ratio
+larger: 4.1 at 0.4 kW. Four times the circulation, twice as tall.
+
+**The page.** "Der Turm aus Lamellen": the tower from the side to scale (0 to
+90 cm), the slats as strips turned by the angle, the flame flickering and, as a
+whirl, slender with a twist, the plain flame's height dashed across; beside it
+the ring from above, the slats, eight spirals of the air (the port's) with dots
+running in, the core dashed (a `view-group`, so the side view sticks on a
+phone). Sliders for the slats' angle (0–70°, the measurements' 35° and 65°
+marked) and the fire (0.4–1.9 kW); Run/Pause for the drawing's motion. A
+status (a whirl with its circulation, or too weak), a note outside the
+measurements; tiles for the circulation, the swirl and the pull at the core,
+the plain flame, and **held back** until the slats turn or the reader asks:
+the flame with swirl and the ratio, with the answer's sentence. "The trick":
+the flame's height against the circulation at the page's fire, the law alone
+dashed, the measurements' range and the plain flame marked, the reader's
+angle a point. Topics heat and angular momentum, no lesson. **No route**: the
+defaults carry the slats and the fire; the port is held to the engine over
+nine whirls, fifteen angles, six inverse circulations, six fires (and the
+NRC's), eight radii and three spirals. The page adds seven equations, twelve
+with the checks'. The preview turns the slats from radial to 65° and back in
+8 s; its picture 3 s in, at 55°.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+**Left out, and said:** how fast the fire draws the air in (taken) and that a
+stronger fire draws faster (Hartl et al.'s `Γ*` grew with the heat release at
+a fixed gap); the floor's boundary layer, where the real inflow runs; that a
+dish of liquid fuel burns faster in a whirl, which is how pool fires' whirls
+grow ten to thirty times as tall, where the page's burner gets a fixed gas;
+vortex breakdown; the same group's later, different fit; and whirls of
+several metres. A fire whirl from first principles is not attempted.
+
+**Checked by** `tests/unit/test_experiment_tornado.py` (9 tests): the
+exhibit, its bounds and the sources' constants; the circulation, 0.34 m²/s,
+`Γ*` 13.4, the measurements' 35° and 65° and the inverse; the angular momentum
+carried in, 0.36 and 2.68 m/s, 7.5, the core turning as a body, the spiral's
+165°; Rayleigh's `4Ω²` = 7.17·10⁴ 1/s² against differences, `Ω` = 134 1/s, 37
+g; the heights, 24, 12 and 26 cm, the NRC's 1.53 m, 50 cm and 2.12, four times
+the circulation twice as tall, the power changing nothing of the whirl; the
+plain flame below 17–18°; the figures; the refusals; the five checks and their
+words' figures. `tornado-page.test.tsx` (7 tests): the views, the status, the
+held height and the twelve legends; the answer when asked and the trick's 37
+g; 65° (61 cm, 2.6); 10° (too weak, outside); 0.4 kW (4.1); "Set it up" (four
+buttons, the NRC's case none); the preview. `simulate.test.ts` (4 tests).
+
+**Its checks** (five, `domain/checks/tornado.py`; fetched on 2026-12-15: the
+NRC's supplement as its PDF, Hartl et al. from the conference's proceedings,
+Tohidi et al. from the authors' preprint, cited by its DOI, the arXiv paper,
+Wikipedia's "Rankine vortex" and "Taylor–Couette flow" from their wikitext):
+`heskestad`, the NRC's worked example, 250 kW on 0.28 m² (0.597 m across), the
+page's 1.5301 m against its 1.53, half its last digit allowed; `rankine`, the
+swirl at the core's edge, 2.68 m/s, against the slats' swirl carried in by
+Wikipedia's free vortex, exact; `hartl`, the page's 0.498 m against the two
+fits of eq. (6) put together, 0.494 m, 0.95 % off, 1.5 % allowed (eq. (7)'s
+rounding to 3.4); `rayleigh`, `Φ` halfway into the core by a central
+difference of Wikipedia's profile against the engine's `4Ω²`, 7.17·10⁴ 1/s²,
+10⁻¹⁰ off; `ratio` (derived: the page divides the two sources' heights),
+2.12, exact.
+
+## The drinking bird (`experiments.bird`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #12). A glass bird
+on a stand before a glass of water: a bulb for its body, a long neck, a head with
+felt, a beak and a hat, a red liquid inside. Once its beak is wet it dips, rises
+and dips again for hours, with no battery and no spring. A classic toy (patented
+in 1946); the museum's list (as saved on 2026-12-03) has no drinking bird, so the
+page stands without the "inspired by" line. Title "Der Trinkvogel", short
+"Trinkvogel".
+
+**The model** (`domain/experiments/drinking_bird.py`, the page `bird`). A heat
+engine between the air and the wet head. **The coldest the head can get** is the
+air's wet-bulb temperature, from the psychrometric equation as Stull's *Practical
+Meteorology* writes it (ch. 4: `r = ε·e/(P − e)`, `RH = e/e_s`, `r = r_w − β·(T −
+T_w)`, `r_w` from `e_s = exp(c·T/(T + α))/b`, his `ε = 622 g/kg`, `b = 1.631
+1/kPa`, `c = 17.67`, `α = 243.5 °C`, `β = 0.40224 (g/kg)/°C`), at sea level,
+solved for `T_w` by halving a 40 K bracket 60 times; in saturated air `T_w = T`
+exactly. Stull's own fit (*J. Appl. Meteorol. Climatol.* 50, 2011) is the check,
+not the engine: at 100 % it lies 0.0–0.1 °C above the air, and it is meant for 5
+to 99 %. **The vapour inside** follows Antoine's equation with NIST's constants
+for dichloromethane (Ganeff and Jungers 1948, 233–313 K): 51.8 kPa at 22.5 °C,
+2.09 kPa a degree there. A column `z` above the body's level is held by `p(T) −
+p(T_h) = ρ·g·z` (Güémez, Valiente, Fiolhais & Fiolhais, *Am. J. Phys.* 71,
+1257–1263, 2003, eq. 4), the body at the air's temperature. **The bird is
+theirs** (their Table 2: neck `L` = 6.68 cm, head 1.41 cm inside, dichloromethane
+1336 kg/m³): each rise starts with the neck half full, `z₀ = L/2` = 3.34 cm, and
+the bird tips when the liquid has half filled the head, `z₁ = L + d/2` = 7.4 cm
+(their §2), so the head must be 0.21 °C and then 0.47 °C colder than the body
+(438 and 968 Pa); a dip takes `Q = C·(T₀ − T₁)` = 1.22 J with their effective
+heat capacity `C` = 4.75 J/K. **The evaporation** is Fick's law, their eq. 8,
+`ṁ ∝ (1 − φ)·e_s(T)/T` (the head works within half a degree of the air), its
+constant their measured 0.644·10⁻⁴ g/s at 50 % (Table 1), taken at the 22.5 °C
+of their room (assumed: the paper gives that temperature for its `B`). **The
+head's cooling** is a stated model: the evaporation's net cooling falls in a
+straight line from all of `L·ṁ` with the head at the air's temperature to none
+at `T_w` (where the air warms the felt as fast as the water cools it), so
+`C·dT_h/dt = −L·ṁ·(T_h − T_w)/(T − T_w)`, first order, solved in closed form with
+`τ = C·(T − T_w)/(L·ṁ)` (220 s at the default); the rise lasts `τ·ln((T₀ −
+T_w)/(T₁ − T_w))`, plus their second lying tipped (note 5). Far from saturation
+that is their eq. 6, `Q/(L·ṁ)` (within 3 % in dry air). `L` is their 2257.104
+J/g (water's at its boiling point; at room temperature it is about 2450 J/g, and
+their `C`, fitted with 2257, absorbs it). If even a head at `T_w` cannot hold
+`z₁`, the bird stands still. The Carnot limit is `(T − T_w)/T`. Bounds: 10–35 °C
+(Antoine's range, the wet bulb above freezing), 0–100 %.
+
+**What it shows** (22.5 °C, 50 %). The wet bulb 15.8 °C, 6.7 °C under the air;
+the coldest head would hold 96.3 cm (12.6 kPa), the bird tips at 7.4 cm: it works
+far below its limit. A dip every 9.8 s, 6.1 a minute (they measured 9 and 10 s
+at 50 %, Table 1); 0.54 mg of water a dip, 0.0644 mg/s; the Carnot limit 2.3 %,
+the working bird's own 0.16 %. Humid air: 13.9 s at 65 % (measured 19.5), 35 s at
+85 % (measured 76.1), 550 s at 96 %; from 96.14 % on it stands still at 22.5 °C
+(their fits reach 96 %, where they still give 392 s). Warm dry air: 24.7 a minute
+at 35 °C and 0 %, 3.8 at 10 °C and 0 %.
+
+**The page.** The bird from the side on its stand, the glass in front (one view):
+the red column to scale along the neck with a mark where it tips, the bird
+leaning as it rises, falling to drink for the engine's second and swinging back,
+wisps of water off the felt fainter the more humid the air (the motion is the
+drawing's own; the engine says only when it tips). Run/pause; speeds 1, 5 and 20
+times real time; sliders for the air's temperature (10–35 °C) and humidity
+(0–100 %); a status line (every so many seconds, or why it stands still); figures:
+the head's and the body's temperature, the pressure difference and the column
+now, the dips a minute ("stands still"), the wet-bulb temperature and the Carnot
+limit. **Held:** the chart of the dips a minute against the humidity at the set
+temperature, with Güémez et al.'s fits dashed where they measured (52–96 %, read
+off their Fig. 4), answers the page's question; no button sets it, so it waits
+behind «Antwort zeigen» and comes out when the bird is made to stand still. "The
+trick" charts the column against how much colder the head is, down to the wet
+bulb, with the tipping column and the head's 0.47 °C marked, and names the slope,
+the most column and the two Carnot limits. Topic heat; the lesson first order (the
+head's cooling). **No route**: the defaults carry the air; the port
+(`simulate/bird.ts`) is held to the engine over twelve rooms (the page's; 65, 85,
+96 and 97 % at 22.5 °C; saturated at 22.5 and 35 °C; dry at 10 and 35 °C; 10 °C at
+95 %; Stull's example; 30 °C at 75 %) with eleven moments each round the
+interval, the vapour and mixing ratios at eight temperatures, the heads at twelve
+columns and the measured fits at eleven humidities. The page adds nine equations
+(eight in the background, one in how it is computed), fifteen with the checks'.
+The preview: the bird in the page's room, dipping in real time.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+**Left out, and said:** the bird's own motion fanning its head, which Güémez et
+al. hold responsible for the period growing as `(100 − H)^1.82` below 75 % and
+`(100 − H)^1.24` above instead of Fick's `(100 − H)^1` (so the model dips too
+often in humid air, 1.25 to 2.17 times as often between 60 and 90 %); a fan or a draught
+(no source on the felt head's mass transfer in wind was read); the rocking and
+the pivot's friction (their §4 steps them; here the tip is a moment); the warm
+vapour that rises into the head as the bird tips; the body cooling as its liquid
+evaporates; the air pressure (sea level's); the glass running dry.
+
+**Checked by** `tests/unit/test_experiment_bird.py` (24 tests): Stull's example
+and his error band against the psychrometric equation (within −1 to +0.65 °C from
+20 to 99 %; −1.03 °C at 22.5 °C and 5 %), the equation's balance at the root,
+saturated air; Antoine's 57.3 and 51.8 kPa, 83.95 kPa at 35 °C, the boiling point
+40.2 °C, the slope 2.09 kPa/K against Güémez et al.'s `B` = 2.07·10³ Pa/K, the
+inverse; the columns 3.34 and 7.4 cm (4.0 cm a dip against their measured 4.2),
+0.21 and 0.47 °C, 438 and 968 Pa, 0.256 °C a dip; the most column 96.3 cm; the
+heat 1.22 J and 0.54 mg; `τ` 220 s, the interval 9.8 s, 6.1 a minute; the Carnot
+limits; the head's cooling against its first-order equation by differences, the
+cycle and its wrap; eq. 6 far from saturation; 13.9 s at 65 % against 19.5, 35 s
+at 85 % against 76.1, their fits and their range; standing still from 96.1 % and in
+saturated air; warm dry air fastest; the bounds; the six checks with the figures
+their words state. `bird-page.test.tsx` (6 tests): the view, the sliders, the
+caption, the status at 9.8 s and fifteen legends; the trick's numbers; the held
+chart asked for; saturated air, standing still, the chart out; warm air's 15.3 a
+minute; the 65 % case's "Set it up". `simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/bird.py`; fetched on 2026-12-15: Stull's
+*Practical Meteorology* ch. 4 from his department's copy of the book; his 2011
+abstract as the publisher deposited it with Crossref, cited by its DOI; NIST's
+Antoine parameters; Wikipedia's "Dichloromethane" (infobox), "Carnot cycle" and
+"Drinking bird" from their wikitext; Güémez et al. from the authors' manuscript in
+the Universidade de Coimbra's repository, cited by its DOI, 10.1119/1.1603272):
+`wet_bulb`, the page's wet bulb at 20 °C and 50 %, 13.714 °C, against Stull's fit,
+13.699 °C (his worked example: 13.7), 0.11 % off, allowed 2.2 % (his mean error
+of 0.3 °C); `vapour`, Antoine at 25 °C, 57.27 kPa, against Wikipedia's 57.3,
+0.06 % off, allowed 0.1 % (three digits); `column` (derived), the coldest head's
+column at the default, 96.3 cm, against the hand's own psychrometric halving and
+Antoine and `ρ·g·z`, exact; `carnot`, 2.28 % against `1 − T_C/T_H` with the
+hand's wet bulb, exact; `heat`, 1.217 J a dip against their measured 1.26 J
+(Table 1's −1.30 ± 0.07 and −1.22 ± 0.06), 3.4 % off, allowed 8 %; `interval`,
+13.93 s at 65 % against their 19.5 ± 0.5 s, 29 % off, allowed 35 % (the forced
+convection the model leaves out). **What checking found**: the plan's row holds;
+the task's references, with corrections. Güémez et al.'s DOI is
+10.1119/1.1603272. Stull's 2011 paper itself could not be fetched (the journal
+refused the request); its formula and worked example are quoted from his own
+textbook, its accuracy from its abstract. NIST's row for 233–313 K is Ganeff and
+Jungers' (1948), not Stull's (1947). The psychrometric equation, not Stull's fit,
+is the engine's: the fit does not give `T_w = T` in saturated air. The bird's
+geometry is Güémez et al.'s measured bird, not an assumed one; its tipping column
+`L + d/2` is theirs. The evaporation's constant is their Table 1, not a
+mass-transfer coefficient; the head's linear fall of cooling to the wet bulb is
+this page's model, stated as such. No fan: no source read gives the felt head's
+evaporation in wind. Wikipedia's 79.99 kPa at 35 °C lies 5 % under Antoine's
+83.95 kPa, at the sliders' warm end, just inside NIST's 313 K.
+
+## The echo tube (`experiments.echo`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #13). A long
+tube lies outdoors, open at both ends; one claps, shouts or whistles into one
+opening, and the sound comes back from the far end late and changed. Inspired by
+«Echorohr» in the Technorama's outdoor area (the Explorer list of 2026-12-03:
+"Schreien, rufen, pfeifen, klatschen – dieses Rohr gibt Antwort. Klingt
+ziemlich anders als das ursprüngliche Geräusch. Wie lange dauert es, bis das
+Echo zurückhallt?"; closed in winter): the same tube and the same two questions,
+the delay and the changed sound, so "inspired by" holds. The description gives
+neither the tube's length nor its width nor whether the far end is open; the
+museum's own photo shows a spiral-seamed steel duct some 40 to 50 cm wide along
+a fence, its far end out of sight. The page takes 50 m and 40 cm and an open far
+end, says they are its own choice, and does not echo the description's words.
+Title "Das Echorohr" (the thing's plain name), short "Echorohr".
+
+**The model** (`domain/experiments/echo_tube.py`; the page and its id are
+`echo`). **The delay** `2L/c`, `c = 331.3·√(1 + θ/273.15)` m/s ("Speed of
+sound"). **The walls**: Kirchhoff's wide-tube damping as Rienstra and Hirschberg
+give it ("An Introduction to Acoustics", (2.13) and (4.80)), `α =
+(1/(a·c))·√(πfν)·(1 + (γ − 1)/√Pr)`, their air (`ν = 1.5·10⁻⁵` m²/s, `γ = 1.4`,
+`Pr = 0.72`), the wave slowed by as much as it is damped (`k − k₀ = ¼(1 − i)…`).
+**The open far end**: Silva, Guillemain, Kergomard, Mallaroni and Norris's
+causal (ν, α) fit to Levine and Schwinger's values (J. Sound Vib. 2009), `R =
+−(1 − i·ka/α_R)^(−(ν_R + 1))`, `α_R = 1.2266`, `ν_R = 0.504`, conjugated for the
+engine's `e^(+iωt)`; it meets `|R| = 1 − (ka)²/2` and `0.6133·a` at low `ka` by
+construction (its own limits are 0.49982 and 0.61308). **The first cross
+mode**: `f_c = j′₁₁·c/(π·d)`, `j′₁₁` found by halving the series of
+`J₁′ = (J₀ − J₂)/2` (1.8411837813), and the group speed `c·√(1 − (f_c/f)²)`
+(Rienstra and Hirschberg (7.18), (7.20)). Three choices are the page's own, and
+said so: a call at the opening's rim gives the cross mode as much as the plane
+wave above `f_c` (on the axis none, the mode's node); the far end reflects it as
+the plane wave's formula at its own axial wave number `k_z = qk` (whole at the
+cut-off, Rienstra and Hirschberg's `R = −1`, the plane wave's far above); its
+walls take `α/q` a metre, as much per second as from the plane wave. **The
+echo**: the call's spectrum times `H₀ + s·H₁₁` at 8193 frequencies 0.5 Hz apart,
+brought into time by a radix-2 inverse transform written in the engine (16384
+points, 8192 a second, 2 s, the call 0.15 s in); what of the cross mode would
+arrive after 1.65 s is faded from 1.35 s so nothing wraps. The traces are the
+real sound's largest swing per 32 samples (3.9 ms). The calls are the page's
+shapes: a clap a Gaussian click of 0.12 ms (1/e at 1.88 kHz); a shout the vowel
+a at 200 Hz, its harmonics on two bumps at Catford's formants (850 and
+1610 Hz, Wikipedia's "Formant"); a whistle 1 kHz with a tenth-strong octave.
+
+**What checking found.** The task's references were written from memory. The
+speed of sound's formula is the article's (it writes 331.32; the engine keeps
+the tables' 331.3, as the organ pipes do). Kirchhoff's paper (1868, DOI
+10.1002/andp.18682100602) was not read; his result was read in Rienstra and
+Hirschberg's notes, fetched from Rienstra's own site, its formulas transcribed
+from the page images; the Bureau of Standards' "Transmission of sound through
+voice tubes" (1926) was read too and dismisses the heat exchange, against
+Kirchhoff; it is not used. Levine and Schwinger's paper (DOI
+10.1103/PhysRev.73.383) was not read: its limits `|R| ≈ 1 − (ka)²/2` and
+`0.6133·a` are confirmed by Silva et al. (read in the authors' arXiv preprint,
+cited by DOI) and Wikipedia's "End correction"; Rienstra and Hirschberg write
+the end correction as 0.6127. The cut-off `1.841·c/(π·d)` holds (Rienstra and
+Hirschberg's `j′₁₁ = 1.84118`; Wikipedia's "Cutoff frequency" gives the same
+1.8412 for the circular waveguide's TE₁₁). "Waveguide (acoustics)" redirects to
+"Acoustic waveguide", which has no cut-off. The fit is checked by Silva et al.
+only up to `ka = 3.83`, where the first symmetric cross mode starts (1046 Hz in
+the page's tube); above, the page keeps it, and says so. **The tube is wide
+enough for the sweep to matter**: at 40 cm the cross mode starts at 503 Hz,
+inside a clap's and a shout's band; at 10 cm it would start at 2011 Hz, at 5 cm
+at 4023 Hz, beyond the calls.
+
+**What it shows** (50 m, 40 cm, 20 °C). 343.2 m/s, the echo after 0.291 s
+(0.2865 s at 30 °C, 349.0 m/s). At 250 Hz: `ka` 0.92, the walls 2.02 dB, the
+open end 2.89 dB, 4.91 dB together, the wave turning 0.53 radii beyond the end;
+at 1 kHz the walls 4.04 dB, the end 15.0 dB, the cross mode back after 0.337 s.
+The clap comes back as a knock 13 dB under it, nothing more than 80 dB under
+the knock until 5 ms before it (the fit is causal); at the rim a whistle falls
+after it, its parts at 1207, 838, 675, 581, 549, 533, 519 and 513 Hz back after
+0.320, 0.364, 0.437, 0.583, 0.728, 0.874, 1.165 and 1.457 s, still above −60 dB
+under the clap at 1 s; called in the middle, nothing follows (below −100 dB).
+The whistle comes back twice, 46 ms apart.
+
+**The page.** The tube from the side, slowed six times: the plane wave as a
+band drawn over the call's swell (a shout fills much of the tube), the cross
+mode's parts as dots at their own speeds, stronger the louder they come back, a
+ruler in metres; "Klatschen", "Rufen", "Pfeifen" send a call and restart the
+clock, Run/Pause; the place, "Am Rand" or "In der Mitte"; the call and the echo
+against time in dB (−80 to 0); the call's spectrum and the echo's, the plane
+wave's and the cross mode's, against the frequency on a log axis, a tone's lines
+as dots. Sliders: the length (10–100 m), the diameter (5–60 cm), the air (−10 to
+40 °C), the frequency the figures are for (20 Hz–4 kHz, log, the cut-off
+marked). Figures: the delay, the cut-off, the walls' and the end's loss and
+their sum, the cross mode's arrival. The status names when and how loud the
+echo comes back and whether the tube whistles on. **Nothing is held back**: the
+clap's button shows the answer to the page's question (the rule of
+2026-12-15). "The trick": when each frequency comes back, the plane wave flat at
+0.291 s, the cross mode diverging at 503 Hz. Topic sound, no lesson. **No
+sound**: the site's hook (`doppler-sound.ts`) plays gliding sines, not a
+computed buffer, so the page plays nothing and says so. **No route**: the
+defaults carry the tube, the frequency, the call and the place; the port
+(`simulate/echo.ts`) is held to the engine over five tubes (the page's, a hot
+long one, the narrowest in the cold, the widest in the heat, a 10 cm one) at up
+to ten frequencies each (every figure, the damping, the reflection, the speed,
+both round trips), each tube's sweeps for the three calls and its shout
+spectrum, the clap's and the whistle's spectra, the series, the zero, the open
+end over `ka` from naught to 9.2, the fade, the calls' spectra, the transform on
+sixteen points and six traces (every call at the rim, the clap in the middle, in
+the hot long tube and in the narrow one). Six equations on the page (four in the
+background, two in how it is computed), twelve with the checks'.
+
+**Left out, and said:** the near opening (the echo is the wave as it reaches it
+again; the further echoes are not followed); every cross mode but the first,
+and how a cross mode is really excited and reflected; the air's own damping;
+the viscosity's change with the temperature; a rough or bent tube, wind and the
+ear; the sound itself.
+
+**Checked by** `tests/unit/test_experiment_echo.py` (22 tests): the tube and
+the start; 343.2 m/s, 0.291 and 0.2865 s; Kirchhoff by hand, twice the damping
+at four times the frequency and half the width; 250 Hz's 0.92, 2.02, 2.89,
+4.91 dB and 0.53 radii; 1 kHz's 4.04 and 15.0 dB and 0.337 s; the open end's
+limits, the fit's 0.49982 and 0.61308, `R(0) = −1` and the modulus falling; the
+fit as Silva's conjugated; `j′₁₁` to 10⁻¹⁵, the series at 1, 503, 2011 and
+4023 Hz; the cross mode slower nearer its cut-off, its round trip by hand; the
+fade; the rim against the middle; the transform against the sum written out;
+the clap's knock 13 dB under it at the delay, causal; the whistle after it at
+the rim only; the sweep's eight parts; the whistle twice; the transform's
+sizes; the calls' shapes; the spectra; the refusals; the six checks and their
+words' figures. `echo-page.test.tsx` (6 tests): the views, the charts' captions
+and the twelve legends; the clap's status and the figures at 250 Hz; the middle
+and the 5 cm tube; the whistle and 100 m; three "Set it up"s; the preview.
+
+**Its checks** (six, `domain/checks/echo.py`, fetched on 2026-12-15; Wikipedia
+from the articles' wikitext, Rienstra and Hirschberg from the PDF's page images,
+Silva et al. from the preprint's TeX source): `delay` (derived), the echo on a
+day at 30 °C, 0.2865 s against `2L/(331.32·√(1 + θ/273.15))`, 6.0·10⁻⁵ apart,
+10⁻⁴ allowed; `wall`, Kirchhoff at 1 kHz in the page's tube with the table's
+343.2 m/s, 4.6535·10⁻³ Np/m, 4.3·10⁻⁵; `reflection`, the 5 cm tube at 50 Hz,
+`1 − |R|` against `(ka)²/2` = 2.619·10⁻⁴, 7.5·10⁻⁴ apart (the fit's β, the
+`(ka)⁴` term, the speed of sound), 10⁻³ allowed; `end`, the same, the end
+correction against 0.6133·a = 15.33 mm, 4.8·10⁻⁴, 10⁻³; `cutoff`, 502.84 Hz
+against `1.84118·343.2/(2π·0.2)`, 4.5·10⁻⁵, 10⁻⁴ (its setting at 600 Hz);
+`damping` (derived), the page's echo at 250 Hz, the walls' and the end's losses
+added in decibels, 4.91 dB, 5.8·10⁻⁵, 10⁻⁴.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+## The vibrating drumhead (`experiments.drum`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #14). A round
+membrane stretched over a ring vibrates over a hundred times a second, too fast
+for the eye. Lit only by a lamp whose flash rate the visitor sets, it
+seems to swing slowly as the rate nears its own and freezes when the two agree:
+rings and spokes stand still. Struck with a beater, it vibrates in many modes
+at once. Inspired by «Schwingendes Trommelfell» in the Technorama's special
+exhibition "Klangwelten" (OG 1; the Explorer list of 2026-12-03: "Membran in
+Schwingung versetzen und mit der Frequenz des Blitzlichts spielen. Kommt die
+Blitzfrequenz des Stroboskops der Schwingfrequenz der Membran näher,
+verlangsamt sich die (erkennbare) Bewegung."): the same lamp on the same
+membrane, so "inspired by" holds. The description names neither the modes nor
+a strike; those are the page's own, as is how the membrane is driven, which
+the description does not say either. Title "Das schwingende Trommelfell",
+short "Trommelfell".
+
+**The model** (`domain/experiments/drum_membrane.py`; the page and its id are
+`drum`). The ideal membrane, no stiffness of its own, held at the rim:
+`∂²u/∂t² = c²·∇²u`, `c = √(T/σ)` (`T` newtons per metre of edge, `σ` kilograms
+a square metre). Its modes `J_m(j_mn·r/a)·cos(mφ)·cos(2π·f_mn·t)` at
+`f_mn = j_mn·c/(2πa)`, `(m, n)` with `m` nodal diameters and `n` nodal circles,
+the rim counted (Russell's naming); the inner circles at `j_mk/j_mn` of the
+radius. `J_m` by its power series, each term from the last, summed until a term
+no longer changes the sum (used to `x = 20`; on the ladder, below 12.4, it keeps
+Bessel's recurrence to 10⁻¹²); its zeros by a scan in quarters for a change of
+sign and halving the bracket until it cannot be halved, kept once found (the
+cache behind the checks: a cache takes `True` for 1). The ladder: every mode
+below five times the lowest, seventeen, from (0, 1) to (0, 4). **The lamp:**
+`|f − n·f_s|`, `n` the whole number nearest `f/f_s`, the slowest alias of a
+standing swing, never above `f_s/2`; still within 10⁻⁹ of a flash rate; the
+picture is the membrane at the last flash, `⌊t·f_s⌋/f_s`. **The strike:** a blow
+at `ρ₀` gives each ladder mode `b_mn = J_m(j_mn·ρ₀)/(N_mn·j_mn)`, `N_mn` the
+mode's square over the disc (`π·J₁(j)²` for the rings, `(π/2)·J_(m+1)(j)²` with
+diameters), swinging as `sin(ω·t)`, the angle from the strike's diameter:
+derived from the modes' orthogonality, and said so on the page. The share a
+mode takes is its swing's root mean square over the membrane, `|b|·√N`, over
+the largest. The page draws `Σ weight·shape` on its own grids, the weights the
+engine's (`driven_weight`, `struck_weights`). Closed forms; no time loop.
+
+**What checking found.** The plan's row was written from memory. The article
+is "Vibration of a circular membrane" (singular); its wave speed is
+`√(N*_rr/(ρh))`, the membrane resultant at the edge over density times
+thickness (the page's `T/σ`), its angular frequency `ω_mn = α_mn·c/a` (the page
+takes `f = ω/2π`), its roots to six figures (2.40483, 3.83171, 5.13562,
+5.52008 …), and no ratios. The ratios the plan wrote, `1 : 1.594 : 2.136 :
+2.296`, are `1 : 1.593 : 2.136 : 2.295` to three places (`j₁₁/j₀₁ = 1.59334`,
+`j₂₁/j₀₁ = 2.13555`, `j₀₂/j₀₁ = 2.29542`); Russell's page (Penn State) gives
+1.593, 2.135 (cut, not rounded), 2.295, 2.917 and 3.598, and the (0, 2) mode's
+inner circle at 0.436 a. The zeros are Wikipedia's "Bessel function" (2.40483,
+5.52008 and 8.65373, after Abramowitz and Stegun, p. 409) and the membrane
+article's; the series is the same article's. Rayleigh's *Theory of Sound* and
+the DLMF tables were not read. The strobe: Wikipedia's "Aliasing" for a real
+sinusoid, `f_N(f) = |f + N·f_s|`, "the most common reconstruction technique
+produces the smallest", and "Stroboscopic effect" for standing still at a
+match. Why a kettledrum is nearly harmonic (the air's load) found no source the
+page could quote: the page says only that the air and the stiffness are left
+out and shift a real drum's tones.
+
+**What it shows** (30 cm across, 0.25 kg/m², 400 N/m). 40 m/s; the lowest tone
+102.1 Hz, then 162.6, 218.0 and 234.3 Hz; four times the tension doubles every
+tone (the slider's 100 to 1600 N/m: 51 to 204 Hz). The page starts with
+(2, 1) at 217.96 Hz under 217 flashes: it seems to swing 0.96 times a second;
+it stands still at 217.96, 108.98 and 72.65 Hz. Under the lowest tone's lamp
+only (0, 1) stands; (1, 1), (2, 1) and (0, 2) seem to swing at 41.5, 13.8 and
+30.2 Hz, where a string's harmonics would all stand. Struck in the middle only
+the rings swing, 1 : 0.66 : 0.53 : 0.46; struck on the (0, 2) mode's circle
+(0.436 a) that mode is missing; halfway out (1, 1) takes 99 % of (0, 1).
+
+**The page.** "The membrane under the flashing lamp": the membrane from above
+(16 rings by 48 sectors in eight shades, red up, blue down, scaled to the
+modes' largest swings added as squares, since struck they seldom peak together
+and scaled to their sum the picture was too pale to read; the nodal lines
+dashed for a mode driven alone; a tap strikes it there, a click and not a
+press, so a swipe on a phone still scrolls) beside it at a slant (a mesh of 8
+rings and 24 spokes), on a phone the first sticking and the second docking
+(`view-group`); the ladder of the 17 tones against the whole multiples, its
+bars as tall as the strike's shares. Choices: "One mode" or "Struck", and the
+mode, 17 buttons "m,n". Buttons: "Flash in time" (the lamp on the chosen mode's
+tone: it freezes) and "1 Hz slower" (it swings once a second), Run/Pause.
+Sliders: the lamp (2–1200 Hz, log, two decimals, a mark at the mode's tone),
+the tension (100–1600 N/m, log), the strike's place (0–95 %, a mark at the
+(0, 2) circle). The status line and figures: the mode's tone, its ratio, the
+seen swing ("stands still"), the wave speed. **Nothing is held back:** "Flash in
+time" sets what answers the page's question (the rule of 2026-12-15), and after
+a strike the status names what stands and how fast the lowest others seem.
+"The trick": the seen swing of every tone under the lowest tone's lamp against
+the tone, on the sawtooth they all lie on, a string's whole multiples at its
+feet. Topics sound and geometry, lesson `eigenvalues` (the modes as the
+Laplacian's eigenfunctions and each an undamped oscillator, in "How it is
+computed"). The preview: the start, (2, 1) creeping. **No route**: the defaults
+carry the membrane, the mode and the lamp; the port (`simulate/drum.ts`) is held
+to the engine over Bessel's function of orders 0 to 8 at 13 arguments, the
+ladder and 22 zeros, every ladder mode's ratio, nodal lines, norm and shape at
+five places, four membranes under seven lamps (slow, at the tone, a hertz under,
+fast, the dial's ends), five strikes, six aliases and last flashes, and the
+weights, driven and struck, at six times to an hour on. Six equations on the
+page (five in the background, one in how it is computed), twelve with the
+checks'. No sound: the task did not ask for one.
+
+**Left out, and said:** every loss (struck, the membrane rings for ever); the
+air above and below and the membrane's stiffness; swings that change the
+tension; the ring's give; a flash's length; after a strike, every mode above
+five times the lowest; how the exhibit drives its membrane.
+
+**Checked by** `tests/unit/test_experiment_drum.py` (18 tests): the membrane and
+its 40 m/s and 102.1 Hz; the zeros to three and five places, 8.65373, the ladder
+of 17 and the modes just above it; each zero a change of sign, the zeros
+interlacing; the series against Bessel's recurrence to 10⁻¹²; 162.6, 218.0,
+234.3 Hz and the ratios to 2.917, none near a whole number; four times the
+tension, 51 and 204 Hz; the nodal circles at 0.436 and 0.546 and every nodal line
+still; the start's 0.96 Hz and 217.96, 108.98, 72.65 Hz, never above half the
+flash rate; the lowest tone's lamp, 41.5, 13.8, 30.2 Hz, and a string's
+harmonics all still; the seen swing against the slowest alias found by trying;
+the last flash and the driven mode; the strike's shares in the middle, on the
+(0, 2) circle and halfway; the norms and the modes' orthogonality by quadrature;
+the struck membrane as the sum of its modes, flat at the blow; the refusals; the
+six checks and their words' figures. `drum-page.test.tsx` (6 tests): the views
+and the twelve legends, the start's status; "Flash in time" and "1 Hz slower";
+four times the tension; a tap that strikes and the lowest tone's lamp with only
+(0, 1) standing; two "Set it up"s; the preview.
+
+**Its checks** (six, `domain/checks/drum.py`; fetched on 2026-12-15, Wikipedia
+from the articles' wikitext, Russell's page from its HTML): `first_zero`, the
+first zero of `J₀`, 2.40483 ("Bessel function", with its series);
+`fundamental`, 102.064 Hz against `c = √(N*_rr/(ρh))` and `ω = α·c/a` with the
+source's root ("Vibration of a circular membrane"); `ratio_11`, 1.59334 from
+the source's roots and Russell's 1.593; `ratio_02`, 2.29541 and Russell's 2.295;
+`nodal_ring` (derived), the (0, 2) circle at `α₀₁/α₀₂` = 0.43565 against
+Russell's 0.436 a; `strobe` (derived), the start's 0.9625 Hz as the smallest of
+`|f₂₁ + N·217|` ("Aliasing", "Stroboscopic effect"). Each expected value is the
+sources' rounded roots worked by hand, so the tolerances are the rounding's
+(3·10⁻⁶ to 4·10⁻⁶, 2·10⁻⁴ for the alias).
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+## The tea leaves in the cup (`experiments.teacup`)
+
+**The exhibit** (2026-12-15, the eighth series, `docs/plan.md` #15). A glass
+cylinder of water with coloured flakes on its floor, a little heavier than water:
+set the water turning over the still floor (stirred tea) and the flakes gather in
+the middle of the floor, not at the rim where the turning seems to fling them; turn
+the cylinder from rest instead and they go out to the wall; stop it and they come
+back in. Einstein's cup (*Die Naturwissenschaften* 14, 223–224, 1926, the paper on
+meanders and Baer's law): "Versetzt man die Flüssigkeit mit einem Löffel in
+Rotation, so sammeln sich die Teeblättchen alsbald in der Mitte des Bodens der
+Tasse." Inspired by «Teetassen-Experiment» at the Technorama, whose description
+quotes the same sentence and has the same play: "Hier spielen wir mit farbigen
+Alu-Blättchen in einem Wasserbehälter, drehen den Zylinder und bremsen ihn ab."
+Title "Die Teeblätter in der Tasse", short "Teeblätter".
+
+**The model** (`domain/experiments/tea_leaves.py`, the page `teacup`). The floor's
+boundary layer in the linear (Ekman) approximation, as Davidson & Pothérat give it
+(*Eur. J. Mech. B/Fluids* 21, 2002, eq. 19, "with ΔΩ set equal to Ω", Greenspan's
+approximation): relative to the floor the water `z` above it runs `Δ·r·(1 −
+e^(−ζ)cos ζ)` along its turn and `−Δ·r·e^(−ζ)sin ζ` outwards, `Δ = ω − Ω_c` (the
+water's turn over the floor's), `ζ = z/δ`, `δ = √(ν/Ω)` with `Ω` the frame's turn:
+the cylinder's while it turns, the water's while it is still. The upflow out of the
+layer is `w = Δ·δ` (their eq. 20); above the layer it falls to naught at the free
+surface (taken flat, a plane of symmetry), and continuity gives the outflow
+`u = w·r/(2H)`. **The water's turn**, closed forms: over a still floor
+`ω = ω₀/(1 + t/2τ)²`, `τ = H/√(ν·ω₀)` (Davidson & Pothérat's eq. 86 for a pool of
+depth `W = H`: the layer thickens as the water slows); in a turning cylinder
+`ω = Ω_c + (ω₀ − Ω_c)·e^(−t/τ)`, `τ = H/√(ν·Ω_c)` (Greenspan & Howard 1963, their
+`(L²/νΩ)^½` with the depth for the half-height `L`). Both are the one balance
+`dω/dt = −(ω − Ω_c)·√(νΩ)/H`. **The flakes**, a stated model: each lies with its
+middle 0.1 mm above the floor and slides with the water there, slower by 2 mm/s (its
+friction), or lies still where that water is slower; 48 flakes scattered evenly over
+the floor out to 0.9 of the radius from Mulberry32 seeded 1926 (galton's generator,
+written again), stepped by classical Runge–Kutta in equal steps of at most 1/60 s,
+held at the wall 3 mm in. A press (stir, turn the cylinder, stop it) starts a new
+closed form from the water as it turns; a changed depth or speed presses the cup's
+own button again, so the water goes on from where it is. Water at 20 °C, 1.0016 mPa·s
+and 998.2 kg/m³, `ν` = 1.00 mm²/s; the cylinder 20 cm across (assumed). Bounds: 10–90
+turns a minute, 2–20 cm deep, 200 flakes.
+
+**What it shows** (30 turns a minute, 10 cm of water). The layer is 0.57 mm thick;
+at the floor its flow runs 45° inwards of the water's turn, inwards fastest at
+`π/4·δ` = 0.44 mm with 0.32 of the water's speed over the floor (10.1 cm/s at the
+rim when stirred), parallel again at `π·δ` = 1.78 mm. It sends 1.78 mm/s up, the
+water above out at the top's rim at 0.89 mm/s. Stirred, `τ` = 56 s: half the turn
+after 47 s, 4/9 (13.3 rpm) after 56 s, 12.8 rpm after a minute (an exponential at
+the same `τ` would leave 10.3), a tenth after four minutes; the layer 0.87 mm thick
+after a minute. Every flake is within 5 mm of the middle after 10 s (4.8 mm) and
+stops at 4.0 mm; a flake from 9 cm out reaches 1 cm after 5.9 s; the water has
+turned 4.6 times by 10 s. Turned from rest, the water is 63 % caught up after 56 s
+and every flake is at the wall within 20 s; stopped after 30 s (the water at
+12.4 rpm) the flakes come back in to 2.1 cm within 20 s. Twice as deep, twice the
+spin-down time.
+
+**The page.** The cylinder from above (the floor's flakes in four colours, marks on
+the rim that turn with the cylinder, three specks turning with the water, eight
+arrows for the floor's water at the flakes' height, turned with the floor) and cut
+from the side (the glass, the water, the floor's layer drawn 20 times thicker with
+its in- or outflow at six places, the flow above it at eighteen, the way down at the
+wall dashed, which the model does not compute, and the flakes seen through the
+glass), side by side from `sm` on, a `view-group` on a phone. Buttons: stir, turn
+the cylinder / stop it, run/pause, scatter anew; speeds 1, 5 and 20 times real time;
+sliders for the turns (10–90 rpm) and the depth (2–20 cm); a status line which way
+the floor's water runs; figures: the water's and the cylinder's turns, the layer's
+thickness, the spin-down time at the turns set, the floor's flow at the rim, the
+upflow, the time since the press; a chart of both turns since the press with `τ`
+and now marked. Nothing is held: the stir button shows the answer. "The trick"
+charts the layer's spiral against `z/δ` (along and inwards, `π/4` and `π` marked)
+and tells of the spun cylinder and of rivers' bends. Topics flow and angular
+momentum; the lesson first order (the water's turn as one equation of first order,
+solved in closed form). **No route**: the defaults carry the cup; the port
+(`simulate/teacup.ts`) is held to the engine over four cups (the page's, the
+slowest and deepest, the fastest and shallowest, one between) with five presses
+each at five times, the spiral, the layer, the upflow, the flow above, the flakes'
+slide, the generator, two scatters and six runs press by press (stirred; spun and
+stopped; stirred, then turned; long steps; still water; the fastest cup's flakes at
+the wall). The page adds nine equations (seven in the mathematical background, two
+in how it is computed), fifteen with the checks'. The preview stirs and lets the
+flakes gather for 12 s, again and again.
+
+**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+
+**Left out, and said:** the wall's own layer, where the water goes down and which
+brakes too in a narrow cylinder; a real stir's eddies; the surface's waves and dip
+(taken flat); Bödewadt's exact layer, about twice as thick, pumping 35 % more
+(`H∞` = 1.349 against 1); how a cylinder turned from rest really spins its water up,
+from the wall inwards (Wedemeyer 1964); the flakes' weight beyond their friction,
+their inertia and their heap.
+
+**Checked by** `tests/unit/test_experiment_teacup.py` (51 tests): water's `ν`; the
+layer and `τ` at the default and how they scale; the spiral against the linear
+Ekman equations `F″ = 2(1 − G)`, `G″ = 2F` by differences; 45° at the floor and
+parallel at `π` with `1 + e^(−π)`; the fastest inflow at `π/4`, 0.32; continuity
+from the layer's transport (`Δ·r·δ/2`, Ekman's) to its upflow, summed over the
+layer, and through the water above; the stirred water's slope against Davidson &
+Pothérat's balance `dω/dt = −ω·w/H` and the turned cylinder's against the linear
+`−(ω − Ω_c)·√(νΩ_c)/H`, by differences; the water's angle against a sum of its
+rate; every figure above; the friction's slip exact; the generator against
+galton's; the scatter even; the flakes gathered, at the wall, brought back, still in
+still water; a frame in one call against thirty; the presses; the refusals; and the
+six checks with the figures their words state. `teacup-page.test.tsx` (5 tests):
+the views, the still status, the trick's numbers and fifteen legends; a stir's
+figures; the cylinder turned and stopped; the depth's slider; the spun cylinder's
+"Set it up".
+
+**Its checks** (six, `domain/checks/teacup.py`; fetched on 2026-12-15: Wikipedia's
+"Tea leaf paradox" and "Ekman transport" (§Bottom Ekman spiral; "Ekman layer"
+redirects there) from their wikitext; Einstein 1926 from the OCR text of the scanned
+issue on the Internet Archive (Biblioteka Elbląska's copy, which Wikisource's
+"Albert Einstein" page links; Wikisource has no transcription), cited by its DOI;
+Davidson & Pothérat from arXiv 2006.05339v1, cited by its DOI; Greenspan & Howard's
+abstract from the journal's page, and their §3 and eq. (3.21) from a copy of the
+paper, cited by its DOI): `floor`, the page's water a millionth of the layer above
+the floor runs 45° inwards (Wikipedia's bottom spiral, "differs 45 degrees", and
+Davidson & Pothérat's eq. 19; Einstein and the paradox's article quoted for the
+direction), 6·10⁻⁷ off, allowed 10⁻⁶; `parallel`, the first height where the page's
+layer has no radial flow, found by halving, 1.78 mm against `π·δ_Ω` (Wikipedia's
+"When z/d takes the value of π" with Davidson & Pothérat's `δ_Ω = (ν/Ω)^1/2`),
+exact; `catch_up` (derived: Greenspan & Howard's two disks `2L` apart, the free
+surface a plane of symmetry), the turned cylinder's water within `1/e` after
+56.32 s against `T = (L²/νΩ)^½`, exact; `spin_down`, the stirred water a minute on,
+12.77 rpm against Davidson & Pothérat's eq. (86), exact; `bodewadt`, the page's
+upflow 1.78 mm/s against Bödewadt's `H∞·√(νΩ)` = 2.40 mm/s, 26 % below, allowed
+30 % (Davidson & Pothérat: the linear approximation "underestimates H∞ by around
+35%"); `arrival` (derived: no source computes a flake), the 9 cm flake's crossing of
+1 cm, 5.86 s, against the hand's own Runge–Kutta sixteen times finer on the sources'
+formulas, 1.3·10⁻⁶ off, allowed 10⁻⁵. **What checking found**: the plan's row and
+the task's references hold with two corrections. Einstein's paper is in *Die
+Naturwissenschaften* 14 (11), 223–224 (DOI 10.1007/BF01510300); its quote is from
+the scan, not from Wikisource, which only lists it. Greenspan & Howard's spin-up time
+is `(L²/νΩ)^½` with `L` the **half** height of two disks `2L` apart; for a cup with a
+free surface the depth stands in (Davidson & Pothérat's symmetry plane), so the
+task's `H/√(νΩ)` holds as a derived step. Their result is linear, for a small change
+of turn; the stirred cup's full stop is Davidson & Pothérat's nonlinear spin-down,
+`(1 + t/2τ)⁻²`, not an exponential, and the page uses it. The task's "inward speed of
+the order of Ω·r (read the Bödewadt profile's factor)": no fetched source gave the
+Bödewadt profile's peak inflow; Davidson & Pothérat give `H∞` = 1.349 and say the
+linear layer underestimates it by 35 % and decays about twice too fast. So the page
+uses the linear layer's factor, 0.32 at `π/4·δ` (from the spiral's closed form), and
+holds the upflow against Bödewadt's 1.349 as a case that shows the gap. The flakes'
+model (their height and their friction's slip) is the task's "stated model": both
+numbers are assumed, and the page says so.
+
 ## The link previews
 
 A link to the site or to an exhibit, shared in WhatsApp, Signal, Mastodon or
@@ -13190,8 +15212,17 @@ and run no script, so each exhibit's route has its own copy of the page:
   `vite.config.ts`): the built `index.html` once per exhibit, `dist/sky.html`
   and so on, with the exhibit's title, summary, address and picture in place
   of the overview's tags and nothing else changed. Caddy serves `/sky` from
-  `sky.html` and falls back to `index.html` for every other route
-  (`deploy/Caddyfile`).
+  `sky.html` (`deploy/Caddyfile`). Since 2026-12-15 (Google's first milestone
+  mail, Marcel: "Kann die Reichweite noch mit Einstellungen gesteigert
+  werden?") every address the router has gets its file, the lists, the
+  basics and the about page with their own title and description too; an
+  indexed page names itself as canonical and carries its German words in its
+  body (an exhibit's at the exhibit, trick, background and computation; the
+  lists every exhibit's link), for the search engines that run no script; the
+  others say `noindex`. Every other address is `404.html` with a 404, where it
+  was the overview's shell with a 200 ("soft 404s"), and `/sky/` goes on to
+  `/sky`. `link-pages.test.ts` holds the files to the router: a page added
+  there without one fails. `docs/page.md` has the rest.
 
 German only: a link preview's request names no language, and de-CH is the
 site's fallback. The pictures cost nothing to serve to speak of: a few

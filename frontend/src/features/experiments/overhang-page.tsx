@@ -15,7 +15,6 @@ import { PreviewPending, type PreviewProps } from "./preview-mode";
 import { MOST_BLOCKS, blocksFor, even, harmonic, holds, layers, overhang } from "./simulate/overhang";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
-import { HeldAnswer, useHeld } from "./held";
 import { Equation } from "@eifi1/ui-kit/math";
 
 /** The drawing: a block length in its units, the edge's place, the margins. */
@@ -253,10 +252,9 @@ function OverhangPlay({ blocks }: { blocks: OverhangRequest }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const [lefts, setLefts] = useState<number[]>(() => flush(blocks.blocks));
-  // The furthest a stack can reach, and the button that builds it, once the
-  // reader has pushed a stack past what holds: they have found an edge of
-  // their own to set it against.
-  const held = useHeld();
+  // The furthest a stack can reach, and the button that builds it, stand from
+  // the start: a button that sets the answer holds nothing back (Marcel,
+  // 2026-12-15, as Coriolis's aim since 2026-12-14).
   const n = lefts.length;
   const stack = layers(lefts);
   const standing = holds(lefts);
@@ -265,7 +263,7 @@ function OverhangPlay({ blocks }: { blocks: OverhangRequest }) {
   const best = overhang(harmonic(n));
   const cm = (lengths: number) => formatNumber(lengths * blocks.length_m * 100, 1, locale);
   // A check case's "Set it up": the number of blocks in equal steps. The
-  // furthest stack is the held answer above, so its cases set nothing.
+  // furthest stack is the button's above, so its cases set nothing.
   useCheckSetting("overhang", (setting) => {
     const count = Math.round(settingNumber(setting, "blocks", n));
     setLefts(setting.stack === "even" ? even(count) : flush(count));
@@ -274,7 +272,6 @@ function OverhangPlay({ blocks }: { blocks: OverhangRequest }) {
   const move = (index: number, left: number) => {
     const next = lefts.map((l, i) => (i === index ? Math.max(-2, Math.min(2, left)) : l));
     setLefts(next);
-    if (!holds(next)) held.show();
   };
   return (
     <WidgetCard
@@ -288,11 +285,9 @@ function OverhangPlay({ blocks }: { blocks: OverhangRequest }) {
           <Button variant="secondary" size="sm" onClick={() => setLefts(even(n))}>
             {t("experiments.overhang.play.even")}
           </Button>
-          {held.shown && (
-            <Button variant="secondary" size="sm" onClick={() => setLefts(harmonic(n))}>
-              {t("experiments.overhang.play.furthest")}
-            </Button>
-          )}
+          <Button variant="secondary" size="sm" onClick={() => setLefts(harmonic(n))}>
+            {t("experiments.overhang.play.furthest")}
+          </Button>
         </>
       }
     >
@@ -342,7 +337,6 @@ function OverhangPlay({ blocks }: { blocks: OverhangRequest }) {
                 value: best * blocks.length_m * 100,
                 digits: 1,
                 unit: "cm",
-                held: !held.shown,
               },
               {
                 key: "even",
@@ -353,7 +347,6 @@ function OverhangPlay({ blocks }: { blocks: OverhangRequest }) {
               },
             ]}
           />
-          <HeldAnswer held={held}>{null}</HeldAnswer>
         </div>
       </div>
     </WidgetCard>

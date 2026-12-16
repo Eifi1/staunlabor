@@ -13,7 +13,6 @@ import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type Ch
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
 import { SpeedToggle } from "./play-controls";
-import { HeldAnswer, useHeld, type Held } from "./held";
 import {
   boardM,
   coupling,
@@ -58,6 +57,9 @@ const TRACE_EVERY_S = 0.25;
 const TRICK_S = 120;
 /** R above this counts as in step, here and in the engine's `in_step_s`. */
 const IN_STEP = 0.99;
+/** Below this order parameter they have fallen out of step again: a margin
+ *  under IN_STEP, so the words do not flicker as R wavers about 0.99. */
+const OUT_OF_STEP = 0.95;
 
 /** The hue of metronome `i`, here, in the dial and in the chart. */
 const hueIndex = (i: number) => i;
@@ -83,7 +85,6 @@ export function MetronomesPage() {
   const { t } = useTranslation();
   const defaults = useExperimentsDefaults();
   const [build, setBuild] = useState<Metronomes | null>(null);
-  const held = useHeld();
   const mt = build ?? defaults.data?.metronomes ?? null;
   useTakeCheckRequest("metronomes", mt, (setting, current) => {
     const next = caseBuild(current, setting);
@@ -106,7 +107,7 @@ export function MetronomesPage() {
         <BuildPending pending={defaults.isPending} error={defaults.error} />
       ) : (
         <>
-          <MetronomesPlay key={JSON.stringify(mt)} mt={mt} held={held} />
+          <MetronomesPlay key={JSON.stringify(mt)} mt={mt} />
           <MetronomesBuild mt={mt} onChange={setBuild} />
         </>
       )}
@@ -291,7 +292,7 @@ function OrderTrace({ trace }: { trace: readonly { t: number; r: number }[] }) {
   );
 }
 
-function MetronomesPlay({ mt, held, preview = false, paused = false }: { mt: Metronomes; held?: Held } & PreviewMode) {
+function MetronomesPlay({ mt, preview = false, paused = false }: { mt: Metronomes } & PreviewMode) {
   const { t } = useTranslation();
   const n = mt.count;
   const sim = useRef({ y: startState("scattered", n), clock: 0, owed: 0, sampled: 0 });
@@ -303,7 +304,9 @@ function MetronomesPlay({ mt, held, preview = false, paused = false }: { mt: Met
   const y = frame.y;
   const [trace, setTrace] = useState<{ t: number; r: number }[]>([]);
   const speed = preview ? 4 : speedHere;
-  const show = held?.show;
+  // "Now they agree" only while they do: it was held behind "Show the answer",
+  // which let it out before they were in step (Marcel, 2026-12-15).
+  const [agreed, setAgreed] = useState(false);
   const here = useMemo(() => ({ ...mt, free }), [mt, free]);
   const f = useMemo(() => rhs(here, going), [here, going]);
 
@@ -323,7 +326,8 @@ function MetronomesPlay({ mt, held, preview = false, paused = false }: { mt: Met
       s.sampled = s.clock;
       const r = order(s.y, going)[0];
       setTrace((old) => [...old.filter((p) => p.t > s.clock - TRACE_S), { t: s.clock, r }]);
-      if (r > IN_STEP && going.filter(Boolean).length > 1 && s.clock > 5) show?.();
+      if (r > IN_STEP && going.filter(Boolean).length > 1 && s.clock > 5) setAgreed(true);
+      else if (r < OUT_OF_STEP) setAgreed(false);
     }
   });
 
@@ -340,6 +344,7 @@ function MetronomesPlay({ mt, held, preview = false, paused = false }: { mt: Met
     setGoing(new Array<boolean>(n).fill(true));
     setFrame({ y: y0, clock: 0 });
     setTrace([]);
+    setAgreed(false);
     setRunning(true);
   };
   const stopAll = () => {
@@ -347,6 +352,7 @@ function MetronomesPlay({ mt, held, preview = false, paused = false }: { mt: Met
     setGoing(new Array<boolean>(n).fill(false));
     setFrame({ y: sim.current.y, clock: sim.current.clock });
     setTrace([]);
+    setAgreed(false);
   };
   const toggle = (i: number) => {
     const next = [...going];
@@ -354,6 +360,7 @@ function MetronomesPlay({ mt, held, preview = false, paused = false }: { mt: Met
     sim.current = { ...sim.current, y: next[i] ? release(sim.current.y, i) : hold(sim.current.y, i) };
     setGoing(next);
     setFrame({ y: sim.current.y, clock: sim.current.clock });
+    setAgreed(false);
     if (next[i]) setRunning(true);
   };
   useCheckSetting("metronomes", (setting) => {
@@ -438,10 +445,10 @@ function MetronomesPlay({ mt, held, preview = false, paused = false }: { mt: Met
               <OrderTrace trace={trace} />
             </div>
           </div>
-          {held && (
-            <HeldAnswer held={held}>
-              <p className="text-sm text-secondary">{t("experiments.metronomes.play.answer")}</p>
-            </HeldAnswer>
+          {agreed && (
+            <p className="text-sm text-secondary" role="status">
+              {t("experiments.metronomes.play.answer")}
+            </p>
           )}
         </div>
       </div>
