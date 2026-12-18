@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.31](https://github.com/Eifi1/staunlabor/compare/v0.1.30...v0.1.31) (2026-12-18)
+
+### Added
+
+* **exhibits:** the ninth series, twenty exhibits, a cannon of five; one button row on phones ([#27](https://github.com/Eifi1/staunlabor/issues/27)) ([b43da53](https://github.com/Eifi1/staunlabor/commit/b43da53f2763ab90d893b5192bf9783bc2a2b58d))
+
 ## [0.1.30](https://github.com/Eifi1/staunlabor/compare/v0.1.29...v0.1.30) (2026-12-16)
 
 ### Added
