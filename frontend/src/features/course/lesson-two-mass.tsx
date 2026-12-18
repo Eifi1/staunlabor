@@ -249,7 +249,7 @@ function RigWidget({ reference }: { reference: TwoMassParameters }) {
                 { axis: "x", value: Math.log10(excitation), label: "f", tone: "info" },
                 { axis: "x", value: Math.log10(data.absorber_hz), label: "f_a", tone: "muted", dash: 1 },
               ]}
-              height="min(18rem, 50dvh)"
+              height="min(18rem, 50svh)"
               valueFormat={(v) => formatNumber(10 ** v, 3, locale)}
               maxRows={PLOT_ROWS}
             />
@@ -410,7 +410,7 @@ function CompensationWidget({ reference }: { reference: TwoMassParameters }) {
               ]}
               axes={[{ id: "y", title: `${t("course.axis.torque")} (N·m)`, format: (v) => formatNumber(v, 2, locale) }]}
               x={{ key: "x", title: `${t("course.axis.time")} (ms)`, format: (v) => formatNumber(v, 0, locale) }}
-              height="min(18rem, 50dvh)"
+              height="min(18rem, 50svh)"
               valueFormat={(v) => `${formatNumber(v, 3, locale)} N·m`}
               maxRows={PLOT_ROWS}
             />

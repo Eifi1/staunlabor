@@ -13,7 +13,7 @@ import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SoundSwitch, SpeedToggle } from "./play-controls";
+import { IconAction, SoundSwitch, SpeedToggle } from "./play-controls";
 import { naturalHz, shape, start, steadyM, step, swingM, STEP_S, type Rack, type Shaking } from "./simulate/resonance";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
@@ -316,18 +316,23 @@ function ResonancePlay({
       hint={t("experiments.resonance.play.hint")}
       actions={
         <>
-          <Button variant="accent" size="sm" onClick={() => setRunning(!running)}>
-            {running ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-            {running ? t("experiments.resonance.play.stop") : t("experiments.resonance.play.shake")}
-          </Button>
+          {/* The shaker's own Run/Pause, in its words: its glyph alone on a phone, as the kit's. */}
+          <IconAction
+            icon={running ? Pause : Play}
+            label={running ? t("experiments.resonance.play.stop") : t("experiments.resonance.play.shake")}
+            variant="accent"
+            onClick={() => setRunning(!running)}
+          />
           <Button variant="secondary" size="sm" onClick={sweep}>
             <TrendingUp className="size-4" aria-hidden />
             {t("experiments.resonance.play.sweep")}
           </Button>
-          <Button variant="secondary" size="sm" onClick={calm}>
-            <RotateCcw className="size-4" aria-hidden />
-            {t("experiments.resonance.play.calm")}
-          </Button>
+          <IconAction
+            icon={RotateCcw}
+            label={t("experiments.resonance.play.calm")}
+            variant="secondary"
+            onClick={calm}
+          />
         </>
       }
     >

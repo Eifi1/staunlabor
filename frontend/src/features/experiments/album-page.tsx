@@ -31,6 +31,7 @@ import {
 } from "./simulate/album";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { IconAction } from "./play-controls";
 
 /** What a press opens, packets each: one, ten. */
 const PRESSES = [1, 10] as const;
@@ -270,10 +271,7 @@ function FillCard({
             <FastForward className="size-4" aria-hidden />
             {p("end")}
           </Button>
-          <Button variant="secondary" size="sm" onClick={onNew}>
-            <Shuffle className="size-4" aria-hidden />
-            {p("new")}
-          </Button>
+          <IconAction icon={Shuffle} label={p("new")} variant="secondary" onClick={onNew} />
         </>
       }
     >

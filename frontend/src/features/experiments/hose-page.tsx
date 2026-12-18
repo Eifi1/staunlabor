@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { Button, LoadingState, RestartButton, RunPauseButton, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -40,6 +40,7 @@ import {
 } from "./simulate/hose";
 import { SIDE, STAGE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RestartButton, RunPauseButton } from "./play-controls";
 
 /** The flows the page computes the roots at, L/min: the slider's every stop. */
 const FLOWS = Array.from({ length: FLOW_MAX_L_MIN + 1 }, (_, q) => q);

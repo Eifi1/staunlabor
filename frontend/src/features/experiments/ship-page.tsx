@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand, RotateCcw } from "lucide-react";
-import { Button, LoadingState, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ExhibitFrame } from "./exhibit-frame";
@@ -9,7 +9,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, useTakeCheckRequest } from "./check-setting";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { IconAction, RunPauseButton, SpeedToggle } from "./play-controls";
 import { type Build, ShipBuild, ShipComputed, ShipModel, ShipTrick } from "./ship-sections";
 import { BasinView, deg, folded, rad } from "./ship-views";
 import { KEEL_M, MAST_M, STEP_S, figures, rightingArmM, step, type ShipFigures, type Weight } from "./simulate/ship";
@@ -218,10 +218,12 @@ function ShipPlay({
             <Hand className="size-4" aria-hidden />
             {t("experiments.ship.play.push")}
           </Button>
-          <Button variant="secondary" size="sm" onClick={upright}>
-            <RotateCcw className="size-4" aria-hidden />
-            {t("experiments.ship.play.upright")}
-          </Button>
+          <IconAction
+            icon={RotateCcw}
+            label={t("experiments.ship.play.upright")}
+            variant="secondary"
+            onClick={upright}
+          />
           <RunPauseButton running={running} onRunningChange={setRunning} />
         </>
       }

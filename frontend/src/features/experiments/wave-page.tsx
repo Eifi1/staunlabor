@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AlertBanner, Button, LoadingState, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { AlertBanner, Button, LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -13,7 +13,7 @@ import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { angleDeg, swing } from "./simulate/pendulum";
 import { fits, lengthsM, spreadDeg } from "./simulate/wave";

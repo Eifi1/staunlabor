@@ -29,6 +29,7 @@ import { PreviewPending, type PreviewProps } from "./preview-mode";
 import { MOST_DICE, MOST_GAMES, NAMES, chance, counter, duel, odds, standardError, type Die } from "./simulate/dice";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { IconAction } from "./play-controls";
 
 /** What a press rolls: one game, ten, a hundred. */
 const BATCHES = [1, 10, 100] as const;
@@ -259,10 +260,7 @@ function DicePlay({
               +{formatNumber(batch, 0, locale)}
             </Button>
           ))}
-          <Button variant="secondary" size="sm" onClick={onNew}>
-            <Shuffle className="size-4" aria-hidden />
-            {t("experiments.dice.play.new")}
-          </Button>
+          <IconAction icon={Shuffle} label={t("experiments.dice.play.new")} variant="secondary" onClick={onNew} />
         </>
       }
     >

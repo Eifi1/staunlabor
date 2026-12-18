@@ -148,6 +148,26 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "drum",
         "cartpole",
         "teacup",
+        "birthday",
+        "rattleback",
+        "cloud",
+        "couette",
+        "vowels",
+        "penrose",
+        "tuningfork",
+        "xylophone",
+        "graphite",
+        "caesar",
+        "vortex",
+        "magdeburg",
+        "hover",
+        "pedal",
+        "tablecloth",
+        "pupil",
+        "hotspot",
+        "solar",
+        "conics",
+        "triangles",
         "terrella",
         "sundial",
         "echo",
@@ -349,6 +369,109 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["ferrofluid"] == {"fluid": "thick", "field_mt": 10.0}
     assert body["mask"] == {"distance_m": 2.0, "hollow": True, "light": "below"}
     assert body["billiards"] == {"cut_deg": 30.0, "tip": 0.4, "speed_m_s": 2.0, "friction": 0.2}
+    assert body["birthday"] == {"variant": "pair", "births": "even", "seed": 1939, "people": 0}
+    assert body["cloud"]["chamber"] == {
+        "side_m": 0.2,
+        "height_m": 0.1,
+        "top_c": 20.0,
+        "plate_c": -30.0,
+        "threshold": 3.0,
+        "radon_bq_m3": 48.0,
+    }
+    assert body["cloud"]["descent"]["production_m"] == 15_000.0 and body["cloud"]["descent"]["ground_mev"] == 4_000.0
+    assert body["cloud"]["seed"] == 1963
+    assert body["couette"] == {
+        "inner_radius_m": 0.04,
+        "outer_radius_m": 0.05,
+        "height_m": 0.3,
+        "viscosity_m2_s": 1.0016e-3 / 998.2,
+        "inner_rpm": 1.5,
+        "outer_rpm": 0.0,
+    }
+    assert body["vowels"] == {
+        "kind": "plates",
+        "vowel": "a",
+        "temperature_c": 20.0,
+        "pitch_hz": 120.0,
+        "end": "corrected",
+    }
+    assert body["penrose"] == {"start": "sun", "steps": 3}
+    assert body["tuningfork"] == {
+        "length_m": 0.5,
+        "thickness_m": 0.04,
+        "youngs_pa": 200e9,
+        "density_kg_m3": 7900.0,
+        "at": 1.0,
+        "mallet": "hard",
+        "distance_m": 0.05,
+        "turn_deg": 0.0,
+    }
+    assert body["xylophone"] == {
+        "length_m": 0.4,
+        "thickness_m": 0.02,
+        "depth": 0.0,
+        "width": 0.6,
+        "youngs_pa": 22e9,
+        "density_kg_m3": 1025.0,
+        "at": 0.5,
+        "angle_deg": 3.0,
+        "melody": "scale",
+    }
+    assert body["graphite"] == {"edge_m": 0.005, "floor": "pyrolytic", "ring_m": 0.16}
+    assert body["vortex"] == {"diameter_m": 0.02, "speed_m_s": 0.05, "liquid": "water"}
+    assert body["magdeburg"] == {
+        "diameter_m": 0.5,
+        "stroke_l": 2.0,
+        "dead_l": 0.02,
+        "altitude_m": 0.0,
+        "strokes": 0,
+        "horses": 8,
+        "teams": "two",
+    }
+    assert body["hover"] == {
+        "diameter_m": 0.06,
+        "mass_kg": 0.015,
+        "thickness_m": 0.005,
+        "supply_pa": 150.0,
+        "push_m_s": 1.0,
+    }
+    assert body["pedal"] == {
+        "water_kg": 0.25,
+        "start_c": 15.0,
+        "heater": True,
+        "bulb": False,
+        "led": False,
+        "rider": "fit",
+    }
+    assert body["tablecloth"] == {
+        "speed_m_s": 1.5,
+        "cloth_mu": 0.16,
+        "table_mu": 0.4,
+        "behind_m": 0.4,
+        "edge_m": 0.4,
+        "dish": "plate",
+    }
+    assert body["caesar"] == {"language": "de", "shift": 3, "seed": 1883}
+    assert body["pupil"] == {"luminance_cd_m2": 1.0, "age_years": 30.0, "field_deg": 60.0, "eyes": 2}
+    assert body["hotspot"] == {
+        "diameter_m": 1.2,
+        "focal_m": 1.0,
+        "reflectance": 0.9,
+        "power_w": 250.0,
+        "face_m": 0.125,
+        "distance_m": 3.0,
+        "source": "lamp",
+        "hand_m": 1.0,
+    }
+    assert body["conics"] == {"half_angle_deg": 30.0, "tilt_deg": 60.0, "distance_m": 1.0}
+    assert body["triangles"] == {
+        "lamp_m": 2.0,
+        "triangle": "thin",
+        "tilt_deg": 0.0,
+        "turn_deg": 0.0,
+        "distance_m": 1.0,
+    }
+    assert body["solar"] == {"source": "lamp", "distance_m": 0.3, "covers": [0.0, 0.0, 0.0, 0.0], "bypass": False}
     assert body["drum"] == {
         "radius_m": 0.15,
         "tension_n_m": 400.0,
@@ -389,6 +512,15 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["forest"] == {"lattice": "square", "size": 50, "density": 0.55, "seed": 1957}
     assert body["wander"] == {"steps": 1000, "seed": 1921, "walkers": 1000}
     assert body["teacup"] == {"speed_rpm": 30.0, "depth_m": 0.1}
+    assert body["rattleback"] == {
+        "height_m": 0.01,
+        "across": 0.6429,
+        "along": 0.036,
+        "skew_deg": -1.72,
+        "alpha": 13.04,
+        "beta": 1.522,
+        "gamma": 12.28,
+    }
     assert body["ink"] == {"particles": 2000, "sticking": 1.0, "seed": 1981, "gap_mm": 0.508, "speed_mm_s": 2.5}
     assert body["terrella"] == {"field_t": 0.034, "energy_ev": 1000.0, "tilt_deg": 0.0}
     assert body["superconductor"] == {"cooling_gap_m": 0.01, "mass_kg": 0.02, "side": "above", "temperature_k": 77.0}
@@ -503,7 +635,7 @@ async def test_the_chair_answers_three_boxes_with_one_picture(client: AsyncClien
     assert all(line["a"] == [0.0, 0.0, 0.0] for b in body["boxes"] for line in b["sight_lines"])
 
 
-async def test_the_ball_cannon_answers_how_high_one_two_and_three_balls_send_the_top_one(client: AsyncClient):
+async def test_the_ball_cannon_answers_how_high_one_to_five_balls_send_the_top_one(client: AsyncClient):
     response = await client.post(f"{API}/cannon", json={})
     assert response.status_code == 200, response.text
     body = response.json()
@@ -514,6 +646,11 @@ async def test_the_ball_cannon_answers_how_high_one_two_and_three_balls_send_the
     assert len(body["impact"]["force_n"]) == 3
     two = await client.post(f"{API}/cannon", json={"balls": [{"diameter_m": 0.10}, {"diameter_m": 0.05}]})
     assert [launch["balls"] for launch in two.json()["launches"]] == [1, 2]
+    # Up to five since 2026-12-17: the exhibit's three and 3.5 and 2.5 cm on top.
+    sizes = (0.10, 0.07, 0.05, 0.035, 0.025)
+    five = await client.post(f"{API}/cannon", json={"balls": [{"diameter_m": d} for d in sizes]})
+    assert [launch["balls"] for launch in five.json()["launches"]] == [1, 2, 3, 4, 5]
+    assert five.json()["launches"][4]["apex_m"] == pytest.approx(9.49, abs=0.01)
 
 
 async def test_what_the_engine_refuses_is_a_400(client: AsyncClient):
@@ -543,7 +680,7 @@ async def test_what_the_engine_refuses_is_a_400(client: AsyncClient):
         ("/smoke", {"room": {"draught_m_s": -1}}),
         ("/smoke", {"drum": {"diameter_m": 10}}),
         ("/cannon", {"balls": []}),
-        ("/cannon", {"balls": [{"diameter_m": 0.1}] * 4}),
+        ("/cannon", {"balls": [{"diameter_m": 0.1}] * 6}),
         ("/cannon", {"ball_restitution": 1.5}),
         ("/cannon", {"youngs_mpa": 0}),
         ("/cannon", {"drop_m": 10}),

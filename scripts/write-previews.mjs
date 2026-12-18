@@ -225,6 +225,74 @@ const SETTLE = {
   // The tea leaves 4 s after the preview's stir: the flakes on their way from
   // the floor's edge spiralling in, most within a few centimetres of the middle.
   teacup: 4000,
+  // The rattleback 3 s after the preview's spin the wrong way, anticlockwise:
+  // the stone pitching end over end, its spin nearly gone before it turns back.
+  rattleback: 3000,
+  // The birthday paradox 5 s in, six people a second: the first room's 25
+  // people on the calendar, its first match held, person 25 on 23 October
+  // beside person 3, the day red with its 2.
+  birthday: 5000,
+  // Muons in the mist 4 s in: the first run's muons crossing the black plate,
+  // a dozen fading thin lines, an alpha's thick one among them now and then.
+  cloud: 4000,
+  // Vortices in the gap 2 s in: the cylinders from the front, the inner one at
+  // 3 turns a minute, above the onset at 2.27, the 30 rings standing across the
+  // water and the inner cylinder's marks turning.
+  couette: 2000,
+  // The talking tubes 3 s in, a tube every 1.2 s: Arai's third, the i, cut
+  // along its axis, wide behind and narrow towards the open end.
+  vowels: 3000,
+  // Kites and darts 6.2 s in, a cut every 1.2 s: the sun cut five times, 445
+  // kites and 275 darts round a star in the middle.
+  penrose: 6200,
+  // Floating over graphite 3.5 s into the ring's sweep from 127.5 mm down to
+  // 108.5 and back in 10 s: the ring at 112.4 mm, the cube floating 0.86 mm
+  // over the graphite, its image under the floor, the three forces beside it.
+  graphite: 3500,
+  // The tuning fork 0.3 s after the preview's hard blow at the tip: the
+  // fundamental's bend at full strength, the clang's S fading, the third's
+  // ripple nearly gone.
+  tuningfork: 300,
+  // The sounding bars 1.2 s after the preview lets the ball go: the ball on
+  // the run's fifth bar, the bars struck before it still lit.
+  xylophone: 1200,
+  // Caesar's shift 2 s in, a place a second from Caesar's 3: the cipher ring
+  // turned to 5, the e over its J, both in colour.
+  caesar: 2000,
+  // The pupil and the light 2.5 s into the light's sweep from night to noon and
+  // back in 10 s: the start's 1 cd/m², both pupils 5.12 mm, the lamp's light
+  // half way up its decades on both eyes.
+  pupil: 2500,
+  // The mirror's hot spot 1.5 s into the hand's sweep from 0.55 to 2.35 m and
+  // back in 6 s: the hand at 1.45 m, inside the stretch where the whole mirror
+  // glows with the lamp, the beam meeting in the lamp's image.
+  hotspot: 1500,
+  // Solar cells in a row 2.6 s into the third cell's card sliding over it and
+  // back in 8 s: the card over 64 % of it, the cell red and driven backwards,
+  // the motor down to some 300 rpm from the uncovered row's 1301.
+  solar: 2600,
+  // The Magdeburg hemispheres 4 s into the preview's pumping, 25 strokes a
+  // second to the 79th: a tenth of the air left as dots, the push all outside.
+  magdeburg: 4000,
+  // The tablecloth trick 2.6 s into the preview, the start's 1.5 m/s pull ten
+  // times slower after 0.6 s of waiting: 0.2 s into the pull, the cloth 30 cm
+  // gone, the plate 3 cm along on it, the cloth's end run down out of the picture.
+  tablecloth: 2600,
+  // Power from the legs 12 s into the fit adult's cup, a minute a second: 12
+  // minutes on, the water at 64 °C and redder, the coil glowing, the rider
+  // mid-stroke with the force's arrow on the front pedal.
+  pedal: 12000,
+  // Conic sections of light 4.5 s into the preview's swing of the screen from
+  // straight across to 20° and back in 12 s: the screen at 30.25°, a hair
+  // steeper than the beam, an ellipse so long it runs off the screen's edge.
+  conics: 4500,
+  // One shadow for every triangle 4 s into the preview's 8 s swing: the thin
+  // triangle tilted fully into its first pose, 70.9°, its shadow covering the
+  // wall's equilateral triangle.
+  triangles: 4000,
+  // Floating on air 1.5 s into the preview: the puck pushed at 1 m/s nearly
+  // 1.5 m along the air lane, the bare table's puck stopped at 17 cm behind it.
+  hover: 1500,
   // The terrella 3 s in: electrons flying in from the left, most of them
   // turned away by the field, the first strikes glowing round both poles.
   terrella: 3000,

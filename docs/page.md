@@ -253,3 +253,48 @@ means in words, and a legend of every symbol in it with its meaning and unit.
   that (`app.css`).
 - **The covers beside the view reach up to the header** as the one above it does: beside
   a shrunk view the text scrolling past showed between it and the header.
+
+## The stage on a phone, 2026-12-17
+
+- **Sizes do not follow the browser's bar.** Chrome on a phone hides its bottom bar as one
+  scrolls down and shows it on the way up; the drawings' caps were shares of `dvh`, which
+  follows the bar, so every stuck picture grew and shrank with each scroll (Marcel: "Mein
+  Browser blendet die untere Zeile immer ein und aus, je nach scroll Richtung. Das führt zu
+  unschönem resizing"). The caps are shares of `svh`, the height with the bar shown, which
+  stays put (`stage.ts`, `app.css`, the course's charts); where a script needs the height
+  (the docked picture's room, the overview's stage), `smallViewportHeight()`
+  (`shared/lib/viewport.ts`) measures the same. `stage.test.ts` holds that nothing is sized
+  by `dvh`.
+- **Nothing between the part and its cards.** On a phone "Try it" lays its cards' pieces out
+  as one column with a 16 px gap; the floating top wrapped its two cards in a spacing `div`,
+  so its hint touched the stuck view, whose cover (12 px of the page's colour above it) hid
+  the hint's last line (Marcel: "Text verdeckt"). A page returns its cards in a fragment.
+  Measured on the 135 live pages at 390 px: the floating top's gap was 0, every other
+  page's 16.
+- **One line of buttons on a phone** (Marcel, on /stirling's three lines: "Das ist zu viel",
+  then "Bei allen"): Run and Pause, Restart, and an action whose icon speaks for itself
+  show their icon alone in the phone layout (the kit's `usePhoneLayout`, below `md`), in the
+  kit's square, their words staying their name and their tooltip; from `md` up the words
+  stand beside the icon. Every page takes Run/Pause and Restart from `play-controls.tsx`,
+  never from the kit (`play-controls.test.tsx` holds them to it), and an action whose icon
+  speaks is an `IconAction` there. An icon speaks when it is the convention for the press
+  on any page, not a picture of this exhibit's act: a shuffle for a new random draw, ↻ and ↺
+  for a turn this way or that, ↺ for back to the start, a die for a throw, an eraser for
+  wiping, a download for saving, ⏻ for on and off, ▶ and ⏸ for a page's own run, a scale
+  for even chances, people for a crowd. A hand (push, hold or let go?) and ⏭ (to the end, or
+  all at once?) do not: those keep their words. Where a row still wrapped, the words got
+  shorter: /decay's "Werfen" (was "Einmal werfen"), /hotspot's "Hand zum heissesten Punkt"
+  and "Hand zum Brennpunkt" (were "Hand in den …"), /magdeburg's "Auf ein Zehntel" (was
+  "Bis auf ein Zehntel") and its strokes as "+1" and "+10", their words their name, as the
+  counting pages write them; /rattleback's two taps lost the hand they both carried; once
+  lit or begun, /forest's and /ink's first button is Restart's ↺. Measured in German on
+  every page at 390 and 360 px, the "Try it" card's row as it loads and after each of its
+  buttons is pressed in turn (a restart comes after a throw, Pause once it walks): before,
+  11 pages took two lines at 390 px and 17 at 360 px, /stirling three; with the glyphs
+  alone, 6 and 9 (/birthday, /cartpole, /decay, /forest, /hotspot, /ink, /magdeburg,
+  /rattleback, /wander); after, every page one line at both widths. The other six languages,
+  measured at 360 px on the 103 pages with two buttons or more, then wrapped on five pages
+  (/birthday, /decay, /magdeburg, /rattleback, /wander; Hungarian on /rattleback only):
+  their words got shorter too (`docs/translations.md`), and all seven are one line at both
+  widths. A hint that names an action whose glyph stands alone on a phone ("«Neue Würfel»
+  …") still names it by its words, which are its name.

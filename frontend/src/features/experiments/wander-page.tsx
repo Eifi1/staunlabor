@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Footprints, Shuffle, SkipForward, Users } from "lucide-react";
-import { Button, RunPauseButton, StaticLegend, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, StaticLegend, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
 import { logX } from "@eifi1/ui-kit/chart";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
@@ -31,6 +31,7 @@ import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { WanderComputed, WanderModel, WanderTrick } from "./wander-sections";
 import { CubeView, DIMENSION_HUES, GridView, LineView } from "./wander-views";
+import { IconAction, RunPauseButton } from "./play-controls";
 
 /** The walk the page shows: its steps and its seed. */
 type Setting = { steps: number; seed: number };
@@ -202,14 +203,18 @@ function WalkersPlay({
               {t("experiments.wander.play.end")}
             </Button>
           )}
-          <Button variant="secondary" size="sm" onClick={() => onChange({ steps, seed: (seed + 1) >>> 0 })}>
-            <Shuffle className="size-4" aria-hidden />
-            {t("experiments.wander.play.new")}
-          </Button>
-          <Button variant="secondary" size="sm" onClick={onSend}>
-            <Users className="size-4" aria-hidden />
-            {t("experiments.wander.play.crowd", { walkers })}
-          </Button>
+          <IconAction
+            icon={Shuffle}
+            label={t("experiments.wander.play.new")}
+            variant="secondary"
+            onClick={() => onChange({ steps, seed: (seed + 1) >>> 0 })}
+          />
+          <IconAction
+            icon={Users}
+            label={t("experiments.wander.play.crowd", { walkers })}
+            variant="secondary"
+            onClick={onSend}
+          />
         </>
       }
     >

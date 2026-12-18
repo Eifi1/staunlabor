@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Droplet, RotateCcw, RotateCw } from "lucide-react";
-import { AlertBanner, Button, holdTouch, svgPoint, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { AlertBanner, Button, holdTouch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -34,6 +34,7 @@ import {
 } from "./simulate/unstir";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 import { Equation } from "@eifi1/ui-kit/math";
 
 /** The drawing: the outer glass's radius in the view box's units, its middle. */

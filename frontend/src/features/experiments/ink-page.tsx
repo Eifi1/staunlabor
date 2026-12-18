@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Shuffle, SkipForward, Sprout } from "lucide-react";
-import { Button, RunPauseButton, StaticLegend, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
+import { RotateCcw, Shuffle, SkipForward, Sprout } from "lucide-react";
+import { Button, StaticLegend, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
 import { log10Value, logAxis, logX } from "@eifi1/ui-kit/chart";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
@@ -30,6 +30,7 @@ import {
 } from "./simulate/ink";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { IconAction, RunPauseButton } from "./play-controls";
 
 /** The run the page grows: its particles, sticking probability and seed; and
  *  whether it stands grown at once (a check case's "Set it up"). */
@@ -227,10 +228,15 @@ function InkPlay({ run, held, onChange }: { run: Run; held: Held; onChange: (nex
         hint={t("experiments.ink.play.hint")}
         actions={
           <>
-            <Button size="sm" onClick={start}>
-              <Sprout className="size-4" aria-hidden />
-              {t(play.phase === "waiting" ? "experiments.ink.play.grow" : "experiments.ink.play.again")}
-            </Button>
+            {/* Once begun, the press grows the cluster again from the seed: Restart's ↺. */}
+            {play.phase === "waiting" ? (
+              <Button size="sm" onClick={start}>
+                <Sprout className="size-4" aria-hidden />
+                {t("experiments.ink.play.grow")}
+              </Button>
+            ) : (
+              <IconAction icon={RotateCcw} label={t("experiments.ink.play.again")} onClick={start} />
+            )}
             {growing && <RunPauseButton running={running} onRunningChange={setRunning} />}
             {growing && (
               <Button variant="secondary" size="sm" onClick={() => advance(run.particles)}>
@@ -238,14 +244,12 @@ function InkPlay({ run, held, onChange }: { run: Run; held: Held; onChange: (nex
                 {t("experiments.ink.play.finish")}
               </Button>
             )}
-            <Button
+            <IconAction
+              icon={Shuffle}
+              label={t("experiments.ink.play.new")}
               variant="secondary"
-              size="sm"
               onClick={() => onChange({ ...run, seed: (run.seed + 1) >>> 0, grown: false })}
-            >
-              <Shuffle className="size-4" aria-hidden />
-              {t("experiments.ink.play.new")}
-            </Button>
+            />
           </>
         }
       >

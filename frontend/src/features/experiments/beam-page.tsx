@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshCw } from "lucide-react";
-import { Button, LoadingState, RunPauseButton, Switch, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, LoadingState, Switch, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BeamRequest } from "@/shared/types/experiments";
@@ -28,6 +28,7 @@ import {
 } from "./simulate/beam";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 
 /** The two views: straight along the coils' axis, and from the right at this angle. */
 const VIEWS = { front: 0, side: 35 } as const;

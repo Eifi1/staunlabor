@@ -1,7 +1,7 @@
 import { type Dispatch, type SetStateAction, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Shuffle, SkipForward } from "lucide-react";
-import { Button, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -15,7 +15,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { IconAction, RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   COLDEST_C,
@@ -171,10 +171,12 @@ function BrownianActions({
           {t("experiments.brownian.play.end")}
         </Button>
       )}
-      <Button variant="secondary" size="sm" onClick={onNewDroplets}>
-        <Shuffle className="size-4" aria-hidden />
-        {t("experiments.brownian.play.new")}
-      </Button>
+      <IconAction
+        icon={Shuffle}
+        label={t("experiments.brownian.play.new")}
+        variant="secondary"
+        onClick={onNewDroplets}
+      />
     </>
   );
 }

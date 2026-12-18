@@ -187,8 +187,12 @@ function LevitationPlay({ base, top, preview = false }: { base: Base; top: Top }
     slides: t("experiments.levitation.play.slides"),
   }[state.state];
   const hovering = state.state === "hovers";
+  // A fragment, not a spacing <div>: on a phone the "Try it" part lays its
+  // cards' pieces out as one column with a gap (app.css), which a wrapper
+  // between them undid; the hint then touched the stuck view, whose cover
+  // hid its last line (Marcel, 2026-12-17: "Text verdeckt").
   return (
-    <div className="space-y-6">
+    <>
       <WidgetCard title={t("experiments.levitation.play.title")} hint={t("experiments.levitation.play.hint")}>
         <div className={`${SIDE.grid} ${SIDE.cap.xl}`}>
           <div className={`${SIDE.views} mx-auto w-full max-w-xl space-y-2`}>
@@ -288,7 +292,7 @@ function LevitationPlay({ base, top, preview = false }: { base: Base; top: Top }
           markers={hovering && state.height_m !== null ? [{ key: "balance", x: state.height_m * 100, y: massG }] : []}
         />
       </WidgetCard>
-    </div>
+    </>
   );
 }
 

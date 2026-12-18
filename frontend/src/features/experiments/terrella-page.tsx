@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { RestartButton, RunPauseButton, useFrameLoop } from "@eifi1/ui-kit";
+import { useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -30,6 +30,7 @@ import { SIDE } from "./stage";
 import { TerrellaComputed, TerrellaModel, TerrellaTrick } from "./terrella-sections";
 import { LatitudeView, PoleView, SideView, type Strike, type Trail } from "./terrella-views";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RestartButton, RunPauseButton } from "./play-controls";
 
 /** Electrons sent a second, and at most this many in one frame (a tab in the background). */
 const RATE = 1000;

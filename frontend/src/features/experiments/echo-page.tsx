@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, RunPauseButton, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -36,6 +36,7 @@ import {
 } from "./simulate/echo";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 
 /** Everything the reader sets: the tube and the air, the frequency the figures are for, the call and where it is made. */
 interface Setup {

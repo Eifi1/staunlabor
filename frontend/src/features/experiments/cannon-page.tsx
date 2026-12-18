@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowDown } from "lucide-react";
-import { Button, SectionLabel, Switch, svgPoint, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, SectionLabel, Switch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BallStackRequest } from "@/shared/types";
@@ -20,24 +20,13 @@ import { CannonView } from "./cannon-view";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
-import {
-  CONTACT_STEP_S,
-  IMPACT_EVERY,
-  IMPACT_WINDOW_S,
-  MAX_S,
-  SAMPLES_PER_S,
-  drop,
-  launch,
-  start,
-  type BallStack,
-  type Drop,
-  type Launch,
-} from "./simulate/cannon";
+import { start, type BallStack, type Drop, type Launch } from "./simulate/cannon";
+import { begin, compute, heightsAt, inImpact, over, reached, struck, tick, type Playing } from "./cannon-playing";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
 import { STAGE } from "./stage";
 import { useCannonFigures, useExperimentsDefaults } from "./use-experiments";
-import { G } from "./simulate/constants";
+import { RestartButton, RunPauseButton } from "./play-controls";
 
 /** Between the auto mode's drops, seconds. */
 const AUTO_GAP_S = 1.2;
@@ -48,13 +37,14 @@ const SLOW_LEAD_S = 0.01;
 
 /**
  * The ball cannon (`experiments.cannon`): three
- * elastomer balls threaded on a wire, dropped stacked, and the small one on
- * top shot up far higher than it fell. The drop is the engine's, run in the
- * browser when the reader lets go (`simulate/cannon.ts`, held by
- * `simulate.test.ts`): every ball by Newton's second law, every contact a
+ * elastomer balls threaded on a wire (the reader stacks one to five),
+ * dropped stacked, and the small one on top shot up far higher than it fell.
+ * The drop is the engine's, run in the browser a slice a frame from the
+ * moment the reader lets go (`cannon-playing.ts`, `simulate/cannon.ts`, held
+ * by `simulate.test.ts`): every ball by Newton's second law, every contact a
  * Hertz spring with damping, so the page can show the forces the balls press
- * on each other with. How high one, two and three balls send the top one, and
- * what the textbook would say, is the server's.
+ * on each other with. How high the stack cut to one ball, two and on sends
+ * the top one, and what the textbook would say, is the server's.
  */
 export function CannonPage() {
   const { t } = useTranslation();
@@ -111,43 +101,18 @@ export function CannonPage() {
 /** The stack cut to its bottom `k` balls. */
 const cut = (stack: BallStackRequest, k: number): BallStack => ({ ...stack, balls: stack.balls.slice(0, k) });
 
-/** When the stack first touches the floor, if it has. */
-const impactAt = (d: Drop) => d.contacts.find((c) => c.contact === 0)?.start_s ?? null;
-
-/** Each ball's height `age` seconds into a drop: from the impact's fine record
- *  while it lasts, so the squash shows, and between two samples otherwise. */
-function heightsAt(d: Drop, age: number): number[] {
-  const first = impactAt(d);
-  const fine = CONTACT_STEP_S * IMPACT_EVERY;
-  if (first !== null && age >= first && age <= first + IMPACT_WINDOW_S && d.impact.t_ms.length > 1) {
-    const at = Math.min((age - first) / fine, d.impact.t_ms.length - 1);
-    const i = Math.floor(at);
-    const f = at - i;
-    return d.impact.y_m.map((column) => (i + 1 < column.length ? column[i] * (1 - f) + column[i + 1] * f : column[i]));
-  }
-  const at = Math.min(age * SAMPLES_PER_S, d.t.length - 1);
-  const i = Math.floor(at);
-  const f = at - i;
-  return d.y_m.map((column) => (i + 1 < column.length ? column[i] * (1 - f) + column[i + 1] * f : column[i]));
-}
-
-interface Playing {
-  stack: BallStack;
-  drop: Drop;
-  age: number;
-  until: number;
-  impact: number | null;
-  /** When the top ball is highest: what the drop did is told from then on,
-   *  not before the ball has done it. */
-  apexAt: number;
-}
-
 /** The exhibit's auto mode alone, for the overview's previews
  *  (`preview-mode.tsx`): one ball, two, three, dropped over and over. */
 export function CannonPreview({ paused }: PreviewProps) {
   const defaults = useExperimentsDefaults();
   const stack = defaults.data?.cannon;
   return stack ? <CannonPlay stack={stack} preview paused={paused} /> : <PreviewPending />;
+}
+
+/** What the latest drop has told the reader so far: told once each, as the drop gets there. */
+interface Told {
+  launch: boolean;
+  struck: boolean;
 }
 
 function CannonPlay({
@@ -163,16 +128,20 @@ function CannonPlay({
   const { running, setRunning } = useRunning({ preview, paused });
   const [slow, setSlow] = useState(false);
   const [auto, setAuto] = useState(preview);
-  const [last, setLast] = useState<{ stack: BallStack; drop: Drop; launch: Launch } | null>(null);
-  const [reached, setReached] = useState(false);
-  const [struck, setStruck] = useState(false);
+  /** The latest drop's stack, its launch's apex once known (the column's
+   *  scale), its launch once the top ball is there, its forces once struck. */
+  const [last, setLast] = useState<BallStack | null>(null);
+  const [scaleApex, setScaleApex] = useState<number | null>(null);
+  const [up, setUp] = useState<Launch | null>(null);
+  const [impact, setImpact] = useState<{ stack: BallStack; drop: Drop } | null>(null);
   /** In slow motion, the close-up comes down to the stack while it squashes:
    *  ten millimetres are a few pixels at the height the drop starts from. */
   const [zoomed, setZoomed] = useState(false);
   const playing = useRef<Playing | null>(null);
+  const told = useRef<Told>({ launch: false, struck: false });
   const autoState = useRef({ next: 0, at: 0 });
   /** What the drawing shows: the balls of the drop being played (the auto mode
-   *  drops one, two and three of them), and where each is. */
+   *  drops one, two, three of them and on), and where each is. */
   const [frame, setFrame] = useState<{ balls: BallStack["balls"]; y: number[] }>(() => ({
     balls: stack.balls,
     y: start(stack),
@@ -188,27 +157,28 @@ function CannonPlay({
   }, [stack, shownHeight]);
 
   const letGo = (what: BallStack) => {
-    // The launch first, which is cheap: it says how long the drop is worth
-    // watching — the fall, the top ball's climb and its fall back, and a
-    // second more; the small bounces after that go on for seconds.
-    const up = launch(what);
-    const climb = Math.max(up.apex_m - up.launch_height_m, 0);
-    const watch = Math.sqrt((2 * what.drop_m) / G) + 2 * Math.sqrt((2 * climb) / G) + 1;
-    const d = drop(what, Math.min(watch, MAX_S));
-    const ys = d.y_m[what.balls.length - 1];
-    playing.current = {
-      stack: what,
-      drop: d,
-      age: 0,
-      until: d.t[d.t.length - 1],
-      impact: impactAt(d),
-      apexAt: d.t[ys.indexOf(Math.max(...ys))],
-    };
-    setLast({ stack: what, drop: d, launch: up });
-    setReached(false);
-    setStruck(false);
+    // Nothing is computed here: the frames compute the drop ahead of their clock.
+    playing.current = begin(what);
+    told.current = { launch: false, struck: false };
+    setLast(what);
+    setUp(null);
+    setImpact(null);
     // A drop is the reader asking to see it: paused (reduced motion), it starts the clock.
     setRunning(true);
+  };
+
+  /** What the drop has reached by now, told once: the launch's apex for the
+   *  column, the forces once struck, the launch once the top ball is there. */
+  const tell = (p: Playing) => {
+    if (p.up && !told.current.launch) {
+      told.current.launch = true;
+      setScaleApex(p.up.apex_m);
+    }
+    if (struck(p) && !told.current.struck) {
+      told.current.struck = true;
+      setImpact({ stack: p.stack, drop: p.dropping.result() });
+    }
+    if (reached(p)) setUp(p.up);
   };
 
   useFrameLoop(running, (dt, ms) => {
@@ -216,22 +186,23 @@ function CannonPlay({
     const now = ms / 1000;
     const p = playing.current;
     if (p) {
-      const inImpact = p.impact !== null && p.age >= p.impact - SLOW_LEAD_S && p.age <= p.impact + IMPACT_WINDOW_S;
-      p.age += dt * (slow && inImpact ? SLOW : 1);
-      setZoomed(slow && inImpact);
-      setFrame({ balls: p.stack.balls, y: heightsAt(p.drop, p.age) });
-      if (p.impact !== null && p.age > p.impact + IMPACT_WINDOW_S) setStruck(true);
-      if (p.age >= p.apexAt) setReached(true);
-      if (p.age >= p.until) {
+      compute(p);
+      const slowed = slow && inImpact(p, SLOW_LEAD_S);
+      tick(p, dt * (slowed ? SLOW : 1));
+      setZoomed(slowed);
+      setFrame({ balls: p.stack.balls, y: heightsAt(p) });
+      tell(p);
+      if (over(p)) {
         playing.current = null;
         setZoomed(false);
-        setStruck(true);
-        setReached(true);
+        // The forces of the whole drop: a contact still closed at the impact's end has closed since.
+        setImpact({ stack: p.stack, drop: p.dropping.result() });
+        setUp(p.up);
         autoState.current.at = now + AUTO_GAP_S;
         if (!auto) setFrame({ balls: stack.balls, y: start(stack) });
       }
     } else if (auto && now >= autoState.current.at) {
-      // One ball, two, three — the same height, so the climb is what changes.
+      // One ball, two, three and on — the same height, so the climb is what changes.
       const k = (autoState.current.next % stack.balls.length) + 1;
       autoState.current.next += 1;
       letGo(cut(stack, k));
@@ -268,9 +239,7 @@ function CannonPlay({
   };
 
   const stackTop = shownHeight + stack.balls.reduce((sum, b) => sum + b.diameter_m + stack.gap_m, 0);
-  const up = last && reached ? last.launch : null;
-  const impact = last && struck ? last : null;
-  const climbTop = Math.max(stackTop, last?.launch.apex_m ?? 2) * 1.15;
+  const climbTop = Math.max(stackTop, scaleApex ?? 2) * 1.15;
   const apex = up?.apex_m ?? null;
   if (preview) {
     return (
@@ -295,8 +264,9 @@ function CannonPlay({
             onClick={() => {
               playing.current = null;
               setLast(null);
-              setReached(false);
-              setStruck(false);
+              setScaleApex(null);
+              setUp(null);
+              setImpact(null);
               setFrame({ balls: stack.balls, y: start(stack) });
             }}
           />
@@ -366,7 +336,7 @@ function CannonPlay({
 
 /** The latest drop's launch beside the drawing, once the top ball is at its
  *  apex: speed, height, times the drop; and which drop it was. */
-function LaunchFigures({ up, last }: { up: Launch | null; last: { stack: BallStack } | null }) {
+function LaunchFigures({ up, last }: { up: Launch | null; last: BallStack | null }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const n = (value: number, digits: number) => formatNumber(value, digits, locale);
@@ -399,7 +369,7 @@ function LaunchFigures({ up, last }: { up: Launch | null; last: { stack: BallSta
       />
       {last && (
         <p className="text-caption text-muted">
-          {t("experiments.cannon.play.of", { count: last.stack.balls.length, height: n(last.stack.drop_m, 2) })}
+          {t("experiments.cannon.play.of", { count: last.balls.length, height: n(last.drop_m, 2) })}
         </p>
       )}
     </>

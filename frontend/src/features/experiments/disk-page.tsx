@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState, RestartButton, RunPauseButton, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { FastForward } from "lucide-react";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
@@ -14,7 +14,7 @@ import { CONTACT_HUE, type Pose, Views } from "./disk-views";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { endS, figures, scaled, state, tiltRad, whirrRadS, type Disc } from "./simulate/disk";
 import { SIDE, STAGE } from "./stage";

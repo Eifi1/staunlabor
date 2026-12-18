@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Shuffle } from "lucide-react";
-import { Button, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useTones } from "@/shared/lib/use-tones";
@@ -12,7 +12,7 @@ import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SoundSwitch } from "./play-controls";
+import { IconAction, RunPauseButton, SoundSwitch } from "./play-controls";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { frequencyHz, modeGrids, response, responseFrom, type Mode, type Plate } from "./simulate/chladni";
 import { SIDE } from "./stage";
@@ -220,10 +220,12 @@ function ChladniPlay({
       actions={
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <Button variant="secondary" size="sm" onClick={restrew}>
-            <Shuffle className="size-4" aria-hidden />
-            {t("experiments.chladni.play.restrew")}
-          </Button>
+          <IconAction
+            icon={Shuffle}
+            label={t("experiments.chladni.play.restrew")}
+            variant="secondary"
+            onClick={restrew}
+          />
         </>
       }
     >

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { DrainingVesselRequest } from "@/shared/types";
@@ -9,7 +9,7 @@ import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { advance, filled, jetRange, outflow, type Draining, type DrainingVessel } from "./simulate/vessel";
 import { SIDE } from "./stage";

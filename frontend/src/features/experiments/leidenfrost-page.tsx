@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, RestartButton, RunPauseButton, useFrameLoop } from "@eifi1/ui-kit";
+import { LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { log10Value, logAxis } from "@eifi1/ui-kit/chart";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
@@ -22,7 +22,7 @@ import {
 } from "./leidenfrost-sections";
 import { DropView, mm, um } from "./leidenfrost-views";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { advance, dropped, filmM, floats, lifetimeS, type Falling, type Hotplate } from "./simulate/leidenfrost";
 import { SIDE } from "./stage";

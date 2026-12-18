@@ -76,7 +76,7 @@ beforeEach(() => {
 });
 
 // Each of these may be a run's first list, which loads all 120 page modules.
-describe("the overview", { timeout: 180_000 }, () => {
+describe("the overview", { timeout: 300_000 }, () => {
   // A Wednesday long after the epoch, in Zurich; only the clock is faked, so
   // the previews' frames and the queries run as ever.
   const DAY = "2027-04-07";
@@ -101,8 +101,10 @@ describe("the overview", { timeout: 180_000 }, () => {
     // Every card's preview loads its page's module: with 65, the first list
     // of a run outlasts waitFor's one second while the modules are fetched;
     // with 120, CI's runner took 21 s for the first (2026-12-14), past 20;
-    // with 135 under coverage on a shared machine, more than 60 (2026-12-15).
-    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 150_000 });
+    // with 135 under coverage on a shared machine, more than 60 (2026-12-15);
+    // with 155 under coverage while the machine's database was upgraded, more
+    // than 150 (2026-12-18).
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 240_000 });
     return view;
   };
 
@@ -133,7 +135,7 @@ describe("the overview", { timeout: 180_000 }, () => {
     }
     // Every card loads its page's module: 65 of them took 34 s when other apps'
     // checks shared the machine (2026-12-02), past vitest's 30 s.
-  }, 180_000);
+  }, 300_000);
 
   it("gives every exhibit in the list its own icon", async () => {
     await renderList();
@@ -846,7 +848,7 @@ describe("setting a check case up", () => {
     expect(sliderText(E.cannon.change.floor_e)).toMatch(/^1\.00\b/);
     await setUp(0);
     await waitFor(() => expect(screen.getByRole("radio", { name: "3 balls" })).toBeChecked());
-    expect(sliderText(E.cannon.change.ball_2)).toMatch(/^5\b/);
+    expect(sliderText(E.cannon.change.ball_top)).toMatch(/^5\b/);
   });
 
   it("tunes the harmonograph to exactly 2 : 3 at 12° each without friction, for the closed figure", async () => {

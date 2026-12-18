@@ -188,7 +188,7 @@ function TankWidget() {
               ]}
               x={{ key: "x", title: `${t("course.axis.time")} (s)`, format: (v) => formatNumber(v, 0, locale) }}
               references={[{ axis: "x", value: data.time_constant_s, label: "τ", tone: "muted" }]}
-              height="min(18rem, 50dvh)"
+              height="min(18rem, 50svh)"
               valueFormat={(v) => formatNumber(v, 3, locale)}
               maxRows={PLOT_ROWS}
             />

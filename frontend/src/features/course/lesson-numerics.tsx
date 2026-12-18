@@ -163,7 +163,7 @@ function SensorWidget() {
               ]}
               x={{ key: "x", title: `${t("course.axis.time")} (s)`, format: (v) => formatNumber(v, 1, locale) }}
               connectNulls
-              height="min(20rem, 55dvh)"
+              height="min(20rem, 55svh)"
               valueFormat={(v) => `${formatNumber(v, 3, locale)} °C`}
               maxRows={PLOT_ROWS}
             />
@@ -324,7 +324,7 @@ function OscillatorWidget() {
               series={series}
               axes={[logAxis({ id: "y", title: `${t("course.numerics.oscillator.amplitude")} (°)`, locale: locale })]}
               x={{ key: "x", title: `${t("course.axis.time")} (s)`, format: (v) => formatNumber(v, 1, locale) }}
-              height="min(16rem, 45dvh)"
+              height="min(16rem, 45svh)"
               valueFormat={(v) => `${formatNumber(10 ** v, 4, locale)}°`}
               maxRows={PLOT_ROWS}
             />
@@ -340,7 +340,7 @@ function OscillatorWidget() {
                 },
               ]}
               x={{ key: "x", title: `${t("course.axis.time")} (s)`, format: (v) => formatNumber(v, 1, locale) }}
-              height="min(14rem, 40dvh)"
+              height="min(14rem, 40svh)"
               valueFormat={(v) => `${formatNumber(v, 4, locale)}°`}
               maxRows={PLOT_ROWS}
             />
@@ -455,7 +455,7 @@ function StiffWidget() {
               },
             ]}
             x={{ key: "x", title: `${t("course.axis.time")} (s)`, format: (v) => formatNumber(v, 0, locale) }}
-            height="min(18rem, 50dvh)"
+            height="min(18rem, 50svh)"
             valueFormat={(v) => formatNumber(v, 4, locale)}
             maxRows={PLOT_ROWS}
           />

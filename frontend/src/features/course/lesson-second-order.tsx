@@ -328,7 +328,7 @@ function StepCard({
                   ? [{ axis: "x", value: fig.peak_time_s * 1000, label: "π/ω_d", tone: "info" as const }]
                   : []),
               ]}
-              height="min(18rem, 50dvh)"
+              height="min(18rem, 50svh)"
               valueFormat={(v) => formatNumber(v, 3, locale)}
               maxRows={PLOT_ROWS}
             />
@@ -419,7 +419,7 @@ function MagnificationCard({
               axes={[logAxis({ id: "y", title: `${t("course.second_order.magnification.v")} (–)`, locale: locale })]}
               x={logX({ key: "x", title: `${t("course.second_order.magnification.eta")} (–)`, locale: locale })}
               references={[{ axis: "x", value: Math.log10(mag.excitation_ratio), label: "η", tone: "info" }]}
-              height="min(18rem, 50dvh)"
+              height="min(18rem, 50svh)"
               valueFormat={(v) => formatNumber(10 ** v, 3, locale)}
               maxRows={PLOT_ROWS}
             />
@@ -523,7 +523,7 @@ function DecayWidget() {
               label: picked.includes(i) ? `x${picked.indexOf(i) === 0 ? "ₙ" : "ₙ₊₁"}` : undefined,
             }))}
             onPointClick={(hit) => pick(typeof hit.x === "number" ? hit.x : Number(hit.x))}
-            height="min(18rem, 50dvh)"
+            height="min(18rem, 50svh)"
             valueFormat={(v) => formatNumber(v, 2, locale)}
             maxRows={PLOT_ROWS}
           />

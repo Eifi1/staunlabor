@@ -145,7 +145,27 @@ export type Exhibit =
   | "bird"
   | "echo"
   | "drum"
-  | "teacup";
+  | "teacup"
+  | "rattleback"
+  | "birthday"
+  | "cloud"
+  | "couette"
+  | "vowels"
+  | "penrose"
+  | "tuningfork"
+  | "xylophone"
+  | "graphite"
+  | "caesar"
+  | "vortex"
+  | "magdeburg"
+  | "hover"
+  | "pedal"
+  | "tablecloth"
+  | "pupil"
+  | "hotspot"
+  | "solar"
+  | "conics"
+  | "triangles";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -273,6 +293,15 @@ export const SEVENTH_SERIES = "2026-12-15";
  * pick's next round, so no week already drawn moves.
  */
 export const EIGHTH_SERIES = "2026-12-16";
+
+/**
+ * The day the ninth series ships (`docs/plan.md`, "The ninth series"):
+ * twenty exhibits that bring every topic but oscillation to sixteen to
+ * nineteen, and the ball cannon to five balls, one release, deployed on
+ * Friday 2026-12-18 (no round's Monday). A new exhibit joins the weekly
+ * pick's next round, so no week already drawn moves.
+ */
+export const NINTH_SERIES = "2026-12-18";
 
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
@@ -735,6 +764,69 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["first_order"],
     since: EIGHTH_SERIES,
   },
+  // The ninth series: from NINTH_SERIES on.
+  { exhibit: "vortex", path: "/vortex", topics: ["flow"], lessons: [], since: NINTH_SERIES },
+  {
+    exhibit: "couette",
+    path: "/couette",
+    topics: ["flow", "angular_momentum"],
+    lessons: ["eigenvalues", "numerics"],
+    since: NINTH_SERIES,
+  },
+  {
+    exhibit: "rattleback",
+    path: "/rattleback",
+    topics: ["angular_momentum", "equilibrium"],
+    lessons: ["eigenvalues", "numerics"],
+    since: NINTH_SERIES,
+  },
+  {
+    exhibit: "graphite",
+    path: "/graphite",
+    topics: ["electricity", "equilibrium"],
+    lessons: ["second_order"],
+    since: NINTH_SERIES,
+  },
+  {
+    exhibit: "pedal",
+    path: "/pedal",
+    topics: ["energy", "electricity"],
+    lessons: ["first_order"],
+    since: NINTH_SERIES,
+  },
+  { exhibit: "solar", path: "/solar", topics: ["energy", "light"], lessons: ["numerics"], since: NINTH_SERIES },
+  { exhibit: "hover", path: "/hover", topics: ["momentum", "flow"], lessons: ["first_order"], since: NINTH_SERIES },
+  { exhibit: "tablecloth", path: "/tablecloth", topics: ["momentum"], lessons: [], since: NINTH_SERIES },
+  { exhibit: "cloud", path: "/cloud", topics: ["chance", "heat"], lessons: ["first_order"], since: NINTH_SERIES },
+  { exhibit: "caesar", path: "/caesar", topics: ["chance"], lessons: [], since: NINTH_SERIES },
+  { exhibit: "birthday", path: "/birthday", topics: ["chance"], lessons: [], since: NINTH_SERIES },
+  {
+    exhibit: "tuningfork",
+    path: "/tuningfork",
+    topics: ["sound"],
+    lessons: ["eigenvalues", "second_order"],
+    since: NINTH_SERIES,
+  },
+  { exhibit: "xylophone", path: "/xylophone", topics: ["sound"], lessons: ["eigenvalues"], since: NINTH_SERIES },
+  {
+    exhibit: "vowels",
+    path: "/vowels",
+    topics: ["sound", "perception"],
+    lessons: ["eigenvalues"],
+    since: NINTH_SERIES,
+  },
+  { exhibit: "pupil", path: "/pupil", topics: ["perception", "light"], lessons: [], since: NINTH_SERIES },
+  {
+    exhibit: "magdeburg",
+    path: "/magdeburg",
+    topics: ["heat", "equilibrium"],
+    lessons: ["first_order"],
+    since: NINTH_SERIES,
+  },
+  { exhibit: "hotspot", path: "/hotspot", topics: ["heat", "light"], lessons: [], since: NINTH_SERIES },
+  { exhibit: "conics", path: "/conics", topics: ["geometry", "light"], lessons: ["eigenvalues"], since: NINTH_SERIES },
+  { exhibit: "penrose", path: "/penrose", topics: ["geometry"], lessons: ["eigenvalues"], since: NINTH_SERIES },
+  { exhibit: "triangles", path: "/triangles", topics: ["geometry"], lessons: [], since: NINTH_SERIES },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

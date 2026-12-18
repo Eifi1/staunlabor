@@ -1,7 +1,7 @@
 import { type Dispatch, type SetStateAction, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, Shuffle, SkipForward } from "lucide-react";
-import { Button, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
@@ -12,7 +12,7 @@ import { type Build, GaltonBuild, GaltonComputed, GaltonModel, GaltonTrick } fro
 import { BoardView, RATE_PER_S, flightOf, landedBy } from "./galton-views";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { IconAction, RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { type Drop, drop, figures } from "./simulate/galton";
 import { SIDE } from "./stage";
@@ -294,10 +294,7 @@ function GaltonActions({
           {t("experiments.galton.play.all")}
         </Button>
       )}
-      <Button variant="secondary" size="sm" onClick={onNewBalls}>
-        <Shuffle className="size-4" aria-hidden />
-        {t("experiments.galton.play.new")}
-      </Button>
+      <IconAction icon={Shuffle} label={t("experiments.galton.play.new")} variant="secondary" onClick={onNewBalls} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, Switch, ToggleGroup, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { LoadingState, Switch, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
@@ -9,7 +9,7 @@ import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type Ch
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { bumpM, cutM, figures, pose, type Road, type Wheel } from "./simulate/wheels";
 import { SIDE } from "./stage";

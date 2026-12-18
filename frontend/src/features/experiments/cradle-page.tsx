@@ -9,7 +9,6 @@ import {
   holdTouch,
   svgPoint,
   useFrameLoop,
-  RunPauseButton,
 } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
@@ -25,7 +24,7 @@ import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RunPauseButton, SpeedToggle } from "./play-controls";
 import { Equation } from "@eifi1/ui-kit/math";
 
 const SPEEDS = [1, 0.25, 0.1] as const;

@@ -1,7 +1,8 @@
 /**
- * The controls every twin's play card shares beside the kit's Run/Pause and
- * Restart (`RunPauseButton`, `RestartButton`, 0.68, which began here): the
- * sound switch and the speed choice, on the shared `experiments.play.*` keys.
+ * The controls every twin's play card shares: the kit's Run/Pause and Restart
+ * (`RunPauseButton`, `RestartButton`, 0.68, which began here) as every page
+ * takes them, an action whose icon speaks, the sound switch and the speed
+ * choice, on the shared `experiments.play.*` keys.
  *
  * Each exhibit used to write these out with keys of its own, and the copies
  * drifted: the same Pause was "Anhalten" on most pages and "Pause" on two, a
@@ -9,10 +10,88 @@
  * turned a factor into a catalogue key. One control per job, one wording per
  * control. What stays per exhibit is what is said only there: a sound's hint,
  * a restart that redraws, Foucault's time-lapse.
+ *
+ * On a phone a card's row of buttons is one line (Marcel, 2026-12-17, on
+ * /stirling's three: "Das ist zu viel", then "Bei allen"; `docs/page.md`):
+ * Run/Pause, Restart and an `IconAction` show their glyph alone there, their
+ * words staying their name. This does not shorten an action's words; a row
+ * that still wraps gets a shorter word in the catalogue.
  */
 
 import { useTranslation } from "react-i18next";
-import { Switch, ToggleGroup } from "@eifi1/ui-kit";
+import type { LucideIcon } from "lucide-react";
+import {
+  Button,
+  IconButton,
+  RestartButton as KitRestartButton,
+  RunPauseButton as KitRunPauseButton,
+  Switch,
+  ToggleGroup,
+  usePhoneLayout,
+  type ButtonVariant,
+  type RestartButtonProps,
+  type RunPauseButtonProps,
+} from "@eifi1/ui-kit";
+
+/**
+ * The kit's Run/Pause, its glyph alone in the phone layout (the kit's
+ * `usePhoneLayout`, below `md`, the one phone answer the kit gives), the kit's
+ * words its name and its tooltip; the words on the button from `md` up. Every
+ * page takes it from here, never from the kit (`play-controls.test.tsx`), or
+ * its row would wrap again on a phone.
+ */
+export function RunPauseButton(props: Omit<RunPauseButtonProps, "iconOnly">) {
+  const phone = usePhoneLayout();
+  return <KitRunPauseButton {...props} iconOnly={phone} />;
+}
+
+/** The kit's Restart, as {@link RunPauseButton}: ↺ alone in the phone layout,
+ *  a page's own words for it (`labels`) its name there. */
+export function RestartButton(props: Omit<RestartButtonProps, "iconOnly">) {
+  const phone = usePhoneLayout();
+  return <KitRestartButton {...props} iconOnly={phone} />;
+}
+
+/**
+ * An action in a card's row whose icon speaks for itself: a shuffle for a new
+ * random draw, ↻ and ↺ for a turn this way or that, ↺ for back to the start, a
+ * die for a throw, an eraser for wiping, a download for saving. In the phone
+ * layout the icon alone, in the kit's square, its words its name and its
+ * tooltip; icon and words from `md` up. An action whose icon does not say what
+ * it does (a hand: push, hold or let go? ⏭: to the end, or all at once?) stays a
+ * kit `Button` with its words.
+ */
+export function IconAction({
+  icon: Icon,
+  label,
+  onClick,
+  variant = "default",
+  disabled,
+}: {
+  icon: LucideIcon;
+  label: string;
+  /** As the kit `Button`'s, which may be left out. */
+  onClick?: () => void;
+  /** The kit `Button`'s, which the icon-only square takes too (the kit's
+   *  `IconButton` would be a bare glyph by default). */
+  variant?: ButtonVariant;
+  disabled?: boolean;
+}) {
+  const phone = usePhoneLayout();
+  if (phone) {
+    return (
+      <IconButton size="sm" variant={variant} label={label} disabled={disabled} onClick={onClick}>
+        <Icon aria-hidden />
+      </IconButton>
+    );
+  }
+  return (
+    <Button size="sm" variant={variant} disabled={disabled} onClick={onClick}>
+      <Icon className="size-4" aria-hidden />
+      {label}
+    </Button>
+  );
+}
 
 /** The sound switch: off until the reader turns it on, and greyed out, with
  *  the reason in place of the hint, where the browser cannot make a sound. */

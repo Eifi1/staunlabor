@@ -32,6 +32,7 @@ import {
 } from "./simulate/needle";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { IconAction } from "./play-controls";
 import { Equation } from "@eifi1/ui-kit/math";
 
 /** What a press drops: one needle, ten, a hundred, a thousand. */
@@ -342,10 +343,13 @@ function NeedlePlay({
               +{formatNumber(batch, 0, locale)}
             </Button>
           ))}
-          <Button variant="secondary" size="sm" disabled={count === 0} onClick={onPickUp}>
-            <RotateCcw className="size-4" aria-hidden />
-            {t("experiments.needle.play.pick_up")}
-          </Button>
+          <IconAction
+            icon={RotateCcw}
+            label={t("experiments.needle.play.pick_up")}
+            variant="secondary"
+            disabled={count === 0}
+            onClick={onPickUp}
+          />
         </>
       }
     >

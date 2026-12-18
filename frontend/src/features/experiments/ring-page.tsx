@@ -20,7 +20,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, useTakeCheckRequest } from "./check-setting";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { IconAction, SpeedToggle } from "./play-controls";
 import { RingBuild, RingComputed, RingModel, RingTrick } from "./ring-sections";
 import { FlightView, HUE, KINDS, type Kind, ringFill } from "./ring-views";
 import {
@@ -568,10 +568,7 @@ function RingPlay({
             <Zap className="size-4" aria-hidden />
             {t("experiments.ring.play.press")}
           </Button>
-          <Button variant="secondary" size="sm" onClick={reset}>
-            <RotateCcw className="size-4" aria-hidden />
-            {t("experiments.ring.play.reset")}
-          </Button>
+          <IconAction icon={RotateCcw} label={t("experiments.ring.play.reset")} variant="secondary" onClick={reset} />
         </>
       }
     >

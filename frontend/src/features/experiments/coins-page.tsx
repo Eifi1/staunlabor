@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { RestartButton, RunPauseButton, useFrameLoop } from "@eifi1/ui-kit";
+import { useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -11,7 +11,7 @@ import { CoinCard, CoinsComputed, CoinsModel, CoinsTrick, PerDensityChart } from
 import { TrackView, type CoinState } from "./coins-views";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   METALS,

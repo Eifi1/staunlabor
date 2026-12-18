@@ -1,7 +1,7 @@
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Rocket as RocketIcon, RotateCcw } from "lucide-react";
-import { Button, LoadingState, RunPauseButton, StaticLegend, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, LoadingState, StaticLegend, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -13,7 +13,7 @@ import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type Ch
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { IconAction, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { CHART_FILLS, RocketBuild, RocketComputed, RocketModel, RocketTrick } from "./rocket-sections";
 import { HUE, RocketView, bar } from "./rocket-views";
@@ -263,10 +263,7 @@ function RocketPlay({
             <RocketIcon className="size-4" aria-hidden />
             {t("experiments.rocket.play.launch")}
           </Button>
-          <Button size="sm" variant="secondary" onClick={reset}>
-            <RotateCcw className="size-4" aria-hidden />
-            {t("experiments.rocket.play.again")}
-          </Button>
+          <IconAction icon={RotateCcw} label={t("experiments.rocket.play.again")} variant="secondary" onClick={reset} />
         </>
       }
     >

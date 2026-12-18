@@ -20,6 +20,7 @@ import { PreviewPending, type PreviewProps } from "./preview-mode";
 import { FEWEST_DOORS, MOST_DOORS, MOST_GAMES, chances, game, play, standardError, type Host } from "./simulate/doors";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { IconAction } from "./play-controls";
 
 /** What a press plays, each game scored for staying and for switching. */
 const BATCHES = [100, 1000] as const;
@@ -396,10 +397,7 @@ function ManyCard({
               +{formatNumber(batch, 0, locale)}
             </Button>
           ))}
-          <Button variant="secondary" size="sm" onClick={onNew}>
-            <Shuffle className="size-4" aria-hidden />
-            {m("new")}
-          </Button>
+          <IconAction icon={Shuffle} label={m("new")} variant="secondary" onClick={onNew} />
         </>
       }
     >

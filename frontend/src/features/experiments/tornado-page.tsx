@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, RunPauseButton, useFrameLoop } from "@eifi1/ui-kit";
+import { LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -25,6 +25,7 @@ import { SIDE } from "./stage";
 import { TornadoComputed, TornadoModel, TornadoTrick } from "./tornado-sections";
 import { SideView, TopView, cmText } from "./tornado-views";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 
 /** The preview's slats, from radial to 65° and back in this long, s. */
 const PREVIEW = { most_deg: 65, period_s: 8 } as const;

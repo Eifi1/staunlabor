@@ -254,7 +254,7 @@ function StepWidget() {
                 { axis: "x", value: body.at_s, label: "t", tone: "info" as const },
               ]}
               connectNulls
-              height="min(20rem, 55dvh)"
+              height="min(20rem, 55svh)"
               valueFormat={(v) => formatNumber(log ? 10 ** v : v, 2, locale)}
               maxRows={PLOT_ROWS}
             />
@@ -353,7 +353,7 @@ function MeasurementWidget() {
               ...(revealed ? [{ axis: "x", value: data.time_constant_s, label: "τ", tone: "success" as const }] : []),
             ]}
             onPointClick={(hit) => setMarker(typeof hit.x === "number" ? hit.x : Number(hit.x))}
-            height="min(18rem, 50dvh)"
+            height="min(18rem, 50svh)"
             valueFormat={(v) => formatNumber(v, 1, locale)}
             maxRows={PLOT_ROWS}
           />

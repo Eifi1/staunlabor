@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, RestartButton, RunPauseButton, Switch, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { LoadingState, Switch, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
@@ -11,7 +11,7 @@ import { HeldAnswer, useHeld, type Held } from "./held";
 import { OloidBuildCard, OloidComputed, OloidModel, OloidTrick, rolledOf } from "./oloid-sections";
 import { OloidView, type Outline, RULINGS } from "./oloid-views";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { ROUND, SHAPES, edges, pose, segment, type Body, type Shape } from "./simulate/oloid";
 import { SIDE } from "./stage";

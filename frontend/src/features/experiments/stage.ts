@@ -12,8 +12,13 @@
  * height, and a group of views side by side is capped as a group and centred,
  * so the views keep their gaps instead of drifting apart.
  *
- * `dvh` rather than `vh`: on a phone `vh` is the height with the browser's bar
- * hidden, and a drawing sized by it is cut off whenever the bar shows. The
+ * `svh` rather than `vh` or `dvh`: on a phone `vh` is the height with the
+ * browser's bar hidden, and a drawing sized by it is cut off whenever the bar
+ * shows; `dvh` follows the bar as Chrome shows and hides it while one scrolls,
+ * so every drawing sized by it grew and shrank with each scroll (Marcel,
+ * 2026-12-17: "Mein Browser blendet die untere Zeile immer ein und aus, je
+ * nach scroll Richtung. Das führt zu unschönem resizing"). `svh` is the height
+ * with the bar shown, and stays put. The
  * classes are written out whole, one per layout, because Tailwind finds a class
  * only as a literal string; the share they all use is 60 % of the height, and
  * changing it means changing every one of them. No drawing writes the share
@@ -29,20 +34,20 @@
 export const STAGE = {
   /** One square drawing with a column of controls beside it from `md` up:
    *  the square's cap plus the 18rem column and its 1rem gap. */
-  withSide: "mx-auto w-full max-w-[calc(60dvh_+_19rem)]",
+  withSide: "mx-auto w-full max-w-[calc(60svh_+_19rem)]",
   /** Two square drawings side by side, 1rem apart. */
-  two: "mx-auto w-full max-w-[calc(120dvh_+_1rem)]",
+  two: "mx-auto w-full max-w-[calc(120svh_+_1rem)]",
   /** Three square drawings side by side, 1rem apart. */
-  three: "mx-auto w-full max-w-[calc(180dvh_+_2rem)]",
+  three: "mx-auto w-full max-w-[calc(180svh_+_2rem)]",
   /** Views and a column of controls beside them from `2xl` up, capped as one
    *  group, so the column stands next to the views rather than across a gap
    *  at the far edge: the views' own cap, the 18rem column and its 1rem gap. */
-  twoWithSide: "mx-auto w-full max-w-[calc(120dvh_+_20rem)]",
-  threeWithSide: "mx-auto w-full max-w-[calc(180dvh_+_21rem)]",
+  twoWithSide: "mx-auto w-full max-w-[calc(120svh_+_20rem)]",
+  threeWithSide: "mx-auto w-full max-w-[calc(180svh_+_21rem)]",
   /** A drawing wider than tall: it keeps the column's width and its height
    *  stops at the cap, the picture centred in it (`xMidYMid meet`, the SVG
    *  default), so a framed one keeps its frame across the column. */
-  wide: "max-h-[60dvh]",
+  wide: "max-h-[60svh]",
 } as const;
 
 /**

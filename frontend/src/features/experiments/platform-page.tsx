@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { Button, LoadingState, Switch, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, LoadingState, Switch, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -18,6 +18,7 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { useRunning } from "./play";
 import { STAGE } from "./stage";
 import { useExperimentsDefaults, usePlatformFigures } from "./use-experiments";
+import { RestartButton, RunPauseButton } from "./play-controls";
 import { Equation } from "@eifi1/ui-kit/math";
 
 /** A helper's push: the angular momentum one shove gives, kg·m²/s — about

@@ -7,8 +7,8 @@ the one above it squashes into it while still coming down, and so on up the
 stack; the small ball on top leaves far faster than the stack arrived and
 climbs far higher than it fell. The textbook calls it the "Galilean cannon":
 the small ball is shot straight up, as if out of a barrel. The page lets the
-reader stack one, two or three balls, change their sizes, the height, the gaps,
-how springy they are and how stiff.
+reader stack one to five balls (three until 2026-12-17), change their sizes,
+the height, the gaps, how springy they are and how stiff.
 
 **The model is one line of balls** (the wire's job, so the wire itself is left
 out), each a solid elastomer sphere of the stated diameter
@@ -37,17 +37,33 @@ what makes the real cannon weaker than its formula.
 is struck or about to be — fifty small steps for one large one, so the time
 grid stays the same. A large step that would close a contact it did not see
 coming is taken again in small ones. A contact that rests (a heavy ball
-settled onto a light one in the fall, a ball lying on the floor) barely moves
-and swings slowly, and is stepped as free flight is: in small steps, a heavy
-ball on top made a fall from 3 m cost the server 11 s.
+settled onto a light one in the fall, a ball lying on the floor) barely moves,
+and is stepped as free flight is, the large step cut into as many as its swing
+and its damping ask — two or three for a stiff one, not fifty: in small steps,
+a heavy ball on top made a fall from 3 m cost the server 11 s. A contact
+settles too when a large step changes its overlap by less than a hundredth,
+however fast it moves (a soft ball ringing down on the floor).
+
+**The server's bound**, five balls being five launches for the figures (the
+stack cut to one ball, two and on): a launch is read anyway half a second
+after the floor, or once the stepping after the floor has done the work of
+:data:`LAUNCH_WORK` small steps, whichever comes first. Where the top ball
+never leaves — a 2 cm ball pinched between two of 20 cm, soft and dull, whose
+damping only small steps can follow — the half second was stepped small five
+times over, eleven seconds. Swept over the inputs' extremes (40 cm balls,
+20 000 kg/m³, 0.5 and 200 MPa, e 0.3 and 1, the heaviest on top, 5 cm and
+3 m, gaps of 10 cm), five balls' figures cost the server at most about two
+seconds (2026-12-17); the bound moves launches that take longer, all of them
+corners of big or heavy balls, never the exhibit's.
 
 **What it shows besides the climb:** each contact's force over time, its peak,
 how far the balls squash and the impulse it passes on.
 
 **What the textbook says**, for comparison: with each ball much lighter than
 the one below and no losses, the bottom ball comes back up at the speed ``v`` it
-arrived with, the second leaves at ``3v``, the third at ``7v`` — ``(2ⁿ − 1)·v`` —
-and a ball leaving at ``7v`` climbs 49 times the height it fell.
+arrived with, the second leaves at ``3v``, the third at ``7v`` — ``(2ⁿ − 1)·v``,
+``31v`` for five — and a ball leaving at ``7v`` climbs 49 times the height it
+fell, at ``31v`` 961 times. The exhibit's five climb to 9.5 m from a metre.
 
 What it leaves out: the wire's friction, the balls' spin, and an elastomer's
 real, speed-dependent damping.
@@ -57,6 +73,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from functools import cached_property
 
 from staunlabor.domain.experiments.constants import G
 from staunlabor.domain.experiments.numerics import rk4_second_order
@@ -78,14 +95,26 @@ MIN_CLOSING_M_S = 0.01
 #: struck: a settled one in the fall moves at some 0.02 mm/s, a struck one at
 #: metres a second.
 RESTING_M_S = 1e-3
+#: A closed contact whose overlap a large step changes by less than this share
+#: of itself settles as a resting one does, however fast it moves: a soft ball
+#: ringing down on the floor at millimetres a second, its overlap centimetres.
+SETTLING_SHARE = 0.01
 #: The most of a resting contact's swing (``ω·h``, and its damping rate times
-#: ``h``) a large step may take: a dozen steps a swing, well inside RK4's bound.
+#: ``h``) one step may take: a dozen steps a swing, well inside RK4's bound. A
+#: large step is cut into as many equal ones as that asks.
 RESTING_SWING = 0.5
 #: The forces over the stack's impact: every this many small steps, for this long after it begins.
 IMPACT_EVERY = 10
 IMPACT_WINDOW_S = 0.03
 #: How long the stack's impact may last before the top ball's launch is read anyway.
 LAUNCH_WINDOW_S = 0.5
+#: How much stepping after the floor a launch may take before it is read
+#: anyway, in small steps' worth (a large step cut in two counts two): a
+#: quarter of the window's, so that five balls cost the server about two
+#: seconds at worst rather than eleven.
+LAUNCH_WORK = 12_500
+#: The most balls a stack takes (Marcel, 2026-12-17: three before).
+MAX_BALLS = 5
 
 
 @dataclass(frozen=True)
@@ -100,11 +129,13 @@ class Ball:
         if not 50.0 <= self.density_kg_m3 <= 20000.0:
             raise ValueError("a ball's density is between 50 and 20 000 kg/m³")
 
-    @property
+    # Worked out once a ball: the steps ask for them four times a ball and a
+    # small step, a quarter of five balls' cost as properties (2026-12-17).
+    @cached_property
     def mass_kg(self) -> float:
         return self.density_kg_m3 * math.pi / 6 * self.diameter_m**3
 
-    @property
+    @cached_property
     def drag_per_m(self) -> float:
         """``k`` in the drag's deceleration ``k·v·|v|``: ``ρ·C_d·A / (2m)``."""
         return RHO * CD * math.pi * self.diameter_m**2 / 4 / (2 * self.mass_kg)
@@ -124,8 +155,8 @@ class BallStack:
     youngs_mpa: float = 3.0
 
     def __post_init__(self) -> None:
-        if not 1 <= len(self.balls) <= 3:
-            raise ValueError("a stack is one, two or three balls")
+        if not 1 <= len(self.balls) <= MAX_BALLS:
+            raise ValueError("a stack is one to five balls")
         if not 0.05 <= self.drop_m <= 3.0:
             raise ValueError("the stack is dropped from between 5 cm and 3 m")
         if not 0.0 <= self.gap_m <= 0.10:
@@ -166,15 +197,20 @@ def _closing(v: list[float], c: int) -> float:
 
 def _forces(stack: BallStack, ks: list[float], y: list[float], v: list[float], closed: list[float]) -> list[float]:
     """The force in every contact: Hertz's, damped as Flores gives it, never
-    pulling. ``closed[c]`` is the speed contact ``c`` closed at, 0 while it is open."""
+    pulling. ``closed[c]`` is the speed contact ``c`` closed at, 0 while it is open.
+    The overlap and its rate written out, as :func:`_gap` and :func:`_closing`
+    give them: the steps ask for them five times a small step."""
+    balls = stack.balls
     out = []
     for c, k in enumerate(ks):
-        overlap = -_gap(stack.balls, y, c)
+        if c == 0:
+            overlap, rate, e = -y[0], -v[0], stack.floor_restitution
+        else:
+            overlap = -(y[c] - (y[c - 1] + balls[c - 1].diameter_m))
+            rate, e = v[c - 1] - v[c], stack.ball_restitution
         if overlap <= 0:
             out.append(0.0)
             continue
-        rate = _closing(v, c)
-        e = stack.floor_restitution if c == 0 else stack.ball_restitution
         # Flores's δ̇₀ is the speed the contact was struck at. A contact that
         # closed gently and is then struck hard (a heavy ball settling onto a
         # small one in the fall, then the stack meeting the floor) is struck
@@ -187,16 +223,25 @@ def _forces(stack: BallStack, ks: list[float], y: list[float], v: list[float], c
     return out
 
 
-def _resting(stack: BallStack, ks: list[float], y: list[float], v: list[float], closed: list[float], c: int) -> bool:
-    """Whether closed contact ``c`` rests, so that a large step may take it:
-    barely opening or closing, and its swing and its damping slow for the step.
-    Its swing is Hertz's stiffness at this overlap, ``dF/dδ = 1.5·K·√δ``, on the
-    pair's reduced mass (the floor's ball's own): a lighter mass than the stack
-    it may carry, so the swing it gives is never too slow."""
+def _cut(stack: BallStack, ks: list[float], y: list[float], v: list[float], closed: list[float], c: int) -> int:
+    """Into how many equal steps a large step must be cut for closed contact
+    ``c``: :data:`SUBSTEPS` while it is struck, else as many as its swing and
+    its damping ask, one where they are slow. Struck is opening or closing
+    faster than :data:`RESTING_M_S` and by more than :data:`SETTLING_SHARE` of
+    the overlap a large step. Its swing is Hertz's stiffness at this overlap,
+    ``dF/dδ = 1.5·K·√δ``, on the pair's reduced mass (the floor's ball's own): a
+    lighter mass than the stack it may carry, so the swing it gives is never
+    too slow.
+
+    A stiff contact resting in the fall (200 MPa, the heavy ball on top) swings
+    0.5 to 0.8 of a radian a large step: in fifty small steps, five balls from
+    3 m cost the server 8 s; in two, 0.6 s, the figures to 10⁻⁹. A soft ball
+    ringing down on the floor moves at millimetres a second, which was struck,
+    and was stepped small for the whole half second the launch is watched."""
     rate = _closing(v, c)
-    if abs(rate) > RESTING_M_S:
-        return False
     overlap = -_gap(stack.balls, y, c)
+    if abs(rate) > RESTING_M_S and abs(rate) * STEP_S > SETTLING_SHARE * overlap:
+        return SUBSTEPS
     if c == 0:
         mass = stack.balls[0].mass_kg
     else:
@@ -206,19 +251,19 @@ def _resting(stack: BallStack, ks: list[float], y: list[float], v: list[float], 
     at = max(closed[c], rate, MIN_CLOSING_M_S)
     swing = math.sqrt(1.5 * ks[c] * math.sqrt(overlap) / mass)
     damping = ks[c] * overlap**1.5 * 8 * (1 - e) / (5 * e) / at / mass
-    return max(swing, damping) * STEP_S <= RESTING_SWING
+    return min(SUBSTEPS, max(1, math.ceil(max(swing, damping) * STEP_S / RESTING_SWING)))
 
 
 def _accelerations(
     stack: BallStack, ks: list[float], y: list[float], v: list[float], closed: list[float]
 ) -> list[float]:
     forces = _forces(stack, ks, y, v, closed)
-    n = len(stack.balls)
-    out = []
-    for i, ball in enumerate(stack.balls):
-        above = forces[i + 1] if i + 1 < n else 0.0
-        out.append(-G - ball.drag_per_m * v[i] * abs(v[i]) + (forces[i] - above) / ball.mass_kg)
-    return out
+    # Nothing presses on the top ball from above.
+    forces.append(0.0)
+    return [
+        -G - ball.drag_per_m * v[i] * abs(v[i]) + (forces[i] - forces[i + 1]) / ball.mass_kg
+        for i, ball in enumerate(stack.balls)
+    ]
 
 
 def _rk4(
@@ -302,28 +347,31 @@ class _Run:
         self.impact_d: list[list[float]] = [[] for _ in range(n)]
         self.impact_y: list[list[float]] = [[] for _ in range(n)]
         self.small = 0
+        #: The steps taken since the floor, in small steps' worth.
+        self.work = 0
 
-    def _imminent(self) -> bool:
-        """A contact closed and not resting, or open and closing so that a
-        large step would close it."""
+    def _cut_of(self) -> int:
+        """Into how many equal steps the next large one is cut: :data:`SUBSTEPS`
+        where a contact is struck, or open and closing so that a large step
+        would close it; else as many as the stiffest closed one asks."""
         balls = self.stack.balls
+        cut = 1
         for c in range(len(balls)):
             gap, rate = _gap(balls, self.y, c), _closing(self.v, c)
             if gap < 0:
-                if not _resting(self.stack, self.ks, self.y, self.v, self.closed, c):
-                    return True
+                cut = max(cut, _cut(self.stack, self.ks, self.y, self.v, self.closed, c))
             elif rate > 0 and gap < 2 * rate * STEP_S + 1e-6:
-                return True
-        return False
+                return SUBSTEPS
+        return cut
 
-    def _stands(self, ny: list[float], nv: list[float]) -> bool:
-        """Whether a large step to ``ny, nv`` may stand: it closed no contact,
-        and every contact still closed rests."""
+    def _stands(self, ny: list[float], nv: list[float], cut: int) -> bool:
+        """Whether a large step to ``ny, nv``, cut into ``cut``, may stand: it
+        closed no contact, and none still closed asks for finer steps."""
         balls = self.stack.balls
         for c in range(len(balls)):
             if _gap(balls, ny, c) >= 0:
                 continue
-            if _gap(balls, self.y, c) >= 0 or not _resting(self.stack, self.ks, ny, nv, self.closed, c):
+            if _gap(balls, self.y, c) >= 0 or _cut(self.stack, self.ks, ny, nv, self.closed, c) > cut:
                 return False
         return True
 
@@ -390,17 +438,23 @@ class _Run:
     def step(self) -> None:
         """One step of :data:`STEP_S`: whole, or in small ones where a contact is."""
         recording = self.first is not None and self.t - self.first <= IMPACT_WINDOW_S
-        if not recording and not self._imminent():
-            ny, nv = _rk4(self.stack, self.ks, self.y, self.v, self.closed, STEP_S)
-            if self._stands(ny, nv):
+        cut = SUBSTEPS if recording else self._cut_of()
+        if cut < SUBSTEPS:
+            ny, nv = self.y, self.v
+            for _ in range(cut):
+                ny, nv = _rk4(self.stack, self.ks, ny, nv, self.closed, STEP_S / cut)
+            if self._stands(ny, nv, cut):
                 self.y, self.v = ny, nv
                 self.t += STEP_S
-                # A resting contact is booked as a struck one is; a large step
-                # closes none, so one that is closed has its episode open.
+                self.work += cut if self.first is not None else 0
+                # A resting contact is booked as a struck one is, once a large
+                # step; the step closes none, so one that is closed has its
+                # episode open.
                 if any(episode is not None for episode in self.open_since):
                     self._book(STEP_S)
                 return
         start_t = self.t
+        self.work += SUBSTEPS if self.first is not None else 0
         for k in range(1, SUBSTEPS + 1):
             self.y, self.v = _rk4(self.stack, self.ks, self.y, self.v, self.closed, CONTACT_STEP_S)
             self.t = start_t + k * CONTACT_STEP_S
@@ -534,8 +588,8 @@ class Launch:
 
 def _launched(stack: BallStack) -> tuple[_Run, float, float]:
     """The drop until the top ball has left the stack for good: its contact
-    open after closing, and going up faster than the ball under it. Its speed
-    and height then."""
+    open after closing, and going up faster than the ball under it — or until
+    the window or the work after the floor is spent. Its speed and height then."""
     run = _Run(stack)
     top = len(stack.balls) - 1
     while True:
@@ -544,7 +598,7 @@ def _launched(stack: BallStack) -> tuple[_Run, float, float]:
             continue
         left = run.open_since[top] is None and any(c.contact == top for c in run.contacts)
         faster = top == 0 or run.v[top] > run.v[top - 1]
-        if (left and faster and run.v[top] > 0) or run.t - run.first > LAUNCH_WINDOW_S:
+        if (left and faster and run.v[top] > 0) or run.t - run.first > LAUNCH_WINDOW_S or run.work > LAUNCH_WORK:
             return run, run.v[top], run.y[top]
 
 

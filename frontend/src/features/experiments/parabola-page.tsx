@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RotateCcw } from "lucide-react";
-import { AlertBanner, Button, LoadingState, ToggleGroup, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { AlertBanner, Button, LoadingState, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -14,7 +14,7 @@ import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type Ch
 import { ParabolaSideView, ParabolaTopView } from "./parabola-views";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RunPauseButton, SpeedToggle } from "./play-controls";
 import {
   SPIN_STEP_S,
   dryRate,

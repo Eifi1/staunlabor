@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowUp } from "lucide-react";
-import { Button, LoadingState, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -16,6 +16,7 @@ import { useRunning } from "./play";
 import { STEP_S, bubbleM3, figures, hoverDepthM, liftN, step, type Bottle, type Diver } from "./simulate/diver";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 import { Equation } from "@eifi1/ui-kit/math";
 
 /** The hand's squeeze the slider spans, kPa. */

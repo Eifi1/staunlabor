@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -13,7 +13,7 @@ import { PitchView, RoadView, lines } from "./doppler-views";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { useRunning } from "./play";
-import { SoundSwitch, SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SoundSwitch, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { KMH_PER_M_S, SOUND_M_S, figures, heard, positionM, windowS, type Pass } from "./simulate/doppler";
 import { SIDE } from "./stage";

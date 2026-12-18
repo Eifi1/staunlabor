@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Guitar } from "lucide-react";
-import { Button, RunPauseButton, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -12,7 +12,7 @@ import { useGlidingTones, type Voice } from "./doppler-sound";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { useRunning } from "./play";
-import { SoundSwitch } from "./play-controls";
+import { RunPauseButton, SoundSwitch } from "./play-controls";
 import { PluckBuild, PluckComputed, PluckModel, PluckTrick } from "./pluck-sections";
 import { HarmonicsView, StringView, TALLER } from "./pluck-views";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";

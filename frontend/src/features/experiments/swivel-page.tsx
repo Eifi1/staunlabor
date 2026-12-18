@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FlipVertical2 } from "lucide-react";
-import { Button, LoadingState, RestartButton, RunPauseButton, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -32,6 +32,7 @@ import { SIDE, STAGE } from "./stage";
 import { SwivelBuildCard, SwivelComputed, SwivelModel, SwivelTrick, built } from "./swivel-sections";
 import { type Build, type Pose, TURN_HUE, Views, deg, rad } from "./swivel-views";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RestartButton, RunPauseButton } from "./play-controls";
 
 /** The spin slider, turns a second, and the arms', cm. */
 const SPIN = { min: 1, max: 5 } as const;

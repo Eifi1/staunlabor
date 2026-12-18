@@ -1,15 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Button,
-  LoadingState,
-  StaticLegend,
-  seriesLegendEntries,
-  holdTouch,
-  useFrameLoop,
-  RestartButton,
-  RunPauseButton,
-} from "@eifi1/ui-kit";
+import { LoadingState, StaticLegend, seriesLegendEntries, holdTouch, useFrameLoop } from "@eifi1/ui-kit";
 import { Eraser } from "lucide-react";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { logAxis, log10Value } from "@eifi1/ui-kit/chart";
@@ -23,7 +14,7 @@ import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { IconAction, RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import {
   LAYER,
   Q,
@@ -450,10 +441,7 @@ function LayerPlay() {
       actions={
         <>
           <RunPauseButton running={running} onRunningChange={setRunning} />
-          <Button variant="secondary" size="sm" onClick={fresh}>
-            <Eraser className="size-4" aria-hidden />
-            {t("experiments.reaction.layer.fresh")}
-          </Button>
+          <IconAction icon={Eraser} label={t("experiments.reaction.layer.fresh")} variant="secondary" onClick={fresh} />
         </>
       }
     >

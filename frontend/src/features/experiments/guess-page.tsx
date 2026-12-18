@@ -20,6 +20,7 @@ import { PreviewPending, type PreviewProps } from "./preview-mode";
 import { JARS, MOST_GUESSES, band, beaten, crowd, error, guesses, middles } from "./simulate/guess";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { IconAction } from "./play-controls";
 
 /** What a press asks: one person more, ten, a hundred, a thousand. */
 const ASKS = [1, 10, 100, 1000] as const;
@@ -320,10 +321,7 @@ function CrowdCard({
               {i === 0 && <UserPlus className="size-4" aria-hidden />}+{formatNumber(more, 0, locale)}
             </Button>
           ))}
-          <Button variant="secondary" size="sm" onClick={onNew}>
-            <Shuffle className="size-4" aria-hidden />
-            {c("new")}
-          </Button>
+          <IconAction icon={Shuffle} label={c("new")} variant="secondary" onClick={onNew} />
         </>
       }
     >

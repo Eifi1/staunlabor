@@ -1356,7 +1356,9 @@ def test_a_ball_resting_on_another_in_the_fall_costs_the_server_what_a_fall_does
     upside_down = x.BallStack(balls=(x.Ball(0.05), x.Ball(0.07), x.Ball(0.10)), drop_m=3.0)
     rested = x.cannon_figures(upside_down)
     assert steps < 1.5 * exhibit
-    monkeypatch.setattr(CANNON, "RESTING_M_S", -1.0)  # every closed contact in small steps
+    # Every closed contact in small steps: struck however slow, at any overlap.
+    monkeypatch.setattr(CANNON, "RESTING_M_S", -1.0)
+    monkeypatch.setattr(CANNON, "SETTLING_SHARE", -1.0)
     small = x.cannon_figures(upside_down)
     for a, b in zip(rested.launches, small.launches, strict=True):
         assert a.launch_m_s == pytest.approx(b.launch_m_s, rel=1e-6)
@@ -1384,7 +1386,9 @@ def test_the_sequential_model_without_losses_is_the_closed_form():
     second = (2 * 64 + 63) / 65
     third = (2 * 64 * second + 63) / 65
     assert CANNON.sequential_launch(stack, 1.0, lossless=True) == pytest.approx(third, rel=1e-12)
-    assert [CANNON.textbook_factor(n) for n in (1, 2, 3)] == [1, 3, 7]
+    # 2ⁿ − 1, and its square the height: 49 times for three, 961 for five.
+    assert [CANNON.textbook_factor(n) for n in (1, 2, 3, 4, 5)] == [1, 3, 7, 15, 31]
+    assert [CANNON.textbook_factor(n) ** 2 for n in (3, 5)] == [49, 961]
 
 
 def test_the_big_ball_on_top_is_no_cannon_and_climbs_back_less_than_it_fell():
@@ -1399,9 +1403,128 @@ def test_the_big_ball_on_top_is_no_cannon_and_climbs_back_less_than_it_fell():
     assert top.sequential_launch_m_s < 0 < top.launch_m_s
 
 
+FIVE = (0.10, 0.07, 0.05, 0.035, 0.025)
+
+
+def test_five_balls_climb_to_a_hundredth_of_the_textbook_s_961_times_the_drop():
+    """The page's five, the exhibit's three and 3.5 and 2.5 cm on top: the
+    figures its trick states, and what takes the rest — masses about a third
+    of the one below, contacts that overlap and lose, and the air."""
+    stack = x.BallStack(balls=tuple(x.Ball(d) for d in FIVE))
+    masses = [ball.mass_kg for ball in stack.balls]
+    assert all(0.33 < upper / lower < 0.37 for lower, upper in itertools.pairwise(masses))
+    f = x.cannon_figures(stack)
+    top = f.launches[-1]
+    assert [launch.balls for launch in f.launches] == [1, 2, 3, 4, 5]
+    assert round(top.apex_m, 1) == 9.5 and round(f.launches[2].apex_m, 1) == 4.0
+    assert top.textbook_launch_m_s == pytest.approx(31 * f.impact_m_s)
+    assert top.times_drop < 0.01 * 961, "nearly all of it gone"
+    high = x.cannon_figures(dataclasses.replace(stack, drop_m=3.0))
+    assert round(high.launches[-1].apex_m, 1) == 36.8 and round(high.launches[2].apex_m, 1) == 13.5
+    lossless = x.cannon_figures(dataclasses.replace(stack, floor_restitution=1.0, ball_restitution=1.0))
+    best = lossless.launches[-1]
+    assert round(best.apex_m, 1) == 19.7
+    # One hit after another, without loss, these masses give 8.5 times the
+    # speed at the floor, not 31: 37.704 m/s, the check case's.
+    assert best.ideal_launch_m_s == pytest.approx(37.704, abs=1e-3)
+    assert round(best.ideal_launch_m_s / lossless.impact_m_s, 1) == 8.5
+    # Touching, the contacts overlap: lossless, the top ball still leaves slower.
+    assert best.launch_m_s < 0.65 * best.ideal_launch_m_s
+    # The losses take a third of that speed again, and the air a quarter of the climb.
+    assert top.launch_m_s < 0.65 * best.launch_m_s
+    climb = best.apex_m - best.launch_height_m
+    assert climb < 0.8 * best.launch_m_s**2 / (2 * CANNON.G)
+
+
+def test_a_stiff_contact_resting_in_the_fall_is_stepped_in_a_few_cut_steps_not_fifty(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Five balls at 200 MPa, the heavy one on top, from 3 m: the contacts the
+    top balls rest on in the fall swing 0.5 to 0.8 of a radian a large step,
+    too much for one, and were stepped in fifty small ones — 8 s of the server.
+    Cut in two, they cost a twentieth, with the figures of small steps."""
+    steps = 0
+    rk4 = CANNON._rk4
+
+    def counted(*args: Any) -> Any:
+        nonlocal steps
+        steps += 1
+        return rk4(*args)
+
+    monkeypatch.setattr(CANNON, "_rk4", counted)
+    heavy = x.BallStack(balls=tuple(x.Ball(d) for d in reversed(FIVE)), drop_m=3.0, youngs_mpa=200.0)
+    cut = x.cannon_figures(heavy)
+    cut_steps, steps = steps, 0
+    monkeypatch.setattr(CANNON, "RESTING_M_S", -1.0)
+    monkeypatch.setattr(CANNON, "SETTLING_SHARE", -1.0)
+    small = x.cannon_figures(heavy)
+    assert cut_steps < steps / 15
+    for a, b in zip(cut.launches, small.launches, strict=True):
+        assert a.launch_m_s == pytest.approx(b.launch_m_s, rel=1e-6)
+        assert a.apex_m == pytest.approx(b.apex_m, rel=1e-6)
+
+
+def test_a_soft_ball_ringing_down_on_the_floor_settles_in_large_steps(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A 20 cm ball at 0.5 MPa and e = 0.3, dropped 5 cm: it rings down on the
+    floor at millimetres a second for the whole half second the launch is
+    watched, faster than a resting contact moves. Its overlap, centimetres,
+    changes by far less than a hundredth a large step: it settles, cut by its
+    swing and its damping, at a fifth of the small steps and within 0.2 µm."""
+    soft = x.BallStack(balls=(x.Ball(0.20),), drop_m=0.05, floor_restitution=0.3, youngs_mpa=0.5)
+    steps = 0
+    rk4 = CANNON._rk4
+
+    def counted(*args: Any) -> Any:
+        nonlocal steps
+        steps += 1
+        return rk4(*args)
+
+    monkeypatch.setattr(CANNON, "_rk4", counted)
+    settled = x.cannon_drop(soft, 0.6)
+    settled_steps, steps = steps, 0
+    monkeypatch.setattr(CANNON, "RESTING_M_S", -1.0)
+    monkeypatch.setattr(CANNON, "SETTLING_SHARE", -1.0)
+    small = x.cannon_drop(soft, 0.6)
+    assert settled_steps < steps / 4
+    assert max(abs(a - b) for a, b in zip(settled.y_m[0], small.y_m[0], strict=True)) < 2e-7
+
+
+def test_a_launch_that_never_comes_is_read_once_its_work_is_spent(monkeypatch: pytest.MonkeyPatch) -> None:
+    """2 cm balls pinched between 20 cm ones, soft and dull, from 5 cm: the small
+    balls' damping is too stiff for anything but small steps, and the top ball
+    never leaves, so each of the five launches watched half a second in small
+    steps — eleven seconds of the server. Its launch is read once the work of
+    12 500 small steps is spent, a quarter of that: a third of the steps."""
+    pinched = x.BallStack(
+        balls=tuple(x.Ball(d) for d in (0.20, 0.02, 0.20, 0.02, 0.20)),
+        drop_m=0.05,
+        floor_restitution=0.3,
+        ball_restitution=0.3,
+        youngs_mpa=0.5,
+    )
+    run, _speed, _height = CANNON._launched(dataclasses.replace(pinched, balls=pinched.balls[:3]))
+    assert run.work > CANNON.LAUNCH_WORK and run.t - run.first < 0.13
+    steps = 0
+    rk4 = CANNON._rk4
+
+    def counted(*args: Any) -> Any:
+        nonlocal steps
+        steps += 1
+        return rk4(*args)
+
+    monkeypatch.setattr(CANNON, "_rk4", counted)
+    x.cannon_figures(pinched)
+    bounded, steps = steps, 0
+    monkeypatch.setattr(CANNON, "LAUNCH_WORK", 10**9)
+    x.cannon_figures(pinched)
+    assert bounded < 0.4 * steps
+
+
 def test_the_ball_cannon_refuses_what_it_cannot_be():
-    with pytest.raises(ValueError, match="one, two or three"):
+    with pytest.raises(ValueError, match="one to five"):
         x.BallStack(balls=())
+    with pytest.raises(ValueError, match="one to five"):
+        x.BallStack(balls=(x.Ball(0.05),) * 6)
     with pytest.raises(ValueError, match="between 1 and 40 cm"):
         x.Ball(0.5)
     with pytest.raises(ValueError, match="restitution"):

@@ -1,7 +1,7 @@
 import { type Dispatch, type SetStateAction, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Dices, Shuffle, SkipForward, StepForward } from "lucide-react";
-import { Button, ToggleGroup, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -15,7 +15,7 @@ import { BoxView } from "./decay-views";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { IconAction, RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   DICE,
@@ -366,10 +366,12 @@ function DecayActions({
         (running ? (
           <RunPauseButton running onRunningChange={setRunning} />
         ) : (
-          <Button variant="secondary" size="sm" onClick={() => setRunning(true)}>
-            <Dices className="size-4" aria-hidden />
-            {t("experiments.decay.play.until")}
-          </Button>
+          <IconAction
+            icon={Dices}
+            label={t("experiments.decay.play.until")}
+            variant="secondary"
+            onClick={() => setRunning(true)}
+          />
         ))}
       {!done && (
         <Button variant="secondary" size="sm" onClick={onAll}>
@@ -378,10 +380,7 @@ function DecayActions({
         </Button>
       )}
       {thrown > 0 && <RestartButton onClick={onRestart} labels={{ restart: t("experiments.decay.play.again") }} />}
-      <Button variant="secondary" size="sm" onClick={onNewDice}>
-        <Shuffle className="size-4" aria-hidden />
-        {t("experiments.decay.play.new")}
-      </Button>
+      <IconAction icon={Shuffle} label={t("experiments.decay.play.new")} variant="secondary" onClick={onNewDice} />
     </>
   );
 }

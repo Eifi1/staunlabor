@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Flag } from "lucide-react";
-import { Button, LoadingState, Switch, ToggleGroup, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, LoadingState, Switch, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CurveKind, RaceAnalysis, RaceBall, RaceRequest } from "@/shared/types";
@@ -13,7 +13,7 @@ import { settingNumber, useCheckSetting } from "./check-setting";
 import { MotionTable, VectorPlane, niceSpan } from "./race-motion";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RunPauseButton, SpeedToggle } from "./play-controls";
 import { HeldAnswer, useHeld } from "./held";
 import { RaceView, ValleyView, ballState, pitEntries, raceLayout, type BallState } from "./race-views";
 import { run as runPit } from "./simulate/pit";

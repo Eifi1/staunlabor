@@ -16,9 +16,15 @@ import { useChartHue } from "@/shared/state/palette-store";
 import type { BallStackRequest, CannonContact, CannonFigures, CannonImpact } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { BALL_HUES } from "./cannon-view";
 import type { BallStack } from "./simulate/cannon";
 import { G } from "./simulate/constants";
 import { Equation } from "@eifi1/ui-kit/math";
+
+/** A ball added to the stack takes its place's size: the exhibit's three,
+ *  10, 7 and 5 cm, then each about 0.7 times the one below — a third of its
+ *  weight, as in the exhibit. */
+const BALL_SIZES_M = [0.1, 0.07, 0.05, 0.035, 0.025];
 
 /** Each contact's first closing in a drop: the impact's, floor first. */
 export function firstContacts(contacts: readonly CannonContact[]): CannonContact[] {
@@ -88,7 +94,7 @@ export function ForceChart({ stack, impact }: { stack: Pick<BallStack, "balls">;
       }),
     [impact],
   );
-  const series = names.map((label, c) => ({ key: `f${c}`, label, color: hue(2 * c) }));
+  const series = names.map((label, c) => ({ key: `f${c}`, label, color: hue(BALL_HUES[c]) }));
   return (
     <>
       <SeriesChart
@@ -121,15 +127,21 @@ export function CannonBuild({
   onChange: (next: BallStackRequest) => void;
 }) {
   const { t } = useTranslation();
-  /** The exhibit's three, in its order, so a ball added back is the one that was there. */
-  const exhibit = [0.1, 0.07, 0.05];
   const count = stack.balls.length;
   const setCount = (k: number) => {
     const balls = Array.from(
       { length: k },
-      (_, i) => stack.balls[i] ?? { diameter_m: exhibit[i], density_kg_m3: 1100 },
+      (_, i) => stack.balls[i] ?? { diameter_m: BALL_SIZES_M[i], density_kg_m3: 1100 },
     );
     onChange({ ...stack, balls });
+  };
+  /** Bottom, top, and the middle of three by name; the fourth and fifth's
+   *  middles counted from the bottom. */
+  const label = (i: number) => {
+    if (i === 0) return t("experiments.cannon.change.ball_bottom");
+    if (i === count - 1) return t("experiments.cannon.change.ball_top");
+    if (count === 3) return t("experiments.cannon.change.ball_middle");
+    return t("experiments.cannon.change.ball_n", { n: i + 1 });
   };
   const setDiameter = (i: number, cm: number) =>
     onChange({ ...stack, balls: stack.balls.map((ball, j) => (j === i ? { ...ball, diameter_m: cm / 100 } : ball)) });
@@ -137,12 +149,14 @@ export function CannonBuild({
     <WidgetCard title={t("experiments.cannon.change.title")} hint={t("experiments.cannon.change.hint")}>
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-3">
+          {/* Five options are wider than a phone: they wrap there, whole. */}
           <ToggleGroup
-            className="w-auto"
+            className="w-full sm:w-auto"
+            overflow="wrap"
             value={String(count)}
             onChange={(v) => setCount(Number(v))}
             aria-label={t("experiments.cannon.change.count")}
-            options={[1, 2, 3].map((k) => ({
+            options={BALL_SIZES_M.map((_, i) => i + 1).map((k) => ({
               value: String(k),
               label: t("experiments.cannon.change.balls", { count: k }),
             }))}
@@ -161,7 +175,7 @@ export function CannonBuild({
           {stack.balls.map((ball, i) => (
             <SliderField
               key={i}
-              label={t(`experiments.cannon.change.ball_${i}`)}
+              label={label(i)}
               unit="cm"
               value={ball.diameter_m * 100}
               min={2}
@@ -345,7 +359,10 @@ export function CannonTrick({ figures, stack }: { figures: CannonFigures | null;
       <ContactTable stack={stack} contacts={contacts} />
       <ForceChart stack={stack} impact={figures.impact} />
       <p>{t("experiments.cannon.sweet.gap")}</p>
-      <p>{t("experiments.cannon.sweet.masses", { masses })}</p>
+      {figures.masses_kg.length > 1 && (
+        <p>{t("experiments.cannon.sweet.masses", { masses, factor: 2 ** figures.masses_kg.length - 1 })}</p>
+      )}
+      <p>{t("experiments.cannon.sweet.five")}</p>
       <p>{t("experiments.cannon.sweet.energy", { share: n(figures.energy_share * 100, 0) })}</p>
       <p>{t("experiments.cannon.sweet.flip")}</p>
       <p>{t("experiments.cannon.sweet.name")}</p>

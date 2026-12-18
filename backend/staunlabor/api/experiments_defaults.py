@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from dataclasses import asdict
 
+from staunlabor.api.experiments_defaults_later import LATER_DEFAULTS
 from staunlabor.domain.experiments import (
     BLOCK_HEIGHT_M,
     BLOCK_LENGTH_M,
@@ -72,8 +73,6 @@ from staunlabor.domain.experiments.ames_room import ADULT as ROOM_ADULT
 from staunlabor.domain.experiments.ames_room import CHILD as ROOM_CHILD
 from staunlabor.domain.experiments.ames_room import AmesRoom
 from staunlabor.domain.experiments.ames_window import Trapezoid
-from staunlabor.domain.experiments.analemmatic_sundial import Dial as SundialDial
-from staunlabor.domain.experiments.analemmatic_sundial import Moment as SundialMoment
 from staunlabor.domain.experiments.balance_forks import ForkBalance
 from staunlabor.domain.experiments.ball_launcher import Launcher as BallLauncher
 from staunlabor.domain.experiments.beam import Magnet as BeamMagnet
@@ -92,11 +91,6 @@ from staunlabor.domain.experiments.brownian import EXHIBIT_SEED as BROWNIAN_SEED
 from staunlabor.domain.experiments.buckling import Ruler as BucklingRuler
 from staunlabor.domain.experiments.cafe_wall import Wall as CafeWall
 from staunlabor.domain.experiments.cage import Cage
-from staunlabor.domain.experiments.cart_pole import Chain as CartPoleChain
-from staunlabor.domain.experiments.cart_pole_control import Controller as CartPoleController
-from staunlabor.domain.experiments.cart_pole_paths import LIMITS as CARTPOLE_LIMITS
-from staunlabor.domain.experiments.cart_pole_paths import PATHS as CARTPOLE_PATHS
-from staunlabor.domain.experiments.cart_pole_run import NUDGE_N_S as CARTPOLE_NUDGE_N_S
 from staunlabor.domain.experiments.caustic import Caustic
 from staunlabor.domain.experiments.coffee import Cups as CoffeeCups
 from staunlabor.domain.experiments.coloured_shadows import Scene as ShadowsScene
@@ -110,27 +104,13 @@ from staunlabor.domain.experiments.decay import EXHIBIT_DICE as DECAY_DICE
 from staunlabor.domain.experiments.decay import EXHIBIT_MARKED as DECAY_MARKED
 from staunlabor.domain.experiments.decay import EXHIBIT_SEED as DECAY_SEED
 from staunlabor.domain.experiments.decay import EXHIBIT_SIDES as DECAY_SIDES
-from staunlabor.domain.experiments.depth_amplifier import SCENE as DEPTH_SCENE
-from staunlabor.domain.experiments.depth_amplifier import START_KIND as DEPTH_START_KIND
-from staunlabor.domain.experiments.depth_amplifier import Device as DepthDevice
 from staunlabor.domain.experiments.dice import EXHIBIT_DIE as DICE_DIE
 from staunlabor.domain.experiments.dice import EXHIBIT_SEED as DICE_SEED
 from staunlabor.domain.experiments.doppler import Pass as DopplerPass
-from staunlabor.domain.experiments.drinking_bird import Air as BirdAir
-from staunlabor.domain.experiments.drum_membrane import LAMP_HZ as DRUM_LAMP_HZ
-from staunlabor.domain.experiments.drum_membrane import START_M as DRUM_START_M
-from staunlabor.domain.experiments.drum_membrane import START_N as DRUM_START_N
-from staunlabor.domain.experiments.drum_membrane import Membrane as DrumMembrane
-from staunlabor.domain.experiments.echo_tube import CHOSEN_HZ as ECHO_CHOSEN_HZ
-from staunlabor.domain.experiments.echo_tube import START_CALL as ECHO_START_CALL
-from staunlabor.domain.experiments.echo_tube import START_PLACE as ECHO_START_PLACE
-from staunlabor.domain.experiments.echo_tube import Tube as EchoTube
-from staunlabor.domain.experiments.eddy_sorter import Sorter as CoinSorter
 from staunlabor.domain.experiments.edge_mill import Mill as EdgeMill
 from staunlabor.domain.experiments.electrostatic_dance import Box as DanceBox
 from staunlabor.domain.experiments.euler_disk import Disc as EulerDisc
 from staunlabor.domain.experiments.ferrofluid import Dish as FerrofluidDish
-from staunlabor.domain.experiments.fire_whirl import Whirl as FireWhirl
 from staunlabor.domain.experiments.forest_fire import EXHIBIT_DENSITY as FOREST_DENSITY
 from staunlabor.domain.experiments.forest_fire import EXHIBIT_LATTICE as FOREST_LATTICE
 from staunlabor.domain.experiments.forest_fire import EXHIBIT_SEED as FOREST_SEED
@@ -138,17 +118,11 @@ from staunlabor.domain.experiments.forest_fire import EXHIBIT_SIZE as FOREST_SIZ
 from staunlabor.domain.experiments.galileo_ramp import BELLS as RAMP_BELLS
 from staunlabor.domain.experiments.galileo_ramp import Ramp
 from staunlabor.domain.experiments.glass import Glass as SingingGlass
-from staunlabor.domain.experiments.hermann_grid import Grid as HermannGrid
 from staunlabor.domain.experiments.hollow_face import Mask as HollowMask
 from staunlabor.domain.experiments.inductor import START_TURNS_PER_S as INDUCTOR_START_TURNS_PER_S
 from staunlabor.domain.experiments.inductor import Axle as InductorAxle
 from staunlabor.domain.experiments.inductor import Coil as InductorCoil
 from staunlabor.domain.experiments.inductor import Meter as InductorMeter
-from staunlabor.domain.experiments.ink_fractal import CELL_GAP_M as INK_GAP_M
-from staunlabor.domain.experiments.ink_fractal import CELL_SPEED_M_S as INK_SPEED_M_S
-from staunlabor.domain.experiments.ink_fractal import EXHIBIT_PARTICLES as INK_PARTICLES
-from staunlabor.domain.experiments.ink_fractal import EXHIBIT_SEED as INK_SEED
-from staunlabor.domain.experiments.ink_fractal import EXHIBIT_STICKING as INK_STICKING
 from staunlabor.domain.experiments.jet import Jet as WaterJet
 from staunlabor.domain.experiments.kaleidoscope import Hinge as KaleidoscopeHinge
 from staunlabor.domain.experiments.kapitza import KapitzaPendulum
@@ -182,9 +156,6 @@ from staunlabor.domain.experiments.plucked_string import Pluck as FirstPluck
 from staunlabor.domain.experiments.plucked_string import PluckedString
 from staunlabor.domain.experiments.polarizer import POLAROID
 from staunlabor.domain.experiments.pulfrich import Pulfrich
-from staunlabor.domain.experiments.random_walk import EXHIBIT_SEED as WANDER_SEED
-from staunlabor.domain.experiments.random_walk import EXHIBIT_STEPS as WANDER_STEPS
-from staunlabor.domain.experiments.random_walk import EXHIBIT_WALKERS as WANDER_WALKERS
 from staunlabor.domain.experiments.reaction import Reaction
 from staunlabor.domain.experiments.rijke import START_GRID_M as RIJKE_START_GRID_M
 from staunlabor.domain.experiments.rijke import START_K as RIJKE_START_K
@@ -214,17 +185,13 @@ from staunlabor.domain.experiments.sticker_album import EXHIBIT_SEED as ALBUM_SE
 from staunlabor.domain.experiments.sticker_album import EXHIBIT_STICKERS as ALBUM_STICKERS
 from staunlabor.domain.experiments.stirling import StirlingEngine
 from staunlabor.domain.experiments.strobe import Strobe
-from staunlabor.domain.experiments.superconductor import Setup as SuperconductorSetup
 from staunlabor.domain.experiments.swivel import Chair as SwivelChair
 from staunlabor.domain.experiments.swivel import Wheel as SwivelWheel
-from staunlabor.domain.experiments.tea_leaves import Cup as TeaCup
-from staunlabor.domain.experiments.terrella import Terrella
 from staunlabor.domain.experiments.theremin import START_GAP_M as THEREMIN_START_GAP_M
 from staunlabor.domain.experiments.theremin import Theremin
 from staunlabor.domain.experiments.thermal_image import CUPS as THERMAL_CUPS
 from staunlabor.domain.experiments.thermal_image import Scene as ThermalScene
 from staunlabor.domain.experiments.unstir import Couette
-from staunlabor.domain.experiments.vestibular import Platform as SinkingPlatform
 from staunlabor.domain.experiments.warm_front import Front as WarmFront
 from staunlabor.domain.experiments.water_hose import START_FLOW_L_MIN as HOSE_START_FLOW_L_MIN
 from staunlabor.domain.experiments.water_hose import Hose as HangingHose
@@ -239,7 +206,6 @@ from staunlabor.domain.schemas.experiments import (
     BeatsIn,
     BicycleExhibitIn,
     BilliardsShotIn,
-    BirdIn,
     BlindSpotIn,
     BodyIn,
     BoiledEggIn,
@@ -250,13 +216,11 @@ from staunlabor.domain.schemas.experiments import (
     CafeWallIn,
     CageIn,
     CarouselIn,
-    CartPoleExhibitIn,
     CausticIn,
     ChladniPlateIn,
     CircuitIn,
     CoffeeIn,
     CoilExhibitIn,
-    CoinSorterIn,
     CompassDiscIn,
     ConeExhibitIn,
     ContactTableIn,
@@ -265,15 +229,12 @@ from staunlabor.domain.schemas.experiments import (
     CoupledPendulumsIn,
     CradleIn,
     CrowdGuessIn,
-    DepthIn,
     DiceDecayIn,
     DiceSnakeIn,
     DiverExhibitIn,
     DopplerPassIn,
     DoublePendulumIn,
     DrainingVesselIn,
-    DrumMembraneIn,
-    EchoTubeIn,
     EdgeMillIn,
     EfronDiceIn,
     ElectrostaticDanceIn,
@@ -282,7 +243,6 @@ from staunlabor.domain.schemas.experiments import (
     ExperimentsDefaultsOut,
     FerrofluidDishIn,
     FilmIn,
-    FireWhirlIn,
     ForestFireIn,
     ForkBalanceIn,
     FoucaultPendulumIn,
@@ -290,10 +250,8 @@ from staunlabor.domain.schemas.experiments import (
     GaltonIn,
     GyroWheelIn,
     HarmonographIn,
-    HermannGridIn,
     HoseExhibitIn,
     InductorIn,
-    InkFractalIn,
     JumpingRingExhibitIn,
     KaleidoscopeIn,
     KapitzaPendulumIn,
@@ -327,7 +285,6 @@ from staunlabor.domain.schemas.experiments import (
     RaceIn,
     RainbowIn,
     RampIn,
-    RandomWalkIn,
     ReactionIn,
     ResonanceRackIn,
     RijkeTubeIn,
@@ -337,7 +294,6 @@ from staunlabor.domain.schemas.experiments import (
     ShepardEnvelopeIn,
     ShipIn,
     SingingGlassIn,
-    SinkingPlatformIn,
     SirenDiscIn,
     SkyTubeIn,
     SkyWindowIn,
@@ -352,11 +308,7 @@ from staunlabor.domain.schemas.experiments import (
     StoneArchIn,
     StringCordIn,
     StrobeIn,
-    SundialIn,
-    SuperconductorIn,
     SwivelIn,
-    TeacupIn,
-    TerrellaIn,
     ThereminIn,
     ThermalSceneIn,
     TrapezoidIn,
@@ -513,7 +465,6 @@ DEFAULTS = ExperimentsDefaultsOut(
     ),
     egg=BoiledEggIn.model_validate(BoiledEgg()),
     forest=ForestFireIn(lattice=FOREST_LATTICE, size=FOREST_SIZE, density=FOREST_DENSITY, seed=FOREST_SEED),
-    wander=RandomWalkIn(steps=WANDER_STEPS, seed=WANDER_SEED, walkers=WANDER_WALKERS),
     blindspot=BlindSpotIn.model_validate(asdict(BlindSpot())),
     guess=CrowdGuessIn(jar=GUESS_JAR, seed=GUESS_SEED),
     ice=LakeIceIn.model_validate(IceLake()),
@@ -528,44 +479,7 @@ DEFAULTS = ExperimentsDefaultsOut(
     launcher=LauncherIn.model_validate(asdict(BallLauncher())),
     compass=CompassDiscIn.model_validate(asdict(CompassDisc())),
     shadows=ShadowsSceneIn.model_validate(asdict(ShadowsScene())),
-    drum=DrumMembraneIn.model_validate(
-        {**asdict(DrumMembrane()), "m": DRUM_START_M, "n": DRUM_START_N, "lamp_hz": DRUM_LAMP_HZ}
-    ),
-    cartpole=CartPoleExhibitIn.model_validate(
-        {
-            "chain": {"length_m": CartPoleChain().length_m, "weight_kg": CartPoleChain().weight_kg},
-            **asdict(CartPoleController()),
-            "nudge_n_s": CARTPOLE_NUDGE_N_S,
-            "paths": [{"links": links, **asdict(path)} for links, path in CARTPOLE_PATHS.items()],
-            "limits": [
-                {"links": links, "rate_hz": rate, "latency_s": latency}
-                for links, row in CARTPOLE_LIMITS.items()
-                for rate, latency in row
-            ],
-        }
-    ),
-    teacup=TeacupIn.model_validate(asdict(TeaCup())),
-    terrella=TerrellaIn.model_validate(asdict(Terrella())),
-    sundial=SundialIn.model_validate({**asdict(SundialDial()), **asdict(SundialMoment())}),
-    hermann=HermannGridIn.model_validate(asdict(HermannGrid())),
-    depth=DepthIn.model_validate(
-        {**asdict(DepthDevice()), "scene": [asdict(t) for t in DEPTH_SCENE], "chosen": DEPTH_START_KIND}
-    ),
-    echo=EchoTubeIn.model_validate(
-        {**asdict(EchoTube()), "hz": ECHO_CHOSEN_HZ, "call": ECHO_START_CALL, "place": ECHO_START_PLACE}
-    ),
-    ink=InkFractalIn(
-        particles=INK_PARTICLES,
-        sticking=INK_STICKING,
-        seed=INK_SEED,
-        gap_mm=INK_GAP_M * 1000,
-        speed_mm_s=INK_SPEED_M_S * 1000,
-    ),
-    superconductor=SuperconductorIn.model_validate(asdict(SuperconductorSetup())),
-    bird=BirdIn.model_validate(asdict(BirdAir())),
-    coins=CoinSorterIn.model_validate(asdict(CoinSorter())),
-    sinking=SinkingPlatformIn.model_validate(asdict(SinkingPlatform())),
-    tornado=FireWhirlIn.model_validate(asdict(FireWhirl())),
+    **LATER_DEFAULTS,
     meter_range_a=METER_RANGE_A,
     settle_s=PAGE_SETTLE_S,
 )

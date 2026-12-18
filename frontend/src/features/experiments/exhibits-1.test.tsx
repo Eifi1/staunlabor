@@ -515,8 +515,11 @@ describe("the ball cannon", () => {
     // The contacts of the impact, with the force the floor pushes back with.
     expect(screen.getByRole("cell", { name: "Floor – 10 cm" })).toBeInTheDocument();
     expect(screen.getByRole("cell", { name: "1,237 N" })).toBeInTheDocument();
-    // The page's five equations and its four check cases'.
-    await waitFor(() => expect(legends()).toHaveLength(9));
+    // Five balls against the textbook's 961 times, as the engine's tests hold them.
+    expect(screen.getByText(/climbs to 9\.5 m from a metre, where three reach 4\.0 m/)).toBeInTheDocument();
+    expect(screen.getByText(/The textbook's 7v needs each ball much lighter/)).toBeInTheDocument();
+    // The page's five equations and its five check cases'.
+    await waitFor(() => expect(legends()).toHaveLength(10));
   });
 
   it("drops the stack in the browser when asked, and says what the top ball did", async () => {
@@ -525,13 +528,18 @@ describe("the ball cannon", () => {
     expect(await screen.findByText("Last drop: 3 balls from 1.00 m.")).toBeInTheDocument();
   });
 
-  it("stacks fewer balls, and turns the stack over", async () => {
+  it("stacks fewer balls and up to five, and turns the stack over", async () => {
     renderWithProviders(<CannonPage />);
     fireEvent.click(await screen.findByRole("radio", { name: "2 balls" }));
-    expect(screen.queryByText(E.cannon.change.ball_2)).not.toBeInTheDocument();
+    expect(screen.queryByText(E.cannon.change.ball_middle)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: E.cannon.change.flip })).toBeEnabled();
     fireEvent.click(screen.getByRole("radio", { name: "1 ball" }));
     expect(screen.getByRole("button", { name: E.cannon.change.flip })).toBeDisabled();
+    // A fourth and a fifth come at 3.5 and 2.5 cm, counted from the bottom.
+    fireEvent.click(screen.getByRole("radio", { name: "5 balls" }));
+    expect(sliderText(E.cannon.change.ball_n.replace("{{n}}", "4"))).toMatch(/^3\.5\b/);
+    expect(sliderText(E.cannon.change.ball_top)).toMatch(/^2\.5\b/);
+    expect(screen.queryByText(E.cannon.change.ball_middle)).not.toBeInTheDocument();
   });
 });
 
