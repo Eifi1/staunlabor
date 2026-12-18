@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowUpFromLine, Hand, Power } from "lucide-react";
-import { Button, RestartButton, RunPauseButton, ToggleGroup, useDebounce, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, ToggleGroup, useDebounce, useFrameLoop } from "@eifi1/ui-kit";
 import { SliderField } from "@/shared/ui/slider-field";
 import { WidgetCard } from "@/shared/ui/widget";
 import type { CartPoleExhibitRequest } from "@/shared/types/experiments";
@@ -13,7 +13,7 @@ import { settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting 
 import { ExhibitFrame } from "./exhibit-frame";
 import { useHeld, type Held } from "./held";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { IconAction, RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   delay,
@@ -327,10 +327,12 @@ function CartPolePlay({
             <Hand className="size-4" aria-hidden />
             {p("nudge")}
           </Button>
-          <Button variant="secondary" size="sm" onClick={act(play.power)}>
-            <Power className="size-4" aria-hidden />
-            {play.frame.twin.mode === "off" ? p("on") : p("off")}
-          </Button>
+          <IconAction
+            icon={Power}
+            label={play.frame.twin.mode === "off" ? p("on") : p("off")}
+            variant="secondary"
+            onClick={act(play.power)}
+          />
           <RestartButton labels={{ restart: p("upright") }} onClick={act(play.upright)} />
           <RunPauseButton running={running} onRunningChange={setRunning} />
         </>

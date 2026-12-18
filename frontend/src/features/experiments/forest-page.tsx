@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Flame, Shuffle, SkipForward } from "lucide-react";
-import { Button, RunPauseButton, StaticLegend, ToggleGroup, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
+import { Flame, RotateCcw, Shuffle, SkipForward } from "lucide-react";
+import { Button, StaticLegend, ToggleGroup, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -33,6 +33,7 @@ import {
 } from "./simulate/forest";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { IconAction, RunPauseButton } from "./play-controls";
 
 /** The forest the page plants: its grid, side, density and seed. */
 type Forest = { lattice: Lattice; size: number; density: number; seed: number };
@@ -205,10 +206,15 @@ function ForestPlay({
       hint={t("experiments.forest.play.hint")}
       actions={
         <>
-          <Button size="sm" onClick={light}>
-            <Flame className="size-4" aria-hidden />
-            {t(lit ? "experiments.forest.play.again" : "experiments.forest.play.light")}
-          </Button>
+          {/* Once lit, the press starts the fire again from the start: Restart's ↺. */}
+          {lit ? (
+            <IconAction icon={RotateCcw} label={t("experiments.forest.play.again")} onClick={light} />
+          ) : (
+            <Button size="sm" onClick={light}>
+              <Flame className="size-4" aria-hidden />
+              {t("experiments.forest.play.light")}
+            </Button>
+          )}
           {lit && !out && <RunPauseButton running={running} onRunningChange={setRunning} />}
           {lit && !out && (
             <Button variant="secondary" size="sm" onClick={finish}>
@@ -216,10 +222,12 @@ function ForestPlay({
               {t("experiments.forest.play.out")}
             </Button>
           )}
-          <Button variant="secondary" size="sm" onClick={() => onChange({ ...forest, seed: (seed + 1) >>> 0 })}>
-            <Shuffle className="size-4" aria-hidden />
-            {t("experiments.forest.play.new")}
-          </Button>
+          <IconAction
+            icon={Shuffle}
+            label={t("experiments.forest.play.new")}
+            variant="secondary"
+            onClick={() => onChange({ ...forest, seed: (seed + 1) >>> 0 })}
+          />
         </>
       }
     >

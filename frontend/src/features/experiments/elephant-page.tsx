@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Button, Chip, Switch, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, Chip, Switch, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ElephantRequest } from "@/shared/types";
@@ -29,6 +29,7 @@ import { useRunning } from "./play";
 import { STAGE } from "./stage";
 import { useElephantFigures, useExperimentsDefaults } from "./use-experiments";
 import { G } from "./simulate/constants";
+import { RestartButton, RunPauseButton } from "./play-controls";
 
 /** A push across: the ball given this speed sideways, about what a flick of a finger gives. */
 const PUSH_M_S = 0.8;

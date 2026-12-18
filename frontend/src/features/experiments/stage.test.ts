@@ -71,13 +71,25 @@ describe("the height a drawing may take", () => {
     const own = join("features", "experiments");
     const spelt = sources(SRC)
       .filter(({ name }) => name !== join(own, "stage.ts") && name !== join(own, "stage.test.ts"))
-      .filter(({ source }) => source.includes("60dvh"))
+      .filter(({ source }) => source.includes("60svh"))
       .map(({ name }) => name);
     expect(spelt).toEqual([]);
   });
 
   it("caps a wide drawing at the share", () => {
-    expect(STAGE.wide).toBe("max-h-[60dvh]");
+    expect(STAGE.wide).toBe("max-h-[60svh]");
+  });
+
+  // `dvh` follows a phone browser's bar as it hides and shows on scrolling, so
+  // a drawing sized by it grew and shrank with every scroll (Marcel,
+  // 2026-12-17); `svh` stays put. Nothing is sized by the dynamic viewport.
+  it("sizes nothing by the dynamic viewport, which moves as one scrolls", () => {
+    const css = { name: "app.css", source: readFileSync(join(SRC, "app.css"), "utf8") };
+    const dynamic = [...sources(SRC), css]
+      .filter(({ name }) => name !== join("features", "experiments", "stage.test.ts"))
+      .filter(({ source }) => /\d+dvh|min-h-dvh|h-dvh/.test(source))
+      .map(({ name }) => name);
+    expect(dynamic).toEqual([]);
   });
 });
 

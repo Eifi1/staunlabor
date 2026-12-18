@@ -34,6 +34,7 @@ import {
 } from "./simulate/forks";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { IconAction } from "./play-controls";
 
 /** The drawing, in centimetres from the rim, `y` down: room for every build
  *  the sliders reach, the forks as set down when they cannot hang. */
@@ -366,10 +367,13 @@ function ForksPlay({ data }: { data: ForkBalanceRequest }) {
             <Hand className="size-4" aria-hidden />
             {t("experiments.forks.play.nudge")}
           </Button>
-          <Button variant="secondary" size="sm" onClick={() => setSwing(null)} disabled={swing === null}>
-            <RotateCcw className="size-4" aria-hidden />
-            {t("experiments.forks.play.still")}
-          </Button>
+          <IconAction
+            icon={RotateCcw}
+            label={t("experiments.forks.play.still")}
+            variant="secondary"
+            disabled={swing === null}
+            onClick={() => setSwing(null)}
+          />
           {setup.burnt ? (
             <Button variant="secondary" size="sm" onClick={() => change({ burnt: false })}>
               {t("experiments.forks.play.fresh")}

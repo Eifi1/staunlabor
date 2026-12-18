@@ -188,7 +188,7 @@ function StepsWidget() {
               axes={[{ id: "y", title: "y (–)", format: (v) => formatNumber(v, 1, locale) }]}
               x={{ key: "x", title: `${t("course.axis.time")} (s)`, format: (v) => formatNumber(v, 0, locale) }}
               references={[{ axis: "y", value: data.final_value, label: "G(0)·u₀", tone: "muted", dash: 1 }]}
-              height="min(14rem, 40dvh)"
+              height="min(14rem, 40svh)"
               valueFormat={(v) => formatNumber(v, 3, locale)}
               maxRows={PLOT_ROWS}
             />
@@ -390,7 +390,7 @@ function ChainWidget() {
                     ticks: false,
                   }}
                   references={[{ axis: "x", value: Math.log10(cursor), label: "f", tone: "info" }]}
-                  height="min(16rem, 45dvh)"
+                  height="min(16rem, 45svh)"
                   valueFormat={(v) => `${formatNumber(v, 2, locale)} dB`}
                   maxRows={PLOT_ROWS}
                 />
@@ -410,7 +410,7 @@ function ChainWidget() {
                   ]}
                   x={logX({ key: "x", title: `${t("course.axis.frequency")} (Hz)`, locale: locale })}
                   references={[{ axis: "x", value: Math.log10(cursor), label: "f", tone: "info" }]}
-                  height="min(14rem, 40dvh)"
+                  height="min(14rem, 40svh)"
                   valueFormat={(v) => `${formatNumber(v, 1, locale)}°`}
                   maxRows={PLOT_ROWS}
                 />
@@ -447,7 +447,7 @@ function ChainWidget() {
                 series={[{ key: "value", label: t("course.laplace.chain.step"), color: hex[HUE.measuring] }]}
                 axes={[{ id: "y", title: "y (–)", format: (v) => formatNumber(v, 2, locale) }]}
                 x={{ key: "x", title: `${t("course.axis.time")} (s)`, format: (v) => formatNumber(v, 2, locale) }}
-                height="min(14rem, 40dvh)"
+                height="min(14rem, 40svh)"
                 valueFormat={(v) => formatNumber(v, 3, locale)}
                 maxRows={PLOT_ROWS}
               />
@@ -539,7 +539,7 @@ function FilterWidget() {
               ]}
               axes={[{ id: "y", title: `${t("course.axis.torque")} (N·m)`, format: (v) => formatNumber(v, 0, locale) }]}
               x={{ key: "x", title: `${t("course.axis.angle")} (°)`, format: (v) => formatNumber(v, 0, locale) }}
-              height="min(20rem, 55dvh)"
+              height="min(20rem, 55svh)"
               valueFormat={(v) => formatNumber(v, 2, locale)}
             />
             <Figures

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState, RunPauseButton, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { Hand, RotateCcw, Send } from "lucide-react";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -13,7 +13,7 @@ import { HeldAnswer, useHeld, type Held } from "./held";
 import { LassoBuild, LassoComputed, LassoModel, LassoTrick, caseBuild } from "./lasso-sections";
 import { LassoView } from "./lasso-views";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { rk4SecondOrder } from "./simulate/numerics";
 import {

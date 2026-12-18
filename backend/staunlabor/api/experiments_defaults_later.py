@@ -1,0 +1,227 @@
+"""The later series' entries of ``/experiments/defaults``: the eighth's, the ninth's.
+
+Split from ``experiments_defaults`` on 2026-12-17, when the ninth series took it
+past the size limit of 600 code lines: the same catalogue, one entry per exhibit,
+built once at import, merged into ``DEFAULTS`` there. A new exhibit adds its
+entry here, not there.
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict
+
+from staunlabor.domain.experiments.air_cushion import START_PUSH_M_S as HOVER_PUSH_M_S
+from staunlabor.domain.experiments.air_cushion import START_SUPPLY_PA as HOVER_SUPPLY_PA
+from staunlabor.domain.experiments.air_cushion import Disc as HoverDisc
+from staunlabor.domain.experiments.analemmatic_sundial import Dial as SundialDial
+from staunlabor.domain.experiments.analemmatic_sundial import Moment as SundialMoment
+from staunlabor.domain.experiments.birthday import EXHIBIT_BIRTHS as BIRTHDAY_BIRTHS
+from staunlabor.domain.experiments.birthday import EXHIBIT_SEED as BIRTHDAY_SEED
+from staunlabor.domain.experiments.birthday import EXHIBIT_VARIANT as BIRTHDAY_VARIANT
+from staunlabor.domain.experiments.caesar_cipher import EXHIBIT_LANGUAGE as CAESAR_LANGUAGE
+from staunlabor.domain.experiments.caesar_cipher import EXHIBIT_SEED as CAESAR_SEED
+from staunlabor.domain.experiments.caesar_cipher import EXHIBIT_SHIFT as CAESAR_SHIFT
+from staunlabor.domain.experiments.cart_pole import Chain as CartPoleChain
+from staunlabor.domain.experiments.cart_pole_control import Controller as CartPoleController
+from staunlabor.domain.experiments.cart_pole_paths import LIMITS as CARTPOLE_LIMITS
+from staunlabor.domain.experiments.cart_pole_paths import PATHS as CARTPOLE_PATHS
+from staunlabor.domain.experiments.cart_pole_run import NUDGE_N_S as CARTPOLE_NUDGE_N_S
+from staunlabor.domain.experiments.central_projection import Setup as TrianglesSetup
+from staunlabor.domain.experiments.cloud_chamber import SEED as CLOUD_SEED
+from staunlabor.domain.experiments.cloud_chamber import Chamber as CloudChamber
+from staunlabor.domain.experiments.cloud_chamber import Descent as CloudDescent
+from staunlabor.domain.experiments.concave_heat import START_HAND_M as HOTSPOT_HAND_M
+from staunlabor.domain.experiments.concave_heat import START_SOURCE as HOTSPOT_SOURCE
+from staunlabor.domain.experiments.concave_heat import Lamp as HotspotLamp
+from staunlabor.domain.experiments.concave_heat import Mirror as HotspotMirror
+from staunlabor.domain.experiments.depth_amplifier import SCENE as DEPTH_SCENE
+from staunlabor.domain.experiments.depth_amplifier import START_KIND as DEPTH_START_KIND
+from staunlabor.domain.experiments.depth_amplifier import Device as DepthDevice
+from staunlabor.domain.experiments.diamagnetic_levitation import START_RING_M as GRAPHITE_RING_M
+from staunlabor.domain.experiments.diamagnetic_levitation import Levitator as GraphiteLevitator
+from staunlabor.domain.experiments.drinking_bird import Air as BirdAir
+from staunlabor.domain.experiments.drum_membrane import LAMP_HZ as DRUM_LAMP_HZ
+from staunlabor.domain.experiments.drum_membrane import START_M as DRUM_START_M
+from staunlabor.domain.experiments.drum_membrane import START_N as DRUM_START_N
+from staunlabor.domain.experiments.drum_membrane import Membrane as DrumMembrane
+from staunlabor.domain.experiments.echo_tube import CHOSEN_HZ as ECHO_CHOSEN_HZ
+from staunlabor.domain.experiments.echo_tube import START_CALL as ECHO_START_CALL
+from staunlabor.domain.experiments.echo_tube import START_PLACE as ECHO_START_PLACE
+from staunlabor.domain.experiments.echo_tube import Tube as EchoTube
+from staunlabor.domain.experiments.eddy_sorter import Sorter as CoinSorter
+from staunlabor.domain.experiments.fire_whirl import Whirl as FireWhirl
+from staunlabor.domain.experiments.hermann_grid import Grid as HermannGrid
+from staunlabor.domain.experiments.ink_fractal import CELL_GAP_M as INK_GAP_M
+from staunlabor.domain.experiments.ink_fractal import CELL_SPEED_M_S as INK_SPEED_M_S
+from staunlabor.domain.experiments.ink_fractal import EXHIBIT_PARTICLES as INK_PARTICLES
+from staunlabor.domain.experiments.ink_fractal import EXHIBIT_SEED as INK_SEED
+from staunlabor.domain.experiments.ink_fractal import EXHIBIT_STICKING as INK_STICKING
+from staunlabor.domain.experiments.laser_conics import Setup as ConicsSetup
+from staunlabor.domain.experiments.magdeburg import START_HORSES as MAGDEBURG_HORSES
+from staunlabor.domain.experiments.magdeburg import START_TEAMS as MAGDEBURG_TEAMS
+from staunlabor.domain.experiments.magdeburg import Hemispheres as MagdeburgHemispheres
+from staunlabor.domain.experiments.pedal_generator import START_RIDER as PEDAL_RIDER
+from staunlabor.domain.experiments.pedal_generator import Cup as PedalCup
+from staunlabor.domain.experiments.pedal_generator import Loads as PedalLoads
+from staunlabor.domain.experiments.penrose import START as PENROSE_START
+from staunlabor.domain.experiments.penrose import START_STEPS as PENROSE_STEPS
+from staunlabor.domain.experiments.pupil import START_CD_M2 as PUPIL_CD_M2
+from staunlabor.domain.experiments.pupil import Observer as PupilObserver
+from staunlabor.domain.experiments.random_walk import EXHIBIT_SEED as WANDER_SEED
+from staunlabor.domain.experiments.random_walk import EXHIBIT_STEPS as WANDER_STEPS
+from staunlabor.domain.experiments.random_walk import EXHIBIT_WALKERS as WANDER_WALKERS
+from staunlabor.domain.experiments.rattleback import Stone as RattlebackStone
+from staunlabor.domain.experiments.solar_cell import CELLS as SOLAR_CELLS
+from staunlabor.domain.experiments.solar_cell import START_DISTANCE_M as SOLAR_DISTANCE_M
+from staunlabor.domain.experiments.solar_cell import START_SOURCE as SOLAR_SOURCE
+from staunlabor.domain.experiments.superconductor import Setup as SuperconductorSetup
+from staunlabor.domain.experiments.tablecloth import Tablecloth
+from staunlabor.domain.experiments.taylor_couette import START_INNER_RPM as COUETTE_INNER_RPM
+from staunlabor.domain.experiments.taylor_couette import START_OUTER_RPM as COUETTE_OUTER_RPM
+from staunlabor.domain.experiments.taylor_couette import Cylinders as CouetteCylinders
+from staunlabor.domain.experiments.tea_leaves import Cup as TeaCup
+from staunlabor.domain.experiments.terrella import Terrella
+from staunlabor.domain.experiments.tuning_fork import START_AT as TUNINGFORK_START_AT
+from staunlabor.domain.experiments.tuning_fork import START_DISTANCE_M as TUNINGFORK_START_DISTANCE_M
+from staunlabor.domain.experiments.tuning_fork import START_TURN_DEG as TUNINGFORK_START_TURN_DEG
+from staunlabor.domain.experiments.tuning_fork import Fork as TuningFork
+from staunlabor.domain.experiments.vestibular import Platform as SinkingPlatform
+from staunlabor.domain.experiments.vortex_street import Rod as VortexRod
+from staunlabor.domain.experiments.vowel_tubes import PITCH_HZ as VOWELS_PITCH_HZ
+from staunlabor.domain.experiments.vowel_tubes import START_KIND as VOWELS_START_KIND
+from staunlabor.domain.experiments.vowel_tubes import START_VOWEL as VOWELS_START_VOWEL
+from staunlabor.domain.experiments.vowel_tubes import TEMPERATURE_C as VOWELS_TEMPERATURE_C
+from staunlabor.domain.experiments.xylophone import ANGLE_DEG as XYLOPHONE_ANGLE_DEG
+from staunlabor.domain.experiments.xylophone import START_AT as XYLOPHONE_START_AT
+from staunlabor.domain.experiments.xylophone import START_MELODY as XYLOPHONE_START_MELODY
+from staunlabor.domain.experiments.xylophone import Bar as XylophoneBar
+from staunlabor.domain.schemas.experiments import (
+    AirCushionIn,
+    BirdIn,
+    BirthdayIn,
+    CaesarIn,
+    CartPoleExhibitIn,
+    CloudChamberIn,
+    CoinSorterIn,
+    ConicsIn,
+    DepthIn,
+    DrumMembraneIn,
+    EchoTubeIn,
+    FireWhirlIn,
+    GraphiteIn,
+    HermannGridIn,
+    HotspotIn,
+    InkFractalIn,
+    MagdeburgIn,
+    PedalIn,
+    PenroseIn,
+    PupilIn,
+    RandomWalkIn,
+    RattlebackIn,
+    SinkingPlatformIn,
+    SolarIn,
+    SundialIn,
+    SuperconductorIn,
+    TableclothIn,
+    TaylorCouetteIn,
+    TeacupIn,
+    TerrellaIn,
+    TrianglesIn,
+    TuningForkIn,
+    VortexStreetIn,
+    VowelsIn,
+    XylophoneIn,
+)
+
+LATER_DEFAULTS: dict[str, object] = {
+    "wander": RandomWalkIn(steps=WANDER_STEPS, seed=WANDER_SEED, walkers=WANDER_WALKERS),
+    "drum": DrumMembraneIn.model_validate(
+        {**asdict(DrumMembrane()), "m": DRUM_START_M, "n": DRUM_START_N, "lamp_hz": DRUM_LAMP_HZ}
+    ),
+    "cartpole": CartPoleExhibitIn.model_validate(
+        {
+            "chain": {"length_m": CartPoleChain().length_m, "weight_kg": CartPoleChain().weight_kg},
+            **asdict(CartPoleController()),
+            "nudge_n_s": CARTPOLE_NUDGE_N_S,
+            "paths": [{"links": links, **asdict(path)} for links, path in CARTPOLE_PATHS.items()],
+            "limits": [
+                {"links": links, "rate_hz": rate, "latency_s": latency}
+                for links, row in CARTPOLE_LIMITS.items()
+                for rate, latency in row
+            ],
+        }
+    ),
+    "teacup": TeacupIn.model_validate(asdict(TeaCup())),
+    "birthday": BirthdayIn(variant=BIRTHDAY_VARIANT, births=BIRTHDAY_BIRTHS, seed=BIRTHDAY_SEED, people=0),
+    "rattleback": RattlebackIn.model_validate(asdict(RattlebackStone())),
+    "cloud": CloudChamberIn.model_validate(
+        {"chamber": asdict(CloudChamber()), "descent": asdict(CloudDescent()), "seed": CLOUD_SEED}
+    ),
+    "couette": TaylorCouetteIn.model_validate(
+        {**asdict(CouetteCylinders()), "inner_rpm": COUETTE_INNER_RPM, "outer_rpm": COUETTE_OUTER_RPM}
+    ),
+    "vowels": VowelsIn(
+        kind=VOWELS_START_KIND,
+        vowel=VOWELS_START_VOWEL,
+        temperature_c=VOWELS_TEMPERATURE_C,
+        pitch_hz=VOWELS_PITCH_HZ,
+        end="corrected",
+    ),
+    "penrose": PenroseIn(start=PENROSE_START, steps=PENROSE_STEPS),
+    "conics": ConicsIn.model_validate(asdict(ConicsSetup())),
+    "triangles": TrianglesIn.model_validate(asdict(TrianglesSetup())),
+    "tuningfork": TuningForkIn.model_validate(
+        {
+            **asdict(TuningFork()),
+            "at": TUNINGFORK_START_AT,
+            "mallet": "hard",
+            "distance_m": TUNINGFORK_START_DISTANCE_M,
+            "turn_deg": TUNINGFORK_START_TURN_DEG,
+        }
+    ),
+    "xylophone": XylophoneIn.model_validate(
+        {
+            **asdict(XylophoneBar()),
+            "at": XYLOPHONE_START_AT,
+            "angle_deg": XYLOPHONE_ANGLE_DEG,
+            "melody": XYLOPHONE_START_MELODY,
+        }
+    ),
+    "graphite": GraphiteIn.model_validate({**asdict(GraphiteLevitator()), "ring_m": GRAPHITE_RING_M}),
+    "caesar": CaesarIn(language=CAESAR_LANGUAGE, shift=CAESAR_SHIFT, seed=CAESAR_SEED),
+    "terrella": TerrellaIn.model_validate(asdict(Terrella())),
+    "sundial": SundialIn.model_validate({**asdict(SundialDial()), **asdict(SundialMoment())}),
+    "hermann": HermannGridIn.model_validate(asdict(HermannGrid())),
+    "depth": DepthIn.model_validate(
+        {**asdict(DepthDevice()), "scene": [asdict(t) for t in DEPTH_SCENE], "chosen": DEPTH_START_KIND}
+    ),
+    "echo": EchoTubeIn.model_validate(
+        {**asdict(EchoTube()), "hz": ECHO_CHOSEN_HZ, "call": ECHO_START_CALL, "place": ECHO_START_PLACE}
+    ),
+    "ink": InkFractalIn(
+        particles=INK_PARTICLES,
+        sticking=INK_STICKING,
+        seed=INK_SEED,
+        gap_mm=INK_GAP_M * 1000,
+        speed_mm_s=INK_SPEED_M_S * 1000,
+    ),
+    "superconductor": SuperconductorIn.model_validate(asdict(SuperconductorSetup())),
+    "bird": BirdIn.model_validate(asdict(BirdAir())),
+    "coins": CoinSorterIn.model_validate(asdict(CoinSorter())),
+    "sinking": SinkingPlatformIn.model_validate(asdict(SinkingPlatform())),
+    "tornado": FireWhirlIn.model_validate(asdict(FireWhirl())),
+    "pupil": PupilIn.model_validate({**asdict(PupilObserver()), "luminance_cd_m2": PUPIL_CD_M2}),
+    "hotspot": HotspotIn.model_validate(
+        {**asdict(HotspotMirror()), **asdict(HotspotLamp()), "source": HOTSPOT_SOURCE, "hand_m": HOTSPOT_HAND_M}
+    ),
+    "solar": SolarIn(source=SOLAR_SOURCE, distance_m=SOLAR_DISTANCE_M, covers=[0.0] * SOLAR_CELLS, bypass=False),
+    "vortex": VortexStreetIn.model_validate(asdict(VortexRod())),
+    "magdeburg": MagdeburgIn.model_validate(
+        {**asdict(MagdeburgHemispheres()), "strokes": 0, "horses": MAGDEBURG_HORSES, "teams": MAGDEBURG_TEAMS}
+    ),
+    "hover": AirCushionIn.model_validate(
+        {**asdict(HoverDisc()), "supply_pa": HOVER_SUPPLY_PA, "push_m_s": HOVER_PUSH_M_S}
+    ),
+    "pedal": PedalIn.model_validate({**asdict(PedalCup()), **asdict(PedalLoads()), "rider": PEDAL_RIDER}),
+    "tablecloth": TableclothIn.model_validate(asdict(Tablecloth())),
+}

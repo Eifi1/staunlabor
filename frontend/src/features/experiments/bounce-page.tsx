@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowDown } from "lucide-react";
-import { Button, LoadingState, ToggleGroup, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, LoadingState, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -13,7 +13,7 @@ import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { useRunning } from "./play";
-import { SoundSwitch, SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SoundSwitch, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { bounces, figures, state, type Bounces, type BouncingBall } from "./simulate/bounce";
 import { SIDE, VIEW_FRAME } from "./stage";

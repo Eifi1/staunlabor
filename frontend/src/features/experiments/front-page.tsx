@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, RestartButton, RunPauseButton, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { LoadingState, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -26,6 +26,7 @@ import {
 } from "./simulate/front";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RestartButton, RunPauseButton } from "./play-controls";
 
 /** Real seconds from the gate to the walls, at either scale: the clock runs
  *  as a share of the way, so a changed tank keeps the fronts' stage. */

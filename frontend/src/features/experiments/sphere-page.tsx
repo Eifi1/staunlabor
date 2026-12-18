@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Play } from "lucide-react";
-import { Button, LoadingState, ToggleGroup, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, LoadingState, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -30,6 +30,7 @@ import { SIDE, STAGE } from "./stage";
 import { useExperimentsDefaults, useSphereFigures } from "./use-experiments";
 import { RESISTANCE_FADE_M_S } from "./simulate/constants";
 import { STEP_S } from "./simulate/numerics";
+import { RestartButton, RunPauseButton } from "./play-controls";
 import { Equation } from "@eifi1/ui-kit/math";
 
 /** Who pushes the sphere: the reader's finger, a steady circle at a chosen

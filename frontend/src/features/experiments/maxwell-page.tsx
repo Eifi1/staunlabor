@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { AlertBanner, Button, LoadingState, ToggleGroup, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { AlertBanner, Button, LoadingState, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -26,7 +26,7 @@ import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RunPauseButton, SpeedToggle } from "./play-controls";
 import { G } from "./simulate/constants";
 import { Equation } from "@eifi1/ui-kit/math";
 

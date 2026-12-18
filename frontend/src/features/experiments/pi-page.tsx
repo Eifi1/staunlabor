@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { Shuffle } from "lucide-react";
 import {
   AlertBanner,
-  Button,
   Input,
   StaticLegend,
   seriesLegendEntries,
@@ -38,6 +37,7 @@ import {
 } from "./simulate/pi";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults, usePiDate } from "./use-experiments";
+import { IconAction } from "./play-controls";
 
 const SHORT_HUE = 2;
 const LONG_HUE = 4;
@@ -235,18 +235,16 @@ function PiPlay({
       title={t("experiments.pi.play.title")}
       hint={t("experiments.pi.play.hint", { first: FIRST_YEAR, last: LAST_YEAR })}
       actions={
-        <Button
+        <IconAction
+          icon={Shuffle}
+          label={t("experiments.pi.play.random")}
           variant="secondary"
-          size="sm"
           onClick={() => {
             const next = randomDate(Math.random());
             setText(isoOf(next));
             onDate(next);
           }}
-        >
-          <Shuffle className="size-4" aria-hidden />
-          {t("experiments.pi.play.random")}
-        </Button>
+        />
       }
     >
       <div className={`${SIDE.grid} ${SIDE.cap.xl}`}>

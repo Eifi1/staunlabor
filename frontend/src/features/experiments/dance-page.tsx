@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, RestartButton, RunPauseButton, Switch, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { LoadingState, Switch, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
@@ -24,7 +24,7 @@ import {
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { SPREAD, advance, fieldVM, figures, start, type Box, type Dance } from "./simulate/dance";
 import { SIDE } from "./stage";

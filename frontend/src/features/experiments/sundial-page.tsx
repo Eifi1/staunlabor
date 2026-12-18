@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Clock, Sun } from "lucide-react";
-import { Button, LoadingState, RunPauseButton, Slider, StatTile, StatTileGrid, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, LoadingState, Slider, StatTile, StatTileGrid, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
@@ -29,6 +29,7 @@ import { SIDE } from "./stage";
 import { EquationChart, SundialComputed, SundialModel, SundialTrick } from "./sundial-sections";
 import { DialView, clockText, dateText, spanText } from "./sundial-views";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 
 /** The run: an hour of the day a second on the page, two in the preview,
  *  through the true local times from 4 to 20 h. */

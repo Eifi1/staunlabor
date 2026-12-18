@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, RestartButton, RunPauseButton, useFrameLoop } from "@eifi1/ui-kit";
+import { LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -27,6 +27,7 @@ import { SIDE, STAGE } from "./stage";
 import { TrapezoidBuild, TrapezoidComputed, TrapezoidModel, TrapezoidTrick, clamp } from "./trapezoid-sections";
 import { BELIEVED_HUE, BelievedView, PictureView, TrueView } from "./trapezoid-views";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RestartButton, RunPauseButton } from "./play-controls";
 
 /** The window starts square-on, its tall end on the right, as it hangs at rest. */
 const START_DEG = 90;

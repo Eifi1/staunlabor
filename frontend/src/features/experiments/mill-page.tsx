@@ -1,6 +1,6 @@
 import { memo, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, RunPauseButton, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { LoadingState, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -18,6 +18,7 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { SHAPES, figures, makeMill, type Mill, type Shape } from "./simulate/mill";
 import { SIDE, STAGE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 
 /** The sliders' ranges: the shaft's turns a minute either way, the wheel's
  *  radius and its distance from the shaft in metres, its mass in kilograms. */

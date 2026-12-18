@@ -24,6 +24,7 @@ import {
 } from "./exhibits";
 import { RandomButton } from "./random-button";
 import { TOPICS_PATH } from "./topics";
+import { smallViewportHeight } from "@/shared/lib/viewport";
 
 /** A week, by its Monday (`YYYY-MM-DD`), as the reader's language writes the
  *  days from Monday to Sunday ("23.–29. Nov.", "Nov 23 – 29"). Formatted in
@@ -132,13 +133,13 @@ function useStageHeight(figure: HTMLElement | null, caption: HTMLElement | null)
   const [height, setHeight] = useState(() =>
     typeof window === "undefined"
       ? 320
-      : Math.round(Math.min(STAGE_MAX, Math.max(STAGE_MIN, window.innerHeight - 440))),
+      : Math.round(Math.min(STAGE_MAX, Math.max(STAGE_MIN, smallViewportHeight() - 440))),
   );
   useEffect(() => {
     if (!figure || !caption) return;
     const measure = () => {
       const top = figure.getBoundingClientRect().top + window.scrollY;
-      const room = window.innerHeight - top - caption.offsetHeight - STAGE_GAP;
+      const room = smallViewportHeight() - top - caption.offsetHeight - STAGE_GAP;
       const wide = window.matchMedia?.("(min-width: 768px)").matches ?? true;
       const byWidth = figure.clientWidth * (wide ? 0.5 : 0.625);
       setHeight(Math.round(Math.min(STAGE_MAX, Math.max(STAGE_MIN, Math.min(room, byWidth)))));

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, RunPauseButton, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -30,6 +30,7 @@ import {
 } from "./simulate/drum";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 
 /** The page's start, as the defaults carry it: the membrane, the mode it swings in, the lamp. */
 type DrumStart = Membrane & { m: number; n: number; lamp_hz: number };

@@ -124,7 +124,7 @@ export function SiteLayout() {
   );
 
   return (
-    <div className="flex min-h-dvh w-full flex-col bg-page">
+    <div className="flex min-h-svh w-full flex-col bg-page">
       <header className="sticky top-0 z-30 shrink-0 border-b border-subtle bg-page print:hidden">
         <div className="flex min-h-14 items-center gap-2 px-3 md:px-6">
           <NavDrawerButton

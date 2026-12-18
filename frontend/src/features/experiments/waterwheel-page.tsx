@@ -1,13 +1,13 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Switch, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Switch, useFrameLoop } from "@eifi1/ui-kit";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { settingNumber, useCheckSetting, useTakeCheckRequest } from "./check-setting";
 import {
   STEP_TAU,

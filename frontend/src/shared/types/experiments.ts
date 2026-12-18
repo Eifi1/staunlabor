@@ -400,7 +400,7 @@ export interface CannonBallRequest {
 }
 
 export interface BallStackRequest {
-  /** Bottom first: one, two or three. */
+  /** Bottom first: one to five. */
   balls: CannonBallRequest[];
   /** The bottom ball's underside when the stack is let go. */
   drop_m: number;
@@ -1896,6 +1896,281 @@ export interface TeacupRequest {
   depth_m: number;
 }
 
+// ── the rattleback ───────────────────────────────────────────────────────────
+
+/** The engine's `Stone` (`rattleback.py`): the centre of mass above the lowest
+ *  point, the curvatures across and along, their skew against the axes of
+ *  inertia, Bondi's α, β, γ. No route: the page asks the port
+ *  (`simulate/rattleback.ts`). */
+export interface RattlebackRequest {
+  height_m: number;
+  across: number;
+  along: number;
+  skew_deg: number;
+  alpha: number;
+  beta: number;
+  gamma: number;
+}
+
+// ── the birthday paradox ─────────────────────────────────────────────────────
+
+/** The page's first room (`birthday.py`): what counts as a match, how
+ *  birthdays fall, the room's seed and the people in it as the page starts. No
+ *  route: the page asks the port (`simulate/birthday.ts`). */
+export interface BirthdayRequest {
+  variant: "pair" | "triple" | "you";
+  births: "even" | "real";
+  seed: number;
+  people: number;
+}
+
+// ── Caesar's shift ───────────────────────────────────────────────────────────
+
+/** The page's start (`caesar_cipher.py`): the language whose letter shares
+ *  crack the text (and whose book it starts with), the wheel's shift, the
+ *  first run's seed. No route: the page asks the port (`simulate/caesar.ts`). */
+export interface CaesarRequest {
+  language: "de" | "en" | "fr" | "es" | "it";
+  shift: number;
+  seed: number;
+}
+
+// ── the talking tubes ────────────────────────────────────────────────────────
+
+/** The page's start (`vowel_tubes.py`): which tube for which vowel, the air's
+ *  temperature, the buzz's pitch and the open end. No route: the page asks
+ *  the port (`simulate/vowels.ts`). */
+export interface VowelsRequest {
+  kind: "straight" | "plates" | "mri";
+  vowel: "a" | "e" | "i" | "o" | "u";
+  temperature_c: number;
+  pitch_hz: number;
+  end: "corrected" | "ideal";
+}
+
+// ── the tuning fork's pure tone ──────────────────────────────────────────────
+
+/** The engine's `Fork` (`tuning_fork.py`) and the page's start: where the blow
+ *  lands, the mallet, the ear's distance and its direction from the tines'
+ *  line. No route: the page asks the port (`simulate/tuningfork.ts`). */
+export interface TuningForkRequest {
+  length_m: number;
+  thickness_m: number;
+  youngs_pa: number;
+  density_kg_m3: number;
+  at: number;
+  mallet: "hard" | "soft";
+  distance_m: number;
+  turn_deg: number;
+}
+
+// ── the sounding bars ────────────────────────────────────────────────────────
+
+/** The engine's `Bar` (`xylophone.py`) and the page's start: where the bar is
+ *  struck, the run's slope and its tune. No route: the page asks the port
+ *  (`simulate/xylophone.ts`). */
+export interface XylophoneRequest {
+  length_m: number;
+  thickness_m: number;
+  depth: number;
+  width: number;
+  youngs_pa: number;
+  density_kg_m3: number;
+  at: number;
+  angle_deg: number;
+  melody: "scale" | "jacques";
+}
+
+// ── the cloud chamber ────────────────────────────────────────────────────────
+
+/** The page's start (`cloud_chamber.py`): the engine's `Chamber` and
+ *  `Descent` and the first run's seed. No route: the page asks the port
+ *  (`simulate/cloud.ts`). */
+export interface CloudChamberRequest {
+  chamber: {
+    side_m: number;
+    height_m: number;
+    top_c: number;
+    plate_c: number;
+    threshold: number;
+    radon_bq_m3: number;
+  };
+  descent: { production_m: number; ground_mev: number; loss_mev_m: number };
+  seed: number;
+}
+
+// ── vortices in the gap ──────────────────────────────────────────────────────
+
+/** The engine's `Cylinders` (`taylor_couette.py`): the inner and the outer
+ *  radius, the water's height and its viscosity; and the page's start, the
+ *  inner and the outer cylinder's turns a minute. No route: the page asks the
+ *  port (`simulate/couette.ts`). */
+export interface TaylorCouetteRequest {
+  inner_radius_m: number;
+  outer_radius_m: number;
+  height_m: number;
+  viscosity_m2_s: number;
+  inner_rpm: number;
+  outer_rpm: number;
+}
+
+// ── kites and darts ──────────────────────────────────────────────────────────
+
+/** The page's start (`penrose.py`): the patch the cuts start from, the sun or
+ *  the star, and how often it is cut. No route: the page asks the port
+ *  (`simulate/penrose.ts`). */
+export interface PenroseRequest {
+  start: "sun" | "star";
+  steps: number;
+}
+
+// ── conic sections of light ──────────────────────────────────────────────────
+
+/** The engine's `Setup` (`laser_conics.py`): the beam's angle from the cone's
+ *  axis, °; the screen's angle to the axis, ° (90 straight across); the
+ *  screen's axle from the laser, m. No route: the page asks the port
+ *  (`simulate/conics.ts`). */
+export interface ConicsRequest {
+  half_angle_deg: number;
+  tilt_deg: number;
+  distance_m: number;
+}
+
+// ── one shadow for every triangle ────────────────────────────────────────────
+
+/** The engine's `Setup` (`central_projection.py`): the lamp's distance from
+ *  the wall, m; the cardboard triangle; the plane it is held in, tilted (its
+ *  top towards the wall) and turned (its right edge towards the lamp), °, and
+ *  where it crosses the lamp's perpendicular, m. No route: the page asks the
+ *  port (`simulate/triangles.ts`). */
+export interface TrianglesRequest {
+  lamp_m: number;
+  triangle: "equilateral" | "right" | "thin" | "obtuse";
+  tilt_deg: number;
+  turn_deg: number;
+  distance_m: number;
+}
+
+// ── floating over graphite ───────────────────────────────────────────────────
+
+/** The page's start (`diamagnetic_levitation.py`): the cube's edge, m; the
+ *  floor under it; the ring's face over the floor, m. No route: the page asks
+ *  the port (`simulate/graphite.ts`). */
+export interface GraphiteRequest {
+  edge_m: number;
+  floor: "pyrolytic" | "bismuth" | "edge" | "none";
+  ring_m: number;
+}
+
+// ── the vortex street ────────────────────────────────────────────────────────
+
+/** The engine's `Rod` (`vortex_street.py`): the rod's diameter, m; the
+ *  stream's speed, m/s; the liquid. No route: the page asks the port
+ *  (`simulate/vortex.ts`). */
+export interface VortexStreetRequest {
+  diameter_m: number;
+  speed_m_s: number;
+  liquid: "water" | "oil";
+}
+
+// ── the Magdeburg hemispheres ────────────────────────────────────────────────
+
+/** The engine's `Hemispheres` (`magdeburg.py`) and the page's start: the
+ *  strokes pumped, the horses in a team, two teams or one against a tree. No
+ *  route: the page asks the port (`simulate/magdeburg.ts`). */
+export interface MagdeburgRequest {
+  diameter_m: number;
+  stroke_l: number;
+  dead_l: number;
+  altitude_m: number;
+  strokes: number;
+  horses: number;
+  teams: "two" | "tree";
+}
+
+// ── floating on air ──────────────────────────────────────────────────────────
+
+/** The engine's `Disc` (`air_cushion.py`) and the page's start: the disc's
+ *  diameter, mass and thickness; the table's pressure, Pa; the push, m/s. No
+ *  route: the page asks the port (`simulate/hover.ts`). */
+export interface AirCushionRequest {
+  diameter_m: number;
+  mass_kg: number;
+  thickness_m: number;
+  supply_pa: number;
+  push_m_s: number;
+}
+
+// ── power from the legs ──────────────────────────────────────────────────────
+
+/** The engine's `Cup` and `Loads` (`pedal_generator.py`) and the page's start:
+ *  the rider whose power sets the cadence. No route: the page asks the port
+ *  (`simulate/pedal.ts`). */
+export interface PedalRequest {
+  water_kg: number;
+  start_c: number;
+  heater: boolean;
+  bulb: boolean;
+  led: boolean;
+  rider: "labourer" | "fit" | "cyclist";
+}
+
+// ── the tablecloth trick ─────────────────────────────────────────────────────
+
+/** The engine's `Tablecloth` (`tablecloth.py`) and the page's start: the pull,
+ *  m/s; the dish's friction on the cloth and on the bare table; the cloth's far
+ *  edge and the table's edge from the dish, m; the dish. No route: the page
+ *  asks the port (`simulate/tablecloth.ts`). */
+export interface TableclothRequest {
+  speed_m_s: number;
+  cloth_mu: number;
+  table_mu: number;
+  behind_m: number;
+  edge_m: number;
+  dish: "plate" | "glass" | "bottle";
+}
+
+// ── solar cells in a row ─────────────────────────────────────────────────────
+
+/** The page's start (`solar_cell.py`): the light, the lamp's distance, m, each
+ *  of the four cells' covered share, the bypass diodes. No route: the page
+ *  asks the port (`simulate/solar.ts`). */
+export interface SolarRequest {
+  source: "lamp" | "sun";
+  distance_m: number;
+  covers: number[];
+  bypass: boolean;
+}
+
+// ── the pupil and the light ──────────────────────────────────────────────────
+
+/** The page's start (`pupil.py`): the luminance, cd/m²; the observer's age,
+ *  years; the bright field's diameter, degrees; the eyes the light falls in.
+ *  No route: the page asks the port (`simulate/pupil.ts`). */
+export interface PupilRequest {
+  luminance_cd_m2: number;
+  age_years: number;
+  field_deg: number;
+  eyes: 1 | 2;
+}
+
+// ── the mirror's hot spot ────────────────────────────────────────────────────
+
+/** The page's start (`concave_heat.py`): the mirror (diameter, focal length,
+ *  reflectance), the lamp (power, face, distance), the light and the hand's
+ *  distance from the mirror, metres. No route: the page asks the port
+ *  (`simulate/hotspot.ts`). */
+export interface HotspotRequest {
+  diameter_m: number;
+  focal_m: number;
+  reflectance: number;
+  power_w: number;
+  face_m: number;
+  distance_m: number;
+  source: "lamp" | "sun";
+  hand_m: number;
+}
+
 // ── the terrella ─────────────────────────────────────────────────────────────
 
 /** The engine's `Terrella` (`terrella.py`): the magnet's field at the globe's
@@ -2154,6 +2429,26 @@ export interface ExperimentsDefaults {
   drum: DrumMembraneRequest;
   cartpole: CartPoleExhibitRequest;
   teacup: TeacupRequest;
+  rattleback: RattlebackRequest;
+  birthday: BirthdayRequest;
+  cloud: CloudChamberRequest;
+  couette: TaylorCouetteRequest;
+  vowels: VowelsRequest;
+  penrose: PenroseRequest;
+  conics: ConicsRequest;
+  triangles: TrianglesRequest;
+  tuningfork: TuningForkRequest;
+  xylophone: XylophoneRequest;
+  graphite: GraphiteRequest;
+  caesar: CaesarRequest;
+  vortex: VortexStreetRequest;
+  magdeburg: MagdeburgRequest;
+  hover: AirCushionRequest;
+  pedal: PedalRequest;
+  tablecloth: TableclothRequest;
+  pupil: PupilRequest;
+  hotspot: HotspotRequest;
+  solar: SolarRequest;
   terrella: TerrellaRequest;
   sundial: SundialRequest;
   hermann: HermannRequest;

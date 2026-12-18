@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowUpToLine, Hand } from "lucide-react";
-import { Button, Switch, useDebounce, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, Switch, useDebounce, useFrameLoop } from "@eifi1/ui-kit";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ExhibitFrame } from "./exhibit-frame";
@@ -11,7 +11,7 @@ import { HeldAnswer, useHeld, type Held } from "./held";
 import { KapitzaBuild, KapitzaComputed, KapitzaModel, KapitzaTrick } from "./kapitza-sections";
 import { KapitzaView } from "./kapitza-views";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   advance,

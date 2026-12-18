@@ -1,20 +1,20 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState, StaticLegend, seriesLegendEntries, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { Eraser, Flame } from "lucide-react";
-import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ExhibitFrame } from "./exhibit-frame";
+import { HUE, OrbitComputed, OrbitModel, OrbitTrick } from "./orbit-sections";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { IconAction, RunPauseButton, SpeedToggle } from "./play-controls";
 import {
   advance,
   begin,
@@ -36,15 +36,11 @@ import {
 } from "./simulate/orbit";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
-import { Equation } from "@eifi1/ui-kit/math";
 
 /** Seconds of flight a second on the screen: a low orbit in 9 s at the middle
  *  one, a wide ellipse in some seconds at the fastest. */
 const PACES = [120, 600, 3600] as const;
 type Pace = (typeof PACES)[number];
-
-/** The hues of the ball and its path, and of the trick's two lines. */
-const HUE = { ball: 0, low: 6, high: 2 } as const;
 
 /** A point of the path every this many steps (seconds of flight), and at
  *  most this many: a ball circling for ever draws its circle once. */
@@ -392,10 +388,13 @@ function OrbitPlay({
             <Flame className="size-4" aria-hidden />
             {t("experiments.orbit.play.fire")}
           </Button>
-          <Button variant="secondary" size="sm" disabled={past.length === 0 && !frame.fired} onClick={() => reset(c)}>
-            <Eraser className="size-4" aria-hidden />
-            {t("experiments.orbit.play.clear")}
-          </Button>
+          <IconAction
+            icon={Eraser}
+            label={t("experiments.orbit.play.clear")}
+            variant="secondary"
+            disabled={past.length === 0 && !frame.fired}
+            onClick={() => reset(c)}
+          />
           <RunPauseButton
             running={running}
             onRunningChange={setRunning}
@@ -467,56 +466,7 @@ function OrbitPlay({
               reset(next);
             }}
           />
-          <Figures
-            tiles={[
-              {
-                key: "speed",
-                label: t("experiments.orbit.figures.speed"),
-                value: speedMS(flight) / 1000,
-                digits: 2,
-                unit: "km/s",
-              },
-              {
-                key: "height",
-                label: t("experiments.orbit.figures.height"),
-                value: Math.max(0, heightM(flight)) / 1000,
-                digits: 0,
-                unit: "km",
-              },
-              { key: "time", label: t("experiments.orbit.figures.time"), value: flight.t / 60, digits: 1, unit: "min" },
-              {
-                key: "ground",
-                label: t("experiments.orbit.figures.ground"),
-                value: groundM(flight) / 1000,
-                digits: 0,
-                unit: "km",
-              },
-              { key: "laps", label: t("experiments.orbit.figures.laps"), value: flight.laps, digits: 0 },
-              {
-                key: "lap",
-                label: t("experiments.orbit.figures.lap"),
-                value: frame.lastLap ? frame.lastLap.period_s / 60 : null,
-                digits: 1,
-                unit: "min",
-              },
-              {
-                key: "circle",
-                label: t("experiments.orbit.figures.circle"),
-                value: circle / 1000,
-                digits: 2,
-                unit: "km/s",
-                held: !answered,
-              },
-              {
-                key: "escape",
-                label: t("experiments.orbit.figures.escape"),
-                value: escape / 1000,
-                digits: 2,
-                unit: "km/s",
-                held: !answered,
-              },
-            ]}
-          />
+          <OrbitFigures flight={flight} lastLap={frame.lastLap} circle={circle} escape={escape} answered={answered} />
           {held && <HeldAnswer held={held}>{null}</HeldAnswer>}
         </div>
       </div>
@@ -524,135 +474,73 @@ function OrbitPlay({
   );
 }
 
-/** The trick's chart: how low and how high the path goes, fired level at
- *  each speed from the reader's mountain, from a dropped ball to the escape. */
-const CHART_SPEEDS = 160;
-/** The chart's top: the picture's edge. */
-const CHART_TOP_KM = (FAR_M - EARTH_RADIUS_M) / 1000;
-
-function OrbitTrick({ c }: { c: Cannon | null }) {
+/** The shot's figures beside the picture; the circle's and the escape's speed
+ *  wait for the answer. */
+function OrbitFigures({
+  flight,
+  lastLap,
+  circle,
+  escape,
+  answered,
+}: {
+  flight: Flight;
+  lastLap: Lap | null;
+  /** The circular and the escape speed from the mountain, m/s. */
+  circle: number;
+  escape: number;
+  answered: boolean;
+}) {
   const { t } = useTranslation();
-  const locale = useLocale();
-  const hue = useChartHue();
-  const height = c?.height_m ?? null;
-  const chart = useMemo(() => {
-    if (height === null) return null;
-    const escape = escapeSpeedMS(height);
-    const rows = Array.from({ length: CHART_SPEEDS }, (_, i) => {
-      const v = (escape * i) / CHART_SPEEDS;
-      const r0 = EARTH_RADIUS_M + height;
-      const far = farSideM({ height_m: height, speed_m_s: v }) ?? Infinity;
-      const high = (Math.max(r0, far) - EARTH_RADIUS_M) / 1000;
-      return {
-        v: v / 1000,
-        low: (Math.min(r0, far) - EARTH_RADIUS_M) / 1000,
-        high: high <= CHART_TOP_KM ? high : null,
-      };
-    });
-    const series = [
-      { key: "high", label: t("experiments.orbit.chart.high"), color: hue(HUE.high) },
-      { key: "low", label: t("experiments.orbit.chart.low"), color: hue(HUE.low) },
-    ];
-    return (
-      <figure className="space-y-1">
-        <SeriesChart
-          rows={rows}
-          series={series}
-          axes={[
-            {
-              id: "y",
-              title: `${t("experiments.orbit.chart.height")} (km)`,
-              format: (v) => formatNumber(v, 0, locale),
-              domain: [-EARTH_RADIUS_M / 1000, CHART_TOP_KM],
-            },
-          ]}
-          x={{
-            key: "v",
-            title: `${t("experiments.orbit.chart.speed")} (km/s)`,
-            format: (v) => formatNumber(v, 1, locale),
-          }}
-          references={[
-            { axis: "y", value: 0, label: t("experiments.orbit.chart.ground") },
-            { axis: "x", value: circularSpeedMS(height) / 1000, label: t("experiments.orbit.chart.circle") },
-          ]}
-        />
-        <StaticLegend entries={seriesLegendEntries(series)} />
-        <figcaption className="text-center text-caption text-muted">
-          {t("experiments.orbit.chart.caption", { km: formatNumber(height / 1000, 0, locale) })}
-        </figcaption>
-      </figure>
-    );
-  }, [height, t, hue, locale]);
-  if (!chart) return <LoadingState className="py-6" label={t("common.loading")} />;
   return (
-    <>
-      <p>{t("experiments.orbit.sweet.fall")}</p>
-      <p>{t("experiments.orbit.sweet.lands")}</p>
-      {chart}
-      <p>{t("experiments.orbit.sweet.ellipse")}</p>
-    </>
-  );
-}
-
-function OrbitModel() {
-  const { t } = useTranslation();
-  const s = (key: string) => t(`experiments.orbit.symbols.${key}`);
-  return (
-    <>
-      <p>{t("experiments.orbit.model.intro")}</p>
-      <Equation
-        tex={String.raw`a = \frac{GM}{r^2}`}
-        reads={t("experiments.orbit.model.gravity")}
-        symbols={[
-          { tex: "a", meaning: s("a"), unit: "m/s²" },
-          { tex: "GM", meaning: s("gm"), unit: "m³/s²" },
-          { tex: "r", meaning: s("r"), unit: "m" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`\frac{v_c^2}{r} = \frac{GM}{r^2} \quad\Rightarrow\quad v_c = \sqrt{\frac{GM}{r}}`}
-        reads={t("experiments.orbit.model.circle")}
-        symbols={[{ tex: "v_c", meaning: s("vc"), unit: "m/s" }]}
-      />
-      <Equation
-        tex={String.raw`T = 2\pi\sqrt{\frac{r^3}{GM}}`}
-        reads={t("experiments.orbit.model.period")}
-        symbols={[{ tex: "T", meaning: s("t"), unit: "s" }]}
-      />
-      <Equation
-        tex={String.raw`\varepsilon = \tfrac12\,v^2 - \frac{GM}{r}`}
-        reads={t("experiments.orbit.model.energy")}
-        symbols={[
-          { tex: String.raw`\varepsilon`, meaning: s("eps"), unit: "J/kg" },
-          { tex: "v", meaning: s("v"), unit: "m/s" },
-        ]}
-      />
-      <Equation
-        tex={String.raw`v_e = \sqrt{\frac{2\,GM}{r}} = \sqrt{2}\;v_c`}
-        reads={t("experiments.orbit.model.escape")}
-        symbols={[{ tex: "v_e", meaning: s("ve"), unit: "m/s" }]}
-      />
-    </>
-  );
-}
-
-/** How the engine computes the shot: two coordinates, stepped together. */
-function OrbitComputed() {
-  const { t } = useTranslation();
-  const s = (key: string) => t(`experiments.orbit.symbols.${key}`);
-  return (
-    <>
-      <Equation
-        tex={String.raw`\ddot x = -\frac{GM\,x}{r^3}, \qquad \ddot y = -\frac{GM\,y}{r^3}, \qquad r = \sqrt{x^2 + y^2}`}
-        reads={t("experiments.orbit.computed.system")}
-        symbols={[
-          { tex: "x", meaning: s("x"), unit: "m" },
-          { tex: "y", meaning: s("y"), unit: "m" },
-          { tex: "r", meaning: s("r"), unit: "m" },
-          { tex: "GM", meaning: s("gm"), unit: "m³/s²" },
-        ]}
-      />
-      <p>{t("experiments.orbit.computed.left_out")}</p>
-    </>
+    <Figures
+      tiles={[
+        {
+          key: "speed",
+          label: t("experiments.orbit.figures.speed"),
+          value: speedMS(flight) / 1000,
+          digits: 2,
+          unit: "km/s",
+        },
+        {
+          key: "height",
+          label: t("experiments.orbit.figures.height"),
+          value: Math.max(0, heightM(flight)) / 1000,
+          digits: 0,
+          unit: "km",
+        },
+        { key: "time", label: t("experiments.orbit.figures.time"), value: flight.t / 60, digits: 1, unit: "min" },
+        {
+          key: "ground",
+          label: t("experiments.orbit.figures.ground"),
+          value: groundM(flight) / 1000,
+          digits: 0,
+          unit: "km",
+        },
+        { key: "laps", label: t("experiments.orbit.figures.laps"), value: flight.laps, digits: 0 },
+        {
+          key: "lap",
+          label: t("experiments.orbit.figures.lap"),
+          value: lastLap ? lastLap.period_s / 60 : null,
+          digits: 1,
+          unit: "min",
+        },
+        {
+          key: "circle",
+          label: t("experiments.orbit.figures.circle"),
+          value: circle / 1000,
+          digits: 2,
+          unit: "km/s",
+          held: !answered,
+        },
+        {
+          key: "escape",
+          label: t("experiments.orbit.figures.escape"),
+          value: escape / 1000,
+          digits: 2,
+          unit: "km/s",
+          held: !answered,
+        },
+      ]}
+    />
   );
 }

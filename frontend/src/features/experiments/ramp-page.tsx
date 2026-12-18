@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowDownRight, ArrowUpLeft } from "lucide-react";
-import { Button, RunPauseButton, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { RampRequest } from "@/shared/types/experiments";
@@ -12,7 +12,7 @@ import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setti
 import { useGlidingTones, type Voice } from "./doppler-sound";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
-import { SoundSwitch } from "./play-controls";
+import { RunPauseButton, SoundSwitch } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { RampBuild, RampComputed, RampModel, RampTrick } from "./ramp-sections";
 import { BellTable, PlaceChart, RampView } from "./ramp-views";

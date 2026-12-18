@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowDownToLine } from "lucide-react";
-import { Button, LoadingState, RestartButton, RunPauseButton, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, LoadingState, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
@@ -26,6 +26,7 @@ import {
 } from "./simulate/sinking";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RestartButton, RunPauseButton } from "./play-controls";
 
 /** The page's sliders: the drop, the start's acceleration and the top speed. */
 const DROP = { min: DROP_M[0], max: DROP_M[1] };

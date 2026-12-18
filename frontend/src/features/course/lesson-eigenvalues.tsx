@@ -102,7 +102,7 @@ function ScalarWidget() {
               ]}
               axes={[{ id: "y", title: "x (–)", format: (v) => formatNumber(v, 1, locale) }]}
               x={{ key: "x", title: `${t("course.axis.time")} (s)`, format: (v) => formatNumber(v, 1, locale) }}
-              height="min(14rem, 40dvh)"
+              height="min(14rem, 40svh)"
               valueFormat={(v) => formatNumber(v, 3, locale)}
               maxRows={PLOT_ROWS}
             />
@@ -203,7 +203,7 @@ function PolesWidget() {
               ]}
               axes={[{ id: "y", title: "y (–)", format: (v) => formatNumber(v, 1, locale) }]}
               x={{ key: "x", title: `${t("course.axis.time")} (ms)`, format: (v) => formatNumber(v, 0, locale) }}
-              height="min(18rem, 50dvh)"
+              height="min(18rem, 50svh)"
               valueFormat={(v) => formatNumber(v, 3, locale)}
               maxRows={PLOT_ROWS}
             />

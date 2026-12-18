@@ -28,6 +28,7 @@ export function SliderField({
   hint,
   disabled,
   marks,
+  readoutClassName,
   onChange,
 }: {
   label: string;
@@ -56,6 +57,10 @@ export function SliderField({
   /** Ticks under the track (the kit's `marks`), visual only: a value worth
    *  finding on it, as the buckling ruler's critical load once found. */
   marks?: ReadonlyArray<number | SliderMark>;
+  /** The typed number's width (the kit's, default `w-32`): wider for a value
+   *  of many digits beside its unit, as the pupil's 0.0001 to 10 000 cd/m²,
+   *  which the default cut to "1000". */
+  readoutClassName?: string;
   onChange: (next: number) => void;
 }) {
   return (
@@ -72,6 +77,7 @@ export function SliderField({
       zeroStop={zeroStop}
       disabled={disabled}
       marks={marks}
+      readoutClassName={readoutClassName}
       onChange={onChange}
       className="space-y-1"
     />

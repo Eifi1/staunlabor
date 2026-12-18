@@ -22,6 +22,11 @@ import { useChartHue } from "@/shared/state/palette-store";
 import type { Ball } from "./simulate/cannon";
 import { VIEW_FRAME } from "./stage";
 
+/** Each ball's hue, bottom first, and the force chart's for the contact under
+ *  it: every other one of the palette's eight, then the ochre, since the ninth
+ *  would be the bottom ball's green again. */
+export const BALL_HUES = [0, 2, 4, 6, 3];
+
 export function CannonView({
   balls,
   y,
@@ -49,7 +54,7 @@ export function CannonView({
   const { t } = useTranslation();
   const locale = useLocale();
   const hue = useChartHue();
-  const colours = [hue(0), hue(2), hue(4)];
+  const colours = BALL_HUES.map(hue);
 
   const closeFloor = 0.04 * closeTopM;
   const closeHalf = 0.375 * (closeTopM + closeFloor);

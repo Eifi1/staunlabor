@@ -1,10 +1,13 @@
 """The ball cannon, checked: the stack's fall against the textbook fall with
-the air's drag, and one ball meeting the floor without loss against Hertz's
+the air's drag, one ball meeting the floor without loss against Hertz's
 contact, its deepest squash and duration, and the momentum the floor turns
-round.
+round, and the textbook's model the page sets beside five balls: hits one
+after another, elastic, each by the formula for two bodies.
 
 What the page shows: the figures of its route (``figures``), the contact table
-among them. One ball alone, so that every contact is one a reader can work out.
+among them. One ball alone, so that every contact is one a reader can work out;
+five for the textbook's model, which no source states for a stack (Harter's
+paper of 1971, which does, was not to be read), so the chain is a step of ours.
 """
 
 from __future__ import annotations
@@ -54,8 +57,19 @@ _IMPULSE = Source(
     "of momentum is exactly equal to the impulse that was applied: J⃗ = Δp⃗.",
 )
 
+_ELASTIC = Source(
+    cite="Wikipedia, “Elastic collision”, §Equations, One-dimensional Newtonian",
+    url="https://en.wikipedia.org/wiki/Elastic_collision",
+    quote="These equations may be solved directly to find vA2,vB2 when vA1,vB1 are known: "
+    "vA2 = (mA − mB)/(mA + mB) vA1 + 2mB/(mA + mB) vB1, vB2 = 2mA/(mA + mB) vA1 + (mB − mA)/(mA + mB) vB1. … "
+    "In the limiting case where mA is much larger than mB, … the heavier mass hardly changes velocity, while the "
+    "lighter mass bounces off, reversing its velocity plus approximately twice that of the heavy one.",
+)
+
 #: The exhibit's stack, three balls from a metre.
 _EXHIBIT = engine.BallStack()
+#: Five: the exhibit's three and the page's fourth and fifth, 3.5 and 2.5 cm.
+_FIVE = engine.BallStack(balls=tuple(engine.Ball(d) for d in (0.10, 0.07, 0.05, 0.035, 0.025)))
 #: Its bottom ball alone, meeting the floor without loss.
 _ONE = engine.BallStack(balls=(engine.Ball(0.10),), floor_restitution=1.0)
 
@@ -95,6 +109,19 @@ def _contact_s(stack: engine.BallStack) -> float:
     n = 20000
     integral = sum(2 * s / math.sqrt(1 - (1 - s * s) ** 2.5) for s in ((j + 0.5) / n for j in range(n))) / n
     return 2 * (25 * m * m / (16 * k * k * v)) ** 0.2 * integral
+
+
+def _one_after_another(stack: engine.BallStack) -> float:
+    """The top ball's speed leaving, each hit alone and elastic: the floor,
+    endlessly heavy, sends the bottom ball back at v (vA2 = −vA1 as mB grows
+    without end); then each ball, still falling at v, is B to the ball below
+    it, A, leaving at u: vB2 = (2mA·u + (mA − mB)·v)/(mA + mB), bottom to top."""
+    v = _impact_m_s(stack)
+    up = v
+    for lower, upper in zip(stack.balls, stack.balls[1:], strict=False):
+        m_a, m_b = _mass(lower), _mass(upper)
+        up = 2 * m_a / (m_a + m_b) * up + (m_b - m_a) / (m_a + m_b) * -v
+    return up
 
 
 def _floor_contact(stack: engine.BallStack) -> engine.Contact:
@@ -167,5 +194,16 @@ CASES: tuple[Case, ...] = (
         sources=(_IMPULSE, _CONTACT_TIME),
         derived=True,
         setting=_setting(_ONE),
+    ),
+    Case(
+        key="five_ideal",
+        unit="m/s",
+        expected=lambda: _one_after_another(_FIVE),
+        measured=lambda: engine.figures(_FIVE).launches[-1].ideal_launch_m_s,
+        # The same arithmetic rearranged, on the fall's speed: 10⁻¹⁵.
+        tolerance=1e-10,
+        sources=(_ELASTIC, _FALL),
+        derived=True,
+        setting=_setting(_FIVE),
     ),
 )

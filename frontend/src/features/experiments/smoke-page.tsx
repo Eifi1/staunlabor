@@ -1,7 +1,7 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { Button, Chip, Switch, svgPoint, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, Chip, Switch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SmokeExhibitRequest, SmokeFigures } from "@/shared/types";
@@ -18,6 +18,7 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { useRunning } from "./play";
 import { STAGE } from "./stage";
 import { useExperimentsDefaults, useSmokeFigures } from "./use-experiments";
+import { RestartButton, RunPauseButton } from "./play-controls";
 
 /** How long a ring's flight is drawn, seconds, and how many particles carry its smoke. */
 const FLIGHT_S = 6;

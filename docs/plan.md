@@ -705,6 +705,96 @@ stands open. The 66 others hold a real answer and no button sets it; they keep
 «Antwort zeigen». The metronomes' "now they agree" waits for them to agree
 (Marcel, 2026-12-15: "Ja").
 
+## The ninth series: twenty more exhibits and a ball cannon of five, every topic to seventeen (decided 2026-12-17)
+
+Marcel, 2026-12-17: "Starte einen neuen Lauf mit neuen Experimenten. Welche
+20 Experimente würden als nächstes auf dem Plan stehen?", then, on the
+proposal: "Haben wir die Impulsschleuder nicht schon? Aber vielleicht das
+Experiment auf bis zu 5 Bälle erweitern. … Ansonsten so bauen." The stacked
+balls are the ball cannon's (`cannon`, one to three balls), so the proposal's
+sixth row went. Asked whether the cannon should take five (the cost, measured:
+the server's part, the cascade up to the launch, from 0.12–0.20 s to
+0.26–0.41 s, 1.2 s at worst; the browser's whole drop from 0.2 s to 0.4–0.8 s;
+an engine change unchecks the cannon) and what should stand in the sixth place
+instead, he said: "Ja, Kugelkanone auf 5 Bälle und Solarmobile als Nummer 20".
+The 135 leave every topic but oscillation at 14 or 15; with the twenty below,
+all but oscillation stand at 16 to 19:
+
+| Topic | 135 | +20 | 155 |
+| --- | --- | --- | --- |
+| flow | 14 | 3 | 17 |
+| chance | 14 | 3 | 17 |
+| heat | 14 | 3 | 17 |
+| sound | 14 | 3 | 17 |
+| momentum | 14 | 2 | 16 |
+| perception | 15 | 2 | 17 |
+| electricity | 15 | 2 | 17 |
+| angular momentum | 15 | 2 | 17 |
+| energy | 15 | 2 | 17 |
+| equilibrium | 15 | 3 | 18 |
+| light | 15 | 4 | 19 |
+| geometry | 15 | 3 | 18 |
+| oscillation | 20 | 0 | 20 |
+
+Eighteen of the twenty have a model in the museum's Explorer list (as
+fetched on 2026-12-17, 514 entries); the tablecloth trick and the birthday
+paradox are classics. Checked as each was built: fifteen show what an exhibit
+there shows, the vortex street, the air cushion and the Penrose tiling only in
+part (a tank with eddies behind several bodies; paper things built to float; a
+tiling laid by hand), so the line "most … inspired by" holds of 99 of 155
+clearly, 117 with those in part. A title that was the museum's own words was
+renamed before it was built (the rattleback's «Wackelstein»), and "the hot
+mirror", a filter's name, became the mirror's hot spot. The rows were written
+from memory and are rewritten here from what the builders read.
+
+| # | Exhibit (id) | At the exhibit | Checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The vortex street (vortex) | Behind a round rod in a stream two eddies stand still; from Re ≈ 47 they break away by turns, left and right, and swim off in two staggered rows. | The onset Re ≈ 47 (Wikipedia, after Jackson 1987 and Provansal et al. 1987); Roshko's St = 0.212·(1 − 21.2/Re) and 0.212·(1 − 12.7/Re) (NACA Report 1191, 1954); the eddies from Re 6.29 (Sen, Mittal & Biswas 2009), 0.93 D at Re 20 (Coutanceau & Bouard); Kármán's h/λ = 0.281 (Lamb §156); the street at 0.81·U (Kim & Wu 2017) | flow | Strömungswanne, in part |
+| 2 | The vortices in the gap (couette) | Two cylinders with water between: once the inner one turns faster than a limit (2.27 turns a minute here), the water breaks into stacked rings, each as tall as the gap; with the outer turning along at η² of its rate or more, or the inner still, they never come. | Couette's profile and Rayleigh's criterion (Wikipedia, after Davey 1962, Rayleigh 1917, Chandrasekhar); the onset as the least eigenvalue of the linearised equations by Runge–Kutta shooting (94.73 at η = 0.8); the narrow gap against Taylor's thin-gap 1708 (1707.76 as μ → 1) and k_c = 3.117 (Bian et al. 2026); the wide gap against Esser & Grossmann's eq. (7), 3 % above; Taylor 1923 not readable | flow, angular momentum | Doppelwand-Zylinder |
+| 3 | The stone that spins back (rattleback) | Spun one way it turns on; the other way it pitches end over end, stops and turns back: anticlockwise after 1.37 turns (3.6 s), clockwise only after 10.9 turns (25.9 s). | Kondo & Nakanishi 2017 with Garcia & Hubbard's parameter set (ω_p 1.44 and ω_r 0.602·√(g/a), K_p 0.553, back at ≈112 and ≈810 t̃); Garcia & Hubbard 1988; Walker 1895 | angular momentum, equilibrium | Chembongo |
+| 4 | Floating over graphite (graphite) | A magnet cube in a box with a graphite floor under a ring magnet: lowered, the ring lifts it off the floor, where it floats at most 2.25 mm up, within a window of 16.24 mm of the ring's height; lower still, it shoots up to the lid. | Simon, Heflinger & Geim 2001 (the image χ/2, one slab's force and gradient, eqs. 20–21; the ring's field, eq. 34; Table I's χ⊥ = −450·10⁻⁶); Earnshaw through Simon et al. and Berry & Geim 1997 (the frog's 1400.9 T²/m) | electricity, equilibrium | Magnetisches Gleichgewicht |
+| 5 | Power from the legs (pedal) | A rider turns a generator; switching the cup's heater on makes the pedals heavy at once. 100 W boil 2.5 dl in 24.7 minutes and 142 kcal; from the socket the same heat costs 0.65 Rappen. | "Human power" (75 W a shift, 50–150 W and 440 W an hour, the muscles' 25 %); water's 4184 J/(kg·K) and Newton's cooling with the heater (derived); a DC generator's E = kω, τ = kI and Joule's I²R (machine assumed); ElCom's 2027 median, 26.5 Rp./kWh | energy, electricity | Tretgenerator |
+| 6 | Solar cells in a row (solar) | A lamp on four cells in series turns a little motor (1301 rpm at 30 cm); cover nine tenths of one cell and it stops; a bypass diode on each cell keeps it above 1152 rpm. | PVEducation's single-diode cell and its commercial parameters, the series string (V1 + V2 = 0), the hot spot and the bypass diode; Green's fill factors; the DC motor's I = (V − kω)/R; Shockley & Queisser (30 % at 1.1 eV; about 32 % for silicon) | energy, light | Solarmobile |
+| 7 | Floating on air (hover) | A disc lifts where the table's air pressure exceeds its weight per area (paper 0.78 Pa, the puck 52 Pa) and, pushed at 1 m/s, glides 47.5 m where the bare table stops it after 17 cm. | Leishman's plenum model (Δp = W/A, Bernoulli's leak, momentum drag ṁV; ERAU); plane Poiseuille flow in the film (derived); Couette shear; an orifice's C_d 0.61; the drag equation; v²/(2μg) | momentum, flow | Luftkissen, in part |
+| 8 | The tablecloth trick (tablecloth) | Jerked away, the cloth leaves the plate nearly where it stood; pulled slowly, the plate comes along and falls. 3.07 m/s keeps it under 2 cm. | The German IPhO selection's «Zaubertrick» (2024): v_min = (√(1+μ_D/μ_T) + 1/√(1+μ_D/μ_T))·√(Rμ_D g/2) = 1.1 m/s, the slide (u²/2g)(1/μ_D+1/μ_T), κ ≥ 1; UCSB's measured μ_k 0.16; the friction's impulse μ_D·m·g·t (derived) | momentum | – |
+| 9 | Muons in the mist (cloud) | Tracks of muons, about one a square centimetre a minute, and short thick alphas from radon, in supersaturated alcohol vapour above a plate colder than −25 °C; without time dilation hardly any muon would reach the ground. | PDG 2022 (1 cm⁻² min⁻¹, cos²θ, 15 km, 2.4 GeV → 15 km); Frisch & Smith 1963 (8.4; 563 → 412 an hour); Geiger's rule against NIST ASTAR; Antoine through the CRC points, Clausius–Clapeyron against 44.0 kJ/mol | chance, heat | Nebelkammer |
+| 10 | Cracking Caesar's shift (caesar) | A text shifted on the wheel is cracked from its letters' counts; German nine times in ten from 14 letters, the commonest letter alone not at 100. | Wikipedia's example; Beutelspacher's German shares (Lewand's English); Pearson's χ² over the 26 shifts (Practical Cryptography's key 7); Shannon's unicity distance, 26! keys | chance | Das Rad Caesars; Knack den Code, in part |
+| 11 | The birthday paradox (birthday) | People enter a room one by one and pin their birthdays on a calendar; among 23 two share one with 50.73 %; three on one day need 88, someone with your birthday 253 others. | Wikipedia "Birthday problem" (0.507297; 1 + Q(365) = 24.61659; 253); Diaconis & Mosteller 1989 (88 for three, after McKinney and Levin); US births 2000–2014 (SSA via FiveThirtyEight): still 23, three from 87 | chance | – |
+| 12 | The tuning fork's pure tone (tuningfork) | Struck hard, the clang's overtones at 6.27 and 17.55 times the fundamental die within a second or two; the pure tone stays, quiet close by at about 55° from the tines' line, and across them far off. | The clamped beam's roots (Wikipedia); Russell 2000's linear quadrupole (54° and 5 dB at kr = 0.39); Russell 2020's 6.26 and the clang's node; a fork's Q ≈ 1000 | sound | Grosse Stimmgabeln |
+| 13 | The sounding bars (xylophone) | A ball rolls down over eight bars on a slope and plays a tune; a bar's overtones stand at 2.76 and 5.40 times its tone and an octave up takes L/√2, 29 % shorter, until an undercut tunes them 1 : 3 : 6 or 1 : 4 : 9. | The free–free beam's roots (Wikipedia); a uniform bar's nodes at 22.4 % (Vibraphone); Murata, Matsumoto & Nakamura 2023's measured rosewood bars; Orduña-Bustamante 1991's parabolic undercut; the rolling ball's a = g·sin α/(1 + 2/5) | sound | Kugelbahnmusik |
+| 14 | The talking tubes (vowels) | One reed's buzz through tubes shaped inside like a vocal tract comes out as a, e, i, o or u; a straight 17.5 cm tube gives 490, 1471 and 2452 Hz. | A closed tube's (2n−1)·c/4L with the speed of sound; Levine & Schwinger's end correction; Story's MRI tract against his calculated formants (JASA 2008); Arai's plate tubes (Acoust. Sci. & Tech. 2007) against Hillenbrand et al.'s 45 men (JASA 1995) | sound, perception | Vokaltröten |
+| 15 | The pupil and the light (pupil) | One eye lit, both pupils narrow alike; of the eight decades from a moonless night to noon the pupil takes a factor of 12.3 (at most 17.1, at 20), the retina the rest. | Watson & Yellott's unified formula (*J. Vision* 2012): Stanley & Davies' D_SD of F = L·a·M(e), M(1) = 0.1, aged from 28.58 years; their Figures 17 (4.839 mm) and 19 (slope 0.836772); Winn et al.'s line; the troland T = L·p | perception, light | Automatische Augenblende |
+| 16 | The Magdeburg hemispheres (magdeburg) | Pumped stroke by stroke, the air presses the halves together: 17.9 kN at 50 cm with a tenth of the air left after 79 strokes, more than 22 horses' steady pull; 19.9 kN with none. | (p₀ − p)·π·r² (English and German Wikipedia); the pump's strokes by Boyle's law with a dead space, p* = p₀·d/(v + d) (derived; *New International Encyclopædia* 1905); Watt's 180 lbf a horse, one team's pull (German Wikipedia; Guericke 1672, III.23); the standard atmosphere at the Säntis | heat, equilibrium | Magdeburger Kugel |
+| 17 | The mirror's hot spot (hotspot) | A concave mirror gathers a heat lamp's light into the lamp's image, not the focus: there the hand gets hot and the whole mirror glows. | The mirror equation and magnification; radiance kept along the rays, E = R·L·π·sin²θ (étendue); Philips' 92 % and the reflector's doubling; Sunlight's 48.5 MW/m² limit; Stefan–Boltzmann for a black card | heat, light | Heisses Licht |
+| 18 | Conic sections of light (conics) | A laser beam circling on a cone draws a circle, an ellipse, a parabola or a hyperbola's branch on a screen the visitor turns; parallel to the beam, the line no longer closes. | ε = cos β/cos α, p = s_z·tan α, the vertices x₁,₂ and the parabola's x_S = s_z/tan 2α (Wikipedia de, "Kegelschnitt"); Dandelin's spheres: foci, directrices, \|PF₁\| ± \|PF₂\| = 2a (Wikipedia, "Dandelin spheres", "Dandelinsche Kugel") | geometry, light | Kegelschnitt mit Laser |
+| 19 | Kites and darts (penrose) | Two shapes, kite and dart, cut again and again from a sun or a star: after five cuts 445 kites to 275 darts, the ratio tending to φ; the pattern never repeats. | Wikipedia (after Gardner 1997): the substitution matrix [[2,1],[1,1]]ⁿ with Fibonacci numbers, the area ratio φ, the seven vertex figures, the ace; de Bruijn 1981's rhombs with Austin's thick:thin = τ (derived) | geometry | Penrose Parkett, in part |
+| 20 | One shadow for every triangle (triangles) | Four cardboard triangles (equilateral, right-angled, long and thin, obtuse), each held right in a point lamp's light, throw a shadow that covers an equilateral triangle on the wall; from a lamp too close, shapes with two angles below the light's spread cannot. | The perspective-three-point problem (Grunert 1841, as given by Haralick et al. 1994; Wikipedia's P3P); the intercept theorem; the cross-ratio kept by central projection (Wikipedia, "Zentralprojektion") | geometry | Alle Dreiecke sind gleich |
+
+In reserve: the bathtub vortex (Auslaufwirbel), the standing water sheet, the
+slow bubbles, the settling column, the light spiral, Newton's rings, Iceland
+spar, the grease-spot photometer, the cat's eye, «Was alles in den Würfel
+passt», the prisoner's dilemma (Wer ist zuerst oben), three balls on a string,
+the surface tension ring, the eye model; and the earlier reserves' escapement,
+bell in a vacuum and tautochrone.
+
+**The ball cannon takes one to five balls** (`cannon`, an engine change: its
+check of 2026-12-01 is undone, and Marcel checks it again). The default stays
+the museum's three; the page sets the textbook's (2ⁿ − 1)·v, 31·v and 961 times
+the height for five, against what the contacts and the air leave (measured with
+the limit lifted: 9.5 m from a 1 m drop, three balls 4.0 m). The browser
+computes the drop in slices while it already falls, and the server's worst case
+with five balls is swept and bounded.
+
+The open points, settled with the series' start:
+
+- **One release** for the twenty and the cannon, one start date,
+  `NINTH_SERIES`, the deploy's day (or the day after, if that is a round's
+  Monday). The 28 minor and patch updates (`build/deps-minor`) ship with it.
+- **"Inspired by" only where it holds,** checked per exhibit against the
+  museum's own description.
+- **The sources are read before an exhibit is built,** as in the eighth.
+- **The size limits hold from the first line.**
+
 ## The sidebar and the topics (decided 2026-12-05)
 
 Marcel, 2026-12-05: "eine Sidebar, damit man einen weiteren Eintrag hat, in

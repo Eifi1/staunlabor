@@ -1,14 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  LoadingState,
-  StaticLegend,
-  ToggleGroup,
-  seriesLegendEntries,
-  useFrameLoop,
-  RestartButton,
-  RunPauseButton,
-} from "@eifi1/ui-kit";
+import { LoadingState, StaticLegend, ToggleGroup, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
@@ -21,7 +13,7 @@ import { ContactBuild, ContactComputed, ContactModel, ContactTrick, cm, perCm2 }
 import { type ContactTable, IceView, TouchView } from "./contact-views";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   ICE_SPAN_S,

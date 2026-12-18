@@ -7,9 +7,12 @@
  *
  * Line for line, as the other ports are: `engine-cases.json` holds the
  * engine's answers and `simulate.test.ts` holds this file to them. The page
- * runs `drop` when the reader lets the stack go and draws what it answers —
- * the flight, the squash and the forces; the comparison of one, two and three
- * balls is the server's.
+ * runs `Launching` and `Dropping` — the engine's `launch` and `drop` a slice
+ * at a time — when the reader lets the stack go, and draws what they answer:
+ * the flight, the squash and the forces. The tests run the same two classes,
+ * whole and in slices, so what is held to the engine is what the page runs.
+ * The comparison of the stack cut to one ball, two and on to five is the
+ * server's.
  */
 
 import { G } from "./constants";
@@ -26,10 +29,13 @@ export const SAMPLES_PER_S = 100;
 export const MAX_S = 12.0;
 export const MIN_CLOSING_M_S = 0.01;
 export const RESTING_M_S = 1e-3;
+export const SETTLING_SHARE = 0.01;
 export const RESTING_SWING = 0.5;
 export const IMPACT_EVERY = 10;
 export const IMPACT_WINDOW_S = 0.03;
 export const LAUNCH_WINDOW_S = 0.5;
+export const LAUNCH_WORK = 12_500;
+export const MAX_BALLS = 5;
 
 export interface Ball {
   diameter_m: number;
@@ -52,7 +58,7 @@ const massKg = (ball: Ball) => ((ball.density_kg_m3 * Math.PI) / 6) * ball.diame
 const dragPerM = (ball: Ball) => (RHO * CD * Math.PI * ball.diameter_m ** 2) / 4 / (2 * massKg(ball));
 
 function check(stack: BallStack): void {
-  if (stack.balls.length < 1 || stack.balls.length > 3) throw new RangeError("a stack is one, two or three balls");
+  if (stack.balls.length < 1 || stack.balls.length > MAX_BALLS) throw new RangeError("a stack is one to five balls");
   for (const ball of stack.balls) {
     if (ball.diameter_m < 0.01 || ball.diameter_m > 0.4) throw new RangeError("a ball is between 1 and 40 cm across");
   }
@@ -98,14 +104,16 @@ function forcesOf(
 }
 
 /**
- * The engine's `_resting`: a closed contact barely opening or closing, whose
- * swing (`1.5·K·√δ` on the pair's reduced mass) and damping are slow for a
- * large step.
+ * The engine's `_cut`: into how many equal steps a large step is cut for a
+ * closed contact — `SUBSTEPS` while it is struck (faster than `RESTING_M_S`
+ * and by more than `SETTLING_SHARE` of its overlap a large step), else as
+ * many as its swing (`1.5·K·√δ` on the pair's reduced mass) and its damping
+ * ask, one where they are slow.
  */
-function resting(stack: BallStack, ks: number[], y: number[], v: number[], closed: number[], c: number): boolean {
+function cutFor(stack: BallStack, ks: number[], y: number[], v: number[], closed: number[], c: number): number {
   const rate = closingOf(v, c);
-  if (Math.abs(rate) > RESTING_M_S) return false;
   const overlap = -gapOf(stack.balls, y, c);
+  if (Math.abs(rate) > RESTING_M_S && Math.abs(rate) * STEP_S > SETTLING_SHARE * overlap) return SUBSTEPS;
   let mass: number;
   if (c === 0) mass = massKg(stack.balls[0]);
   else {
@@ -117,7 +125,7 @@ function resting(stack: BallStack, ks: number[], y: number[], v: number[], close
   const at = Math.max(closed[c], rate, MIN_CLOSING_M_S);
   const swing = Math.sqrt((1.5 * ks[c] * Math.sqrt(overlap)) / mass);
   const damping = (ks[c] * overlap ** 1.5 * 8 * (1 - e)) / (5 * e) / at / mass;
-  return Math.max(swing, damping) * STEP_S <= RESTING_SWING;
+  return Math.min(SUBSTEPS, Math.max(1, Math.ceil((Math.max(swing, damping) * STEP_S) / RESTING_SWING)));
 }
 
 function accelerations(
@@ -207,6 +215,8 @@ class Run {
   impactD: number[][];
   impactY: number[][];
   small = 0;
+  /** The steps taken since the floor, in small steps' worth. */
+  work = 0;
 
   constructor(stack: BallStack) {
     const n = stack.balls.length;
@@ -222,25 +232,26 @@ class Run {
     this.impactY = stack.balls.map(() => []);
   }
 
-  /** A contact closed and not resting, or open and about to close in a large step. */
-  private imminent(): boolean {
+  /** The engine's `_cut_of`: `SUBSTEPS` where a contact is struck or about to
+   *  close in a large step, else as many as the stiffest closed one asks. */
+  private cutOf(): number {
     const balls = this.stack.balls;
+    let cut = 1;
     for (let c = 0; c < balls.length; c += 1) {
       const gap = gapOf(balls, this.y, c);
       const rate = closingOf(this.v, c);
-      if (gap < 0) {
-        if (!resting(this.stack, this.ks, this.y, this.v, this.closed, c)) return true;
-      } else if (rate > 0 && gap < 2 * rate * STEP_S + 1e-6) return true;
+      if (gap < 0) cut = Math.max(cut, cutFor(this.stack, this.ks, this.y, this.v, this.closed, c));
+      else if (rate > 0 && gap < 2 * rate * STEP_S + 1e-6) return SUBSTEPS;
     }
-    return false;
+    return cut;
   }
 
-  /** A large step stands if it closed no contact and every one still closed rests. */
-  private stands(ny: number[], nv: number[]): boolean {
+  /** A large step, cut into `cut`, stands if it closed no contact and none still closed asks for finer ones. */
+  private stands(ny: number[], nv: number[], cut: number): boolean {
     const balls = this.stack.balls;
     for (let c = 0; c < balls.length; c += 1) {
       if (gapOf(balls, ny, c) >= 0) continue;
-      if (gapOf(balls, this.y, c) >= 0 || !resting(this.stack, this.ks, ny, nv, this.closed, c)) return false;
+      if (gapOf(balls, this.y, c) >= 0 || cutFor(this.stack, this.ks, ny, nv, this.closed, c) > cut) return false;
     }
     return true;
   }
@@ -303,17 +314,22 @@ class Run {
 
   step(): void {
     const recording = this.first !== null && this.t - this.first <= IMPACT_WINDOW_S;
-    if (!recording && !this.imminent()) {
-      const [ny, nv] = rk4(this.stack, this.ks, this.y, this.v, this.closed, STEP_S);
-      if (this.stands(ny, nv)) {
+    const cut = recording ? SUBSTEPS : this.cutOf();
+    if (cut < SUBSTEPS) {
+      let ny = this.y;
+      let nv = this.v;
+      for (let k = 0; k < cut; k += 1) [ny, nv] = rk4(this.stack, this.ks, ny, nv, this.closed, STEP_S / cut);
+      if (this.stands(ny, nv, cut)) {
         this.y = ny;
         this.v = nv;
         this.t += STEP_S;
+        this.work += this.first !== null ? cut : 0;
         if (this.openSince.some((episode) => episode !== null)) this.book(STEP_S);
         return;
       }
     }
     const startT = this.t;
+    this.work += this.first !== null ? SUBSTEPS : 0;
     for (let k = 1; k <= SUBSTEPS; k += 1) {
       [this.y, this.v] = rk4(this.stack, this.ks, this.y, this.v, this.closed, CONTACT_STEP_S);
       this.t = startT + k * CONTACT_STEP_S;
@@ -344,30 +360,91 @@ class Run {
   }
 }
 
-/** The stack let go at rest, for `durationS`. */
-export function drop(stack: BallStack, durationS = 3.0): Drop {
-  check(stack);
+const checkDuration = (durationS: number) => {
   if (!(durationS > 0 && durationS <= MAX_S)) throw new RangeError(`a drop lasts between 0 and ${MAX_S} s`);
-  const run = new Run(stack);
-  const n = stack.balls.length;
-  const steps = roundHalfEven(durationS / STEP_S);
-  const every = roundHalfEven(1 / (SAMPLES_PER_S * STEP_S));
-  const t: number[] = [];
-  const yM: number[][] = stack.balls.map(() => []);
-  const vMS: number[][] = stack.balls.map(() => []);
-  for (let k = 0; k <= steps; k += 1) {
-    if (k % every === 0 || k === steps) {
-      t.push(k * STEP_S);
-      for (let i = 0; i < n; i += 1) {
-        yM[i].push(run.y[i]);
-        vMS[i].push(run.v[i]);
-      }
-    }
-    if (k === steps) break;
-    run.step();
-    run.t = (k + 1) * STEP_S;
+};
+
+/**
+ * The engine's `drop`, a slice at a time: the page steps it on frame by frame
+ * ahead of its clock, so the stack falls at once. Five balls' whole drop took
+ * the page up to 0.8 s on a laptop before the stack moved, two to three on a
+ * phone (2026-12-17). The steps, the samples and the bookkeeping are the
+ * engine's `drop`'s own, so a drop sliced anyhow answers what the engine
+ * does, to the bit.
+ */
+export class Dropping {
+  readonly t: number[] = [];
+  readonly y_m: number[][];
+  readonly v_m_s: number[][];
+  private readonly run: Run;
+  private readonly every = roundHalfEven(1 / (SAMPLES_PER_S * STEP_S));
+  /** The steps taken, and the last: `MAX_S`'s until `end` says. */
+  private k = 0;
+  private steps = roundHalfEven(MAX_S / STEP_S);
+
+  constructor(stack: BallStack) {
+    check(stack);
+    this.run = new Run(stack);
+    this.y_m = stack.balls.map(() => []);
+    this.v_m_s = stack.balls.map(() => []);
+    this.sample();
   }
-  return { t, y_m: yM, v_m_s: vMS, contacts: [...run.contacts, ...run.stillOpen()], impact: run.impact() };
+
+  private sample(): void {
+    this.t.push(this.k * STEP_S);
+    this.run.y.forEach((y, i) => {
+      this.y_m[i].push(y);
+      this.v_m_s[i].push(this.run.v[i]);
+    });
+  }
+
+  /** Ends the drop at `durationS`, as the engine's `drop(stack, duration_s)` ends it; it must not be past that yet. */
+  end(durationS: number): void {
+    checkDuration(durationS);
+    const steps = roundHalfEven(durationS / STEP_S);
+    if (steps < this.k) throw new RangeError("the drop is past that already");
+    this.steps = steps;
+    if (this.k === steps && this.t[this.t.length - 1] !== steps * STEP_S) this.sample();
+  }
+
+  /** Steps on: at most `maxSteps` steps, and not past `untilS`. */
+  advance(maxSteps = Infinity, untilS = Infinity): void {
+    for (let i = 0; i < maxSteps && this.k < this.steps && this.k * STEP_S < untilS; i += 1) {
+      this.run.step();
+      this.k += 1;
+      this.run.t = this.k * STEP_S;
+      if (this.k % this.every === 0 || this.k === this.steps) this.sample();
+    }
+  }
+
+  get done(): boolean {
+    return this.k >= this.steps;
+  }
+
+  /** How far the run is stepped, and how far its samples reach. */
+  get runS(): number {
+    return this.k * STEP_S;
+  }
+
+  get sampledS(): number {
+    return this.t[this.t.length - 1];
+  }
+
+  /** When the stack first met the floor, if it has yet. */
+  get firstS(): number | null {
+    return this.run.first;
+  }
+
+  /** The forces over the impact, as far as they are recorded. */
+  get impact(): Impact {
+    return this.run.impact();
+  }
+
+  /** The drop so far, done: what the engine's `drop` answers. The arrays are the run's own, read only. */
+  result(): Drop {
+    const contacts = [...this.run.contacts, ...this.run.stillOpen()];
+    return { t: this.t, y_m: this.y_m, v_m_s: this.v_m_s, contacts, impact: this.impact };
+  }
 }
 
 const textbookFactor = (balls: number) => 2 ** balls - 1;
@@ -429,21 +506,8 @@ export interface Launch {
   textbook_launch_m_s: number;
 }
 
-function launched(stack: BallStack): [Run, number, number] {
-  const run = new Run(stack);
-  const top = stack.balls.length - 1;
-  for (;;) {
-    run.step();
-    if (run.first === null) continue;
-    const left = run.openSince[top] === null && run.contacts.some((c) => c.contact === top);
-    const faster = top === 0 || run.v[top] > run.v[top - 1];
-    if ((left && faster && run.v[top] > 0) || run.t - run.first > LAUNCH_WINDOW_S) return [run, run.v[top], run.y[top]];
-  }
-}
-
-export function launch(stack: BallStack): Launch {
-  check(stack);
-  const [, speed, height] = launched(stack);
+/** The engine's `_flight`: the top ball, left at `speed` from `height`, alone until it turns. */
+function flight(stack: BallStack, speed: number, height: number): Launch {
   const top = stack.balls[stack.balls.length - 1];
   let apex = height;
   if (speed > 0) apex = until(top, height, speed, (_, v) => v <= 0)[0];
@@ -458,4 +522,40 @@ export function launch(stack: BallStack): Launch {
     ideal_launch_m_s: sequentialLaunch(stack, impact, true),
     textbook_launch_m_s: textbookFactor(stack.balls.length) * impact,
   };
+}
+
+/**
+ * The engine's `launch`, a slice at a time as `Dropping` is: the drop until
+ * the top ball has left the stack for good (its contact open after closing,
+ * going up faster than the ball under it), then the ball alone until it turns.
+ */
+export class Launching {
+  private readonly run: Run;
+  private readonly top: number;
+  private answer: Launch | null = null;
+
+  constructor(readonly stack: BallStack) {
+    check(stack);
+    this.run = new Run(stack);
+    this.top = stack.balls.length - 1;
+  }
+
+  /** How far the run is. */
+  get t(): number {
+    return this.run.t;
+  }
+
+  /** Steps on, at most `maxSteps` steps: the launch, once the top ball has left. */
+  advance(maxSteps = Infinity): Launch | null {
+    const { run, top } = this;
+    for (let i = 0; i < maxSteps && this.answer === null; i += 1) {
+      run.step();
+      if (run.first === null) continue;
+      const left = run.openSince[top] === null && run.contacts.some((c) => c.contact === top);
+      const faster = top === 0 || run.v[top] > run.v[top - 1];
+      if ((left && faster && run.v[top] > 0) || run.t - run.first > LAUNCH_WINDOW_S || run.work > LAUNCH_WORK)
+        this.answer = flight(this.stack, run.v[top], run.y[top]);
+    }
+    return this.answer;
+  }
 }

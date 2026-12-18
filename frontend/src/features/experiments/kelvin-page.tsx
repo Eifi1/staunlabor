@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
@@ -13,7 +13,7 @@ import { ExhibitFrame } from "./exhibit-frame";
 import { KelvinComputed, KelvinModel, KelvinTrick } from "./kelvin-sections";
 import { type Drop, KelvinView, NEGATIVE_HUE, POSITIVE_HUE, TRACE_S, TraceView } from "./kelvin-views";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   REMAINDER_V,

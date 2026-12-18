@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Crosshair, Send } from "lucide-react";
-import { Button, ToggleGroup, holdTouch, svgPoint, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, ToggleGroup, holdTouch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
@@ -13,6 +13,7 @@ import { settingNumber, useCheckSetting } from "./check-setting";
 import { leadDeg, path, rateOf, type Body, type Carousel, type Throw } from "./simulate/coriolis";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 import { Equation } from "@eifi1/ui-kit/math";
 
 type Frame = "outside" | "riding";

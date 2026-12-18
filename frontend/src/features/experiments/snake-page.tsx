@@ -19,6 +19,7 @@ import { type Build, MOST_ON_PAGE, SnakeComputed, SnakeModel, SnakeTrick } from 
 import { FIRST_HUE, MEET_HUE, SnakeView } from "./snake-views";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { IconAction } from "./play-controls";
 
 /** What a press throws besides the next row: ten rows, a hundred, a thousand. */
 const BATCHES = [10, 100, 1000] as const;
@@ -248,10 +249,12 @@ function SnakePlay({
       hint={t("experiments.snake.play.hint", { count: sides })}
       actions={
         <>
-          <Button size="sm" disabled={rows >= MOST_ROWS} onClick={() => onThrow(rows + 1)}>
-            <Dices className="size-4" aria-hidden />
-            {t("experiments.snake.play.new")}
-          </Button>
+          <IconAction
+            icon={Dices}
+            label={t("experiments.snake.play.new")}
+            disabled={rows >= MOST_ROWS}
+            onClick={() => onThrow(rows + 1)}
+          />
           {BATCHES.map((batch) => (
             <Button
               key={batch}

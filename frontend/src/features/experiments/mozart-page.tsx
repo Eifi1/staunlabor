@@ -16,7 +16,7 @@ import { MozartComputed, MozartModel, MozartTrick } from "./mozart-sections";
 import { useNotes, type Tone } from "./mozart-sound";
 import { LETTERS, PICK_HUE, RollView, SUMS, TableView, sumsOf } from "./mozart-views";
 import { useRunning } from "./play";
-import { SoundSwitch } from "./play-controls";
+import { IconAction, SoundSwitch } from "./play-controls";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
 import {
   COLUMNS,
@@ -249,15 +249,13 @@ function MozartPlay({
           <Button size="sm" variant="secondary" disabled={done} onClick={() => go({ ...run, thrown: COLUMNS })}>
             {t("experiments.mozart.play.all")}
           </Button>
-          <Button
-            size="sm"
+          <IconAction
+            icon={Shuffle}
+            label={t("experiments.mozart.play.new")}
             variant="secondary"
             disabled={!done || run.index + 1 >= MOST_WALTZES}
             onClick={() => go({ ...run, index: run.index + 1, thrown: 0 })}
-          >
-            <Shuffle className="size-4" aria-hidden />
-            {t("experiments.mozart.play.new")}
-          </Button>
+          />
           <Button
             size="sm"
             variant="secondary"

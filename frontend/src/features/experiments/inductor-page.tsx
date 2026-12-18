@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, RunPauseButton, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { LoadingState, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
@@ -41,6 +41,7 @@ import {
 } from "./simulate/inductor";
 import { SIDE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 
 /** The hand's speed is smoothed over this long, s, so a jerky drag reads steady. */
 const HAND_SMOOTH_S = 0.2;

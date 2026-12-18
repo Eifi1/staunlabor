@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { RestartButton, RunPauseButton, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -45,6 +45,7 @@ import {
 } from "./simulate/compass";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RestartButton, RunPauseButton } from "./play-controls";
 
 /** The chart keeps a point every this many seconds. */
 const SAMPLE_S = 0.1;

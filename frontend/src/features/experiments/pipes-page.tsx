@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { RunPauseButton, Switch, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { Switch, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -13,7 +13,7 @@ import { HeldAnswer, useHeld } from "./held";
 import { PipesBuild, PipesComputed, PipesModel, PipesTrick, STROBE_HZ } from "./pipes-sections";
 import { LEAST_PA, LadderView, MOST_SLIDER_PA, PipeView, type Shown } from "./pipes-views";
 import { useRunning } from "./play";
-import { SoundSwitch } from "./play-controls";
+import { RunPauseButton, SoundSwitch } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   COLDEST_C,

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Hand } from "lucide-react";
-import { AlertBanner, Button, holdTouch, svgPoint, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { AlertBanner, Button, holdTouch, svgPoint, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
@@ -11,7 +11,7 @@ import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RunPauseButton, SpeedToggle } from "./play-controls";
 import { settingNumber, useTakeCheckRequest } from "./check-setting";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import {

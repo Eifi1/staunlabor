@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadingState, RestartButton, RunPauseButton, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { LoadingState, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -12,7 +12,7 @@ import { HeldAnswer, useHeld, type Held } from "./held";
 import { IceChart, IceComputed, IceModel, IceNumbers, IceTrick } from "./ice-sections";
 import { IceView } from "./ice-views";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
   AIR_MAX_C,

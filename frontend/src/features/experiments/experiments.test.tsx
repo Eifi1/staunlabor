@@ -846,7 +846,7 @@ describe("setting a check case up", () => {
     expect(sliderText(E.cannon.change.floor_e)).toMatch(/^1\.00\b/);
     await setUp(0);
     await waitFor(() => expect(screen.getByRole("radio", { name: "3 balls" })).toBeChecked());
-    expect(sliderText(E.cannon.change.ball_2)).toMatch(/^5\b/);
+    expect(sliderText(E.cannon.change.ball_top)).toMatch(/^5\b/);
   });
 
   it("tunes the harmonograph to exactly 2 : 3 at 12° each without friction, for the closed figure", async () => {

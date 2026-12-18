@@ -1,6 +1,6 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, LoadingState, Switch, useFrameLoop, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, LoadingState, Switch, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
@@ -26,6 +26,7 @@ import {
 } from "./simulate/strobe";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 import { Equation } from "@eifi1/ui-kit/math";
 
 /** The wheel's drawing: a square, the wheel in its middle. */

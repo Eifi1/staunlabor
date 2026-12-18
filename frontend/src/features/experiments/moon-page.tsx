@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowUp } from "lucide-react";
-import { Button, LoadingState, RunPauseButton, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
+import { Button, LoadingState, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
@@ -29,6 +29,7 @@ import {
 } from "./simulate/moon";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RunPauseButton } from "./play-controls";
 
 /** How much of the hip's path stays drawn behind it, m; footprints kept. */
 const TRAIL_M = 3.2;

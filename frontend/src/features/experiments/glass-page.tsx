@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { RunPauseButton, Switch, useFrameLoop } from "@eifi1/ui-kit";
+import { Switch, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -15,7 +15,7 @@ import { CHART_POINTS, GlassBuild, GlassComputed, GlassModel, GlassTrick } from 
 import { SideView, TopView } from "./glass-views";
 import { HeldAnswer, useHeld } from "./held";
 import { useRunning } from "./play";
-import { SoundSwitch } from "./play-controls";
+import { RunPauseButton, SoundSwitch } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { THINNEST, figures, toneHz, type Glass } from "./simulate/glass";
 import { SIDE } from "./stage";

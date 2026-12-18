@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Download, FastForward } from "lucide-react";
-import { Button, LoadingState, ToggleGroup, useFrameLoop, RestartButton, RunPauseButton } from "@eifi1/ui-kit";
+import { Button, LoadingState, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
@@ -12,7 +12,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { useRunning } from "./play";
-import { SpeedToggle } from "./play-controls";
+import { IconAction, RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
 import {
   advance,
   figures as harmonographFigures,
@@ -249,10 +249,12 @@ function HarmonographPlay({ h, preview = false, paused = false }: { h: Harmonogr
             onClick={restart}
             labels={{ restart: t("experiments.harmonograph.play.restart") }}
           />
-          <Button variant="secondary" size="sm" onClick={save}>
-            <Download className="size-4" aria-hidden />
-            {t("experiments.harmonograph.play.save")}
-          </Button>
+          <IconAction
+            icon={Download}
+            label={t("experiments.harmonograph.play.save")}
+            variant="secondary"
+            onClick={save}
+          />
         </>
       }
     >

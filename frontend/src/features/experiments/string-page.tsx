@@ -1,13 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  LoadingState,
-  StaticLegend,
-  seriesLegendEntries,
-  useFrameLoop,
-  RestartButton,
-  RunPauseButton,
-} from "@eifi1/ui-kit";
+import { LoadingState, StaticLegend, seriesLegendEntries, useFrameLoop } from "@eifi1/ui-kit";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -36,6 +29,7 @@ import {
 } from "./simulate/string";
 import { SIDE, STAGE, VIEW_FRAME } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+import { RestartButton, RunPauseButton } from "./play-controls";
 import { Equation } from "@eifi1/ui-kit/math";
 
 /** The hand's pull on its logarithmic slider, N: from eight loops at the

@@ -56,6 +56,7 @@
  */
 
 import { useLayoutEffect, type RefObject } from "react";
+import { smallViewportHeight } from "@/shared/lib/viewport";
 
 /** How much smaller the view gets: 35 %, between Marcel's 30 and 40. */
 export const SHRINK = 0.35;
@@ -599,7 +600,7 @@ function dockOf(s: PhoneState, view: Box, viewBox: DOMRect, docked: Docked, part
     picture.w / picture.h,
     part.width,
     8,
-    DOCK_MAX * window.innerHeight,
+    DOCK_MAX * smallViewportHeight(),
   );
   // The view's caption has scrolled up under the stage by the time a
   // picture docks, and sticks at its top; the docked picture's sticks
