@@ -104,6 +104,24 @@ gcloud builds submit --project=staunlabor --config deploy/cloudbuild.yaml \
 Images are tagged by commit, never by version: `release.yml` owns versions and
 tags, this owns shipping.
 
+The backend scales to zero (`--min-instances=0`, since 2026-12-18; one instance
+was always on from 2026-11-20, about 8–10 dollars a month at the idle rate).
+What keeps an instance warm for a post's first reader, mostly, is the Cloud
+Scheduler job `staunlabor-keep-warm`: `GET https://staunlabor.app/api/v1/health`
+every ten minutes, through the site like the daily call, so it needs no way past
+the backend's internal ingress. The health route needs no database. Made once by
+hand, as the project's owner:
+
+```bash
+gcloud scheduler jobs create http staunlabor-keep-warm --project=staunlabor \
+  --location=europe-west4 --schedule="*/10 * * * *" --time-zone=Europe/Zurich \
+  --uri=https://staunlabor.app/api/v1/health --http-method=GET
+```
+
+Make the job before a deploy with `--min-instances=0` reaches the backend; to
+keep an instance always on again, put `--min-instances=1` back in
+`cloudbuild.yaml` and pause the job.
+
 ## 3. Domain
 
 Once, after the first deploy:

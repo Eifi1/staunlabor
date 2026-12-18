@@ -24,7 +24,9 @@ Not kept: ``/defaults`` (cheap, and it carries no calculation), the checks
 (an admin changes them), anything but a 200 in JSON, a body that is not JSON,
 and an answer over :data:`MAX_ANSWER_BYTES`. What it deliberately is not: a
 cache in front of the pages (Caddy serves those) or across instances (each
-process keeps its own; ``--min-instances=1`` keeps one warm).
+process keeps its own, and loses it when Cloud Run scales the backend to
+zero; the call every ten minutes, ``deploy/README.md`` §2, mostly keeps one
+warm).
 
 The answer says where it came from in :data:`CACHE_HEADER` (``hit`` or
 ``miss``), which ``request_log`` writes into its line.
