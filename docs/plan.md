@@ -795,6 +795,90 @@ The open points, settled with the series' start:
 - **The sources are read before an exhibit is built,** as in the eighth.
 - **The size limits hold from the first line.**
 
+## The tenth series: fifteen more exhibits, every topic to nineteen (decided 2026-12-18)
+
+Marcel, 2026-12-18: "Wir können die nächsten 15 Exponate planen". The
+proposal put the three topics the 155 leave thinnest first: momentum (16) took
+three, every topic at 17 two, equilibrium and geometry (18) one each, light
+(19) and oscillation (20) none. On it he asked: "Tautochrone gibt es doch auch
+schon bei den Rampen. Sollte es herausgezogen werden? Was sind Newtons Ringe?
+Was ist die Hemmung der Pendeluhr?" The tautochrone stays in the race of the
+curves (`race`, the cycloid valley, its own section and check): an exhibit of
+its own would show the same and change `race`'s engine. For the fifteenth
+place, between the slow bubbles, Newton's rings and the escapement, he chose:
+"Die langsamen Blasen. Bitte beginnen mit der Umsetzung". With the fifteen,
+every topic stands at 19, flow and oscillation at 20:
+
+| Topic | 155 | +15 | 170 |
+| --- | --- | --- | --- |
+| momentum | 16 | 3 | 19 |
+| flow | 17 | 3 | 20 |
+| chance | 17 | 2 | 19 |
+| heat | 17 | 2 | 19 |
+| sound | 17 | 2 | 19 |
+| perception | 17 | 2 | 19 |
+| electricity | 17 | 2 | 19 |
+| angular momentum | 17 | 2 | 19 |
+| energy | 17 | 2 | 19 |
+| equilibrium | 18 | 1 | 19 |
+| geometry | 18 | 1 | 19 |
+| light | 19 | 0 | 19 |
+| oscillation | 20 | 0 | 20 |
+
+Ten of the fifteen have a model in the museum's Explorer list (as fetched on
+2026-12-17, 514 entries): seven show what an exhibit there shows, the ring
+magnets, the prisoner's dilemma and the cube through the cube only in part
+(the like poles' steep repulsion without a floating stack; a game for two whose
+rules the list does not give; bodies that fit into a glass cube, not through
+one); five are classics. So the line "most … inspired by" holds of 106 of 170
+clearly, 127 with those in part. Five working titles were the museum's words
+or too close to them and were renamed before they shipped: «Strom spüren»
+became «Strom in den Fingerspitzen» (`feel`), the three balls on a string «Die
+kreisende Schnur» (`whirl`), the bucket radio «Musik aus dem Eimer»
+(`bucket`), the slow bubbles «Die Blasen im zähen Öl» (`bubbles`), and the
+picture from two patterns «Das geteilte Bild» (`shares`; the museum's subtitle
+is «Zwei Muster, ein Bild»). The rows were written from memory and are
+rewritten here from what the builders read. Taken out before: the cloud rings
+(the smoke ring, `smoke`), the magnet in the copper bars (the falling plates'
+eddy currents, `plates`) and the gear melody (the siren's f = n·z, `siren`).
+
+| # | Exhibit (id) | At the exhibit | Checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The jumping water arcs (arcs) | Smooth jets leap from basin to basin; a valve cuts them into pieces, each flying the whole jet's arc: 2.00 m from a head of 1 m at 45°. An 8 mm jet stays whole 1.54 s of its 0.64 s flight; from a 4.5 mm nozzle up it lands whole. | Projectile motion and Torricelli (Wikipedia); the jet thicker at the top (Bush, MIT notes, lecture 5); the piece's centre of mass (derived); Rayleigh's λ ≈ 9.02·a (Wikipedia, Bush); the breakup from the thermal ripple (Kooij et al., PRL 135, 214001, 2025); calming the flow (Fuller, US 4,795,092) | flow, momentum | Wasserhüpfer |
+| 2 | The ballistic pendulum (ballistic) | A tennis ball thrown at 15 m/s sticks in a 1 kg box of sand on 1 m rods, which swings to 15.0° (3.41 cm); off its hard board (e = 0.75) the ball bounces back at 9.82 m/s and the box swings to 26.4°, (1 + e)² = 3.06 times as high, though less energy turns to heat (41 % against 95 %); Robins' musket ball drew his ribbon out 17¼ in at 510 m/s | Robins 1742, Prop. VIII (Hutton's 1805 edition: 42 lb ½ oz, the 1/505, Hutton's rule, 1669 ft/s); English and German Wikipedia's derivations; Wikipedia's coefficient of restitution with the ITF's tennis ball; Wikipedia's 1 m pendulum at 10°, 2.0102 s; DLMF 22.19.3 | momentum, energy | – |
+| 3 | The chain fountain (chain) | A ball chain siphons out of a beaker 1 m up and, pushed by the pile as each link starts moving, rises 15.6 cm above it at 3.57 m/s; without the push there is no fountain. | Biggins & Warner 2014 (h₂/h₁ = α/(1 − α − β), the three-bead link's α = 1/6, measured 0.14 h₁); Biggins 2014 (α = 0.12, β = 0.11, the start from rest, eqs. 10–12); Pantaleone 2017 (speed 0.69 of free fall); Mould 2013 as history | momentum | – |
+| 4 | The bathtub vortex (drain) | A vortex over a drain, seen from the side: at 4 L/min under 50 cm of water, turning at 5 cm/s along the wall, the funnel is 11.0 cm deep; twice the outflow, twice as deep (22.0 cm); at 18.2 L/min it reaches the drain and draws air; without a swirl there is no funnel; turned as one body (the bucket) the middle sinks only 0.13 mm | Burgers' vortex as Odgaard applied it to a drain (Clemens & Duinmeijer 2016, eqs. 2, 7, 8, k ≈ 6·10⁻⁵); Lautrup's depth ln 2·Γ²/(4π²gc²) and his 2.8 cm (*Physics of Continuous Matter*, ch. 23); Wikipedia's Burgers vortex; Andersen et al. 2003 for the drainpipe and why measured funnels are shallower | flow, angular momentum | Auslaufwirbel |
+| 5 | The whirling string (whirl) | Three light balls on a string a motor turns through a small crank: near 21.6, 50.6 and 83.9 turns a minute (pieces of 0.8 m) it flies out as a pendulum of one, two and three parts, the hanging string's own swings; the air ends each whirl, later on the way up than down | Müller 2007 (Laguerre zeros); Kolodner 1955 via Amore, Boyd & Márquez 2023; DLMF 18.16.10; the conical pendulum; the motion integrated | angular momentum | Three Balls on a string |
+| 6 | The floating ring magnets (stack) | Ring magnets on a rod, every other one turned over, float one above another: five ferrite rings 13.4 to 27.4 mm apart, the top gap 2.04 times the bottom one (1.50 as point dipoles), as close up the force falls as the 2.5th power, not the dipole's fourth; with eight rings or a push the second gap is the smallest. | Vokoun, Beleggia, Heller & Šittner 2009 (eqs. 6–7, 10; Table 1's measured 2.63 N); the dipole force (Wikipedia, "Force between magnets"); Purdue demonstration 6A-02 | electricity, equilibrium | Magnetische Abstossung, in part |
+| 7 | A current in the fingertips (feel) | Two fingertips on two contacts, the voltage raised by a knob: what is felt is the current, from 0.20 mA at a fingertip; with wet fingertips all of Thompson's 70 feel it by 24.2 V, with dry ones only the first from 16.1 V. | Thompson's and Carter & Coulter's fingertip thresholds (Turner, NASA-CR-128422, 1972); Lee's contact resistances; Fish & Geddes; IEC TS 60479-1 via EMF-Portal; Biegelmeier's fingertips | electricity, perception | Strom spüren |
+| 8 | The picture split in two (shares) | Two sheets of random dots, each an even grey alone; stacked exactly, light pixels half black and dark ones whole (contrast 1/2): a heart. One dot aside a faint negative (79.2 % against 70.8 %), two dots aside nothing (75 % on both). Either sheet alone shows each of the six patterns with 1/6 on light and dark pixels: Pearson's χ² flags 5.9 % of 1000 sheets 2 at 5 %, mean 5.01 of 5; without chance, χ² = 400. | Naor & Shamir 1994 (EUROCRYPT '94, LNCS 950; their longer version, §2's α and §3's 2 × 2 shares); Wikipedia's "Visual cryptography"; Pearson's χ² test, the χ² table and its mean (Wikipedia); the phi coefficient; visual acuity's 1′ and 1.75 mm at 6 m, the visual angle | chance, perception | Zeichen im Nebel |
+| 9 | The prisoner's dilemma (dilemma) | Two players decide round by round to cooperate or to cheat; the visitor plays one of seven strategies, then all seven meet in a round robin and a population, with and without mistakes: always cheat never loses a match, yet comes sixth of seven and dies out by generation 20. | Axelrod & Hamilton 1981 (Fig. 1, condition (1), w = .99654); Imhof, Fudenberg & Nowak 2007 (B.1); Molander's generosity and the proportional fitness rule (Stanford Encyclopedia) | chance | Wer ist zuerst oben, in part |
+| 10 | Fire from air (piston) | A piston pushed into a narrow tube squeezes the air until cotton flashes: without loss a squeeze of 3.96 would do (235 °C from 20 °C), but as the wall takes the heat a push of a tenth of a second needs 5.7, one of a second 15.7, one of ten seconds not even 40; at 25:1 in a tenth of a second the air reaches 634 °C (789 °C without loss) and lights cotton up to a push of 2.3 s | Wikipedia "Adiabatic process" (T·V^(γ−1), the 10:1 engine's 753 K, the work integral); UCSB lecture demonstration 52.24 (15:1, 44.3 atm; slow is isothermal); Wikipedia "Fire piston" (about 25:1, 6–7 mm, cotton 455 °F); Oberlin 4B70.10 (paper 506 K); "Char cloth" (349 °C); the TPRC's conductivity of air; the wall's time constant derived (the heat equation's slowest pattern, Newton's cooling) | heat, energy | – |
+| 11 | The wire through the ice (wire) | Two loaded wires sink side by side through one block of ice, and the block stays whole; by Nye, copper (401 W/(m·K)) sinks 24 times as fast as stainless steel (14.4), 14.7 mm a minute at 0.5 mm, 5 kg and 10 cm of ice; measured speeds part from it (below 1 bar all slower, above it copper down to an eighth) | Meyer, Bellamy & Rempel 2024 (Nye 1967's eqn. 7); the IAPWS R14-08 melting curve; Telford & Turner 1963's 45 atm; Drake & Shreve 1973's 1 bar (abstract) | heat | – |
+| 12 | Music from a bucket (bucket) | A vibrating pin is all but silent; a cup, a jar or a bucket set on its tip sounds loud: at 440 Hz and the same pin speed the bucket is 78.0 dB louder (−17.7 → 60.3 dB at 1 m), its bass thinned below 294 Hz by the open top's short circuit. | A piston's resistance 1 − J₁(2ka)/(ka), ½(ka)² in a wall, half in the open (Aarts 2026, arXiv:2612.01816, 2610.20371); the short circuit as two opposite monopoles, Mellow & Kärkkäinen's free disc (Soares & Debut 2023, arXiv:2403.13401); the sound power level (Wikipedia) | sound | Eimerradio |
+| 13 | The bottle organ (bottles) | Eight bottles blown across; their water levels make a scale, three quarters full an octave up. | Helmholtz's f = (c/2π)·√(A/(V·L′)), L′ = L + 1.5·r (Monteiro et al. 2018; Irvine 2004); Monteiro's tea bottle (c = 345(5) m/s), Irvine's 2-litre bottle blown at 106 Hz, Ra Inta's resonator (Wolfe); nearly full, the neck as a pipe, x·tan x = A·L′/V (derived), c/(4L′) full to the neck | sound | – |
+| 14 | The cube through the cube (rupert) | Two cubes of one size: a square tunnel runs slantwise through one and the other slides through; along Wallis's diagonal a cube 1.0353 as large passes, along Nieuwland's (2, 2, 1)/3 one 1.0607 as large (3√2/4, 6 % larger); all five regular solids have such passages. | Wikipedia "Prince Rupert's cube"; Steininger & Yurkevich 2023 (Tables 3, 4); Bezdek et al. 2021; Jerrard, Wetzel & Yuan 2017 as they cite it | geometry | Was alles in den Würfel passt, in part |
+| 15 | Bubbles in thick oil (bubbles) | Air bubbles rise slowly and nearly round through silicone oil (KF-96, 1000 mm²/s); a 6 mm bubble sent 10 s after a 4 mm one rises 2.25 times as fast (29.4 against 13.1 mm/s) and touches it after 17.7 s, 22.7 cm up, the two rising on as one 6.5 mm bubble; equal bubbles keep their distance; with a rigid surface two thirds as fast | Hadamard–Rybczynski (Wikipedia; Legendre & Zenit 2025, eq. 28) and Stokes's law (Wikipedia); the clean surface in KF-96 (Takemura, Magnaudet & Dimitrakopoulos 2009); Shin-Etsu's KF-96 catalogue; Taylor & Acrivos's shape and drag, the relaxation time d²/(24ν) (Legendre & Zenit); Stimson & Jeffery 1926 via Datt & Elfring 2018; Steinberger, Pruppacher & Neiburger 1968 (abstract) | flow | Langsame Luftblasen |
+
+In reserve: Newton's rings, the escapement (and with it Huygens' cycloidal
+cheeks, the tautochrone's use in a clock, linked to `race`), the standing water
+sheet, the settling column, the light spiral, Iceland spar, the grease-spot
+photometer, the cat's eye, the surface tension ring, the eye model, the bell in
+a vacuum. The tautochrone leaves the reserve: `race` has it.
+
+The open points, settled with the series' start:
+
+- **One release** for the fifteen, one start date, `TENTH_SERIES`, the
+  deploy's day (or the day after, if that is a round's Monday): Saturday
+  2026-12-19. The backend's scale to zero (`deploy/cloudbuild.yaml`, decided
+  2026-12-18) ships with it: Marcel, on that commit: "Erst mit dem nächsten
+  deploy. Da kommen sicher noch Dinge dazu".
+- **"Inspired by" only where it holds,** checked per exhibit against the
+  museum's own description.
+- **The sources are read before an exhibit is built,** as in the eighth and the
+  ninth.
+- **The size limits hold from the first line.**
+
 ## The sidebar and the topics (decided 2026-12-05)
 
 Marcel, 2026-12-05: "eine Sidebar, damit man einen weiteren Eintrag hat, in

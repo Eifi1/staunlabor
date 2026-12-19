@@ -274,6 +274,17 @@ const SETTLE = {
   // The Magdeburg hemispheres 4 s into the preview's pumping, 25 strokes a
   // second to the 79th: a tenth of the air left as dots, the push all outside.
   magdeburg: 4000,
+  // Feeling a current 4.5 s into the preview's turn of the knob from naught to
+  // 25 V in 5 s: 22.5 V across dry fingertips, up to 0.28 mA, the first tingle
+  // drawn at both fingers.
+  feel: 4500,
+  // The floating ring magnets 4.5 s into the preview's rings set on one every
+  // 1.2 s: five ferrite rings, the fifth set on 0.9 s before and settled, the
+  // gaps 13.4 to 27.4 mm beside them.
+  stack: 4500,
+  // The split picture 3 s into the preview's loop: sheet 2 slid onto sheet 1
+  // after a second beside it, the heart in the dots, half grey and whole black.
+  shares: 3000,
   // The tablecloth trick 2.6 s into the preview, the start's 1.5 m/s pull ten
   // times slower after 0.6 s of waiting: 0.2 s into the pull, the cloth 30 cm
   // gone, the plate 3 cm along on it, the cloth's end run down out of the picture.
@@ -293,6 +304,47 @@ const SETTLE = {
   // Floating on air 1.5 s into the preview: the puck pushed at 1 m/s nearly
   // 1.5 m along the air lane, the bare table's puck stopped at 17 cm behind it.
   hover: 1500,
+  // The chain fountain 3 s after the preview lets the page's chain go: the
+  // fountain at 96 % of its 15.6 cm over the beaker, the chain running at 3.5 m/s.
+  chain: 3000,
+  // The wire through the ice 8 s into the preview's race, a minute a second:
+  // the copper wire through after 6.8 minutes, its weight on the floor, the
+  // stainless steel one 5 mm into the block above its weight.
+  wire: 8000,
+  // The whirling string 1.2 s into the preview, turning at 56 turns a minute
+  // as a pendulum of two parts: the upper two balls out on one side, the
+  // lowest on the other, its plane turned 43° past facing the reader.
+  whirl: 1200,
+  // The bathtub vortex 2 s into the preview's 8 s swing of the outflow: twice
+  // the page's 4 litres a minute, the funnel 22.0 cm into the 50 cm of water.
+  drain: 2000,
+  // The jumping water arcs 0.95 s into the preview: the valve cuts the page's
+  // jet every 0.6 s, so the second piece, 44 cm long, flies over the top of
+  // the arc, on the whole jet's dashed path.
+  arcs: 950,
+  // Fire from air 1.5 s into the preview's 3 s loop: the page's piston pushed
+  // in to a 25th in its tenth of a second (shown in one), held halfway through
+  // the hold, the cotton at its tip flashing.
+  piston: 1500,
+  // The ballistic pendulum 4.55 s into the preview, the second throw, off the
+  // hard board: 0.25 s after the hit, the box rising past 18° towards its 26.4°,
+  // the tennis ball flying back to the left, the drag pointer following the rods.
+  ballistic: 4550,
+  // The prisoner's dilemma 7.3 s into the preview: tit for tat against random
+  // with a mistake in twenty, a round every 0.45 s, the strip full at 16 rounds.
+  dilemma: 7300,
+  // The bucket radio 4.5 s into the preview's 6 s loop: the bucket set on the
+  // pin (from 3 s), the rings of its 60.3 dB spreading strong.
+  bucket: 4500,
+  // The bottle organ 1.5 s into the preview's scale, a note every 0.4 s: the
+  // eight wine bottles tuned, from empty to 75.9 % full, the fourth being blown.
+  bottles: 1500,
+  // The cube through the cube 2 s into the preview's 4 s loop: Nieuwland's
+  // cube half way through its tunnel, inside the cube it passes.
+  rupert: 2000,
+  // Bubbles in thick oil 3.2 s into the preview, five times real time: 16 s
+  // after the 4 mm bubble set off, the 6 mm one 2.8 cm behind it, closing in.
+  bubbles: 3200,
   // The terrella 3 s in: electrons flying in from the left, most of them
   // turned away by the field, the first strikes glowing round both poles.
   terrella: 3000,

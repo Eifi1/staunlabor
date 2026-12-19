@@ -137,10 +137,15 @@ steps:
   # secret only staunlabor-run reads; the RP id is the site's host. A deployment
   # missing any of them refuses to start (main.check_deployment), and Cloud Run
   # keeps the revision before. Since 2026-11-20 (the load analysis before the
-  # weekly LinkedIn posts; Marcel approved more instances and one kept warm)
-  # the backend runs 1 to 4 instances, one always on, so a post's first reader
-  # meets no cold start (about 4.4 s), at about 8–10 dollars a month at Cloud
-  # Run's idle rate. Its pool is one connection a process here
+  # weekly LinkedIn posts; Marcel approved more instances) the backend runs up
+  # to 4 instances. One was always on until 2026-12-18 (--min-instances=1), so
+  # a post's first reader met no cold start (about 4.4 s), at about 8–10
+  # dollars a month at Cloud Run's idle rate; since then (keksdose's cost
+  # check, Marcel approved) it scales to zero and the Cloud Scheduler job
+  # staunlabor-keep-warm calls /api/v1/health through the site every ten
+  # minutes, so an instance is mostly warm for the price of the calls and the
+  # project's share of Cloud Run's free tier is left over (deploy/README.md §2).
+  # Its pool is one connection a process here
   # (STAUNLABOR_DB_MAX_OVERFLOW=0; the only users are the checks, kept for a
   # minute, and the accounts), so four instances hold four connections at
   # most, eight during a rollout, when the old revision runs beside the new;
@@ -178,7 +183,7 @@ steps:
           --allow-unauthenticated --ingress=internal \
           --service-account=${_RUN_SA} \
           --set-cloudsql-instances=${_INSTANCE} \
-          --min-instances=1 --max-instances=4 --concurrency=20 \
+          --min-instances=0 --max-instances=4 --concurrency=20 \
           --memory=512Mi --cpu=1 --cpu-boost --timeout=60 \
           --set-env-vars="^|^STAUNLABOR_APP_BASE_URL=${_APP_BASE_URL}|STAUNLABOR_TRUSTED_PROXY_HOPS=3|STAUNLABOR_WEBAUTHN_RP_ID=staunlabor.app|STAUNLABOR_REGISTRATION_ALLOWLIST=${_REGISTRATION_ALLOWLIST}|STAUNLABOR_MAIL_BACKEND=${_MAIL_BACKEND}|STAUNLABOR_FEEDBACK_BUCKET=${_FEEDBACK_BUCKET}|STAUNLABOR_DB_MAX_OVERFLOW=0" \
           --set-secrets="STAUNLABOR_EDGE_TOKEN=staunlabor-edge-token:latest,STAUNLABOR_DATABASE_URL=staunlabor-db-url-app:latest,STAUNLABOR_JWT_SECRET=staunlabor-jwt-secret:latest,STAUNLABOR_JOBS_TOKEN=staunlabor-jobs-token:latest,STAUNLABOR_TOTP_KEYS=staunlabor-totp-keys:latest$$MAIL_SECRET"

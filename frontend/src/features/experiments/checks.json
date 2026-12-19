@@ -220,6 +220,383 @@
    ]
   }
  ],
+ "arcs": [
+  {
+   "key": "range",
+   "unit": "m",
+   "expected": 2.0,
+   "measured": 2.0,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "head_m": 1.0,
+    "angle_deg": 45.0,
+    "nozzle_m": 0.008,
+    "open_s": 0.1,
+    "valve": "pieces"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Projectile motion”, §Maximum distance of projectile",
+     "url": "https://en.wikipedia.org/wiki/Projectile_motion",
+     "quote": "When the surface is flat (initial height of the object is zero), the distance traveled: d = v² sin(2θ)/|g| Thus the maximum distance is obtained if θ is 45 degrees."
+    },
+    {
+     "cite": "Wikipedia, “Torricelli's law”",
+     "url": "https://en.wikipedia.org/wiki/Torricelli%27s_law",
+     "quote": "The law states that the speed v of efflux of a fluid through a sharp-edged hole in the wall of the tank filled to a height h above the hole is the same as the speed that a body would acquire in falling freely from a height h, v = √(2gh) … Every jet (even if not leaving horizontally) takes a parabolic path whose directrix is the surface of the water."
+    }
+   ]
+  },
+  {
+   "key": "thicker",
+   "unit": "",
+   "expected": 1.189207115,
+   "measured": 1.189207115,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "head_m": 1.0,
+    "angle_deg": 45.0,
+    "nozzle_m": 0.008,
+    "open_s": 0.1,
+    "valve": "pieces"
+   },
+   "sources": [
+    {
+     "cite": "J. W. M. Bush, MIT lecture notes on surface tension (2004), lecture 5, “Fluid jets”, §5.1, eqs. (1), (7) and (8)",
+     "url": "https://web.mit.edu/1.63/www/Lec-notes/Surfacetension/Lecture5.pdf",
+     "quote": "Applying Bernoulli's Theorem at points A and B: ½ρU0² + ρgz + PA = ½ρU²(z) + PB … Now flux conservation requires that Q = 2π∫U(z)r(z)dr = πa²U0 = πr²U(z) … In the limit of We → ∞, one obtains r/a = (1 + 2gz/U0²)^(−1/4), U(z)/U0 = (1 + 2gz/U0²)^(1/2)"
+    },
+    {
+     "cite": "Wikipedia, “Projectile motion”, §Relation between horizontal range and maximum height",
+     "url": "https://en.wikipedia.org/wiki/Projectile_motion",
+     "quote": "h = v0² sin²θ/(2|g|)"
+    }
+   ]
+  },
+  {
+   "key": "sag",
+   "unit": "m",
+   "expected": 0.00408610412581,
+   "measured": 0.00408610416667,
+   "deviation": 9.99997364293e-09,
+   "tolerance": 1e-06,
+   "derived": true,
+   "setting": {
+    "head_m": 1.0,
+    "angle_deg": 45.0,
+    "nozzle_m": 0.008,
+    "open_s": 0.1,
+    "valve": "pieces"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Center of mass”, §Center of gravity",
+     "url": "https://en.wikipedia.org/wiki/Center_of_mass",
+     "quote": "Choose a reference point R in the volume and compute the resultant force and torque at this point, F = ∭ f(r) dV = ∭ ρ(r) dV (−g k̂) = −Mg k̂ … Because the resultant torque is zero the body will move as though it is a particle with its mass concentrated at the center of mass."
+    },
+    {
+     "cite": "Wikipedia, “Projectile motion”, §Displacement",
+     "url": "https://en.wikipedia.org/wiki/Projectile_motion",
+     "quote": "At any time t, the projectile's horizontal and vertical displacement are: x(t) = v0 t cos(θ), y(t) = v0 t sin(θ) − ½gt². … y = tan(θ)·x − g/(2v0² cos²θ)·x²"
+    }
+   ]
+  },
+  {
+   "key": "wavelength",
+   "unit": "m",
+   "expected": 0.0360574746141,
+   "measured": 0.03608,
+   "deviation": 0.000624707808071,
+   "tolerance": 0.001,
+   "derived": false,
+   "setting": {
+    "head_m": 1.0,
+    "angle_deg": 45.0,
+    "nozzle_m": 0.008,
+    "open_s": 0.1,
+    "valve": "pieces"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Plateau–Rayleigh instability”, §Linear stability analysis",
+     "url": "https://en.wikipedia.org/wiki/Plateau%E2%80%93Rayleigh_instability",
+     "quote": "ω² = σk/(ρa²) · I1(ka)/I0(ka) · (1 − k²a²), where ω is the growth rate of the perturbation, σ is the surface tension of the fluids, k is the wavenumber of perturbation, ρ is the fluid density, a is the initial radius of the unperturbed fluid, and In is the n-th modified Bessel function of the first kind. By computing the growth rate as a function of wavenumber, one can determine that the fastest growing disturbance wavelength occurs at: λmax ≈ 9.02a."
+    },
+    {
+     "cite": "J. W. M. Bush, MIT lecture notes on surface tension (2004), lecture 5, “Fluid jets”, §5.2, eqs. (30) and (31)",
+     "url": "https://web.mit.edu/1.63/www/Lec-notes/Surfacetension/Lecture5.pdf",
+     "quote": "The fastest growing mode occurs for kR0 = 0.697, i.e. when the wavelength of the disturbance is λmax ≃ 9.02R0. By inverting the maximum growth rate ωmax one may estimate the characteristic break up time: tbreakup ≃ 2.91 √(ρR0³/σ). A water jet of diameter 1cm has a characteristic break-up time of about 1/8 s, which is consistent with casual observation of jet break-up in a kitchen sink."
+    }
+   ]
+  },
+  {
+   "key": "breakup",
+   "unit": "m",
+   "expected": 6.82148331473,
+   "measured": 6.82148331473,
+   "deviation": 1.30203121333e-16,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "head_m": 1.0,
+    "angle_deg": 45.0,
+    "nozzle_m": 0.008,
+    "open_s": 0.1,
+    "valve": "pieces"
+   },
+   "sources": [
+    {
+     "cite": "S. Kooij, D. T. A. Jordan, C. J. M. van Rijn, N. Ribe, D. Bonn, “What Determines the Breakup Length of a Jet?”, Phys. Rev. Lett. 135, 214001 (2025), open access, eqs. (2) and (4)",
+     "url": "https://doi.org/10.1103/jf6w-l5sy",
+     "quote": "Z = μ/√(2ρRγ) is the Ohnesorge number. … The natural breakup length L thus corresponds to Eq. (3) calculated at the Rayleigh wavelength and with δk = δ0. This yields the familiar scaling relation for the breakup length of an unperturbed jet [8,9], which we write in terms of the diameter D = 2R, L/D = ln(D/(2δ0)) We^1/2 (1 + 3Z), where We = ρDV²/γ is the Weber number."
+    },
+    {
+     "cite": "S. Kooij, D. T. A. Jordan, C. J. M. van Rijn, N. Ribe, D. Bonn, “What Determines the Breakup Length of a Jet?”, Phys. Rev. Lett. 135, 214001 (2025), open access, eq. (6)",
+     "url": "https://doi.org/10.1103/jf6w-l5sy",
+     "quote": "δ0 = √(kB T/(√8 π² γ)). For water (γ = 73 mN m−1) at T ∼ 300 K, we find δ0 = 0.5 Å, which is consistent with our earlier observations."
+    },
+    {
+     "cite": "Wikipedia, “Surface tension”; “Viscosity”, §Other common substances; “Water (data page)”",
+     "url": "https://en.wikipedia.org/wiki/Surface_tension",
+     "quote": "water has a higher surface tension (72.8 millinewtons (mN) per meter at 20 °C) than most other liquids. … [Viscosity:] Water | 1.0016 | 20 … [Water (data page):] 0.9982071 g/cm³ at 20 °C"
+    }
+   ]
+  },
+  {
+   "key": "growth",
+   "unit": "s",
+   "expected": 0.120473378204,
+   "measured": 0.117509025851,
+   "deviation": 0.0246058705817,
+   "tolerance": 0.03,
+   "derived": false,
+   "setting": {
+    "head_m": 1.0,
+    "angle_deg": 45.0,
+    "nozzle_m": 0.01,
+    "open_s": 0.1,
+    "valve": "pieces"
+   },
+   "sources": [
+    {
+     "cite": "J. W. M. Bush, MIT lecture notes on surface tension (2004), lecture 5, “Fluid jets”, §5.2, eqs. (30) and (31)",
+     "url": "https://web.mit.edu/1.63/www/Lec-notes/Surfacetension/Lecture5.pdf",
+     "quote": "The fastest growing mode occurs for kR0 = 0.697, i.e. when the wavelength of the disturbance is λmax ≃ 9.02R0. By inverting the maximum growth rate ωmax one may estimate the characteristic break up time: tbreakup ≃ 2.91 √(ρR0³/σ). A water jet of diameter 1cm has a characteristic break-up time of about 1/8 s, which is consistent with casual observation of jet break-up in a kitchen sink."
+    },
+    {
+     "cite": "S. Kooij, D. T. A. Jordan, C. J. M. van Rijn, N. Ribe, D. Bonn, “What Determines the Breakup Length of a Jet?”, Phys. Rev. Lett. 135, 214001 (2025), open access, eqs. (2) and (4)",
+     "url": "https://doi.org/10.1103/jf6w-l5sy",
+     "quote": "Z = μ/√(2ρRγ) is the Ohnesorge number. … The natural breakup length L thus corresponds to Eq. (3) calculated at the Rayleigh wavelength and with δk = δ0. This yields the familiar scaling relation for the breakup length of an unperturbed jet [8,9], which we write in terms of the diameter D = 2R, L/D = ln(D/(2δ0)) We^1/2 (1 + 3Z), where We = ρDV²/γ is the Weber number."
+    },
+    {
+     "cite": "Wikipedia, “Surface tension”; “Viscosity”, §Other common substances; “Water (data page)”",
+     "url": "https://en.wikipedia.org/wiki/Surface_tension",
+     "quote": "water has a higher surface tension (72.8 millinewtons (mN) per meter at 20 °C) than most other liquids. … [Viscosity:] Water | 1.0016 | 20 … [Water (data page):] 0.9982071 g/cm³ at 20 °C"
+    }
+   ]
+  }
+ ],
+ "ballistic": [
+  {
+   "key": "textbook",
+   "unit": "m",
+   "expected": 0.0341396028394,
+   "measured": 0.0341396028394,
+   "deviation": 2.03250574898e-16,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "pendulum": "box",
+    "mass_kg": 1.0,
+    "length_m": 1.0,
+    "ball_kg": 0.0577,
+    "speed_m_s": 15.0,
+    "face": "soft",
+    "restitution": 0.75
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Ballistic pendulum”, §Physical derivations, Simple derivation",
+     "url": "https://en.wikipedia.org/wiki/Ballistic_pendulum",
+     "quote": "So, by the conservation of mechanical energy, we have: K_initial = U_final; ½(m_b + m_p)·v₁² = (m_b + m_p)·g·h. Solve for velocity to obtain: v₁ = √(2·g·h). We can now use momentum conservation for the bullet-pendulum system to get the speed of the bullet, v₀, before it struck the pendulum. … we get: m_b·v₀ = (m_b + m_p)·√(2·g·h)"
+    },
+    {
+     "cite": "R. Nave, HyperPhysics, “Ballistic Pendulum”",
+     "url": "https://hyperphysics.gsu.edu/hbase/balpen.html",
+     "quote": "The ballistic pendulum is a classic example of a dissipative collision in which conservation of momentum can be used for analysis, but conservation of energy during the collision cannot be invoked because the energy goes into inaccessible forms such as internal energy."
+    }
+   ]
+  },
+  {
+   "key": "bounce",
+   "unit": "m",
+   "expected": 0.104552533696,
+   "measured": 0.104552533696,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "pendulum": "box",
+    "mass_kg": 1.0,
+    "length_m": 1.0,
+    "ball_kg": 0.0577,
+    "speed_m_s": 15.0,
+    "face": "hard",
+    "restitution": 0.75
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Coefficient of restitution”, §Velocity and energy after impact, Velocity",
+     "url": "https://en.wikipedia.org/wiki/Coefficient_of_restitution",
+     "quote": "Although e does not vary with the masses of the colliding objects, their final velocities are mass-dependent due to conservation of momentum: v_a = (m_a·u_a + m_b·u_b + m_b·e·(u_b − u_a))/(m_a + m_b) and v_b = (m_a·u_a + m_b·u_b + m_a·e·(u_a − u_b))/(m_a + m_b)"
+    },
+    {
+     "cite": "Wikipedia, “Ballistic pendulum”, §Physical derivations, Simple derivation",
+     "url": "https://en.wikipedia.org/wiki/Ballistic_pendulum",
+     "quote": "So, by the conservation of mechanical energy, we have: K_initial = U_final; ½(m_b + m_p)·v₁² = (m_b + m_p)·g·h. Solve for velocity to obtain: v₁ = √(2·g·h). We can now use momentum conservation for the bullet-pendulum system to get the speed of the bullet, v₀, before it struck the pendulum. … we get: m_b·v₀ = (m_b + m_p)·√(2·g·h)"
+    },
+    {
+     "cite": "Wikipedia, “Coefficient of restitution”, §Definition",
+     "url": "https://en.wikipedia.org/wiki/Coefficient_of_restitution",
+     "quote": "In a case where frictional forces can be neglected and the object is dropped from rest onto a horizontal surface, this is equivalent to: e = √(h/H), where H is the drop height, h is the bounce height"
+    },
+    {
+     "cite": "Wikipedia, “Tennis ball”, §Specifications",
+     "url": "https://en.wikipedia.org/wiki/Tennis_ball",
+     "quote": "Balls must have masses in the range 56.0–59.4 g (1.98–2.10 ounces). … A ball is tested for bounce by dropping it from a height of 254 cm (100 inches) onto concrete; a bounce between 135 and 147 cm (53 and 58 inches) is acceptable"
+    }
+   ]
+  },
+  {
+   "key": "lost",
+   "unit": "",
+   "expected": 0.945447669471,
+   "measured": 0.945447669471,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "pendulum": "box",
+    "mass_kg": 1.0,
+    "length_m": 1.0,
+    "ball_kg": 0.0577,
+    "speed_m_s": 15.0,
+    "face": "soft",
+    "restitution": 0.75
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Coefficient of restitution”, §Velocity and energy after impact, Energy",
+     "url": "https://en.wikipedia.org/wiki/Coefficient_of_restitution",
+     "quote": "Kinetic energy loss in CM frame: ΔT = −(1 − e²)·T_0,CM = −(1 − e²)·½·m_a·m_b/(m_a + m_b)·(u_a − u_b)² where ΔT is the kinetic energy lost during the collision"
+    },
+    {
+     "cite": "R. Nave, HyperPhysics, “Ballistic Pendulum”",
+     "url": "https://hyperphysics.gsu.edu/hbase/balpen.html",
+     "quote": "The ballistic pendulum is a classic example of a dissipative collision in which conservation of momentum can be used for analysis, but conservation of energy during the collision cannot be invoked because the energy goes into inaccessible forms such as internal energy."
+    }
+   ]
+  },
+  {
+   "key": "reduced",
+   "unit": "kg",
+   "expected": 19.0659090393,
+   "measured": 19.0659090393,
+   "deviation": 1.86338541293e-16,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "pendulum": "robins",
+    "mass_kg": 1.0,
+    "length_m": 1.0,
+    "ball_kg": 0.03779936416666667,
+    "speed_m_s": 510.01287462877224,
+    "face": "soft",
+    "restitution": 0.75
+   },
+   "sources": [
+    {
+     "cite": "B. Robins, New Principles of Gunnery (1742), Prop. VIII, in the edition with C. Hutton's notes (London: F. Wingrave, 1805), the scan at the Internet Archive, p. 86",
+     "url": "https://archive.org/details/newprinciplesgu00wilsgoog/page/n140/mode/1up",
+     "quote": "The weight of the whole pendulum, wood and all, was 56 lb. 3 oz. its centre of gravity was 52 inches distant from its axis of suspension, and 200 of its small swings were performed in the time of 253 seconds; whence its centre of oscillation (determined from hence) is 62⅔ inches distant from that axis. The centre of the piece of wood GKIH is distant from the same axis 66 inches. In the compound ratio of 66 to 62⅔, and 66 to 52, take the quantity of matter of the pendulum to a 4th quantity, which will be 42 lb. ½ oz. Now geometers will know, that if the blow be struck in the centre of the piece of wood GKIH, the pendulum will resist to the stroke in the same manner, as if this last quantity of matter only (42 lb. ½ oz.) was concentrated in that point"
+    },
+    {
+     "cite": "B. Robins, New Principles of Gunnery (1742), Prop. VIII, in the edition with C. Hutton's notes (London: F. Wingrave, 1805), the scan at the Internet Archive, p. 87",
+     "url": "https://archive.org/details/newprinciplesgu00wilsgoog/page/n141/mode/1up",
+     "quote": "supposing the weight of the bullet impinging in that point to be the 1/12 of a pound, or the 1/504 of this quantity of matter nearly, the velocity of the point of oscillation after the stroke will, by the laws observed in the congress of such bodies as rebound not from each other, be the 1/505 of the velocity, the bullet moved with before the stroke"
+    }
+   ]
+  },
+  {
+   "key": "hutton",
+   "unit": "m/s",
+   "expected": 509.593033033,
+   "measured": 510.012874629,
+   "deviation": 0.000823876246785,
+   "tolerance": 0.002,
+   "derived": false,
+   "setting": {
+    "pendulum": "robins",
+    "mass_kg": 1.0,
+    "length_m": 1.0,
+    "ball_kg": 0.03779936416666667,
+    "speed_m_s": 510.01287462877224,
+    "face": "soft",
+    "restitution": 0.75
+   },
+   "sources": [
+    {
+     "cite": "B. Robins, New Principles of Gunnery (1742), Prop. VIII, in the edition with C. Hutton's notes (London: F. Wingrave, 1805), the scan at the Internet Archive, p. 87, Hutton's note",
+     "url": "https://archive.org/details/newprinciplesgu00wilsgoog/page/n141/mode/1up",
+     "quote": "As to the rule, in an algebraical form, the easiest that I know of, is that given in my volume of Tracts, printed in 1786, p. 119, viz. v = 614.58 g c × (p + b)/(b i r n) for the velocity of the ball in feet: where b denotes the weight of the ball, p the weight of the pendulum, g the distance to the centre of gravity, i the distance to the point of impact or point struck, c the chord of the arch described by the pendulum, to the radius or distance r, and n the number of small vibrations the pendulum makes in one minute or 60 seconds"
+    },
+    {
+     "cite": "B. Robins, New Principles of Gunnery (1742), Prop. VIII, in the edition with C. Hutton's notes (London: F. Wingrave, 1805), the scan at the Internet Archive, p. 88",
+     "url": "https://archive.org/details/newprinciplesgu00wilsgoog/page/n142/mode/1up",
+     "quote": "For instance, the chord of the arch, described by the ascent of the pendulum after the stroke measured on the ribbon, has been sometimes 17¼ inches; the distance of the ribbon from the axis of suspension is 71⅛ inches … † Or rather 1624 = 3.216 × 505. But the true velocity, when computed by the correct rule in the last note, comes out 1669 or near 1700 feet."
+    },
+    {
+     "cite": "B. Robins, New Principles of Gunnery (1742), Prop. VIII, in the edition with C. Hutton's notes (London: F. Wingrave, 1805), the scan at the Internet Archive, p. 86",
+     "url": "https://archive.org/details/newprinciplesgu00wilsgoog/page/n140/mode/1up",
+     "quote": "The weight of the whole pendulum, wood and all, was 56 lb. 3 oz. its centre of gravity was 52 inches distant from its axis of suspension, and 200 of its small swings were performed in the time of 253 seconds; whence its centre of oscillation (determined from hence) is 62⅔ inches distant from that axis. The centre of the piece of wood GKIH is distant from the same axis 66 inches. In the compound ratio of 66 to 62⅔, and 66 to 52, take the quantity of matter of the pendulum to a 4th quantity, which will be 42 lb. ½ oz. Now geometers will know, that if the blow be struck in the centre of the piece of wood GKIH, the pendulum will resist to the stroke in the same manner, as if this last quantity of matter only (42 lb. ½ oz.) was concentrated in that point"
+    }
+   ]
+  },
+  {
+   "key": "period",
+   "unit": "s",
+   "expected": 2.0102358926,
+   "measured": 2.0102358926,
+   "deviation": 0.0,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "pendulum": "box",
+    "mass_kg": 1.0,
+    "length_m": 1.0,
+    "ball_kg": 0.0577,
+    "speed_m_s": 10.006288793320461,
+    "face": "soft",
+    "restitution": 0.75
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Pendulum (mechanics)”, §Arbitrary-amplitude period",
+     "url": "https://en.wikipedia.org/wiki/Pendulum_(mechanics)",
+     "quote": "For comparison of the approximation to the full solution, consider the period of a pendulum of length 1 m on Earth (g = 9.80665 m/s²) at an initial angle of 10 degrees is 4·√(1 m/g)·K(sin(10°/2)) ≈ 2.0102 s."
+    },
+    {
+     "cite": "NIST Digital Library of Mathematical Functions, §22.19(i), after eq. 22.19.2",
+     "url": "https://dlmf.nist.gov/22.19",
+     "quote": "The period is 4K(sin(½α))"
+    }
+   ]
+  }
+ ],
  "beam": [
   {
    "key": "charge_to_mass",
@@ -1459,6 +1836,228 @@
    ]
   }
  ],
+ "bottles": [
+  {
+   "key": "inta",
+   "unit": "Hz",
+   "expected": 89.8187946483,
+   "measured": 90.1409971686,
+   "deviation": 0.00358725054799,
+   "tolerance": 0.01,
+   "derived": false,
+   "setting": {
+    "body_d_m": 0.177,
+    "volume_m3": 0.00292,
+    "neck_d_m": 0.0325082885143187,
+    "neck_l_m": 0.08,
+    "air_c": 20.0,
+    "slot": 1.0,
+    "share": 0.0
+   },
+   "sources": [
+    {
+     "cite": "J. Wolfe, “Helmholtz Resonance”, Music Acoustics, University of New South Wales, §An example",
+     "url": "https://newt.phys.unsw.edu.au/jw/Helmholtz.html",
+     "quote": "Ra Inta made this example. He took a spherical Helmholtz resonator with a volume of 0.00292 m3 and a cylindrical neck with length 0.080 m and cross-sectional area 0.00083 m2. … The length of the neck is increased by one baffled and one unbaffled end effect, giving it an effective length of 0.105 m. With a speed of sound of 343 m/s, the expression above gives a resonant frequency of 90 Hz."
+    },
+    {
+     "cite": "Wikipedia, “Helmholtz resonance”, §Resonant frequency",
+     "url": "https://en.wikipedia.org/wiki/Helmholtz_resonance",
+     "quote": "Finally, dividing by 2π gives the resonant frequency: f_H = (v/2π)·√(A/(V_0·L_eq)). The length of the neck appears in the denominator because the inertia of the air in the neck is proportional to the length. The volume of the cavity appears in the denominator because the spring constant of the air in the cavity is inversely proportional to its volume."
+    },
+    {
+     "cite": "M. Monteiro, C. Stari, C. Cabeza, A. C. Martí, “A bottle of tea as a universal Helmholtz resonator”, arXiv:1805.04014 (2018), §Helmholtz resonator",
+     "url": "https://arxiv.org/abs/1805.04014",
+     "quote": "In this expression c is the sound speed and L' is the equivalent length of the neck, accounting for the end correction, which in the case of outer end unflanged, results L'=L+ 1.5 a . The previous expressions are valid provided that the linear dimensions are smaller than the typical wavelength (L ≪ λ, a ≪ λ, h ≪ λ)."
+    }
+   ]
+  },
+  {
+   "key": "tea",
+   "unit": "Hz",
+   "expected": 223.374966488,
+   "measured": 223.089040652,
+   "deviation": 0.00128002631708,
+   "tolerance": 0.014492753623188406,
+   "derived": false,
+   "setting": {
+    "body_d_m": 0.065,
+    "volume_m3": 0.000435,
+    "neck_d_m": 0.029,
+    "neck_l_m": 0.07,
+    "air_c": 22.3,
+    "slot": 1.0,
+    "share": 0.0
+   },
+   "sources": [
+    {
+     "cite": "M. Monteiro, C. Stari, C. Cabeza, A. C. Martí, “A bottle of tea as a universal Helmholtz resonator”, arXiv:1805.04014 (2018), §A smartphone-based experiment, §Results and analysis, Fig. 1",
+     "url": "https://arxiv.org/abs/1805.04014",
+     "quote": "the bottle is filled with water until the neck (7.0 cm below the opening) and the reading in the scale, in this case, 435 g, indicates the cavity volume, that is, V =435 cm3. … In our experiment, the sound speed obtained is c=345(5) m/s resulting in an uncertainty of less than 2%. Taking into account that the ambient temperature was 22.3 ºC, the value exhibits a great coherence with reference value, 344 m/s, at this temperature. … dimensions: d=29,0(2) mm and L=70(1) mm."
+    },
+    {
+     "cite": "M. Monteiro, C. Stari, C. Cabeza, A. C. Martí, “A bottle of tea as a universal Helmholtz resonator”, arXiv:1805.04014 (2018), §Helmholtz resonator",
+     "url": "https://arxiv.org/abs/1805.04014",
+     "quote": "In this expression c is the sound speed and L' is the equivalent length of the neck, accounting for the end correction, which in the case of outer end unflanged, results L'=L+ 1.5 a . The previous expressions are valid provided that the linear dimensions are smaller than the typical wavelength (L ≪ λ, a ≪ λ, h ≪ λ)."
+    },
+    {
+     "cite": "Wikipedia, “Helmholtz resonance”, §Resonant frequency",
+     "url": "https://en.wikipedia.org/wiki/Helmholtz_resonance",
+     "quote": "Finally, dividing by 2π gives the resonant frequency: f_H = (v/2π)·√(A/(V_0·L_eq)). The length of the neck appears in the denominator because the inertia of the air in the neck is proportional to the length. The volume of the cavity appears in the denominator because the spring constant of the air in the cavity is inversely proportional to its volume."
+    },
+    {
+     "cite": "Wikipedia, “Speed of sound”, §Speed of sound in ideal gases and air",
+     "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+     "quote": "In addition, we switch to the Celsius temperature θ = T − 273.15 K, which is useful to calculate air speed in the region near 0 °C (273.15 K). Then, for dry air, … c_air ≈ 331.32 m/s × √(1 + θ/273.15)"
+    }
+   ]
+  },
+  {
+   "key": "sprite",
+   "unit": "Hz",
+   "expected": 106.0,
+   "measured": 110.627005773,
+   "deviation": 0.0436509978538,
+   "tolerance": 0.129,
+   "derived": false,
+   "setting": {
+    "body_d_m": 0.104,
+    "volume_m3": 0.002,
+    "neck_d_m": 0.022224999999999998,
+    "neck_l_m": 0.030479999999999997,
+    "air_c": 20.0,
+    "slot": 1.0,
+    "share": 0.0
+   },
+   "sources": [
+    {
+     "cite": "T. Irvine, “Beverage Bottles as Helmholtz Resonators”, Vibrationdata Newsletter, January 2004, Eq. (2), Tables 1 and 2",
+     "url": "https://web.archive.org/web/20160411144030/http://www.vibrationdata.com/Newsletters/January2004_NL.pdf",
+     "quote": "Le = L + 1.5 r (2) … Each bottle opening had an inside diameter of 0.875 inch, with an area of 0.60 inch^2. … In each case, the measured frequency was slightly lower than the calculated frequency. … Table 1 … Sprite 2. 122.1 1.2 0.44 1.86 110 A … Table 2 … Arrowhead Spring Water 236 209 12.9% … Sprite 110 106 3.8%"
+    },
+    {
+     "cite": "Wikipedia, “Helmholtz resonance”, §Resonant frequency",
+     "url": "https://en.wikipedia.org/wiki/Helmholtz_resonance",
+     "quote": "Finally, dividing by 2π gives the resonant frequency: f_H = (v/2π)·√(A/(V_0·L_eq)). The length of the neck appears in the denominator because the inertia of the air in the neck is proportional to the length. The volume of the cavity appears in the denominator because the spring constant of the air in the cavity is inversely proportional to its volume."
+    }
+   ]
+  },
+  {
+   "key": "octave",
+   "unit": "",
+   "expected": 2.0,
+   "measured": 2.0,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "body_d_m": 0.07,
+    "volume_m3": 0.00075,
+    "neck_d_m": 0.0185,
+    "neck_l_m": 0.09,
+    "air_c": 20.0,
+    "slot": 8.0,
+    "share": 0.75
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Helmholtz resonance”, §Resonant frequency",
+     "url": "https://en.wikipedia.org/wiki/Helmholtz_resonance",
+     "quote": "Finally, dividing by 2π gives the resonant frequency: f_H = (v/2π)·√(A/(V_0·L_eq)). The length of the neck appears in the denominator because the inertia of the air in the neck is proportional to the length. The volume of the cavity appears in the denominator because the spring constant of the air in the cavity is inversely proportional to its volume."
+    },
+    {
+     "cite": "Wikipedia, “Equal temperament”, lead",
+     "url": "https://en.wikipedia.org/wiki/Equal_temperament",
+     "quote": "The 12-note chromatic scale employs a semitone ratio equal to the 12th root of 2 (¹²√2 ≈ 1.05946)."
+    }
+   ]
+  },
+  {
+   "key": "end",
+   "unit": "",
+   "expected": 1.4333,
+   "measured": 1.5,
+   "deviation": 0.0465359659527,
+   "tolerance": 0.11630503034954298,
+   "derived": false,
+   "setting": {
+    "body_d_m": 0.07,
+    "volume_m3": 0.00075,
+    "neck_d_m": 0.0185,
+    "neck_l_m": 0.09,
+    "air_c": 20.0,
+    "slot": 1.0,
+    "share": 0.0
+   },
+   "sources": [
+    {
+     "cite": "M. Monteiro, C. Stari, C. Cabeza, A. C. Martí, “A bottle of tea as a universal Helmholtz resonator”, arXiv:1805.04014 (2018), §Helmholtz resonator",
+     "url": "https://arxiv.org/abs/1805.04014",
+     "quote": "In this expression c is the sound speed and L' is the equivalent length of the neck, accounting for the end correction, which in the case of outer end unflanged, results L'=L+ 1.5 a . The previous expressions are valid provided that the linear dimensions are smaller than the typical wavelength (L ≪ λ, a ≪ λ, h ≪ λ)."
+    },
+    {
+     "cite": "T. Irvine, “Beverage Bottles as Helmholtz Resonators”, Vibrationdata Newsletter, January 2004, Eq. (2), Tables 1 and 2",
+     "url": "https://web.archive.org/web/20160411144030/http://www.vibrationdata.com/Newsletters/January2004_NL.pdf",
+     "quote": "Le = L + 1.5 r (2) … Each bottle opening had an inside diameter of 0.875 inch, with an area of 0.60 inch^2. … In each case, the measured frequency was slightly lower than the calculated frequency. … Table 1 … Sprite 2. 122.1 1.2 0.44 1.86 110 A … Table 2 … Arrowhead Spring Water 236 209 12.9% … Sprite 110 106 3.8%"
+    },
+    {
+     "cite": "Wikipedia, “End correction”",
+     "url": "https://en.wikipedia.org/wiki/End_correction",
+     "quote": "A finite diameter pipe acts acoustically as though it were somewhat longer than its physical length. … The end correction for ideal cylindrical tubes was calculated to be 0.6133·r by Levine and Schwinger."
+    },
+    {
+     "cite": "Lord Rayleigh, The Theory of Sound, vol. II (1896), §307 (the text of the Internet Archive's scan)",
+     "url": "https://archive.org/details/theoryofsound02raylrich",
+     "quote": "It must be observed that α here denotes the correction for one end. … It appears that in the case of an infinitely long tube α cannot be so great as ·82422 R. The real value of α is probably not far from ·82 R."
+    },
+    {
+     "cite": "J. Wolfe, “Helmholtz Resonance”, Music Acoustics, University of New South Wales, §Complications involving the effective length",
+     "url": "https://newt.phys.unsw.edu.au/jw/Helmholtz.html",
+     "quote": "The extra length that should be added to the geometrical length of the neck is typically (and very approximately) of 0.6 times the radius at the outside end, and one radius at the inside end)."
+    }
+   ]
+  },
+  {
+   "key": "series",
+   "unit": "Hz",
+   "expected": 198.08550373,
+   "measured": 198.028676442,
+   "deviation": 0.000286882616652,
+   "tolerance": 0.001,
+   "derived": true,
+   "setting": {
+    "body_d_m": 0.07,
+    "volume_m3": 0.00075,
+    "neck_d_m": 0.0185,
+    "neck_l_m": 0.09,
+    "air_c": 20.0,
+    "slot": 8.0,
+    "share": 0.75
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia (de), “Helmholtz-Resonator”, §Aufbau und Funktion",
+     "url": "https://de.wikipedia.org/wiki/Helmholtz-Resonator",
+     "quote": "Die träge Masse der im Hals befindlichen Luft beträgt: m = ρ₀·L·S₀ … Die Federkonstante K des Masse-Feder-Systems kann in Abhängigkeit von der Querschnittsfläche und dem eingeschlossenen Luftvolumen berechnet werden: K = ρ₀·S₀²·c²/V₀ … ω₀ = √(K/m) = c·√(S₀/(V₀·L))"
+    },
+    {
+     "cite": "Wikipedia, “Acoustic resonance”, §Resonance of a tube of air, Cylinders, Closed at one end",
+     "url": "https://en.wikipedia.org/wiki/Acoustic_resonance",
+     "quote": "A closed tube will have approximate resonances of: f = nv/(4L) where “n” here is an odd number (1, 3, 5...)."
+    },
+    {
+     "cite": "Lord Rayleigh, The Theory of Sound, vol. II (1896), §303 (the text of the Internet Archive's scan)",
+     "url": "https://archive.org/details/theoryofsound02raylrich",
+     "quote": "The suppositions on which we are about to proceed are not of course strictly correct as applied to actual resonators such as are used in experiment, but they are near enough to the mark to afford an instructive view of the subject … They become rigorous only in the limit when the wave-length is indefinitely great in comparison with the dimensions of the vessel."
+    },
+    {
+     "cite": "Wikipedia, “Speed of sound”, §Speed of sound in ideal gases and air",
+     "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+     "quote": "In addition, we switch to the Celsius temperature θ = T − 273.15 K, which is useful to calculate air speed in the region near 0 °C (273.15 K). Then, for dry air, … c_air ≈ 331.32 m/s × √(1 + θ/273.15)"
+    }
+   ]
+  }
+ ],
  "bounce": [
   {
    "key": "landing",
@@ -1699,6 +2298,432 @@
      "cite": "Wikipedia, “Standard error”, §Standard error of the sample mean, Exact value",
      "url": "https://en.wikipedia.org/wiki/Standard_error",
      "quote": "The mean value calculated from the sample, \\bar{x}, will have an associated standard error on the mean, {\\sigma}_\\bar{x}, given by: {\\sigma}_\\bar{x} = \\frac{\\sigma}{\\sqrt{n}}."
+    }
+   ]
+  }
+ ],
+ "bubbles": [
+  {
+   "key": "hadamard",
+   "unit": "m/s",
+   "expected": 0.0130594499932,
+   "measured": 0.0130594499932,
+   "deviation": 0.0,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "viscosity_mm2_s": 1000.0,
+    "first_m": 0.004,
+    "second_m": 0.006,
+    "delay_s": 10.0,
+    "surface": "mobile"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Hadamard–Rybczynski equation”",
+     "url": "https://en.wikipedia.org/wiki/Hadamard%E2%80%93Rybczynski_equation",
+     "quote": "In fluid dynamics, the Hadamard–Rybczynski equation gives the terminal velocity of slowly moving spherical bubble through an ambient fluid. … W_b = (2/3) · R²g(ρ_b − ρ_0)/μ_0 · (μ_0 + μ_b)/(2μ_0 + 3μ_b) … The surface tension force and inertia force of the bubble are neglected."
+    },
+    {
+     "cite": "F. Takemura, J. Magnaudet, P. Dimitrakopoulos, “Migration and deformation of bubbles rising in a wall-bounded shear flow at finite Reynolds number”, J. Fluid Mech. 634, 463–486 (2009), §2, p. 468",
+     "url": "https://user.eng.umd.edu/~dimitrak/Papers/PD_2009_JFM_FT_JM_Bubbles_Shear_Wall.pdf",
+     "quote": "All the experiments are carried out at room temperature and atmospheric pressure using silicone oil (dimethyl siloxane polymer; KF-96, Shinetsu Chemical Co.) as the carrying liquid. … An important property of silicone oil is its non-polar nature. Because of this, no indication of surface contamination was detected during the analysis of the experimental results. In particular the values of the drag force acting on bubbles rising far from the wall were always found to agree well with values corresponding to clean bubbles subject to a shear-free boundary condition"
+    },
+    {
+     "cite": "Shin-Etsu Chemical, “KF-96 Performance Test Results” (silicone fluid catalogue), §3 General characteristics",
+     "url": "https://www.shinetsusilicone-global.com/catalog/pdf/kf96_e.pdf",
+     "quote": "Grade: KF-96-1,000cs. Kinetic viscosity 25°C, mm2/s: 1,000. Specific gravity 25°C: 0.970."
+    },
+    {
+     "cite": "Wikipedia, “Density of air”, §Dry air",
+     "url": "https://en.wikipedia.org/wiki/Density_of_air",
+     "quote": "The density of dry air can be calculated using the ideal gas law, expressed as a function of temperature and pressure: ρ = pM/(RT) … R is the gas constant, 8.31446261815324 in J⋅K−1⋅mol−1 … M is the molar mass of dry air, approximately 0.0289652 in kg⋅mol−1."
+    },
+    {
+     "cite": "Wikipedia, “Viscosity”, §Air",
+     "url": "https://en.wikipedia.org/wiki/Viscosity",
+     "quote": "Among the many possible approximate formulas for the temperature dependence (see Temperature dependence of viscosity), one is: η_air = 2.791 × 10^−7 × T^0.7355 which is accurate in the range −20 °C to 400 °C."
+    }
+   ]
+  },
+  {
+   "key": "stokes",
+   "unit": "m/s",
+   "expected": 0.00870638273826,
+   "measured": 0.00870638273826,
+   "deviation": 0.0,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "viscosity_mm2_s": 1000.0,
+    "first_m": 0.004,
+    "second_m": 0.006,
+    "delay_s": 10.0,
+    "surface": "rigid"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Stokes's law”, §Terminal velocity of sphere falling in a fluid",
+     "url": "https://en.wikipedia.org/wiki/Stokes%27s_law",
+     "quote": "If a particle only experiences its own weight while falling in a viscous fluid, then a terminal velocity is reached when the sum of the frictional and the buoyant forces on the particle due to the fluid exactly balances the gravitational force. This velocity v [m/s] is given by: v = (2/9) (ρp − ρf)/μ g R² … ρp < ρf ⟹ v vertically upwards"
+    },
+    {
+     "cite": "D. Legendre, R. Zenit, “Gas bubble dynamics”, arXiv:2501.02988 (2025), Fig. 5",
+     "url": "https://arxiv.org/abs/2501.02988",
+     "quote": "The continuous lines show the relations for a clean bubble (see Table I for each line symbol). The red line shows the prediction from Eq. 31). The dashed line is the prediction for a solid sphere used to describe contaminated bubble; see also Table I."
+    },
+    {
+     "cite": "Shin-Etsu Chemical, “KF-96 Performance Test Results” (silicone fluid catalogue), §3 General characteristics",
+     "url": "https://www.shinetsusilicone-global.com/catalog/pdf/kf96_e.pdf",
+     "quote": "Grade: KF-96-1,000cs. Kinetic viscosity 25°C, mm2/s: 1,000. Specific gravity 25°C: 0.970."
+    },
+    {
+     "cite": "Wikipedia, “Density of air”, §Dry air",
+     "url": "https://en.wikipedia.org/wiki/Density_of_air",
+     "quote": "The density of dry air can be calculated using the ideal gas law, expressed as a function of temperature and pressure: ρ = pM/(RT) … R is the gas constant, 8.31446261815324 in J⋅K−1⋅mol−1 … M is the molar mass of dry air, approximately 0.0289652 in kg⋅mol−1."
+    }
+   ]
+  },
+  {
+   "key": "relaxation",
+   "unit": "s",
+   "expected": 0.000666666666667,
+   "measured": 0.000668287703547,
+   "deviation": 0.00243155532016,
+   "tolerance": 0.005,
+   "derived": false,
+   "setting": {
+    "viscosity_mm2_s": 1000.0,
+    "first_m": 0.004,
+    "second_m": 0.006,
+    "delay_s": 10.0,
+    "surface": "mobile"
+   },
+   "sources": [
+    {
+     "cite": "D. Legendre, R. Zenit, “Gas bubble dynamics”, arXiv:2501.02988 (2025), §VII.B, Eqs. (99) and (100)",
+     "url": "https://arxiv.org/abs/2501.02988",
+     "quote": "Considering U = 0 in Eq. 97, grouping all the terms in ub on the left side and considering CM = 1/2, the equation can be simplified as: dub/dt + ub/τb = −2g (99) where we see that the viscous relaxation time τb = d²b/24νK(Re) determines the transient evolution of the velocity. … ub = u∞[1 − exp(−t/τb)] (100) with u∞ = −2τb g = −d²b g/12νK(Re). … The bubble reaches its terminal velocity (95%) at about t = 3τb."
+    },
+    {
+     "cite": "D. Legendre, R. Zenit, “Gas bubble dynamics”, arXiv:2501.02988 (2025), §VII.A",
+     "url": "https://arxiv.org/abs/2501.02988",
+     "quote": "Not included in this equation, because negligible in most cases, are the bubble’s own acceleration, its weight and the history force FH (discussed below)."
+    },
+    {
+     "cite": "Shin-Etsu Chemical, “KF-96 Performance Test Results” (silicone fluid catalogue), §3 General characteristics",
+     "url": "https://www.shinetsusilicone-global.com/catalog/pdf/kf96_e.pdf",
+     "quote": "Grade: KF-96-1,000cs. Kinetic viscosity 25°C, mm2/s: 1,000. Specific gravity 25°C: 0.970."
+    }
+   ]
+  },
+  {
+   "key": "acrivos",
+   "unit": "m/s",
+   "expected": 0.0282634886674,
+   "measured": 0.0282632342751,
+   "deviation": 9.00073833391e-06,
+   "tolerance": 0.0001,
+   "derived": false,
+   "setting": {
+    "viscosity_mm2_s": 1000.0,
+    "first_m": 0.004,
+    "second_m": 0.006,
+    "delay_s": 10.0,
+    "surface": "mobile"
+   },
+   "sources": [
+    {
+     "cite": "D. Legendre, R. Zenit, “Gas bubble dynamics”, arXiv:2501.02988 (2025), §III.C, Eq. (44)",
+     "url": "https://arxiv.org/abs/2501.02988",
+     "quote": "For Re ≪ 1, Taylor and Acrivos (1964) report that χ = 1 + (5/32) We; CD = (16/Re) [1 + Re/8 + We/12]. (44) In the limit We → 0 (χ → 1), the analytical expression by Taylor & Acrivos for spherical bubbles (see Table I) is recovered."
+    },
+    {
+     "cite": "D. Legendre, R. Zenit, “Gas bubble dynamics”, arXiv:2501.02988 (2025), §III.A, Eqs. (19), (22) and (28)",
+     "url": "https://arxiv.org/abs/2501.02988",
+     "quote": "Re = ρdbu∞/µ (19) … We = dbu²∞ρ/σ Weber number (22) … For the case of a bubble, from the exact flow field obtained by (Hadamard, 1911; Rybczynski, 1911), the drag force and the drag coefficient CD considering its classical definition, CD = 2FD/πR²ρu²b, are FD = −4πµRub; CD = 16/Re (28)"
+    },
+    {
+     "cite": "Shin-Etsu Chemical, “KF-96 Performance Test Results” (silicone fluid catalogue), §3 General characteristics",
+     "url": "https://www.shinetsusilicone-global.com/catalog/pdf/kf96_e.pdf",
+     "quote": "Grade: KF-96-1,000cs. Kinetic viscosity 25°C, mm2/s: 1,000. Specific gravity 25°C: 0.970."
+    },
+    {
+     "cite": "Shin-Etsu Chemical, “KF-96 Performance Test Results” (silicone fluid catalogue), §14 Surface tension",
+     "url": "https://www.shinetsusilicone-global.com/catalog/pdf/kf96_e.pdf",
+     "quote": "The surface tension of KF-96 is between 20-21 mN/m, which is much lower than that of water and conventional oils."
+    }
+   ]
+  },
+  {
+   "key": "catch",
+   "unit": "s",
+   "expected": 17.6937083873,
+   "measured": 17.6937083873,
+   "deviation": 2.00789659298e-16,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "viscosity_mm2_s": 1000.0,
+    "first_m": 0.004,
+    "second_m": 0.006,
+    "delay_s": 10.0,
+    "surface": "mobile"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Hadamard–Rybczynski equation”",
+     "url": "https://en.wikipedia.org/wiki/Hadamard%E2%80%93Rybczynski_equation",
+     "quote": "In fluid dynamics, the Hadamard–Rybczynski equation gives the terminal velocity of slowly moving spherical bubble through an ambient fluid. … W_b = (2/3) · R²g(ρ_b − ρ_0)/μ_0 · (μ_0 + μ_b)/(2μ_0 + 3μ_b) … The surface tension force and inertia force of the bubble are neglected."
+    },
+    {
+     "cite": "Wikipedia, “Stokes's law”, §Terminal velocity of sphere falling in a fluid",
+     "url": "https://en.wikipedia.org/wiki/Stokes%27s_law",
+     "quote": "Note that since the excess force increases as R³ and Stokes's drag increases as R, the terminal velocity increases as R² and thus varies greatly with particle size as shown below."
+    },
+    {
+     "cite": "Shin-Etsu Chemical, “KF-96 Performance Test Results” (silicone fluid catalogue), §3 General characteristics",
+     "url": "https://www.shinetsusilicone-global.com/catalog/pdf/kf96_e.pdf",
+     "quote": "Grade: KF-96-1,000cs. Kinetic viscosity 25°C, mm2/s: 1,000. Specific gravity 25°C: 0.970."
+    }
+   ]
+  },
+  {
+   "key": "equal",
+   "unit": "m",
+   "expected": 0.126594499932,
+   "measured": 0.126594499932,
+   "deviation": 2.19247879099e-16,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "viscosity_mm2_s": 1000.0,
+    "first_m": 0.004,
+    "second_m": 0.004,
+    "delay_s": 10.0,
+    "surface": "mobile"
+   },
+   "sources": [
+    {
+     "cite": "C. Datt, G. J. Elfring, “Dynamics and rheology of particles in shear-thinning fluids”, arXiv:1712.03892 (2018), §IV.B, on M. Stimson, G. B. Jeffery, Proc. R. Soc. Lond. A 111, 110 (1926)",
+     "url": "https://arxiv.org/abs/1712.03892",
+     "quote": "We now consider sedimentation of two spheres of equal radii along the line joining their centres. In a Newtonian fluid, one can use arguments of kinematic reversibility and symmetry to find that the two spheres will sediment with equal velocities and will maintain their initial distance of separation [27]. Stimson and Jeffery [13] solved the hydrodynamically equivalent problem of two spheres moving with a constant velocity along their line of centres and calculated the flow field and the forces on the spheres."
+    },
+    {
+     "cite": "E. H. Steinberger, H. R. Pruppacher, M. Neiburger, “On the hydrodynamics of pairs of spheres falling along their line of centres in a viscous medium”, J. Fluid Mech. 34, 809–819 (1968), abstract",
+     "url": "https://doi.org/10.1017/S0022112068002259",
+     "quote": "For all groups, with R ranging between 0·060 and 0·216, both spheres continually acclerated as they fell, and the upper sphere fell faster and accelerated more than the lower one. In contrast to Stimson & Jeffery's (1926) theory, which is based on the Stokes approximation, and to most earlier experimenters, the drag-force coefficients of the upper sphere computed from the experiments were significantly smaller than those for the lower sphere."
+    },
+    {
+     "cite": "Wikipedia, “Hadamard–Rybczynski equation”",
+     "url": "https://en.wikipedia.org/wiki/Hadamard%E2%80%93Rybczynski_equation",
+     "quote": "In fluid dynamics, the Hadamard–Rybczynski equation gives the terminal velocity of slowly moving spherical bubble through an ambient fluid. … W_b = (2/3) · R²g(ρ_b − ρ_0)/μ_0 · (μ_0 + μ_b)/(2μ_0 + 3μ_b) … The surface tension force and inertia force of the bubble are neglected."
+    }
+   ]
+  }
+ ],
+ "bucket": [
+  {
+   "key": "pin",
+   "unit": "dB",
+   "expected": -17.7009142473,
+   "measured": -17.7010200489,
+   "deviation": 5.97718544864e-06,
+   "tolerance": 0.0001,
+   "derived": false,
+   "setting": {
+    "on": "no",
+    "bottom_d_m": 0.24,
+    "depth_m": 0.25,
+    "lid": "off",
+    "speed_m_s": 0.002,
+    "hz": 440.0
+   },
+   "sources": [
+    {
+     "cite": "F. Soares, V. Debut, “On the radiation from unbaffled pistons and their dipole equivalent”, Tecniacústica 2023, §1.1, Eqs. (1)–(4) (arXiv:2403.13401)",
+     "url": "https://arxiv.org/abs/2403.13401",
+     "quote": "A monopole source, with harmonically varying source strength q(t) = Re(Qe^iωt), generates a pressure field given by [1] p(r,t) = Q/(4πr) e^i(ωt−kr) (1) where k = ω/c, c is the speed of sound and r is the distance between the monopole and the observation point. The total radiated sound power is given by Π = (1/ρc)(|Q|²/8π) (2) where ρ is the fluid density. If we consider a baffled piston of area S, vibrating vertically with velocity u(t) = Ue^iωt, the equivalent monopole strength is given simply by Q = iωρSU (3) The radiated power of such piston is then given by Π = 2(1/ρc)(|Q|²/8π) = k²ρcS²U²/4π (4) where a factor of 2 is considered to account for the effect of the baffle."
+    },
+    {
+     "cite": "R. M. Aarts, “Sound radiation from an unflanged circular pipe: full-range approximations, benchmarks and comparison with other radiators”, arXiv:2612.01816 (2026), §VI, Eqs. (17), (18)",
+     "url": "https://arxiv.org/abs/2612.01816",
+     "quote": "Z/ρc ≈ ¼(ka)² − i ka ℓ0/a, ℓ0/a = 0.6127, (17) Zp/ρc ≈ ½(ka)² − i ka ℓp/a, ℓp/a = 8/(3π) = 0.849, (18) … The resistance of the pipe is half that of the piston, because the pipe radiates into the full space and the piston into a half space only; the cap radiates into the full space as well and has the same low-frequency resistance as the pipe within 4%."
+    },
+    {
+     "cite": "Wikipedia, “Sound power”, §Sound power level",
+     "url": "https://en.wikipedia.org/wiki/Sound_power",
+     "quote": "P0 = 1 pW. … The generic calculation of sound power from sound pressure is as follows: L_W = L_p + 10 log10(A_S/A_0) dB, where A_S defines the area of a surface that wholly encompasses the source."
+    },
+    {
+     "cite": "Wikipedia, “Speed of sound”, lead",
+     "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+     "quote": "At 20 °C (68 °F), the speed of sound in air is about 343 m/s"
+    },
+    {
+     "cite": "Wikipedia, “Density of air”, lead",
+     "url": "https://en.wikipedia.org/wiki/Density_of_air",
+     "quote": "At 20 °C and 101.325 kPa, dry air has a density of 1.2041 kg/m³."
+    }
+   ]
+  },
+  {
+   "key": "ka_one",
+   "unit": "",
+   "expected": 0.423275192243,
+   "measured": 0.423275192243,
+   "deviation": 5.24586862151e-16,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "on": "yes",
+    "bottom_d_m": 0.24,
+    "depth_m": 0.25,
+    "lid": "on",
+    "speed_m_s": 0.002,
+    "hz": 454.9178790043342
+   },
+   "sources": [
+    {
+     "cite": "R. M. Aarts, “Sound radiation from an unflanged circular pipe: full-range approximations, benchmarks and comparison with other radiators”, arXiv:2612.01816 (2026), §VI, Eq. (15) (the formula as typeset)",
+     "url": "https://arxiv.org/abs/2612.01816",
+     "quote": "The first is the rigid circular piston of the same radius in an infinite baffle, which radiates into a half space … For the piston Zp/ρc = 1 − J1(2ka)/ka − i H1(2ka)/ka, (15) with H1 the Struve function"
+    },
+    {
+     "cite": "R. M. Aarts, “Sound radiation from an unflanged circular pipe: full-range approximations, benchmarks and comparison with other radiators”, arXiv:2612.01816 (2026), §VI",
+     "url": "https://arxiv.org/abs/2612.01816",
+     "quote": "The resistances approach 1 for all three, but the pipe and the cap follow each other closely (largest difference of Z/ρc 0.11, against 0.24 between pipe and piston), for example at ka = 1 with Z/ρc = 0.238 − 0.558 i (pipe), 0.316 − 0.575 i (cap) and 0.423 − 0.647 i (piston)."
+    },
+    {
+     "cite": "Wikipedia, “Bessel function”, §Bessel functions of the first kind",
+     "url": "https://en.wikipedia.org/wiki/Bessel_function",
+     "quote": "J_α(x) = Σ_{m=0}^∞ (−1)^m/(m! Γ(m+α+1)) (x/2)^(2m+α), where Γ(z) is the gamma function"
+    }
+   ]
+  },
+  {
+   "key": "closed_face",
+   "unit": "",
+   "expected": 0.238,
+   "measured": 0.211637596122,
+   "deviation": 0.110766402851,
+   "tolerance": 0.32773109243697496,
+   "derived": false,
+   "setting": {
+    "on": "yes",
+    "bottom_d_m": 0.24,
+    "depth_m": 0.25,
+    "lid": "on",
+    "speed_m_s": 0.002,
+    "hz": 454.9178790043342
+   },
+   "sources": [
+    {
+     "cite": "R. M. Aarts, “Sound radiation from an unflanged circular pipe: full-range approximations, benchmarks and comparison with other radiators”, arXiv:2612.01816 (2026), §VI",
+     "url": "https://arxiv.org/abs/2612.01816",
+     "quote": "The resistances approach 1 for all three, but the pipe and the cap follow each other closely (largest difference of Z/ρc 0.11, against 0.24 between pipe and piston), for example at ka = 1 with Z/ρc = 0.238 − 0.558 i (pipe), 0.316 − 0.575 i (cap) and 0.423 − 0.647 i (piston)."
+    },
+    {
+     "cite": "R. M. Aarts, “Sound radiation from an unflanged circular pipe: full-range approximations, benchmarks and comparison with other radiators”, arXiv:2612.01816 (2026), §VI, Eqs. (17), (18)",
+     "url": "https://arxiv.org/abs/2612.01816",
+     "quote": "Z/ρc ≈ ¼(ka)² − i ka ℓ0/a, ℓ0/a = 0.6127, (17) Zp/ρc ≈ ½(ka)² − i ka ℓp/a, ℓp/a = 8/(3π) = 0.849, (18) … The resistance of the pipe is half that of the piston, because the pipe radiates into the full space and the piston into a half space only; the cap radiates into the full space as well and has the same low-frequency resistance as the pipe within 4%."
+    }
+   ]
+  },
+  {
+   "key": "free_disc",
+   "unit": "",
+   "expected": 6.7608214467e-09,
+   "measured": 6.7603616215e-09,
+   "deviation": 6.80132153784e-05,
+   "tolerance": 0.001,
+   "derived": false,
+   "setting": {
+    "on": "yes",
+    "bottom_d_m": 0.04,
+    "depth_m": 0.0,
+    "lid": "off",
+    "speed_m_s": 0.002,
+    "hz": 50.0
+   },
+   "sources": [
+    {
+     "cite": "F. Soares, V. Debut, “On the radiation from unbaffled pistons and their dipole equivalent”, Tecniacústica 2023, Appendix A.1, Eqs. (13), (14), after Mellow and Kärkkäinen (J. Acoust. Soc. Am., 2005)",
+     "url": "https://arxiv.org/abs/2403.13401",
+     "quote": "At low frequencies, the radiation impedance of a rigid disk in free-space is given by [3] Z_R = 2ρcS((8/27π²)(ka)⁴ + i(4/3π)(ka)) (13) and the radiated power is retrieved by Π = ½Re(Z)U² = (ka)⁴ρcS(8/27π²)U² (14)"
+    },
+    {
+     "cite": "F. Soares, V. Debut, “On the radiation from unbaffled pistons and their dipole equivalent”, Tecniacústica 2023, §1.2.1 (arXiv:2403.13401)",
+     "url": "https://arxiv.org/abs/2403.13401",
+     "quote": "A dipole can also be described by a pair of nearby monopoles radiating in phase opposition, separated by a small distance d. In this analogy, the pair of monopoles is equivalent to a dipole source provided that d ≪ λ"
+    }
+   ]
+  },
+  {
+   "key": "two_sources",
+   "unit": "dB",
+   "expected": -8.67637628946,
+   "measured": -8.67637630266,
+   "deviation": 1.52241162237e-09,
+   "tolerance": 1e-08,
+   "derived": true,
+   "setting": {
+    "on": "yes",
+    "bottom_d_m": 0.24,
+    "depth_m": 0.25,
+    "lid": "off",
+    "speed_m_s": 0.002,
+    "hz": 100.0
+   },
+   "sources": [
+    {
+     "cite": "F. Soares, V. Debut, “On the radiation from unbaffled pistons and their dipole equivalent”, Tecniacústica 2023, §1.1, Eqs. (1)–(4) (arXiv:2403.13401)",
+     "url": "https://arxiv.org/abs/2403.13401",
+     "quote": "A monopole source, with harmonically varying source strength q(t) = Re(Qe^iωt), generates a pressure field given by [1] p(r,t) = Q/(4πr) e^i(ωt−kr) (1) where k = ω/c, c is the speed of sound and r is the distance between the monopole and the observation point. The total radiated sound power is given by Π = (1/ρc)(|Q|²/8π) (2) where ρ is the fluid density. If we consider a baffled piston of area S, vibrating vertically with velocity u(t) = Ue^iωt, the equivalent monopole strength is given simply by Q = iωρSU (3) The radiated power of such piston is then given by Π = 2(1/ρc)(|Q|²/8π) = k²ρcS²U²/4π (4) where a factor of 2 is considered to account for the effect of the baffle."
+    },
+    {
+     "cite": "F. Soares, V. Debut, “On the radiation from unbaffled pistons and their dipole equivalent”, Tecniacústica 2023, §1.2.1 (arXiv:2403.13401)",
+     "url": "https://arxiv.org/abs/2403.13401",
+     "quote": "A dipole can also be described by a pair of nearby monopoles radiating in phase opposition, separated by a small distance d. In this analogy, the pair of monopoles is equivalent to a dipole source provided that d ≪ λ"
+    },
+    {
+     "cite": "F. Soares, V. Debut, “On the radiation from unbaffled pistons and their dipole equivalent”, Tecniacústica 2023, Appendix A.1, Eqs. (13), (14), after Mellow and Kärkkäinen (J. Acoust. Soc. Am., 2005)",
+     "url": "https://arxiv.org/abs/2403.13401",
+     "quote": "At low frequencies, the radiation impedance of a rigid disk in free-space is given by [3] Z_R = 2ρcS((8/27π²)(ka)⁴ + i(4/3π)(ka)) (13) and the radiated power is retrieved by Π = ½Re(Z)U² = (ka)⁴ρcS(8/27π²)U² (14)"
+    }
+   ]
+  },
+  {
+   "key": "low_gain",
+   "unit": "dB",
+   "expected": 76.1235994797,
+   "measured": 76.1148569087,
+   "deviation": 0.000114847051407,
+   "tolerance": 0.001,
+   "derived": true,
+   "setting": {
+    "on": "yes",
+    "bottom_d_m": 0.24,
+    "depth_m": 0.25,
+    "lid": "on",
+    "speed_m_s": 0.002,
+    "hz": 50.0
+   },
+   "sources": [
+    {
+     "cite": "R. M. Aarts, “Continued fractions and passive ladder networks for acoustic impedances: the baffled piston and the horn”, arXiv:2610.20371 (2026), §7, after Eq. (17)",
+     "url": "https://arxiv.org/abs/2610.20371",
+     "quote": "The first term is the radiation mass M0 = 8/3π (physically 8ρ0a³/3); the second gives the radiation resistance ½(ka)²."
+    },
+    {
+     "cite": "R. M. Aarts, “Sound radiation from an unflanged circular pipe: full-range approximations, benchmarks and comparison with other radiators”, arXiv:2612.01816 (2026), §VI, Eqs. (17), (18)",
+     "url": "https://arxiv.org/abs/2612.01816",
+     "quote": "Z/ρc ≈ ¼(ka)² − i ka ℓ0/a, ℓ0/a = 0.6127, (17) Zp/ρc ≈ ½(ka)² − i ka ℓp/a, ℓp/a = 8/(3π) = 0.849, (18) … The resistance of the pipe is half that of the piston, because the pipe radiates into the full space and the piston into a half space only; the cap radiates into the full space as well and has the same low-frequency resistance as the pipe within 4%."
+    },
+    {
+     "cite": "F. Soares, V. Debut, “On the radiation from unbaffled pistons and their dipole equivalent”, Tecniacústica 2023, §1.1, Eqs. (1)–(4) (arXiv:2403.13401)",
+     "url": "https://arxiv.org/abs/2403.13401",
+     "quote": "A monopole source, with harmonically varying source strength q(t) = Re(Qe^iωt), generates a pressure field given by [1] p(r,t) = Q/(4πr) e^i(ωt−kr) (1) where k = ω/c, c is the speed of sound and r is the distance between the monopole and the observation point. The total radiated sound power is given by Π = (1/ρc)(|Q|²/8π) (2) where ρ is the fluid density. If we consider a baffled piston of area S, vibrating vertically with velocity u(t) = Ue^iωt, the equivalent monopole strength is given simply by Q = iωρSU (3) The radiated power of such piston is then given by Π = 2(1/ρc)(|Q|²/8π) = k²ρcS²U²/4π (4) where a factor of 2 is considered to account for the effect of the baffle."
     }
    ]
   }
@@ -2538,6 +3563,195 @@
      "cite": "Wikipedia, “Curved mirror”, §“Mirror equation, magnification, and focal length”",
      "url": "https://en.wikipedia.org/wiki/Curved_mirror",
      "quote": "The Gaussian mirror equation, also known as the mirror and lens equation, relates the object distance d_o and image distance d_i to the focal length f: 1/d_o + 1/d_i = 1/f. The sign convention used here is that the focal length is positive for concave mirrors and negative for convex ones, and d_o and d_i are positive when the object and image are in front of the mirror, respectively."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "key": "steady",
+   "unit": "m",
+   "expected": 0.155844155844,
+   "measured": 0.155844155844,
+   "deviation": 1.17188666178e-13,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "drop_m": 1.0,
+    "alpha": 0.12,
+    "beta": 0.11,
+    "chain_m": 200.0
+   },
+   "sources": [
+    {
+     "cite": "J. S. Biggins, M. Warner, “Understanding the chain fountain”, Proc. R. Soc. A 470, 20130689 (2014), doi:10.1098/rspa.2013.0689, read from arXiv:1310.4056v2, eqs. (0.4)–(0.6)",
+     "url": "https://arxiv.org/abs/1310.4056",
+     "quote": "The momentum of the chain that is being picked up is now provided by both R and TT giving TT + R = λv². (0.4) On dimensional grounds all the forces must be proportional to λv² so we write R = αλv² TF = βλv², (0.5) where setting α = β = 0 recovers the traditional view. We can now straightforwardly solve our equations to yield h2/h1 = α/(1 − α − β), v² = h1g/(1 − α − β), (0.6) our principal results."
+    },
+    {
+     "cite": "J. S. Biggins, “Growth and shape of a chain fountain”, EPL 106, 44001 (2014), doi:10.1209/0295-5075/106/44001, read from arXiv:1401.5810v2, p. 4",
+     "url": "https://arxiv.org/abs/1401.5810",
+     "quote": "Fixing h1 and θp to their experimental values, a good match is achieved for large-angle fountains, and the height of all fountains, by taking α = 0.12 and β = 0.11, consistent with [4] and [11]."
+    },
+    {
+     "cite": "J. S. Biggins, “Growth and shape of a chain fountain”, EPL 106, 44001 (2014), doi:10.1209/0295-5075/106/44001, read from arXiv:1401.5810v2, eqs. (8)–(9)",
+     "url": "https://arxiv.org/abs/1401.5810",
+     "quote": "v = √(gh1/(1 − α − β)) … The fountain height above the pot is simply h2 = y(b): h2 = αh1(1 − sin(θp))/(1 − α − β). (9) … If the pot is level (θp = 0) the height is maximal and w = 0 so the fountain is vertical."
+    }
+   ]
+  },
+  {
+   "key": "speed",
+   "unit": "m/s",
+   "expected": 4.78796787412,
+   "measured": 4.78796787412,
+   "deviation": 4.24799964115e-14,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "drop_m": 1.8,
+    "alpha": 0.12,
+    "beta": 0.11,
+    "chain_m": 200.0
+   },
+   "sources": [
+    {
+     "cite": "J. S. Biggins, M. Warner, “Understanding the chain fountain”, Proc. R. Soc. A 470, 20130689 (2014), doi:10.1098/rspa.2013.0689, read from arXiv:1310.4056v2, eqs. (0.4)–(0.6)",
+     "url": "https://arxiv.org/abs/1310.4056",
+     "quote": "The momentum of the chain that is being picked up is now provided by both R and TT giving TT + R = λv². (0.4) On dimensional grounds all the forces must be proportional to λv² so we write R = αλv² TF = βλv², (0.5) where setting α = β = 0 recovers the traditional view. We can now straightforwardly solve our equations to yield h2/h1 = α/(1 − α − β), v² = h1g/(1 − α − β), (0.6) our principal results."
+    },
+    {
+     "cite": "J. S. Biggins, “Growth and shape of a chain fountain”, EPL 106, 44001 (2014), doi:10.1209/0295-5075/106/44001, read from arXiv:1401.5810v2, p. 4",
+     "url": "https://arxiv.org/abs/1401.5810",
+     "quote": "Fixing h1 and θp to their experimental values, a good match is achieved for large-angle fountains, and the height of all fountains, by taking α = 0.12 and β = 0.11, consistent with [4] and [11]."
+    },
+    {
+     "cite": "J. S. Biggins, “Growth and shape of a chain fountain”, EPL 106, 44001 (2014), doi:10.1209/0295-5075/106/44001, read from arXiv:1401.5810v2, p. 4",
+     "url": "https://arxiv.org/abs/1401.5810",
+     "quote": "Experimental data for fountain growth was obtained, again using a 1.8m drop, by recording the height of the apex above the level of beads in the pot every 0.17s. … The fountain was initiated with the chain touching the ground to match the theory. The total length of the chain was 50m, and the fountain lasted 12s."
+    }
+   ]
+  },
+  {
+   "key": "classical",
+   "unit": "",
+   "expected": 0.5,
+   "measured": 0.5,
+   "deviation": 2.24265050974e-14,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "drop_m": 1.0,
+    "alpha": 0.0,
+    "beta": 0.0,
+    "chain_m": 50.0
+   },
+   "sources": [
+    {
+     "cite": "J. S. Biggins, M. Warner, “Understanding the chain fountain”, Proc. R. Soc. A 470, 20130689 (2014), doi:10.1098/rspa.2013.0689, read from arXiv:1310.4056v2, eq. (0.7)",
+     "url": "https://arxiv.org/abs/1310.4056",
+     "quote": "A unit length of chain gains kinetic energy ½λv² and releases potential energy λgh1. The ratio of the two is KE/PE = ½v²/(gh1) = 1/(2(1 − α − β)), (0.7) … Classically α = β = 0, this ratio is 1/2 and half the potential energy is dissipated in the pickup process."
+    },
+    {
+     "cite": "J. S. Biggins, M. Warner, “Understanding the chain fountain”, Proc. R. Soc. A 470, 20130689 (2014), doi:10.1098/rspa.2013.0689, read from arXiv:1310.4056v2, p. 1",
+     "url": "https://arxiv.org/abs/1310.4056",
+     "quote": "Traditionally we would expect this momentum to be provided by the tension TT in the chain immediately above the table, giving TT = λv². Combining this with eqns. (0.1) and (0.2) we immediately see that h2 = 0; there is no fountain."
+    }
+   ]
+  },
+  {
+   "key": "three_beads",
+   "unit": "m",
+   "expected": 0.2,
+   "measured": 0.2,
+   "deviation": 1.00613961607e-13,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "drop_m": 1.0,
+    "alpha": 0.16666666666666666,
+    "beta": 0.0,
+    "chain_m": 200.0
+   },
+   "sources": [
+    {
+     "cite": "J. S. Biggins, M. Warner, “Understanding the chain fountain”, Proc. R. Soc. A 470, 20130689 (2014), doi:10.1098/rspa.2013.0689, read from arXiv:1310.4056v2, eq. (0.10) and p. 4",
+     "url": "https://arxiv.org/abs/1310.4056",
+     "quote": "α = R/(λv²) = ½(1 − I/(¼mb²)). (0.10) One can estimate I of a link by recognizing that large bend in our chain is only achievable over about 6 beads, so we model one link in the chain as three connected beads (fig. 3). The moment of inertia about the center of mass is I = 2(m/3)(b/2)² = mb²/6 which yields α = 1/6. If β is small this yields h2 ∼ h1/5."
+    },
+    {
+     "cite": "J. S. Biggins, M. Warner, “Understanding the chain fountain”, Proc. R. Soc. A 470, 20130689 (2014), doi:10.1098/rspa.2013.0689, read from arXiv:1310.4056v2, eqs. (0.4)–(0.6)",
+     "url": "https://arxiv.org/abs/1310.4056",
+     "quote": "The momentum of the chain that is being picked up is now provided by both R and TT giving TT + R = λv². (0.4) On dimensional grounds all the forces must be proportional to λv² so we write R = αλv² TF = βλv², (0.5) where setting α = β = 0 recovers the traditional view. We can now straightforwardly solve our equations to yield h2/h1 = α/(1 − α − β), v² = h1g/(1 − α − β), (0.6) our principal results."
+    }
+   ]
+  },
+  {
+   "key": "linear_fit",
+   "unit": "m",
+   "expected": 0.14,
+   "measured": 0.155844155844,
+   "deviation": 0.113172541744,
+   "tolerance": 0.15,
+   "derived": false,
+   "setting": {
+    "drop_m": 1.0,
+    "alpha": 0.12,
+    "beta": 0.11,
+    "chain_m": 200.0
+   },
+   "sources": [
+    {
+     "cite": "J. S. Biggins, M. Warner, “Understanding the chain fountain”, Proc. R. Soc. A 470, 20130689 (2014), doi:10.1098/rspa.2013.0689, read from arXiv:1310.4056v2, Fig. 2",
+     "url": "https://arxiv.org/abs/1310.4056",
+     "quote": "Fountain height h2 plotted against drop h1, the linear fit has h2 = 0.14h1. The data was collected using a 50m nickel-plated brass ball-chain consisting of balls of diameter 4.5mm connected by rods of length 2mm"
+    },
+    {
+     "cite": "J. Pantaleone, “A quantitative analysis of the chain fountain”, Am. J. Phys. 85, 414 (2017), doi:10.1119/1.4980071, read from arXiv:1910.03125, §II",
+     "url": "https://arxiv.org/abs/1910.03125",
+     "quote": "These results are consistent with those in Ref. 18, which measured a value habove/hbelow = 0.14 for a chain with dimensions similar to the large-ball chain used here"
+    },
+    {
+     "cite": "J. S. Biggins, “Growth and shape of a chain fountain”, EPL 106, 44001 (2014), doi:10.1209/0295-5075/106/44001, read from arXiv:1401.5810v2, p. 4",
+     "url": "https://arxiv.org/abs/1401.5810",
+     "quote": "Fixing h1 and θp to their experimental values, a good match is achieved for large-angle fountains, and the height of all fountains, by taking α = 0.12 and β = 0.11, consistent with [4] and [11]."
+    }
+   ]
+  },
+  {
+   "key": "measured_speed",
+   "unit": "",
+   "expected": 0.69,
+   "measured": 0.747492479984,
+   "deviation": 0.0833224347588,
+   "tolerance": 0.13043478260869565,
+   "derived": false,
+   "setting": {
+    "drop_m": 2.35,
+    "alpha": 0.10714285714285712,
+    "beta": 0.0,
+    "chain_m": 30.0
+   },
+   "sources": [
+    {
+     "cite": "J. Pantaleone, “A quantitative analysis of the chain fountain”, Am. J. Phys. 85, 414 (2017), doi:10.1119/1.4980071, read from arXiv:1910.03125, Table 2",
+     "url": "https://arxiv.org/abs/1910.03125",
+     "quote": "Measured and predicted observables for the chain fountain. The measured values are the averages of the dimensionless ratios plotted in Fig. 4. All uncertainties are statistical only. … Measured: habove/hbelow, V/Vfree-fall; Predicted: habove/hbelow, V/Vfree-fall, θc (degrees) … Large ball 0.12 ± 0.01 0.69 ± 0.03 0.13 0.748 ± 0.003 16"
+    },
+    {
+     "cite": "J. Pantaleone, “A quantitative analysis of the chain fountain”, Am. J. Phys. 85, 414 (2017), doi:10.1119/1.4980071, read from arXiv:1910.03125, §II, eq. (1)",
+     "url": "https://arxiv.org/abs/1910.03125",
+     "quote": "For each chain type, the chain fountain was observed for three different average heights below the container (hbelow): 1.29 m, 2.35 m and 3.57 meters … The free-fall speed was calculated using Vfree-fall = √(2ghbelow) (1) This is the speed the chain would have if mechanical energy were conserved."
+    },
+    {
+     "cite": "J. Pantaleone, “A quantitative analysis of the chain fountain”, Am. J. Phys. 85, 414 (2017), doi:10.1119/1.4980071, read from arXiv:1910.03125, §III.A and §V",
+     "url": "https://arxiv.org/abs/1910.03125",
+     "quote": "The predicted values are slightly larger, but generally in reasonable agreement, with the measured values. … The discrepancy could be due to a drag force acting on the moving chain. … The simultaneous measurements of chain speed and habove/hbelow presented here suggest that the effects of any downward force on the chain where it impacts the floor can be neglected."
+    },
+    {
+     "cite": "J. S. Biggins, M. Warner, “Understanding the chain fountain”, Proc. R. Soc. A 470, 20130689 (2014), doi:10.1098/rspa.2013.0689, read from arXiv:1310.4056v2, eqs. (0.4)–(0.6)",
+     "url": "https://arxiv.org/abs/1310.4056",
+     "quote": "The momentum of the chain that is being picked up is now provided by both R and TT giving TT + R = λv². (0.4) On dimensional grounds all the forces must be proportional to λv² so we write R = αλv² TF = βλv², (0.5) where setting α = β = 0 recovers the traditional view. We can now straightforwardly solve our equations to yield h2/h1 = α/(1 − α − β), v² = h1g/(1 − α − β), (0.6) our principal results."
     }
    ]
   }
@@ -5803,6 +7017,216 @@
    ]
   }
  ],
+ "dilemma": [
+  {
+   "key": "invade",
+   "unit": "",
+   "expected": 3.0,
+   "measured": 3.0,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "mistake": 0.0,
+    "w": 0.5,
+    "temptation": 5.0,
+    "opponent": "tft",
+    "generations": 200.0
+   },
+   "sources": [
+    {
+     "cite": "R. Axelrod, W. D. Hamilton, “The Evolution of Cooperation”, Science 211, 1390–1396 (1981), p. 1393",
+     "url": "https://websites.umich.edu/axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf",
+     "quote": "When TIT FOR TAT plays another TIT FOR TAT, it gets a payoff of R each move for a total of R + wR + w²R . . . , which is R/(1 − w). ALL D playing with TIT FOR TAT gets T on the first move and P thereafter, so it cannot invade TIT FOR TAT if R/(1 − w) ≥ T + wP/(1 − w)"
+    },
+    {
+     "cite": "R. Axelrod, W. D. Hamilton, “The Evolution of Cooperation”, Science 211, 1390–1396 (1981), p. 1393, (1)",
+     "url": "https://websites.umich.edu/axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf",
+     "quote": "neither of these two strategies (and hence no strategy at all) can invade TIT FOR TAT if and only if both w ≥ (T − R)/(T − P) and w ≥ (T − R)/(R − S) (1)"
+    },
+    {
+     "cite": "R. Axelrod, W. D. Hamilton, “The Evolution of Cooperation”, Science 211, 1390–1396 (1981), p. 1392",
+     "url": "https://websites.umich.edu/axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf",
+     "quote": "Our model is based on the more realistic assumption that the number of interactions is not fixed in advance. Instead, there is some probability, w, that after the current interaction the same two individuals will meet again."
+    },
+    {
+     "cite": "R. Axelrod, W. D. Hamilton, “The Evolution of Cooperation”, Science 211, 1390–1396 (1981), p. 1392, Fig. 1",
+     "url": "https://websites.umich.edu/axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf",
+     "quote": "R=3 Reward for mutual cooperation … S=0 Sucker's payoff … T=5 Temptation to defect … P=1 Punishment for mutual defection. Fig. 1. The Prisoner's Dilemma game. The payoff to player A is shown with illustrative numerical values. The game is defined by T > R > P > S and R > (S + T)/2."
+    }
+   ]
+  },
+  {
+   "key": "echo",
+   "unit": "",
+   "expected": 2.25,
+   "measured": 2.2507926572,
+   "deviation": 0.000352292088168,
+   "tolerance": 0.001,
+   "derived": false,
+   "setting": {
+    "mistake": 0.05,
+    "w": 0.9999,
+    "temptation": 5.0,
+    "opponent": "tft",
+    "generations": 200.0
+   },
+   "sources": [
+    {
+     "cite": "L. A. Imhof, D. Fudenberg, M. A. Nowak, “Tit-for-tat or Win-stay, Lose-shift?”, J. Theor. Biol. 247, 574–580 (2007), author manuscript at PubMed Central, §1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2460568/",
+     "quote": "If two TFT players interact with each other and one defects by mistake, then the other one will retaliate, which in turn leads to a sequence of alternating moves of cooperation and defection. In the presence of noise, in an infinitely repeated game, the expected payoff per round for TFT versus TFT is only (R + S + T + P)/4."
+    },
+    {
+     "cite": "L. A. Imhof, D. Fudenberg, M. A. Nowak, “Tit-for-tat or Win-stay, Lose-shift?”, J. Theor. Biol. 247, 574–580 (2007), author manuscript at PubMed Central, Appendix B",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2460568/",
+     "quote": "We now derive the payoffs for the strategies ALLC, ALLD, TFT and WSLS in the infinitely repeated PD when in each round each player makes an error with probability ε > 0. … Computing the ergodic distribution of the realized actions for each pair of strategies, we obtain the payoff matrix in (B.1), where all terms of order O(ε²) have been ignored."
+    },
+    {
+     "cite": "R. Axelrod, W. D. Hamilton, “The Evolution of Cooperation”, Science 211, 1390–1396 (1981), p. 1392, Fig. 1",
+     "url": "https://websites.umich.edu/axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf",
+     "quote": "R=3 Reward for mutual cooperation … S=0 Sucker's payoff … T=5 Temptation to defect … P=1 Punishment for mutual defection. Fig. 1. The Prisoner's Dilemma game. The payoff to player A is shown with illustrative numerical values. The game is defined by T > R > P > S and R > (S + T)/2."
+    }
+   ]
+  },
+  {
+   "key": "repair",
+   "unit": "",
+   "expected": 2.95,
+   "measured": 2.9510958808,
+   "deviation": 0.000371485016952,
+   "tolerance": 0.001,
+   "derived": false,
+   "setting": {
+    "mistake": 0.01,
+    "w": 0.9999,
+    "temptation": 5.0,
+    "opponent": "wsls",
+    "generations": 200.0
+   },
+   "sources": [
+    {
+     "cite": "L. A. Imhof, D. Fudenberg, M. A. Nowak, “Tit-for-tat or Win-stay, Lose-shift?”, J. Theor. Biol. 247, 574–580 (2007), author manuscript at PubMed Central, (B.1), row and column WSLS",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2460568/",
+     "quote": "R + ε(T + 2P + S − 4R)"
+    },
+    {
+     "cite": "L. A. Imhof, D. Fudenberg, M. A. Nowak, “Tit-for-tat or Win-stay, Lose-shift?”, J. Theor. Biol. 247, 574–580 (2007), author manuscript at PubMed Central, Appendix B",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2460568/",
+     "quote": "We now derive the payoffs for the strategies ALLC, ALLD, TFT and WSLS in the infinitely repeated PD when in each round each player makes an error with probability ε > 0. … Computing the ergodic distribution of the realized actions for each pair of strategies, we obtain the payoff matrix in (B.1), where all terms of order O(ε²) have been ignored."
+    },
+    {
+     "cite": "L. A. Imhof, D. Fudenberg, M. A. Nowak, “Tit-for-tat or Win-stay, Lose-shift?”, J. Theor. Biol. 247, 574–580 (2007), author manuscript at PubMed Central, Fig. 1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2460568/",
+     "quote": "WSLS cooperates against itself most of the time: A mistake by one of two players that use WSLS triggers a single round of punishment and then both return to cooperation."
+    },
+    {
+     "cite": "R. Axelrod, W. D. Hamilton, “The Evolution of Cooperation”, Science 211, 1390–1396 (1981), p. 1392, Fig. 1",
+     "url": "https://websites.umich.edu/axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf",
+     "quote": "R=3 Reward for mutual cooperation … S=0 Sucker's payoff … T=5 Temptation to defect … P=1 Punishment for mutual defection. Fig. 1. The Prisoner's Dilemma game. The payoff to player A is shown with illustrative numerical values. The game is defined by T > R > P > S and R > (S + T)/2."
+    }
+   ]
+  },
+  {
+   "key": "exploited",
+   "unit": "",
+   "expected": 3.0,
+   "measured": 3.000100005,
+   "deviation": 3.33350003345e-05,
+   "tolerance": 0.0001,
+   "derived": false,
+   "setting": {
+    "mistake": 0.0,
+    "w": 0.9999,
+    "temptation": 5.0,
+    "opponent": "wsls",
+    "generations": 200.0
+   },
+   "sources": [
+    {
+     "cite": "L. A. Imhof, D. Fudenberg, M. A. Nowak, “Tit-for-tat or Win-stay, Lose-shift?”, J. Theor. Biol. 247, 574–580 (2007), author manuscript at PubMed Central, (B.1), row ALLD, column WSLS",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2460568/",
+     "quote": "(P + T)/2 + (ε/2)(R + S − T − P)"
+    },
+    {
+     "cite": "L. A. Imhof, D. Fudenberg, M. A. Nowak, “Tit-for-tat or Win-stay, Lose-shift?”, J. Theor. Biol. 247, 574–580 (2007), author manuscript at PubMed Central, §1 and Appendix C",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2460568/",
+     "quote": "However, WSLS is exploited by ALLD in every second round whereas TFT is not. … If (P + T)/2 > R, then ALLD strictly dominates WSLS"
+    },
+    {
+     "cite": "L. A. Imhof, D. Fudenberg, M. A. Nowak, “Tit-for-tat or Win-stay, Lose-shift?”, J. Theor. Biol. 247, 574–580 (2007), author manuscript at PubMed Central, Appendix B",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2460568/",
+     "quote": "We now derive the payoffs for the strategies ALLC, ALLD, TFT and WSLS in the infinitely repeated PD when in each round each player makes an error with probability ε > 0. … Computing the ergodic distribution of the realized actions for each pair of strategies, we obtain the payoff matrix in (B.1), where all terms of order O(ε²) have been ignored."
+    },
+    {
+     "cite": "R. Axelrod, W. D. Hamilton, “The Evolution of Cooperation”, Science 211, 1390–1396 (1981), p. 1392, Fig. 1",
+     "url": "https://websites.umich.edu/axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf",
+     "quote": "R=3 Reward for mutual cooperation … S=0 Sucker's payoff … T=5 Temptation to defect … P=1 Punishment for mutual defection. Fig. 1. The Prisoner's Dilemma game. The payoff to player A is shown with illustrative numerical values. The game is defined by T > R > P > S and R > (S + T)/2."
+    }
+   ]
+  },
+  {
+   "key": "generous",
+   "unit": "",
+   "expected": 0.333333333333,
+   "measured": 0.333333333333,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "mistake": 0.0,
+    "w": 0.99654,
+    "temptation": 5.0,
+    "opponent": "gtft",
+    "generations": 200.0
+   },
+   "sources": [
+    {
+     "cite": "S. Kuhn, “Prisoner's Dilemma”, Stanford Encyclopedia of Philosophy (revision of 24 October 2025), §15",
+     "url": "https://plato.stanford.edu/entries/prisoner-dilemma/",
+     "quote": "Molander calculates that when the mix is set so that, following a defection, one cooperates with probability g(R, P, T, S) = min{1 − (T − R)/(R − S), (R − P)/(T − P)}, the generous strategies will get the highest score with each other that is possible without allowing stingy strategies to do better against them than TFT does. Following Nowak and Sigmund, we label this strategy generous TFT, or GTFT."
+    },
+    {
+     "cite": "R. Axelrod, W. D. Hamilton, “The Evolution of Cooperation”, Science 211, 1390–1396 (1981), p. 1392, Fig. 1",
+     "url": "https://websites.umich.edu/axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf",
+     "quote": "R=3 Reward for mutual cooperation … S=0 Sucker's payoff … T=5 Temptation to defect … P=1 Punishment for mutual defection. Fig. 1. The Prisoner's Dilemma game. The payoff to player A is shown with illustrative numerical values. The game is defined by T > R > P > S and R > (S + T)/2."
+    }
+   ]
+  },
+  {
+   "key": "one_shot",
+   "unit": "",
+   "expected": 0.216014897579,
+   "measured": 0.216014897579,
+   "deviation": 1.28489173324e-16,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "mistake": 0.0,
+    "w": 0.0,
+    "temptation": 5.0,
+    "opponent": "alld",
+    "generations": 1.0
+   },
+   "sources": [
+    {
+     "cite": "S. Kuhn, “Prisoner's Dilemma”, Stanford Encyclopedia of Philosophy (revision of 24 October 2025), §16",
+     "url": "https://plato.stanford.edu/entries/prisoner-dilemma/",
+     "quote": "This amounts to the condition that the proportion p_i* of each strategy s_i in the successor population is determined by the equation p_i* = p_i(V_i / V), where V_i is the score of s_i in the current round and V is the average of all scores in the population. Thus every strategy that scores above the population average will increase in number and every one that scores below the average will decrease."
+    },
+    {
+     "cite": "R. Axelrod, W. D. Hamilton, “The Evolution of Cooperation”, Science 211, 1390–1396 (1981), p. 1392",
+     "url": "https://websites.umich.edu/axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf",
+     "quote": "In the case of the Prisoner's Dilemma played only once, no strategy can invade the strategy of pure defection. … So in the single-shot Prisoner's Dilemma, to defect always is an evolutionarily stable strategy."
+    },
+    {
+     "cite": "R. Axelrod, W. D. Hamilton, “The Evolution of Cooperation”, Science 211, 1390–1396 (1981), p. 1392, Fig. 1",
+     "url": "https://websites.umich.edu/axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf",
+     "quote": "R=3 Reward for mutual cooperation … S=0 Sucker's payoff … T=5 Temptation to defect … P=1 Punishment for mutual defection. Fig. 1. The Prisoner's Dilemma game. The payoff to player A is shown with illustrative numerical values. The game is defined by T > R > P > S and R > (S + T)/2."
+    }
+   ]
+  }
+ ],
  "disk": [
   {
    "key": "steady",
@@ -6414,6 +7838,210 @@
      "cite": "Wikipedia, “Sonic boom”, the lead's figure",
      "url": "https://en.wikipedia.org/wiki/Sonic_boom",
      "quote": "A sonic boom produced by an aircraft moving at M=2.92, calculated from the cone angle of 20 degrees. Observers hear nothing until the shock wave, on the edges of the cone, crosses their location."
+    }
+   ]
+  }
+ ],
+ "drain": [
+  {
+   "key": "lautrup",
+   "unit": "m",
+   "expected": 0.0280534172526,
+   "measured": 0.0280534245603,
+   "deviation": 2.60493005639e-07,
+   "tolerance": 1e-06,
+   "derived": false,
+   "setting": {
+    "outflow_l_min": 1.273645710846334,
+    "swirl_m_s": 0.042,
+    "drain_m": 0.02,
+    "depth_m": 0.5
+   },
+   "sources": [
+    {
+     "cite": "B. Lautrup, Physics of Continuous Matter, draft chapter 23 “Whirls and vortices” (revision 7.7, 2004), §23.5, Eqs. (23-24), (23-25) and Example 23.5.1",
+     "url": "https://cns.gatech.edu/~predrag/courses/PHYS-4421-04/lautrup/7.7/whirls.pdf",
+     "quote": "For the interpolating vortex (23-4), we may explicitly integrate (23-23) from r = 0 to ∞ to get the magnitude of the central depression, L − h0 = (1/g0) ∫₀^∞ vφ(s)²/s ds = k Ω²c²/g0 = k C²/(g0 c²), (23-24) where the coefficient, k = ∫₀^∞ (1 − e^(−s²))²/s³ ds = 0.693147 . . . , (23-25) is calculated by numeric integration. Example 23.5.1: An interpolating vortex with core has radius c = 1 cm, rotating 10 times a second, corresponding to Ω = 63 s−1. The central depression becomes L − h0 = 2.8 cm."
+    },
+    {
+     "cite": "B. Lautrup, Physics of Continuous Matter, draft chapter 23 “Whirls and vortices” (revision 7.7, 2004), §23.2, Eq. (23-4)",
+     "url": "https://cns.gatech.edu/~predrag/courses/PHYS-4421-04/lautrup/7.7/whirls.pdf",
+     "quote": "For the Rankine vortex we may take vφ = (Ωc²/r)(1 − exp(−r²/c²)). (23-4) This expression approaches the Rankine solution for both r ≪ c and for r ≫ c, but the shear stress is now continuous everywhere"
+    }
+   ]
+  },
+  {
+   "key": "surface",
+   "unit": "m",
+   "expected": 0.0278841015338,
+   "measured": 0.0278841015338,
+   "deviation": 9.33178790363e-15,
+   "tolerance": 1e-08,
+   "derived": false,
+   "setting": {
+    "outflow_l_min": 4.0,
+    "swirl_m_s": 0.05,
+    "drain_m": 0.02,
+    "depth_m": 0.5
+   },
+   "sources": [
+    {
+     "cite": "B. Lautrup, Physics of Continuous Matter, draft chapter 23 “Whirls and vortices” (revision 7.7, 2004), §23.5, Eq. (23-23)",
+     "url": "https://cns.gatech.edu/~predrag/courses/PHYS-4421-04/lautrup/7.7/whirls.pdf",
+     "quote": "Using that the pressure is constant p = p0 at the open surface z = h(r), it follows from first of these equations that p(r, z) = p0 + ρ0 g0 (h(r) − z), (23-22) and inserting this into the second equation above we find, dh/dr = vφ²/(g0 r). (23-23)"
+    },
+    {
+     "cite": "B. Lautrup, Physics of Continuous Matter, draft chapter 23 “Whirls and vortices” (revision 7.7, 2004), §23.2, Eq. (23-4)",
+     "url": "https://cns.gatech.edu/~predrag/courses/PHYS-4421-04/lautrup/7.7/whirls.pdf",
+     "quote": "For the Rankine vortex we may take vφ = (Ωc²/r)(1 − exp(−r²/c²)). (23-4) This expression approaches the Rankine solution for both r ≪ c and for r ≫ c, but the shear stress is now continuous everywhere"
+    },
+    {
+     "cite": "F. Clemens, A. Duinmeijer, “Experimental research on free-surface vortices as transport mechanism in wastewater sumps”, 8th Int. Conf. on Sewer Processes and Networks, Rotterdam (2016), accepted manuscript, “Calculation of aircore depth”, Eqs. (6) to (8)",
+     "url": "https://repository.tudelft.nl/file/File_5f521331-159a-4ea4-9b27-196b5584ace4",
+     "quote": "the total aircore depth HD = p/ρg is than given by: HD = (1/g) ∫₀^∞ Vθ²/r dr (6) … By substituting the Burgers tangential velocity in Eq. (2) in Eq. (6) the total aircore depth is calculated by: HD = (1/g) (Γ/2π)² ∫₀^∞ (1 − exp(−ar²/(2νt)))² r⁻³ dr (7) As proposed by Odgaard (1986) the suction parameter a is determined by using the Burgers axial velocity equation Vz = 2az and taking Vz as the average velocity in the outlet thus z = H and: a = 2Q/(πD²H) (8)"
+    },
+    {
+     "cite": "F. Clemens, A. Duinmeijer, “Experimental research on free-surface vortices as transport mechanism in wastewater sumps”, 8th Int. Conf. on Sewer Processes and Networks, Rotterdam (2016), accepted manuscript, “Eddy viscosity”",
+     "url": "https://repository.tudelft.nl/file/File_5f521331-159a-4ea4-9b27-196b5584ace4",
+     "quote": "Now, according to Odgaard (1986), as it is reasonable to expect proportionality between ε and Vθc rc or between ε and Γ, ε can be calculated by ε = kΓ with k a proportionality factor estimated as k ≈ 6 x 10-5 (Odgaard 1986). Regarding this research, both the Burgers/Odgaard as the Hite & Mih model uses the expression νt = ν + kΓ."
+    },
+    {
+     "cite": "Wikipedia, “Viscosity”, §Other common substances, the table (citing Rumble 2018)",
+     "url": "https://en.wikipedia.org/wiki/Viscosity",
+     "quote": "Substance | Viscosity (mPa·s) | Temperature (°C) … Water | 1.0016 | 20"
+    },
+    {
+     "cite": "Wikipedia, “Water (data page)”, density of liquid water",
+     "url": "https://en.wikipedia.org/wiki/Water_(data_page)",
+     "quote": "0.9982071 g/cm3 at 20 °C"
+    }
+   ]
+  },
+  {
+   "key": "odgaard",
+   "unit": "m",
+   "expected": 0.365181641977,
+   "measured": 0.365181641977,
+   "deviation": 7.23262144637e-13,
+   "tolerance": 1e-08,
+   "derived": false,
+   "setting": {
+    "outflow_l_min": 41.666666666666664,
+    "swirl_m_s": 0.11777465788800255,
+    "drain_m": 0.044,
+    "depth_m": 0.9
+   },
+   "sources": [
+    {
+     "cite": "F. Clemens, A. Duinmeijer, “Experimental research on free-surface vortices as transport mechanism in wastewater sumps”, 8th Int. Conf. on Sewer Processes and Networks, Rotterdam (2016), accepted manuscript, “Calculation of aircore depth”, Eqs. (6) to (8)",
+     "url": "https://repository.tudelft.nl/file/File_5f521331-159a-4ea4-9b27-196b5584ace4",
+     "quote": "the total aircore depth HD = p/ρg is than given by: HD = (1/g) ∫₀^∞ Vθ²/r dr (6) … By substituting the Burgers tangential velocity in Eq. (2) in Eq. (6) the total aircore depth is calculated by: HD = (1/g) (Γ/2π)² ∫₀^∞ (1 − exp(−ar²/(2νt)))² r⁻³ dr (7) As proposed by Odgaard (1986) the suction parameter a is determined by using the Burgers axial velocity equation Vz = 2az and taking Vz as the average velocity in the outlet thus z = H and: a = 2Q/(πD²H) (8)"
+    },
+    {
+     "cite": "F. Clemens, A. Duinmeijer, “Experimental research on free-surface vortices as transport mechanism in wastewater sumps”, 8th Int. Conf. on Sewer Processes and Networks, Rotterdam (2016), accepted manuscript, “Eddy viscosity”",
+     "url": "https://repository.tudelft.nl/file/File_5f521331-159a-4ea4-9b27-196b5584ace4",
+     "quote": "Now, according to Odgaard (1986), as it is reasonable to expect proportionality between ε and Vθc rc or between ε and Γ, ε can be calculated by ε = kΓ with k a proportionality factor estimated as k ≈ 6 x 10-5 (Odgaard 1986). Regarding this research, both the Burgers/Odgaard as the Hite & Mih model uses the expression νt = ν + kΓ."
+    },
+    {
+     "cite": "F. Clemens, A. Duinmeijer, “Experimental research on free-surface vortices as transport mechanism in wastewater sumps”, 8th Int. Conf. on Sewer Processes and Networks, Rotterdam (2016), accepted manuscript, “Experimental results and discussion” and Figure 6",
+     "url": "https://repository.tudelft.nl/file/File_5f521331-159a-4ea4-9b27-196b5584ace4",
+     "quote": "Experiments are conducted at different flow rates and circulation values and with a constant undisturbed water depth of 0.90 m and outlet diameter 0.044 m. … Q = 2.5 m3/h - Γ = 0.111 m2/s"
+    },
+    {
+     "cite": "F. Clemens, A. Duinmeijer, “Experimental research on free-surface vortices as transport mechanism in wastewater sumps”, 8th Int. Conf. on Sewer Processes and Networks, Rotterdam (2016), accepted manuscript, “Burgers/Odgaard vortex model”, Eq. (2)",
+     "url": "https://repository.tudelft.nl/file/File_5f521331-159a-4ea4-9b27-196b5584ace4",
+     "quote": "Based on the Navier-Stokes equations governing viscous flow and the assumption that the radial velocity Vr = -ar, Burgers (1948) derived an expression for the velocities … Vθ = Γ/(2πr) [1 − exp(−1.25 r²/rc²)] = Γ/(2πr) [1 − exp(−ar²/(2νt))] (2) Vr = −ar Vz = 2az with a ~ ∂Vz/∂z the (constant) suction parameter and νt the total viscosity containing both kinematic and eddy viscosity"
+    },
+    {
+     "cite": "Wikipedia, “Viscosity”, §Other common substances, the table (citing Rumble 2018)",
+     "url": "https://en.wikipedia.org/wiki/Viscosity",
+     "quote": "Substance | Viscosity (mPa·s) | Temperature (°C) … Water | 1.0016 | 20"
+    },
+    {
+     "cite": "Wikipedia, “Water (data page)”, density of liquid water",
+     "url": "https://en.wikipedia.org/wiki/Water_(data_page)",
+     "quote": "0.9982071 g/cm3 at 20 °C"
+    }
+   ]
+  },
+  {
+   "key": "core",
+   "unit": "m",
+   "expected": 0.00671796210473,
+   "measured": 0.00673522177943,
+   "deviation": 0.00256918309957,
+   "tolerance": 0.005,
+   "derived": false,
+   "setting": {
+    "outflow_l_min": 4.0,
+    "swirl_m_s": 0.05,
+    "drain_m": 0.02,
+    "depth_m": 0.5
+   },
+   "sources": [
+    {
+     "cite": "F. Clemens, A. Duinmeijer, “Experimental research on free-surface vortices as transport mechanism in wastewater sumps”, 8th Int. Conf. on Sewer Processes and Networks, Rotterdam (2016), accepted manuscript, “Burgers/Odgaard vortex model”, Eq. (2)",
+     "url": "https://repository.tudelft.nl/file/File_5f521331-159a-4ea4-9b27-196b5584ace4",
+     "quote": "Based on the Navier-Stokes equations governing viscous flow and the assumption that the radial velocity Vr = -ar, Burgers (1948) derived an expression for the velocities … Vθ = Γ/(2πr) [1 − exp(−1.25 r²/rc²)] = Γ/(2πr) [1 − exp(−ar²/(2νt))] (2) Vr = −ar Vz = 2az with a ~ ∂Vz/∂z the (constant) suction parameter and νt the total viscosity containing both kinematic and eddy viscosity"
+    },
+    {
+     "cite": "F. Clemens, A. Duinmeijer, “Experimental research on free-surface vortices as transport mechanism in wastewater sumps”, 8th Int. Conf. on Sewer Processes and Networks, Rotterdam (2016), accepted manuscript, “Hite and Mih vortex model”",
+     "url": "https://repository.tudelft.nl/file/File_5f521331-159a-4ea4-9b27-196b5584ace4",
+     "quote": "with R the nondimensional radial coordinate r/rc. This formula approximates Eq. (2) but the maximum velocity of Eq. (3) occurs at R = 0.71 instead of R = 1 as showed by numerous experimental data."
+    }
+   ]
+  },
+  {
+   "key": "burgers",
+   "unit": "m/s",
+   "expected": 0.702990049732,
+   "measured": 0.702990049732,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "outflow_l_min": 4.0,
+    "swirl_m_s": 0.05,
+    "drain_m": 0.02,
+    "depth_m": 0.5
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Burgers vortex”, §Flow field",
+     "url": "https://en.wikipedia.org/wiki/Burgers_vortex",
+     "quote": "v_r = −αr, v_z = 2αz, v_θ = Γ/(2πr) g(r), where α>0 (strain rate) and Γ>0 (circulation) are constants. … where ν is the kinematic viscosity of the fluid. … The solution is g = 1 − exp(−αr²/(2ν))."
+    },
+    {
+     "cite": "F. Clemens, A. Duinmeijer, “Experimental research on free-surface vortices as transport mechanism in wastewater sumps”, 8th Int. Conf. on Sewer Processes and Networks, Rotterdam (2016), accepted manuscript, “Calculation of aircore depth”, Eqs. (6) to (8)",
+     "url": "https://repository.tudelft.nl/file/File_5f521331-159a-4ea4-9b27-196b5584ace4",
+     "quote": "the total aircore depth HD = p/ρg is than given by: HD = (1/g) ∫₀^∞ Vθ²/r dr (6) … By substituting the Burgers tangential velocity in Eq. (2) in Eq. (6) the total aircore depth is calculated by: HD = (1/g) (Γ/2π)² ∫₀^∞ (1 − exp(−ar²/(2νt)))² r⁻³ dr (7) As proposed by Odgaard (1986) the suction parameter a is determined by using the Burgers axial velocity equation Vz = 2az and taking Vz as the average velocity in the outlet thus z = H and: a = 2Q/(πD²H) (8)"
+    },
+    {
+     "cite": "F. Clemens, A. Duinmeijer, “Experimental research on free-surface vortices as transport mechanism in wastewater sumps”, 8th Int. Conf. on Sewer Processes and Networks, Rotterdam (2016), accepted manuscript, “Eddy viscosity”",
+     "url": "https://repository.tudelft.nl/file/File_5f521331-159a-4ea4-9b27-196b5584ace4",
+     "quote": "Now, according to Odgaard (1986), as it is reasonable to expect proportionality between ε and Vθc rc or between ε and Γ, ε can be calculated by ε = kΓ with k a proportionality factor estimated as k ≈ 6 x 10-5 (Odgaard 1986). Regarding this research, both the Burgers/Odgaard as the Hite & Mih model uses the expression νt = ν + kΓ."
+    }
+   ]
+  },
+  {
+   "key": "bucket",
+   "unit": "m",
+   "expected": 0.000127464526622,
+   "measured": 0.000127464526622,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "outflow_l_min": 4.0,
+    "swirl_m_s": 0.05,
+    "drain_m": 0.02,
+    "depth_m": 0.5
+   },
+   "sources": [
+    {
+     "cite": "P. Menker, A. Herczyński, “Form of spinning liquids in diverse geometries”, Am. J. Phys. 88 (2020) 475, §II, Eq. (1) and (2)",
+     "url": "https://arxiv.org/abs/2208.05059",
+     "quote": "the surface will take the shape of the paraboloid of revolution given in cylindrical coordinates by z(r) = αr² + d, (1) where the rotation parameter α (steepness of the paraboloid) is defined as α = ω²/2g. (2)"
     }
    ]
   }
@@ -7048,6 +8676,199 @@
      "cite": "OpenStax, University Physics Volume 1, §14.4 Archimedes’ Principle and Buoyancy",
      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy",
      "quote": "Archimedes’ Principle The buoyant force on an object equals the weight of the fluid it displaces. In equation form, Archimedes’ principle is F_B = w_fl"
+    }
+   ]
+  }
+ ],
+ "feel": [
+  {
+   "key": "pooled_tap",
+   "unit": "mA",
+   "expected": 0.35,
+   "measured": 0.348,
+   "deviation": 0.00571428571429,
+   "tolerance": 0.015,
+   "derived": false,
+   "setting": {
+    "volts": 0.0,
+    "skin": "dry",
+    "kind": "ac"
+   },
+   "sources": [
+    {
+     "cite": "H. S. Turner, “Human responses to electricity: a literature review”, NASA-CR-128422 (Ohio State University, 1972), p. 12, Table 5 (from Thompson)",
+     "url": "https://ntrs.nasa.gov/api/citations/19730001338/downloads/19730001338.pdf",
+     "quote": "Thompson investigated the perception thresholds for 60 Hz AC of 70 adult subjects. Each subject's left hand was immersed in a weak saline solution. The subject's right hand made contact with the appropriate end of the circuit in four different methods: (1) tapping a metallic surface with the tip of the forefinger, … Table 5: Threshold Values (mA) for perception of 60 Hz AC … Type of Contact, 28 Women (Avg., Max., Min.), 42 Men (Avg., Max., Min.), Avg. for All … Tap 0.27 0.40 0.20 0.40 0.80 0.20 0.35"
+    }
+   ]
+  },
+  {
+   "key": "two_thirds",
+   "unit": "",
+   "expected": 0.666666666667,
+   "measured": 0.675,
+   "deviation": 0.0125,
+   "tolerance": 0.05,
+   "derived": false,
+   "setting": {
+    "volts": 0.0,
+    "skin": "dry",
+    "kind": "ac"
+   },
+   "sources": [
+    {
+     "cite": "H. S. Turner, “Human responses to electricity: a literature review”, NASA-CR-128422 (Ohio State University, 1972), p. 2 (from Dalziel, “The threshold of perception currents”, 1954)",
+     "url": "https://ntrs.nasa.gov/api/citations/19730001338/downloads/19730001338.pdf",
+     "quote": "In later discussing this same problem, Dalziel made several additional obersvations. Except at point contracts, the current required to produce a sensation increases with the area in contact with normal skin; however, this area effect is fairly small. … Thirdly, the threshold for women is approximately two-thirds that for men."
+    },
+    {
+     "cite": "Hubbell Power Systems, “Effects of Current on the Human Body”, section 2, Table 2-1 (after Dalziel)",
+     "url": "https://hubbellcdn.com/literature/07-0801-02.pdf",
+     "quote": "Effect Men Women … Slight Tingling (Perception Threshold) 1.1 0.7 … All values are milliampere RMS at 60 Hz. Reaction to Various Currents By the “Average” Body"
+    },
+    {
+     "cite": "H. S. Turner, “Human responses to electricity: a literature review”, NASA-CR-128422 (Ohio State University, 1972), p. 12, Table 5 (from Thompson)",
+     "url": "https://ntrs.nasa.gov/api/citations/19730001338/downloads/19730001338.pdf",
+     "quote": "Thompson investigated the perception thresholds for 60 Hz AC of 70 adult subjects. Each subject's left hand was immersed in a weak saline solution. The subject's right hand made contact with the appropriate end of the circuit in four different methods: (1) tapping a metallic surface with the tip of the forefinger, … Table 5: Threshold Values (mA) for perception of 60 Hz AC … Type of Contact, 28 Women (Avg., Max., Min.), 42 Men (Avg., Max., Min.), Avg. for All … Tap 0.27 0.40 0.20 0.40 0.80 0.20 0.35"
+    },
+    {
+     "cite": "IEC TS 60479-1:2005, Introduction, p. 10 (the free preview)",
+     "url": "https://cdn.standards.iteh.ai/samples/34455/5ab66e069472416283ef22e1a02a4e5f/SIST-TS-IEC-TS-60479-1-2006.pdf",
+     "quote": "Some measurements indicate that the thresholds of perception and let-go for women are lower than for men. This may also be the case for children."
+    }
+   ]
+  },
+  {
+   "key": "dry_first",
+   "unit": "V",
+   "expected": 16.06,
+   "measured": 16.06,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "volts": 16.1,
+    "skin": "dry",
+    "kind": "ac"
+   },
+   "sources": [
+    {
+     "cite": "H. S. Turner, “Human responses to electricity: a literature review”, NASA-CR-128422 (Ohio State University, 1972), p. 12, Table 5 (from Thompson)",
+     "url": "https://ntrs.nasa.gov/api/citations/19730001338/downloads/19730001338.pdf",
+     "quote": "Thompson investigated the perception thresholds for 60 Hz AC of 70 adult subjects. Each subject's left hand was immersed in a weak saline solution. The subject's right hand made contact with the appropriate end of the circuit in four different methods: (1) tapping a metallic surface with the tip of the forefinger, … Table 5: Threshold Values (mA) for perception of 60 Hz AC … Type of Contact, 28 Women (Avg., Max., Min.), 42 Men (Avg., Max., Min.), Avg. for All … Tap 0.27 0.40 0.20 0.40 0.80 0.20 0.35"
+    },
+    {
+     "cite": "T. R. Kuphaldt, Lessons in Electric Circuits, vol. I, ch. 3, “Ohm’s Law (again!)”, after Ralph H. Lee",
+     "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-3/ohms-law-again/",
+     "quote": "Research has provided an approximate set of figures for electrical resistance of human contact points under different conditions … Wire touched by finger: 40,000 Ω to 1,000,000 Ω dry, 4,000 Ω to 15,000 Ω wet."
+    },
+    {
+     "cite": "R. M. Fish, L. A. Geddes, “Conduction of electrical current to and through the human body: a review”, Eplasty 9:e44 (2009), “Skin resistance protects the body from electricity”",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2763825/",
+     "quote": "The “total body resistance” of the person is composed of the very low (approximately 300 Ω) internal body resistance plus the 2 skin contact resistances. The skin contact resistance will usually be between 1000 and 100,000 Ω, depending on contact area, moisture, condition of the skin, and other factors."
+    },
+    {
+     "cite": "T. R. Kuphaldt, Lessons in Electric Circuits, vol. I, ch. 3, “Ohm’s Law (again!)”",
+     "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-3/ohms-law-again/",
+     "quote": "With water sprinkled on my fingers to simulate sweat, I was able to measure a hand-to-hand resistance of only 17,000 ohms (17 kΩ). … Recalculating the voltage required to cause a current of 20 milliamps, we obtain this figure: E = IR E = (20 mA)(17 kΩ) E = 340 volts"
+    }
+   ]
+  },
+  {
+   "key": "wet_all",
+   "unit": "V",
+   "expected": 24.24,
+   "measured": 24.24,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "volts": 24.3,
+    "skin": "wet",
+    "kind": "ac"
+   },
+   "sources": [
+    {
+     "cite": "H. S. Turner, “Human responses to electricity: a literature review”, NASA-CR-128422 (Ohio State University, 1972), p. 12, Table 5 (from Thompson)",
+     "url": "https://ntrs.nasa.gov/api/citations/19730001338/downloads/19730001338.pdf",
+     "quote": "Thompson investigated the perception thresholds for 60 Hz AC of 70 adult subjects. Each subject's left hand was immersed in a weak saline solution. The subject's right hand made contact with the appropriate end of the circuit in four different methods: (1) tapping a metallic surface with the tip of the forefinger, … Table 5: Threshold Values (mA) for perception of 60 Hz AC … Type of Contact, 28 Women (Avg., Max., Min.), 42 Men (Avg., Max., Min.), Avg. for All … Tap 0.27 0.40 0.20 0.40 0.80 0.20 0.35"
+    },
+    {
+     "cite": "T. R. Kuphaldt, Lessons in Electric Circuits, vol. I, ch. 3, “Ohm’s Law (again!)”, after Ralph H. Lee",
+     "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-3/ohms-law-again/",
+     "quote": "Research has provided an approximate set of figures for electrical resistance of human contact points under different conditions … Wire touched by finger: 40,000 Ω to 1,000,000 Ω dry, 4,000 Ω to 15,000 Ω wet."
+    },
+    {
+     "cite": "R. M. Fish, L. A. Geddes, “Conduction of electrical current to and through the human body: a review”, Eplasty 9:e44 (2009), “Skin resistance protects the body from electricity”",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2763825/",
+     "quote": "The “total body resistance” of the person is composed of the very low (approximately 300 Ω) internal body resistance plus the 2 skin contact resistances. The skin contact resistance will usually be between 1000 and 100,000 Ω, depending on contact area, moisture, condition of the skin, and other factors."
+    },
+    {
+     "cite": "T. R. Kuphaldt, Lessons in Electric Circuits, vol. I, ch. 3, “Ohm’s Law (again!)”",
+     "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-3/ohms-law-again/",
+     "quote": "With water sprinkled on my fingers to simulate sweat, I was able to measure a hand-to-hand resistance of only 17,000 ohms (17 kΩ). … Recalculating the voltage required to cause a current of 20 milliamps, we obtain this figure: E = IR E = (20 mA)(17 kΩ) E = 340 volts"
+    }
+   ]
+  },
+  {
+   "key": "fingertips_25",
+   "unit": "mA",
+   "expected": 0.37147102526,
+   "measured": 0.37147102526,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "volts": 25.0,
+    "skin": "dry",
+    "kind": "ac"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia (de), “Körperwiderstand”, §Zahlenwerte (after Biegelmeier, Kieback, Kiefer, Krefter, Schutz in elektrischen Anlagen, vol. 1, 2003)",
+     "url": "https://de.wikipedia.org/wiki/K%C3%B6rperwiderstand",
+     "quote": "Spannung in V | Betrag der Körperimpedanz in kΩ … 25 || 67,3 … Die rechte Tabelle zeigt die Gesamtkörperimpedanz für den Stromweg von einer Fingerspitze des linken zu einer Fingerspitze des rechten Arms bei einem Anpressdruck von 22 N, einer Kontaktfläche von ca. 250 mm², trockener Haut, Durchströmungsdauer 20 ms mit einer Wechselspannung mit 50 Hz und Einschaltzeitpunkt im Spannungsnulldurchgang."
+    },
+    {
+     "cite": "T. R. Kuphaldt, Lessons in Electric Circuits, vol. I, ch. 3, “Ohm’s Law (again!)”",
+     "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-3/ohms-law-again/",
+     "quote": "With water sprinkled on my fingers to simulate sweat, I was able to measure a hand-to-hand resistance of only 17,000 ohms (17 kΩ). … Recalculating the voltage required to cause a current of 20 milliamps, we obtain this figure: E = IR E = (20 mA)(17 kΩ) E = 340 volts"
+    }
+   ]
+  },
+  {
+   "key": "iec_wet",
+   "unit": "V",
+   "expected": 4.15,
+   "measured": 4.15,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "volts": 4.2,
+    "skin": "wet",
+    "kind": "ac"
+   },
+   "sources": [
+    {
+     "cite": "EMF-Portal (RWTH Aachen University), “Background information for limit values”, after IEC TS 60479-1 (2005)",
+     "url": "https://emf-portal.org/en/cms/page/home/more/electrical-injuries/background-information-for-limit-values",
+     "quote": "AC -1: perception possible, however usually no startle reaction (up to 0.5 mA, curve a) … The figure with the different hazard areas shows that currents up to 0.5 mA are not or nearly not perceived independent of the duration of current flow."
+    },
+    {
+     "cite": "T. R. Kuphaldt, Lessons in Electric Circuits, vol. I, ch. 3, “Ohm’s Law (again!)”, after Ralph H. Lee",
+     "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-3/ohms-law-again/",
+     "quote": "Research has provided an approximate set of figures for electrical resistance of human contact points under different conditions … Wire touched by finger: 40,000 Ω to 1,000,000 Ω dry, 4,000 Ω to 15,000 Ω wet."
+    },
+    {
+     "cite": "R. M. Fish, L. A. Geddes, “Conduction of electrical current to and through the human body: a review”, Eplasty 9:e44 (2009), “Skin resistance protects the body from electricity”",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2763825/",
+     "quote": "The “total body resistance” of the person is composed of the very low (approximately 300 Ω) internal body resistance plus the 2 skin contact resistances. The skin contact resistance will usually be between 1000 and 100,000 Ω, depending on contact area, moisture, condition of the skin, and other factors."
+    },
+    {
+     "cite": "T. R. Kuphaldt, Lessons in Electric Circuits, vol. I, ch. 3, “Ohm’s Law (again!)”",
+     "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-3/ohms-law-again/",
+     "quote": "With water sprinkled on my fingers to simulate sweat, I was able to measure a hand-to-hand resistance of only 17,000 ohms (17 kΩ). … Recalculating the voltage required to cause a current of 20 milliamps, we obtain this figure: E = IR E = (20 mA)(17 kΩ) E = 340 volts"
     }
    ]
   }
@@ -13989,6 +15810,158 @@
    ]
   }
  ],
+ "piston": [
+  {
+   "key": "engine",
+   "unit": "K",
+   "expected": 753.565929453,
+   "measured": 753.565929528,
+   "deviation": 1.0004290584e-10,
+   "tolerance": 1e-06,
+   "derived": false,
+   "setting": {
+    "bore_m": 0.0065,
+    "length_m": 0.1,
+    "ratio": 10.0,
+    "stroke_s": 0.1,
+    "room_k": 300.0,
+    "wall": "insulates",
+    "tinder": "cotton"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Adiabatic process”, §Example of adiabatic compression",
+     "url": "https://en.wikipedia.org/wiki/Adiabatic_process",
+     "quote": "The model assumptions are: the uncompressed volume of the cylinder is one litre (1 L = 1000 cm³ = 0.001 m³ ); the gas within is the air consisting of molecular nitrogen and oxygen only (thus a diatomic gas with 5 degrees of freedom, and so γ = 7/5 ); the compression ratio of the engine is 10:1 (that is, the 1 L volume of uncompressed gas is reduced to 0.1 L by the piston); and the uncompressed gas is at approximately room temperature and pressure (a warm room temperature of ~27 °C, or 300 K, and a pressure of 1 bar = 100 kPa, i.e. typical sea-level atmospheric pressure). … That is a final temperature of 753 K, or 479 °C, or 896 °F, well above the ignition point of many fuels."
+    },
+    {
+     "cite": "Wikipedia, “Adiabatic process”, §Ideal gas (reversible process)",
+     "url": "https://en.wikipedia.org/wiki/Adiabatic_process",
+     "quote": "One can also use the ideal gas law to rewrite the above relationship between P and V as P^(1−γ) T^γ = constant, T V^(γ−1) = constant. where T is the absolute or thermodynamic temperature."
+    }
+   ]
+  },
+  {
+   "key": "ucsb",
+   "unit": "atm",
+   "expected": 44.3126540859,
+   "measured": 44.3126541119,
+   "deviation": 5.84721603153e-10,
+   "tolerance": 1e-06,
+   "derived": false,
+   "setting": {
+    "bore_m": 0.0065,
+    "length_m": 0.1,
+    "ratio": 15.0,
+    "stroke_s": 0.1,
+    "room_k": 295.0,
+    "wall": "insulates",
+    "tinder": "cotton"
+   },
+   "sources": [
+    {
+     "cite": "UC Santa Barbara Physics, Lecture Demonstrations, “52.24 — Fire syringe”, the text under the photograph",
+     "url": "https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/52.24.html",
+     "quote": "For air, γ = 1.40. From this equation, we find p1V1^γ = p2V2^γ, and p2 = p1(V1/V2)^γ. … For this compression ratio, or (V1/V2) = 15, the pressure at the bottom of your stroke is p2 = p1(15)^γ, or (1 atm)(15)^1.40 = 44.3 atm, and the temperature is T2 = (295 K)(15)^0.40 = (295 K)(2.95) = 870 K"
+    }
+   ]
+  },
+  {
+   "key": "cotton",
+   "unit": "",
+   "expected": 3.95598902874,
+   "measured": 3.95598902875,
+   "deviation": 2.60336234272e-12,
+   "tolerance": 1e-06,
+   "derived": true,
+   "setting": {
+    "bore_m": 0.0065,
+    "length_m": 0.1,
+    "ratio": 3.0,
+    "stroke_s": 0.1,
+    "room_k": 293.15,
+    "wall": "insulates",
+    "tinder": "cotton"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Fire piston”, §Principle of operation",
+     "url": "https://en.wikipedia.org/wiki/Fire_piston",
+     "quote": "Tinders that ignite at a very low temperature work best. Easily-combustible materials such as char cloth or amadou work well as tinder, and can also hold an ember. By contrast, cotton fibers ignite at 455 °F (235 °C) and will flash brightly but do not hold an ember."
+    },
+    {
+     "cite": "Wikipedia, “Adiabatic process”, §Ideal gas (reversible process)",
+     "url": "https://en.wikipedia.org/wiki/Adiabatic_process",
+     "quote": "One can also use the ideal gas law to rewrite the above relationship between P and V as P^(1−γ) T^γ = constant, T V^(γ−1) = constant. where T is the absolute or thermodynamic temperature."
+    }
+   ]
+  },
+  {
+   "key": "work",
+   "unit": "J",
+   "expected": 2.20556680583,
+   "measured": 2.20556682114,
+   "deviation": 6.94576387146e-09,
+   "tolerance": 1e-06,
+   "derived": false,
+   "setting": {
+    "bore_m": 0.0065,
+    "length_m": 0.1,
+    "ratio": 25.0,
+    "stroke_s": 0.1,
+    "room_k": 293.15,
+    "wall": "insulates",
+    "tinder": "cotton"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Adiabatic process”, §Derivation of P–V relation and §Derivation of discrete formula and work expression",
+     "url": "https://en.wikipedia.org/wiki/Adiabatic_process",
+     "quote": "where α is the number of degrees of freedom divided by 2 … At the same time, the work done by the pressure–volume changes as a result from this process, is equal to W = ∫ P dV (from V1 to V2) … Rearranging, W = −α P1 V1 ((V2/V1)^(1−γ) − 1)."
+    },
+    {
+     "cite": "Wikipedia, “Fire piston”, §Description and use and §Principle of operation",
+     "url": "https://en.wikipedia.org/wiki/Fire_piston",
+     "quote": "Sizes range in length from 3 to 6 inches (7.5 to 15 cm) with a bore about 0.25 inch (6–7 mm) in diameter, to 10 to 14 inches (25 to 35 cm) with a bore about 0.5 inch (14 mm) in diameter. … Fire pistons have a compression ratio of about 25 to 1."
+    }
+   ]
+  },
+  {
+   "key": "slow",
+   "unit": "Pa",
+   "expected": 202650.0,
+   "measured": 203140.243638,
+   "deviation": 0.00241916426526,
+   "tolerance": 0.01,
+   "derived": false,
+   "setting": {
+    "bore_m": 0.0065,
+    "length_m": 0.1,
+    "ratio": 2.0,
+    "stroke_s": 20.0,
+    "room_k": 293.15,
+    "wall": "cools",
+    "tinder": "cotton"
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Boyle's law”, §Equation",
+     "url": "https://en.wikipedia.org/wiki/Boyle%27s_law",
+     "quote": "Boyle's law states that when the temperature of a given mass of confined gas is constant, the product of its pressure and volume is also constant. When comparing the same substance under two different sets of conditions, the law can be expressed as: P₁V₁ = P₂V₂."
+    },
+    {
+     "cite": "UC Santa Barbara Physics, Lecture Demonstrations, “52.24 — Fire syringe”, the text under the photograph",
+     "url": "https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/52.24.html",
+     "quote": "If you do this slowly, the heat you generate in doing this work can flow out of the gas into the wall of the tube, and the temperature remains (at least roughly) constant."
+    },
+    {
+     "cite": "Wikipedia, “Fire piston”, §Principle of operation",
+     "url": "https://en.wikipedia.org/wiki/Fire_piston",
+     "quote": "Rapid compression of a gas increases its pressure and its temperature at the same time. If this compression is done too slowly the heat will dissipate to the surroundings as the gas returns to thermal equilibrium with them."
+    }
+   ]
+  }
+ ],
  "plates": [
   {
    "key": "free_fall",
@@ -16876,6 +18849,209 @@
    ]
   }
  ],
+ "rupert": [
+  {
+   "key": "hexagon",
+   "unit": "",
+   "expected": 0.816496580928,
+   "measured": 0.816496580928,
+   "deviation": 2.9859889423e-13,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "solid": "cube",
+    "theta_deg": 45.0,
+    "phi_deg": 54.735610317245346,
+    "copy_theta_deg": 0.0,
+    "copy_phi_deg": 0.0,
+    "turn_deg": 0.0,
+    "shift_x": 0.0,
+    "shift_y": 0.0
+   },
+   "sources": [
+    {
+     "cite": "J. Steininger, S. Yurkevich, “An algorithmic approach to Rupert's problem”, Math. Comp. 92 (2023), 1905–1929, DOI 10.1090/mcom/3831 (arXiv 2112.13754v2), §1",
+     "url": "https://arxiv.org/abs/2112.13754",
+     "quote": "An elegant and simple way to see why this assertion is true is presented in Figure 1; indeed, it is easy to verify that the projection of the unit cube in the direction of a main diagonal yields a regular hexagon of side length √(2/3) and the unit square (a different projection of the cube) fits inside that hexagon."
+    },
+    {
+     "cite": "Wikipedia, “Prince Rupert's cube”, §History",
+     "url": "https://en.wikipedia.org/wiki/Prince_Rupert%27s_cube",
+     "quote": "Wallis assumed that the hole would be parallel to a space diagonal of the cube. The projection of the cube onto a plane perpendicular to this diagonal is a regular hexagon, and the best hole parallel to the diagonal can be found by drawing the largest possible square that can be inscribed into this hexagon."
+    }
+   ]
+  },
+  {
+   "key": "wallis",
+   "unit": "",
+   "expected": 1.03527618041,
+   "measured": 1.03527618041,
+   "deviation": 1.15389496745e-13,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "solid": "cube",
+    "theta_deg": 45.0,
+    "phi_deg": 54.735610317245346,
+    "copy_theta_deg": 0.0,
+    "copy_phi_deg": 0.0,
+    "turn_deg": 0.0,
+    "shift_x": 0.0,
+    "shift_y": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Prince Rupert's cube”, §History",
+     "url": "https://en.wikipedia.org/wiki/Prince_Rupert%27s_cube",
+     "quote": "Wallis assumed that the hole would be parallel to a space diagonal of the cube. The projection of the cube onto a plane perpendicular to this diagonal is a regular hexagon, and the best hole parallel to the diagonal can be found by drawing the largest possible square that can be inscribed into this hexagon."
+    },
+    {
+     "cite": "J. Steininger, S. Yurkevich, “An algorithmic approach to Rupert's problem”, Math. Comp. 92 (2023), 1905–1929, DOI 10.1090/mcom/3831 (arXiv 2112.13754v2), §1, footnote 1",
+     "url": "https://arxiv.org/abs/2112.13754",
+     "quote": "The side length of the blue square in Figure 1 is at most √6 − √2 ≈ 1.0353."
+    }
+   ]
+  },
+  {
+   "key": "nieuwland",
+   "unit": "",
+   "expected": 1.06066017178,
+   "measured": 1.06066017178,
+   "deviation": 1.69151294216e-13,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "solid": "cube",
+    "theta_deg": 45.0,
+    "phi_deg": 70.52877936550931,
+    "copy_theta_deg": 0.0,
+    "copy_phi_deg": 0.0,
+    "turn_deg": 0.0,
+    "shift_x": 0.0,
+    "shift_y": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Prince Rupert's cube”, §Solution",
+     "url": "https://en.wikipedia.org/wiki/Prince_Rupert%27s_cube",
+     "quote": "Place two points on two adjacent edges of a unit cube, each at a distance of 3/4 from the point where the two edges meet, and two more points symmetrically on the opposite face of the cube. Then these four points form a square with side length 3√2/4 ≈ 1.0606601. … Extruding the square in both directions perpendicularly to itself forms the hole through which a cube larger than the original one, up to side length (3√2)/4, may pass."
+    },
+    {
+     "cite": "A. Bezdek, Z. Guan, M. Hujter, A. Joós, “Cubes and boxes have Rupert's passages in every nontrivial direction”, Amer. Math. Monthly 128 (2021), 534–542 (arXiv 2111.03817), §1",
+     "url": "https://arxiv.org/abs/2111.03817",
+     "quote": "On Figure 1b the four points marked by dots partition their edges in the ratio 1 : 3. Repeated use of Pythagorean theorem reveals that these four points form a square of edge length 3√2/4 = 1.06… allowing to cut a suitable perpendicular passage."
+    }
+   ]
+  },
+  {
+   "key": "tetrahedron",
+   "unit": "",
+   "expected": 1.01447314827,
+   "measured": 1.01447314827,
+   "deviation": 3.83909852817e-13,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "solid": "tetrahedron",
+    "theta_deg": 226.00050365813814,
+    "phi_deg": 54.43866244230501,
+    "copy_theta_deg": 305.26296937452065,
+    "copy_phi_deg": 90.03362535776175,
+    "turn_deg": 59.429623311176236,
+    "shift_x": 0.1788244,
+    "shift_y": -0.0976062
+   },
+   "sources": [
+    {
+     "cite": "J. Steininger, S. Yurkevich, “An algorithmic approach to Rupert's problem”, Math. Comp. 92 (2023), 1905–1929, DOI 10.1090/mcom/3831 (arXiv 2112.13754v2), §2, the projection and the definition of the Nieuwland number",
+     "url": "https://arxiv.org/abs/2112.13754",
+     "quote": "M_{θ,φ} := ( −sin(θ) cos(θ) 0 ; −cos(θ)cos(φ) −sin(θ)cos(φ) sin(φ) ). … The Nieuwland number ν = ν(P) of a polyhedron P is the supremum over all μ ∈ ℝ for which there exist x, y ∈ ℝ, α, θ₁, θ₂ ∈ [0, 2π) and φ₁, φ₂ ∈ [0, π] such that (T_{x,y} ∘ R_α ∘ M_{θ₁,φ₁})(μP) ⊂ M_{θ₂,φ₂}(P)°."
+    },
+    {
+     "cite": "J. Steininger, S. Yurkevich, “An algorithmic approach to Rupert's problem”, Math. Comp. 92 (2023), 1905–1929, DOI 10.1090/mcom/3831 (arXiv 2112.13754v2), §5 (appendix), Table 3 (solutions) and Table 4 (coordinates)",
+     "url": "https://arxiv.org/abs/2112.13754",
+     "quote": "Nr. | Name of solid | x | y | α | θ₁ | φ₁ | θ₂ | φ₂ | μ(v, P) … 1. | Tetrahedron | 0.1788244 | -0.0976062 | 1.0372426 | 5.3278439 | 1.5713832 | 3.9444529 | 0.9501339 | 1.014473 … 3. | Octahedron | 0 | 0 | 3.1415873 | 5.4977985 | 1.9105975 | 6.2808288 | 1.5701448 | 1.060640 … 4. | Dodecahedron | 0 | 0 | 1.0378047 | 0.8553414 | 2.108091 | 4.918788 | 2.0545287 | 1.010818 … 1. Tetrahedron: (±1, ±1, ±1) with an even number of “−” signs … 3. Octahedron: all permutations of (0, 0, ±1) … 4. Dodecahedron: (±1, ±1, ±1) and all even permutations of (0, ±Φ⁻¹, ±Φ)"
+    },
+    {
+     "cite": "J. Steininger, S. Yurkevich, “An algorithmic approach to Rupert's problem”, Math. Comp. 92 (2023), 1905–1929, DOI 10.1090/mcom/3831 (arXiv 2112.13754v2), §4.2, Table 1",
+     "url": "https://arxiv.org/abs/2112.13754",
+     "quote": "Name of solid | Old best μ | New best μ | Improvement … Tetrahedron | 1.004 235 | 1.014 473 | 3.42 … Octahedron | 1.060 660 | 1.060 640 | -- … Dodecahedron | 1.005 882 | 1.010 818 | 1.84 … The old best lower bounds for the Nieuwland numbers are taken from [JeWeYu17] and [ChYaZa18]."
+    }
+   ]
+  },
+  {
+   "key": "octahedron",
+   "unit": "",
+   "expected": 1.06064086819,
+   "measured": 1.06064086819,
+   "deviation": 6.55263844963e-14,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "solid": "octahedron",
+    "theta_deg": 359.86498208421744,
+    "phi_deg": 89.96267026441274,
+    "copy_theta_deg": 315.00065066335475,
+    "copy_phi_deg": 109.4691730982463,
+    "turn_deg": 179.9996932618996,
+    "shift_x": 0.0,
+    "shift_y": 0.0
+   },
+   "sources": [
+    {
+     "cite": "J. Steininger, S. Yurkevich, “An algorithmic approach to Rupert's problem”, Math. Comp. 92 (2023), 1905–1929, DOI 10.1090/mcom/3831 (arXiv 2112.13754v2), §2, the projection and the definition of the Nieuwland number",
+     "url": "https://arxiv.org/abs/2112.13754",
+     "quote": "M_{θ,φ} := ( −sin(θ) cos(θ) 0 ; −cos(θ)cos(φ) −sin(θ)cos(φ) sin(φ) ). … The Nieuwland number ν = ν(P) of a polyhedron P is the supremum over all μ ∈ ℝ for which there exist x, y ∈ ℝ, α, θ₁, θ₂ ∈ [0, 2π) and φ₁, φ₂ ∈ [0, π] such that (T_{x,y} ∘ R_α ∘ M_{θ₁,φ₁})(μP) ⊂ M_{θ₂,φ₂}(P)°."
+    },
+    {
+     "cite": "J. Steininger, S. Yurkevich, “An algorithmic approach to Rupert's problem”, Math. Comp. 92 (2023), 1905–1929, DOI 10.1090/mcom/3831 (arXiv 2112.13754v2), §5 (appendix), Table 3 (solutions) and Table 4 (coordinates)",
+     "url": "https://arxiv.org/abs/2112.13754",
+     "quote": "Nr. | Name of solid | x | y | α | θ₁ | φ₁ | θ₂ | φ₂ | μ(v, P) … 1. | Tetrahedron | 0.1788244 | -0.0976062 | 1.0372426 | 5.3278439 | 1.5713832 | 3.9444529 | 0.9501339 | 1.014473 … 3. | Octahedron | 0 | 0 | 3.1415873 | 5.4977985 | 1.9105975 | 6.2808288 | 1.5701448 | 1.060640 … 4. | Dodecahedron | 0 | 0 | 1.0378047 | 0.8553414 | 2.108091 | 4.918788 | 2.0545287 | 1.010818 … 1. Tetrahedron: (±1, ±1, ±1) with an even number of “−” signs … 3. Octahedron: all permutations of (0, 0, ±1) … 4. Dodecahedron: (±1, ±1, ±1) and all even permutations of (0, ±Φ⁻¹, ±Φ)"
+    },
+    {
+     "cite": "J. Steininger, S. Yurkevich, “An algorithmic approach to Rupert's problem”, Math. Comp. 92 (2023), 1905–1929, DOI 10.1090/mcom/3831 (arXiv 2112.13754v2), §4.2, Table 1",
+     "url": "https://arxiv.org/abs/2112.13754",
+     "quote": "Name of solid | Old best μ | New best μ | Improvement … Tetrahedron | 1.004 235 | 1.014 473 | 3.42 … Octahedron | 1.060 660 | 1.060 640 | -- … Dodecahedron | 1.005 882 | 1.010 818 | 1.84 … The old best lower bounds for the Nieuwland numbers are taken from [JeWeYu17] and [ChYaZa18]."
+    }
+   ]
+  },
+  {
+   "key": "dodecahedron",
+   "unit": "",
+   "expected": 1.01081807954,
+   "measured": 1.01081807954,
+   "deviation": 1.50472728429e-13,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "solid": "dodecahedron",
+    "theta_deg": 281.8257927195952,
+    "phi_deg": 117.71582339849967,
+    "copy_theta_deg": 49.00745226281116,
+    "copy_phi_deg": 120.78471712951323,
+    "turn_deg": 59.46182926884054,
+    "shift_x": 0.0,
+    "shift_y": 0.0
+   },
+   "sources": [
+    {
+     "cite": "J. Steininger, S. Yurkevich, “An algorithmic approach to Rupert's problem”, Math. Comp. 92 (2023), 1905–1929, DOI 10.1090/mcom/3831 (arXiv 2112.13754v2), §2, the projection and the definition of the Nieuwland number",
+     "url": "https://arxiv.org/abs/2112.13754",
+     "quote": "M_{θ,φ} := ( −sin(θ) cos(θ) 0 ; −cos(θ)cos(φ) −sin(θ)cos(φ) sin(φ) ). … The Nieuwland number ν = ν(P) of a polyhedron P is the supremum over all μ ∈ ℝ for which there exist x, y ∈ ℝ, α, θ₁, θ₂ ∈ [0, 2π) and φ₁, φ₂ ∈ [0, π] such that (T_{x,y} ∘ R_α ∘ M_{θ₁,φ₁})(μP) ⊂ M_{θ₂,φ₂}(P)°."
+    },
+    {
+     "cite": "J. Steininger, S. Yurkevich, “An algorithmic approach to Rupert's problem”, Math. Comp. 92 (2023), 1905–1929, DOI 10.1090/mcom/3831 (arXiv 2112.13754v2), §5 (appendix), Table 3 (solutions) and Table 4 (coordinates)",
+     "url": "https://arxiv.org/abs/2112.13754",
+     "quote": "Nr. | Name of solid | x | y | α | θ₁ | φ₁ | θ₂ | φ₂ | μ(v, P) … 1. | Tetrahedron | 0.1788244 | -0.0976062 | 1.0372426 | 5.3278439 | 1.5713832 | 3.9444529 | 0.9501339 | 1.014473 … 3. | Octahedron | 0 | 0 | 3.1415873 | 5.4977985 | 1.9105975 | 6.2808288 | 1.5701448 | 1.060640 … 4. | Dodecahedron | 0 | 0 | 1.0378047 | 0.8553414 | 2.108091 | 4.918788 | 2.0545287 | 1.010818 … 1. Tetrahedron: (±1, ±1, ±1) with an even number of “−” signs … 3. Octahedron: all permutations of (0, 0, ±1) … 4. Dodecahedron: (±1, ±1, ±1) and all even permutations of (0, ±Φ⁻¹, ±Φ)"
+    },
+    {
+     "cite": "J. Steininger, S. Yurkevich, “An algorithmic approach to Rupert's problem”, Math. Comp. 92 (2023), 1905–1929, DOI 10.1090/mcom/3831 (arXiv 2112.13754v2), §4.2, Table 1",
+     "url": "https://arxiv.org/abs/2112.13754",
+     "quote": "Name of solid | Old best μ | New best μ | Improvement … Tetrahedron | 1.004 235 | 1.014 473 | 3.42 … Octahedron | 1.060 660 | 1.060 640 | -- … Dodecahedron | 1.005 882 | 1.010 818 | 1.84 … The old best lower bounds for the Nieuwland numbers are taken from [JeWeYu17] and [ChYaZa18]."
+    }
+   ]
+  }
+ ],
  "shadows": [
   {
    "key": "curve",
@@ -17060,6 +19236,209 @@
      "cite": "Wikipedia, “Pinhole camera model”, §Formulation and §Rotated image and the virtual image plane",
      "url": "https://en.wikipedia.org/wiki/Pinhole_camera_model",
      "quote": "In both cases, the resulting mapping from 3D coordinates to 2D image coordinates is given by the expression above, but without the negation, thus (y_1, y_2) = (f / x_3) (x_1, x_2)"
+    }
+   ]
+  }
+ ],
+ "shares": [
+  {
+   "key": "contrast",
+   "unit": "",
+   "expected": 0.5,
+   "measured": 0.5,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "picture": "heart",
+    "scheme": "six",
+    "seed": 1994.0,
+    "dx": 0.0,
+    "dy": 0.0,
+    "subpixel_mm": 2.0,
+    "distance_m": 1.0
+   },
+   "sources": [
+    {
+     "cite": "M. Naor, A. Shamir, “Visual Cryptography” (the authors' longer version of EUROCRYPT '94, LNCS 950, 1–12, 1995, doi:10.1007/BFb0053419), §3 Efficient solutions for small k and n, p. 3",
+     "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/vis.pdf",
+     "quote": "It is thus recommended to use 4 subpixels arranged in a 2 × 2 array where each share has one of the visual forms in Figure 1. A white pixel is shared into two identical arrays from this list, and a black pixel is shared into two complementary arrays from this list. Any single share is a random choice of two black and two white subpixels, which looks medium grey. When two shares are stacked together, the result is either medium grey (which represents white) or completely black (which represents black)."
+    },
+    {
+     "cite": "M. Naor, A. Shamir, “Visual Cryptography” (the authors' longer version of EUROCRYPT '94, LNCS 950, 1–12, 1995, doi:10.1007/BFb0053419), §2 The Model, p. 1",
+     "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/vis.pdf",
+     "quote": "Each share is a collection of m black and white subpixels, which are printed in close proximity to each other so that the human visual system averages their individual black/white contributions. … When transparencies i1, i2, … ir are stacked together in a way which properly aligns the subpixels, we see a combined share whose black subpixels are represented by the Boolean “or” of rows i1, i2, … ir in S. The grey level of this combined share is proportional to the Hamming weight H(V) of the “or”ed m-vector V. This grey level is interpreted by the visual system of the users as black if H(V) ≥ d and as white if H(V) < d − αm for some fixed threshold 1 ≤ d ≤ m and relative difference α > 0."
+    },
+    {
+     "cite": "M. Naor, A. Shamir, “Visual Cryptography” (the authors' longer version of EUROCRYPT '94, LNCS 950, 1–12, 1995, doi:10.1007/BFb0053419), Figure 1, p. 3",
+     "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/vis.pdf",
+     "quote": "horizontal shares   vertical shares   diagonal shares"
+    }
+   ]
+  },
+  {
+   "key": "critical",
+   "unit": "",
+   "expected": 0.05,
+   "measured": 0.0500096186224,
+   "deviation": 0.000192372448113,
+   "tolerance": 0.002,
+   "derived": false,
+   "setting": {
+    "picture": "heart",
+    "scheme": "six",
+    "seed": 1994.0,
+    "dx": 0.0,
+    "dy": 0.0,
+    "subpixel_mm": 2.0,
+    "distance_m": 1.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Chi-squared distribution”, §Table of χ² values vs p-values",
+     "url": "https://en.wikipedia.org/wiki/Chi-squared_distribution",
+     "quote": "The table below gives a number of p-values matching to χ² for the first 10 degrees of freedom. … 5 | 1.14 1.61 2.34 3.00 4.35 6.06 7.29 9.24 11.07 15.09 20.52 … p-value (probability) | 0.95 0.90 0.80 0.70 0.50 0.30 0.20 0.10 0.05 0.01 0.001"
+    },
+    {
+     "cite": "Wikipedia, “Chi-squared distribution”, §Table of χ² values vs p-values",
+     "url": "https://en.wikipedia.org/wiki/Chi-squared_distribution",
+     "quote": "The p-value is the probability of observing a test statistic at least as extreme in a chi-squared distribution. Accordingly, since the cumulative distribution function (CDF) for the appropriate degrees of freedom (df) gives the probability of having obtained a value less extreme than this point, subtracting the CDF value from 1 gives the p-value."
+    },
+    {
+     "cite": "Wikipedia, “Pearson's chi-squared test”, §Testing for statistical independence",
+     "url": "https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test",
+     "quote": "The number of degrees of freedom is equal to the number of cells rc, minus the reduction in degrees of freedom, p, which reduces to (r − 1)(c − 1)."
+    }
+   ]
+  },
+  {
+   "key": "mean_chi",
+   "unit": "",
+   "expected": 5.0,
+   "measured": 5.00896011005,
+   "deviation": 0.00179202200949,
+   "tolerance": 0.06000000000000001,
+   "derived": false,
+   "setting": {
+    "picture": "heart",
+    "scheme": "six",
+    "seed": 1994.0,
+    "dx": 0.0,
+    "dy": 0.0,
+    "subpixel_mm": 2.0,
+    "distance_m": 1.0,
+    "sheets": 1000.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Chi-squared distribution”, §Sample mean",
+     "url": "https://en.wikipedia.org/wiki/Chi-squared_distribution",
+     "quote": "Note that we would have obtained the same result invoking instead the central limit theorem, noting that for each chi-squared variable of degree k the expectation is k, and its variance 2k (and hence the variance of the sample mean X̄ being σ² = 2k/n)."
+    },
+    {
+     "cite": "Wikipedia, “Pearson's chi-squared test”, §Testing for statistical independence",
+     "url": "https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test",
+     "quote": "The number of degrees of freedom is equal to the number of cells rc, minus the reduction in degrees of freedom, p, which reduces to (r − 1)(c − 1)."
+    },
+    {
+     "cite": "M. Naor, A. Shamir, “Visual Cryptography” (the authors' longer version of EUROCRYPT '94, LNCS 950, 1–12, 1995, doi:10.1007/BFb0053419), §2, Definition 2.1, p. 2",
+     "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/vis.pdf",
+     "quote": "Condition 3 implies that by inspecting fewer than k shares, even an infinitely powerful cryptanalyst cannot gain any advantage in deciding whether the shared pixel was white or black."
+    }
+   ]
+  },
+  {
+   "key": "one_subpixel",
+   "unit": "",
+   "expected": -0.0833333333333,
+   "measured": -0.0833333333333,
+   "deviation": 1.83186799063e-15,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "picture": "heart",
+    "scheme": "six",
+    "seed": 1994.0,
+    "dx": 1.0,
+    "dy": 0.0,
+    "subpixel_mm": 2.0,
+    "distance_m": 1.0
+   },
+   "sources": [
+    {
+     "cite": "M. Naor, A. Shamir, “Visual Cryptography” (the authors' longer version of EUROCRYPT '94, LNCS 950, 1–12, 1995, doi:10.1007/BFb0053419), Figure 1, p. 3",
+     "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/vis.pdf",
+     "quote": "horizontal shares   vertical shares   diagonal shares"
+    },
+    {
+     "cite": "M. Naor, A. Shamir, “Visual Cryptography” (the authors' longer version of EUROCRYPT '94, LNCS 950, 1–12, 1995, doi:10.1007/BFb0053419), §3 Efficient solutions for small k and n, p. 3",
+     "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/vis.pdf",
+     "quote": "It is thus recommended to use 4 subpixels arranged in a 2 × 2 array where each share has one of the visual forms in Figure 1. A white pixel is shared into two identical arrays from this list, and a black pixel is shared into two complementary arrays from this list. Any single share is a random choice of two black and two white subpixels, which looks medium grey. When two shares are stacked together, the result is either medium grey (which represents white) or completely black (which represents black)."
+    },
+    {
+     "cite": "M. Naor, A. Shamir, “Visual Cryptography” (the authors' longer version of EUROCRYPT '94, LNCS 950, 1–12, 1995, doi:10.1007/BFb0053419), §2 The Model, p. 1",
+     "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/vis.pdf",
+     "quote": "Each share is a collection of m black and white subpixels, which are printed in close proximity to each other so that the human visual system averages their individual black/white contributions. … When transparencies i1, i2, … ir are stacked together in a way which properly aligns the subpixels, we see a combined share whose black subpixels are represented by the Boolean “or” of rows i1, i2, … ir in S. The grey level of this combined share is proportional to the Hamming weight H(V) of the “or”ed m-vector V. This grey level is interpreted by the visual system of the users as black if H(V) ≥ d and as white if H(V) < d − αm for some fixed threshold 1 ≤ d ≤ m and relative difference α > 0."
+    }
+   ]
+  },
+  {
+   "key": "no_chance",
+   "unit": "",
+   "expected": 400.0,
+   "measured": 400.0,
+   "deviation": 1.42108547152e-16,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "picture": "heart",
+    "scheme": "one",
+    "seed": 1994.0,
+    "dx": 0.0,
+    "dy": 0.0,
+    "subpixel_mm": 2.0,
+    "distance_m": 1.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Phi coefficient”, lead and §Machine learning",
+     "url": "https://en.wikipedia.org/wiki/Phi_coefficient",
+     "quote": "In machine learning and bioinformatics, it is known as the Matthews correlation coefficient (MCC). … A coefficient of +1 represents a perfect prediction, 0 no better than random prediction and −1 indicates total disagreement between prediction and observation. … MCC is closely related to the chi-square statistic for a 2×2 contingency table |MCC| = √(χ²/n)"
+    },
+    {
+     "cite": "Wikipedia, “Pearson's chi-squared test”, §Testing for statistical independence",
+     "url": "https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test",
+     "quote": "The number of degrees of freedom is equal to the number of cells rc, minus the reduction in degrees of freedom, p, which reduces to (r − 1)(c − 1)."
+    }
+   ]
+  },
+  {
+   "key": "acuity",
+   "unit": "m",
+   "expected": 6.0,
+   "measured": 6.01605680645,
+   "deviation": 0.00267613440874,
+   "tolerance": 0.002857142857142857,
+   "derived": false,
+   "setting": {
+    "picture": "heart",
+    "scheme": "six",
+    "seed": 1994.0,
+    "dx": 0.0,
+    "dy": 0.0,
+    "subpixel_mm": 1.75,
+    "distance_m": 6.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Visual acuity”",
+     "url": "https://en.wikipedia.org/wiki/Visual_acuity",
+     "quote": "A reference value above which visual acuity is considered normal is called 6/6 vision, the USC equivalent of which is 20/20 vision: At 6 metres or 20 feet, a human eye with that performance is able to separate contours that are approximately 1.75 mm apart. … 6/6 or 20/20 vision is defined as the ability to resolve two points of light separated by a visual angle of one minute of arc"
+    },
+    {
+     "cite": "Wikipedia, “Visual angle”, §Measuring and computing",
+     "url": "https://en.wikipedia.org/wiki/Visual_angle",
+     "quote": "Or, it can be calculated (in radians) using the formula, V = 2 arctan(S/2D)."
     }
    ]
   }
@@ -18939,6 +21318,183 @@
      "cite": "R. E. Berg, T. S. Marshall, “Wilberforce pendulum oscillations and normal modes”, Am. J. Phys. 59 (1991) 32, §II.A, Eqs. (1)–(3)",
      "url": "https://doi.org/10.1119/1.16702",
      "quote": "Assuming a linear coupling of the form εzθ/2, … L = ½mż² + ½Iθ̇² − ½kz² − ½δθ² − ½εzθ, (1) … mz̈ + kz + ½εθ = 0 (2) and Iθ̈ + δθ + ½εz = 0, (3)"
+    }
+   ]
+  }
+ ],
+ "stack": [
+  {
+   "key": "contact",
+   "unit": "N",
+   "expected": 2.75819351868,
+   "measured": 2.75819351868,
+   "deviation": 5.07011894686e-13,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "outer_m": 0.003,
+    "inner_m": 0.0,
+    "thickness_m": 0.003,
+    "remanence_t": 1.079451235773453,
+    "material": "neodymium",
+    "rings": 2.0,
+    "push_n": 0.0
+   },
+   "sources": [
+    {
+     "cite": "D. Vokoun, M. Beleggia, L. Heller, P. Šittner, “Magnetostatic interactions and forces between cylindrical permanent magnets”, J. Magn. Magn. Mater. 321, 3758–3763 (2009), §2.1, eq. (10)",
+     "url": "https://doi.org/10.1016/j.jmmm.2009.07.030",
+     "quote": "The contact force (F0) between two magnets is defined as the attraction force with zero axial and lateral gaps between the magnets. … F0 = 8Kd R² τ [ (1/l1)(E(l1²) − K(l1²)) − (1/l2)(E(l2²) − K(l2²)) ], (10) where l1 = 1/√(1 + 4τ²) and l2 = 1/√(1 + τ²)."
+    },
+    {
+     "cite": "D. Vokoun, M. Beleggia, L. Heller, P. Šittner, “Magnetostatic interactions and forces between cylindrical permanent magnets”, J. Magn. Magn. Mater. 321, 3758–3763 (2009), §2.1",
+     "url": "https://doi.org/10.1016/j.jmmm.2009.07.030",
+     "quote": "where τi = ti/(2R), i = 1, 2, are the aspect ratios of the two cylinders, ζ = Z/R is the reduced distance between the centers of the two cylinders"
+    },
+    {
+     "cite": "D. Vokoun, M. Beleggia, L. Heller, P. Šittner, “Magnetostatic interactions and forces between cylindrical permanent magnets”, J. Magn. Magn. Mater. 321, 3758–3763 (2009), §3 and Table 1",
+     "url": "https://doi.org/10.1016/j.jmmm.2009.07.030",
+     "quote": "Measured and calculated contact forces according to (10) and (12) … R = 1.5 mm, τ = 1: 2.63 ± 0.03 [N measured], 2.76 ± 0.04 [N according to (10)] … The saturation magnetization is equal to 0.859 MA/m."
+    }
+   ]
+  },
+  {
+   "key": "measured",
+   "unit": "N",
+   "expected": 2.63,
+   "measured": 2.75819351868,
+   "deviation": 0.048742782769,
+   "tolerance": 0.065,
+   "derived": false,
+   "setting": {
+    "outer_m": 0.003,
+    "inner_m": 0.0,
+    "thickness_m": 0.003,
+    "remanence_t": 1.079451235773453,
+    "material": "neodymium",
+    "rings": 2.0,
+    "push_n": 0.0
+   },
+   "sources": [
+    {
+     "cite": "D. Vokoun, M. Beleggia, L. Heller, P. Šittner, “Magnetostatic interactions and forces between cylindrical permanent magnets”, J. Magn. Magn. Mater. 321, 3758–3763 (2009), §3 and Table 1",
+     "url": "https://doi.org/10.1016/j.jmmm.2009.07.030",
+     "quote": "Measured and calculated contact forces according to (10) and (12) … R = 1.5 mm, τ = 1: 2.63 ± 0.03 [N measured], 2.76 ± 0.04 [N according to (10)] … The saturation magnetization is equal to 0.859 MA/m."
+    },
+    {
+     "cite": "D. Vokoun, M. Beleggia, L. Heller, P. Šittner, “Magnetostatic interactions and forces between cylindrical permanent magnets”, J. Magn. Magn. Mater. 321, 3758–3763 (2009), §4",
+     "url": "https://doi.org/10.1016/j.jmmm.2009.07.030",
+     "quote": "The measured force was in excellent agreement (below 1%) with that calculated using our expressions in spite of the seemingly unrealistic assumption of uniform magnetization, except when the gap between sets was very small (contact force) where deviations were closer to 5%."
+    },
+    {
+     "cite": "D. Vokoun, M. Beleggia, L. Heller, P. Šittner, “Magnetostatic interactions and forces between cylindrical permanent magnets”, J. Magn. Magn. Mater. 321, 3758–3763 (2009), §3",
+     "url": "https://doi.org/10.1016/j.jmmm.2009.07.030",
+     "quote": "since M was measured with a 0.7% relative error, and the force depends on M², we assign a 1.4% relative error to the theoretical predictions."
+    }
+   ]
+  },
+  {
+   "key": "disc",
+   "unit": "m",
+   "expected": 0.036218500812,
+   "measured": 0.036218500812,
+   "deviation": 1.62846602871e-14,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "outer_m": 0.032,
+    "inner_m": 0.0,
+    "thickness_m": 0.006,
+    "remanence_t": 0.385,
+    "material": "ferrite",
+    "rings": 2.0,
+    "push_n": 0.0
+   },
+   "sources": [
+    {
+     "cite": "D. Vokoun, M. Beleggia, L. Heller, P. Šittner, “Magnetostatic interactions and forces between cylindrical permanent magnets”, J. Magn. Magn. Mater. 321, 3758–3763 (2009), §2.1, eqs. (4), (6), (7)",
+     "url": "https://doi.org/10.1016/j.jmmm.2009.07.030",
+     "quote": "Fz = 8πKd R² ∫0^∞ J1²(q)/q sinh(qτ1) sinh(qτ2) e^(−qζ) dq, (4) where we have introduced the magnetostatic energy constant Kd = μ0M²/2 … After rewriting the hyperbolic function in terms of exponentials, the integral in (4) can be expressed as a combination of terms of type A011(ω,1,1) as follows: Fz = 2πKd R² Σi,j=±1 i·j A011(ζ + iτ1 + jτ2; 1, 1). (6) According to [9] A011(ω; 1, 1) = ω/(πk1) E(k1²) − (2 + 0.5ω²)k1ω/(2π) K(k1²) + 1/2, (7) where k1² = 4/(4 + ω²), and K and E are complete elliptic integrals of the first and the second kind"
+    },
+    {
+     "cite": "D. Vokoun, M. Beleggia, L. Heller, P. Šittner, “Magnetostatic interactions and forces between cylindrical permanent magnets”, J. Magn. Magn. Mater. 321, 3758–3763 (2009), §2.1",
+     "url": "https://doi.org/10.1016/j.jmmm.2009.07.030",
+     "quote": "where τi = ti/(2R), i = 1, 2, are the aspect ratios of the two cylinders, ζ = Z/R is the reduced distance between the centers of the two cylinders"
+    },
+    {
+     "cite": "Purdue University, Department of Physics and Astronomy, lecture demonstration 6A-02, “Weighing a Suspended Magnet”",
+     "url": "https://www.physics.purdue.edu/demos/display_page.php?item=6A-02",
+     "quote": "A second ring magnet, identical to the first, is placed over the dowel rod in such a way that the magnets repel each other. The second magnet is thus “floating” above the other. In this case the balance is upset and a weight equal to the weight of the second magnet is required to bring it back to balance."
+    },
+    {
+     "cite": "Wikipedia, “Ferrite (magnet)”, §Hard ferrites",
+     "url": "https://en.wikipedia.org/wiki/Ferrite_(magnet)",
+     "quote": "The density of ferrite magnets is about 5 g/cm³."
+    }
+   ]
+  },
+  {
+   "key": "dipole",
+   "unit": "m",
+   "expected": 0.0159017633348,
+   "measured": 0.0159488848173,
+   "deviation": 0.00296328661731,
+   "tolerance": 0.01,
+   "derived": true,
+   "setting": {
+    "outer_m": 0.003,
+    "inner_m": 0.0,
+    "thickness_m": 0.003,
+    "remanence_t": 1.079451235773453,
+    "material": "neodymium",
+    "rings": 2.0,
+    "push_n": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Force between magnets”, §Force between two cylindrical magnets",
+     "url": "https://en.wikipedia.org/wiki/Force_between_magnets",
+     "quote": "When L ≪ x the point dipole approximation is obtained, F(x) = (3πμ0/2) M² R⁴ L² (1/x⁴) = (3μ0/2π) M² V² (1/x⁴) = (3μ0/2π) m1 m2 (1/x⁴) Which matches the expression of the force between two magnetic dipoles."
+    },
+    {
+     "cite": "Wikipedia, “Force between magnets”, §Force between two cylindrical magnets",
+     "url": "https://en.wikipedia.org/wiki/Force_between_magnets",
+     "quote": "The effective magnetic dipole moment can be written as m = MV where V is the volume of the magnet. For a cylinder this is V = πR²L, and M is the magnetisation field of the dipole."
+    },
+    {
+     "cite": "Purdue University, Department of Physics and Astronomy, lecture demonstration 6A-02, “Weighing a Suspended Magnet”",
+     "url": "https://www.physics.purdue.edu/demos/display_page.php?item=6A-02",
+     "quote": "A second ring magnet, identical to the first, is placed over the dowel rod in such a way that the magnets repel each other. The second magnet is thus “floating” above the other. In this case the balance is upset and a weight equal to the weight of the second magnet is required to bring it back to balance."
+    }
+   ]
+  },
+  {
+   "key": "balance",
+   "unit": "N",
+   "expected": 0.679327416099,
+   "measured": 0.679327416099,
+   "deviation": 1.42183873127e-14,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "outer_m": 0.032,
+    "inner_m": 0.017,
+    "thickness_m": 0.006,
+    "remanence_t": 0.385,
+    "material": "ferrite",
+    "rings": 5.0,
+    "push_n": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Purdue University, Department of Physics and Astronomy, lecture demonstration 6A-02, “Weighing a Suspended Magnet”",
+     "url": "https://www.physics.purdue.edu/demos/display_page.php?item=6A-02",
+     "quote": "A second ring magnet, identical to the first, is placed over the dowel rod in such a way that the magnets repel each other. The second magnet is thus “floating” above the other. In this case the balance is upset and a weight equal to the weight of the second magnet is required to bring it back to balance."
+    },
+    {
+     "cite": "Wikipedia, “Ferrite (magnet)”, §Hard ferrites",
+     "url": "https://en.wikipedia.org/wiki/Ferrite_(magnet)",
+     "quote": "The density of ferrite magnets is about 5 g/cm³."
     }
    ]
   }
@@ -22833,6 +25389,171 @@
    ]
   }
  ],
+ "whirl": [
+  {
+   "key": "laguerre",
+   "unit": "rad/s",
+   "expected": 2.25758597768,
+   "measured": 2.25758597768,
+   "deviation": 9.83548831011e-16,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "count": 3.0,
+    "link_m": 0.8,
+    "rpm": 21.5583580681284
+   },
+   "sources": [
+    {
+     "cite": "P. C. Müller, “On Natural Frequencies of Conservative Multi-Degree-of-Freedom Mass-Spring Vibration Systems”, Proceedings of DINAME 2007, ABCM, Ilhabela, §3 “Multiple pendulum”, eqs. (15) and (19)",
+     "url": "https://www.abcm.org.br/anais/diname/2007/PDF/DIN07-0055.pdf",
+     "quote": "In the paper (Braun, 2003) some properties of a multiple pendulum has been discussed. As a special case the multiple pendulum is considered for N equal masses (mi = 1), which are uniformly spaced at distances a = L/N where L is the total length of the multiple pendulum. … The natural frequencies are given by Ω² = (a/g)ω². … and ω² is defined by the roots of LN(x): ω²k : LN(ω²k) = 0, k = 1, …, N. (19)"
+    },
+    {
+     "cite": "P. C. Müller, “On Natural Frequencies of Conservative Multi-Degree-of-Freedom Mass-Spring Vibration Systems”, Proceedings of DINAME 2007, ABCM, Ilhabela, §3, eqs. (17) and (18)",
+     "url": "https://www.abcm.org.br/anais/diname/2007/PDF/DIN07-0055.pdf",
+     "quote": "Comparing Eq.(16) with the recurrence relation of Laguerre polynomials Li(x) = Σ_{j=0}^{i} (i over j) (−x)^j/j!, i = 1, 2, …, (17) cf. (Gantmacher, Krein, 1960, as well as Müller, Gürgöze, 2006), then qj = LN−j(ω²), j = 1, …, N, (18)"
+    }
+   ]
+  },
+  {
+   "key": "third_mode",
+   "unit": "",
+   "expected": 0.121924241435,
+   "measured": 0.121924241435,
+   "deviation": 4.55292159935e-16,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "count": 3.0,
+    "link_m": 0.8,
+    "rpm": 83.85136815817982
+   },
+   "sources": [
+    {
+     "cite": "P. C. Müller, “On Natural Frequencies of Conservative Multi-Degree-of-Freedom Mass-Spring Vibration Systems”, Proceedings of DINAME 2007, ABCM, Ilhabela, §3, eqs. (17) and (18)",
+     "url": "https://www.abcm.org.br/anais/diname/2007/PDF/DIN07-0055.pdf",
+     "quote": "Comparing Eq.(16) with the recurrence relation of Laguerre polynomials Li(x) = Σ_{j=0}^{i} (i over j) (−x)^j/j!, i = 1, 2, …, (17) cf. (Gantmacher, Krein, 1960, as well as Müller, Gürgöze, 2006), then qj = LN−j(ω²), j = 1, …, N, (18)"
+    },
+    {
+     "cite": "P. C. Müller, “On Natural Frequencies of Conservative Multi-Degree-of-Freedom Mass-Spring Vibration Systems”, Proceedings of DINAME 2007, ABCM, Ilhabela, §3 “Multiple pendulum”, eqs. (15) and (19)",
+     "url": "https://www.abcm.org.br/anais/diname/2007/PDF/DIN07-0055.pdf",
+     "quote": "In the paper (Braun, 2003) some properties of a multiple pendulum has been discussed. As a special case the multiple pendulum is considered for N equal masses (mi = 1), which are uniformly spaced at distances a = L/N where L is the total length of the multiple pendulum. … The natural frequencies are given by Ω² = (a/g)ω². … and ω² is defined by the roots of LN(x): ω²k : LN(ω²k) = 0, k = 1, …, N. (19)"
+    },
+    {
+     "cite": "phaeno Wolfsburg, “Three balls on a string”, Norman Tuck, the exhibit's sheet, p. 2",
+     "url": "https://exponate.phaeno.de/media/pages/experimente/1780/e12fea0b38-1714643268/1780_Three_Balls_On_a_String_en.pdf",
+     "quote": "The three balls run in several steady or irregular loops. Sometimes one of the balls is moving not at all."
+    }
+   ]
+  },
+  {
+   "key": "bound",
+   "unit": "rad/s",
+   "expected": 2.25024750943,
+   "measured": 2.25758597768,
+   "deviation": 0.00326118270063,
+   "tolerance": 0.005,
+   "derived": false,
+   "setting": {
+    "count": 3.0,
+    "link_m": 0.8,
+    "rpm": 21.48828085832687
+   },
+   "sources": [
+    {
+     "cite": "NIST Digital Library of Mathematical Functions, §18.16(iv), eq. 18.16.10, and §18.15, eq. 18.15.17",
+     "url": "https://dlmf.nist.gov/18.16",
+     "quote": "x_{n,m} > j²_{α,m}/ν, m = 1, 2, …, n, (18.16.10) … the constant j²_{α,m} is the best possible since the ratio of the two sides of this inequality tends to 1 as n→∞. … ν = 4n + 2α + 2, (18.15.17)"
+    },
+    {
+     "cite": "E. W. Weisstein, “Bessel Function Zeros”, MathWorld, the table of the zeros of Jn(x), column J0(x)",
+     "url": "https://mathworld.wolfram.com/BesselFunctionZeros.html",
+     "quote": "k J0(x) … 1 2.4048 … 2 5.5201 … 3 8.6537"
+    },
+    {
+     "cite": "P. C. Müller, “On Natural Frequencies of Conservative Multi-Degree-of-Freedom Mass-Spring Vibration Systems”, Proceedings of DINAME 2007, ABCM, Ilhabela, §3 “Multiple pendulum”, eqs. (15) and (19)",
+     "url": "https://www.abcm.org.br/anais/diname/2007/PDF/DIN07-0055.pdf",
+     "quote": "In the paper (Braun, 2003) some properties of a multiple pendulum has been discussed. As a special case the multiple pendulum is considered for N equal masses (mi = 1), which are uniformly spaced at distances a = L/N where L is the total length of the multiple pendulum. … The natural frequencies are given by Ω² = (a/g)ω². … and ω² is defined by the roots of LN(x): ω²k : LN(ω²k) = 0, k = 1, …, N. (19)"
+    }
+   ]
+  },
+  {
+   "key": "kolodner",
+   "unit": "rad/s",
+   "expected": 2.43054510264,
+   "measured": 2.42452665855,
+   "deviation": 0.00247617050203,
+   "tolerance": 0.01,
+   "derived": false,
+   "setting": {
+    "count": 100.0,
+    "link_m": 0.024000000000000004,
+    "rpm": 23.20999604956293
+   },
+   "sources": [
+    {
+     "cite": "P. Amore, J. P. Boyd, A. Márquez, “The heterogeneous helicoseir”, Physica D (2023), doi:10.1016/j.physd.2023.133669, arXiv:2202.13476, Introduction",
+     "url": "https://arxiv.org/abs/2202.13476",
+     "quote": "Kolodner proved for the uniform string that for λn < ω²l/g ≤ λn+1, with λn ≡ σn²/4 (σn is the nth zero of the Bessel function of order 0), the nonlinear eigenvalue equation has exactly n non-trivial solutions (theorem 1 of ref. [4]). … The special values λn found by Kolodner are the eigenvalues of the linearized problem"
+    },
+    {
+     "cite": "E. W. Weisstein, “Bessel Function Zeros”, MathWorld, the table of the zeros of Jn(x), column J0(x)",
+     "url": "https://mathworld.wolfram.com/BesselFunctionZeros.html",
+     "quote": "k J0(x) … 1 2.4048 … 2 5.5201 … 3 8.6537"
+    },
+    {
+     "cite": "NIST Digital Library of Mathematical Functions, §18.16(iv), eq. 18.16.10, and §18.15, eq. 18.15.17",
+     "url": "https://dlmf.nist.gov/18.16",
+     "quote": "x_{n,m} > j²_{α,m}/ν, m = 1, 2, …, n, (18.16.10) … the constant j²_{α,m} is the best possible since the ratio of the two sides of this inequality tends to 1 as n→∞. … ν = 4n + 2α + 2, (18.15.17)"
+    }
+   ]
+  },
+  {
+   "key": "conical",
+   "unit": "m",
+   "expected": 0.774596669241,
+   "measured": 0.774596669241,
+   "deviation": 0.0,
+   "tolerance": 1e-09,
+   "derived": false,
+   "setting": {
+    "count": 1.0,
+    "link_m": 0.8,
+    "rpm": 66.86775183186282,
+    "crank_m": 0.0,
+    "diameter_m": 0.0
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Conical pendulum”, §Analysis",
+     "url": "https://en.wikipedia.org/wiki/Conical_pendulum",
+     "quote": "T sin θ = mv²/r … T cos θ = mg … Substituting this value for r yields a formula whose only varying parameter is the suspension angle θ: t = 2π √(L cos θ / g)"
+    }
+   ]
+  },
+  {
+   "key": "power",
+   "unit": "W",
+   "expected": 0.00674901951266,
+   "measured": 0.00674901951266,
+   "deviation": 1.28516703258e-15,
+   "tolerance": 1e-09,
+   "derived": true,
+   "setting": {
+    "count": 3.0,
+    "link_m": 0.8,
+    "rpm": 50.641897518406914
+   },
+   "sources": [
+    {
+     "cite": "Wikipedia, “Drag coefficient”, §Definition and §General",
+     "url": "https://en.wikipedia.org/wiki/Drag_coefficient",
+     "quote": "Fd = ½ρu²cdA … For example, for a sphere A = πr² (note this is not the surface area = 4πr²). … A smooth sphere, for example, has a cd that varies from high values for laminar flow to 0.47 for turbulent flow."
+    }
+   ]
+  }
+ ],
  "whisper": [
   {
    "key": "parallel",
@@ -23155,6 +25876,188 @@
      "cite": "Wikipedia, “Total internal reflection”, §“Everyday examples”",
      "url": "https://en.wikipedia.org/wiki/Total_internal_reflection",
      "quote": "One can even discern the color-fringing of the edge of Snell's window, due to variation of the refractive index, hence of the critical angle, with wavelength (see Dispersion)."
+    }
+   ]
+  }
+ ],
+ "wire": [
+  {
+   "key": "iapws",
+   "unit": "K",
+   "expected": 0.0464449893394,
+   "measured": 0.0463760056108,
+   "deviation": 0.00148527816659,
+   "tolerance": 0.01,
+   "derived": false,
+   "setting": {
+    "left": "copper",
+    "right": "stainless",
+    "diameter_m": 0.0005,
+    "load_kg": 5.0,
+    "width_m": 0.1
+   },
+   "sources": [
+    {
+     "cite": "IAPWS R14-08(2011), Revised Release on the Pressure along the Melting and Sublimation Curves of Ordinary Water Substance, §3.1, equation (1), and Table 2",
+     "url": "https://iapws.org/technical-guidance/release/MeltSub",
+     "quote": "3.1 Melting pressure of ice Ih (temperature range from 273.16 K to 251.165 K) π = 1 + Σ ai(1 − θ^bi), (1) where π = pmelt / p* and θ = T / T* with T* = Tt = 273.16 K and p* = pt = 611.657 Pa … a1 = 0.119 539 337 × 10⁷ b1 = 0.300 000 × 10¹ a2 = 0.808 183 159 × 10⁵ b2 = 0.257 500 × 10² a3 = 0.333 826 860 × 10⁴ b3 = 0.103 750 × 10³ … (1) ice Ih – liquid 2%"
+    },
+    {
+     "cite": "C. R. Meyer, J. Bellamy, A. W. Rempel, “Subtemperate regelation exhibits power-law premelting”, Proc. R. Soc. A 480, 20240032 (2024), open access, §2 and §2a, equation (2.10)",
+     "url": "https://doi.org/10.1098/rspa.2024.0032",
+     "quote": "geometric considerations imply that the compressive normal stress varies with angular distance as σn = σ0 − f cos θ/(πaℓ) … ΔT = C0 f/(πaℓ), (2.10) which states that the temperature change leading to melting and refreezing is driven by the wire load."
+    },
+    {
+     "cite": "L. D. Drake, R. L. Shreve, “Pressure melting and regelation of ice by round wires”, Proc. R. Soc. A 332, 51–83 (1973), abstract (the publisher's record at Crossref)",
+     "url": "https://doi.org/10.1098/rspa.1973.0013",
+     "quote": "Treated quantitatively, this simple picture predicts wire speeds that are directly proportional to driving stress, defined as driving force per unit length divided by half the circumference of the wire. Experimental observations, however, show much more complicated behaviour. The observed speeds increase nonlinearly at all but the lowest driving stresses, and at a stress of about 1 bar (10⁵ Pa) jump sharply, but continuously and reversibly, by an amount that ranges from six-fold for Nylon wires to 60-fold for copper wires."
+    }
+   ]
+  },
+  {
+   "key": "nye",
+   "unit": "m/s",
+   "expected": 0.000244628594543,
+   "measured": 0.000244628594543,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "left": "copper",
+    "right": "stainless",
+    "diameter_m": 0.0005,
+    "load_kg": 5.0,
+    "width_m": 0.1
+   },
+   "sources": [
+    {
+     "cite": "C. R. Meyer, J. Bellamy, A. W. Rempel, “Subtemperate regelation exhibits power-law premelting”, Proc. R. Soc. A 480, 20240032 (2024), open access, §1 and §2a, equation (2.13) (the equation written out here)",
+     "url": "https://doi.org/10.1098/rspa.2024.0032",
+     "quote": "The data are scaled according to the Nye regelation velocity (eqn. (7) in [16] and equation (2.13) of this article), where the effective thermal conductivity k is taken as the average between ice ki and wire kc conductivities, which comes out of the heat-flow analysis in the limiting case of thin meltwater films. … We can write equation (2.11) non-dimensionally as va/(2kC0) = f/(πaℓρiℒ), (2.13) which is the scaling we used to plot the data in figure 2, labelled Nye."
+    },
+    {
+     "cite": "C. R. Meyer, J. Bellamy, A. W. Rempel, “Subtemperate regelation exhibits power-law premelting”, Proc. R. Soc. A 480, 20240032 (2024), open access, §2, equation (2.2) (the equation written out here)",
+     "url": "https://doi.org/10.1098/rspa.2024.0032",
+     "quote": "We can choose, without loss of generality, that pm = σ0. The Clapeyron slope C0 is defined as C0 = Tm(ρw − ρi)/(ρiρwℒ), (2.2) which relates an increase in pressure above the reference pressure to an equilibrium temperature below the reference bulk melting point"
+    },
+    {
+     "cite": "C. R. Meyer, J. Bellamy, A. W. Rempel, “Subtemperate regelation exhibits power-law premelting”, Proc. R. Soc. A 480, 20240032 (2024), open access, §2 and §2a, equation (2.10)",
+     "url": "https://doi.org/10.1098/rspa.2024.0032",
+     "quote": "geometric considerations imply that the compressive normal stress varies with angular distance as σn = σ0 − f cos θ/(πaℓ) … ΔT = C0 f/(πaℓ), (2.10) which states that the temperature change leading to melting and refreezing is driven by the wire load."
+    },
+    {
+     "cite": "The Engineering ToolBox, “Thermal Conductivity of Metals, Metallic Elements and Alloys”, the table",
+     "url": "https://www.engineeringtoolbox.com/thermal-conductivity-metals-d_858.html",
+     "quote": "Metal, Metallic Element or Alloy | Temperature - t - (oC) | Thermal Conductivity - k - (W/m K) … Copper | -73 | 413 | \" | 0 | 401 … Steel - Stainless, Type 304 | 20 | 14.4"
+    },
+    {
+     "cite": "The Engineering ToolBox, “Ice - Thermal Properties”, the table, its row at 0 °C",
+     "url": "https://www.engineeringtoolbox.com/ice-thermal-properties-d_576.html",
+     "quote": "Temperature - t - (oC) Density - ρ - (kg/m3) Thermal Conductivity - k - (W/mK) Specific Heat - cp - (kJ/kgK) … 0 916.2 2.22 2.050"
+    },
+    {
+     "cite": "Wikipedia, “Ice”, §Physical properties",
+     "url": "https://en.wikipedia.org/wiki/Ice",
+     "quote": "The density of ice is 0.9167–0.9168 g/cm3 at 0 °C and standard atmospheric pressure (101,325 Pa)"
+    },
+    {
+     "cite": "Wikipedia, “Properties of water”, the infobox (after Tanaka et al., Metrologia 38, 2001)",
+     "url": "https://en.wikipedia.org/wiki/Properties_of_water",
+     "quote": "Density Liquid (1 atm, VSMOW): 0.99984283(84) g/mL at 0 °C"
+    },
+    {
+     "cite": "Wikipedia, “Enthalpy of fusion”, introduction",
+     "url": "https://en.wikipedia.org/wiki/Enthalpy_of_fusion",
+     "quote": "For example, when melting 1 kg of ice (at 0 °C under a wide range of pressures), 333.55 kJ of energy is absorbed with no temperature change."
+    }
+   ]
+  },
+  {
+   "key": "copper_steel",
+   "unit": "",
+   "expected": 24.2611311673,
+   "measured": 24.2611311673,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": true,
+   "setting": {
+    "left": "copper",
+    "right": "stainless",
+    "diameter_m": 0.0005,
+    "load_kg": 5.0,
+    "width_m": 0.1
+   },
+   "sources": [
+    {
+     "cite": "C. R. Meyer, J. Bellamy, A. W. Rempel, “Subtemperate regelation exhibits power-law premelting”, Proc. R. Soc. A 480, 20240032 (2024), open access, §1 and §2a, equation (2.13) (the equation written out here)",
+     "url": "https://doi.org/10.1098/rspa.2024.0032",
+     "quote": "The data are scaled according to the Nye regelation velocity (eqn. (7) in [16] and equation (2.13) of this article), where the effective thermal conductivity k is taken as the average between ice ki and wire kc conductivities, which comes out of the heat-flow analysis in the limiting case of thin meltwater films. … We can write equation (2.11) non-dimensionally as va/(2kC0) = f/(πaℓρiℒ), (2.13) which is the scaling we used to plot the data in figure 2, labelled Nye."
+    },
+    {
+     "cite": "The Engineering ToolBox, “Thermal Conductivity of Metals, Metallic Elements and Alloys”, the table",
+     "url": "https://www.engineeringtoolbox.com/thermal-conductivity-metals-d_858.html",
+     "quote": "Metal, Metallic Element or Alloy | Temperature - t - (oC) | Thermal Conductivity - k - (W/m K) … Copper | -73 | 413 | \" | 0 | 401 … Steel - Stainless, Type 304 | 20 | 14.4"
+    },
+    {
+     "cite": "The Engineering ToolBox, “Ice - Thermal Properties”, the table, its row at 0 °C",
+     "url": "https://www.engineeringtoolbox.com/ice-thermal-properties-d_576.html",
+     "quote": "Temperature - t - (oC) Density - ρ - (kg/m3) Thermal Conductivity - k - (W/mK) Specific Heat - cp - (kJ/kgK) … 0 916.2 2.22 2.050"
+    },
+    {
+     "cite": "Wikipedia, “Regelation”, introduction",
+     "url": "https://en.wikipedia.org/wiki/Regelation",
+     "quote": "The phenomenon works best with high thermal conductivity materials such as copper, since latent heat of fusion from the top side needs to be transferred to the lower side to supply latent heat of melting."
+    }
+   ]
+  },
+  {
+   "key": "telford",
+   "unit": "Pa",
+   "expected": 4559625.0,
+   "measured": 4576436.66667,
+   "deviation": 0.00368707221902,
+   "tolerance": 0.011111111111111112,
+   "derived": false,
+   "setting": {
+    "left": "steel",
+    "right": "steel",
+    "diameter_m": 0.00045,
+    "load_kg": 2.1,
+    "width_m": 0.01
+   },
+   "sources": [
+    {
+     "cite": "J. W. Telford, J. S. Turner, “The motion of a wire through ice”, Phil. Mag. 8, 527–531 (1963), pp. 527–529 (the scan's text, its raised decimal point written ·)",
+     "url": "https://doi.org/10.1080/14786436308211151",
+     "quote": "A steel wire 0.045cm in diameter was stretched across a heavy frame … Most of our experiments have been carried out with a fixed load on the wire of 2.1 kg, and a small range of block thickness with a mean of 1·0cm. … With our wire diameter and loading the pressure under the projected area of the wire in the block was about 45 atmospheres, and the lowering of melting point of half a degree is in good agreement with published values"
+    },
+    {
+     "cite": "R. R. Gilpin, “Wire regelation at low temperatures”, J. Colloid Interface Sci. 77, 435–448 (1980), §3, equations (1) and (2) (written out here)",
+     "url": "https://doi.org/10.1016/0021-9797(80)90314-8",
+     "quote": "P′ is the ratio of the pressure on the wire cross-section, P, to the pressure required for pressure melting, Pc; P′ = P/Pc [1] where P = F/2Rl [2]"
+    }
+   ]
+  },
+  {
+   "key": "transition",
+   "unit": "kg",
+   "expected": 0.800883240859,
+   "measured": 0.800883240859,
+   "deviation": 0.0,
+   "tolerance": 1e-12,
+   "derived": false,
+   "setting": {
+    "left": "copper",
+    "right": "stainless",
+    "diameter_m": 0.0005,
+    "load_kg": 0.800883240859466,
+    "width_m": 0.1
+   },
+   "sources": [
+    {
+     "cite": "L. D. Drake, R. L. Shreve, “Pressure melting and regelation of ice by round wires”, Proc. R. Soc. A 332, 51–83 (1973), abstract (the publisher's record at Crossref)",
+     "url": "https://doi.org/10.1098/rspa.1973.0013",
+     "quote": "Treated quantitatively, this simple picture predicts wire speeds that are directly proportional to driving stress, defined as driving force per unit length divided by half the circumference of the wire. Experimental observations, however, show much more complicated behaviour. The observed speeds increase nonlinearly at all but the lowest driving stresses, and at a stress of about 1 bar (10⁵ Pa) jump sharply, but continuously and reversibly, by an amount that ranges from six-fold for Nylon wires to 60-fold for copper wires."
     }
    ]
   }

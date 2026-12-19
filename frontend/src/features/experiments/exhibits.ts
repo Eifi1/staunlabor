@@ -165,7 +165,22 @@ export type Exhibit =
   | "hotspot"
   | "solar"
   | "conics"
-  | "triangles";
+  | "triangles"
+  | "arcs"
+  | "ballistic"
+  | "chain"
+  | "drain"
+  | "whirl"
+  | "stack"
+  | "feel"
+  | "shares"
+  | "dilemma"
+  | "piston"
+  | "wire"
+  | "bucket"
+  | "bottles"
+  | "rupert"
+  | "bubbles";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -302,6 +317,15 @@ export const EIGHTH_SERIES = "2026-12-16";
  * pick's next round, so no week already drawn moves.
  */
 export const NINTH_SERIES = "2026-12-18";
+
+/**
+ * The day the tenth series ships (`docs/plan.md`, "The tenth series"):
+ * fifteen exhibits that bring every topic to nineteen, flow and oscillation to
+ * twenty, one release, deployed on Saturday 2026-12-19 (no round's Monday). A
+ * new exhibit joins the weekly pick's next round, so no week already drawn
+ * moves.
+ */
+export const TENTH_SERIES = "2026-12-19";
 
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
@@ -827,6 +851,52 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "conics", path: "/conics", topics: ["geometry", "light"], lessons: ["eigenvalues"], since: NINTH_SERIES },
   { exhibit: "penrose", path: "/penrose", topics: ["geometry"], lessons: ["eigenvalues"], since: NINTH_SERIES },
   { exhibit: "triangles", path: "/triangles", topics: ["geometry"], lessons: [], since: NINTH_SERIES },
+  // The tenth series: from TENTH_SERIES on.
+  { exhibit: "arcs", path: "/arcs", topics: ["flow", "momentum"], lessons: ["first_order"], since: TENTH_SERIES },
+  {
+    exhibit: "ballistic",
+    path: "/ballistic",
+    topics: ["momentum", "energy"],
+    lessons: ["second_order"],
+    since: TENTH_SERIES,
+  },
+  { exhibit: "chain", path: "/chain", topics: ["momentum"], lessons: ["first_order", "numerics"], since: TENTH_SERIES },
+  {
+    exhibit: "drain",
+    path: "/drain",
+    topics: ["flow", "angular_momentum"],
+    lessons: ["first_order"],
+    since: TENTH_SERIES,
+  },
+  {
+    exhibit: "whirl",
+    path: "/whirl",
+    topics: ["angular_momentum"],
+    lessons: ["eigenvalues", "two_mass"],
+    since: TENTH_SERIES,
+  },
+  { exhibit: "stack", path: "/stack", topics: ["electricity", "equilibrium"], lessons: [], since: TENTH_SERIES },
+  { exhibit: "feel", path: "/feel", topics: ["electricity", "perception"], lessons: [], since: TENTH_SERIES },
+  { exhibit: "shares", path: "/shares", topics: ["chance", "perception"], lessons: [], since: TENTH_SERIES },
+  {
+    exhibit: "dilemma",
+    path: "/dilemma",
+    topics: ["chance"],
+    lessons: ["first_order", "numerics"],
+    since: TENTH_SERIES,
+  },
+  {
+    exhibit: "piston",
+    path: "/piston",
+    topics: ["heat", "energy"],
+    lessons: ["first_order", "numerics"],
+    since: TENTH_SERIES,
+  },
+  { exhibit: "wire", path: "/wire", topics: ["heat"], lessons: [], since: TENTH_SERIES },
+  { exhibit: "bucket", path: "/bucket", topics: ["sound"], lessons: [], since: TENTH_SERIES },
+  { exhibit: "bottles", path: "/bottles", topics: ["sound"], lessons: ["second_order"], since: TENTH_SERIES },
+  { exhibit: "rupert", path: "/rupert", topics: ["geometry"], lessons: ["eigenvalues"], since: TENTH_SERIES },
+  { exhibit: "bubbles", path: "/bubbles", topics: ["flow"], lessons: ["first_order"], since: TENTH_SERIES },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

@@ -703,6 +703,121 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     reached = [n for b in halves["balls"] for _, n in b["strokes_to"]]
     assert None in reached and 0 in reached and 79 in reached, "never, at once, the page's 79"
     assert {b["end_pa"] == 0 for b in halves["balls"]} == {True, False}, "with a dead space, and without"
+    tingle = stored["feel"]
+    states = {(t["kind"], g["state"]) for t, f in tingle["touches"] for g in f["groups"]}
+    assert states == {(k, s) for k in ("ac", "dc") for s in ("none", "some", "all")}, "nobody, some, all, both currents"
+    magnets = [f for k in stored["stack"]["rings"] for *_, f in k["figures"]]
+    assert {any(f["closed"]) for f in magnets} == {True, False}, "gaps pressed shut, and all open"
+    assert {all(f["closed"]) for f in magnets} == {True, False}, "the whole stack shut, and not"
+    assert {f["smallest"] == 0 for f in magnets} == {True, False}, "the bottom gap the smallest, and another"
+    assert 0.0 in [g for k in stored["stack"]["rings"] for g, *_ in k["forces"]], "the force at contact"
+    split = stored["shares"]
+    shown = [f for _, f in split["figures"]]
+    assert {f["covered"] == 0 for f in shown} == {True, False}, "beside, and on"
+    assert {f["merged"] for f in shown} == {True, False}, "dots, and grey from afar"
+    assert {f["first"]["dof"] for f in shown} == {0, 1, 5}, "one pattern, two, six"
+    assert {f["second"]["p"] == 0 for f in shown} == {True, False}, "the picture given away, and not"
+    assert {s[0] for s, _ in split["figures"]} == set(split["constants"]["PICTURES"]), "every picture"
+    assert {s[2] for s, _ in split["figures"]} == set(split["constants"]["SCHEMES"]), "every scheme"
+    assert {r["flagged_second"] == 1 for _, r in split["runs"]} == {True, False}, "a run that leaks, and noise"
+    assert any(r[1] + r[3] > 2**32 for r, _ in split["runs"]), "seeds past 2³²"
+    tunnels = stored["rupert"]["passages"]
+    shown = [k["figures"] for k in tunnels]
+    assert {k["passage"]["solid"] for k in tunnels} == set(stored["rupert"]["constants"]["SOLIDS"]), "every solid"
+    assert {f["passes"] for f in shown} == {True, False}, "a copy that passes, and one that does not"
+    assert 0.0 in [f["scale"] for f in shown], "a shift outside the shadow"
+    assert any(f["scale"] < 1 < f["best_scale"] for f in shown), "a turn that blocks, the best one passes"
+    assert {s is None for k in tunnels for s in k["scene"]["tunnel"]} == {True, False}, "edges through, and missed"
+    assert {k["passage"]["shift_x"] == 0 for k in tunnels} == {True, False}, "shifted, and not"
+    assert {len(f["outer"]) for f in shown} >= {3, 4, 6, 10}, "shadows of three, four, six and ten sides"
+    ice = stored["wire"]
+    assert {w["wire"]["material"] for w in ice["wires"]} == {name for name, _ in ice["materials"]}, "every wire"
+    assert {w["figures"]["fast"] for w in ice["wires"]} == {True, False}, "above Drake and Shreve's 1 bar, and not"
+    deep = [d for w in ice["wires"] for _, d in w["depths"]]
+    assert 0.0 in deep and ice["constants"]["BLOCK_M"] in deep, "at the top, and through the block"
+    assert {r < 1 for *_, r in ice["ratios"]} == {True, False}, "faster, and slower or as fast"
+    strung = stored["whirl"]
+    seen = [x for k in strung["builds"] for _, ws in k["whirls"] for x in ws]
+    assert {x["figures"]["out"] for x in seen} == {True, False}, "flying out, and nearly still"
+    assert {x["figures"]["parts"] for x in seen} == {1, 2, 3}, "one, two and three parts"
+    assert {len(ws) for k in strung["builds"] for _, ws in k["whirls"]} >= {1, 3}, "one whirl, and a fold's three"
+    assert {x["whirl"]["rho_m"] == 0 for x in seen} == {True, False}, "the straight string, and whirls"
+    fountain = stored["chain"]
+    runs = [k["run"] for k in fountain["fountains"]]
+    assert {r["empty_s"] is None for _, r in fountain["short"]} == {True}, "cut short, the beaker not empty"
+    assert all(r["empty_s"] is not None for r in runs), "every chain's beaker emptied"
+    assert {k["fountain"]["alpha"] == 0 for k in fountain["fountains"]} == {True, False}, "no push, and a push"
+    assert any(abs(k["figures"]["energy_share"] - 1) < 1e-12 for k in fountain["fountains"]), "α + β = ½, all kept"
+    assert 0.0 in [s for s, _ in fountain["links"]] and 0.25 in [s for s, _ in fountain["links"]], "both links' ends"
+    whirl = stored["drain"]
+    shown = [k["figures"] for k in whirl["drains"]]
+    assert {f["reaches_drain"] for f in shown} == {True, False}, "a funnel short of the floor, and one through it"
+    assert {f["critical_l_min"] is None for f in shown} == {True, False}, "no swirl, no funnel; and a swirl"
+    assert {x <= 1 for x, _ in whirl["e1"]} == {True, False}, "E₁ by its series and by its continued fraction"
+    assert 0.0 in [x for x, _ in whirl["tail"]], "the tail on the axis"
+    jets = stored["arcs"]
+    shown = [k["figures"] for k in jets["jets"]]
+    assert {f["whole"] for f in shown} == {True, False}, "a jet landing whole, and one breaking into drops"
+    assert jets["constants"]["NOZZLE_LOWEST_M"] in [f["whole_from_m"] for f in shown], "whole from the narrowest"
+    assert all(k["centres"] for k in jets["jets"]), "every piece's centre once it is all out"
+    assert any(t > f["flight_s"] for k, f in zip(jets["jets"], shown, strict=True) for t, _ in k["positions"])
+    struck = stored["ballistic"]
+    shown = [s["figures"] for k in struck["pendulums"] for s in k["shots"]]
+    assert {f["over"] for f in shown} == {True, False}, "a swing, and over the top"
+    assert None in [f["period_s"] for f in shown], "at the top's energy, no period"
+    assert {f["flown"] > 0 for f in shown} == {True, False}, "a ball that stays in, and one that bounces off"
+    assert {f["ball_m_s"] < 0 for f in shown if f["flown"] > 0} == {True, False}, "bouncing back, and following on"
+    assert {f["top_deg"] == 0 for f in shown if f["top_deg"] is not None} == {True, False}, "no speed, and a swing"
+    pushed = stored["piston"]
+    shown = [k["figures"] for k in pushed["pushes"]]
+    assert {f["lights"] for f in shown} == {True, False}, "a tinder caught, and one too cold"
+    assert {f["least_ratio"] is None for f in shown} == {True, False}, "a least squeeze, and none up to 40"
+    slowest = {f["slowest_s"] for f in shown}
+    assert None in slowest and pushed["constants"]["SLOWEST_S"] in slowest, "none, the slowest, and between"
+    assert {k["piston"]["wall"] for k in pushed["pushes"]} == {"cools", "insulates"}, "both walls"
+    assert {k["tinder"] for k in pushed["pushes"]} == {name for name, _ in pushed["tinders"]}, "every tinder"
+    assert {k["steps"] > pushed["constants"]["LEAST_STEPS"] for k in pushed["pushes"]} == {True, False}, "both steps"
+    played = stored["dilemma"]
+    games = [k["game"] for k in played["games"]]
+    assert {g["over"] for g in games} == {True, False}, "a game ended by its draw, and one going on"
+    assert {k["opponent"] for k in played["games"]} == set(played["constants"]["STRATEGIES"]), "every opponent"
+    rounds = [r for g in games for r in g["rounds"]] + [r for k in played["duels"] for r in k["duel"]]
+    assert any(r["meant"] != r["mine"] for r in rounds) and any(r["meant"] == r["mine"] for r in rounds), "slips"
+    assert any(r["their_meant"] != r["theirs"] for r in rounds), "the other's slips"
+    shown = [k["figures"] for k in played["tournaments"]]
+    assert {g is None for f in shown for g in f["gone_at"]} == {True, False}, "a strategy dying out, and one staying"
+    assert {f["leader"] for f in shown} >= {"alld", "grim", "wsls"}, "the defector, grim and win-stay leading"
+    assert {len(k["names"]) for k in played["tournaments"]} >= {1, 7}, "one strategy alone, and all seven"
+    radio = stored["bucket"]
+    edge = radio["constants"]["SERIES_KA"]
+    shown = [f for k in radio["radios"] for _, f in k["figures"]]
+    assert {f["ka_bottom"] < edge for f in shown} == {True, False}, "the bottom's series, and Bessel's integral"
+    assert {ka < edge for ka, _ in radio["wall"]} == {True, False}, "the resistance's two branches"
+    assert {kd < radio["constants"]["SERIES_KD"] for kd, _ in radio["short"]} == {True, False}, "the short's two"
+    assert {k["radio"]["lid"] for k in radio["radios"]} == {True, False}, "with a lid, and open"
+    opened = [f for k in radio["radios"] if not k["radio"]["lid"] for _, f in k["figures"]]
+    assert {f["open_db"] > f["closed_db"] for f in opened} == {True, False}, "open louder, and quieter"
+    assert {x < 0 for x, _ in radio["j1"]} == {True, False}, "J₁ of a negative argument, and of a positive"
+    organ = stored["bottles"]
+    shown = [f for k in organ["cases"] for _, f in k["figures"]]
+    assert {f["formula_hz"] is None for f in shown} == {True, False}, "full to the neck, and air left"
+    assert {f["octave_share"] is None for f in shown} == {True, False}, "an octave out of reach, and in it"
+    assert {f["fails_share"] == 0 for f in shown} == {True, False}, "a formula failing at once, and later"
+    found = [s for k in organ["cases"] for _, s in k["shares_for"]]
+    assert {s is None for s in found} == {True, False}, "tones out of reach, and in it"
+    assert {f["excess"] is not None and f["excess"] > 0.05 for f in shown} == {True, False}, "both sides of 5 %"
+    assert {n["key"] for _, n in organ["notes"]} >= {0, 7, 9}, "C, G and A"
+    oil = stored["bubbles"]
+    shown = [k["figures"] for k in oil["sets"]]
+    assert {f["catch_s"] is None for f in shown} == {True, False}, "a catch, and none"
+    assert {f["gap_m"] <= 0 for f in shown} == {True, False}, "touching at the nozzle, and apart"
+    assert {f["gap_top_m"] is None for f in shown} == {True, False}, "merged, and apart at the top"
+    assert {k["bubbles"]["surface"] for k in oil["sets"]} == {"mobile", "rigid"}, "both surfaces"
+    moments = [m for k in oil["sets"] for _, m in k["moments"]]
+    states = {tuple(m[key] is None for key in ("first_m", "second_m", "merged_m")) for m in moments}
+    assert {(False, True, True), (False, False, True), (True, True, False), (True, True, True)} <= states, "every stage"
+    steps = {rho for _, rho in oil["densities"]}
+    assert steps == {sg * 1000 for _, sg in oil["constants"]["GRADES"]}, "every step of the sheet"
     cloth = stored["tablecloth"]
     shown = [k["figures"] for k in cloth["tables"]]
     assert {(f["rides"], f["falls"]) for f in shown} == {(True, True), (False, True), (False, False)}, "every end"

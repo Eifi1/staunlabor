@@ -168,6 +168,10 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "solar",
         "conics",
         "triangles",
+        "chain",
+        "drain",
+        "wire",
+        "whirl",
         "terrella",
         "sundial",
         "echo",
@@ -176,6 +180,17 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "bird",
         "sinking",
         "tornado",
+        "feel",
+        "stack",
+        "shares",
+        "arcs",
+        "piston",
+        "ballistic",
+        "dilemma",
+        "bucket",
+        "bottles",
+        "rupert",
+        "bubbles",
         "meter_range_a",
         "settle_s",
     }
@@ -428,6 +443,16 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "horses": 8,
         "teams": "two",
     }
+    assert body["feel"] == {"volts": 0.0, "skin": "dry", "kind": "ac"}
+    assert body["stack"] == {
+        "outer_m": 0.032,
+        "inner_m": 0.017,
+        "thickness_m": 0.006,
+        "remanence_t": 0.385,
+        "material": "ferrite",
+        "rings": 5,
+        "push_n": 0.0,
+    }
     assert body["hover"] == {
         "diameter_m": 0.06,
         "mass_kg": 0.015,
@@ -452,6 +477,14 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "dish": "plate",
     }
     assert body["caesar"] == {"language": "de", "shift": 3, "seed": 1883}
+    assert body["wire"] == {
+        "left": "copper",
+        "right": "stainless",
+        "diameter_m": 0.0005,
+        "load_kg": 5.0,
+        "width_m": 0.1,
+    }
+    assert body["whirl"] == {"count": 3, "link_m": 0.8, "rpm": 0.0}
     assert body["pupil"] == {"luminance_cd_m2": 1.0, "age_years": 30.0, "field_deg": 60.0, "eyes": 2}
     assert body["hotspot"] == {
         "diameter_m": 1.2,
@@ -470,6 +503,80 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "tilt_deg": 0.0,
         "turn_deg": 0.0,
         "distance_m": 1.0,
+    }
+    assert body["chain"] == {"drop_m": 1.0, "alpha": 0.12, "beta": 0.11, "chain_m": 50.0}
+    assert body["drain"] == {"outflow_l_min": 4.0, "swirl_m_s": 0.05, "drain_m": 0.02, "depth_m": 0.5}
+    assert body["shares"] == {
+        "picture": "heart",
+        "scheme": "six",
+        "seed": 1994,
+        "dx": 44,
+        "dy": 0,
+        "subpixel_mm": 2.0,
+        "distance_m": 1.0,
+    }
+    assert body["arcs"] == {"head_m": 1.0, "angle_deg": 45.0, "nozzle_m": 0.008, "open_s": 0.1, "valve": "pieces"}
+    assert body["ballistic"] == {
+        "pendulum": "box",
+        "mass_kg": 1.0,
+        "length_m": 1.0,
+        "ball_kg": 0.0577,
+        "speed_m_s": 15.0,
+        "face": "soft",
+        "restitution": 0.75,
+    }
+    assert body["rupert"] == {
+        "solid": "cube",
+        "theta_deg": 45.0,
+        "phi_deg": 0.0,
+        "copy_theta_deg": 0.0,
+        "copy_phi_deg": 0.0,
+        "turn_deg": 0.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+    }
+    assert body["bubbles"] == {
+        "viscosity_mm2_s": 1000.0,
+        "first_m": 0.004,
+        "second_m": 0.006,
+        "delay_s": 10.0,
+        "surface": "mobile",
+    }
+    assert body["bucket"] == {
+        "bottom_d_m": 0.24,
+        "depth_m": 0.25,
+        "lid": False,
+        "speed_m_s": 0.002,
+        "pin_d_m": 0.003,
+        "hz": 440.0,
+        "on": False,
+        "vessel": "bucket",
+    }
+    assert body["bottles"] == {
+        "body_d_m": 0.07,
+        "volume_m3": 0.00075,
+        "neck_d_m": 0.0185,
+        "neck_l_m": 0.09,
+        "air_c": 20.0,
+        "bottle": "wine",
+        "melody": "scale",
+    }
+    assert body["piston"] == {
+        "bore_m": 0.0065,
+        "length_m": 0.1,
+        "ratio": 3.0,
+        "stroke_s": 0.1,
+        "room_k": 293.15,
+        "wall": "cools",
+        "tinder": "cotton",
+    }
+    assert body["dilemma"] == {
+        "opponent": "tft",
+        "mistake": 0.0,
+        "w": 0.99654,
+        "temptation": 5.0,
+        "generations": 200,
+        "seed": 1980,
     }
     assert body["solar"] == {"source": "lamp", "distance_m": 0.3, "covers": [0.0, 0.0, 0.0, 0.0], "bypass": False}
     assert body["drum"] == {

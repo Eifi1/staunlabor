@@ -250,7 +250,10 @@ describe("the overview", { timeout: 300_000 }, () => {
     await renderOverview();
     const band = screen.getByRole("region", { name: E.overview.facts.label });
     expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.exhibits}\\s*${EXHIBITS.length}`));
-    expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.equations}\\s*${EQUATION_COUNT}`));
+    // The tile writes its figure in the reader's way: past a thousand (the tenth
+    // series, 2026-12-19) with a group separator, "1,064" in English.
+    const equations = new Intl.NumberFormat("en").format(EQUATION_COUNT);
+    expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.equations}\\s*${equations}`));
     expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.languages}\\s*7`));
     // The topics are the one figure with a page of their own behind it.
     expect(within(band).getByRole("link", { name: new RegExp(E.overview.facts.topics) })).toHaveAttribute(
