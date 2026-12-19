@@ -2695,6 +2695,23 @@ class TrianglesIn(_In):
     distance_m: float = Field(ge=0.02, le=4.0, default=1.0)
 
 
+# ── the chain fountain ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/chain.ts``).
+
+
+class ChainFountainIn(_In):
+    """The page's start, bounded as the engine's ``Fountain``
+    (``chain_fountain.py``): the drop from the pile to the floor, the pile's
+    push α and the floor's pull β, and the chain's length. The engine's own
+    checks (α naught or from 0.01, α + β at most ½, the chain a metre longer
+    than the drop) stay its own."""
+
+    drop_m: float = Field(ge=0.25, le=10, default=1.0)
+    alpha: float = Field(ge=0, le=0.5, default=0.12)
+    beta: float = Field(ge=0, le=0.5, default=0.11)
+    chain_m: float = Field(ge=10, le=200, default=50.0)
+
+
 # ── floating over graphite ───────────────────────────────────────────────────
 # No route: the page asks the port (``simulate/graphite.ts``).
 
@@ -3020,6 +3037,256 @@ class FireWhirlIn(_In):
     power_kw: float = Field(ge=0.4, le=1.9, default=1.5)
 
 
+# ── the wire through the ice ─────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/wire.ts``).
+
+WireMaterial = Literal["copper", "aluminium", "steel", "stainless", "nylon"]
+
+
+class WireIn(_In):
+    """The page's start, bounded as the engine's ``Wire`` (``regelation.py``):
+    the two wires' materials, side by side in one block, and what they share,
+    their diameter, the mass hanging from each and the block's thickness along
+    them."""
+
+    left: WireMaterial = "copper"
+    right: WireMaterial = "stainless"
+    diameter_m: float = Field(ge=5e-5, le=5e-3, default=0.0005)
+    load_kg: float = Field(ge=0.01, le=100, default=5.0)
+    width_m: float = Field(ge=0.005, le=1.0, default=0.10)
+
+
+# ── the bathtub vortex ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/drain.ts``).
+
+
+class DrainIn(_In):
+    """The page's start, bounded as the engine's ``Drain`` (``bathtub.py``):
+    the outflow, the water's speed round the axis along the wall, the drain
+    across and the water's depth. The engine's own check (no more outflow than
+    the drain takes in free fall) stays its own."""
+
+    outflow_l_min: float = Field(ge=0.1, le=200, default=4.0)
+    swirl_m_s: float = Field(ge=0, le=1, default=0.05)
+    drain_m: float = Field(ge=0.005, le=0.1, default=0.02)
+    depth_m: float = Field(ge=0.05, le=2, default=0.5)
+
+
+# ── feeling a current ────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/feel.ts``).
+
+
+class FeelIn(_In):
+    """The page's start, bounded as the engine's ``Touch``
+    (``feel_current.py``): the knob's voltage, dry or wet fingertips, and
+    alternating or direct current."""
+
+    volts: float = Field(ge=0, le=25, default=0.0)
+    skin: Literal["dry", "wet"] = "dry"
+    kind: Literal["ac", "dc"] = "ac"
+
+
+# ── the floating ring magnets ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/stack.ts``).
+
+
+class StackIn(_In):
+    """The page's start, bounded as the engine's ``Ring`` and ``Stack``
+    (``ring_magnets.py``): the ring's outer diameter, its hole and its
+    thickness, m, its remanence, T, and material; how many rings, and the
+    hand's push on the top one, N. The hole's bound follows the ring's in the
+    engine (four fifths of it, a wall of 1 mm left); here only its widest."""
+
+    outer_m: float = Field(ge=0.003, le=0.06, default=0.032)
+    inner_m: float = Field(ge=0, le=0.048, default=0.017)
+    thickness_m: float = Field(ge=0.001, le=0.02, default=0.006)
+    remanence_t: float = Field(ge=0.1, le=1.5, default=0.385)
+    material: Literal["ferrite", "neodymium"] = "ferrite"
+    rings: int = Field(ge=2, le=8, default=5)
+    push_n: float = Field(ge=0, le=20, default=0.0)
+
+
+# ── three balls on a string ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/whirl.ts``).
+
+
+class WhirlIn(_In):
+    """The page's start, bounded as the page offers the engine's ``Balls``
+    (``whirl.py``): one to three balls, each piece of string 0.5 to 1.2 m, the
+    motor's speed in turns a minute. The balls and the crank are the
+    engine's own; with these the string keeps a whirl that lasts (its tests)."""
+
+    count: int = Field(ge=1, le=3, default=3)
+    link_m: float = Field(ge=0.5, le=1.2, default=0.8)
+    rpm: float = Field(ge=0, le=150, default=0.0)
+
+
+# ── the jumping water arcs ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/arcs.ts``).
+
+
+class ArcsIn(_In):
+    """The page's start, bounded as the engine's ``Jet`` (``water_arcs.py``):
+    the head at the nozzle, its angle, its bore and how long the valve stays
+    open for a piece; and whether the valve stays open or cuts the jet."""
+
+    head_m: float = Field(ge=0.1, le=5, default=1.0)
+    angle_deg: float = Field(ge=5, le=85, default=45.0)
+    nozzle_m: float = Field(ge=0.001, le=0.02, default=0.008)
+    open_s: float = Field(ge=0.01, le=2, default=0.1)
+    valve: Literal["steady", "pieces"] = "pieces"
+
+
+# ── fire from air ────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/piston.ts``).
+
+
+class PistonIn(_In):
+    """The page's start, bounded as the engine's ``Piston`` (``fire_piston.py``):
+    the bore and the air column, m; how far the push squeezes the air and how
+    long it takes, s; the room's temperature, K; whether the wall cools the air
+    or, as an ideal, insulates; and the tinder at the piston's tip."""
+
+    bore_m: float = Field(ge=0.003, le=0.03, default=0.0065)
+    length_m: float = Field(ge=0.05, le=0.5, default=0.10)
+    ratio: float = Field(ge=1, le=40, default=3.0)
+    stroke_s: float = Field(ge=0.001, le=20, default=0.1)
+    room_k: float = Field(ge=223.15, le=333.15, default=293.15)
+    wall: Literal["cools", "insulates"] = "cools"
+    tinder: Literal["cotton", "paper", "charcloth"] = "cotton"
+
+
+# ── the ballistic pendulum ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/ballistic.ts``).
+
+
+class BallisticIn(_In):
+    """The page's start, bounded as the engine's ``Pendulum`` and ``Shot``
+    (``ballistic.py``): the box of sand or Robins' pendulum; the box's mass and
+    its rods' length; the ball's mass and speed; the face it strikes, soft (it
+    stays) or hard (it bounces back), and the hard face's restitution."""
+
+    pendulum: Literal["box", "robins"] = "box"
+    mass_kg: float = Field(ge=0.05, le=200, default=1.0)
+    length_m: float = Field(ge=0.05, le=5, default=1.0)
+    ball_kg: float = Field(ge=1e-4, le=10, default=0.0577)
+    speed_m_s: float = Field(ge=0, le=2000, default=15.0)
+    face: Literal["soft", "hard"] = "soft"
+    restitution: float = Field(ge=0, le=1, default=0.75)
+
+
+# ── the prisoner's dilemma ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/dilemma.ts``).
+
+
+class DilemmaIn(_In):
+    """The page's start, bounded as the engine's (``dilemma.py``): the strategy
+    across the table, a move's chance to go wrong, the chance of another round,
+    the temptation (Axelrod's reward 3, punishment 1 and sucker's 0 kept, so
+    ``3 < T < 6``), the generations followed and the reader's first game's seed."""
+
+    opponent: Literal["allc", "alld", "tft", "gtft", "wsls", "grim", "random"] = "tft"
+    mistake: float = Field(ge=0, le=0.5, default=0.0)
+    w: float = Field(ge=0, le=0.9999, default=0.99654)
+    temptation: float = Field(gt=3, lt=6, default=5.0)
+    generations: int = Field(ge=0, le=2000, default=200)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1980)
+
+
+# ── the split picture ────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/shares.ts``).
+
+
+class SharesIn(_In):
+    """The page's start, bounded as the engine's ``figures`` (``visual_shares.py``):
+    the picture, the patterns sheet 1 draws from and the pair's seed; where
+    sheet 2 lies, subpixels to the right and down (beside sheet 1 at 44); a
+    subpixel's size, mm, and where the reader stands, m."""
+
+    picture: Literal["heart", "key", "star", "eye"] = "heart"
+    scheme: Literal["six", "two", "one"] = "six"
+    seed: int = Field(ge=0, le=2**32 - 1, default=1994)
+    dx: int = Field(ge=-80, le=80, default=44)
+    dy: int = Field(ge=-80, le=80, default=0)
+    subpixel_mm: float = Field(ge=0.1, le=10, default=2.0)
+    distance_m: float = Field(ge=0.1, le=100, default=1.0)
+
+
+# ── the bucket radio ─────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/bucket.ts``).
+
+
+class BucketIn(_In):
+    """The page's start, bounded as the engine's ``Radio`` (``bucket_radio.py``):
+    across the vessel's bottom and how deep it is, m; its lid; the pin's speed,
+    m/s, and its tip, m; the tone, Hz; whether a vessel sits on the pin, and
+    which of the page's three."""
+
+    bottom_d_m: float = Field(ge=0.001, le=0.6, default=0.24)
+    depth_m: float = Field(ge=0, le=0.6, default=0.25)
+    lid: bool = False
+    speed_m_s: float = Field(ge=1e-5, le=0.1, default=0.002)
+    pin_d_m: float = Field(ge=0.001, le=0.01, default=0.003)
+    hz: float = Field(ge=20, le=20_000, default=440.0)
+    on: bool = False
+    vessel: Literal["cup", "jar", "bucket"] = "bucket"
+
+
+# ── the cube through the cube ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/rupert.ts``).
+
+
+class RupertIn(_In):
+    """The page's start, bounded as the engine's ``Passage`` (``rupert.py``):
+    the solid, the tunnel's direction through it and the one the copy is seen
+    along (azimuth and tilt, degrees), the copy's turn about the tunnel and its
+    shift across it, in the solid's units."""
+
+    solid: Literal["cube", "tetrahedron", "octahedron", "dodecahedron", "icosahedron"] = "cube"
+    theta_deg: float = Field(ge=-360, le=360, default=45.0)
+    phi_deg: float = Field(ge=-360, le=360, default=0.0)
+    copy_theta_deg: float = Field(ge=-360, le=360, default=0.0)
+    copy_phi_deg: float = Field(ge=-360, le=360, default=0.0)
+    turn_deg: float = Field(ge=-360, le=360, default=0.0)
+    shift_x: float = Field(ge=-0.5, le=0.5, default=0.0)
+    shift_y: float = Field(ge=-0.5, le=0.5, default=0.0)
+
+
+# ── the bottle organ ─────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/bottles.ts``).
+
+
+class BottlesIn(_In):
+    """The page's start, bounded as the engine's ``Bottle`` (``helmholtz.py``):
+    the body across, m, and the air in it, m³; the neck across and long, m; the
+    air, °C; which of the page's three bottles, and the tune the eight play."""
+
+    body_d_m: float = Field(ge=0.02, le=0.3, default=0.07)
+    volume_m3: float = Field(ge=20e-6, le=10e-3, default=750e-6)
+    neck_d_m: float = Field(ge=0.005, le=0.06, default=0.0185)
+    neck_l_m: float = Field(ge=0, le=0.3, default=0.09)
+    air_c: float = Field(ge=-30, le=60, default=20.0)
+    bottle: Literal["wine", "tea", "soda"] = "wine"
+    melody: Literal["scale", "twinkle", "joy"] = "scale"
+
+
+# ── bubbles in thick oil ─────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/bubbles.ts``).
+
+
+class BubblesIn(_In):
+    """The page's start, bounded as the engine's ``Bubbles``
+    (``slow_bubbles.py``): the oil's kinematic viscosity, mm²/s; the first
+    bubble across and the second, m; how long after the first the second
+    leaves the nozzle, s; and whether the bubbles' surface is clean or rigid."""
+
+    viscosity_mm2_s: float = Field(ge=100, le=1_000_000, default=1000.0)
+    first_m: float = Field(ge=2e-4, le=0.01, default=0.004)
+    second_m: float = Field(ge=2e-4, le=0.01, default=0.006)
+    delay_s: float = Field(ge=0, le=600, default=10.0)
+    surface: Literal["mobile", "rigid"] = "mobile"
+
+
 # ── the pages' starting point ────────────────────────────────────────────────
 
 
@@ -3155,12 +3422,16 @@ class ExperimentsDefaultsOut(_Out):
     penrose: PenroseIn
     conics: ConicsIn
     triangles: TrianglesIn
+    chain: ChainFountainIn
     tuningfork: TuningForkIn
     xylophone: XylophoneIn
     graphite: GraphiteIn
     caesar: CaesarIn
     vortex: VortexStreetIn
     magdeburg: MagdeburgIn
+    wire: WireIn
+    whirl: WhirlIn
+    drain: DrainIn
     hover: AirCushionIn
     pedal: PedalIn
     tablecloth: TableclothIn
@@ -3178,6 +3449,17 @@ class ExperimentsDefaultsOut(_Out):
     coins: CoinSorterIn
     sinking: SinkingPlatformIn
     tornado: FireWhirlIn
+    feel: FeelIn
+    stack: StackIn
+    arcs: ArcsIn
+    piston: PistonIn
+    ballistic: BallisticIn
+    dilemma: DilemmaIn
+    shares: SharesIn
+    bucket: BucketIn
+    bottles: BottlesIn
+    rupert: RupertIn
+    bubbles: BubblesIn
     #: The exhibit's meter: digital, ± this many amperes.
     meter_range_a: float
     #: How long a page waits after the last slider step before asking.

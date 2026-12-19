@@ -2051,6 +2051,19 @@ export interface TrianglesRequest {
   distance_m: number;
 }
 
+// ── the chain fountain ───────────────────────────────────────────────────────
+
+/** The engine's `Fountain` (`chain_fountain.py`): the drop from the pile in
+ *  the beaker to the floor, m; the pile's push α and the floor's pull β, over
+ *  λv²; the chain's length, m. No route: the page asks the port
+ *  (`simulate/chain.ts`). */
+export interface ChainFountainRequest {
+  drop_m: number;
+  alpha: number;
+  beta: number;
+  chain_m: number;
+}
+
 // ── floating over graphite ───────────────────────────────────────────────────
 
 /** The page's start (`diamagnetic_levitation.py`): the cube's edge, m; the
@@ -2086,6 +2099,43 @@ export interface MagdeburgRequest {
   strokes: number;
   horses: number;
   teams: "two" | "tree";
+}
+
+// ── the wire through the ice ─────────────────────────────────────────────────
+
+/** The engine's `Wire` (`regelation.py`) twice, side by side in one block:
+ *  the two wires' materials and what they share, the diameter, the mass on
+ *  each and the block's thickness along them. No route: the page asks the
+ *  port (`simulate/wire.ts`). */
+export interface WireRequest {
+  left: "copper" | "aluminium" | "steel" | "stainless" | "nylon";
+  right: "copper" | "aluminium" | "steel" | "stainless" | "nylon";
+  diameter_m: number;
+  load_kg: number;
+  width_m: number;
+}
+
+// ── three balls on a string ──────────────────────────────────────────────────
+
+/** The page's start: one to three of the engine's balls (`whirl.py`) on
+ *  pieces of string 0.5 to 1.2 m long, and the motor's speed, turns a minute.
+ *  No route: the page asks the port (`simulate/whirl.ts`). */
+export interface WhirlRequest {
+  count: number;
+  link_m: number;
+  rpm: number;
+}
+
+// ── the bathtub vortex ───────────────────────────────────────────────────────
+
+/** The engine's `Drain` (`bathtub.py`): the outflow, litres a minute; the
+ *  water's speed round the axis along the wall, m/s; the drain across and the
+ *  water's depth, m. No route: the page asks the port (`simulate/drain.ts`). */
+export interface DrainRequest {
+  outflow_l_min: number;
+  swirl_m_s: number;
+  drain_m: number;
+  depth_m: number;
 }
 
 // ── floating on air ──────────────────────────────────────────────────────────
@@ -2303,6 +2353,177 @@ export interface FireWhirlRequest {
   power_kw: number;
 }
 
+// ── feeling a current ────────────────────────────────────────────────────────
+
+/** The engine's `Touch` (`feel_current.py`): the knob's voltage, V; dry or
+ *  wet fingertips; alternating or direct current. No route: the page asks the
+ *  port (`simulate/feel.ts`). */
+export interface FeelRequest {
+  volts: number;
+  skin: "dry" | "wet";
+  kind: "ac" | "dc";
+}
+
+// ── the floating ring magnets ────────────────────────────────────────────────
+
+/** The engine's `Ring` and `Stack` (`ring_magnets.py`): the ring's outer
+ *  diameter, its hole and its thickness, m, its remanence, T, and material;
+ *  how many rings, and the hand's push on the top one, N. No route: the page
+ *  asks the port (`simulate/stack.ts`). */
+export interface StackRequest {
+  outer_m: number;
+  inner_m: number;
+  thickness_m: number;
+  remanence_t: number;
+  material: "ferrite" | "neodymium";
+  rings: number;
+  push_n: number;
+}
+
+// ── the jumping water arcs ───────────────────────────────────────────────────
+
+/** The engine's `Jet` (`water_arcs.py`) and the page's start: the head at the
+ *  nozzle, m; its angle, °; its bore, m; how long the valve stays open for a
+ *  piece, s; whether the valve stays open or cuts the jet. No route: the page
+ *  asks the port (`simulate/arcs.ts`). */
+export interface ArcsRequest {
+  head_m: number;
+  angle_deg: number;
+  nozzle_m: number;
+  open_s: number;
+  valve: "steady" | "pieces";
+}
+
+// ── the ballistic pendulum ───────────────────────────────────────────────────
+
+/** The page's start (`ballistic.py`): the box of sand or Robins' pendulum; the
+ *  box's mass, kg, and its rods' length, m; the ball's mass, kg, and speed,
+ *  m/s; the face it strikes, soft (it stays) or hard (it bounces back), and the
+ *  hard face's restitution. No route: the page asks the port
+ *  (`simulate/ballistic.ts`). */
+export interface BallisticRequest {
+  pendulum: "box" | "robins";
+  mass_kg: number;
+  length_m: number;
+  ball_kg: number;
+  speed_m_s: number;
+  face: "soft" | "hard";
+  restitution: number;
+}
+
+// ── the prisoner's dilemma ───────────────────────────────────────────────────
+
+/** The page's start (`dilemma.py`): the strategy across the table, a move's
+ *  chance to go wrong, the chance of another round, the temptation (reward 3,
+ *  punishment 1 and sucker's 0 kept), the generations followed and the
+ *  reader's first game's seed. No route: the page asks the port
+ *  (`simulate/dilemma.ts`). */
+export interface DilemmaRequest {
+  opponent: "allc" | "alld" | "tft" | "gtft" | "wsls" | "grim" | "random";
+  mistake: number;
+  w: number;
+  temptation: number;
+  generations: number;
+  seed: number;
+}
+
+// ── fire from air ────────────────────────────────────────────────────────────
+
+/** The engine's `Piston` (`fire_piston.py`) and the page's start: the bore and
+ *  the air column, m; how far the push squeezes the air and how long it takes,
+ *  s; the room's temperature, K; whether the wall cools the air or insulates;
+ *  the tinder. No route: the page asks the port (`simulate/piston.ts`). */
+export interface PistonRequest {
+  bore_m: number;
+  length_m: number;
+  ratio: number;
+  stroke_s: number;
+  room_k: number;
+  wall: "cools" | "insulates";
+  tinder: "cotton" | "paper" | "charcloth";
+}
+
+// ── the split picture ────────────────────────────────────────────────────────
+
+/** The page's start (`visual_shares.py`): the picture, the patterns sheet 1
+ *  draws from and the pair's seed; where sheet 2 lies, subpixels to the right
+ *  and down (beside sheet 1 at 44); a subpixel's size, mm, and the reader's
+ *  distance, m. No route: the page asks the port (`simulate/shares.ts`). */
+export interface SharesRequest {
+  picture: "heart" | "key" | "star" | "eye";
+  scheme: "six" | "two" | "one";
+  seed: number;
+  dx: number;
+  dy: number;
+  subpixel_mm: number;
+  distance_m: number;
+}
+
+// ── the bucket radio ─────────────────────────────────────────────────────────
+
+/** The engine's `Radio` (`bucket_radio.py`) and the page's start: across the
+ *  vessel's bottom and its depth, m; its lid; the pin's speed, m/s, and its
+ *  tip, m; the tone, Hz; whether a vessel sits on the pin, and which. No route:
+ *  the page asks the port (`simulate/bucket.ts`). */
+export interface BucketRequest {
+  bottom_d_m: number;
+  depth_m: number;
+  lid: boolean;
+  speed_m_s: number;
+  pin_d_m: number;
+  hz: number;
+  on: boolean;
+  vessel: "cup" | "jar" | "bucket";
+}
+
+// ── the bottle organ ─────────────────────────────────────────────────────────
+
+/** The engine's `Bottle` (`helmholtz.py`) and the page's start: the body
+ *  across, m, and its air, m³; the neck across and long, m; the air, °C; which
+ *  of the page's three bottles, and the tune. No route: the page asks the port
+ *  (`simulate/bottles.ts`). */
+export interface BottlesRequest {
+  body_d_m: number;
+  volume_m3: number;
+  neck_d_m: number;
+  neck_l_m: number;
+  air_c: number;
+  bottle: "wine" | "tea" | "soda";
+  melody: "scale" | "twinkle" | "joy";
+}
+
+// ── the cube through the cube ────────────────────────────────────────────────
+
+/** The engine's `Passage` (`rupert.py`) and the page's start: the solid, the
+ *  tunnel's direction through it and the one the copy is seen along (azimuth
+ *  and tilt, degrees), the copy's turn about the tunnel and its shift across
+ *  it. No route: the page asks the port (`simulate/rupert.ts`). */
+export interface RupertRequest {
+  solid: "cube" | "tetrahedron" | "octahedron" | "dodecahedron" | "icosahedron";
+  theta_deg: number;
+  phi_deg: number;
+  copy_theta_deg: number;
+  copy_phi_deg: number;
+  turn_deg: number;
+  shift_x: number;
+  shift_y: number;
+}
+
+// ── bubbles in thick oil ─────────────────────────────────────────────────────
+
+/** The engine's `Bubbles` (`slow_bubbles.py`) and the page's start: the oil's
+ *  kinematic viscosity, mm²/s; the first bubble across and the second, m; how
+ *  long after the first the second leaves the nozzle, s; whether the bubbles'
+ *  surface is clean or rigid. No route: the page asks the port
+ *  (`simulate/bubbles.ts`). */
+export interface BubblesRequest {
+  viscosity_mm2_s: number;
+  first_m: number;
+  second_m: number;
+  delay_s: number;
+  surface: "mobile" | "rigid";
+}
+
 // ── the pages' starting point ────────────────────────────────────────────────
 
 export interface ExperimentsDefaults {
@@ -2437,12 +2658,16 @@ export interface ExperimentsDefaults {
   penrose: PenroseRequest;
   conics: ConicsRequest;
   triangles: TrianglesRequest;
+  chain: ChainFountainRequest;
   tuningfork: TuningForkRequest;
   xylophone: XylophoneRequest;
   graphite: GraphiteRequest;
   caesar: CaesarRequest;
   vortex: VortexStreetRequest;
   magdeburg: MagdeburgRequest;
+  wire: WireRequest;
+  whirl: WhirlRequest;
+  drain: DrainRequest;
   hover: AirCushionRequest;
   pedal: PedalRequest;
   tablecloth: TableclothRequest;
@@ -2460,6 +2685,17 @@ export interface ExperimentsDefaults {
   bird: BirdRequest;
   sinking: SinkingPlatformRequest;
   tornado: FireWhirlRequest;
+  feel: FeelRequest;
+  stack: StackRequest;
+  arcs: ArcsRequest;
+  piston: PistonRequest;
+  ballistic: BallisticRequest;
+  dilemma: DilemmaRequest;
+  shares: SharesRequest;
+  bucket: BucketRequest;
+  bottles: BottlesRequest;
+  rupert: RupertRequest;
+  bubbles: BubblesRequest;
   meter_range_a: number;
   settle_s: number;
 }

@@ -521,6 +521,110 @@ with SciPy before it was written (``docs/experiments.md``).
   equilateral one; a plane the reader holds, its cut of the light and the held
   triangle laid in by the 2-D Procrustes fit; the map of shapes the light can
   cut, all with at most one angle below the light's spread (11.4° from 2 m).
+* :mod:`chain_fountain` — the chain fountain (the page ``chain``, Biggins &
+  Warner 2014): a chain siphons from a beaker ``h₁`` up to the floor and rises
+  ``h₂ = h₁·α/(1 − α − β)`` over it, ``v² = h₁g/(1 − α − β)``, the pile pushing
+  the links it sets moving with ``αλv²``, the floor pulling with ``βλv²``;
+  Biggins' start from rest (EPL 2014, eqs. 10–12) by Runge–Kutta, the rising
+  leg's stiff start cut finer: 15.6 cm over a beaker 1 m up with his α = 0.12,
+  β = 0.11.
+* :mod:`regelation` — the wire through the ice (the page ``wire``): the load
+  over half the wire's circumference, ``τ = F/(π·r·ℓ)``, lowers the melting
+  point at its foot by ``C·τ``, the Clapeyron slope 0.0743 K/MPa; the heat
+  freezing sets free on top crosses to the foot, Nye's
+  ``v = 2k·ΔT/(ρ_i·L·r)``, ``k = (k_wire + k_ice)/2`` (Meyer et al. 2024): a
+  copper wire 24 times as fast as stainless steel; Drake and Shreve's 1 bar.
+* :mod:`bathtub` — the bathtub vortex (the page ``drain``): Burgers' vortex as
+  Odgaard put it over a drain, ``v = Γ/(2πr)·(1 − e^(−r²/c²))``, the core
+  ``c = √(2ν_t/a)`` stretched by the outflow, ``a = 2Q/(πD²H)``, with his eddy
+  viscosity ``ν_t = ν + k·Γ``; the surface sinks by ``v²/(g·r)``, a funnel
+  ``ln 2·Γ²/(4π²·g·c²)`` deep (Lautrup), so twice the outflow, twice as deep:
+  11.0 cm under 50 cm of water at 4 litres a minute.
+* :mod:`feel_current` — feeling a current (the page ``feel``): two fingertips
+  on two contacts, the inside's 300 Ω and two of Lee's contact resistances in
+  series (40 kΩ to 1 MΩ dry, 4 to 15 kΩ wet), so the knob's ``U`` drives
+  between ``U/(R_i + 2·R_max)`` and ``U/(R_i + 2·R_min)``; Thompson's
+  fingertip thresholds at 60 Hz (women 0.20 to 0.40 mA, men 0.20 to 0.80) and
+  Carter and Coulter's for direct current; ``U = I·R`` where they meet: dry,
+  the first from 16.06 V, the last at 1.6 kV; wet, all by 24.24 V.
+* :mod:`ring_magnets` — the floating ring magnets (the page ``stack``): ring
+  magnets on a rod, every other one turned over; the force between two as the
+  sheets of current round their walls, ``μ₀M²·Σ ε_aε_b·ab·∫cos φ·Δ²ln(s + √(s²
+  + c)) dφ`` (Vokoun et al. 2009 for cylinders), the dipole's ``3μ₀m²/(2πx⁴)``
+  beside it; each gap carries the rings above it, solved by Newton's method on
+  the stack's energy: five ferrite rings 32 mm across float 13.4 to 27.4 mm
+  apart, the top gap 2.04 times the bottom one, as dipoles 1.50.
+* :mod:`whirl` — three balls on a string (the page ``whirl``, Norman Tuck's
+  exhibit): a crank turns the string's top; the steady whirls, the balls on
+  circles in step with it, from the lowest ball's circle up piece by piece,
+  ``z_{i−1} = z_i + h_i·w_i``, each a root of ``|z_0| = a`` found on a bounded
+  scan; the string keeps its whirl as the speed changes slowly. Critical at
+  ``ω_k² = x_k·g/ℓ``, ``L_3(x_k) = 0`` (Müller 2007): 21.6, 50.6 and 83.9 turns
+  a minute on pieces of 0.8 m, as a pendulum of one, two and three parts;
+  Kolodner's uniform chain ``ω²L/g = σ_k²/4`` beside them.
+* :mod:`water_arcs` — the jumping water arcs (the page ``arcs``): each parcel
+  of a smooth jet a thrown stone from Torricelli's ``v₀ = √(2gh)``, so a piece
+  the valve cuts flies the whole jet's arc, ``R = v₀²·sin 2θ/g``, its centre
+  ``g·Δt²/24`` under it; the jet ``1/√cos θ`` as thick at the top; whole for
+  ``ln(a/δ₀)·√(ρD³/σ)·(1 + 3Z)`` from the thermal ripple ``δ₀`` (Kooij et al.
+  2025), then drops a Rayleigh wavelength ``9.02·a`` apart: an 8 mm jet from
+  a head of 1 m lands 2 m away whole, after 0.64 s of its 1.54 s.
+* :mod:`fire_piston` — fire from air (the page ``piston``, the fire piston):
+  air squeezed at an even speed, ``dT/dt = −(γ−1)·T·V̇/V − (T − T₀)/τ``, the
+  wall draining its heat with ``τ = p/((γ−1)·T·k(T)·(j₀₁²/R² + π²/ℓ²))``, the
+  slowest pattern of conduction (derived), ``k`` from the TPRC's table; by
+  Runge–Kutta; without loss ``T₀·r^(γ−1)``. Cotton's 235 °C at 3.96:1 without
+  loss, at 5.7:1 in a push of a tenth of a second, at 15.7:1 in a second.
+* :mod:`ballistic` — the ballistic pendulum (Robins 1742): the ball meets the
+  pendulum's mass at the point struck, ``M_s = M·a·o/i²``, and by Newton's law
+  of restitution sets it off at ``V = (1 + e)·m·v/(m + M_s)``; the swing
+  ``θ = 2·am(ωt/2, 2ω₀/ω)`` exactly (DLMF 22.19.3), over the top for
+  ``ω > 2ω₀``; the ribbon's chord back to ``v = (c/r)·√(gμJ)/(m·i)``: a tennis
+  ball at 15 m/s swings a box of sand on 1 m rods to 15.0° stuck, to 26.4°
+  bounced back, ``(1 + e)²`` as high; Robins' musket ball 510 m/s.
+* :mod:`dilemma` — the prisoner's dilemma, repeated (Axelrod and Hamilton
+  1981): seven memory-one strategies, each move going wrong with ``ε``, a
+  game going on with ``w``; a match exactly, ``π₀·(I − wM)⁻¹·u`` over the last
+  round's four states; the round robin and the proportional fitness rule
+  ``p_i* = p_i·V_i/V``; the reader's game and the duels by a seeded
+  Mulberry32. Always defect never scores less than its partner, yet comes
+  sixth of seven and dies out by the 20th generation.
+* :mod:`visual_shares` — the picture from two patterns (the page ``shares``,
+  Naor and Shamir's visual cryptography, 1994): each pixel 2 × 2 subpixels, one
+  of six patterns with two black; sheet 1 drawn without the picture, sheet 2 the
+  same pattern on white and its complement on black; stacked by "or", white
+  half black and black whole, the contrast ``1/2``; one sheet alone each pattern
+  a sixth on either colour, Pearson's χ² of its 2 × 6 table with five degrees
+  flagging one sheet in twenty as noise does; a subpixel aside ``19/24`` against
+  ``17/24``, a pixel aside ``3/4`` on both; the eye merging subpixels under a
+  minute of arc, ``D = S/(2·tan(V/2))``.
+* :mod:`bucket_radio` — the bucket radio (the page ``bucket``): a face moving at
+  ``U`` gives the air ``½·ρ·c·S·U²·r``, a piston in a wall ``r = 1 − J₁(2ka)/(ka)``
+  (Aarts 2026), half of it in the open with its back closed, and an open
+  vessel's back a second source round the path ``d = h + 8a/(3π)``, times
+  ``1 − sin(kd)/(kd)`` (Soares & Debut 2023); at 440 Hz the pin's tip, 3 mm,
+  −17.7 dB at 1 m, a bucket 24 cm across on it 60.3 dB, 78.0 dB more.
+* :mod:`rupert` — the cube through the cube (Prince Rupert's cube): a copy
+  passes a straight tunnel when its shadow along the tunnel lies inside the
+  solid's (Steininger & Yurkevich 2023), the largest copy at a turn
+  ``μ(α) = min_k (h_k − n_k·t)/max_j n_k·R_α w_j``, the best turn exactly at a
+  crossing of two bounds; along the cube's diagonal a regular hexagon and
+  Wallis's √6 − √2, along ``(2, 2, 1)/3`` Nieuwland's 3√2/4; the five regular
+  solids' published passages, and the cube's map over every direction.
+* :mod:`helmholtz` — the bottle organ (the page ``bottles``): Helmholtz's
+  ``f = (c/2π)·√(A/(V·L′))``, ``L′ = L + 1.5·r`` (Monteiro et al. 2018; Irvine
+  2004), a quarter of the air an octave up; the page's tone the neck as a pipe
+  closed by the body's air, ``x·tan x = A·L′/V`` (derived), 5 % under the
+  formula once the neck is a twelfth of a wavelength, ``c/(4L′)`` full to the
+  neck; the wine bottle's octave 75.9 % full, the formula's 75 %.
+* :mod:`slow_bubbles` — bubbles in thick oil (the page ``bubbles``): a clean
+  bubble in silicone oil rises at Hadamard and Rybczynski's speed, ``g·R²/(3ν)``
+  with the air's own density and viscosity, half as fast again as a rigid
+  sphere's Stokes speed (Takemura et al. 2009 for the clean surface); the
+  speed grows with ``R²``, so a 6 mm bubble sent 10 s after a 4 mm one in
+  KF-96-1,000cs touches it after 17.7 s; equal bubbles keep their distance
+  (Stimson and Jeffery); Taylor and Acrivos's flattening and drag with a little
+  inertia, and the relaxation time ``d²/(24ν)``, as figures.
 * :mod:`terrella` — the terrella (Birkeland's magnetised globe, Störmer's
   theory): electrons from a stream on one side flown through a dipole's field
   by Boris's rotation, ``dv̂/ds = (q/p)·v̂ × B``, until they strike the globe or
@@ -676,6 +780,8 @@ from staunlabor.domain.experiments.arch import Load as ArchLoad
 from staunlabor.domain.experiments.arch import Shape as ArchShape
 from staunlabor.domain.experiments.arch import thrust as arch_thrust
 from staunlabor.domain.experiments.balance_forks import swing_rad as forks_swing_rad
+from staunlabor.domain.experiments.ballistic import figures as ballistic_figures
+from staunlabor.domain.experiments.bathtub import figures as drain_figures
 from staunlabor.domain.experiments.beam import dipole_field_t as beam_dipole_field_t
 from staunlabor.domain.experiments.beats import MODE_ROOT, Fork, Rider
 from staunlabor.domain.experiments.beats import figures as beats_figures
@@ -700,6 +806,7 @@ from staunlabor.domain.experiments.bounce import state as ball_state
 from staunlabor.domain.experiments.brownian import normals as brownian_normals
 from staunlabor.domain.experiments.brownian import relaxation_s as brownian_relaxation_s
 from staunlabor.domain.experiments.brownian import spread_um as brownian_spread_um
+from staunlabor.domain.experiments.bucket_radio import figures as bucket_figures
 from staunlabor.domain.experiments.caesar_cipher import chances as caesar_chances
 from staunlabor.domain.experiments.caesar_cipher import commonest_shifts as caesar_commonest_shifts
 from staunlabor.domain.experiments.caesar_cipher import crack as caesar_crack
@@ -727,6 +834,7 @@ from staunlabor.domain.experiments.caustic import crossing as caustic_crossing
 from staunlabor.domain.experiments.central_projection import figures as triangles_figures
 from staunlabor.domain.experiments.central_projection import poses as triangles_poses
 from staunlabor.domain.experiments.central_projection import shapes as triangles_shapes
+from staunlabor.domain.experiments.chain_fountain import figures as chain_figures
 from staunlabor.domain.experiments.chaos import DoublePendulum, lyapunov
 from staunlabor.domain.experiments.chaos import mode_rates as double_mode_rates
 from staunlabor.domain.experiments.chaos import run as run_chaos
@@ -812,6 +920,7 @@ from staunlabor.domain.experiments.diamagnetic_levitation import hump_m as graph
 from staunlabor.domain.experiments.diamagnetic_levitation import window as graphite_window
 from staunlabor.domain.experiments.dice import average as dice_average
 from staunlabor.domain.experiments.dice import standard_error as dice_standard_error
+from staunlabor.domain.experiments.dilemma import figures as dilemma_figures
 from staunlabor.domain.experiments.diver import Bottle, Diver
 from staunlabor.domain.experiments.diver import bubble_m3 as diver_bubble_m3
 from staunlabor.domain.experiments.diver import figures as diver_figures
@@ -840,9 +949,11 @@ from staunlabor.domain.experiments.elephant import Elephant, ElephantRun, Floati
 from staunlabor.domain.experiments.elephant import Move as ElephantMove
 from staunlabor.domain.experiments.elephant import figures as elephant_figures
 from staunlabor.domain.experiments.elephant import run as run_elephant
+from staunlabor.domain.experiments.feel_current import figures as feel_figures
 from staunlabor.domain.experiments.film import Rings as FilmRings
 from staunlabor.domain.experiments.film import radius_at as film_radius_at
 from staunlabor.domain.experiments.film import tears as film_tears
+from staunlabor.domain.experiments.fire_piston import figures as piston_figures
 from staunlabor.domain.experiments.fire_whirl import inflow_turn_rad as tornado_inflow_turn_rad
 from staunlabor.domain.experiments.forest_fire import CHART_FORESTS as FOREST_CHART_FORESTS
 from staunlabor.domain.experiments.forest_fire import CHART_SIZES as FOREST_CHART_SIZES
@@ -880,6 +991,7 @@ from staunlabor.domain.experiments.gyroscope import suitcase_torque_n_m as gyro_
 from staunlabor.domain.experiments.harmonograph import Harmonograph, HarmonographPendulum, nearest_ratio
 from staunlabor.domain.experiments.harmonograph import draw as harmonograph_draw
 from staunlabor.domain.experiments.harmonograph import figures as harmonograph_figures
+from staunlabor.domain.experiments.helmholtz import figures as bottles_figures
 from staunlabor.domain.experiments.hermann_grid import eccentricity_path as hermann_eccentricity_path
 from staunlabor.domain.experiments.hermann_grid import filtered as hermann_filtered
 from staunlabor.domain.experiments.hermann_grid import picture as hermann_picture
@@ -1036,6 +1148,7 @@ from staunlabor.domain.experiments.reaction import layer_poke as reaction_layer_
 from staunlabor.domain.experiments.reaction import layer_start as reaction_layer_start
 from staunlabor.domain.experiments.reaction import layer_step as reaction_layer_step
 from staunlabor.domain.experiments.reaction import layer_wipe as reaction_layer_wipe
+from staunlabor.domain.experiments.regelation import figures as wire_figures
 from staunlabor.domain.experiments.resonance import Rack as ResonanceRack
 from staunlabor.domain.experiments.resonance import natural_hz as rod_hz
 from staunlabor.domain.experiments.resonance import run as run_resonance
@@ -1045,6 +1158,9 @@ from staunlabor.domain.experiments.rijke import motion_share as rijke_motion_sha
 from staunlabor.domain.experiments.rijke import pressure_share as rijke_pressure_share
 from staunlabor.domain.experiments.rijke import swell as rijke_swell
 from staunlabor.domain.experiments.ring import figures as ring_figures
+from staunlabor.domain.experiments.ring_magnets import figures as stack_figures
+from staunlabor.domain.experiments.rupert import cube_map as rupert_cube_map
+from staunlabor.domain.experiments.rupert import figures as rupert_figures
 from staunlabor.domain.experiments.shepard import direction as shepard_direction
 from staunlabor.domain.experiments.shepard import figures as shepard_figures
 from staunlabor.domain.experiments.shepard import nearest_step as shepard_nearest_step
@@ -1071,6 +1187,7 @@ from staunlabor.domain.experiments.slits import bright_m as slits_bright_m
 from staunlabor.domain.experiments.slits import dark_m as slits_dark_m
 from staunlabor.domain.experiments.slits import figures as slits_figures
 from staunlabor.domain.experiments.slits import intensity as slits_intensity
+from staunlabor.domain.experiments.slow_bubbles import figures as bubbles_figures
 from staunlabor.domain.experiments.smoke import Drum, Push, Room, SmokeExhibit, Verdict, ring_from_push
 from staunlabor.domain.experiments.smoke import figures as smoke_figures
 from staunlabor.domain.experiments.smoke import flight as smoke_flight
@@ -1104,6 +1221,7 @@ from staunlabor.domain.experiments.vessel import DrainingVessel
 from staunlabor.domain.experiments.vessel import jet_path as vessel_jet_path
 from staunlabor.domain.experiments.vessel import level_exact as vessel_level_exact
 from staunlabor.domain.experiments.vestibular import felt_direction as sinking_felt_direction
+from staunlabor.domain.experiments.visual_shares import figures as shares_figures
 from staunlabor.domain.experiments.vortex_street import figures as vortex_figures
 from staunlabor.domain.experiments.vortex_street import quoted_strouhal as vortex_quoted_strouhal
 from staunlabor.domain.experiments.vortex_street import shed as vortex_shed
@@ -1112,6 +1230,7 @@ from staunlabor.domain.experiments.vowel_tubes import figures as vowels_figures
 from staunlabor.domain.experiments.vowel_tubes import harmonics as vowels_harmonics
 from staunlabor.domain.experiments.vowel_tubes import nomogram as vowels_nomogram
 from staunlabor.domain.experiments.warm_front import parcel_c as front_parcel_c
+from staunlabor.domain.experiments.water_arcs import figures as arcs_figures
 from staunlabor.domain.experiments.water_hose import LENGTH_MAX_M as HOSE_LENGTH_MAX_M
 from staunlabor.domain.experiments.water_hose import LENGTH_MIN_M as HOSE_LENGTH_MIN_M
 from staunlabor.domain.experiments.water_hose import figures as hose_figures
@@ -1130,6 +1249,9 @@ from staunlabor.domain.experiments.well import energy_per_kg as well_energy
 from staunlabor.domain.experiments.well import run as run_well
 from staunlabor.domain.experiments.wheels import cut_m as wheels_cut_m
 from staunlabor.domain.experiments.wheels import road_slope as wheels_road_slope
+from staunlabor.domain.experiments.whirl import branches as whirl_branches
+from staunlabor.domain.experiments.whirl import chain_speeds as whirl_chain_speeds
+from staunlabor.domain.experiments.whirl import figures as whirl_figures
 from staunlabor.domain.experiments.whisper import lift as whisper_lift
 from staunlabor.domain.experiments.whisper import real_lift as whisper_real_lift
 from staunlabor.domain.experiments.wind_chill import freeze_minutes as chill_freeze_minutes
@@ -1253,10 +1375,12 @@ __all__ = [
     "album_each",
     "angle_deg",
     "arch_thrust",
+    "arcs_figures",
     "axis_height_m",
     "axis_slope",
     "ball_bounces",
     "ball_state",
+    "ballistic_figures",
     "beam_dipole_field_t",
     "beat_s",
     "beats_figures",
@@ -1274,11 +1398,14 @@ __all__ = [
     "blindspot_mm_per_px",
     "blindspot_side",
     "blocks_for_reach",
+    "bottles_figures",
     "bounce_figures",
     "bounces",
     "brownian_normals",
     "brownian_relaxation_s",
     "brownian_spread_um",
+    "bubbles_figures",
+    "bucket_figures",
     "caesar_chances",
     "caesar_commonest_shifts",
     "caesar_crack",
@@ -1297,6 +1424,7 @@ __all__ = [
     "cart_pole_solve_planned",
     "cart_pole_top_weight",
     "caustic_crossing",
+    "chain_figures",
     "chair_analysis",
     "chill_freeze_minutes",
     "chladni_driven_modes",
@@ -1339,6 +1467,7 @@ __all__ = [
     "depth_reach_curve",
     "dice_average",
     "dice_standard_error",
+    "dilemma_figures",
     "diver_bubble_m3",
     "diver_figures",
     "diver_hover_depth_m",
@@ -1351,6 +1480,7 @@ __all__ = [
     "doppler_pitch_hz",
     "doppler_window_s",
     "double_mode_rates",
+    "drain_figures",
     "drum_driven",
     "drum_figures",
     "drum_last_flash_s",
@@ -1370,6 +1500,7 @@ __all__ = [
     "exchange_share",
     "exhibit",
     "fall_acceleration",
+    "feel_figures",
     "figures",
     "film_radius_at",
     "film_tears",
@@ -1480,6 +1611,7 @@ __all__ = [
     "pipes_motion_share",
     "pipes_normal_diameter_m",
     "pipes_pressure_share",
+    "piston_figures",
     "plane_deg",
     "plate_figures",
     "plate_motion",
@@ -1548,8 +1680,11 @@ __all__ = [
     "run_sphere",
     "run_waterwheel",
     "run_well",
+    "rupert_cube_map",
+    "rupert_figures",
     "settle_race",
     "shadows_mixtures",
+    "shares_figures",
     "shepard_direction",
     "shepard_figures",
     "shepard_nearest_step",
@@ -1587,6 +1722,7 @@ __all__ = [
     "spin",
     "spin_up_time_s",
     "spring_tuned_radius_m",
+    "stack_figures",
     "stack_holds",
     "stack_layers",
     "stack_overhang",
@@ -1649,11 +1785,15 @@ __all__ = [
     "wheel_bounce",
     "wheels_cut_m",
     "wheels_road_slope",
+    "whirl_branches",
+    "whirl_chain_speeds",
+    "whirl_figures",
     "whisper_lift",
     "whisper_real_lift",
     "white_pattern",
     "widest_gap",
     "window_through",
+    "wire_figures",
     "xylophone_figures",
     "xylophone_melody",
     "xylophone_thickness_share",

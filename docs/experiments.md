@@ -34,7 +34,13 @@ twenty, fifteen show what an exhibit there shows (the tuning fork and the
 talking tubes in «Klangwelten»), the vortex
 street, the air cushion and the Penrose tiling only in part, and the tablecloth
 trick and the birthday paradox are classics with no model there: 99 of the 155
-clearly, 117 with those in part (counted 2026-12-17). The first eight,
+clearly, 117 with those in part (counted 2026-12-17). Of the tenth series'
+fifteen, seven show what an exhibit there shows (the bucket radio and the slow
+bubbles among them), the floating ring magnets, the prisoner's dilemma and the
+cube through the cube only in part, and five are classics with no model there
+(the ballistic pendulum, the chain fountain, the fire piston, the wire through
+the ice, the bottle organ): 106 of the 170 clearly, 127 with those in part
+(counted 2026-12-19). The first eight,
 which Marcel played with there, were first built from 2026-11-07 as the
 "Experiments" area of an engineering app, Kurvenschmiede, and moved here on
 2026-11-13 (`docs/plan.md`). The overview credits the museum in one line
@@ -18026,6 +18032,1854 @@ projection formula: the midpoint's shadow at `z_B/(z_A + z_B)`, the depths `s·H
 0.82609 with Grunert's distances, exact.
 
 **Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+
+## The wire through the ice (`experiments.wire`)
+
+**The exhibit** (2026-12-18, the tenth series, `docs/plan.md` #11). A block of ice on two
+supports, a loop of wire over it with a weight: the wire sinks through the block and out at the
+bottom, and the block stays whole; a copper wire sinks far faster than a steel one. A classic, no
+model at the museum (the Explorer list of 2026-12-17 has no exhibit with a wire through ice), and
+the page names none. First reported by Bottomley (*Nature* 5, 185, 1872), as Gilpin cites it.
+Title "Der Draht durch das Eis", short "Draht im Eis"; `en` "The wire through the ice". On the
+page two wires hang side by side in one block, so the question is answered by a race.
+
+**The model** (`domain/experiments/regelation.py`, the page `wire`). **The melting point**: ice
+is less dense than water, so pressure lowers its melting point by the Clapeyron slope
+`C = T_m·(ρ_w − ρ_i)/(ρ_i·ρ_w·L)` (Meyer, Bellamy and Rempel, *Proc. R. Soc. A* 480, 20240032,
+2024, open access, their 2.2), 0.0743 K a megapascal with water 999.84 kg/m³ and ice
+916.7 kg/m³ at 0 °C (Wikipedia, "Properties of water", "Ice") and 333.55 kJ/kg (Wikipedia,
+"Enthalpy of fusion"), 0.03 % from the IAPWS melting curve's slope at the triple point. **The
+stress**: round the wire `σ = σ₀ − τ·cos θ`, `τ = F/(π·r·ℓ)`, the load per length over half the
+circumference, Drake and Shreve's driving stress; `2/π` of the load over the wire's shadow,
+`F/(d·ℓ)`, the pressure Telford and Turner and Gilpin quote. So the ice melts `ΔT = C·τ` below
+its melting point at the foot and the water freezes `ΔT` above it on top (Meyer et al.'s 2.10).
+**The heat**: the heat of fusion freezing sets free on top must cross to the foot, through the
+wire and the ice beside it; Nye's result as Meyer et al. write it (their 2.13, Nye's "eqn. (7)"),
+`v = 2k·ΔT/(ρ_i·L·r)`, `k = (k_wire + k_ice)/2` for a thin film; the heat crossing
+`ρ_i·L·v·d·ℓ`. **The conductivities** (Engineering ToolBox): ice 2.22 W/(m·K) at 0 °C, copper
+401 and aluminium 236 at 0 °C, carbon steel (0.5 % C) 54 and stainless steel (304) 14.4 at
+20 °C, nylon 0.25. **The time**: the depth `min(v·t, H)`, the block 10 cm high; no time steps.
+**Assumed**: the page's wire 0.5 mm, 5 kg, a block 10 cm thick and high (no source gives a
+demonstration's sizes). Bounds: 0.05 to 5 mm, 10 g to 100 kg, 5 mm to 1 m of ice.
+
+**What checking found.** The row's references were written from memory. Nye's "Theory of
+regelation" (*Phil. Mag.* 16, 1249, 1967) is paywalled and was not read; its result is taken as
+Meyer et al. state it, with their compilation of every published wire-regelation measurement
+(Drake and Shreve, Nunn and Rowell, Hahne and Grigull, Telford and Turner, Gilpin, Tozuka and
+Wakahama). Drake and Shreve (*Proc. R. Soc. A* 332, 51, 1973) were read as their abstract only,
+from the publisher's record at Crossref, and part from the simple model: the speeds "at a stress
+of about 1 bar (10⁵ Pa) jump sharply", six-fold for nylon, 60-fold for copper; above it "the
+speeds of highly conductive wires, such as copper, are as low as one-eighth of those predicted,
+though those of poorly conductive wires, such as Nylon and Chromel, are about the same as
+predicted"; below it "the speeds of all wires are much less than predicted", from solutes round
+the wire. The engine gives Nye's speed and the side of 1 bar the wire is on; the page says what
+was measured. Telford and Turner (*Phil. Mag.* 8, 527, 1963, read from a PDF copy) used a steel
+wire 0.045 cm across, 2.1 kg and a block of 1.0 cm, "about 45 atmospheres" under the wire, and saw
+it creep through ice well below 0 °C; Gilpin (*J. Colloid Interface Sci.* 77, 435, 1980, read
+from a PDF copy) the fast and the slow mode and `P = F/2Rl`. English Wikipedia's "Regelation"
+(tagged contradictory) gives "0.0072 °C for each additional atm", 4 % below the IAPWS slope, and
+"possible for ice at −10 °C or cooler": neither is used. The melting curve is IAPWS R14-08(2011),
+its equation (1) for ice Ih, read from the release.
+
+**What it shows** (0.5 mm, 5 kg, a block 10 cm thick and high). Water takes 9 % more room as ice;
+`C` 0.0743 K/MPa, 0.0074 K/bar. The load over the wire's shadow 9.8 bar, at the foot 6.2 bar; the
+ice melts 0.046 K below its melting point there, 0.093 K across the wire. Copper sinks 14.7 mm a
+minute, through in 6.8 minutes, 3.7 W crossing; aluminium 8.7, steel 2.0, stainless steel 0.60,
+nylon 0.09 mm a minute (stainless through in 2.8 hours); copper 24 times as fast as stainless
+steel, its conductivity 28 times, and even at an eighth still three times as fast. Twice as thick
+sinks four times as slowly, twice the load twice as fast. Drake and Shreve's 1 bar comes at
+0.80 kg on the page's wire. Telford and Turner's wire pressed with 45 atmospheres.
+
+**The page.** "Hang the weights and watch": the block from the side, looking along the wires, two
+wires as dots with their loops hanging to the weights and the refrozen track dashed above,
+sinking as the clock runs; a wire through lies with its weight on the floor, and once both are
+through, "The block stays whole". The five wires' speeds as bars on a logarithmic axis, the two
+chosen in colour, copper's dashed down to an eighth above 1 bar. Run/Pause and Restart; the two
+wires' materials (copper, aluminium, steel, stainless steel, nylon), the time-lapse (a second for
+a minute, ten minutes or an hour); sliders for the diameter (0.1–2 mm, marks 0.45 and 0.5), the
+weight (0.2–20 kg, marks at the 1 bar and 5) and the block's thickness (1–30 cm, marks 1 and 10);
+a status (which wire is through first and how many times as fast; above 1 bar what was measured
+for poor conductors and copper, below it that every wire was slower); figures (the pressure under
+the wire, the excess at the foot, the melting point there, each wire's speed and time, the left
+wire's heat flow, the load for 1 bar). **Nothing is held**: the race, a button's, sets the page's
+answer (the rule of 2026-12-15). The race waits for Run. "The trick": the wire cut across, the
+ice melting below and freezing above at the port's ΔT, the water's film and the heat's arrows
+through wire and ice. Topic heat; no lesson (the model is closed-form, its one motion `y = v·t`).
+**No route**: the defaults carry the two materials, the diameter, the load and the block; the port
+(`simulate/wire.ts`) is held to the engine over the constants, the five materials, the slope, ten
+wires (every material at the page's size, the engine's two extremes, Telford and Turner's, an
+aluminium wire under 1 bar, the page's copper at exactly 1 bar, which is not above it) with their
+figures, depths at five times and times through three heights, and three ratios. The page adds
+six equations (five in the mathematical background, one in how it is computed), eleven with the
+checks'. No sound. The preview runs the race at a minute a second, ten seconds a loop.
+
+**Left out, and said:** what Drake and Shreve measured beyond Nye (the solutes that slow every
+wire below 1 bar, the supercooling and the Frank instability that slow copper above it, the
+bubbles in its trace); ice below 0 °C, through which a wire creeps on a premelted film far more
+slowly; heat from the room along the wire; the wire bending and whether it holds the load; the
+time a warm wire takes to cool.
+
+**Checked by** `tests/unit/test_experiment_wire.py` (14 tests): 9 % more room as ice, 0.0743 K/MPa,
+0.0074 K/bar, 0.03 % from the IAPWS slope; 9.8 and 6.2 bar, `2/π`; 0.046 and 0.093 K; the
+cosine stress summed round the wire carries the load; copper 14.7 mm a minute, 6.8 minutes,
+3.7 W, the heat step `ρ_i·L·v·r/(2k)`; the five wires in order, stainless 2.8 hours; 24 times,
+three at an eighth, 28 times the conductivity; four times slower at twice the diameter; 0.80 kg
+and exactly 1 bar not above it; 45 atmospheres; the depth; the refusals; the five checks and their
+words' figures. `wire-page.test.tsx` (5 tests): the views, eleven legends, copper 24.3 times as
+fast; the race on faked frames, copper through after 6.8 minutes, stainless after 2.8 hours, the
+block whole; under 1 bar; Telford and Turner's and the 1 bar's "Set it up"; the preview.
+`simulate.test.ts` (3 tests).
+
+**Its checks** (five, `domain/checks/wire.py`; read on 2026-12-18): `iapws`, the page's wire's
+6.243 bar against IAPWS R14-08's melting curve turned round by halving, 0.04644 K against the
+page's 0.04638 K, 0.15 % off, allowed 1 % (the release gives its pressures to 2 %); `nye`, the
+page's copper wire by Meyer et al.'s 2.13 by hand, 0.2446 mm/s, exact; `copper_steel` (derived:
+in Nye's formula only `k` differs), 24.26, exact; `telford`, Telford and Turner's wire, 45.2 atm
+against their "about 45 atmospheres", allowed half an atmosphere; `transition`, the load at Drake
+and Shreve's 1 bar on the page's wire, 0.801 kg, exact.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## The chain fountain (`experiments.chain`)
+
+**The exhibit** (2026-12-18, the tenth series, `docs/plan.md` #3). A beaker full of ball chain
+stands high above the floor; the visitor pulls the chain's end over the rim down to the floor
+and lets go. The chain siphons out by itself until the beaker is empty, and on its way it does
+not slide over the rim but rises in an arc above the beaker. A classic with no model at the
+museum: its Explorer list of 2026-12-17 has no chain fountain (its «Lasso-Kette» is a running
+loop, `lasso`), so the page names Steve Mould's videos of 2013 as history, not the museum. Title
+"Die Kettenfontäne", short "Kettenfontäne"; `en` "The chain fountain", the name Biggins and
+Warner gave it.
+
+**The model** (`domain/experiments/chain_fountain.py`, the page `chain`). **The steady
+fountain** after Biggins and Warner (*Understanding the chain fountain*, Proc. R. Soc. A 470,
+20130689, 2014; read from arXiv:1310.4056v2): the chain runs at `v` along itself; at the top
+the tension alone turns it, `T_C = λv²` whatever the radius (eq. 0.1); each vertical leg's
+tension grows by its weight (0.2, 0.3); the momentum of the chain set moving comes from the
+tension over the pile and a push `R = αλv²` from the pile, and the floor pulls with `T_F =
+βλv²` (0.4, 0.5), so `h₂/h₁ = α/(1 − α − β)`, `v² = h₁g/(1 − α − β)` (0.6) and the share of
+the fall's energy kept is `1/(2(1 − α − β))` (0.7): half without push or pull, and `α + β ≤
+½`. **The push** from a rigid link lying on the pile, pulled up at one end, at the first
+moment of the pick-up: `α = ½(1 − I/(¼mb²))` (0.10); three beads to a link, `I = mb²/6`, give
+`α = 1/6`. **The start** for a level beaker after Biggins (*Growth and shape of a chain
+fountain*, EPL 106, 44001, 2014; read from arXiv:1401.5810v2, eqs. 10–12): `ḣ₂ = ½(v₁ − v₂)`,
+`h₂v̇₁ = −gh₂ + ¼(v₁ + v₂)² − (1 − α)v₁²`, `(h₁ + h₂)v̇₂ = g(h₁ + h₂) − ¼(v₁ + v₂)² + βv₂²`,
+from rest with the chain's end on the floor. Singular at `h₂ = 0`: the first millisecond is
+the leading order, `v₂ = gt`, `v₁ = Kgt`, `h₂ = ¼(K − 1)gt²` with `2(1 − α)K² = K + 1`
+(derived from eq. 11's terms of order `t²`); then classical Runge–Kutta every millisecond,
+each step cut into as many parts as the rising leg's stiffness `|½(v₁ + v₂) − 2(1 − α)v₁|/h₂`
+asks (78 right after the start, one from 78 ms on). The chain on the floor, `∫v₂ dt`, and
+the chain picked up, that plus `2h₂`, end the run when the beaker is empty, interpolated
+within the step. Without a push the rising leg never forms, `h₁v̇ = gh₁ − (1 − β)v²`. **The
+chain**: Biggins' fit for his brass ball chain, `α = 0.12`, `β = 0.11`; 50 m long (Biggins and
+Warner's); 34 g a metre (assumed: Pantaleone's ball chain of 4.4 mm beads, *Am. J. Phys.* 85,
+414, 2017, Table 1), which sets only the forces. Bounds: a drop of 0.25 to 10 m; `α` naught or
+0.01 to ½ (a smaller push raises under 1 % of the drop and would take the loop's smallest steps
+for nothing), `β` naught to ½, `α + β ≤ ½`; a chain of 10 to 200 m, a metre longer than the
+drop; runs of at most 300 s, sampled 50 times a second. No route.
+
+**What checking found.** The row was written from memory. Biggins and Warner (2014) and Biggins
+(2014) hold, with the parameters and equations the task named; the publisher's pages refused
+a reader without a browser (Cloudflare, 403), so both were read from arXiv (v2 each, the
+accepted versions) and are cited by DOI. The task's "(α, β) as Biggins & Warner model it": the
+two parameters are Biggins and Warner's, the fitted values `0.12` and `0.11` are Biggins' EPL's
+("a good match ... by taking α = 0.12 and β = 0.11"); their own estimate is `α = 1/6` with `β`
+small, "h2 ∼ h1/5". The start "if a source gives it": Biggins does, for a level beaker, with no
+closed form but a numerical solution from `h₂ = v₁ = v₂ = 0` and the timescale `√(h₁/g)`; his
+closed form for a fountain with no floor (eq. 13) was not built (the page has a floor). The
+beaker's tilt, the EPL's other result (the fountain an inverted catenary, `h₂ = αh₁(1 − sin
+θ_p)/(1 − α − β)`), is left out: its start is not modelled, and the page's play is the start.
+Found while reading, Pantaleone (*A quantitative analysis of the chain fountain*, Am. J. Phys.
+85, 414, 2017; arXiv:1910.03125) measured rise and speed together for three chains at 1.29,
+2.35 and 3.57 m: the rise 0.12 ± 0.01 of the drop, the speed 0.69 ± 0.03 of `√(2gh)`, against
+his own prediction 0.748 from the measured rise; he suspects drag. Mould's videos (2013) are
+history only and were not fetched; Biggins and Warner cite them.
+
+**What it shows** (1 m, Biggins' chain). The fountain rises 15.6 cm, 0.156 of the drop, and the
+chain runs at 3.57 m/s, four fifths (0.806) of the 4.43 m/s of free fall; without push and pull
+3.13 m/s and no fountain. It keeps 64.9 % of the fall's energy. The pile pushes with 52 mN,
+exactly the weight of the 15.6 cm of rising chain (5.3 g). Three beads to a link: 20 cm. The
+start: the rising leg first 9 % faster than the falling one (`K` = 1.0896); nine tenths of the
+height after 2.2 s, the timescale `√(h₁/g)` 0.32 s; the 50 m chain's beaker empty after
+14.0 s. Biggins' 50 m chain from 1.8 m "lasted 12s"; the page's 10.4 s, and the page 11 % above
+Biggins and Warner's measured 0.14 of the drop: real chains run slower than the model.
+
+**The page.** "Die Kette loslassen": the beaker on a table at the drop over the floor, heights to
+scale (the beaker at least 26 px, drawn larger where the scale would hide it), the chain from the
+pile's middle up, round a bow and down beside the beaker to its heap on the floor, its dots
+moving as the chain is picked up; the two legs drawn apart (the model's are one vertical line);
+the drop and the height now as dimensions. Beside it, the run's samples so far: the height and
+both legs' speeds, each over its steady value, meeting at the dashed 1. Choices: the chain (ball
+chain, α = 0.12 and β = 0.11; three beads a link, α = 1/6 and β = 0; beads on threads, no push)
+and the speed (real time, ¼). Buttons: Start/Pause and Restart (`play-controls`). Sliders: the
+drop (0.25–10 m, log, marks at 1 and 1.8 m), the push α (0–0.4, marks at 0.12 and 1/6), the
+pull β (0–0.3, a mark at 0.11), the chain's length (10–200 m, a mark at 50 m). A status (at
+rest; rising, with the height and both speeds; sliding over the rim without a push; the beaker
+empty) and figures (the height now and at the end, both speeds now, the end speed, the energy
+kept, the push, the beaker empty after). The run is computed whole as the chain changes, a few
+thousand steps, and the clock reads it. **Held**: the final height and the answer's sentence
+until the chain is let go or the answer is asked for (no button sets the answer). "The trick":
+a rigid link of three beads on the pile, its near end pulled (the pull over the pile, 381 mN),
+its far end pushed by the pile (52 mN), where it would otherwise sink in; arrows as long as the
+forces. Topic momentum; lessons `first_order` and `numerics`, in "How it is computed". Eight
+equations on the page (six in the background, two in how it is computed), fourteen with the
+checks'. No sound. The preview lets the page's chain go every six seconds.
+
+**Left out, and said:** a tilted beaker (a lower, wider arch, an inverted catenary); the
+beaker's width; the pile sinking as the beaker empties; the waves and tangles that make a real
+fountain flutter; the air's drag; how α and β follow from a chain's links beyond the first
+moment of the pick-up.
+
+**Checked by** `tests/unit/test_experiment_chain.py` (15 tests): the page's chain, 15.6 cm,
+3.57 m/s, 0.156, 4.43 m/s and 0.806; Biggins and Warner's balances on three chains; 52 mN, the
+rising leg's weight, 5.3 g, 34 g/m; 64.9 %, half, nothing lost at `α + β = ½`; no fountain
+without a push, 3.13 m/s, a floor's pull faster; the three-bead link, `1/6`, a rod's `1/3`, two
+beads' naught, 20 cm; the leading order in eq. 11, 9 %; the loop against an independent
+midpoint integration of Biggins' equations; 2.2 s, 0.32 s, the height only growing, the closed
+form after 200 m; 14.0 s and 10.4 s, the chain conserved; the measured fountains, 11 % and
+0.748; the cuts, 78 then 1, the least push settling; the refusals; the six checks and their
+words' figures. `chain-page.test.tsx` (6 tests): the views and fourteen legends, the chain at
+rest and its height held; let go on faked frames, the beaker empty after 14.0 s with the chain
+15.6 cm up; beads on threads sliding over the rim; the answer asked for; the three-bead link's
+"Set it up", 20.0 cm; the preview. The port (`simulate/chain.ts`) is held to the engine over the
+constants, ten chains (the page's, its 200 m one, no push with and without the floor's pull,
+the three-bead link, the least push, a 10 m drop emptied before the fountain stands, a 0.25 m
+drop with 200 m, the energy's edge α + β = ½, Pantaleone's) with their figures and runs, five
+runs cut short and four links (`simulate.test.ts`, 4 tests).
+
+**Its checks** (six, `domain/checks/chain.py`; read on 2026-12-18 from arXiv, cited by DOI):
+`steady`, 1 m with Biggins' α and β, 0.155844 m against Biggins and Warner's eq. (0.6), the
+loop after 200 m, exact; `speed`, Biggins' 1.8 m, 4.78797 m/s against eq. (0.6), exact;
+`classical`, no push or pull, the energy share ½ against eq. (0.7), exact; `three_beads`, `α
+= 1/6` from the link and `β = 0`, 0.2 m against eq. (0.10) and "h2 ∼ h1/5", exact;
+`linear_fit`, Biggins and Warner's measured 0.14 of the drop against the page's 15.6 cm, 11 %
+off, allowed 15 % (Pantaleone's 0.12 for a chain of the same size); `measured_speed`,
+Pantaleone's 0.69 of `√(2gh)` against the page's 0.747 for his chain (2.35 m, 30 m, `β = 0`,
+the push of his 0.12 rise), 8 % off, allowed 13 %, three of his standard deviations.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## A current in the fingertips (`experiments.feel`)
+
+**The exhibit** (2026-12-18, the tenth series, `docs/plan.md` #7). Two metal contacts, a
+fingertip on each; a knob raises the voltage, a display shows the current through the
+fingers. First nothing, then a tingle. Inspired by «Strom spüren» at the Technorama (EG,
+Strom und Magnete; the Explorer list of 2026-12-17: two fingers on two contacts, the voltage
+raised by a knob as long as one can stand it, a display of the current reached): the same
+fingers, knob and display, so "inspired by" holds; the museum lets one go on as long as one
+can stand it, the page asks for the first sensation, and the description gives no voltage,
+no value of the current and neither AC nor DC. Title "Strom in den Fingerspitzen", short "Fingerstrom"
+(the site's own, not the museum's «Strom spüren»); `en` "A current in the fingertips".
+
+**The model** (`domain/experiments/feel_current.py`, the page `feel`). What is felt is the
+current under the contact, not the voltage (Turner's review: perception "will arise from
+stimulation of cutaneous receptors immediately under the electrodes, since this is the region
+of greatest current density"). **The circuit**: the inside, about 300 Ω, plus two skin contact
+resistances (Fish & Geddes 2009); each a fingertip on a wire, Ralph Lee's 40 kΩ to 1 MΩ dry
+and 4 to 15 kΩ wet (Lee 1971, as Kuphaldt's *Lessons in Electric Circuits* gives them), held
+constant over the knob. Whose fingers they are is unknown: at `U` the current lies between
+`U/(R_i + 2R_max)` and `U/(R_i + 2R_min)`. **The thresholds**: alternating current Thompson's
+70 adults, 60 Hz, the forefinger's tip tapping metal (Turner, Table 5): 28 women 0.20 to
+0.40 mA, mean 0.27; 42 men 0.20 to 0.80 mA, mean 0.40 (IEC TS 60479-1 holds 50/60 Hz values
+for 15 to 100 Hz, so they stand for 50 Hz). Direct current Carter & Coulter, thumb and
+forefinger each on 1 cm² of brass, dry (Turner, Table 1): six age groups' means 0.157 to
+0.360 mA, the 59 subjects' 0.306 mA weighted (derived); no person's own threshold is given,
+nor the women apart. **The voltage it takes**: the first of a group may feel it at
+`I_min·(R_i + 2R_min)`, every one does from `I_max·(R_i + 2R_max)`; "none", "some" or "all"
+at the knob's voltage. **The standard's lines** (EMF-Portal's account of IEC TS 60479-1
+(2005), AC): 0.5 mA "not or nearly not perceived independent of the duration", the let-go
+threshold 5 mA for more than 6 s; none drawn for DC. **The knob** ends at 25 V, the touch
+voltage EMF-Portal gives as the limit for children ("25 V AC or 60 V DC"). **Beyond the
+knob**, for the text: Biegelmeier's two dry fingertips (22 N, some 250 mm², 50 Hz, 20 ms;
+German Wikipedia's "Körperwiderstand"), 67.3 kΩ at 25 V to 3.8 kΩ at 200 V, `ln Z` straight
+between the table's voltages (derived); Thompson's pinch, grip and immersion. Closed forms, no
+time loop, no route.
+
+**What checking found.** The row was written from memory. Dalziel's own papers were not read
+(*IEEE Spectrum* 1972 is paywalled): his and Mansfield's figures (115 men, the hand salt-wet:
+DC mean 5.2 mA, 2.1 to 12.6; 60 Hz mean 1.072 mA, 0.44 to 1.92; women about two-thirds) come
+from H. S. Turner's review for NASA (NASA-CR-128422, 1972, the scan's page images checked
+against its text), his 60 Hz table (1.1 and 0.7 mA) from Hubbell's reproduction. They are for
+a whole hand; the exhibit is fingertips, so the page's thresholds are Thompson's and Carter &
+Coulter's from the same review, and Dalziel's appear in words and in the `two_thirds` case.
+The row's "DC needs some five times the current" holds for the whole hand only: at the
+fingertips Carter & Coulter found DC (0.252 mA, aged 17 to 24) and 100 Hz (0.204 mA) nearly
+the same, as Turner says. The review's "Average" 0.291 mA (and 101 kΩ) is the plain mean of
+the six age groups' means, 0.2917; weighted by their 13, 21, 11, 8, 4 and 2 subjects it is
+0.306 mA, which the page takes. Thompson's "Avg. for All" (0.35, 0.76, 1.05, 1.19) is the
+weighted mean (0.348, 0.758, 1.050, 1.186). IEC 60479-1 was read only where it is free: the
+preview (definitions, the 15 to 100 Hz, "Some measurements indicate that the thresholds of
+perception and let-go for women are lower than for men") and EMF-Portal's account of its
+zones; its impedance tables (small contact areas, dry, water-wet, saltwater-wet) were not,
+and Biegelmeier's fingertip table (the one person the 2005 edition measured "between
+fingertips") stands in for the text. English Wikipedia's "Electric shock" redirects to
+"Electrical injury"; its IEC table is for large areas (Reilly 1998). Freiberger was not read.
+The frequency (Carter & Coulter, 100 Hz to 48 kHz; Dalziel & Mansfield "nearly proportional to
+the frequency" from 1 to 100 kHz) is told in words only: with the skin's capacitance left out,
+a current at kilohertz would be drawn wrong. The task's series resistor was dropped: the
+museum's circuit is not published.
+
+**What it shows.** Two fingertips: 80.3 kΩ to 2.0 MΩ dry, 8.3 to 30.3 kΩ wet; at 25 V 0.012
+to 0.31 mA dry, 0.83 to 3.0 mA wet. AC, dry: the first from 16.06 V, all women at 800 V, all
+men at 1600 V; wet: the first from 1.66 V, all women at 12.1 V, all men at 24.2 V (under the
+knob's end). DC: dry the first from 12.6 V, wet all groups at 10.9 V. Wet fingertips may pass
+the standard's 0.5 mA from 4.15 V; at 25 V at most 3.0 mA flow, under the let-go 5 mA. The 70
+together 0.348 mA, women at 0.675 of men. Carter & Coulter's average subject: 0.291 mA through
+101 kΩ, 29.39 V, within Lee's dry pair. Biegelmeier's fingertips at 25 V pass 0.37 mA, more
+than Lee's lightest dry pair (0.31 mA): pressed hard, the skin conducts better.
+
+**The page.** "Aufdrehen und spüren": the device from the front, two fingertips on its
+contacts (drops on wet ones), the display with the band of currents, the knob turned as far as
+the voltage, zigzags at the fingers once anyone measured may feel it and stronger once all do;
+under it the chart of the current over the voltage (log current, 0.01 to 10 mA): the dry and
+the wet band (the chosen filled), the thresholds' stripe from the lowest to the highest, each
+group's bar with its mean beside the plot, for AC the standard's two lines, the knob as a line
+with its current thick. Choices: Fingerspitzen trocken/nass, Strom Wechselstrom 50 Hz/
+Gleichstrom. Buttons: Run (the knob turns up by itself, 2 V a second, from naught again once
+at its end), Restart (to naught), "Erstes Kribbeln" (the knob to the first tenth of a volt at
+which the first may feel it). The slider: 0 to 25 V, a mark there. A status (the band; nobody
+yet and from where the first may; the most sensitive may, all only from; all do) and figures
+(the current from and to, the first's and all's voltages, the mean threshold, the resistance
+from and to). **Nothing is held**: "Erstes Kribbeln" sets the page's answer (the rule of
+2026-12-15). "The trick": the current is felt, the skin's outer layer sets the voltage; bars
+of the voltages from the first to all, dry and wet, women and men, on a log scale with the
+knob's 25 V. Topics electricity and perception; no lesson of the course. Four equations on the
+page (three in the background, one in how it is computed), ten with the checks'. No sound. The
+preview turns the knob from naught to 25 V across dry fingertips every six seconds.
+
+**Left out, and said:** how the skin gives way with the voltage below 25 V; the skin's
+capacitance, through which alternating current also passes (one resistance for both); how
+hard and how long the finger presses, and sweat; age but for the DC groups; the museum's own
+circuit.
+
+**Checked by** `tests/unit/test_experiment_feel.py` (16 tests): the start and the knob's
+25 V; the inside and Lee's fingers, the pairs' 80.3 kΩ to 2.0 MΩ and 8.3 to 30.3 kΩ; the
+bands at 25 V and Ohm's straight line; Thompson's groups, the lowest 0.2 mA; the 70's 0.348
+and his larger contacts; 0.675; Carter & Coulter's 0.157 to 0.360, 0.306, 0.2917, 29.39 V;
+16.06, 800 and 1600 V; 1.66, 12.1 and 24.2 V, nearly ten times; 12.6 and 10.9 V; the states'
+turns at the voltages; the standard's lines, 4.15 V, under the let-go line; Biegelmeier's
+table and its interpolation; the refusals; the six checks and their words' figures.
+`feel-page.test.tsx` (6 tests): the views, ten legends, nobody at naught; "Erstes Kribbeln" at
+16.1 V; wet from 1.7 V and all at 25 V; the standard's lines for AC only; a case's "Set it
+up"; the preview. The port (`simulate/feel.ts`) is held to the engine over the constants,
+Lee's ranges, the thresholds, the resistances, the bands at thirteen voltages, 52 touches'
+figures (every voltage, skin and current) and five voltages to feel.
+
+**Its checks** (six, `domain/checks/feel.py`; read on 2026-12-18: Turner's review from the
+NASA Technical Reports Server's PDF, its tables against the page images; Kuphaldt's page at
+All About Circuits; Fish & Geddes from PubMed Central; EMF-Portal's pages; German Wikipedia's
+"Körperwiderstand" from its wikitext; Hubbell's PDF; the IEC preview): `pooled_tap`,
+Thompson's 70 together, 0.348 mA against his 0.35, 0.57 % off, allowed 1.5 % (his hundredths);
+`two_thirds`, Thompson's women at 0.675 of his men against Dalziel's "approximately
+two-thirds", 1.25 % off, allowed 5 % (Dalziel's own 0.7/1.1 is 4.5 % under); `dry_first`
+(derived), 0.20 mA through 300 Ω + 2·40 kΩ, 16.06 V, exact; `wet_all` (derived), 0.80 mA
+through 300 Ω + 2·15 kΩ, 24.24 V, exact; `fingertips_25`, 25 V across Biegelmeier's 67.3 kΩ,
+0.3715 mA, exact; `iec_wet` (derived), the standard's 0.5 mA through 300 Ω + 2·4 kΩ, 4.15 V,
+exact.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## The bathtub vortex (`experiments.drain`)
+
+**The exhibit** (2026-12-18, the tenth series, `docs/plan.md` #4). A glass vessel full of water,
+a drain in the middle of its floor whose outflow a valve sets; a pump brings the water back along
+the wall, so the level stays and the water goes slowly round. Over the drain the surface sinks into
+a narrow funnel, seen from the side like a hose of air hanging into the water; the more flows out,
+the deeper it reaches. Inspired by «Auslaufwirbel» at the Technorama (OG 1, Wasser, Natur, Chaos;
+the Explorer list of 2026-12-17: "Hier sehen wir den Wasserwirbel von der Seite. Seine
+Durchflussmenge lässt sich regeln. Entsprechend verändern sich Form und Tiefe des Wirbels."):
+the same vortex from the side with its outflow set, so "inspired by" holds. The description names
+no swirl control, no sizes and no depths; those are the page's own. Title "Der Badewannenwirbel",
+short "Badewannenwirbel" (not the museum's «Auslaufwirbel»); `en` "The bathtub vortex".
+
+**The model** (`domain/experiments/bathtub.py`, the page `drain`). **The swirl**: the water goes
+round at `v_R` along the wall, `R` = 15 cm out, the circulation `Γ = 2πR·v_R`; drawn inwards it
+keeps its angular momentum, `v = Γ/(2πr)` outside the core (Lautrup's line vortex). **The core**:
+Burgers' vortex (Wikipedia, "Burgers vortex"; Lautrup's (23-13)), `v_r = −a·r`, `v_z = 2a·z`,
+`v = Γ/(2πr)·(1 − e^(−r²/c²))`, `c = √(2ν_t/a)`; the fastest water at `√x*·c`, `1 + 2x* = e^(x*)`,
+1.121 core radii. **The pull**: Odgaard's (*J. Hydraul. Eng.* 112, 610, 1986) as Clemens and
+Duinmeijer state it (8th Int. Conf. on Sewer Processes and Networks, 2016, eqs. (2), (7), (8)): the
+downward speed from naught at the surface to the drain's mean speed at the floor, `2a·H =
+4Q/(πD²)`, `a = 2Q/(πD²H)`; the eddy viscosity `ν_t = ν + k·Γ`, `k ≈ 6·10⁻⁵`. **The funnel**: the
+surface sinks by `dh/dr = v²/(g·r)` (Lautrup's (23-23)); summed from the axis, `s = ln 2·Γ²/(4π²·g·
+c²)` (his (23-24), "k = 0.693147"), so `s ∝ Γ²·Q/ν_t`; at a radius the dip is `Γ²/(8π²·g·c²)·J(r²/
+c²)`, `J(x) = (1 − e^(−x))²/x + 2·(E₁(x) − E₁(2x))`, worked out by parts; `E₁` by its series up to
+1, by its continued fraction beyond (Numerical Recipes' `expint`). The funnel reaches the floor,
+air drawn down the drain, at the outflow `Q·H/s` (the depth grows as the outflow at a fixed swirl).
+**The bucket** (the page `parabola`): the same water turned as one body at the same speed along the
+wall dips its middle `v_R²/(2g)` (Menker and Herczyński's `z = ω²r²/(2g)`). Water at 20 °C, 1.0016
+mPa·s over 998.2 kg/m³ (Wikipedia, "Viscosity", "Water (data page)"). **Assumed**: the vessel 30 cm
+across, 50 cm of water, a drain of 2 cm, 4 L/min, 5 cm/s along the wall (no source gives an
+exhibit's sizes). Bounds: 0.1 to 200 L/min, and no more than the drain takes in free fall,
+`π·D²/4·√(2gH)`; naught to 1 m/s; a drain of 5 mm to 10 cm; 5 cm to 2 m of water. Closed forms,
+no time steps; the dots on the drawn surface turn by `v(r)/r`.
+
+**What checking found.** The row was written from memory. Andersen, Bohr, Stenum, Juul Rasmussen
+and Lautrup, "Anatomy of a bathtub vortex" (*Phys. Rev. Lett.* 91, 104502, 2003), was read in full
+from DTU's repository: a rotating cylinder, a drain of 0.1 cm radius under 10.9 cm of water, 3.62,
+3.54 and 3.16 cm³/s at 6, 12 and 18 rpm; the fast downflow "confined to a narrow and rapidly
+rotating 'drainpipe'", most of the flow coming in through the floor's Ekman layer and up round it;
+their model is Lundgren's with surface tension and the Ekman upwelling, solved numerically with
+three parameters fitted to their measurements (`R`, `Q`, `d`), which gives no formula to check by
+hand; "The free surface shape depends strongly on the rate of the out-flow and less on the rotation
+rate of the container." The row's "Burgers' vortex" is therefore not theirs: the page takes Burgers'
+vortex as Odgaard applied it to a drain, read in Clemens and Duinmeijer's accepted manuscript (TU
+Delft repository); Odgaard's own paper is paid and was not read. Andersen et al.'s *J. Fluid Mech.*
+556, 121 (2006) could not be read (the repository answered 403, the publisher's copy is paid) and is
+dropped. The depth's closed form is Lautrup's, *Physics of Continuous Matter*, draft chapter 23
+"Whirls and vortices" (revision 7.7, 2004, a course copy at Georgia Tech), with his example of
+2.8 cm. Stepanyants and Yeoh's critical regime (*J. Fluid Mech.* 604, 2008) sat behind a captcha
+and is not used. Clemens and Duinmeijer measured in a tank of 0.60 m with 0.90 m of water and
+outlets of 0.030 and 0.044 m: "the aircore depth is much more sensitive to the flow rate as to the
+circulation", a sudden increase of the flow rate "leads to a very rapid growth of the aircore depth",
+and "the Burgers/Odgaard model highly overestimates the aircore depth (at Q = 4.3 m3/h all aircore
+depths were much larger than 0.90 m)"; the page says so. Wikipedia's "Rankine vortex" has no free
+surface and is not used.
+
+**What it shows** (30 cm, 50 cm of water, a 2 cm drain, 4 L/min, 5 cm/s along the wall). `Γ` =
+0.047 m²/s; 1 cm from the axis the line vortex would go 0.75 m/s, the core holds it to 0.70 m/s.
+0.21 m/s through the drain, `a` = 0.21 a second; `ν_t` = 3.8·10⁻⁶ m²/s, nearly four times the
+water's own; a core of 6.0 mm, the fastest water 0.80 m/s at 6.7 mm, 33 turns a second. The funnel
+11.0 cm deep, 22 % of the water; 22.0 cm at 8 L/min (the core √2 thinner, 4.2 mm, the water √2
+faster, 1.13 m/s), 5.5 cm at 2 L/min; the floor reached at 18.2 L/min, at most 59 L/min in free
+fall; twice the swirl 2.3 times as deep, not four (the eddy viscosity grows with it); without a
+swirl no funnel. The surface 1 cm out 2.8 cm low, 5 cm out 1.15 mm. Turned as one body, the bucket's
+middle would lie 0.13 mm below the wall, the funnel over 800 times as deep. Lautrup's example
+2.805 cm; Clemens and Duinmeijer's tank at 2.5 m³/h 36.5 cm, at 4.3 m³/h more than its 0.90 m.
+
+**The page.** "Den Abfluss aufdrehen": the vessel from the side, cut through the axis and to scale
+(81 points on the surface, crowded to the axis), the level far out dashed, dots riding the surface
+at the speed the water goes round there, the drain and its pipe with the outflow written under it,
+the funnel's depth as a dimension; once the funnel reaches the floor, air drawn down the pipe and
+"Luft!". Beside it the speeds over the distance, 1 mm to the wall on a logarithmic axis: Burgers'
+vortex, the line vortex dashed, the bucket at the same wall speed thin, the core dotted, the
+fastest water a dot. Buttons: Run/Pause for the dots, "÷2" and "×2" (their names "Abfluss
+halbieren" and "Abfluss verdoppeln"), "Bis zum Boden"; the speed (real time or a tenth, a tenth at
+first); sliders for the outflow (0.5 L/min to 100 or the drain's free fall, log, marks at 4 and the
+floor's outflow), the swirl along the wall (0–15 cm/s, marks 5 and 11.8), the drain (1–5 cm, marks
+2 and 4.4) and the depth (10–100 cm, marks 50 and 90); a smaller drain or less water brings the
+outflow down to what the drain takes. A status (the funnel's depth with the fastest water and the
+core's turns; air drawn down from the floor's outflow; no swirl, no funnel) and figures (the depth,
+the core, the fastest water, the core's turns, the floor's outflow or "never", `a`, the speed in
+the drain, the bucket's dip). **Nothing is held**: "×2" sets the page's answer (the rule of
+2026-12-15). "The trick": one swirl, three outflows (2, 4 and 8 L/min), their speeds over the
+distance with each funnel's depth. Topics flow and angular momentum; the lesson first order (the
+surface's equation, integrated in closed form, in "How it is computed"). **No route**: the defaults
+carry the four inputs; the port (`simulate/drain.ts`) is held to the engine over the constants,
+E₁ at eleven points on both sides of 1, the tail at nine, and nine drains (the page's, without a
+swirl, twice its outflow, Lautrup's, Clemens and Duinmeijer's at 2.5 and, past their floor, 4.3
+m³/h, the least and the most the engine takes, a small drain near its free fall) with their
+figures, speeds and dips at nine radii. The page adds eight equations (seven in the mathematical
+background, one in how it is computed), fourteen with the checks'. No sound. The preview swings
+the outflow from 2 to 8 L/min and back in 8 s; its picture at 2 s, 8 L/min.
+
+**Left out, and said:** how the water really reaches the drain, through the floor's boundary layer
+and up round the drainpipe (Andersen et al.), which stretches the vortex near the surface less than
+Odgaard's even pull; surface tension at the funnel's tip and the bubbles that tear off it; waves on
+the funnel; the water the funnel pushes aside, which raises the level; a drain whose speed is not
+even across it; how the swirl is made and lost at the walls.
+
+**Checked by** `tests/unit/test_experiment_drain.py` (15 tests): the page's vessel, 0.047 m²/s,
+0.21 m/s and 0.21 a second, 3.8·10⁻⁶ m²/s; 11.0 cm, 6.0 and 6.7 mm, 0.80 m/s, 33 turns, 18.2 L/min,
+22 %; twice and half the outflow, 22.0 and 5.5 cm, √2, 4.2 mm, 1.13 m/s, the floor's outflow the
+swirl's alone; twice the swirl 2.3 times; no funnel without a swirl; the depth as the slope summed
+by an independent sum, ln 2, the surface rising all the way out, 2.8 cm at 1 cm, the line vortex's
+1.15 mm at 5 cm; E₁ against tabled values and the tail against its integral; 1.121 core radii, the
+fastest water a maximum, 0.75 and 0.70 m/s, the core as one body; the angular momentum kept; the
+bucket's 0.13 mm, over 800 times; Lautrup's 2.8 cm and Clemens and Duinmeijer's 36.5 cm and past
+0.90 m; 59 L/min; the refusals; the six checks and their words' figures. `drain-page.test.tsx` (6
+tests): the views and fourteen legends, 11.0 cm at the start and the trick's three curves; ×2 and
+÷2, 22.0 and 5.5 cm; "Bis zum Boden", 18.2 L/min and the air; no swirl, no funnel; Clemens and
+Duinmeijer's and Lautrup's "Set it up"; the preview. `simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/drain.py`; read on 2026-12-18: Lautrup's chapter and Clemens and
+Duinmeijer's manuscript as PDFs, Wikipedia's "Burgers vortex", "Viscosity" and "Water (data page)"
+from their wikitext, Menker and Herczyński as the parabola's check quotes them): `lautrup`, his
+core of 1 cm at 63 s⁻¹ (on the page 4.2 cm/s and 1.27 L/min), 2.805 cm by `k·Ω²c²/g` with his
+k = 0.693147 against the page's ln 2, 2.6·10⁻⁷ off, allowed 10⁻⁶; `surface`, the page's surface 1 cm
+out, 2.79 cm, against his slope summed by hand outwards, exact; `odgaard`, Clemens and Duinmeijer's
+tank at 2.5 m³/h with Γ = 0.111 m²/s, 0.044 m and 0.90 m (on the page 41.7 L/min and 11.8 cm/s),
+36.52 cm against their integral (7) with their pull (8), summed by hand, exact; `core`, the fastest
+water at 6.74 mm against their `1.25` in the exponent, 6.72 mm, 0.26 % off, allowed 0.5 %; `burgers`,
+the page's speed 1 cm out, 0.703 m/s, against Wikipedia's Burgers vortex with their pull, exact;
+`bucket`, the rigid rotation's 0.127 mm by Menker and Herczyński's paraboloid, exact.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## The whirling string (`experiments.whirl`)
+
+**The exhibit** (2026-12-18, the tenth series, `docs/plan.md` #5). Three light balls hang in
+line on one string from a motor whose speed the visitor sets with a lever. Turned slowly, the
+string hangs nearly still; at one speed the balls fly out and circle, all on one side; faster they
+fall back, until at a second speed the string circles in two parts and at a third in three.
+Inspired by «Three Balls on a string» at the Technorama (OG 1, Mathemagie; Norman Tuck's piece;
+the Explorer list of 2026-12-17: depending on the speed the system behaves "wie ein einteiliges,
+wie ein zweiteiliges oder wie ein dreiteiliges Pendel", each ball on a uniform horizontal circle):
+the same string and the same three shapes, so "inspired by" holds. The museum's title is the
+artist's; the page's is its own: "Die kreisende Schnur", short "Kreisende Schnur"; `en` "The
+whirling string".
+
+**The model** (`domain/experiments/whirl.py`, the page `whirl`). **The drive**: a string carries
+no turning moment, so a motor turning its top on the axis would only twist it; the model's motor
+moves the top on a small circle, a crank of 2 cm (assumed: Tuck's page says only "attached to a
+motor"). **A whirl**, the balls on circles in step with the crank, stands still in the frame
+turning with it; each piece of string is straight, its pull's upright part carries the balls
+below, `V_i = g·Σm`, its slope `w_i = −Σ(m·ω²·z_j + F_j)/V_i` with the positions as complex numbers
+`z` (along the crank and across it) and the air's quadratic drag `F = −i·k·ω²·|z|·z`,
+`k = ½·ρ·c_w·π·d²/4` (Wikipedia's "Drag coefficient", 0.47; dry air 1.2041 kg/m³). **The pass up
+the string** (the shooting method): from the lowest ball's circle `ρ`, `h_i = ℓ/√(1 + |w_i|²)`,
+`z_{i−1} = z_i + h_i·w_i`; a whirl is a root of `|z_0(ρ)| = a`, turned so the crank points along
+`x`. Every whirl is found so: a string cannot push, so every piece hangs down, and `ρ ≤ a + L`.
+**The root finding, bounded**: 600 cells over `ρ_j = (a + L)·(j/600)²`, each change of sign halved
+52 times, at most 12 whirls refined: a speed costs at most 601 + 12·53 = 1237 passes up the
+string, three pieces each; two whirls closer than a cell are missed. **Which whirl the string
+takes**: as the motor's speed changes slowly, the string keeps its whirl, in steps of 0.02 rad/s to
+the nearest (the balls' places summed), looking first within 20 cells (42 passes and 53 a whirl),
+and only where that whirl ends among all. **The critical speeds**: small whirls obey the hanging
+chain's linear equations; with equal balls and pieces `ω_k² = x_k·g/ℓ`, `L_n(x_k) = 0`, the shapes
+`q_j = L_{n−j}(x_k)` (Müller, DINAME 2007, eqs. 15–19, after Braun 2003); found by 60 halvings on
+the Sturm count of the chain's tridiagonal matrix. **Kolodner's chain**: a uniform heavy string
+leaves the vertical at `ω²L/g = σ_k²/4`, `J_0(σ_k) = 0`. **Assumed**: three pieces of 0.8 m
+(Tuck: "Hanging Element: 8 feet long"), light balls 15 cm and 50 g ("three lightweight balls"),
+the crank. Bounds: pieces 1 cm to 3 m, balls 1 g to 2 kg and naught (no air) to 50 cm, the crank
+naught to 20 cm, one to 100 balls, the motor naught to 30 rad/s; the page offers one to three
+balls on pieces of 0.5 to 1.2 m and 0 to 150 turns a minute.
+
+**What checking found.** The row was written from memory. Kolodner's paper ("Heavy rotating
+string — a nonlinear eigenvalue problem", *Comm. Pure Appl. Math.* 8, 395, 1955) holds as cited
+but was not read (paywalled): his result, the critical speeds `ω²l/g = σₙ²/4` and exactly n
+shapes between the n-th and the next, is taken as Amore, Boyd and Márquez quote it ("The
+heterogeneous helicoseir", *Physica D* 2023, arXiv:2202.13476). "The n-link hanging pendulum's
+eigenvalues (a textbook)": Müller's DINAME 2007 paper ("On Natural Frequencies of Conservative
+Multi-Degree-of-Freedom Mass-Spring Vibration Systems", read from its PDF) gives them as the zeros
+of the Laguerre polynomial `L_N`, after Braun (2003) and Gantmacher and Krein, neither read; the
+DLMF's bound `x_{n,1} > j_{0,1}²/(4n + 2)` (18.16.10) ties the beads to Kolodner's chain. The
+task's model, the relative equilibria of a string turned on its axis, does not explain the
+exhibit alone: such a string only twists, and with a crank but little air (pool balls, 165 g on
+57 mm) a slow sweep up never leaves the one-part whirl, which the integration below kept at 6 and
+12 rad/s. What makes the three shapes is the crank and the air: near each critical speed a
+resonance, its large whirl ending where the drag holds the balls back. That the whirl the page follows is the one the
+string keeps was checked by integrating the motion (rigid pieces, the tensions from their
+tridiagonal system, Runge–Kutta, 20 s after a 1 cm push) from every whirl a sweep up and down
+passes, every 0.25 rad/s, for one to three balls on pieces of 0.5, 0.65, 0.8, 1.0 and 1.2 m with
+the 2 cm crank: every one stayed; near a critical speed the middle of three whirls leaves. Beyond,
+it fails: with tennis balls (less drag for their weight) a large two-part whirl goes on past
+where it lasts, and so with a 3 cm crank on 0.5 m pieces; so the page offers only the light balls
+and the 2 cm crank. Phaeno's sheet on the same piece (Wolfsburg) explains the patterns as "a
+minimum combination of potential and kinetic energy"; the page does not use that, the integration
+decides which whirl lasts. Its "Sometimes one of the balls is moving not at all" is the third
+shape, the lowest ball an eighth as far out as the top one. Dmitrochenko, Yoo and Pogorelov's
+"Helicoseir as shape of a rotating string" (*Multibody Syst. Dyn.* 15, 2006), on the stability of
+the free string's shapes, was not read (paywalled).
+
+**What it shows** (three balls on 0.8 m). Critical at 21.6, 50.6 and 83.9 turns a minute
+(`x` = 0.416, 2.294, 6.290); one ball at 33.4, two at 25.6 and 61.8. The shapes 0.25 : 0.58 : 1,
+−0.96 : −1.29 : 1 and 8.20 : −5.29 : 1, the lowest ball's 0.122. Kolodner's chain of 2.4 m at 23.2,
+53.3 and 83.5: the balls 7 % and 5 % below and 0.4 % above, a hundred balls 0.25 % below. Without
+crank or air, the free string's one, two and three shapes between the critical speeds, as
+Kolodner's, and from 131 turns a minute five. The drag `k` = 0.0050 kg/m, 5.0 mN at 1 m/s, a
+hundredth of a ball's weight. Turned up slowly the string flies out (its farthest ball beyond 5 %
+of its length) in one part from 19.5 to 23.5 turns a minute, the lowest ball up to 54 cm out; in
+two from 50 to 56, up to 28 cm; in three from 83 to 89.5, up to 26 cm; turned down, three parts
+only from 87, two only from 53. The pull on the motor 1.47 N at rest, 1.54 N in two parts at 56;
+the air takes 53 mW there, 95 mW in three parts at 89.5.
+
+**The page.** "Den Motor drehen": the string from the side and a little from above, turning with
+the motor (its crank drawn larger than its 2 cm), each ball's circle dashed, those behind the axis
+paler; and the chart of every whirl over the speed, the farthest ball's circle, each a dot in the
+colour of the mode it is most like, the critical speeds dashed, the 5 % line dotted and the whirl
+now ringed. Run/Pause runs the motor up to 150 turns a minute and back to rest; Restart stops it.
+The balls (one, two, three), the run's pace (2, 5 or 10 turns a minute a second); sliders for the
+speed (0–150, marks at the critical speeds) and each piece (0.5–1.2 m, a mark at 0.8); a status
+(nearly straight; out as a pendulum of one, two or three parts, with the farthest ball's circle)
+and figures (the critical speeds, the chain's first, each ball's circle, the pull, the power). The
+string turns as long as the motor does; for a reader who asked for reduced motion it is drawn
+standing, the whirl's plane facing the reader. **Nothing is held**: the run, a button's, sets the
+page's answer (the rule of 2026-12-15). "The trick": the three shapes as Laguerre gives them, each
+with its speed. Topic angular momentum; lessons `eigenvalues` and `two_mass`, in "How it is
+computed". **No route**: the defaults carry the balls, the piece and the speed; the port
+(`simulate/whirl.ts`, the same sums, products, quotients and square roots, so a halving decides
+the same way) is held to the engine over the constants, eight strings (the page's with one, two
+and three balls, the shortest and the longest piece, one and three balls without crank or air,
+three without a crank) with their critical speeds, shapes, the chain, every whirl at six speeds
+with its figures, sweeps from rest to five, four follows across folds and a chart of 30 steps,
+and a hundred balls' speeds. The page adds eight equations (seven in the mathematical background,
+one in how it is computed), fourteen with the checks'. No sound. The preview turns the page's
+string at 56 turns a minute, in two parts.
+
+**Left out, and said:** the string's own weight and stiffness; the balls' size except in the drag,
+and their spin; a drag coefficient that changes with the speed, and the air the balls set moving;
+a motor that slows under load; the transitions, the "steady or irregular loops" between two whirls
+(Phaeno's sheet), and every motion not in step with the motor.
+
+**Checked by** `tests/unit/test_experiment_whirl.py` (17 tests): 21.6, 50.6, 83.9, `x` = 0.416,
+2.294, 6.290, 33.4, 25.6 and 61.8, `L_3` vanishing, four times as long half as fast; the shapes as
+`L_2`, `L_1`, 1 and their figures, 0.122; Kolodner's 23.2, 53.3, 83.5, `J_0` vanishing by its
+series, 7 %, 5 %, 0.4 %, a hundred balls 0.25 %, DLMF's bound under both; the free string's 0, 1,
+2, 3 and 5 shapes; one ball without crank or air, the conical pendulum; every whirl on the crank's
+circle, its pieces ℓ long and each ball in balance by Newton; 0.0050 kg/m, 5.0 mN, a hundredth;
+the sweep's changes and peaks, 54, 28, 26 cm; 1.47 and 1.54 N, 53 and 95 mW; the passes, 601 +
+53 a whirl, 42 + 53 a followed step; the scan's constants; by integrating the motion, the large and
+the small whirl at 5.8 rad/s lasting and the middle one leaving, the followed whirls at their
+largest lasting on 0.5, 0.8 and 1.2 m, the tennis balls' two-part whirl leaving; the refusals; the
+six checks and their words' figures. `whirl-page.test.tsx` (6 tests): the views, fourteen legends,
+nearly straight at rest; 22, 56 and 89.5 turns a minute by the slider, one, two and three parts,
+54, 28, 26 cm; the run on faked frames; one ball at 35; the third shape's and Kolodner's "Set it
+up"; the preview. `simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/whirl.py`; read on 2026-12-18): `laguerre`, the page's first
+critical speed against the smallest zero of `L_3` (Müller's eq. 19) by Viète's cosines, 2.2576
+rad/s, exact; `third_mode`, the third shape's lowest ball over its top one against `1/L_2(x_3)`
+(Müller's eq. 18) and Phaeno's "one of the balls is moving not at all", 0.1219, exact; `bound`,
+the first critical speed against DLMF 18.16.10's lower bound with MathWorld's 2.4048, 2.2502
+rad/s, 0.33 % under the page's, allowed 0.5 %; `kolodner`, a hundred balls on 2.4 m against the
+uniform chain's `σ₁/2·√(g/L)` (Kolodner, as Amore et al. quote him), 2.4305 rad/s, 0.25 % off,
+allowed 1 %; `conical`, one ball without crank or air at twice `√(g/ℓ)` against Wikipedia's
+conical pendulum, `t = 2π√(L cos θ/g)`, 0.7746 m, exact; `power` (derived), at the second critical
+speed the crank's power, `a·ω` times the top piece's pull across it, against the air's
+`Σk·ω³·r³`, 6.75 mW, exact. The `kolodner` case's hundred balls and the `conical` case's string
+without crank or air are not on the page; their "Set it up" sets what it can, the speed, and for
+the conical one a single ball on 0.8 m.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## The floating ring magnets (`experiments.stack`)
+
+**The exhibit** (2026-12-18, the tenth series, `docs/plan.md` #6). Ring magnets on an upright
+rod, every other one turned over: neighbours face each other with like poles and push apart, the
+lowest rests on the base and the others float one above another, close at the bottom and far
+apart at the top; pressed on the top one, they all move closer and spring back. Inspired in part
+by «Magnetische Abstossung» at the Technorama (EG, Strom und Magnete; the Explorer list of
+2026-12-17: north against north, a small change of the distance a large change of the force, the
+closer the stronger the push, and "ein beträchtlicher Kraftaufwand" to bring its strong magnets
+close): the same repulsion and the same steep force, but the description names no rod and no
+stack, so "in part". Title "Die schwebenden Ringmagnete", short "Ringmagnete" (the site's own, not
+the museum's «Magnetische Abstossung»); `en` "The floating ring magnets".
+
+**The model** (`domain/experiments/ring_magnets.py`, the page `stack`). **The magnets**: each
+ring evenly magnetised along its axis, `M = B_r/μ₀`, rigid (the recoil permeability taken as 1;
+Wikipedia's "Neodymium magnet" gives 1.05). **The force between two rings**: Ampère's model,
+two sheets of current round each ring's outer wall and its hole's wall (the latter the other
+way); the loops' mutual inductance (Neumann) summed over both thicknesses leaves the second
+difference of an antiderivative, `F(h) = μ₀M²·Σ ε_aε_b·ab·∫₀^π cos φ·[P(h) − 2P(h + t) + P(h +
+2t)] dφ`, `P(s) = ln(s + √(s² + c))`, `c = a² + b² − 2ab·cos φ` (derived; for solid cylinders it
+is Vokoun et al.'s force to nine digits at six gaps from contact to 2 cm, their eqs. 6–7 and 10
+with elliptic integrals, which the tests hold it to); its slope with `1/√(s² + c)` and the pair's
+energy with `s·P − √(s² + c)`. The angle's integral by twelve-point Gauss–Legendre on panels that
+shrink fourfold towards `φ = 0`, down to a sixteenth of the gap (or of the walls' difference)
+over the radius, at most 24 (at contact equal walls make the integrand a logarithm). **The
+dipole**: `3μ₀m²/(2πx⁴)`, `m = M·V`, `x = h + t` between the middles (Wikipedia, "Force between
+magnets"), drawn beside the exact force and the same stack solved with it. **The stack**: ring
+`k` turned `(−1)^k`; the balances of every ring above gap `c` summed, `Σ_{i ≤ c < j} F_ij = (N −
+1 − c)·m_R·g + P`, are the slope of the stack's energy (the pairs' and the loads' `Σ L_c·h_c`).
+**The solve**, bounded: each gap from its neighbours alone (Newton's method in a bracket, at most
+60 doublings and 80 steps), then all together by Newton's method on the energy with the dense
+Hessian (at most seven unknowns, Gaussian elimination), each step halved until the energy falls
+or the forces' misses halve, at most 40 steps of 30 halvings; a gap a step would take below
+naught closes (the ring sits on the one below), a closed gap whose rings are pushed apart opens.
+The page's stack takes five steps and five evaluations of every pair; at the bounds' corners at
+most 16 steps and 20 evaluations (the tests). **The magnets on the page**: Flores, Kahrs,
+Rinderknecht and Martí's ferrite ring (arXiv:2608.28764, 2026), 32 mm across, a 17 mm hole, 6 mm;
+ferrite 0.385 T, the middle of supermagnete's Y30BH (0.38–0.39 T), and 5 g/cm³ (Wikipedia,
+"Ferrite (magnet)"); neodymium 1.305 T, the middle of N42's 1.29–1.32 T, and 7.5 g/cm³ (the middle
+of Wikipedia's 7.3–7.7). Bounds: 3 to 60 mm across, a hole of naught to four fifths of it with a
+wall of 1 mm left, 1 to 20 mm thick, 0.1 to 1.5 T, 2 to 8 rings, a push of naught to 20 N. No route.
+
+**What checking found.** The row was written from memory. Vokoun, Beleggia, Heller and Šittner
+(*J. Magn. Magn. Mater.* 321, 3758, 2009) hold and were read in full from a copy of the published
+PDF (the publisher refused a reader without a browser; the institutional copy sits behind a
+challenge page); the text layer lost its minus signs, so eqs. (6), (7) and (10) were read from the
+layout and confirmed numerically: eq. (10) and eqs. (6)–(7) at contact agree to 10⁻¹⁵, and give
+Table 1's 2.76, 3.11 and 3.20 N. Their force is for cylinders of equal radius only; no source read
+gives the force between ring magnets, so the rings are the engine's own (two walls each), which
+for a solid cylinder is exactly Vokoun's. Their eq. (17b), the dipole limit, is Wikipedia's
+`3μ₀m₁m₂/(2πx⁴)`. Measured stacks of floating rings were not found: K&J Magnetics' blog
+("Magnetic springs", uneven spacing in stacks of up to six rings) and Defrancesco and Zanetti's
+"Experiments on magnetic repulsion" (*Am. J. Phys.* 51, 1023, 1983) could not be read
+(a challenge page; paywalled). Flores et al. (2026) float one ferrite ring over another and fit
+`h⁻¹ ∝ F`; their effective-loop model (`F = ln 4·μ₀I²R/h`) and their dipole moments (0.157 and
+0.154 A·m², far under the 1.06 A·m² of a Y30BH ring of their size, and their "mean radius" 7.5 mm
+is the ring's half-width) are not used; the page takes only their ring's size. Purdue's lecture
+demonstration 6A-02, "Weighing a Suspended Magnet", gives the balance's reading. Found while
+building: the second gap from the bottom can be the smallest (eight rings, or a push), because two
+pairs of next-but-one rings pull across it and only one across the bottom gap; and pressed, the
+second gap closes first (from 12.97 N on five rings).
+
+**What it shows** (five ferrite rings). A ring of 17.3 g with a moment of 1.06 A·m²; two push
+apart at contact with 17.45 N, 103 times one ring's weight. The gaps 13.4, 14.5, 18.8 and 27.4 mm,
+the stack 104.2 mm high: the top gap 2.04 times the bottom one; as point dipoles 25.2 to 37.8 mm,
+1.50 times. At the stack's gaps the exact force is a sixth (0.165, bottom) to just under three
+eighths (0.372, top) of the dipoles', and it falls between them as the 2.5th power of the distance
+between the middles, against the dipole's fourth; a metre apart the two agree to two per mille,
+the difference falling as the distance squared. Two rings float 29.6 mm apart; the top gap stays
+27.1 to 29.6 mm whatever the count; the ratio grows from 1.35 (three rings) to 2.88 (eight), and
+with eight the second gap is the smallest, 9.57 against 9.58 mm. Neodymium rings of the same size
+float 37.6 to 60.8 mm apart, 1.62 times (dipoles 1.46), and push with 200 N at contact. A push of
+1 N squeezes the gaps to 7.5 to 9.5 mm, the stack to 62.8 mm; from 12.97 N the second gap closes,
+at 20 N every ring rests on the next. A balance under the stack reads the four floating rings'
+0.679 N.
+
+**The page.** "Ringe aufsetzen und drücken": the stack cut along the rod, to scale (the scale of
+eight such rings unpushed, so it stays as rings come and go), each ring's two walls with its
+poles (north red, turned on every other ring), a tube round rings without a hole, each gap's
+height beside it (the largest in colour; a label closer than a line to the one below left out),
+an arrow with the push; beside it the chart of the push between two rings over the gap, the force
+on a log scale, exact and as dipoles, each gap a dot at the load it carries (filled computed, open
+as dipoles). A ring set on drops in from 3 cm above and the stack settles (drawn, not computed;
+at once for a reader who asked for reduced motion). Buttons: "Ring dazu" (+), "Ring weg" (−),
+"Von vorn" (↺), all three icons alone on a phone; the material (Ferrit, Neodym, which sets the
+remanence too); sliders for the push on the top ring (0.01 to 20 N, log with a zero stop, a mark at
+one ring's weight), the diameter (3–60 mm, a mark at 32), the hole (to four fifths, a mark at 17),
+the thickness (1–20 mm, a mark at 6) and the remanence (0.1–1.5 T, marks at 0.385 and 1.305). A
+status (which gap is the largest and how many times the smallest, or the two rings' gap, or the
+rings pressed together) and figures (the largest and the smallest gap, their ratio, the dipoles'
+ratio, the stack's height, a ring's mass, the push at contact, the load on the lowest ring).
+**Nothing is held**: the drawing shows every gap from the start, and the buttons set the answer
+(the rule of 2026-12-15). "The trick": the page's stack and its point dipoles side by side to one
+scale, each gap's load between them in ring weights. Topics electricity and equilibrium; no lesson
+of the course (Newton's method for a static balance is not among them). Six equations on the page
+(four in the mathematical background, two in how it is computed), eleven with the checks'. No
+sound. The preview sets rings on the rod, two to eight, one every 1.2 s.
+
+**Left out, and said:** the rod's friction and the rings' play on it (a real ring tilts and
+leans); uneven magnetisation, which matters most at contact; the magnets' own permeability; rings
+that are not alike; how the stack bobs before it rests.
+
+**Checked by** `tests/unit/test_experiment_stack.py` (14 tests): the page's ring, 17.3 g,
+1.06 A·m², 17.45 N, 103 times; Vokoun's force at six gaps for his cylinder and a wide disc; the
+force the energy's slope and the stiffness the force's; the dipole far off (its difference
+falling as the distance squared), a sixth and 0.372 close up; 13.4, 14.5, 18.8, 27.4 mm, 2.04,
+104.2 mm, 25.2 to 37.8 mm and 1.50, five steps; each gap carrying the rings above it, 0.679 N; the
+2.5th power; two to eight rings, 29.6 mm, 1.35 and 2.88, 27.1 to 29.6 mm, 9.57 and 9.58 mm;
+neodymium's 37.6, 60.8, 1.62, 1.46 and 200 N; 1 N's gaps and 62.8 mm, 12.97 N, 20 N; the solve at
+the bounds' corners (balanced to 10⁻⁹, or pressed shut; at most 16 steps); the refusals; the five
+checks and their words' figures. `stack-page.test.tsx` (6 tests): the views and eleven legends,
+the start's status; a ring more, down to two at 29.6 mm, "Von vorn"; 1 N and 20 N; neodymium;
+Vokoun's two cylinders' "Set it up", 15.9 mm; the preview. The port (`simulate/stack.ts`) is held
+to the engine over the constants, the widest holes, nine rings (the page's, its neodymium twin,
+Vokoun's cylinder, the page's disc, the smallest and thinnest, the widest and thinnest, a thin
+hoop at the strongest, a weak heavy disc that closes, a small ring) with their forces at seven
+gaps from contact to a metre and six stacks each (`simulate.test.ts`, 3 tests).
+
+**Its checks** (five, `domain/checks/stack.py`; read on 2026-12-18: Vokoun et al. from a copy of
+the published PDF, cited by DOI; Wikipedia's "Force between magnets", "Ferrite (magnet)" and
+"Neodymium magnet" from their wikitext; Purdue's demonstration page; supermagnete's table of
+physical magnet data): `contact`, Vokoun's 3 mm × 3 mm cylinders at 0.859 MA/m (1.079 T) at
+contact, 2.758 N against his eq. (10) by the arithmetic–geometric mean, exact; `measured`, the same
+against his measured 2.63 ± 0.03 N, 4.9 % off, allowed 6.5 % (his 5 % at contact and his 1.4 % on
+the calculation); `disc` (derived: the balance is one step), the page's ring without a hole, 24.1 g,
+floating 36.22 mm over another where his eqs. (6)–(7) carry its weight, exact; `dipole` (derived),
+his cylinder floating 15.95 mm over another against the dipole force's 15.90 mm, 0.3 % off, allowed
+1 %; `balance`, the balance under the page's five rings, 0.6793 N, the four floating rings' weight
+(Purdue), exact.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## The jumping water arcs (`experiments.arcs`)
+
+**The exhibit** (2026-12-19, the tenth series, `docs/plan.md` #1). Nozzles in a row in the
+ground, each aimed at the next one's basin; calmed water leaves them as jets so smooth they look
+like bent glass rods. Now and then a valve cuts a jet into short pieces, and each piece flies the
+arc the whole jet drew. Inspired by «Wasserhüpfer» at the Technorama (Technorama Draussen; the
+Explorer list of 2026-12-17: "Mal bilden sich durchgehende Bögen, fast wie Zeltstangen, aber aus
+Wasser. Verblüffend: Ein anderes Mal ist es nur ein kurzes Glied aus der «Zeltstange», das die
+gleiche Bahn schreibt."): the same arcs and the same cut pieces on the same path, so "inspired
+by" holds. The description names no head, angle, nozzle or breakup; those are the page's own.
+Title "Die springenden Wasserbögen", short "Wasserbögen" (not the museum's «Wasserhüpfer»); `en`
+"The jumping water arcs".
+
+**The model** (`domain/experiments/water_arcs.py`, the page `arcs`). **Every parcel a thrown
+stone**: outside the nozzle the water is at the air's pressure (surface tension adds equally
+little along a smooth jet), so no parcel pushes another; each flies `x = v₀ cos θ·t`, `y = v₀
+sin θ·t − g t²/2` (Wikipedia, "Projectile motion") from Torricelli's `v₀ = √(2gh)` for the head
+`h` (Wikipedia, "Torricelli's law", whose figure adds that every jet's parabola has the water's
+surface as its directrix), landing `R = v₀² sin 2θ/g` away after `T = 2v₀ sin θ/g`, `H = v₀²
+sin²θ/(2g)` high. A piece is a choice of parcels: the valve decides which fly, not how. **A
+piece's centre of mass**, the mean over its launch times, flies a parabola of its own,
+`g·Δt²/24` under the arc (derived), moved by gravity alone whatever surface tension does inside
+(Wikipedia, "Center of mass"). **Thicker at the top**: the same flow through every cross-section
+and Bernoulli's speed, `a = a₀·√(v₀/v)` (Bush, MIT lecture notes on surface tension, 2004,
+lecture 5, eqs. 1, 7, 8, written for a jet falling straight down), `1/√cos θ` at the top; a
+piece shortens to `cos θ` of its length there. **Why smooth**: `Re = v₀D/ν` at the nozzle;
+Fuller's laminar-nozzle patent (US 4,795,092, 1989): fully developed flow is laminar below about
+500 and turbulent above about 2000, so the water is calmed in small passages (screens, "a stack
+of small tubes") and leaves through a thin orifice; assumed a calming tank 15 cm across packed
+with straws of 5 mm. **Then drops**: Rayleigh's fastest ripple `λ ≈ 9.02·a` (Wikipedia,
+"Plateau–Rayleigh instability"; Bush, eq. 30), a drop one wavelength's water, `d = (6a²λ)^(1/3)`
+(derived); the jet whole for `t_b = ln(a/δ₀)·√(ρD³/σ)·(1 + 3Z)`, Kooij, Jordan, van Rijn, Ribe
+and Bonn's scaling law `L/D = ln(D/(2δ₀))·We^(1/2)·(1 + 3Z)` (*Phys. Rev. Lett.* 135, 214001,
+2025, eq. 4) over the speed, with their thermal ripple `δ₀ = √(k_B T/(√8 π² σ))` (eq. 6) at
+20 °C; the narrowest nozzle whose jet lands whole by halving between 1 and 20 mm. **Water** at
+20 °C: 998.2 kg/m³, 1.0016 mPa·s, 72.8 mN/m (Wikipedia). **Assumed**: the head 1 m, 45°, 8 mm,
+the valve open 0.1 s a piece and shut 0.5 s between pieces (the page's rhythm); the exhibit's
+own are not published. Bounds: a head of 0.1 to 5 m, 5° to 85°, a nozzle of 1 to 20 mm, the
+valve open 0.01 to 2 s.
+
+**What checking found.** The row was written from memory. Wikipedia's "Projectile motion" and
+"Plateau–Rayleigh instability" hold (λ ≈ 9.02·a, ka ≈ 0.697, the latter from Bush's notes).
+Grant and Middleman's breakup correlation (AIChE J. 12, 669, 1966) was not read: the paper is
+not open and no open source quoted its form; it is replaced by Kooij et al. (2025, open access,
+read from the UvA repository's PDF and arXiv:2412.15974), who measured laminar jets from 4 µm to
+4 mm and found their length set by the surface's thermal ripple whatever the nozzle (rough or
+polished, tapered or flat), 0.5 Å for water by their eq. 6 (the page's 20 °C: 0.446 Å). The
+"nozzle's laminar limit Re ≈ 2000" holds for a long pipe, not for the jet: the page's jet runs at
+Re 35 300 and stays smooth because of the calming before a thin nozzle (Fuller's patent, read
+from Google Patents; Kooij et al.'s own nozzles sat on "a flow straightener made using plastic
+straws, sponges, and meshes"); Wikipedia's "Reynolds number" gives 2300 to 2900 for a pipe. Bush's
+"characteristic break up time" `2.91·√(ρR₀³/σ)` ("about 1/8 s" for a 1 cm jet) is the e-folding
+time; the scaling law's `√(ρD³/σ)` is 2.8 % less. Air drag on a piece (the task's "optional")
+was left out: no source for a cut piece's drag was found that a check could hold.
+
+**What it shows** (1 m, 45°, 8 mm, 0.1 s). 4.43 m/s, 0.22 L/s; lands 2.00 m away after 0.64 s,
+twice the head and farther than any other angle; 0.50 m high; 30° and 60° both 1.73 m; a head of
+3 m, 6.00 m. At the top 3.13 m/s, the radius 4.76 mm, 1.19 times the nozzle's; a piece of 44 cm
+shrinks to 31 cm there, its centre 4.1 mm under the arc. Re 35 300 at the nozzle, 63 in a straw.
+δ₀ 0.45 Å, ln(a/δ₀) 18.3, a ripple's e-fold 0.084 s: whole for 1.54 s, 2.4 flights, 6.82 m
+straight; ripples 36 mm, drops 15 mm. Whole from a 4.5 mm nozzle; a 2 mm jet breaks after
+0.18 s, 28 % of its flight, into 3.8 mm drops. The breakup time depends on the nozzle, not the
+speed.
+
+**The page.** "Den Strahl schneiden": the fountain from the side (the nozzle in its basin, the
+next basin where the jet lands, the head as a dashed line, the whole jet's path dashed; the water
+as a band whose width follows the port's radius, drawn thicker than to scale, then drops a
+wavelength apart; in pieces, the newest piece's centre as a ring; the range written under the
+basin), and the chart of how long a jet stays whole over the nozzle's bore from 1 to 20 mm
+against this jet's flight time, the nozzle now as a dot and the narrowest whole one dashed.
+Choices: the valve (open, pieces) and the speed (real time, ¼). Buttons: Run/Pause and Restart
+(`play-controls`). Sliders: the head (0.2–3 m, a mark at 1 m), the angle (10–80°, a mark at
+45°), the nozzle (2–16 mm, marks at 8 mm and the narrowest whole one), the valve's open time
+(0.02–0.5 s, a mark at 0.1 s). A status (the whole jet landing whole; every piece landing where
+the jet lands; breaking into drops, which land there too) and figures (range, top, flight, the
+piece at the nozzle and at the top, the thickening, Re at the nozzle with "turbulent in a pipe
+above 2000", Re in a straw with "laminar below 500", whole for, the drops, whole from). The
+clock only places each parcel by its age; a slider moves the jet as it flies. **Nothing is
+held**: the valve's "Pieces" shows the answer from the start, on the whole jet's dashed path (the
+rule of 2026-12-15). "The trick": water that left the nozzle at equal moments as dots on the
+arc, crowding and thickening at the top, a run of them coloured as a piece. Topics flow and
+momentum; the lesson first order (the ripple's growth, in "How it is computed"). Nine equations
+on the page (eight in the background, one in how it is computed), fifteen with the checks'. No
+sound. The preview cuts the page's jet every 0.6 s.
+
+**Left out, and said:** the air (it slows a short piece a little more than the jet, whose body
+behind the tip it hardly touches); the valve's own opening and closing (a slower, spraying
+tail); how a piece's ends round off and pull in (its parcels move, its centre does not); the
+jet's squeezing and stretching on the way, which change how fast a ripple grows (the breakup
+time is a straight jet's of the same nozzle); ripples from the pump and pipes, which only
+shorten the jet; turbulence from a nozzle without calming.
+
+**Checked by** `tests/unit/test_experiment_arcs.py` (10 tests): the page's jet, 4.43 m/s,
+0.22 L/s, 2.00 m, twice the head, 0.50 m, 0.64 s, landing and top by the path; no angle
+farther, 30° and 60° alike at 1.73 m, no arc above the head, 6.00 m from 3 m; 3.13 m/s, 4.76 mm,
+1.19, the flow the same along the jet, Bernoulli; 44 cm, 31 cm, 4.1 mm, every parcel on the arc,
+the centre under it by `g·Δt²/24` and falling at `g`; Re 35 300 and 63 against 2000 and 500; 0.45
+Å, 18.3, 0.084 s, 1.54 s, 2.4, 6.82 m, 36 mm, 15 mm, a drop one wavelength, Kooij's eq. 7, the
+same breakup at any speed; whole from 4.5 mm, the halving's edge, 2 mm breaking after 0.18 s, 28 %,
+3.8 mm, wider nozzles longer, the edges of the search; the refusals; the six checks and their
+words' figures. `arcs-page.test.tsx` (6 tests): the views and fifteen legends, the pieces landing
+2.00 m away; the open valve, whole for 1.54 s; 2 mm into drops after 0.18 s; 3 m, 6.00 m; the
+growth's and the range's "Set it up"; the preview. The port (`simulate/arcs.ts`) is held to the
+engine over the constants, six nozzles' breakup and eight jets (the page's, 30°, 60° with a longer
+piece, 2 mm, 1 mm from 3 m, 20 mm from 5 m at 85°, the lowest head nearly level, 4.5 mm steep and
+high) with their figures, places, speeds and radii at seven ages and their pieces' centres
+(`simulate.test.ts`, 3 tests).
+
+**Its checks** (six, `domain/checks/arcs.py`; read on 2026-12-19: Wikipedia from its wikitext,
+Bush's notes from MIT's PDF, Kooij et al. from the UvA repository's PDF and arXiv): `range`, the
+page's jet, 2.000 m against "d = v² sin(2θ)/|g|" and Torricelli's `√(2gh)`, exact; `thicker`
+(derived), 1.1892 at the top against Bush's `r/a = (1 + 2gz/U0²)^(−1/4)` with `z = −H`, exact;
+`sag` (derived), the centre of a 0.1 s piece 4.086 mm under the arc against 10 000 parcels
+averaged by hand on the source's path, 10⁻⁸ off, allowed 10⁻⁶; `wavelength`, 36.08 mm against
+the growth rate's maximum found by hand, `ka` = 0.69702, 36.057 mm, 0.06 % off, allowed 0.1 %
+(the sources' three digits); `breakup`, 6.82 m against Kooij et al.'s eqs. 4 and 6, exact;
+`growth`, a 1 cm jet's e-fold 0.1175 s against Bush's `2.91·√(ρR₀³/σ)` = 0.1205 s ("about 1/8
+s"), 2.5 % off, allowed 3 % (√8 = 2.83 against 2.91, viscosity 0.4 %).
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## Fire from air (`experiments.piston`)
+
+**The exhibit** (2026-12-19, the tenth series, `docs/plan.md` #10). A fire piston: a narrow
+tube closed at one end, a piston with a tight seal, a tuft of cotton or char cloth in a hollow at
+its tip; pushed in hard and fast, the air gets hot enough to light the tinder, pushed in slowly
+nothing happens. A classic with no model at the museum: the Explorer list of 2026-12-17 has no
+fire piston (its «Feuer-Tornado» is the fire whirl, `tornado`), so the page names none. Title
+"Feuer aus Luft", short "Feuerkolben"; `en` "Fire from air", short "Fire piston". The page shows
+the physics of the demonstration; it says nothing of how to build one or of lighting things.
+
+**The model** (`domain/experiments/fire_piston.py`, the page `piston`). **Without loss** an ideal
+gas keeps `T·V^(γ−1)` and `p·V^γ` (Wikipedia, "Adiabatic process"), `γ` = 7/5: squeezed `r`
+times, `T₀·r^(γ−1)` and `p₀·r^γ`, and the hand's work `p₀V₀(r^(γ−1) − 1)/(γ−1)` (the article's
+work integral, with `α = 1/(γ−1)`); at the room's temperature Boyle's `p₀·r` and `p₀V₀·ln r`.
+**The push**: the piston at an even speed over `t_s`, then held as long again. **The wall**
+(derived): the air cools by `(T − T₀)/τ` (Newton's law of cooling, Wikipedia), `τ` the air's heat
+per volume, `p/((γ−1)·T)`, over the wall's pull, `k(T)·(j₀₁²/R² + π²/ℓ²)`, the decay rate of the
+slowest pattern of the heat equation in a closed cylinder of radius `R` and the column's length
+`ℓ` with its walls at the room's temperature (`j₀₁` = 2.40483, Wikipedia's "Bessel function");
+`k` of standard air read linearly in the TPRC's table, 100 to 1500 K (Wikipedia's "List of thermal
+conductivities", TPRC vol. 3 pp. 511–512), independent of the density ("Thermal conductivity and
+resistivity", which adds "up to about 10 atmospheres"). So squeezed air holds its heat longer: `r`
+times the heat in each cubic centimetre, drained no faster. **The run**: `dT/dt = −(γ−1)·T·V̇/V −
+(T − T₀)/τ` and `dW/dt = −p·V̇` by classical Runge–Kutta, at least 480 equal steps over the push
+and none longer than a quarter of the shortest `τ` the push can reach (`k` at the hottest the air
+can be, `v·a + b/v` at the stroke's start or end), as many again for the hold; the heat into the
+wall is the work less `n·c_v·(T − T₀)`. **The tinder**: alight once the air's hottest reaches its
+ignition temperature, cotton 455 °F (Wikipedia, "Fire piston"), paper 506 K (Oberlin College's
+lecture demonstration 4B70.10), char cloth 349 °C (Wikipedia, "Char cloth", the low end of
+charcoal's 349–455 °C); the least squeeze at a push and the slowest push at a squeeze by forty
+halvings, the hottest tested to grow with `r` and fall with `t_s`. **Assumed**: the page's piston
+6.5 mm across (the middle of Wikipedia's 6–7 mm), 10 cm of air, 20 °C and 101 325 Pa; the start
+3:1 in a tenth of a second. Bounds: 3 to 30 mm, 5 to 50 cm, 1 to 40 times, 1 ms to 20 s,
+−50 to 60 °C.
+
+**What checking found.** The row's "adiabatic `T·V^(γ−1)`" holds as Wikipedia's "Adiabatic
+process" states it, with its worked engine (10:1 from 300 K, 753 K, 2.51 MPa); UC Santa Barbara's
+lecture demonstration 52.24 works a fire syringe at 15:1 (44.3 atm, 870 K from 295 K) and says a
+slow push stays "(at least roughly) constant"; Oberlin's 4B70.10 the same at 15 (890 K, paper at
+506 K). Wikipedia's "Fire piston" gives "about 25 to 1", bores of 6–7 and 14 mm, cotton's 455 °F;
+its tinder "over 400 °F (260 °C)" mis-converts (400 °F is 204 °C) and is not used. Its "Tinders
+that ignite at a very low temperature work best", naming char cloth, sits beside "Char cloth"'s
+349–455 °C for charcoal, above cotton's 235 °C: char cloth is the better tinder because it holds
+an ember, which the page says, not because it lights sooner. `γ` for dry air: 1.400 at 20 °C,
+1.393 at 400 °C ("Heat capacity ratio"); the model keeps 7/5. No source was found for how fast a
+fire piston's wall takes the heat: the demonstrations' pages (UCSB, Oberlin, Purdue 3E-03,
+Colorado State) give none, Melbourne's, the RSC's *Chemistry Education Research and Practice*
+paper (C4RP00008K) and an ASEE paper refused the fetch, and the RSC's *Education in Chemistry*
+"Fire pistons" (2012) gives "16:1 … around 900 K" (888.6 K from 20 °C) and "a 1 cm bore will
+require a mere 120 N" without its reckoning (it fits Boyle's 16 atm, 15 atm over the room's, not
+the adiabatic 48.5): not used. So `τ` is derived and counts conduction through still air only;
+the page says its slowest push is an upper bound. What it finds: without loss cotton needs a
+squeeze of only 3.96, at a tenth of a second 5.7; real pistons squeeze 25, which the page puts
+down to what it leaves out.
+
+**What it shows** (6.5 mm, 10 cm, 20 °C). 3.32 cm³ of air. Squeezed to a third in a tenth of a
+second: 128.2 °C (181.8 °C without loss), 4.16 bar, 10.4 N at the end, 0.435 J of which 0.125 J
+into the wall; cotton does not light. To a 25th: 789.2 °C and 91.8 bar without loss, 2.21 J
+(1.08 J at the room's temperature); in a tenth of a second 634.1 °C, 257 N, 1.95 J of which
+0.19 J into the wall, and cotton lights up to a push of 2.3 s. Cotton without loss at 3.96, paper
+3.91, char cloth 6.56; with the wall, cotton at 4.1 in 10 ms, 5.7 in 0.1 s, 15.7 in 1 s, 29.4 in
+3 s, not even 40 in 10 s; char cloth 9.6 in 0.1 s. `τ` 62 ms at the start, 0.30 s at the end of
+the 25:1 push. A 14 mm bore: 4.4 in 0.1 s, but 4.6 times the force. A push of 20 s at 2:1 ends
+0.24 % above Boyle's pressure, 0.7 K warm. Wikipedia's engine: 753.6 K.
+
+**The page.** "Push and watch": the piston from the side (the tube to scale along its length,
+wider across; the air tinted by its heat, the piston with its rod and handle, the tinder at its
+tip flashing, or char cloth glowing, once the air has reached its ignition temperature; the
+squeeze's mark under the tube, the air's temperature and pressure and the push's own time above
+it), and the chart of the air's temperature through the push and the hold, without loss dashed,
+the tinder's ignition temperature as a line and the moment as a dot. Buttons "Push" and "Just
+enough" (the least squeeze at this push, up to the slider's next tenth); the tinder (cotton,
+paper, char cloth) and the wall (takes heat, insulates as an ideal); sliders for the squeeze
+(2–30, marks at 15 and 25), the push's time (5 ms to 20 s, logarithmic, a mark at 0.1 s), the bore
+(4–20 mm, marks at 6.5 and 14) and the room (−20 to 40 °C, marks at 20 and 27); a status (how hot
+the air gets, whether the tinder catches) and nine figures (the hottest, without loss, the
+pressure and the force at the end, the work and what went into the wall, the squeeze needed at
+this push, the slowest push that lights it, `τ` at the start). The push is drawn in 0.8 to 3 s,
+its own clock shown. **Nothing is held**: "Just enough" sets the page's answer (the rule of
+2026-12-15). For a reader who asked for reduced motion a push goes straight to its end. "The
+trick": the hottest against the squeeze for pushes of 10 ms, 0.1 s, 1 s and 10 s and without loss,
+cotton's line across. Topics heat and energy; the lessons first order and numerics. The
+mathematical background links the Magdeburg hemispheres (a sudden expansion cools) and the
+Stirling engine. **No route**: the defaults carry the piston, the push, the wall and the tinder;
+the port (`simulate/piston.ts`) is held to the engine over the table, six conductivities, the
+tinders and eight pushes (the page's start, 25:1 fast and in a second, without loss, no squeeze,
+the narrowest and shortest pushed most and slowest in the coldest room, the widest and longest
+fastest in the hottest, a 14 mm bore) with their steps, time constants, shares, runs and figures.
+The page adds six equations (five in the mathematical background, one in how it is computed),
+eleven with the checks'. No sound. The preview pushes the page's piston to a 25th every three
+seconds.
+
+**Left out, and said:** air stirred by the moving piston and the first moments near the wall
+(both make the loss larger), the tinder's own warming, a leaking seal, the piston slowing as the
+pressure builds, the glass warming, `γ` falling when hot, air above ten atmospheres, the burning.
+
+**Checked by** `tests/unit/test_experiment_piston.py` (19 tests): the page's piston, 3.32 cm³;
+a third, 181.8 and 128.2 °C, 4.16 bar, 10.4 N, 0.435 and 0.125 J; a 25th, 789.2 °C, 91.8 bar,
+2.21 and 1.08 J, against the closed forms; 753.6 K; 634.1 °C, 257 N, 1.95, 1.76 and 0.19 J,
+2.3 s; 235 °C, 233 °C, 349 °C, 3.96, 3.91, 6.56; 4.1, 5.7, 15.7, 29.4 and none; 9.6; 62 ms,
+0.30 s and `τ` by hand; 4.4 and 4.6; the TPRC's table; Boyle within a quarter of a percent; the
+hottest growing with the squeeze and falling with the push's time on three bores; four times the
+steps change the hottest by less than 10⁻⁴ K; the run's push and hold; the refusals; the five
+checks and their words' figures. `piston-page.test.tsx` (6 tests): the views, eleven legends,
+128 °C too cold; "Just enough" at 5.7 and the flash; char cloth at 9.7 and its glow; 182 °C with
+the ideal wall; Wikipedia's engine and the slow push set up; the preview. `simulate.test.ts`
+(4 tests).
+
+**Its checks** (five, `domain/checks/piston.py`; read on 2026-12-19: Wikipedia's articles from
+their wikitext, UCSB's and Oberlin's pages from their HTML): `engine`, 10:1 from 300 K without
+loss, 753.6 K against "Adiabatic process"'s worked engine ("753 K") and `T·V^(γ−1)`, exact;
+`ucsb`, 15:1 from 295 K, 44.31 atm against UCSB's "(1 atm)(15)^1.40 = 44.3 atm", exact; `cotton`
+(derived), the least squeeze without loss for cotton's 455 °F from 20 °C, 3.956 against
+`(T_z/T₀)^(1/(γ−1))`, exact; `work`, 25:1 of the page's 3.318 cm³ without loss, 2.206 J against
+the article's `−W = α·P₁V₁((V₂/V₁)^(1−γ) − 1)` and "Fire piston"'s "about 25 to 1", exact;
+`slow`, 2:1 in 20 s with the wall, 203 140 Pa against Boyle's 202 650 Pa, 0.24 % off, allowed 1 %,
+with UCSB's "If you do this slowly … the temperature remains (at least roughly) constant".
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## The ballistic pendulum (`experiments.ballistic`)
+
+**The exhibit** (2026-12-19, the tenth series, `docs/plan.md` #2). A box full of sand hangs on
+four rods and stays level as it swings; the visitor throws a tennis ball into it, the ball sticks
+in the sand, the box swings out and a drag pointer stays at the largest swing. Turned round, the
+box offers a hard board, off which the ball bounces back: does the box swing less far, or
+further? A classic with no model at the museum: its Explorer list of 2026-12-17 has no ballistic
+pendulum («Pendelreihe» is Newton's cradle, `cradle`; «Impulsschleuder» the ball cannon,
+`cannon`), so the page names Benjamin Robins, who invented it in 1742, and not the museum. Title
+"Das ballistische Pendel", short "Ballistisches Pendel"; `en` "The ballistic pendulum".
+
+**The model** (`domain/experiments/ballistic.py`, the page `ballistic`). **The pendulum**: its
+mass `M` and, from the axis down, the point struck `i`, the centre of gravity `a`, the centre of
+oscillation `o` (`I = M·a·o`, Wikipedia's equivalent length `ℓ = I/(M·a)`) and the ribbon `r`;
+the box on four rods (a parallelogram, Ackley's linkage) translates, so it is one point at the
+rods' length, all four at `L`. **The hit**, too short for the pendulum to move: the ball meets the
+pendulum's mass at the point struck, `M_s = M·a·o/i²` (Robins' "compound ratio", his 42 lb ½ oz),
+and by Newton's law of restitution sets it off at `V = (1 + e)·m·v/(m + M_s)`, itself leaving at
+`v' = (m − e·M_s)·v/(m + M_s)` (Wikipedia's "Coefficient of restitution"); `e = 0` stays in the
+sand or the wood. **The swing**, `J·θ'' = −μ·g·sin θ` with `J = M·a·o (+ m·i²)`, `μ = M·a (+ m·i)`
+(the ball counted while it stays), from `θ = 0` at `ω = V/i`, solved exactly by DLMF 22.19.3,
+`θ = 2·am(ωt/2, 2ω₀/ω)`: below `κ = ω/(2ω₀) = 1` as `sin(θ/2) = κ·sn(ω₀t | κ²)`, over the top as
+`θ = 2·am(κω₀t | 1/κ²)` (rods, not strings), Jacobi's functions and `K` the shared pendulum's
+(`pendulum.py`, its fingerprint now ballistic's too); the period `4K(κ²)/ω₀`, a turn over the top
+`2K(1/κ²)/(κω₀)`, none at `κ = 1`. **Back from the ribbon**: the chord `c = 2r·sin(θ_max/2)` gives
+`v = (c/r)·√(g·μ·J)/(m·i)` as if the ball stayed in (German Wikipedia's `((M + m)/m)·√(2gL(1 −
+cos φ))` for the box, Hutton's rule for Robins' pendulum). **Energy**: the swing's `½Jω²`, the
+ball's `½mv'²` and the rest, by the balance, heat. **The exhibit's**: 1 kg of box and sand on 1 m
+rods, a tennis ball of 57.7 g (the ITF's 56.0 to 59.4 g) at 15 m/s, the hard face `e = 0.75` (the
+ITF's drop test gives 0.73 to 0.76); **Robins'**: 56 lb 3 oz, 52, 62⅔ and 66 in, the ribbon at
+71⅛ in, the ball 1/12 lb at the speed that draws the ribbon 17¼ in. Bounds: a pendulum of 0.05 to
+200 kg and 0.05 to 5 m, `a ≤ o`; a ball of 0.1 g to 10 kg at naught to 2000 m/s; `e` naught to
+one. No route.
+
+**What checking found.** The row was written from memory. Robins' *New Principles of Gunnery*
+(1742) was read in the 1805 edition with Hutton's notes (London, F. Wingrave; the scans
+`bub_gb_3j8FAAAAMAAJ` and `newprinciplesgu00wilsgoog` at the Internet Archive), Prop. VIII,
+pp. 84–90, its fractions read from the page images (62⅔, 42 lb ½ oz, 71⅛, 17¼, 1/504, 1/505):
+his example reckons 1641 ft/s, Hutton's note "1624 = 3.216 × 505" and, by his corrected rule
+`v = 614.58·g·c·(p + b)/(b·i·r·n)` (from his *Tracts*, 1786), "1669 or near 1700 feet". Robins'
+first rule let the point struck rise like the centre of oscillation and read `√(i/ℓ)` = 1.026
+times too slow; the page's exact compound pendulum gives 1673 ft/s, 510.0 m/s, Hutton's rule by
+hand 1671.9 (the page takes Robins' 62⅔ in, the rule his 253 s, which with today's gravity give
+62.60 in: +0.05 %; the rule counts the ball at the centre of gravity: +0.04 %; its 614.58 is 60/π
+times 32.18 ft/s²: −0.02 %). Robins also warned that a ball shattering on the bare iron, its
+pieces flying back, would not "ascertain the velocity": the page's bounce. Wikipedia's
+"Coefficient of restitution" gives the velocities after a hit and the energy lost, `ΔT = −(1 −
+e²)·½·m_a·m_b/(m_a + m_b)·(u_a − u_b)²`, and `e = √(h/H)`; its "Tennis ball" the ITF's masses and
+drop test. "Pendulum (mechanics)" gives the period `4K` (and the compound pendulum's `ℓ = I/(mr)`)
+with its example of 1 m at 10°, 2.0102 s; DLMF §22.19 the motion from the bottom (22.19.3). The
+task's "large-amplitude period, numerics": the swing has an exact solution, so the page takes no
+time step; a Runge–Kutta step of 0.1 ms meets it to a millionth of a degree (the tests), and the
+page links `second_order` only. HyperPhysics' "Ballistic pendulum" (the dissipative hit) and
+English and German Wikipedia's derivations hold as the task had them. Ackley's 1962 rule
+(Wikipedia) and the air-gun tests in English Wikipedia's gallery were read and not used: the
+gallery gives no swing to check against.
+
+**What it shows** (the page's box and tennis ball). Stuck in the sand the box moves off at
+0.818 m/s and swings to 15.0°, its point struck rising 3.41 cm, the chord 26.1 cm; the swing keeps
+5.5 % of the ball's 6.49 J, 94.5 % turns into heat; a swing takes 2.015 s, a small one 2.006 s.
+Off the board the ball bounces back at 9.82 m/s, the box moves off at 1.43 m/s and swings to 26.4°,
+10.5 cm up, `(1 + e)²` = 3.06 times as high, though 15.8 % of the energy is in the swing, 42.8 %
+flies off with the ball and only 41.4 % turns into heat; read from the swing as if the ball had
+stayed in, 26.25 m/s instead of 15. The momenta: 0.87 kg·m/s before; off the board the box 1.43,
+the ball 0.57 back. From 115 m/s (stuck) or 65.6 m/s (bounced) the box goes over the top.
+Robins' pendulum resists at the wood as 42.03 lb (his 42 lb ½ oz), the ball the 504th part of it;
+the wood moves off at the 505th part of the ball's speed and keeps 0.2 % of its energy; 13.9°,
+1.94 in of rise (his versed sine 1.93939), 200 small swings in 253.1 s (his 253).
+
+**The page.** "Werfen und messen": the box of sand on its rods from the side (or Robins' iron
+pendulum with its wood, to his inches, the clamp and the ribbon drawn out under it), the ball
+flying in from the left drawn slowed (0.3 s), sticking in the sand, going into the wood, flying
+back or dropping off a hard face; the scale round the axis (the box's right pivot) with the rods'
+needle and the drag pointer at the highest angle reached; beside it the angle since the hit over
+two swings (two turns over the top), exact, the largest swing dashed, the moment a dot. Choices:
+the pendulum (box of sand; Robins 1742, which sets his ball and the speed of his 17¼ in) and the
+face (sand or board; wood or iron). Buttons: Start/Pause and Restart (`play-controls`). Sliders:
+the ball (5 g to 2 kg, log, marks at 37.8 and 57.7 g), its speed (1 to 1000 m/s, log, marks at 15
+and 510), the box (0.2 to 50 kg, log) and its rods (0.25 to 3 m), both for the box only, and the
+hard side's `e` (marks at 0.75). A status (ready; in the sand or the wood; bounced back; bouncing
+off but following on; the swing and its rise or ribbon; over the top) and figures (the pendulum's
+speed after the hit, the largest swing, the rise, the chord, the speed read from it, the rise
+against sticking, the ball's speed back, the heat, the period). **Held**: the swing's figures
+and the answer's sentence, the port's `higher` (3.06 at `e` = 0.75), until the first throw or the
+answer is asked for; no button sets it. "The trick": the momenta as arrows, before the hit, the
+ball in the sand, the ball bounced back (the box's arrow longer by the ball's backwards one), with
+the heat. Topics momentum and energy; the lesson `second_order`. Nine equations on the page (seven
+in the background, two in how it is computed), fifteen with the checks'. No sound. The preview
+throws the page's ball into the sand and off the board in turn, four seconds each.
+
+**Left out, and said:** the air's drag and the axis's friction (the swing goes on undamped); the
+rods' mass; how long the hit lasts and any swing during it; spin and a hit off the line through
+the axis; the sand and splinters thrown up; a restitution that changes with the speed.
+
+**Checked by** `tests/unit/test_experiment_ballistic.py` (15 tests): the page's box and tennis
+ball, the ITF's 57.7 g and 0.73 to 0.76; stuck, 0.818 m/s, 15.0°, 3.41 cm, 26.1 cm, 2.015 and
+2.006 s; momentum kept, 5.5 % and 94.5 %, 6.49 J, the shares summing to one, none lost at `e = 1`;
+bounced, 9.82 and 1.43 m/s, 26.4°, 10.5 cm, `(1 + e)²` at every `e`, 15.8, 42.8 and 41.4 %, the
+momenta 0.87, 1.43 and 0.57, 26.25 m/s; the speed read back as German Wikipedia's; over the top
+from 115 and 65.6 m/s, the edge `κ = 1`; the swing against a stepped one (Runge–Kutta, 0.1 ms) at
+five speeds both ways, a minute in, the quarter period, the turns; Wikipedia's 2.0102 s; Robins'
+42.03 lb, 504 and 505, 0.2 %, 17¼ in at 510.0 m/s, 1673 ft/s, Hutton's 1672 and 1669, 1641, 13.9°,
+1.94 in, 253.1 s, 37.8 g, 62.60 in; Hutton's 0.08 % in its three parts; the compound pendulum
+(a rod resists as a third of its mass); the refusals; the six checks and their words' figures.
+`ballistic-page.test.tsx` (6 tests): the views and fifteen legends, the ball ready and the answer
+held; thrown into the sand on faked frames, 15.0° and 3.41 cm; off the board, 9.82 m/s back and
+10.46 cm; Robins' ball at 510.0 m/s drawing 43.8 cm; Hutton's and the 10° "Set it up"; the
+preview. The port (`simulate/ballistic.ts`) is held to the engine over the constants, Robins'
+pendulum and five pendulums (the page's box, a heavy box on short rods, a light one on long rods,
+Robins', a rod struck at its foot) each with nine shots (stuck, bounced, a perfect bounce, none,
+over the top both ways, a heavy ball following on, Robins' ball, the edge `κ = 1`), their hits,
+figures and angles at seven times, and four ribbons each (`simulate.test.ts`, 3 tests).
+
+**Its checks** (six, `domain/checks/ballistic.py`; read on 2026-12-19: Wikipedia from its
+wikitext and rendered pages, Robins and Hutton from the Internet Archive's scans, the DLMF from
+its page): `textbook`, the page's box with the ball in the sand, the rise 0.03414 m against
+English Wikipedia's two steps (and HyperPhysics' dissipative hit), exact; `bounce`, off the board
+with `e = 0.75`, 0.10455 m against the restitution's `v_b` and the swing's energy, with the ITF's
+drop test, exact; `lost`, in the sand 94.545 % of the energy into heat, the page's balance against
+the restitution's `ΔT` at `e = 0`, exact; `reduced`, Robins' pendulum at the wood, 42.033 lb =
+19.066 kg against his compound ratio, exact; `hutton`, the speed read from his 17¼ in ribbon,
+510.01 m/s against Hutton's rule by hand, 509.59 m/s, 0.08 % off, allowed 0.2 %; `period`, the
+box on 1 m rods swung to 10°, 2.0102 s against Wikipedia's `4·√(L/g)·K(sin(θ₀/2))` (K summed by
+hand) and the DLMF's `4K`, exact.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## Music from a bucket (`experiments.bucket`)
+
+**The exhibit** (2026-12-19, the tenth series, `docs/plan.md` #12). A metal pin stands out of a
+box, shaken along its length by the music; alone it is all but silent. A cup, a jar or a bucket
+set on its tip by the bottom sounds loud and clear. Inspired by «Eimerradio» in the
+Technorama's special exhibition "Klangwelten" (OG 1; the Explorer list of 2026-12-17: the pin's
+sound cannot be heard, with the vessel on it more air moves, the object acts as a loudspeaker's
+membrane): the same play and the same explanation, so "inspired by" holds. Title "Musik aus dem
+Eimer", short "Eimer" (the site's own, not the museum's «Eimerradio»); `en` "Music from a bucket".
+
+**The model** (`domain/experiments/bucket_radio.py`, the page `bucket`). **A face's sound**: a
+rigid face of area `S` moving to and fro at the speed amplitude `U` gives the air `Π = ½·ρ·c·S·U²·r`,
+`r` its radiation resistance over `ρcS`; for a circular piston in a wall `r = 1 − J₁(2ka)/(ka)`
+(Aarts 2026, arXiv:2612.01816, Eq. 15), `½·(ka)²` while `ka ≪ 1` (his Eq. 18; arXiv:2610.20371),
+1 far up, highest 1.132 at `ka` = 2.57 ("the overshoot of Re Z near ka ≈ 2.5"). **In the open**: a
+face with its back closed (the pin's tip on its rod, a vessel with its lid) radiates into the whole
+space, half the piston's at low tones (Aarts' pipe, `¼·(ka)²`; Soares and Debut's monopole), the
+model's half at every `ka`: exact as `ka → 0`, 11 % under Aarts' pipe at `ka` = 1, 3.0 dB under a
+face beaming ahead far up. **The short circuit**: an open vessel's bottom pushes the air inside the
+other way and it leaves at the mouth, a second source of the opposite sign `d = h + 8a/(3π)` away;
+two such monopoles give `2·(1 − sin(kd)/(kd))` times one (derived: their far fields summed and
+squared over the sphere), so the open vessel is `r_wall·(1 − sin(kd)/(kd))`; with no depth that is
+exactly the low-frequency disc in free space of Mellow and Kärkkäinen (2005) as Soares and Debut give
+it, `(8/(27π²))·(ka)⁴·ρcS·U²`, `d = (8/3π)·a`; the depth added is the model's own. Open and closed are
+equally loud at `sin(kd)/(kd) = ½`, `kd` = 1.8955. **The level** at 1 m: `10·log₁₀(Π/1 pW) −
+10·log₁₀(4π)`, the power spread over a sphere (Wikipedia, "Sound power", `L_W = L_p +
+10·log₁₀(A_S/A₀)`). **J₁** by Bessel's integral, the midpoint rule in `⌊x⌋ + 40` points, exact for
+this periodic integrand; below `ka` = 1 the resistance from its series, below `kd` = 0.1 the short
+circuit from its own. Air at 20 °C: 343 m/s, 1.2041 kg/m³ (Wikipedia). **Assumed**: the pin's tip
+3 mm across; a cup 6 cm by 9 cm deep, a jar 8 by 12, a bucket 24 by 25; the pin at 2 mm/s; the same
+speed with and without a vessel. Bounds: a tip of 1 to 10 mm, a bottom from the tip to 60 cm, naught
+to 60 cm deep, 0.01 mm/s to 10 cm/s, 20 Hz to 20 kHz. Closed forms; no time loop, no route.
+
+**What checking found.** The row was written from memory. Kinsler, Frey, Coppens & Sanders'
+*Fundamentals of Acoustics* was not read; the piston in a wall, its low end and its value at `ka` = 1
+(0.423) are quoted from Aarts' two preprints of 2026 (arXiv, read from the PDFs), who sets the piston
+beside the unflanged pipe and a spherical cap: "The resistance of the pipe is half that of the piston,
+because the pipe radiates into the full space and the piston into a half space only". The row's
+"(ka)²/2 for ka ≪ 1" holds for a piston in a wall only; neither pin nor bucket stands in one, so the
+page halves it, and Aarts' pipe at `ka` = 1 (0.238, the cap 0.316) shows the halving 11 % low there.
+The task's "unbaffled source's short circuit" holds: Soares and Debut (Tecniacústica 2023,
+arXiv:2403.13401) give the monopole, the dipole as two opposite monopoles and Mellow and
+Kärkkäinen's free disc; the page meets the disc exactly. German Wikipedia's "Akustischer
+Kurzschluss" was read for the words. Springer's open-access chapter of Garrett's *Understanding
+Acoustics* could not be fetched. The task's "the bucket's mass loading the pin, if a source gives
+it": none was found that fits the museum's unknown driver, so the pin moves at its own speed under
+any vessel, said as assumed, and the gain is that at the same speed. The museum's illustration shows
+a jar held by hand on the pin, its lid on.
+
+**What it shows** (440 Hz, 2 mm/s). The pin swings 0.72 µm; its tip has `ka` = 0.012 and `r` =
+3.7·10⁻⁵, the bucket's bottom `ka` = 0.97, 0.40 in a wall, 0.36 open: 9800 times the tip's, times
+6400 for the area 63 million, 78.0 dB. The pin alone −17.7 dB at 1 m (9.4 dB at 10 kHz), the open
+bucket 60.3 dB, with its lid 57.7. The bucket's path 35.2 cm, open as loud as closed at 294 Hz, the
+open one 8.7 dB under the closed at 100 Hz and 14.6 dB at 50 Hz. Deep down, the lid on, the gain is
+`40·log₁₀(D/d)`: 76.1 dB for the bucket, 57.0 for the jar, 52.0 for the cup; twice as wide, 12.0 dB.
+
+**The page.** "Aufsetzen und hören": the box, the pin and, set on, the vessel in section (to scale,
+its walls flared a little, a lid if on), rings spreading as strong as the level at 1 m, the pin and
+vessel shaking (drawn, much exaggerated) while the clock runs; under it the level at 1 m from 50 Hz
+to 10 kHz, the pin alone and, set on, the vessel open and with its lid (the one not chosen dashed),
+the tone now a dot. Choices: the vessel (cup, jar, bucket: a choice sets it on) and the top (open,
+lid). Buttons: "Aufsetzen"/"Abnehmen", Run/Pause (`play-controls`). Sliders: the tone (50 Hz–10 kHz,
+log, a mark at 440), the bottom across (2–40 cm, marks at 6, 8, 24), the depth (0–40 cm, marks at 9,
+12, 25), the pin's speed (0.2–20 mm/s, log, a mark at 2). A status (the pin alone; with the vessel,
+its level and the gain) and figures (the pin alone, with the vessel, louder by, with a lid, open,
+deep down, where open and closed meet, the swing, bottom over tip, `ka`); the vessel's own figures
+and curves only once it is on. **Nothing is held**: "Aufsetzen" sets the page's answer (the rule of
+2026-12-15). **Sound**, muted until switched on (`useGlidingTones`, one sine at the tone as loud as
+it is at 1 m, 70 dB full; silent above 4 kHz; nothing stored). "The trick": the area counts twice,
+`r` over `ka` on log scales, the piston in a wall dashed, the closed face in the open, the open
+bucket, dots for the tip and the bottom at 440 Hz. Topic sound; no course lesson. Seven equations on
+the page (six in the background, one in how it is computed), thirteen with the checks'. The preview
+sets the bucket on and takes it off every three seconds.
+
+**Left out, and said:** the driver (a real one slows under the vessel's mass, so the real gain is
+smaller); the bottom's bending, the walls and the hand; the air in the vessel as a tube with its own
+resonances; the box under the pin; the room's echoes; how the ear weighs the tones.
+
+**Checked by** `tests/unit/test_experiment_bucket.py` (15 tests): the page's sizes, 80 times across,
+6400 the area; 0.72 µm; `ka` 0.012 and 0.97, `r` 3.7·10⁻⁵, 0.40, 0.36, 9800, 63 million; −17.7,
+60.3, 78.0, 57.7 and 9.4 dB; the level against `½ρcSU²r` by hand; the piston's `½·(ka)²`, its ripple
+within Aarts' `π^(−1/2)·(ka)^(−3/2)` and its overshoot 1.132 at 2.57; Bessel's integral against his
+series, four tabulated values, the asymptotic form and the series meeting it at `ka` = 1; the half 11 %
+under the pipe and 3.0 dB far up; the short circuit against two monopoles summed over the sphere;
+35.2 cm, 1.8955, 294 Hz, −8.7 and −14.6 dB; the free disc; 76.1, 57.0, 52.0 and 12.0 dB; the
+refusals; the six checks and their words' figures. `bucket-page.test.tsx` (5 tests): the views and
+thirteen legends, the pin alone and nothing of the vessel's, the sound off; the bucket set on, 60.3
+and 78.0 dB, and off again; the jar with its sizes and its lid; two "Set it up"s; the preview. The
+port (`simulate/bucket.ts`) is held to the engine over the constants and vessels, J₁ at nine
+arguments, the resistance and the short circuit on both sides of their series, three levels, and
+seven vessels (the cup, jar and bucket open, the bucket with its lid, a plate, the widest and deepest
+on the narrowest tip at the fastest speed, the narrowest closed at the slowest) with their paths,
+corners and figures at nine tones (`simulate.test.ts`, 3 tests).
+
+**Its checks** (six, `domain/checks/bucket.py`; read on 2026-12-19: Aarts' two preprints and Soares
+and Debut from the arXiv PDFs, Wikipedia from its wikitext): `pin`, the pin alone at 440 Hz,
+−17.70 dB against a monopole `Π = |Q|²/(8πρc)`, `Q = iωρSU` and the sound power level, 6·10⁻⁶ off,
+allowed 10⁻⁴; `ka_one`, the bucket's bottom in a wall at `ka` = 1 (454.9 Hz), 0.4232752 against
+`1 − J₁(2)` by Bessel's series and Aarts' 0.423, exact; `closed_face`, the bucket with its lid there,
+the page's 0.2116 against Aarts' pipe 0.238, 11 % off, allowed 33 % (his cap over his pipe);
+`free_disc`, a plate 4 cm across with no depth at 50 Hz, 6.76·10⁻⁹ against Mellow and Kärkkäinen's
+`(16/(27π²))·(ka)⁴`, 7·10⁻⁵ off, allowed 10⁻³; `two_sources` (derived), the open bucket over its lid
+at 100 Hz, −8.68 dB against two opposite monopoles averaged over the sphere in 20 000 rings, exact;
+`low_gain` (derived), the closed bucket over the pin at 50 Hz, 76.12 dB against `40·log₁₀(240/3)`,
+1.1·10⁻⁴ off, allowed 10⁻³.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## The bottle organ (`experiments.bottles`)
+
+**The exhibit** (2026-12-19, the tenth series, `docs/plan.md` #13). Eight equal bottles in a row,
+each with some water; blown across the mouth, each hums a deep, round tone, the higher the more
+water it holds, and with the right levels the eight play a scale. A classic with no model at the
+museum: its Explorer list (2026-12-17) has no bottle organ and no Helmholtz resonator, so the page
+names none. Title "Die Flaschenorgel", short "Flaschen"; `en` "The bottle organ".
+
+**The model** (`domain/experiments/helmholtz.py`, the page `bottles`). **Helmholtz's formula**
+`f = (c/2π)·√(A/(V·L′))` (Wikipedia, "Helmholtz resonance"), the air in the neck a mass `ρAL′` on
+the body's air as a spring `ρc²A²/V` (German Wikipedia, "Helmholtz-Resonator"), `L′ = L + 1.5·r`
+for a neck whose outer end stands free (Monteiro, Stari, Cabeza and Martí 2018, arXiv:1805.04014;
+Irvine, Vibrationdata Newsletter, January 2004), `c = 331.3·√(1 + θ/273.15)` (Wikipedia, "Speed of
+sound", as `vowels` and `pipes`). **The scale**: the formula goes as `1/√V`, so `s` equal-tempered
+semitones (`2^(1/12)` each, Wikipedia, "Equal temperament") take the air to `2^(−s/6)`, the same
+levels for every bottle, three quarters full for the octave. **Where it fails**: the formula holds
+"only in the limit when the wave-length is indefinitely great in comparison with the dimensions of
+the vessel" (Rayleigh, *The Theory of Sound* II §303; Monteiro et al.: "valid provided that the
+linear dimensions are smaller than the typical wavelength"). The page's tone takes the neck as a
+pipe of length `L′`, open to the room and closed below by the body's air as a spring:
+`x·tan x = A·L′/V`, `x = 2πfL′/c` (derived), the formula while `x ≪ 1`, under it by
+`1/√(1 + A·L′/(3V))` to the next order, 5 % under it once `x` = 0.52 (the neck a twelfth of the
+wavelength), and `c/(4L′)` with no air left, the neck alone a pipe closed by the water. The root by
+halving on `x·sin x − q·cos x` in `[0, π/2]`; the level for a tone, and the scale's eight, by
+halving over the share filled. **The bottles**: Monteiro et al.'s bottle of tea (435 cm³ to the
+neck, the neck 29.0 mm across and 70 mm long), Irvine's 2-litre bottle (2 L, the neck 0.875 in
+across and 1.2 in long), a 75 cl wine bottle (750 cm³, the neck 18.5 mm across and 9 cm long with
+the shoulder's narrow part); the bodies' widths are assumed (7, 6.5 and 10.4 cm: they shape only
+the drawing, the tone knows the air's volume), and so is all of the wine bottle. Bounds: a body 2
+to 30 cm across holding 20 mL to 10 L, a neck 5 mm to 6 cm across (narrower than the body) and
+naught to 30 cm long, −30 to 60 °C. Closed forms and halvings; no time loop, no route.
+
+**What checking found.** The row was written from memory. Wikipedia's "Helmholtz resonance" holds;
+its `L + 0.3·D` is one end's correction, and the bottles' sources take both ends, `L + 1.5·r`
+(Wikipedia's "Acoustic resonance": `L + 0.75·d` unflanged, after Raichel). Rayleigh II §303–307
+was read from the Internet Archive's scan (its formulas lost in the text layer): his flanged end
+lies between `π/4·R` and `8/(3π)·R`, "probably not far from ·82 R", which with Levine and
+Schwinger's unflanged 0.6133 (Wikipedia, "End correction") makes 1.43 radii; Wolfe (UNSW,
+"Helmholtz Resonance") takes 0.6 outside and one radius inside, "very approximately". No source
+read gives the tone of a bottle nearly full: the neck as a pipe is derived and said so. Measured
+bottles: Monteiro et al. fit the speed of sound to their tea bottle's blows, 345(5) m/s at 22.3 °C;
+Irvine blew four bottles, each a little under his formula (3.8 to 12.9 %, his volumes the labels'
+contents); Barro et al. (arXiv:2305.07483) found their smallest volumes up to 34 % under it and
+where the neck ends "cannot be defined unambiguously". Their measurements give no level-by-level
+tones, so the page's tone near full stands on the derivation alone. The body's own wave (a tall
+bottle's air not one spring) and the shoulder are left out, said.
+
+**What it shows** (the wine bottle, 750 cm³ in a body 7 cm across and 19.5 cm tall, the neck
+18.5 mm across and 9 cm long, 10.4 cm with its ends of 1.39 cm; 343.2 m/s at 20 °C). Empty 100.8 Hz,
+G2 and 49 cents, the formula 101.5 Hz, 0.6 % above. The formula's scale: 0, 20.6, 37.0, 43.9, 55.5,
+64.6, 71.9 and 75.0 % full. Three quarters full (562.5 mL) the page's tone is 198.0 Hz, 32 cents short
+of the octave (the formula 202.9 Hz); the octave takes 75.9 %, 570 mL. The formula is 5 % high from
+87.7 % full, 12 % at 95 %; full to the neck 826 Hz. The page's scale: 0, 20.9, 37.5, 44.4, 56.1, 65.5,
+72.8 and 75.9 %. The bottle of tea: 217.2 Hz, the formula 222.2 Hz (2.3 % above), its neck's air
+60.6 cm³ against the wine bottle's 27.9 cm³, its octave at 78.6 %, the formula failing from 53.8 %.
+The 2-litre bottle: 110.6 Hz (the formula 110.8 Hz), 4.4 % over Irvine's blown 106 Hz, its octave at
+75.2 %. Warmer air raises every tone; the levels stay.
+
+**The page.** "Füllen, blasen, spielen": the eight bottles to scale (the body a cylinder up to the
+neck, the shoulder only drawn), the water in colour, the chosen bottle outlined, under each its note
+and how full it is; each bottle a button that blows it (the breath drawn across its mouth while it
+sounds); under them the tone over the share filled, logarithmic: the page's, the formula (dashed,
+running off to infinity), the neck as a pipe (dotted), a line where the formula turns 5 % high, the
+eight bottles as dots, the chosen one ringed (it docks beside the bottles on a phone). Choices:
+"Flasche" (Wein, Tee, 2 Liter) and "Melodie" (Tonleiter, Kleiner Stern for «Ah ! vous dirai-je,
+maman», Freude for Beethoven's theme). Buttons: "Stimmen" fills the eight to the scale over the
+empty one (a step out of reach: full), Run/Pause plays the tune (0.4 s a beat), Restart from its
+start (`play-controls`). Sliders: the water in the chosen bottle (0–100 %, a mark at 75), the body's
+air (0.1–3 L, log, marks at 0.435, 0.75 and 2), the neck's length (0–15 cm, marks at 3.05, 7, 9),
+its width (0.5–4 cm, marks at 1.85, 2.22, 2.9), the air (−10–40 °C, a mark at 20). A status (the
+bottle, how full, its tone, note and cents, the cents above the empty one) and figures (the tone,
+the formula's and how far above, the water, the octave by the page and by the formula, where the
+formula fails, the neck as a pipe, the effective neck, the speed of sound). **Nothing is held**:
+"Stimmen" sets the page's answer (the rule of 2026-12-15). **Sound**, muted until switched on: one
+sine at the sounding bottle's tone through `useGlidingTones`, swelling in 30 ms and fading in
+100 ms; nothing stored. "The trick": the empty bottle and the same three quarters full, to scale,
+the plug in the neck and a spring in the air, four times shorter and stiffer, the formula's two
+tones. Topic sound; the lesson second order (the plug on its spring, `ρAL′·ξ̈ = −(ρc²A²/V)·ξ`, in
+"How it is computed"). Seven equations on the page (six in the background, one in how it is
+computed), thirteen with the checks'. The preview: the eight tuned, the scale played over and over.
+
+**Left out, and said:** the body's own wave (its air one spring; a tall bottle sounds a little
+lower); the shoulder; the end corrections' change as the water nears the neck; the breath, whose
+lip and jet lengthen the mouth and which is warmer than the room (Monteiro et al.); the glass, the
+losses, the overtones.
+
+**Checked by** `tests/unit/test_experiment_bottles.py` (16 tests): the page's bottles, 19.5 cm,
+1.39 and 10.4 cm, 343.2 m/s; 100.8 Hz, G2 and 49 cents, 101.5 Hz, 0.6 %; the formula as mass and
+spring; a quarter of the air doubling it, 562.5 mL and the formula's levels for every bottle and
+air; 198.0 Hz, 32 cents, 75.9 %, 570 mL; the page's scale, each step to 10⁻¹³; the neck's root
+against `x·tan x = q`, its series and the closed pipe, 826 Hz; 0.52, a twelfth, 87.7 %, 12 % at 95 %;
+the tea bottle's 217.2, 222.2, 2.3 %, 78.6 %, 53.8 %, 60.6 and 27.9 cm³; the 2-litre bottle's 110.6,
+110.8, 4.4 %, 75.2 % and Irvine's own 110 Hz; the air's warmth; a share for a tone and the notes;
+the melodies; the refusals; the six checks and their words' figures. `bottles-page.test.tsx`
+(5 tests): the views and thirteen legends, the first bottle empty, eight bottles to blow, the sound
+off; the eight tuned, the eighth 75.9 % an octave up; the formula's three quarters set up, 32 cents
+short; the tea bottle; the preview. The port (`simulate/bottles.ts`) is held to the engine over the
+constants, bottles and tunes, the neck's root at nine `q`, nine notes, the formula's levels at every
+step, five airs, and eight bottles (the page's three, the tea in 22.3 °C, Ra Inta's resonator, a
+stubby one whose octave lies past its neck, the largest with no neck in the coldest air, the
+smallest with the longest neck in the warmest) at eleven levels with the water for eight tones
+(`simulate.test.ts`, 3 tests).
+
+**Its checks** (six, `domain/checks/bottles.py`; read on 2026-12-19: Wikipedia from its wikitext,
+Wolfe's page, Monteiro et al. and Barro et al. from the arXiv PDFs, Irvine from the archived PDF,
+Rayleigh from the Internet Archive's scan): `inta`, Ra Inta's resonator as Wolfe works it, 89.82 Hz
+by hand against the page's formula 90.14 Hz, 0.4 % off, allowed 1 % (his effective length and
+rounded speed of sound); `tea`, Monteiro et al.'s bottle at 22.3 °C, 223.4 Hz with their measured
+345 m/s against the page's 223.1 Hz, 0.13 % off, allowed 1.45 % (their ±5 m/s); `sprite`, Irvine's
+2-litre bottle blown at 106 Hz against the page's 110.6 Hz, 4.4 % off, allowed 12.9 % (his own
+bottles' gap to his formula); `octave` (derived), a quarter of the air doubling the formula's tone,
+2, exact; `end`, the page's 1.5 radii against Levine and Schwinger's 0.6133 and Rayleigh's ·82,
+1.4333, 4.7 % off, allowed 11.6 % (Wolfe's 1.6); `series` (derived), the page's tone three quarters
+full, 198.03 Hz, against the formula over `√(1 + q/3)`, 198.09 Hz, 2.9·10⁻⁴ off, allowed 10⁻³.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## The picture split in two (`experiments.shares`)
+
+**The exhibit** (2026-12-19, the tenth series, `docs/plan.md` #8). Two clear sheets printed
+with black dots that look scattered at random, each an even grey from afar; laid exactly on
+each other, they show a picture, and a few dots aside it is gone. Inspired by «Zeichen im
+Nebel» at the Technorama (OG 1, Mathemagie; the Explorer list of 2026-12-17: two patterns
+that look like grey fog from afar and show a picture when a second plate is laid exactly on
+the first): the same two dot patterns and the same act, so "inspired by" holds. The
+description names no scheme, no dots per pixel and no test; those are Naor and Shamir's and
+the page's own. Title "Das geteilte Bild" (not the museum's «Zeichen im Nebel», nor its
+subtitle «Zwei Muster, ein Bild», which the working title "Das Bild aus zwei Mustern" was
+too close to), short "Geteiltes Bild"; `en` "The picture split in two", short "Split
+picture". The pictures (a heart, a key, a star, an eye, twenty pixels square) are the site's
+own, drawn in code as rows of `#` and `.`; nothing the reader does is stored.
+
+**The model** (`domain/experiments/visual_shares.py`, the page `shares`). Naor and Shamir's
+(2, 2) scheme with 2 × 2 subpixels ("dots" on the page): each pixel becomes one of the six
+patterns of their Figure 1 with two black subpixels (two horizontal, two vertical, two
+diagonal, each pattern's complement `k ^ 1`). Sheet 1 takes the pattern `⌊6·u_i⌋` for pixel
+`i`, `u_i` the `i`-th draw of the module's own Mulberry32 (forest's, written again) from the
+seed, so sheet 1 never sees the picture; sheet 2 the same pattern on a light pixel and its
+complement on a dark one. **Stacked**, a black subpixel stays black (their Boolean "or"):
+light pixels show 2 of 4 black, dark ones 4 of 4, the contrast `α = (4 − 2)/4 = 1/2`.
+**One sheet alone**: the complement of an even draw from the six is an even draw, so either
+sheet carries each pattern with 1/6 on light and dark pixels alike (their condition 3). A
+reader with the picture can count one sheet's patterns on light and dark pixels, a 2 × 6
+table, and test it by Pearson's `χ² = Σ (O − E)²/E` with `(r − 1)(c − 1)` degrees of freedom
+(empty rows and columns left out); `p = Q(k/2, χ²/2)` in closed form, `erfc(√y)` and a sum for
+odd `k`, a sum for even, from the module's own `erf` series (hermann's, written again). A run
+tests 1000 pairs from the seeds `seed, seed + 1, …` (past 2³² round to naught). **Without
+chance**, the page's own comparison: sheet 1 drawn from the two horizontal patterns only
+(still safe), or always the first (sheet 2 then carries the picture). **A shift** of sheet 2 by
+`dx`, `dy` subpixels: the stack is counted subpixel by subpixel over the pixels sheet 2 covers
+whole; its expectation is summed exactly over sheet 1's draws, within a pixel over the
+patterns themselves, between pixels as `1 − (1 − p)(1 − q)` (two independent draws). **The
+eye**: a subpixel `S` across is under a minute of arc from `D = S/(2·tan(V/2))` on (Wikipedia's
+"Visual angle", `V = 2·arctan(S/2D)`), and the page draws each 2 × 2 block as its grey from
+there on, a sharp line standing for the eye's gradual blur. Bounds: the four pictures, the
+three schemes, seeds 0 to 2³² − 1, shifts of whole subpixels up to 80 each way, subpixels 0.1
+to 10 mm, the reader 0.1 to 100 m away, runs of 1 to 10,000 pairs.
+
+**What checking found.** The row's references hold. Naor and Shamir's "Visual cryptography"
+(EUROCRYPT '94, LNCS 950, 1–12, 1995, doi:10.1007/BFb0053419) was read in the authors' longer
+version on Naor's page (https, a PDF; "A preliminary version of this paper appeared in
+Eurocrypt 94"): §2 has the model (subpixels "printed in close proximity to each other so that
+the human visual system averages their individual black/white contributions", the "or", the
+relative difference α), §3 recommends the 2 × 2 array of Figure 1 ("A white pixel is shared
+into two identical arrays from this list, and a black pixel is shared into two complementary
+arrays"), the Results give `α = 1/2^(k−1)` for k out of k. Wikipedia's "Visual cryptography"
+draws a scheme with two subpixels (■□/□■ pairs), which the paper says distorts the aspect
+ratio; the page uses the paper's 2 × 2, and takes from Wikipedia its "counterfeit" remark (one
+sheet combines with a made-up second into any picture), which the page shows as sheet 1 being
+the same for every picture. The task's χ² idea is the page's own; Pearson's test, the table
+of the χ² distribution and its mean `k`, variance `2k` are Wikipedia's ("Pearson's
+chi-squared test", "Chi-squared distribution"), the 2 × 2 table's `|φ| = √(χ²/n)` its "Phi
+coefficient". The eye's minute of arc and "1.75 mm apart" at 6 m are Wikipedia's "Visual
+acuity". Found on the way: one subpixel aside the picture does not simply vanish, it turns
+into a faint negative (light 19/24, dark 17/24), derived and checked; with only the two
+horizontal patterns a vertical shift of one subpixel gives a strong negative and a horizontal
+one keeps the picture at a quarter's contrast (in the engine's cases, not stated on the page).
+
+**What it shows** (the heart, the six patterns, seed 1994, 2 mm dots seen from 1 m). 178 of
+the 400 pixels dark; stacked exactly, light pixels 50 % black, dark ones 100 %, the contrast
+1/2. One dot to the right, light pixels 79.2 % on average against dark ones 70.8 % (these
+sheets 80.8 % and 70.2 % over the 380 pixels covered), diagonally 77.1 % and 72.9 %, two dots
+or more 75 % on both: the picture is gone. One sheet alone: the page's sheet 1 gives
+χ² = 9.11 (p = 0.10), sheet 2 4.25 (p = 0.51), five degrees of freedom, 11.07 the 5 % line;
+over 1000 pairs the test flags 5.7 % of the sheets 1 and 5.9 % of the sheets 2, their mean χ²
+5.11 and 5.01. With the two horizontal patterns 5.4 % and 5.9 %, one degree; with always the
+same pattern sheet 1 has nothing to count (no degree, p = 1) and sheet 2 gives the heart away,
+χ² = 400, every sheet flagged. 6⁴⁰⁰ ≈ 10³¹¹ first sheets. 2 mm dots merge from 6.9 m, 1 mm
+dots from 3.4 m, 1.75 mm dots from 6.02 m. A first sheet used twice: the second sheets of the
+heart and the star, stacked, are 50 % black where the two pictures agree and 100 % where they
+differ.
+
+**The page.** "Lay the sheets on": the two sheets on a light box (light in either appearance,
+as moiré's), sheet 1 at the left, sheet 2, a film with a blue edge, beside it at first;
+"Lay on" slides it exactly onto sheet 1 (60 dots a second; at once for a reader who asked for
+reduced motion), "Beside" takes it off, the shuffle icon "New sheets" takes the next seed.
+Sheet 2 is dragged by its body with a mouse or a pen and by its blue tab with a finger (a
+finger on the body scrolls the page). Choices: the picture, the patterns on sheet 1 (random of
+6, random of 2, always the same). Sliders: sheet 2 to the right (0–44 dots, marks at 0, 1 and
+2) and down (−4 to 4), a dot's size (0.5–5 mm, a mark at 1.75) and the reader's distance
+(0.3–10 m); from the distance at which the dots merge the drawing shows each block of 2 × 2 as
+its grey. A status (beside; exactly on; shifted, with the picture clear, faint, a negative or
+gone; and the grey from afar) and figures: black on light and on dark pixels on these sheets
+and on average, and the distance the dots merge from. "Testing one sheet alone": "Count the
+patterns" counts sheet 2 (or sheet 1) on the picture's light and dark pixels, as bars of both
+colours over the six patterns with the even draw's share dashed, and tests 1000 more pairs; a
+verdict (nothing to count, gives the picture away with p ≤ 0.001, conspicuous at 5 % as one
+sheet in twenty is, or no hint), χ², degrees, p, the share flagged and the mean χ² of the
+thousand. **Nothing is held**: the press shows the answer (the rule of 2026-12-15). "The
+trick": the six patterns as a table, sheet 1 (1/6 each), sheet 2 over a light pixel and the
+stack (half black), sheet 2 over a dark pixel and the stack (all black); both rows of sheet 2
+hold the six patterns once. Topics chance and perception; no course lesson fits (none is
+linked, as on the Caesar page). Related: cracking Caesar's shift (`caesar`), where the letters'
+counts give a cipher away, and moiré (`moire`), two patterns laid on each other. **No
+route**: the defaults carry the picture, the scheme, the seed, the shift, the dot's size and
+the distance; the port (`simulate/shares.ts`) is held to the engine over the constants (the
+patterns, schemes and pictures), the four pictures, the sheets of twelve settings bit for bit
+(seeds 0, 7, 99, 1994, 12345 and 2³² − 1), the page's sheets' subpixels, the figures of the
+twelve settings (exactly on, a dot aside, diagonally at the eye's 6 m, two dots aside from
+afar, beside, partly covered, the farthest shift with nothing covered, every picture and
+scheme) and three runs (the page's thousand, one whose seeds wrap past 2³², one without
+chance). Eight equations on the page (six in the mathematical background, two in how it is
+computed), fourteen with the checks'. No sound. The preview slides sheet 2 on and off every
+six seconds.
+
+**Left out, and said:** the eye's gradual blur (a sharp line at a minute of arc); film that
+is not quite clear and dots not quite black; sheets laid on slanted or turned; schemes for
+three sheets and more and for grey pictures; a first sheet used twice, which the page states
+and does not draw.
+
+**Checked by** `tests/unit/test_experiment_shares.py` (20 tests): the pictures and their dark
+pixels; the six patterns, two black each, their complements among them, every choice of two of
+four; sheet 1 the same for every picture, sheet 2 by the rule; stacked 50 % and 100 % for every
+picture and seed; either sheet medium grey, each subpixel black with one chance in two; 19/24
+and 17/24 a dot aside each way, 37/48 and 35/48 diagonally, 3/4 from two dots, for every
+picture; the expectation against 200 seeds' average; the page's sheets one dot aside and
+beside; the χ² table's 5 % column and more of its cells; Pearson's statistic against its sum
+written out, empty rows and columns; the page's sheets tested; a thousand sheets, 5.7 %, 5.9 %,
+5.11, 5.01; two patterns and one; 10³¹¹; 6.9 m, 3.4 m, 6.02 m and the visual angle turned
+round; a first sheet used twice; the refusals; the generator as forest's; the six checks and
+their words' figures. `shares-page.test.tsx` (7 tests): the views, fourteen legends, beside at
+first; laid on and taken off; a dot aside a negative, two dots nothing; grey from 7 m; the
+patterns counted, sheet 1, and no chance; two "Set it up"s; the preview. `simulate.test.ts`
+(4 tests).
+
+**Its checks** (six, `domain/checks/shares.py`; read on 2026-12-19: Naor and Shamir from the
+PDF on Naor's page, Wikipedia's articles from their wikitext): `contrast`, the page's sheets
+stacked, 1/2 against §3's "medium grey … or completely black" and the relative difference α
+(`1/2^(k−1)`, k = 2), exact; `critical`, the page's p at χ² = 11.07 with five degrees, 0.05001
+against the table's 0.05, allowed 0.2 % (the table's rounding to hundredths); `mean_chi`, the
+mean χ² of 1000 sheets 2 tested alone, 5.01 against `k = (2 − 1)(6 − 1) = 5`, the mean of a
+χ² variable, allowed three standard errors of the mean, `3·√(2k/n)/k` = 6 %; `one_subpixel`
+(derived: no source shifts the sheets), sheet 2 one dot to the right, the expected darkness of
+dark less light pixels against the six patterns worked through by hand, −1/12, exact;
+`no_chance`, sheet 1 always the same pattern, sheet 2's χ² = 400 against `|φ| = √(χ²/n)` with a
+perfect prediction, exact; `acuity`, 1.75 mm dots merging from 6.016 m against Wikipedia's
+"approximately 1.75 mm apart" at 6 m, 0.27 % off, allowed 0.29 % (the 1.75's rounding).
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## The prisoner's dilemma (`experiments.dilemma`)
+
+**The exhibit** (2026-12-19, the tenth series, `docs/plan.md` #9). Two players decide at once,
+without talking, to cooperate or to cheat; both cooperating get 3 points, both cheating 1, a
+cheat against a cooperator 5 and the cooperator none. Here the game is repeated, the reader plays
+a strategy, then seven strategies meet in a round robin and in a population over generations.
+Inspired by «Wer ist zuerst oben» at the Technorama (OG 1, «Du Entscheidest»; in the Explorer
+list of 2026-12-17 a game for two people, built like a schoolyard game, in which the dilemma is
+lived), **in part**: theirs is two people at a game whose rules the list does not give, this page
+the dilemma itself, a person against a strategy, and the tournament behind it. Title "Das
+Gefangenendilemma", the game's own name, short "Dilemma"; `en` "The prisoner's dilemma". Topic
+chance (the mistakes, the strategies that toss a coin); the lessons first order and numerics.
+The three doors and the dice share its seeded generator, and its computed section says so.
+
+**The model** (`domain/experiments/dilemma.py`, the page `dilemma`). **The payoffs**: Axelrod and
+Hamilton's Fig. 1 (*Science* 211, 1390, 1981), T 5, R 3, P 1, S 0, "defined by T > R > P > S and
+R > (S + T)/2"; the engine takes any `T > R > P > S ≥ 0` with `2R > T + S` (S ≥ 0 so no share can
+grow by a negative score), the page the temptation from 3.1 to 5.9. **The strategies**, seven
+memory-one rules (a first move and the chance to cooperate after CC, CD, DC, DD, its own move
+first, as Imhof, Fudenberg and Nowak 2007 write them): always cooperate, always cheat, tit for tat
+(1, 0, 1, 0), generous tit for tat (1, g, 1, g) with Molander's `g = min{1 − (T − R)/(R − S),
+(R − P)/(T − P)}`, a third with Axelrod's numbers, win-stay, lose-shift or Pavlov (1, 0, 0, 1),
+grim as the memory-one (1, 0, 0, 0), and random. **Mistakes**: each move, the first too, comes out
+the other way with `ε`, so a chance `x` becomes `ε + (1 − 2ε)·x`; both see the moves as played.
+**A match**: after each round the game goes on with `w` (Axelrod and Hamilton's model; Axelrod's
+second round `w = .99654`, 289 rounds on average), so the last round's moves are a Markov chain on
+four states and the expected points of the whole game are `π₀·(I − wM)⁻¹·u`, solved exactly by
+Gauss's elimination without exchanging rows (`(I − wM)ᵀ` is column diagonally dominant), shown
+a round, times `1 − w`. **The round robin**: each pair once, itself included, 28 pairs; a score
+is the mean over the partners. **The population**: from equal shares, `p_i* = p_i·V_i/V̄` (the
+*Stanford Encyclopedia of Philosophy*'s "proportional fitness" rule, Axelrod's ecological
+analysis), which is Euler's step of the replicator equation `ẋ_i = x_i·(f_i − φ)` with the step
+`1/φ` (derived). **The reader's game and the duels**: seeded Mulberry32 (written again, as
+`monty_hall.py`'s), round `i` taking the four draws from `4i` (the opponent's choice and slip,
+the reader's slip, whether the game goes on; in a duel the first's choice and slip, then the
+second's). Points within 10⁻¹² count as equal (at `ε = ½` every match is a draw only to
+rounding). Bounds: `ε` 0 to ½, `w` 0 to 0.9999 (10 000 rounds on average), one to seven
+different strategies, up to 2000 generations, a game or duel up to 1000 rounds; the worst case
+is 28 solves of four equations and 2000 × 49 multiplications, well under a millisecond, and
+nothing the reader plays is stored.
+
+**What checking found.** The row's references hold: Axelrod and Hamilton 1981 (read in the
+authors' copy at the University of Michigan, its page 1393 from the scan: the 200 moves, the 14
+entries and a random one, the second round's 62 entries and `w = .99654`, the condition (1)
+`w ≥ (T − R)/(T − P)` and `w ≥ (T − R)/(R − S)`); Nowak and Sigmund 1993 (*Nature* 364, 56) only
+in its abstract, behind the paywall ("it can correct occasional mistakes and exploit unconditional
+cooperators"), its rule and its weakness taken from Imhof, Fudenberg and Nowak 2007 (*J. Theor.
+Biol.* 247, 574, read in full at PubMed Central: "WSLS is exploited by ALLD in every second
+round", the matrix (B.1) to first order in `ε`, "If (P + T)/2 > R, then ALLD strictly dominates
+WSLS"). Axelrod's two papers of 1980 (*J. Conflict Resolution* 24, 3 and 379) and his book were
+not read; what the page takes from them comes through the 1981 paper and Wikipedia ("TFT cannot
+score higher than its partner", citing the book's p. 112). Not from memory but from the engine:
+with Axelrod's numbers `R = (T + P)/2` exactly, so a cheat gets as much against Pavlov as Pavlov
+against itself, and with mistakes more; the row's "with mistakes, tit for tat loses ground to
+win-stay, lose-shift" holds for 200 generations, after which grim, a cheat after any mistake,
+takes over; at a temptation of 4.5 Pavlov stays. The *Stanford Encyclopedia*'s "after 25% of an
+opponent's defections" for 5, 3, 1, 0 does not follow from the formula it quotes, which gives a
+third; the page uses the formula. The museum's Explorer page is the one in the list; its title is
+not the page's.
+
+**What it shows** (Axelrod's payoffs and `w`, no mistakes, all seven). The round robin: grim
+first with 2.71 a round, tit for tat second with 2.61, always cheat sixth of 7 with 2.34 though
+it wins six of its seven matches and draws the seventh, never behind a partner, while tit for tat
+is never ahead; against tit for tat the cheat gets 1.01 a round, tit for tat 1.00, two tit for
+tats 3.00. The population: always cheat under a thousandth from generation 20, random from 18,
+grim leading after 200 with 27.2 %. With a mistake in a hundred: always cheat first with 2.35,
+still gone from generation 56; Pavlov 99.7 % after 200 generations, grim 99.99 % after 1000; at
+`T` = 4.5 Pavlov keeps it. Tit for tat stable from `w = 2/3` (3 rounds on average); at `w = ½`
+the cheat gets 3 against it, as much as it gets itself. In a single round always cheat first with
+4.14 and alone from generation 15. Two tit for tats with a mistake in twenty, long game: 2.25.
+
+**The page.** "Spielen Sie gegen eine Strategie": the opponent (a choice of the seven, its rule
+in a line under it), the strip of the last 16 rounds (the reader's moves over the opponent's, a
+square green for cooperating, red for cheating with its letter, a ring where a move went wrong,
+the round's points under each), "Zusammenarbeiten", "Betrügen" and "Neues Spiel" (↺, the next
+seed), the mistakes per move (0–25 %, marks at 1 and 5) and the rounds on average (1 to 10 000,
+logarithmic, marks at 3 and 289), a status (the score, a slip, the game's end) and five figures.
+Any change of the opponent, the mistakes, the length or the temptation starts a new game.
+"Turnier und Population": who takes part (seven boxes), the temptation (3.1–5.9, marks at 4.5 and
+5), the generations (50, 200, 1000); then, **held** until ten rounds are played or the game ends
+(«Antwort zeigen» before; a check case's "Set it up" lets it out), the table of points a round
+with a triangle where the row won its match, its mean and place, a status (the first place;
+always cheat's place and that it loses no match), the population's shares over the generations
+(the kit's chart), and a status (the leader; when always cheat died out, or what it keeps). The
+table is marked `data-no-dock` (docked beside the strip on a phone it shrank to a stamp). "The
+trick": games won against points a round for the seven (always cheat at six wins, low; tit for
+tat at none, high), and two tit for tats and two Pavlovs after one slip in the fourth of 16
+rounds. The page adds eight equations (six in the mathematical background, two in how it is
+computed), fourteen with the checks'. No sound, no route: the defaults carry the opponent, the
+mistakes, `w`, the temptation, the generations and the seed; the port (`simulate/dilemma.ts`) is
+held to the engine over Mulberry32's draws, three payoffs' rules, mistakes and matches, eight
+round robins and populations (the page's start, a mistake in a hundred at 5 and 4.5 over 1000
+generations, the single round, three strategies, one alone, a small temptation, the longest game),
+ten games (one against each strategy) and four duels. The preview plays tit for tat against
+random with a mistake in twenty, a round every 0.45 s; the link preview at 7.3 s.
+
+**Left out, and said:** strategies with a longer memory, that learn or count rounds (with a known
+last round only always cheat is stable); mistakes of seeing rather than of doing; mutations that
+bring a strategy back; a finite population and its chance drift.
+
+**Checked by** `tests/unit/test_experiment_dilemma.py` (18 tests): the payoffs and 289 rounds; a
+third; the round robin's 2.71, 2.61, 2.34, 2.09 and places; always cheat never behind and six
+wins at four `ε` and four `w`, tit for tat never ahead; 1.01, 1.00, 3.00; the exact match against
+the game summed round by round; the rules, 28 pairs, 2 and 10 000 rounds, the single round's
+29/7, 16.5/7, 22.75/7, 134.25/49 and 21.6 %; generations 20 and 18; 2.35, 56, 99.7 %, 99.99 %,
+936 and 4.5; `w = 2/3` and 3 rounds, `w = ½`; 3.00 against Pavlov; 2.25 and 2.78 with mistakes;
+the duels; the single round's 4.14 and 15; the seeded games; Mulberry32's reference draw; the
+refusals; the six checks and their words' figures. `dilemma-page.test.tsx` (6 tests): the views,
+fourteen legends, the held tournament; 14 to 14 after five rounds against tit for tat; the
+tournament after ten rounds (grim 2.71, always cheat 6 of 7, gone from 20); a mistake in a
+hundred (always cheat first with 2.35, Pavlov 99.7 %); the single round set up (21.6 %); the
+preview. `simulate.test.ts` (6 tests).
+
+**Its checks** (six, `domain/checks/dilemma.py`; read on 2026-12-19: Axelrod and Hamilton from
+the authors' PDF, Imhof et al. from PubMed Central's HTML, the *Stanford Encyclopedia* from its
+HTML, Wikipedia from its wikitext): `invade`, always cheat against tit for tat at `w = ½`, where
+(1)'s first bound is an equality, 3 a round against Axelrod and Hamilton's `T + wP/(1 − w)` and
+`R/(1 − w)`, exact; `echo`, two tit for tats at a mistake in twenty and 10 000 rounds on average,
+2.2508 against Imhof et al.'s `(R + S + T + P)/4` = 2.25 for the endless game, 0.035 % off,
+allowed 0.1 %; `repair`, two Pavlovs at a mistake in a hundred, 2.9511 against (B.1)'s first
+order `R + ε(T + 2P + S − 4R)` = 2.95, 0.04 % off, allowed 0.1 %; `exploited`, always cheat
+against Pavlov without mistakes, 3.0001 against (B.1)'s `(P + T)/2` = 3 and "exploited by ALLD
+in every second round", allowed 10⁻⁴; `generous`, the engine's forgiveness, a third, against
+Molander's formula in the *Stanford Encyclopedia*, exact; `one_shot`, always cheat's share after
+one generation of the single round, 21.6 % against the encyclopedia's `p_i* = p_i(V_i/V)` with
+Fig. 1's payoffs worked by hand (29/134.25) and "in the single-shot Prisoner's Dilemma, to
+defect always is an evolutionarily stable strategy", exact.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## The cube through the cube (`experiments.rupert`)
+
+**The exhibit** (2026-12-19, the tenth series, `docs/plan.md` #14). Two cubes of the same
+size; a square tunnel runs slantwise through one, and the other slides through it while the
+cube with the hole stays one piece. Prince Rupert of the Rhine's wager, as John Wallis told it
+in 1693; about a hundred years later Pieter Nieuwland found the largest cube that passes a unit
+cube, of edge 3√2/4 (published by van Swinden in 1816). The museum's «Was alles in den Würfel
+passt» (OG 1, «Mathemagie»; the Explorer list of 2026-12-17: objects that look too large, a
+pyramid, a spiky star, each fit into a glass cube "irgendwie", by spatial imagination) shares
+only the surprise that a body that looks too large fits when turned right: its objects go into
+a cube, not through a tunnel in one, so **in part**. Title "Der Würfel durch den Würfel", short
+"Würfel durch Würfel" (not the museum's wording); `en` "The cube through the cube".
+
+**The model** (`domain/experiments/rupert.py`, the page `rupert`). The solids as Steininger and
+Yurkevich's Table 4 gives them (the cube `(±1, ±1, ±1)`, edge 2; the tetrahedron its corners
+with an even number of minus signs; the octahedron, the dodecahedron and the icosahedron with
+the golden ratio), each face's outward normal a corner of the dual. **The views**: their
+`X(θ, φ) = (cos θ sin φ, sin θ sin φ, cos φ)` looked along and `M(θ, φ)` with the rows
+`(−sin θ, cos θ, 0)` and `(−cos θ cos φ, −sin θ cos φ, sin φ)`; a shadow is the convex hull of
+the corners' images (Andrew's monotone chain), the images laid on a grid of 2⁻⁴⁰ first (cos 90°
+is 6·10⁻¹⁷: the hull had kept a corner a sine's last bit moved off a side and dropped a real
+one). **The fit**: the copy seen along `X(θ′, φ′)`, turned by `α`, shifted by `t`, scaled by
+`μ`, inside the solid's shadow seen along `X(θ, φ)`: `μ(α) = min_k (h_k − n_k·t)/max_j
+n_k·R_α w_j` (their Definition of the Nieuwland number); the copy passes when `μ(α) > 1 + 10⁻⁹`
+(an exact fit leaves no wall). **The best turn**: each (side, corner) bounds `μ` by
+`h/(A cos α + B sin α)`, convex where it bounds anything, so the best lies where two cross,
+`α = atan2(P, −Q)` and `α + π`; every crossing is a candidate, the smallest of equal bests (a part in
+10¹²) taken in [0°, 360°). Bounded by the shadows' sizes: the cube's 24 bounds, at most 552
+crossings; at worst (shadows of up to twelve corners, the dodecahedron) 144 bounds and 20 592
+crossings, which tried against every bound would be three million products. Two exact
+savings: a point-symmetric solid's bounds come in equal pairs, kept once (a quarter of the
+crossings), and a crossing is tried only where its own bound leans in and allows more than the
+best so far. Measured in Node: the cube 0.1 ms, the dodecahedron 6 ms a move, the trick's map
+(31 × 31, its half beyond θ = 45° mirrored) 40–80 ms as the page opens; in Python 0.04 s and
+0.6 s. The first version tried every crossing: 0.9 s for the map, 63 ms a move. No
+search over the directions: the largest copies are the published ones, measured. **The rim**:
+`min_k (h_k − max_j n_k·w_j)` for the copy at full size, a share of the edge. **In space**: the
+copy is the solid turned by `G = E(θ, φ)ᵀ·R̃_α·E(θ′, φ′)`, `tr G = 1 + 2 cos ω`; the scene in
+the tunnel's frame and the tunnel's edges, the lines along `X` through the copy's shadow's
+corners clipped by the faces. **The map**: the cube, the copy face first, the best turn, for
+`θ, φ` from 0° to 90° (an eighth of all directions). Bounds: angles −360° to 360° (the published
+cube's copy is seen at 180.0000021°, π rounded up), the shift at most 0.5.
+
+**What checking found.** The row holds: 3√2/4 ≈ 1.0607, "6 %" larger (Wikipedia, "Prince
+Rupert's cube", from its wikitext; Bezdek, Guan, Hujter & Joós, *Amer. Math. Monthly* 128
+(2021) 534–542, arXiv 2111.03817, from the source). "So do all five regular solids": Jerrard,
+Wetzel & Yuan, "Platonic passages", *Math. Mag.* 90 (2017) 87–98, DOI
+10.4169/math.mag.90.2.87 (Crossref confirms it; behind JSTOR, not read), as Steininger and
+Yurkevich cite it, "An algorithmic approach to Rupert's problem", *Math. Comp.* 92 (2023)
+1905–1929, DOI 10.1090/mcom/3831, read from arXiv 2112.13754v2's source: their Table 1 gives
+the earlier bounds (1.004235, 1.060660, 1.060660, 1.005882, 1.009107), their Table 3 the
+passages with x, y, α, θ₁, φ₁, θ₂, φ₂ and μ, and the engine's convention reproduces all five
+(1.014473, 1.060659, 1.060640, 1.010818, 1.010805; the table cuts, so they are lower bounds).
+Steininger & Yurkevich 2025, arXiv 2508.18475 ("A convex polyhedron without Rupert's property",
+v2 of 2026-01-28) holds, read from its source: the Noperthedron, point-symmetric, 90 corners;
+the page names it, without figures. Wallis's √6 − √2 ≈ 1.0353 and the hexagon's side √(2/3)
+are Wikipedia's and Steininger and Yurkevich's. Bezdek and co-authors' theorem, every
+direction not parallel to a face a passage for a cube face first, is what the map shows (at
+least 1.0006 inside on its 3° grid). Their "Rupertness" (6.57 % of random pairs of views for
+the cube) was read and left out: it needs a seeded random run.
+
+**What it shows** (the cube). Straight at a face, its square turned 45° to the copy's: the copy
+fits only to 0.707; turned back exactly, with no rim. Along the diagonal (tilt 54.7°) a regular
+hexagon of side 0.816 edges and Wallis's square 1.0353, 3.5 % larger, a cube of the same size
+keeping a rim of 2.4 % of the edge. Nieuwland's tunnel along (2, 2, 1)/3, tilt 70.5°, 15.8° off
+the diagonal: 1.0607, 6 % larger, a rim of 3.8 %. The copy turned in space by 45°, 69.7° and
+82.1°. The published passages: 1.0145 (the tetrahedron, which needs its shift: without it, less
+passes), 1.0606, 1.0108, 1.0108 and 1.0607. The map: 1 on its rim, at least 1.0006 inside, at
+most 1.0606 by (1, 2, 2)/3.
+
+**The page.** "Drehen, durchschauen, durchschieben": the solid from the side (a camera in the
+tunnel's frame, the tunnel running left to right; hidden edges dashed, the silhouettes lightly
+filled, the tunnel's edges and mouths in the copy's colour, the copy sliding through, red where
+it does not pass) and the two shadows along the tunnel (the solid's, the copy's at full size,
+green or red, and the largest copy at this turn dashed), a `view-group` on a phone. Buttons:
+Run/Pause and Restart (the copy through, disabled where it does not pass; at once for reduced
+motion), "Beste Drehung" (an `IconAction`, ↻), "Wallis" and "Nieuwland" for the cube, "Bekannter
+Weg" for the others; one line at 360 px in all seven languages. The solid as a choice; sliders
+for the tunnel's direction and tilt (marks 45°; 54.7° and 70.5°), the copy's direction and tilt
+and its turn (a mark at the best). A status (through with its rim and the largest copy, exactly
+with no rim, sticking out by up to, the turn that would pass, the shift). Figures: the largest
+copy at this turn and at the best one, the narrowest rim, the copy's turn in space. **Nothing is
+held**: the buttons set the answer. "The trick": the cube's map, 31 × 31 cells, Wallis's and
+Nieuwland's three ringed, the reader's tunnel a cross. Topic geometry; the lesson eigenvalues
+(the turn's axis an eigenvector of 1, the angle from the trace). **No route**: the defaults carry
+the start; the port (`simulate/rupert.ts`) is held to the engine over the constants, the five
+solids' corners, faces, edges and edge, four views, 19 passages (the start and its tilts,
+Wallis's and Nieuwland's, a face-parallel tunnel, a copy aslant, the five published, a shift
+outside the octahedron's shadow and one on its side, the octahedron on its three-fold axis, the
+dodecahedron and the icosahedron aslant, the bounds' corners) with their figures, scenes and
+rotations, the presets and the map at 7 × 7. Seven equations (five in the background, two in how
+it is computed), thirteen with the checks'. No sound. The preview slides Nieuwland's cube through,
+4 s a pass.
+
+**Left out, and said:** tunnels that are not straight, copies that turn on the way; a real
+block's strength ("mathematically possible but practically impossible" at Nieuwland's size); a
+search over all directions; the Rupertness.
+
+**Checked by** `tests/unit/test_experiment_rupert.py` (33 tests): the five solids' corners,
+edges, faces, Euler and circumspheres; the frame right-handed; the start's 0.707 and exact fit;
+the hexagon, Wallis's 1.0353, 3.5 %, 2.4 %, 69.7°; Nieuwland's square by hand, (2, 2, 1)/3,
+70.5°, 15.8°, 1.0607, 6 %, 3.8 %, 82.1°; the fit against a halving of its own and the best turn
+against a scan of 3600 turns, on ten passages each; Bezdek's theorem on the map at 3°, 1.0006
+and 1.0606; the published numbers cut to six places, the tetrahedron's shift; the copy as the
+solid turned and the tunnel's ends on the faces; the cost's figures and twelve corners at most;
+a shift outside; the refusals; the six checks and their words' figures. `rupert-page.test.tsx`
+(5 tests): the views and thirteen legends, the start sticking out by 20.7 %; the best turn's
+exact fit, Wallis's and Nieuwland's; the dodecahedron's known way; two "Set it up"s, the
+tetrahedron shifted; the preview. `simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/rupert.py`; read on 2026-12-19: Wikipedia from its
+wikitext, the three papers from their arXiv sources): `hexagon`, the shadow along the diagonal,
+its side 0.81650 edges against Steininger and Yurkevich's √(2/3), exact; `wallis`, √6 − √2 =
+1.03528 against their footnote and Wikipedia, exact; `nieuwland`, √((3/4)² + (3/4)²) =
+1.06066 against Wikipedia's construction and Bezdek and co-authors', exact; `tetrahedron`,
+`octahedron`, `dodecahedron`, the published passages against their definition worked by hand
+(the corners projected with their `M`, the shadow gift-wrapped, `μ` halved 60 times):
+1.0144731, 1.0606409, 1.0108181, each cut to six places their table's, exact.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+
+## Bubbles in thick oil (`experiments.bubbles`)
+
+**The exhibit** (2026-12-19, the tenth series, `docs/plan.md` #15). A tall glass column of clear,
+very thick silicone oil with a nozzle at its foot; the visitor sends up one bubble, then a second.
+They rise slowly enough to follow by eye, nearly round, and a larger second one catches the first
+and the two become one. Inspired by «Langsame Luftblasen» at the Technorama (OG 1, Wasser, Natur,
+Chaos; the Explorer list of 2026-12-17: slow bubbles in silicone oil, nearly perfect spheres, and a
+second bubble sent after the first that swallows it): the same column and the same game, so
+"inspired by" holds. One difference, said on the page: the description sends an *equal* second
+bubble; in creeping flow an equal one keeps its distance, so the page's catch comes from the size,
+and an equal pair's meeting at the exhibit from the inertia the page leaves out (Steinberger et al.,
+below). The description names no oil, sizes or speeds; those are the page's own. Title "Die Blasen
+im zähen Öl", short "Blasen im Öl"; `en` "Bubbles in thick oil" (not the museum's «Langsame
+Luftblasen» nor its subtitle «Slow Bubbles», the plan's working title).
+
+**The model** (`domain/experiments/slow_bubbles.py`, the page `bubbles`). **The speed**: buoyancy
+`(ρ − ρ_b)·g·(4/3)πR³` against the oil's drag; a clean bubble by Hadamard and Rybczynski as
+Wikipedia's "Hadamard–Rybczynski equation" gives it, `u = (2/3)·R²g(ρ − ρ_b)/μ·(μ + μ_b)/(2μ + 3μ_b)`,
+`≈ g·R²/(3ν)`, the drag `4πμRu` (Legendre and Zenit's eq. 28); a rigid (contaminated) one by Stokes's
+law, `(2/9)·(ρ − ρ_b)·g·R²/μ`, two thirds of it. **The surface**: clean, from Takemura, Magnaudet and
+Dimitrakopoulos (*J. Fluid Mech.* 634, 463, 2009, p. 468), whose bubbles in KF-96 silicone oil showed
+"no indication of surface contamination" and the drag of clean bubbles; the rigid one is a choice
+on the page. **The oil**: Shin-Etsu's KF-96 (the maker's catalogue, §3): the kinematic viscosity at
+25 °C is the input, the density the catalogue's specific gravity of the grade at or below it, 0.965
+to 0.978, times 1000 kg/m³ (it moves the speed only by the air's share); the surface tension its
+"between 20-21 mN/m", taken as 21. **The air** at 25 °C: `ρ_b = pM/(RT)`, 1.18 kg/m³ (Wikipedia,
+"Density of air"), `μ_b = 2.791·10⁻⁷·T^0.7355`, 18.4 µPa·s (Wikipedia, "Viscosity", §Air). **The
+catch** (derived): both leave the nozzle, the second `Δt` later, each at its speed; the second
+touches the first when their centres are the sum of the radii apart, `t = Δt + (u₁Δt − (d₁ + d₂)/2)/
+(u₂ − u₁)`; at once if they touch at the nozzle; none if it is above the surface; then one bubble of
+both volumes, `d³ = d₁³ + d₂³`, rising on from their volumes' centre. **Inertia**, figures only:
+`Re = ud/ν`, `We = ρu²d/σ`, Taylor and Acrivos's `χ = 1 + (5/32)·We` and `C_D = (16/Re)·(1 + Re/8 +
+We/12)` (Legendre and Zenit's eq. 44), the slower speed by Newton's method. **Getting going**: `du/dt
+= (u∞ − u)/τ`, the added mass half the bubble's volume of oil, `τ = (ρ_b + ρ/2)·V/(kπμR)`, `≈ d²/(24ν)`
+(their eqs. 98–100); the page starts each bubble at its terminal speed. **Assumed**: the column 1 m
+from nozzle to surface; the page's bubbles 4 and 6 mm, 10 s apart, in KF-96-1,000cs. Bounds: 100 to
+1,000,000 mm²/s, 0.2 to 10 mm, 0 to 600 s (the merged bubble may be larger); on the page 1000 to
+100,000 mm²/s, 1 to 6 mm, 0 to 60 s, where Re stays below 0.2. Closed forms, no time steps.
+
+**What checking found.** The row was written from memory. Which surface holds in silicone oil: the
+row left it open; Takemura et al. (read from the authors' copy) settle it as clean, with their oils
+KF-96 at 20–200 mm²/s (Table 1). Hadamard 1911 and Rybczynski 1911 were not read, nor Clift, Grace
+and Weber; the equation is Wikipedia's, its drag, the relaxation time, Taylor and Acrivos's shape
+and drag Legendre and Zenit's review ("Gas bubble dynamics", arXiv:2501.02988, read in full),
+which also states that without inertia a rising bubble stays spherical whatever its size: the
+museum's "nearly perfect sphere". Stimson and Jeffery (*Proc. R. Soc. Lond. A* 111, 110, 1926) could
+not be read: the publisher's site answered with a challenge, and fetching an archived copy was
+refused in this session; their result, two equal spheres moving along their line of centres keep
+their distance and each feels less drag than alone, is quoted as Datt and Elfring state it
+(arXiv:1712.03892, §IV.B, with Cooley and O'Neill's λ = 0.645 for touching spheres, not used).
+Steinberger, Pruppacher and Neiburger (*J. Fluid Mech.* 34, 809, 1968; the abstract) measured the
+opposite at Re 0.060 to 0.216: "the upper sphere fell faster and accelerated more than the lower
+one". So the row's "equal bubbles keep their distance, so it is the size that does it" holds in
+creeping flow only; the page says so and leaves the wake out. The maker's sheet is Shin-Etsu's
+KF-96 catalogue (the grades, the specific gravity at 25 °C, the surface tension).
+
+**What it shows** (KF-96-1,000cs, 970 kg/m³, 0.97 Pa·s; 4 mm, then 6 mm 10 s later; clean). The 4 mm
+bubble rises at 13.1 mm/s, the 6 mm one at 29.4 mm/s, 2.25 times as fast; rigid, 8.7 mm/s. The air's
+viscosity over fifty thousand times smaller than the oil's, its weight 0.12 % of the push. The first
+130.6 mm up as the second leaves, 125.6 mm between them, closed at 16.3 mm/s in 7.7 s: touched 17.7 s
+after the first's start, 22.7 cm up; one bubble of 6.5 mm on at 34.9 mm/s, at the top after 39.8 s
+(the first alone 76.6 s). Two of 4 mm stay 126.6 mm apart from start to top. Re 0.05 and 0.18 (within
+Steinberger's range); the 6 mm bubble's We 0.24, 3.7 % wider than tall, 3.8 % slower with inertia
+(28.3 mm/s). τ 0.67 ms and 1.5 ms, 95 % after 2.0 ms. Ten times the viscosity, ten times as slow; a
+1 mm bubble 34 hours for the metre in 100,000 mm²/s.
+
+**The page.** "Zwei Blasen aufsteigen lassen": the column from the side, 1 m, its heights in cm, the
+bubbles drawn ten times larger (the second dashed at the nozzle until it leaves, the two as one once
+they touch), and beside it on the same heights each bubble's height over time, the merged one's from
+the catch, the moment now dashed. Buttons: Run/Pause and Restart (`play-controls`), "=" and "×2"
+(their names "Gleich gross" and "Zweite doppelt so gross"; ×2 halves the first where twice it is past
+6 mm); above the views the surface (clean, rigid) and the speed (real time, five and twenty times,
+five at first); sliders for the oil (1000–100,000 mm²/s, log, marks 1000 and 10,000), the two bubbles
+(1–6 mm, a mark at 4 on the first, at 4 and 6 on the second) and the delay (0–60 s, mark 10). A status (caught, with the ratio, time,
+height and the merged bubble; at once at the nozzle; too late; equal; behind) and figures (both
+speeds, the ratio, the catch's time and height, the larger's Re, flattening and slowing with inertia,
+its τ). The clock stops when the last bubble is at the top. **Nothing is held**: "×2" sets the
+page's answer (the rule of 2026-12-15). "The trick": the speed over the diameter in the page's oil, 0
+to 6 mm, clean and rigid, the two bubbles as dots. Topic flow; the lesson first order (the start-up
+equation in "How it is computed"). **No route**: the defaults carry the bubbles; the port
+(`simulate/bubbles.ts`) is held to the engine over the constants, the sheet's densities at ten
+viscosities either side of its steps, six sizes in both surfaces (speed, drag, τ), their inertia, and
+eleven pairs (the page's, rigid, equal, a smaller second, too late, together, the thickest page oil,
+a large first with a small second, a thin oil with Re past one, the engine's extremes, an odd one)
+with their figures and heights at moments before, at and after each one's start, catch and end. The
+page adds six equations (five in the mathematical background, one in how it is computed), twelve
+with the checks'. No sound. The preview runs the page's two bubbles at five times real time, 45 s of
+theirs in a loop; its picture at 3.2 s, the 6 mm bubble 2.8 cm behind the 4 mm one.
+
+**Left out, and said:** the pull each bubble exerts on the other through the oil (in creeping flow it
+falls off only as the distance and changes nothing for equal bubbles); the wake's push with a little
+inertia; the oil film that must drain before two touching bubbles merge; the column's wall; the
+bubbles' growth as the oil above them lessens; the oil's temperature; the start-up and the history
+force.
+
+**Checked by** `tests/unit/test_experiment_bubbles.py` (15 tests): the page's bubbles, 970 kg/m³, 0.97
+Pa·s, 13.1, 29.4 mm/s, 2.25; R² and 1/ν, 34 hours; half as fast again as rigid, 8.7 mm/s, buoyancy over
+the drag 4πμR and 6πμR, `g·R²/(3ν)`; the air's 1.18 kg/m³, 18.4 µPa·s, fifty thousand, 0.12 %; the
+sheet's density step by step; the catch, 130.6, 125.6 mm, 16.3 mm/s, 7.7 and 17.7 s, 22.7 cm, 6.5 mm,
+34.9 mm/s, 39.8 and 76.6 s, the touch and the volumes' centre; the moments; equal bubbles 126.6 mm;
+behind, too late, at once; Re 0.05 and 0.18, We 0.24, 3.7 and 3.8 %, 28.3 mm/s, the drag balance,
+Steinberger's range; Re under 0.2 on the sliders; τ 0.67 and 1.5 ms, 2.0 ms, 95 %, Euler's steps
+to 1 − 1/e; the refusals; the six checks and their words' figures. `bubbles-page.test.tsx` (6 tests):
+the views and twelve legends, the start's catch; "=" and "×2"; the rigid surface; behind, too late, at
+once; the rigid and the equal case's "Set it up"; the preview. `simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/bubbles.py`; read on 2026-12-19: Wikipedia's articles from their
+wikitext, Takemura et al. from the authors' PDF, the KF-96 catalogue as a PDF, Legendre and Zenit and
+Datt and Elfring from arXiv, Steinberger et al.'s abstract at Cambridge): `hadamard`, the 4 mm bubble,
+13.06 mm/s against Wikipedia's equation with the maker's oil and the air at 25 °C, exact; `stokes`, the
+same rigid, 8.71 mm/s against Stokes's law, exact; `relaxation`, `d²/(24ν)` = 0.667 ms against the
+page's τ, which adds the air's own mass, 0.24 % off, allowed 0.5 %; `acrivos`, the 6 mm bubble with
+Taylor and Acrivos's drag solved by halving, 28.26 mm/s, 9·10⁻⁶ off (the air's viscosity), allowed
+10⁻⁴; `catch` (derived), 17.69 s, two straight lines meeting, exact; `equal`, two 4 mm bubbles 126.6 mm
+apart at the top as at the start, against Stimson and Jeffery in Datt and Elfring's words, with
+Steinberger et al. as where it stops holding, exact.
+
+**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
 
 ## The link previews
 

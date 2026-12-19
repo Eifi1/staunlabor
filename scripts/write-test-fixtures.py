@@ -187,6 +187,10 @@ UNROUTED = (
     "solar",
     "conics",
     "triangles",
+    "chain",
+    "drain",
+    "wire",
+    "whirl",
     "terrella",
     "hermann",
     "sundial",
@@ -198,6 +202,17 @@ UNROUTED = (
     "sinking",
     "depth",
     "tornado",
+    "feel",
+    "stack",
+    "shares",
+    "arcs",
+    "piston",
+    "ballistic",
+    "dilemma",
+    "bucket",
+    "bottles",
+    "rupert",
+    "bubbles",
 )
 
 
