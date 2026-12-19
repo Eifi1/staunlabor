@@ -28,15 +28,28 @@
  *   scales the page's time per second of clip: 0.25 films the waterwheel's
  *   preview at the exhibit's own pace, where a post's clip should show it
  *   so (Marcel, 2026-12-08, of the pendulum wave's, then at twice).
- * - **The browser encodes**: the frames are played into a canvas at their
- *   rate and recorded by Chromium's MediaRecorder as MP4 (H.264), the one
- *   format every guide to LinkedIn's uploads agrees on. No ffmpeg, no package.
+ * - **ffmpeg encodes the frames themselves** (since 2026-12-20), as MP4
+ *   (H.264), the one format every guide to LinkedIn's uploads agrees on: each
+ *   frame is one 1/FPS step, so the clip has exactly seconds × FPS of them.
+ *   Until then Chromium's MediaRecorder recorded them played into a canvas,
+ *   and its timestamps wobbled with the machine's load: the coriolis clip of
+ *   2026-12-15 held 11 frames for 50–239 ms and lost 11, which Marcel saw.
+ * - **Constant bitrate with a silent sound track**: a near-still preview came
+ *   out of the recorder at 230–295 kbit/s, near LinkedIn's floor of 192, and
+ *   its processing hung ("In Bearbeitung …", coriolis, 2026-12-15); the same
+ *   clip at a constant 4 Mbit/s with a silent AAC track went through. Here
+ *   6 Mbit/s, room for the dense drawings (Newton's rings).
+ * - **Checked**: ffprobe counts the frames, and a clip with one missing or
+ *   one too many is an error, not a file.
+ *
+ * Needs ffmpeg and ffprobe on the PATH (`sudo apt install ffmpeg`).
  *
  * Like `write-previews.mjs` it starts its own Vite dev server
  * (`preview-server.mjs`), whose `/api` goes to STAUNLABOR_PREVIEW_API
  * (default: the dev API, http://localhost:8002).
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { spawn } from "node:child_process";
+import { mkdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 import { PORTS, ROOT, withPreviewServer } from "./preview-server.mjs";
@@ -47,8 +60,9 @@ const FPS = 30;
  *  on both sides as H.264 wants, and sharp in a feed's full width. */
 const CARD = { width: 1200, height: 630 };
 const SCALE = 1.6;
-/** H.264 at this rate: drawings on a plain ground stay clean. */
-const BITRATE = 8_000_000;
+/** H.264 at this constant rate, kbit/s: drawings on a plain ground stay
+ *  clean, and no clip comes near LinkedIn's floor (see above). */
+const KBITS = 6000;
 /** Played before the first frame: past the very first instant, where some
  *  previews have not drawn their motion yet. The smoke ring needs its push. */
 const PREROLL_DEFAULT_MS = 500;
@@ -103,7 +117,7 @@ async function frames(page, origin, card, lang, seconds, pace) {
     // which made each second 1.02.
     await page.clock.runFor(Math.round(((i + 1) * 1000 * pace) / FPS) - Math.round((i * 1000 * pace) / FPS));
     await settle(page);
-    shots.push((await page.screenshot({ type: "jpeg", quality: 92 })).toString("base64"));
+    shots.push(await page.screenshot({ type: "jpeg", quality: 92 }));
   }
   // The page's time over the frames is the clip's, or the clip plays at the
   // wrong speed: a clock left running added each screenshot's own time, and
@@ -115,59 +129,58 @@ async function frames(page, origin, card, lang, seconds, pace) {
   return shots;
 }
 
-/** The frames played into a canvas at FPS and recorded as MP4, in a page of
- *  its own with a real clock. */
-async function encode(page, shots) {
-  await page.evaluate(() => {
-    window.clipFrames = [];
+/** Runs a program to its end; its standard output, or an error with its
+ *  standard error. `input`, a list of buffers, goes to its standard input. */
+function run(program, args, input = []) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(program, args, { stdio: ["pipe", "pipe", "pipe"] });
+    let out = "";
+    let err = "";
+    child.stdout.on("data", (chunk) => (out += chunk));
+    child.stderr.on("data", (chunk) => (err += chunk));
+    child.on("error", (error) =>
+      reject(error.code === "ENOENT" ? new Error(`${program} not found: sudo apt install ffmpeg`) : error),
+    );
+    child.on("close", (code) => (code === 0 ? resolve(out) : reject(new Error(`${program}: ${err.trim()}`))));
+    // One frame after the other, each written once the pipe has room.
+    (async () => {
+      for (const buffer of input) {
+        if (!child.stdin.write(buffer)) await new Promise((go) => child.stdin.once("drain", go));
+      }
+      child.stdin.end();
+    })().catch(reject);
   });
-  for (const shot of shots) {
-    await page.evaluate(async (data) => {
-      const blob = await (await fetch(`data:image/jpeg;base64,${data}`)).blob();
-      window.clipFrames.push(await createImageBitmap(blob));
-    }, shot);
-  }
-  const base64 = await page.evaluate(
-    async ({ fps, bitrate }) => {
-      const pictures = window.clipFrames;
-      const canvas = document.createElement("canvas");
-      canvas.width = pictures[0].width;
-      canvas.height = pictures[0].height;
-      const context = canvas.getContext("2d");
-      context.drawImage(pictures[0], 0, 0);
-      const stream = canvas.captureStream(0);
-      const [track] = stream.getVideoTracks();
-      const type = "video/mp4;codecs=avc1.640028";
-      const recorder = new MediaRecorder(stream, {
-        mimeType: MediaRecorder.isTypeSupported(type) ? type : "video/mp4",
-        videoBitsPerSecond: bitrate,
-      });
-      const chunks = [];
-      recorder.ondataavailable = (event) => chunks.push(event.data);
-      const stopped = new Promise((resolve) => (recorder.onstop = resolve));
-      recorder.start();
-      const start = performance.now();
-      for (let i = 0; i < pictures.length; i++) {
-        const due = start + (i * 1000) / fps;
-        while (performance.now() < due) {
-          await new Promise((resolve) => setTimeout(resolve, Math.max(0, due - performance.now() - 1)));
-        }
-        context.drawImage(pictures[i], 0, 0);
-        track.requestFrame();
-      }
-      await new Promise((resolve) => setTimeout(resolve, 1000 / fps));
-      recorder.stop();
-      await stopped;
-      const bytes = new Uint8Array(await new Blob(chunks, { type: "video/mp4" }).arrayBuffer());
-      let text = "";
-      for (let i = 0; i < bytes.length; i += 0x8000) {
-        text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-      }
-      return btoa(text);
-    },
-    { fps: FPS, bitrate: BITRATE },
+}
+
+/** The frames as MP4 at FPS: H.264 at a constant KBITS, yuv420p in TV range
+ *  with BT.709 (the screenshots are full-range JPEG), a silent AAC track, the
+ *  index in front. Then the frames counted back. */
+async function encode(shots, file) {
+  const rate = `${KBITS}k`;
+  await run(
+    "ffmpeg",
+    [
+      ["-y", "-hide_banner", "-loglevel", "error"],
+      ["-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-"],
+      ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"],
+      ["-map", "0:v", "-map", "1:a", "-shortest"],
+      ["-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p"],
+      ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"],
+      ["-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-r", String(FPS)],
+      ["-b:v", rate, "-minrate", rate, "-maxrate", rate, "-bufsize", rate],
+      ["-x264-params", "nal-hrd=cbr:force-cfr=1"],
+      ["-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", file],
+    ].flat(),
+    shots,
   );
-  return Buffer.from(base64, "base64");
+  const probe = JSON.parse(
+    await run("ffprobe", [
+      ...["-v", "error", "-select_streams", "v:0", "-count_frames"],
+      ...["-show_entries", "stream=nb_read_frames", "-of", "json", file],
+    ]),
+  );
+  const counted = Number(probe.streams?.[0]?.nb_read_frames);
+  if (counted !== shots.length) throw new Error(`${file}: ${counted} frames, ${shots.length} filmed`);
 }
 
 const { lang, seconds, pace, cards: asked } = options(process.argv.slice(2));
@@ -175,8 +188,6 @@ await withPreviewServer(PORTS.clips, asked, async ({ cards, origin }) => {
   await mkdir(OUT, { recursive: true });
   const browser = await chromium.launch();
   try {
-    const encoder = await browser.newPage();
-    await encoder.goto("about:blank");
     for (const card of cards) {
       // A fresh page for each card: the fake clock is installed once a page.
       const page = await browser.newPage({
@@ -190,9 +201,11 @@ await withPreviewServer(PORTS.clips, asked, async ({ cards, origin }) => {
       try {
         const shots = await frames(page, origin, card, lang, seconds, pace);
         const file = path.join(OUT, lang === "de-CH" ? `${card}.mp4` : `${card}.${lang}.mp4`);
-        const clip = await encode(encoder, shots);
-        await writeFile(file, clip);
-        console.log(`${card} → ${path.relative(process.cwd(), file)} (${(clip.length / 1e6).toFixed(1)} MB)`);
+        await encode(shots, file);
+        const { size } = await stat(file);
+        console.log(
+          `${card} → ${path.relative(process.cwd(), file)} (${(size / 1e6).toFixed(1)} MB, ${shots.length} frames)`,
+        );
       } finally {
         await page.close();
       }
