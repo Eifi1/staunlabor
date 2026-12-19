@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.32](https://github.com/Eifi1/staunlabor/compare/v0.1.31...v0.1.32) (2026-12-19)
+
+### Added
+
+* **exhibits:** the tenth series, fifteen exhibits; the backend scales to zero ([#28](https://github.com/Eifi1/staunlabor/issues/28)) ([22327bb](https://github.com/Eifi1/staunlabor/commit/22327bb7340fee613d9e6ffe957bfca99f835b16))
+
 ## [0.1.31](https://github.com/Eifi1/staunlabor/compare/v0.1.30...v0.1.31) (2026-12-18)
 
 ### Added
