@@ -22,11 +22,15 @@ describe("the front page's selection", () => {
       state = (state * 48271) % 2147483647;
       return state / 2147483647;
     };
-    for (let i = 0; i < 2000; i++) {
+    // Draws enough that each exhibit is expected some 200 times, however long the
+    // list: a fixed 2000 draws gave each of 190 only 63, and the likeliest
+    // exhibit then strayed past the bound by chance (2026-12-19).
+    const draws = Math.ceil((EXHIBITS.length * 200) / 6);
+    for (let i = 0; i < draws; i++) {
       for (const entry of sampled(EXHIBITS, 6, random)) counts.set(entry.exhibit, (counts.get(entry.exhibit) ?? 0) + 1);
     }
     expect(counts.size).toBe(EXHIBITS.length);
-    const expected = (2000 * 6) / EXHIBITS.length;
+    const expected = (draws * 6) / EXHIBITS.length;
     for (const count of counts.values()) expect(Math.abs(count - expected) / expected).toBeLessThan(0.35);
   });
 

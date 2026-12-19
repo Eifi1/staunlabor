@@ -191,6 +191,26 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "bottles",
         "rupert",
         "bubbles",
+        "jump",
+        "cylinder",
+        "rings",
+        "faraday",
+        "goggles",
+        "spark",
+        "pumping",
+        "loop",
+        "racket",
+        "tippe",
+        "blocks",
+        "capstan",
+        "girder",
+        "runs",
+        "parrondo",
+        "bimetal",
+        "heatpack",
+        "vacuum",
+        "acoustic",
+        "catseye",
         "meter_range_a",
         "settle_s",
     }
@@ -541,6 +561,129 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "second_m": 0.006,
         "delay_s": 10.0,
         "surface": "mobile",
+    }
+    assert body["jump"] == {
+        "flow_l_min": 3.0,
+        "nozzle_m": 0.004,
+        "fall_m": 0.2,
+        "liquid": "water",
+        "edge": "open",
+        "depth_m": 0.006,
+    }
+    assert body["faraday"] == {
+        "sample": "water",
+        "length_m": 0.3,
+        "current_a": 10.0,
+        "on": False,
+        "analyser_deg": 90.0,
+        "light": "white",
+        "nm": 589.0,
+        "passes": 1,
+    }
+    assert body["rings"] == {
+        "light": "sodium",
+        "mono_nm": 632.8,
+        "glass": "lens",
+        "radius_m": 1.0,
+        "wedge_um_cm": 2.0,
+        "gap": "air",
+        "plate": "crown",
+        "hollow_um": 0.0,
+        "seen": "above",
+        "field_mm": 3.0,
+    }
+    assert body["goggles"] == {"dioptres": 30.0, "distance_m": 2.0, "worn": True, "seed": 1965}
+    assert body["spark"] == {
+        "gas": "air",
+        "gap_m": 0.01,
+        "pressure_pa": 101325.0,
+        "gamma": 0.01,
+        "supply_v": 1000.0,
+    }
+    assert body["pumping"] == {
+        "length_m": 2.0,
+        "pull": 0.05,
+        "start_deg": 10.0,
+        "friction": True,
+        "timing_deg": 0.0,
+        "hand": "own",
+    }
+    assert body["loop"] == {"loop_m": 0.15, "ball_m": 0.02, "gap_m": 0.0, "body": "solid", "start_m": 0.36}
+    assert body["racket"] == {
+        "shape": "racket",
+        "length_m": 0.2,
+        "width_m": 0.1,
+        "thickness_m": 0.04,
+        "axis": 2,
+        "spin_hz": 2.0,
+        "wobble_deg": 3.0,
+    }
+    assert body["tippe"] == {
+        "radius_m": 0.025,
+        "mass_kg": 0.015,
+        "offset": 0.2,
+        "axial": 0.4,
+        "ratio": 1.0,
+        "friction": 0.3,
+        "spin_rad_s": 100.0,
+        "tilt_rad": 0.1,
+    }
+    assert body["blocks"] == {"ratio": 100.0, "speed_m_s": 0.5, "restitution": 1.0}
+    assert body["capstan"] == {
+        "pair": "climbing",
+        "turns": 1.0,
+        "mu_static": 0.25,
+        "mu_kinetic": 0.23,
+        "load_n": 20000.0,
+        "hand_n": 200.0,
+        "radius_m": 0.15,
+    }
+    assert body["girder"] == {
+        "span_m": 3.0,
+        "width_m": 0.2,
+        "thickness_m": 0.03,
+        "section": "flat",
+        "material": "spruce",
+        "load_kg": 30.0,
+        "at": 0.5,
+        "own_weight": True,
+    }
+    assert body["runs"] == {"tosses": 100, "seed": 1990}
+    assert body["bimetal"] == {
+        "top": "steel",
+        "bottom": "brass",
+        "top_m": 0.0005,
+        "bottom_m": 0.0005,
+        "length_m": 0.1,
+        "temp_c": 20.0,
+        "gap_m": 0.003,
+    }
+    assert body["heatpack"] == {"mass_kg": 0.15, "start_c": 20.0, "air_c": 20.0, "wrap_mm": 0.0}
+    assert body["vacuum"] == {"pressure_pa": 101325.0, "mount": "foam"}
+    assert body["acoustic"] == {
+        "frequency_hz": 40000.0,
+        "level_db": 150.0,
+        "diameter_m": 0.001,
+        "material": "eps",
+        "temp_c": 20.0,
+    }
+    assert body["catseye"] == {
+        "kind": "mirrors",
+        "tilt_deg": 20.0,
+        "turn_deg": 0.0,
+        "error_arcmin": 0.0,
+        "distance_m": 50.0,
+        "eye_m": 0.85,
+    }
+    assert body["parrondo"] == {"epsilon": 0.005, "pattern": "AABB", "rounds": 100, "players": 1000, "seed": 1999}
+    assert body["cylinder"] == {
+        "front": "square",
+        "back": "circle",
+        "front_m": 0.3,
+        "back_m": 0.3,
+        "eye_m": 1.0,
+        "around_deg": 0.0,
+        "up_deg": 0.0,
     }
     assert body["bucket"] == {
         "bottom_d_m": 0.24,
