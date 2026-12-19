@@ -2524,6 +2524,303 @@ export interface BubblesRequest {
   surface: "mobile" | "rigid";
 }
 
+// ── the jump in the sink ─────────────────────────────────────────────────────
+
+/** The engine's `Sink` (`hydraulic_jump.py`) and the page's start: the tap's
+ *  flow, L/min; its bore's radius, m; from its mouth down to the bottom, m; the
+ *  liquid; whether the water outside stands as an open edge holds it or as a
+ *  wall does; the wall's depth, m. No route: the page asks the port
+ *  (`simulate/jump.ts`). */
+export interface JumpRequest {
+  flow_l_min: number;
+  nozzle_m: number;
+  fall_m: number;
+  liquid: "water" | "soapy" | "glycol" | "glycerine";
+  edge: "open" | "wall";
+  depth_m: number;
+}
+
+// ── the magnet that turns light ──────────────────────────────────────────────
+
+/** The engine's `Setup` (`faraday_rotation.py`) and the page's start: the
+ *  sample in the coil and its length, m; the current set, A, and whether it is
+ *  switched on; the analyser's angle, °; white light or one colour, nm; once
+ *  through the coil, or there and back. No route: the page asks the port
+ *  (`simulate/faraday.ts`). */
+export interface FaradayRequest {
+  sample: "water" | "flint" | "heavy" | "garnet";
+  length_m: number;
+  current_a: number;
+  on: boolean;
+  analyser_deg: number;
+  light: "white" | "line";
+  nm: number;
+  passes: 1 | 2;
+}
+
+// ── the rings under the lens ─────────────────────────────────────────────────
+
+/** The engine's `Rings` (`newton_rings.py`) and the page's start: the light and
+ *  the one colour's wavelength, nm; a lens or a flat on the plate, the lens's
+ *  radius, m, the flat's wedge, µm a centimetre; the gap's filling, the plate's
+ *  glass and its hollow, µm; the side seen from; the view's radius, mm. No
+ *  route: the page asks the port (`simulate/rings.ts`). */
+export interface RingsRequest {
+  light: "sodium" | "mono" | "white";
+  mono_nm: number;
+  glass: "lens" | "flat";
+  radius_m: number;
+  wedge_um_cm: number;
+  gap: "air" | "water" | "oil";
+  plate: "crown" | "flint";
+  hollow_um: number;
+  seen: "above" | "below";
+  field_mm: number;
+}
+
+// ── one wire, two shapes ─────────────────────────────────────────────────────
+
+/** The engine's `Wire` (`two_views.py`) and the page's start: the outline the
+ *  front eye sees and the one the back eye sees, their widths, m; each eye
+ *  point's distance from the middle, m; where the reader looks from, degrees
+ *  round from the front eye and up. No route: the page asks the port
+ *  (`simulate/cylinder.ts`). */
+export interface CylinderRequest {
+  front: "square" | "circle" | "triangle" | "star";
+  back: "square" | "circle" | "triangle" | "star";
+  front_m: number;
+  back_m: number;
+  eye_m: number;
+  around_deg: number;
+  up_deg: number;
+}
+
+// ── throwing through prism goggles ───────────────────────────────────────────
+
+/** The engine's `Goggles` (`prism_goggles.py`) and the page's start: the
+ *  prisms' power, prism dioptres; the ring's distance, m; whether the goggles
+ *  are on; the throws' seed. No route: the page asks the port
+ *  (`simulate/goggles.ts`). */
+export interface GogglesRequest {
+  dioptres: number;
+  distance_m: number;
+  worn: boolean;
+  seed: number;
+}
+
+// ── when does the spark jump? ────────────────────────────────────────────────
+
+/** The engine's `Tube` (`paschen.py`) and the page's start: the gas; the gap
+ *  between the discs, m; the gas's pressure, Pa; the electrons an ion frees
+ *  from the cathode; the supply's voltage, V. No route: the page asks the port
+ *  (`simulate/spark.ts`). */
+export interface SparkRequest {
+  gas: "air" | "nitrogen" | "argon" | "helium" | "hydrogen" | "co2";
+  gap_m: number;
+  pressure_pa: number;
+  gamma: number;
+  supply_v: number;
+}
+
+// ── the pendulum pumped by its rope ──────────────────────────────────────────
+
+/** The engine's `Rope` (`pumped_pendulum.py`) and the page's start: the rope
+ *  let out, m; the share of it a pull takes in; the bob let go, °; friction on
+ *  or off; where in the swing the automatic hand pulls, °; who pulls. No route:
+ *  the page asks the port (`simulate/pumping.ts`). */
+export interface PumpingRequest {
+  length_m: number;
+  pull: number;
+  start_deg: number;
+  friction: boolean;
+  timing_deg: number;
+  hand: "own" | "auto";
+}
+
+// ── the ball in the loop ─────────────────────────────────────────────────────
+
+/** The engine's `Loop` (`loop_the_loop.py`) and the page's start: the loop's
+ *  radius where the ball runs, m; the ball across, m; how far apart two rails
+ *  touch it, m; the body; the centre's start above its lowest point, m. No
+ *  route: the page asks the port (`simulate/loop.ts`). */
+export interface LoopRequest {
+  loop_m: number;
+  ball_m: number;
+  gap_m: number;
+  body: "solid" | "hollow" | "block";
+  start_m: number;
+}
+
+// ── the racket that turns over ───────────────────────────────────────────────
+
+/** The engine's `Throw` (`racket_flip.py`) and the page's start: the body; a
+ *  box's sides, longest first, m; the axis spun about; turns a second; the
+ *  angular velocity's angle off the axis, °. No route: the page asks the port
+ *  (`simulate/racket.ts`). */
+export interface RacketRequest {
+  shape: "racket" | "phone" | "book" | "box";
+  length_m: number;
+  width_m: number;
+  thickness_m: number;
+  axis: 1 | 2 | 3;
+  spin_hz: number;
+  wobble_deg: number;
+}
+
+// ── the top that stands on its head ──────────────────────────────────────────
+
+/** The engine's `Top` (`tippe_top.py`) and the page's start: the ball's radius,
+ *  m, and mass, kg; the centre of mass off the middle as a share of the radius;
+ *  C over M·R² and A over C; the friction coefficient; the spin at the start,
+ *  rad/s, and the axis's tilt then, rad. No route: the page asks the port
+ *  (`simulate/tippe.ts`). */
+export interface TippeRequest {
+  radius_m: number;
+  mass_kg: number;
+  offset: number;
+  axial: number;
+  ratio: number;
+  friction: number;
+  spin_rad_s: number;
+  tilt_rad: number;
+}
+
+// ── two blocks count π ───────────────────────────────────────────────────────
+
+/** The engine's `Blocks` (`pi_blocks.py`) and the page's start: the heavy
+ *  block's mass over the light one's; its push towards the wall, m/s; the
+ *  share of the speed of approach a hit gives back. No route: the page asks
+ *  the port (`simulate/blocks.ts`). */
+export interface BlocksRequest {
+  ratio: number;
+  speed_m_s: number;
+  restitution: number;
+}
+
+// ── the rope round the bollard ───────────────────────────────────────────────
+
+/** The engine's `Bollard` (`capstan.py`) and the page's start: the pair of
+ *  rope and post (`custom` for a coefficient set by hand); the turns; the
+ *  static and the sliding coefficient; the boat's and the hand's pull, N; the
+ *  post's radius, m. */
+export interface CapstanRequest {
+  pair: "euler" | "climbing" | "wire" | "hmpe" | "custom";
+  turns: number;
+  mu_static: number;
+  mu_kinetic: number;
+  load_n: number;
+  hand_n: number;
+  radius_m: number;
+}
+
+// ── the plank, flat and on edge ──────────────────────────────────────────────
+
+/** The engine's `Plank` (`beam_bridge.py`) and the page's start: the span,
+ *  the plank's width and thickness, m; laid flat, on edge, or its wood as an
+ *  I-beam or a tube; spruce, oak or steel; the load, kg, and its place as a
+ *  share of the span from the left support; whether its own weight bends it. */
+export interface GirderRequest {
+  span_m: number;
+  width_m: number;
+  thickness_m: number;
+  section: "flat" | "edge" | "ibeam" | "tube";
+  material: "spruce" | "oak" | "steel";
+  load_kg: number;
+  at: number;
+  own_weight: boolean;
+}
+
+// ── two losing games that win ────────────────────────────────────────────────
+
+/** The engine's `Games` and `crowd` (`parrondo.py`) and the page's start: what
+ *  each coin is made worse by, ε; the pattern of games; the rounds played; the
+ *  crowd's players and its seed. No route: the page asks the port
+ *  (`simulate/parrondo.ts`). */
+export interface ParrondoRequest {
+  epsilon: number;
+  pattern: "A" | "B" | "AB" | "AABB" | "AAABB" | "ABB" | "ABABB" | "random";
+  rounds: number;
+  players: number;
+  seed: number;
+}
+
+// ── thrown or made up? ───────────────────────────────────────────────────────
+
+/** The page's start (`coin_runs.py`): the tosses in each row and the seed of
+ *  the row the page throws. No route: the page asks the port
+ *  (`simulate/runs.ts`), and the reader's own row never leaves the page. */
+export interface RunsRequest {
+  tosses: number;
+  seed: number;
+}
+
+// ── the strip of two metals ──────────────────────────────────────────────────
+
+/** The engine's `Strip` (`bimetal.py`) and the page's start: the metal of the
+ *  upper and of the lower layer and their thicknesses, m; the length from the
+ *  clamp to the tip, m; the temperature, °C; how far above the tip the contact
+ *  stands, m. No route: the page asks the port (`simulate/bimetal.ts`). */
+export interface BimetalRequest {
+  top: "brass" | "steel" | "copper" | "aluminium" | "invar";
+  bottom: "brass" | "steel" | "copper" | "aluminium" | "invar";
+  top_m: number;
+  bottom_m: number;
+  length_m: number;
+  temp_c: number;
+  gap_m: number;
+}
+
+// ── the heat pad with the click ──────────────────────────────────────────────
+
+/** The engine's `Pad` (`heat_pack.py`) and the page's start: the filling, kg;
+ *  the liquid's temperature at the click and the air's, °C; the wool felt
+ *  round it, mm. No route: the page asks the port (`simulate/heatpack.ts`). */
+export interface HeatpackRequest {
+  mass_kg: number;
+  start_c: number;
+  air_c: number;
+  wrap_mm: number;
+}
+
+// ── the bell under the glass ─────────────────────────────────────────────────
+
+/** The engine's `BellJar` (`bell_vacuum.py`) and the page's start: the air
+ *  left in the jar, Pa; whether the bell stands on a stick against the glass or
+ *  on a soft pad. No route: the page asks the port (`simulate/vacuum.ts`). */
+export interface VacuumRequest {
+  pressure_pa: number;
+  mount: "stick" | "foam";
+}
+
+// ── floating in sound ────────────────────────────────────────────────────────
+
+/** The engine's `Levitator` (`acoustic_levitation.py`) and the page's start: the
+ *  tone, Hz; the level at the wave's loud places, dB; the bead across, m; what
+ *  it is made of; the air, °C. No route: the page asks the port
+ *  (`simulate/acoustic.ts`). */
+export interface AcousticRequest {
+  frequency_hz: number;
+  level_db: number;
+  diameter_m: number;
+  material: "eps" | "water" | "sugar" | "silica" | "iridium";
+  temp_c: number;
+}
+
+// ── the corner reflector ─────────────────────────────────────────────────────
+
+/** The engine's `Corner` (`corner_reflector.py`) and the page's start: which
+ *  corner; the lamp's tilt off the axis and its turn about it, °; each angle
+ *  between the mirrors' error, arc minutes; the lamp's distance and the eye
+ *  above it, m. No route: the page asks the port (`simulate/catseye.ts`). */
+export interface CatseyeRequest {
+  kind: "mirrors" | "prism" | "moon";
+  tilt_deg: number;
+  turn_deg: number;
+  error_arcmin: number;
+  distance_m: number;
+  eye_m: number;
+}
+
 // ── the pages' starting point ────────────────────────────────────────────────
 
 export interface ExperimentsDefaults {
@@ -2696,6 +2993,26 @@ export interface ExperimentsDefaults {
   bottles: BottlesRequest;
   rupert: RupertRequest;
   bubbles: BubblesRequest;
+  jump: JumpRequest;
+  faraday: FaradayRequest;
+  rings: RingsRequest;
+  cylinder: CylinderRequest;
+  goggles: GogglesRequest;
+  spark: SparkRequest;
+  pumping: PumpingRequest;
+  loop: LoopRequest;
+  racket: RacketRequest;
+  tippe: TippeRequest;
+  blocks: BlocksRequest;
+  capstan: CapstanRequest;
+  girder: GirderRequest;
+  parrondo: ParrondoRequest;
+  runs: RunsRequest;
+  bimetal: BimetalRequest;
+  heatpack: HeatpackRequest;
+  vacuum: VacuumRequest;
+  acoustic: AcousticRequest;
+  catseye: CatseyeRequest;
   meter_range_a: number;
   settle_s: number;
 }

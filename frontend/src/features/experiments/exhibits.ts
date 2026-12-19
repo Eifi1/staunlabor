@@ -180,7 +180,27 @@ export type Exhibit =
   | "bucket"
   | "bottles"
   | "rupert"
-  | "bubbles";
+  | "bubbles"
+  | "rings"
+  | "faraday"
+  | "cylinder"
+  | "goggles"
+  | "spark"
+  | "pumping"
+  | "loop"
+  | "racket"
+  | "tippe"
+  | "blocks"
+  | "jump"
+  | "capstan"
+  | "girder"
+  | "runs"
+  | "parrondo"
+  | "heatpack"
+  | "bimetal"
+  | "vacuum"
+  | "acoustic"
+  | "catseye";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -326,6 +346,15 @@ export const NINTH_SERIES = "2026-12-18";
  * moves.
  */
 export const TENTH_SERIES = "2026-12-19";
+
+/**
+ * The day the eleventh series ships (`docs/plan.md`, "The eleventh series"):
+ * twenty exhibits that bring every topic to twenty-one, one release, deployed
+ * on Saturday 2026-12-19 (no round's Monday), the tenth's day too, so the
+ * overview's "new" shows both. A new exhibit joins the weekly pick's next
+ * round, so no week already drawn moves.
+ */
+export const ELEVENTH_SERIES = "2026-12-19";
 
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
@@ -897,6 +926,57 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "bottles", path: "/bottles", topics: ["sound"], lessons: ["second_order"], since: TENTH_SERIES },
   { exhibit: "rupert", path: "/rupert", topics: ["geometry"], lessons: ["eigenvalues"], since: TENTH_SERIES },
   { exhibit: "bubbles", path: "/bubbles", topics: ["flow"], lessons: ["first_order"], since: TENTH_SERIES },
+  // The eleventh series: from ELEVENTH_SERIES on.
+  { exhibit: "rings", path: "/rings", topics: ["light"], lessons: [], since: ELEVENTH_SERIES },
+  { exhibit: "faraday", path: "/faraday", topics: ["light", "electricity"], lessons: [], since: ELEVENTH_SERIES },
+  {
+    exhibit: "cylinder",
+    path: "/cylinder",
+    topics: ["perception", "geometry"],
+    lessons: [],
+    since: ELEVENTH_SERIES,
+  },
+  { exhibit: "goggles", path: "/goggles", topics: ["perception"], lessons: ["first_order"], since: ELEVENTH_SERIES },
+  { exhibit: "spark", path: "/spark", topics: ["electricity"], lessons: ["first_order"], since: ELEVENTH_SERIES },
+  {
+    exhibit: "pumping",
+    path: "/pumping",
+    topics: ["oscillation", "energy"],
+    lessons: ["second_order", "numerics"],
+    since: ELEVENTH_SERIES,
+  },
+  {
+    exhibit: "loop",
+    path: "/loop",
+    topics: ["energy"],
+    lessons: ["second_order", "numerics"],
+    since: ELEVENTH_SERIES,
+  },
+  {
+    exhibit: "racket",
+    path: "/racket",
+    topics: ["angular_momentum"],
+    lessons: ["eigenvalues", "numerics"],
+    since: ELEVENTH_SERIES,
+  },
+  { exhibit: "tippe", path: "/tippe", topics: ["angular_momentum"], lessons: ["numerics"], since: ELEVENTH_SERIES },
+  { exhibit: "blocks", path: "/blocks", topics: ["momentum"], lessons: ["eigenvalues"], since: ELEVENTH_SERIES },
+  { exhibit: "jump", path: "/jump", topics: ["flow", "momentum"], lessons: ["first_order"], since: ELEVENTH_SERIES },
+  {
+    exhibit: "capstan",
+    path: "/capstan",
+    topics: ["equilibrium"],
+    lessons: ["first_order", "numerics"],
+    since: ELEVENTH_SERIES,
+  },
+  { exhibit: "girder", path: "/girder", topics: ["equilibrium"], lessons: ["second_order"], since: ELEVENTH_SERIES },
+  { exhibit: "runs", path: "/runs", topics: ["chance"], lessons: [], since: ELEVENTH_SERIES },
+  { exhibit: "parrondo", path: "/parrondo", topics: ["chance"], lessons: ["eigenvalues"], since: ELEVENTH_SERIES },
+  { exhibit: "heatpack", path: "/heatpack", topics: ["heat"], lessons: ["first_order"], since: ELEVENTH_SERIES },
+  { exhibit: "bimetal", path: "/bimetal", topics: ["heat"], lessons: [], since: ELEVENTH_SERIES },
+  { exhibit: "vacuum", path: "/vacuum", topics: ["sound"], lessons: [], since: ELEVENTH_SERIES },
+  { exhibit: "acoustic", path: "/acoustic", topics: ["sound"], lessons: ["second_order"], since: ELEVENTH_SERIES },
+  { exhibit: "catseye", path: "/catseye", topics: ["geometry"], lessons: [], since: ELEVENTH_SERIES },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

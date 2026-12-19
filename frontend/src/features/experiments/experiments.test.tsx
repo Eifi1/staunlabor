@@ -76,7 +76,7 @@ beforeEach(() => {
 });
 
 // Each of these may be a run's first list, which loads all 120 page modules.
-describe("the overview", { timeout: 300_000 }, () => {
+describe("the overview", { timeout: 480_000 }, () => {
   // A Wednesday long after the epoch, in Zurich; only the clock is faked, so
   // the previews' frames and the queries run as ever.
   const DAY = "2027-04-07";
@@ -103,8 +103,9 @@ describe("the overview", { timeout: 300_000 }, () => {
     // with 120, CI's runner took 21 s for the first (2026-12-14), past 20;
     // with 135 under coverage on a shared machine, more than 60 (2026-12-15);
     // with 155 under coverage while the machine's database was upgraded, more
-    // than 150 (2026-12-18).
-    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 240_000 });
+    // than 150 (2026-12-18); with 190 while another test file ran beside it,
+    // more than 240 (2026-12-19).
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 420_000 });
     return view;
   };
 
@@ -135,7 +136,7 @@ describe("the overview", { timeout: 300_000 }, () => {
     }
     // Every card loads its page's module: 65 of them took 34 s when other apps'
     // checks shared the machine (2026-12-02), past vitest's 30 s.
-  }, 300_000);
+  }, 480_000);
 
   it("gives every exhibit in the list its own icon", async () => {
     await renderList();

@@ -345,6 +345,71 @@ const SETTLE = {
   // Bubbles in thick oil 3.2 s into the preview, five times real time: 16 s
   // after the 4 mm bubble set off, the 6 mm one 2.8 cm behind it, closing in.
   bubbles: 3200,
+  // The bell under the glass 2 s into the preview's pumping, a tenth of the air
+  // every 2 s: 10.1 kPa left, nine dots of air, the bell 20 dB quieter, heard 2.7 m off.
+  vacuum: 2000,
+  // The jump in the sink 4 s into the preview's 8 s turn of the tap: back at the
+  // page's 3 L/min, the ring at 5.49 cm, the dots raced out to it and crowding beyond.
+  jump: 4000,
+  // One wire, two shapes 1.5 s into the preview's 12 s walk round: 45° from the
+  // front eye point, the square bent towards the circle, neither of the two.
+  cylinder: 1500,
+  // The rings under the lens 1.5 s into the preview's 6 s swing through the
+  // colours: the page's lens of 1 m in red light of 680 nm, its rings at their widest.
+  rings: 1500,
+  // The magnet that turns light 2 s into the preview's 8 s loop: the current on
+  // at 10 A, the light's plane turned along the water, bluish light behind the
+  // crossed analyser.
+  faraday: 2000,
+  // Throwing through prism goggles 3.15 s into the preview, a throw every 0.3 s:
+  // ten throws in through the goggles, the eleventh in flight, the marks closing in on the ring.
+  goggles: 3150,
+  // When does the spark jump? 5.5 s into the preview's pumping of the page's tube:
+  // 414 Pa, the centimetre of air glowing at 1 kV (it lit at 4.4 s and goes out at 7.7 s).
+  spark: 5500,
+  // The pendulum pumped by its rope 20 s into the preview: the automatic hand
+  // pulling at the bottom, the swing grown from 10° to some 24°, the faint trail.
+  pumping: 20000,
+  // The ball in the loop 3 s into the preview, a quarter of real time: the
+  // solid ball let go at 36 cm has lost its hold at 157.6° and is in flight
+  // across the loop, its parabola dashed to where it lands at 247.3°.
+  loop: 3000,
+  // The racket that turns over 2.1 s into the preview, a quarter of real time:
+  // 0.53 s into the throw, turned over once (after 0.38 s), the handle up and the
+  // dot at the end of the axis across the head on the far side from the angular momentum.
+  racket: 2100,
+  // The top that stands on its head 1.4 s into the preview, real time: Cohen's
+  // top past level, tilted some 133°, its heavy half up, its centre of mass
+  // 28.4 mm above the table (20.0 mm at the start).
+  tippe: 1400,
+  // Two blocks count π 3 s into the preview, real time: the heavy block, a hundred
+  // times the light one, turned at 1.99 s and leaving, the counter at 30 of its 31 hits.
+  blocks: 3000,
+  // The rope round the bollard 7.5 s into the preview, a quarter turn more every
+  // 0.6 s: three turns of climbing rope, the boat's 20 kN held by the hand's 200 N.
+  capstan: 7500,
+  // The plank, flat and on edge 2 s into the preview, the load walking at 0.75 m/s:
+  // the 30 kg in the middle of the flat spruce plank, sagging 43.3 mm, drawn ten times.
+  girder: 2000,
+  // Two losing games that win 5.5 s into the preview, 20 rounds a second: the
+  // thousand players after their 100 rounds of A A B B, their capitals spread
+  // either side of the expected 1.39 chips, the multiples of three in red.
+  parrondo: 5500,
+  // Thrown or made up? 5 s into the preview, fifteen tosses a second: 75 of the
+  // page's first thrown row written, its run of eight heads (tosses 58 to 65) framed.
+  runs: 5000,
+  // The strip of two metals 5 s into the preview, warming at 20 K a second from
+  // 20 °C: at 120 °C, bent up 6.0 mm with the brass outside, the contact closed, the lamp lit.
+  bimetal: 5000,
+  // The heat pad with the click 3 s into the preview, ten minutes a second: 30 min
+  // after the click, still at 58 °C on its 34.6 min plateau, 92 % solid.
+  heatpack: 3000,
+  // Floating in sound 1.6 s into the preview, the wave drawn at 0.6 swings a second:
+  // nearly at the top of its swing, the page's ten foam beads 55 µm under their nodes.
+  acoustic: 1600,
+  // The corner reflector 0.75 s into the preview, the lamp walking 40° a second round
+  // the axis: 20° off it, turned 30°, the rays that meet all three mirrors going back.
+  catseye: 750,
   // The terrella 3 s in: electrons flying in from the left, most of them
   // turned away by the field, the first strikes glowing round both poles.
   terrella: 3000,

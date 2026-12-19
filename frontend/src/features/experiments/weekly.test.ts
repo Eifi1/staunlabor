@@ -88,22 +88,26 @@ describe("the experiment of the week", () => {
   });
 
   it("rarely follows one exhibit with another about the same thing (the malus)", () => {
-    // Two of the eight are about flow, as the elephant and the smoke ring are;
-    // every other one is about something of its own.
-    const pool: WeeklyMember[] = built.map((exhibit, i) => ({
+    // Two of the first 35 are about flow, as the elephant and the smoke ring
+    // are; every other one is about something of its own. A pool of its own
+    // size: drawn from every exhibit, the two met ever more rarely as the list
+    // grew (some 13 times in 1200 rounds of 190), too few to tell a half from a
+    // whole, and the bound below failed by chance (2026-12-19).
+    const few = built.slice(0, 35);
+    const pool: WeeklyMember[] = few.map((exhibit, i) => ({
       exhibit,
       since: WEEKLY_EPOCH,
       topics: [i < 2 ? "flow" : (`own-${i}` as Topic)],
     }));
-    const flow = new Set<string>(built.slice(0, 2));
+    const flow = new Set<string>(few.slice(0, 2));
     const together = (weeks: string[]) => weeks.slice(1).filter((e, i) => flow.has(e) && flow.has(weeks[i])).length;
     // 1200 rounds: with 35 exhibits the two meet some 25 times in 400, too few
     // to tell a half from a whole.
-    const leaned = together(run(built.length * 1200, pool));
-    const even = together(run(built.length * 1200, pool, EVEN));
+    const leaned = together(run(few.length * 1200, pool));
+    const even = together(run(few.length * 1200, pool, EVEN));
     // An even round puts the two side by side 2/n of the time: 1200 rounds of
-    // 35, about sixty-nine. A fixed bound held only while there were few exhibits.
-    expect(even).toBeGreaterThan(((2 * 1200) / built.length) * 0.7);
+    // 35, about sixty-nine.
+    expect(even).toBeGreaterThan(((2 * 1200) / few.length) * 0.7);
     // The malus is a half (the first eight's was a quarter): 40 against 74
     // with 35 exhibits, not half as often, since late in a round there is
     // often nothing else left to draw.
