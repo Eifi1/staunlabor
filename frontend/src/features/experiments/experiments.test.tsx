@@ -9,7 +9,7 @@
  * motion, and a server that does not answer. Each exhibit's own page is in
  * `exhibits-1.test.tsx` and `exhibits-2.test.tsx`.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import en from "@/shared/i18n/locales/en.json";
 import { mockApi } from "@eifi1/ui-kit/testing";
@@ -75,8 +75,17 @@ beforeEach(() => {
   mockExperiments();
 });
 
-// Each of these may be a run's first list, which loads all 120 page modules.
+// A list draws every exhibit: its bound is long, though the modules load first.
 describe("the overview", { timeout: 480_000 }, () => {
+  // Every page module once, before any list: the first list's previews each
+  // import one, and 190 of them, transformed under coverage, took CI's runner
+  // past 420 s inside one test (2026-12-20). Loaded here, under a bound of its
+  // own, the same modules the lazy previews then find ready; a list waits only
+  // for its queries and drawings.
+  beforeAll(async () => {
+    await Promise.all(Object.values(import.meta.glob("./*-page.tsx")).map((load) => load()));
+  }, 1_200_000);
+
   // A Wednesday long after the epoch, in Zurich; only the clock is faked, so
   // the previews' frames and the queries run as ever.
   const DAY = "2027-04-07";
