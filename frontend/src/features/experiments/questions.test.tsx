@@ -45,10 +45,15 @@ describe("the questions' page", () => {
   it("asks every exhibit's question once, under its first topic, each leading to its exhibit", () => {
     renderWithProviders(<QuestionsPage />, { initialEntries: ["/questions"] });
     expect(screen.getByRole("heading", { level: 1, name: E.question_page.title })).toBeInTheDocument();
+    // Every link found once and matched by its text: a search of the whole
+    // page for each of 190 questions took 10 s alone, a third of a test's
+    // 30 s, and more under a full run's load (2026-12-20).
+    const all = screen.getAllByRole("link");
     for (const entry of EXHIBITS) {
       const question = E.exhibits[entry.exhibit].question;
-      const links = screen.getAllByRole("link", { name: new RegExp(literal(question)) });
+      const links = all.filter((link) => link.textContent?.includes(question));
       expect(links, entry.exhibit).toHaveLength(1);
+      expect(links[0]).toHaveAccessibleName(new RegExp(literal(question)));
       expect(links[0]).toHaveAttribute("href", entry.path);
       const section = links[0].closest("section") as HTMLElement;
       expect(within(section).getByRole("heading", { level: 2 })).toHaveTextContent(E.topics[entry.topics[0]]);

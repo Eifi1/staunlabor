@@ -46,8 +46,16 @@ describe("the page for teaching", () => {
     const titles = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(titles).toHaveLength(EXHIBITS.length);
     expect(new Set(titles.slice(0, PILOT.length))).toEqual(new Set(PILOT.map((ex) => E.exhibits[ex].title)));
+    // Each row found once, by its heading: a search of the whole page for each
+    // of 190 named rows took 36 s, past the 30 s a test has (2026-12-20).
+    const rows = new Map(
+      screen.getAllByRole("article").map((row) => [within(row).getByRole("heading", { level: 2 }).textContent, row]),
+    );
+    expect(rows.size).toBe(EXHIBITS.length);
     for (const entry of EXHIBITS) {
-      const row = screen.getByRole("article", { name: E.exhibits[entry.exhibit].title });
+      const row = rows.get(E.exhibits[entry.exhibit].title);
+      if (!row) throw new Error(`no row for ${entry.exhibit}`);
+      expect(row).toHaveAccessibleName(E.exhibits[entry.exhibit].title);
       expect(within(row).getByText(E.exhibits[entry.exhibit].question)).toBeInTheDocument();
       expect(within(row).getByRole("link", { name: E.teaching_page.sources })).toHaveAttribute(
         "href",
