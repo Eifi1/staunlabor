@@ -1,9 +1,9 @@
-"""The later series' entries of ``/experiments/defaults``: the eighth's, the ninth's.
+"""The later series' entries of ``/experiments/defaults``: the eighth's to the thirteenth's.
 
 Split from ``experiments_defaults`` on 2026-12-17, when the ninth series took it
 past the size limit of 600 code lines: the same catalogue, one entry per exhibit,
 built once at import, merged into ``DEFAULTS`` there. A new exhibit adds its
-entry here, not there.
+entry to ``experiments_defaults_latest``, not here.
 """
 
 from __future__ import annotations

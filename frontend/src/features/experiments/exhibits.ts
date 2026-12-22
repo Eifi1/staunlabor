@@ -421,6 +421,13 @@ export const TWELFTH_SERIES = "2026-12-23";
  */
 export const THIRTEENTH_SERIES = "2026-12-23";
 
+/**
+ * The day the fourteenth series ships (`docs/plan.md`, "The fourteenth
+ * series"): twenty exhibits for the three youngest topics, life (7), the earth
+ * and the sky (7) and information (6). Provisional until they ship.
+ */
+export const FOURTEENTH_SERIES = "2026-12-23";
+
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
   {
@@ -1198,6 +1205,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "lights", path: "/lights", topics: ["information"], lessons: [], since: THIRTEENTH_SERIES },
   { exhibit: "hamming", path: "/hamming", topics: ["information"], lessons: [], since: THIRTEENTH_SERIES },
   { exhibit: "entropy", path: "/entropy", topics: ["information"], lessons: [], since: THIRTEENTH_SERIES },
+  // The fourteenth series: from FOURTEENTH_SERIES on.
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

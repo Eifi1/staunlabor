@@ -1067,6 +1067,57 @@ The open points, settled with the series' start:
 - **"Inspired by" only where it holds; sources before code; size limits from
   the first line,** as since the eighth.
 
+## The fourteenth series: twenty more for the three youngest topics (decided 2026-12-22)
+
+Marcel, 2026-12-22, before the branch of the twelfth and thirteenth series went
+up: "Vorher noch eine neue Seite [Serie] als Workflow beginnen mit 20 weiteren
+Exponaten". The twenty follow the wish of the day before, "um besser und
+gleichmäßiger aufgestellt zu sein": the thirteen older topics hold 23 to 26
+each, life 8, the earth and the sky 6, information 6, so all twenty go there,
+and no new topic is opened.
+
+| Topic | 230 | +20 | 250 |
+| --- | --- | --- | --- |
+| life | 8 | 7 | 15 |
+| the earth and the sky | 6 | 7 | 13 |
+| information | 6 | 6 | 12 |
+
+Some count in one of the older topics too. The rows are the plan's, written
+from memory; the builders rewrite theirs after the sources were read.
+
+| # | Exhibit (id) | At the exhibit | To be checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 41 | Growth that levels off (yeast) | Yeast in a flask first doubles every few hours, then ever more slowly, until the number stays level. | Carlson 1913 (Biochem. Z. 57: 313) and Pearl 1927 via a reachable reprint of the table | life | – |
+| 42 | Chance in heredity (drift) | In small populations a gene variant that helps nobody and harms nobody is lost or takes over, by chance alone. | Buri 1956 (Evolution 10: 367) via a reachable account with its numbers | life, chance | – |
+| 43 | The sunflower's spirals (sunflower) | Each new floret appears turned by 137.5° from the last; the head fills without gaps, and its spirals number 34 and 55. | Vogel 1979 (Math. Biosci. 44: 179) via Wikipedia 'Fermat's spiral' | life, geometry | – |
+| 44 | How blood loads and unloads oxygen (oxygen) | Blood fills up with oxygen in the lung almost completely and lets go of a quarter of it in the body, of far more in a working muscle. | Severinghaus 1979 (J. Appl. Physiol. 46: 599) via a reachable statement of the formula | life | – |
+| 45 | How long the coffee lasts (dose) | After a cup of coffee the caffeine in the blood climbs for under an hour and is still half there at bedtime. | Institute of Medicine 2001 'Caffeine for the Sustainment of Mental Task Performance', chapter Pharmacology (NCBI Bookshelf, NBK223808) | life | – |
+| 46 | Why one gets tired (sleep) | Sleep pressure climbs while one is awake and falls in sleep; an inner clock decides when it wins. | Borbély 1982 (Hum. Neurobiol. 1: 195) and Daan, Beersma & Borbély 1984 (Am. J. Physiol. 246: R161) via Borbély, Daan, Wirz-Justice & Deboer 2016, 'The two-process model of sleep regulation: a reappraisal' (J. Sleep Res. 25: 131, open access) | life, oscillation | – |
+| 47 | Seeing sharply, near and far (eye) | The eye's lens bulges to bring a near thing into focus; an eyeball too long or too short needs a glass in front. | Wikipedia 'Accommodation (vertebrate eye)', 'Dioptre', 'Myopia', 'Amplitude of accommodation' | life, light | to be checked: Augenmodell |
+| 48 | How big is the earth? (eratosthenes) | At noon the sun shines straight down a well in Syene while a stick in Alexandria casts a shadow; from this follows the earth's girth. | Cleomedes' account via Wikipedia 'Eratosthenes' and 'Earth's circumference' | earth | – |
+| 49 | How far is a star? (parallax) | From one side of the earth's path to the other a near star shifts against the far ones, by less than a second of arc. | Wikipedia 'Stellar parallax', '61 Cygni', 'Parsec', 'Friedrich Bessel' | earth | – |
+| 50 | The wave nobody notices at sea (tsunami) | A tsunami crosses the ocean as fast as an airliner and a few decimetres high; at the coast it slows down and piles up. | Wikipedia 'Tsunami', 'Green's law', '1960 Valdivia earthquake', 'Shallow water equations' | earth, flow | – |
+| 51 | The glacier flows (glacier) | Ice looks solid, yet the Great Aletsch Glacier slides down its valley by up to 200 metres a year, faster in the middle than at the edge. | Wikipedia 'Glen–Nye flow law' or 'Ice-sheet dynamics', 'Aletsch Glacier' | earth, flow | – |
+| 52 | Why mountains have roots (iceberg) | Most of an iceberg is under water, and the Alps float the same way on the earth's mantle, with a root several times deeper than they are high. | Wikipedia 'Isostasy', 'Iceberg', 'Post-glacial rebound' | earth, equilibrium | – |
+| 53 | How old is Ötzi? (carbon) | From the day a living thing dies its carbon-14 runs down like a clock: half of it is gone in 5700 years. | Wikipedia 'Radiocarbon dating', 'Carbon-14', 'Ötzi' | earth, chance | – |
+| 54 | The shadow of another world (transit) | A star 150 light years away gets one or two hundredths dimmer for three hours, every three and a half days: a planet passes in front of it. | Charbonneau et al. 2000 (ApJ 529: L45, arXiv:astro-ph/9911436) | earth, light | – |
+| 55 | A secret agreed in public (keys) | Two people call numbers across a room full of listeners and end up with a number only they know. | Diffie & Hellman 1976, 'New Directions in Cryptography' (IEEE Trans. Inf. Theory 22: 644, a reachable copy) | information | – |
+| 56 | The surfer who throws dice (surfer) | Somebody clicks from page to page at random; the pages met most often are the ones a search shows first. | Brin & Page 1998 'The Anatomy of a Large-Scale Hypertextual Web Search Engine' (Stanford infolab) | information, chance | – |
+| 57 | The shortest round trip (salesman) | Lay a string round the pins of a map's towns, every town once: with ten towns there are 181,440 ways, with twenty 6·10¹⁶. | Wikipedia 'Travelling salesman problem', 'Held–Karp algorithm', '2-opt' | information, geometry | – |
+| 58 | A machine that learns from its mistakes (perceptron) | Show it dots of two colours; whenever it guesses wrong, it moves its line a little, until every dot is on its right side. | Rosenblatt 1958 (Psychol. Rev. 65: 386) via Wikipedia 'Perceptron' | information | – |
+| 59 | Reckoning with switches (adder) | Eight switches, lamp on or off: a handful of simple gates add two numbers without knowing what a number is. | Wikipedia 'Adder (electronics)', 'NAND logic', 'Two's complement' | information | – |
+| 60 | The simplest computer (turing) | A head on a paper tape, four rules on a card: read, write, step. It can compute whatever a computer can, and nobody can say in general whether it ever stops. | Turing 1936 'On Computable Numbers' (reachable copy) | information | – |
+
+In reserve: walking and running (the moon walk, `moon`, has the Froude number),
+the prime sieve, the queue at the till, the four-colour map, the loop of Mars,
+raindrops, the lightning's distance, enzymes, copying DNA; and the twelfth's
+reserve.
+
+- **One start date,** `FOURTEENTH_SERIES`, the deploy's day (or the day after,
+  if that is a Monday); provisional until then.
+- **"Inspired by" only where it holds; sources before code; size limits from
+  the first line,** as since the eighth.
+
 ## Areas not yet touched, for the next series (noted 2026-12-21)
 
 Asked "Sind noch Themenbereiche gar nicht angetastet?", the thirteen topics
