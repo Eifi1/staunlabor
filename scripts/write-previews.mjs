@@ -410,6 +410,127 @@ const SETTLE = {
   // The corner reflector 0.75 s into the preview, the lamp walking 40° a second round
   // the axis: 20° off it, turned 30°, the rays that meet all three mirrors going back.
   catseye: 750,
+  // The echo that chirps 3 s into the preview, a clap every 6 s at a twentieth of real
+  // time: 150 ms after the clap, the steps up to the 50th answered, their echoes on the way back.
+  stairs: 3000,
+  // The one comes first most often 6 s into the preview, the powers of two counted
+  // sixteen a second: all of the first 96 on the ruler, 29 of them ones, held.
+  benford: 6000,
+  // When to take it 2.5 s into the preview, the best rule playing the first round at 25
+  // applicants a second: 37 only looked at, the 54th taken, the best of all, its star shown.
+  secretary: 2500,
+  // The table that stops wobbling 4 s into the preview, the table turning 15° a second
+  // on the page's terrace: at 60°, legs 1, 2 and 4 standing, leg 3 hanging 4.2 mm.
+  table: 4000,
+  // The crystal that sees double 1.5 s into the preview, the crystal turning 30° a
+  // second: the page's 30 mm rhomb turned 45°, every letter seen twice, 3.28 mm apart.
+  spar: 1500,
+  // The pendulum clock's escapement 1.25 s into the preview, real time: the page's
+  // pendulum let go at 5°, back from its first turn, the wheel half a tooth on.
+  escapement: 1250,
+  // The wheel turned by heat 1 s into the preview, real time: the page's gadolinium
+  // ring at its steady 29.5 turns a minute, the stretch out of the water warmest.
+  curie: 1000,
+  // The simplest motor 1.5 s into the preview, real time: the page's wire 1.5 s after
+  // the circuit closed, at 4145 turns a minute on its way to 5620, a blur round the cell.
+  homopolar: 1500,
+  // The stone on a film of water 3 s into the preview, twenty times real time: a
+  // minute after the push, the page's column on its 0.132 mm film still at 2.30 rpm.
+  stone: 3000,
+  // The pump without a motor 2.3 s into the preview, a quarter of real time: the page's
+  // ram in its first beat, the waste valve shut, the second wave lifting at 0.504 m/s.
+  ram: 2300,
+  // Music through the bone 3 s into the preview, each way to the ear held 2.5 s: the
+  // page's rod bitten, 46.4 dB above the threshold of hearing (in the air 9.4 dB below).
+  bone: 3000,
+  // Sticks standing in the air 1 s into the preview, the hand turning the top 12°
+  // either way in 4 s: at 162°, the prism pushing back with 66.5 mN·m.
+  tensegrity: 1000,
+  // The grease spot between two lamps 3 s into the preview, the paper sliding from 40 to
+  // 80 cm and back in 8 s: at 74.1 cm from the left bulb, the spot 42.3 % brighter from the left.
+  photometer: 3000,
+  // The glass that vanishes in oil 4 s into the preview, the liquid risen from water to the
+  // borosilicate glass's own index: five rods gone, the window-glass rod left standing.
+  cloak: 4000,
+  // The rubber band that warms up 1 s into the preview, twenty times real time: the page's
+  // band stretched to three times 20 s before, still 0.54 K warmer than the room.
+  rubber: 1000,
+  // The bungee jump 3.3 s into the preview, real time: the page's jumper at the lowest
+  // point, 39.3 m under the bridge, the rope stretched to 196 % and pulling with 4.19 weights.
+  bungee: 3300,
+  // The chain falling on a scale 4 s into the preview, a tenth of real time: 0.4 s after the
+  // release, 21.5 cm of the page's chain still hanging, 78.5 g on the pan, the scale at 235 g.
+  scale: 4000,
+  // The pendulum with a free disc 8.5 s into the preview, real time: the two swing against
+  // each other, the free one at 7.3°, the clamped one at −6.4° with its disc's mark turned
+  // 26.4° along with the rod, the free disc's mark straight up.
+  clutch: 8500,
+  // The cat that turns as it falls 3 s into the preview, a tenth of real time: the page's
+  // cat 0.3 s after the release, its round just done, turned by 157.8°, 6.7 cm above the floor.
+  cat: 3000,
+  // The ring the water holds 4 s into the preview, the ring rising to the tear in 6 s: the
+  // page's NBS ring 3.33 mm above the water, its film pulling with 8.98 mN, near its 9.28.
+  tension: 4000,
+  // The lynx and the hare 1.05 s into the preview, four years a second: 1904, the page's
+  // lynxes at their top of 54.8 thousand, 1.49 years after the hares', the hares falling.
+  predator: 1050,
+  // How a flu spreads 3 s into the preview, two days a second: day 6, 27 January,
+  // the school's 287 ill red on the board, 253 still blue, 223 grey.
+  epidemic: 3000,
+  // The pulse in the artery 0.95 s into the preview, real time: the second beat 0.15 s in,
+  // the valve open, the heart ejecting at its fastest, 97 mmHg and rising, the aorta wide.
+  heart: 950,
+  // The compost heap 0.6 s into the preview, ten days a second: day 6, the page's
+  // cubic metre at 67.9 °C, past its hottest, steaming, 89 % of its food left.
+  compost: 600,
+  // The spark in the nerve 0.75 s into the preview, a millisecond a second: the touch
+  // fibre's pulse 0.75 ms after the stimulus, its front past the middle, near node 46.
+  nerve: 750,
+  // The ants on two bridges 3 s into the preview, twenty times as fast: a minute in,
+  // the nest's fork holding 77 marks on the short branch against 30, the next ant 79 % for it.
+  ants: 3000,
+  // Why the elephant has thick legs 4 s into the preview, the mouse growing to the elephant
+  // in five seconds: 328 kg, built like a mouse, its legs carrying 25.0 times its load, broken.
+  scaling: 4000,
+  // How the zebra gets its stripes 5 s into the preview, thirty time units a second: 150
+  // time units in, the zebra's body striped and its tail ringed from where it is 4 cells wide.
+  zebra: 5000,
+  // Why the earth does not freeze 1.5 s into the preview, three years a second from the
+  // bare ground: year 4.5, the ground at 10.7 °C on its way from −18.6 to 14.9 °C.
+  greenhouse: 1500,
+  // Ebb and flow 5.2 s into the preview, three hours a second: 15.6 hours after noon, the
+  // place at its second high water of the day, near the bulge opposite the moon.
+  tides: 5200,
+  // The phases of the moon 4.4 s into the preview, a day a second from three days after new
+  // moon: 7.4 days old, the first quarter, half its disc lit.
+  phases: 4400,
+  // Why winter is cold 2.85 s into the preview, two months a second from 3 January:
+  // 23 June, the sun's path over Winterthur at its highest and longest.
+  seasons: 2850,
+  // Where did the earth shake? 5.2 s into the preview, five of the quake's seconds a second:
+  // 26 s after the quake, the S wave past Zurich and the Sanetsch, their two circles crossing.
+  quake: 5200,
+  // Who sorts faster? 3 s into the preview's race of the page's twenty cards at the fast pace,
+  // 38 comparisons a second: 114 in, merge sort, quicksort and insertion sort done, bubble sort not.
+  sorting: 3000,
+  // Why it is colder on the mountain 3 s into the preview, four seconds a side: the
+  // parcel three quarters of the way up from Zürich to the Säntis, in its cloud, raining.
+  mountain: 3000,
+  // The tower of Hanoi 5.4 s into the preview, three moves a second: move 16 of 31,
+  // the largest disc just set on the right peg, the four smaller ones in the middle.
+  hanoi: 5400,
+  // All the lights on 1.8 s into the preview, a key every 0.8 s: keys 2 and 4 pressed,
+  // lamps 1 to 4 lit, key 6 still ringed to light the other three.
+  lights: 1800,
+  // An error that gives itself away 5.5 s into the preview, a position flipped each second:
+  // position 5 flipped, circles 1 and 4 odd and dashed, position 5 ringed to be flipped back.
+  hamming: 5500,
+  // How much is in a message 7 s into the preview, the tree built in six seconds and whole
+  // for two: all of the sentence's characters hung up, the e near the top.
+  entropy: 7000,
+  // The Game of Life 8 s into the preview, thirty generations a second: the R-pentomino in
+  // generation 240, grown from five cells to a seething cloud, its first gliders leaving.
+  conway: 8000,
   // The terrella 3 s in: electrons flying in from the left, most of them
   // turned away by the field, the first strikes glowing round both poles.
   terrella: 3000,

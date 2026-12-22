@@ -1,46 +1,39 @@
 import { describe, expect, it } from "vitest";
 import {
+  WEEKLY_BY_TOPICS,
   WEEKLY_EPOCH,
   dayIn,
-  spacing,
+  nextExhibit,
   weekOf,
   weeklyExhibit,
   weeklyHistory,
   type WeeklyMember,
-  type WeeklyWeights,
 } from "./weekly";
-import { EXHIBITS, type Topic } from "./exhibits";
+import { EXHIBITS, type Exhibit, type Topic } from "./exhibits";
 
 const DAY_MS = 86_400_000;
 const after = (day: string, n: number) => new Date(Date.parse(day) + n * DAY_MS).toISOString().slice(0, 10);
 
-/** The weeks from the epoch on, `count` of them, with their exhibits. */
-const run = (count: number, pool?: readonly WeeklyMember[], weights?: WeeklyWeights) =>
-  weeklyHistory(after(WEEKLY_EPOCH, 7 * count), count, pool, weights)
+/** The `count` weeks from `start` (a Monday) on, with their exhibits. */
+const weeksFrom = (start: string, count: number, pool?: readonly WeeklyMember[]) =>
+  weeklyHistory(after(start, 7 * count), count, pool)
     .map((pick) => pick.exhibit)
     .reverse();
 
-/** The draw with neither bonus nor malus: what the weights are measured against. */
-const EVEN: WeeklyWeights = { topicMalus: 1, pairMalus: 1 };
-
-const built = EXHIBITS.map((entry) => entry.exhibit);
-
-/** Every exhibit in the draw from the epoch on, with its topics: the round the
- *  rules are about, whatever day each one ships. */
-const everyone: WeeklyMember[] = EXHIBITS.map((entry) => ({
-  exhibit: entry.exhibit,
-  since: WEEKLY_EPOCH,
-  topics: entry.topics,
-}));
+const topicsOf = new Map<Exhibit, readonly Topic[]>(EXHIBITS.map((entry) => [entry.exhibit, entry.topics]));
+const TOPICS = [...new Set(EXHIBITS.flatMap((entry) => entry.topics))];
+const shownBefore = Math.round((Date.parse(WEEKLY_BY_TOPICS) - Date.parse(WEEKLY_EPOCH)) / (7 * DAY_MS));
 
 describe("the experiment of the week", () => {
-  it("starts on a Monday", () => {
+  it("starts on a Monday, and the topics take over on a later one", () => {
     expect(new Date(`${WEEKLY_EPOCH}T00:00:00Z`).getUTCDay()).toBe(1);
     expect(weekOf(WEEKLY_EPOCH)).toBe(WEEKLY_EPOCH);
+    expect(weekOf(WEEKLY_BY_TOPICS)).toBe(WEEKLY_BY_TOPICS);
+    expect(shownBefore).toBeGreaterThan(0);
   });
 
   it("is one exhibit from Monday to Sunday, and the next week's from the Monday after", () => {
-    const monday = after(WEEKLY_EPOCH, 7 * 20);
+    const monday = after(WEEKLY_BY_TOPICS, 7 * 20);
     const week = [0, 1, 2, 3, 4, 5, 6].map((n) => weeklyExhibit(after(monday, n)));
     expect(new Set(week).size).toBe(1);
     expect(weeklyExhibit(after(monday, 7))).not.toBe(week[0]);
@@ -53,114 +46,93 @@ describe("the experiment of the week", () => {
     expect(weeklyExhibit(after(WEEKLY_EPOCH, -30))).toBe(weeklyExhibit(WEEKLY_EPOCH));
   });
 
-  it("gives every exhibit its turn before any has a second", () => {
-    const weeks = run(built.length * 40, everyone);
-    for (let round = 0; round < 40; round++) {
-      const shown = weeks.slice(round * built.length, (round + 1) * built.length);
-      expect(new Set(shown).size).toBe(built.length);
-    }
+  it("keeps the weeks the site showed before the topics took over", () => {
+    // The earlier rule's first round, as the live site showed it from the
+    // epoch on. Should the topics take over later, its next weeks go on the
+    // end (weekly.ts says which), never another exhibit.
+    expect(weeksFrom(WEEKLY_EPOCH, shownBefore)).toEqual(["cradle", "waterwheel", "wave", "coriolis", "sky"]);
   });
 
-  it("brings an exhibit back no sooner than half a round later, across the end of a round too", () => {
-    const weeks = run(built.length * 40, everyone);
-    const gap = spacing(built.length);
-    expect(gap).toBe(Math.ceil(built.length / 2));
-    weeks.forEach((exhibit, i) => {
-      const next = weeks.indexOf(exhibit, i + 1);
-      if (next !== -1) expect(next - i).toBeGreaterThanOrEqual(gap);
+  it("shows every exhibit once before any a second time, the weeks shown before included", () => {
+    const shipped = EXHIBITS.filter((entry) => entry.since <= WEEKLY_BY_TOPICS).length;
+    const weeks = weeksFrom(WEEKLY_EPOCH, shipped + 1);
+    expect(new Set(weeks.slice(0, shipped)).size).toBe(shipped);
+    expect(weeks.slice(0, shipped)).toContain(weeks[shipped]);
+  });
+
+  it("takes next an exhibit shown least, from the topics shown least", () => {
+    const weeks = weeksFrom(WEEKLY_EPOCH, shownBefore + 120);
+    const shown = new Map<Exhibit, number>();
+    const about = new Map<Topic, number>();
+    weeks.forEach((exhibit, week) => {
+      if (week >= shownBefore) {
+        const monday = after(WEEKLY_EPOCH, 7 * week);
+        const open = EXHIBITS.filter((entry) => entry.since <= monday);
+        const fewest = Math.min(...open.map((entry) => shown.get(entry.exhibit) ?? 0));
+        const rarest = (entry: (typeof EXHIBITS)[number]) => Math.min(...entry.topics.map((t) => about.get(t) ?? 0));
+        const least = open.filter((entry) => (shown.get(entry.exhibit) ?? 0) === fewest);
+        const picked = least.find((entry) => entry.exhibit === exhibit);
+        expect(picked, `${monday}: ${exhibit} was shown more than others`).toBeDefined();
+        expect(rarest(picked!), `${monday}: ${exhibit}`).toBe(Math.min(...least.map(rarest)));
+      }
+      shown.set(exhibit, (shown.get(exhibit) ?? 0) + 1);
+      for (const topic of topicsOf.get(exhibit) ?? []) about.set(topic, (about.get(topic) ?? 0) + 1);
     });
+  });
+
+  it("shows the plates in the first week of the rule", () => {
+    // Pinned: a later series ships after this Monday, so it must not move it.
+    expect(weeklyExhibit(WEEKLY_BY_TOPICS)).toBe("plates");
+  });
+
+  it("keeps the topics with an exhibit still to show within two weeks of each other", () => {
+    const weeks = weeksFrom(WEEKLY_EPOCH, shownBefore + 200);
+    const about = new Map<Topic, number>();
+    const seen = new Set<Exhibit>();
+    weeks.forEach((exhibit, week) => {
+      seen.add(exhibit);
+      for (const topic of topicsOf.get(exhibit) ?? []) about.set(topic, (about.get(topic) ?? 0) + 1);
+      // By then the rule has had a turn at every topic. A small topic (six or
+      // eight exhibits) runs out before the others and waits for the next turn.
+      if (week >= shownBefore + TOPICS.length) {
+        const waiting = TOPICS.filter((topic) =>
+          EXHIBITS.some((entry) => !seen.has(entry.exhibit) && entry.topics.includes(topic)),
+        );
+        const counts = waiting.map((topic) => about.get(topic) ?? 0);
+        expect(Math.max(...counts) - Math.min(...counts), `week ${week}`).toBeLessThanOrEqual(2);
+      }
+    });
+  });
+
+  it("takes a new exhibit in from the Monday after it ships, the weeks before it as they were", () => {
+    const pool: WeeklyMember[] = EXHIBITS.map(({ exhibit, since, topics }) => ({ exhibit, since, topics }));
+    const before = weeksFrom(WEEKLY_EPOCH, shownBefore + 30, pool);
+    // A newcomer about a topic no exhibit has, shipping on a Wednesday ten
+    // weeks into the rule: every week before is as it was, and the next
+    // Monday is its, a topic never shown being the least shown of all.
+    const ships = after(WEEKLY_BY_TOPICS, 7 * 10 + 2);
+    const joined = [...pool, { exhibit: "newcomer" as Exhibit, since: ships, topics: ["new" as Topic] }];
+    const afterwards = weeksFrom(WEEKLY_EPOCH, shownBefore + 30, joined);
+    expect(afterwards.slice(0, shownBefore + 11)).toEqual(before.slice(0, shownBefore + 11));
+    expect(afterwards[shownBefore + 11]).toBe("newcomer");
   });
 
   it("never shows one exhibit two weeks running, however few there are", () => {
     for (const count of [2, 3, 4]) {
-      const pool = built.slice(0, count).map((exhibit) => ({ exhibit, since: WEEKLY_EPOCH }));
-      const weeks = run(count * 30, pool);
+      const pool = EXHIBITS.slice(0, count).map(({ exhibit, topics }) => ({ exhibit, since: WEEKLY_EPOCH, topics }));
+      const weeks = weeksFrom(WEEKLY_BY_TOPICS, count * 20, pool);
       weeks.slice(1).forEach((exhibit, i) => expect(exhibit).not.toBe(weeks[i]));
     }
   });
 
-  it("is drawn at random rather than a fixed rotation", () => {
-    const weeks = run(built.length * 6);
-    const rounds = new Set(
-      Array.from({ length: 6 }, (_, r) => weeks.slice(r * built.length, (r + 1) * built.length).join()),
-    );
-    expect(rounds.size).toBeGreaterThan(1);
-  });
-
-  it("rarely follows one exhibit with another about the same thing (the malus)", () => {
-    // Two of the first 35 are about flow, as the elephant and the smoke ring
-    // are; every other one is about something of its own. A pool of its own
-    // size: drawn from every exhibit, the two met ever more rarely as the list
-    // grew (some 13 times in 1200 rounds of 190), too few to tell a half from a
-    // whole, and the bound below failed by chance (2026-12-19).
-    const few = built.slice(0, 35);
-    const pool: WeeklyMember[] = few.map((exhibit, i) => ({
-      exhibit,
-      since: WEEKLY_EPOCH,
-      topics: [i < 2 ? "flow" : (`own-${i}` as Topic)],
-    }));
-    const flow = new Set<string>(few.slice(0, 2));
-    const together = (weeks: string[]) => weeks.slice(1).filter((e, i) => flow.has(e) && flow.has(weeks[i])).length;
-    // 1200 rounds: with 35 exhibits the two meet some 25 times in 400, too few
-    // to tell a half from a whole.
-    const leaned = together(run(few.length * 1200, pool));
-    const even = together(run(few.length * 1200, pool, EVEN));
-    // An even round puts the two side by side 2/n of the time: 1200 rounds of
-    // 35, about sixty-nine.
-    expect(even).toBeGreaterThan(((2 * 1200) / few.length) * 0.7);
-    // The malus is a half (the first eight's was a quarter): 40 against 74
-    // with 35 exhibits, not half as often, since late in a round there is
-    // often nothing else left to draw.
-    expect(leaned).toBeLessThan(even * 0.85);
-  });
-
-  it("rarely repeats the round before's order, two by two (the other malus)", () => {
-    const pool = built.map((exhibit) => ({ exhibit, since: WEEKLY_EPOCH }));
-    /** How many weeks follow the week before as they did in the round before. */
-    const again = (weeks: string[]) => {
-      let count = 0;
-      for (let start = built.length; start + built.length <= weeks.length; start += built.length) {
-        const before = weeks.slice(start - built.length, start);
-        const pairs = new Set(before.slice(1).map((e, i) => `${before[i]}>${e}`));
-        weeks.slice(start + 1, start + built.length).forEach((e, i) => {
-          if (pairs.has(`${weeks[start + i]}>${e}`)) count += 1;
-        });
-      }
-      return count;
-    };
-    const leaned = again(run(built.length * 400, pool));
-    const even = again(run(built.length * 400, pool, EVEN));
-    expect(even).toBeGreaterThan(200);
-    expect(leaned).toBeLessThan(even * 0.5);
-  });
-
-  it("keeps the first round as drawn: what the live site will have shown", () => {
-    // Every exhibit once, from the epoch on. Once it ships, a change to the
-    // draw, to `EXHIBITS`' order or to an exhibit's topics or `since` that
-    // moves one of these weeks fails here, and must not ship; a new exhibit
-    // joins a later round and moves none of them. Moving the epoch moves only
-    // the dates: a round is seeded with its number.
-    const firstRound = [
-      "cradle waterwheel wave coriolis sky chladni peg foucault plates maxwell coil resonance",
-      "well arch slits diver cone beats parabola levitation circuit race chair chaos",
-      "bounce platform coupled smoke rainbow cannon harmonograph overhang sphere elephant gyroscope",
-    ]
-      .join(" ")
-      .split(" ");
-    const shown = weeklyHistory(after(WEEKLY_EPOCH, 7 * firstRound.length), firstRound.length).reverse();
-    expect(shown[0].week).toBe(WEEKLY_EPOCH);
-    expect(shown.map((pick) => pick.exhibit)).toEqual(firstRound);
-  });
-
-  it("takes a new exhibit in at the next round, leaving the weeks before it as they were", () => {
-    const pool = built.map((exhibit) => ({ exhibit, since: WEEKLY_EPOCH }));
-    const before = run(built.length * 4, pool);
-    // Ships on the Wednesday of the second round's third week: the second
-    // round is as it was, and the newcomer first appears in the third.
-    const joined = [...pool, { exhibit: "newcomer" as never, since: after(WEEKLY_EPOCH, 7 * (built.length + 2) + 2) }];
-    const afterwards = run(built.length * 4, joined);
-    expect(afterwards.slice(0, 2 * built.length)).toEqual(before.slice(0, 2 * built.length));
-    expect(afterwards.slice(2 * built.length, 3 * built.length + 1)).toContain("newcomer");
+  it("breaks a tie the same way whatever the order the exhibits were made in", () => {
+    const pool: WeeklyMember[] = EXHIBITS.map(({ exhibit, since, topics }) => ({ exhibit, since, topics }));
+    for (const key of ["2027-01-04", "2027-06-07", "2031-02-03"]) {
+      const picked = nextExhibit(pool, new Map(), new Map(), key);
+      expect(nextExhibit([...pool].reverse(), new Map(), new Map(), key)).toBe(picked);
+    }
+    // Not the first exhibit made: with no counts at all, the hash decides.
+    expect(nextExhibit(pool, new Map(), new Map(), "2027-01-04")).not.toBe(pool[0].exhibit);
   });
 
   it("lists the weeks before this one by their Mondays, the most recent first, and nothing before the epoch", () => {

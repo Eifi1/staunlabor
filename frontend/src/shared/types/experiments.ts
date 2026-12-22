@@ -2821,6 +2821,531 @@ export interface CatseyeRequest {
   eye_m: number;
 }
 
+// ── the echo that chirps ─────────────────────────────────────────────────────
+
+/** The engine's `Stairs` (`staircase_echo.py`) and the page's start: a step's
+ *  tread and riser, m; how many steps; the clapper's distance from the foot and
+ *  the ear's height, m. No route: the page asks the port (`simulate/stairs.ts`). */
+export interface StairsRequest {
+  tread_m: number;
+  riser_m: number;
+  steps: number;
+  distance_m: number;
+  ear_m: number;
+}
+
+// ── the one comes first most often ───────────────────────────────────────────
+
+/** The engine's `Setup` (`benford.py`) and the page's start: the list; the
+ *  digit's place, 1 or 2; the change of unit, a factor; Benford's group (A to
+ *  T, or "mean"); the powers of two; the street's houses; the stick's breaks
+ *  and the sticks' seed. No route: the page asks the port (`simulate/benford.ts`). */
+export interface BenfordRequest {
+  data: "countries" | "constants" | "benford" | "powers" | "houses" | "stick";
+  position: number;
+  factor: number;
+  group: string;
+  powers: number;
+  houses: number;
+  breaks: number;
+  seed: number;
+}
+
+// ── the table that stops wobbling ────────────────────────────────────────────
+
+/** The engine's `Ground` and `Table` (`wobbly_table.py`) and the page's start:
+ *  the ground's kind, nowhere steeper than (°), the terrace's seed, the hump's
+ *  middle beside the table's (m); the top's short side, short over long, the
+ *  legs (m). No route: the page asks the port (`simulate/table.ts`). */
+export interface TableRequest {
+  kind: "terrace" | "hump" | "slope" | "tiles";
+  steepness_deg: number;
+  seed: number;
+  offset_m: number;
+  side_m: number;
+  ratio: number;
+  leg_m: number;
+}
+
+// ── when to take it ──────────────────────────────────────────────────────────
+
+/** The engine's `Rule` (`secretary.py`) and the page's start: the applicants,
+ *  those only looked at, those before a second best so far is taken too; what
+ *  counts as a win; the first round's seed. No route: the page asks the port
+ *  (`simulate/secretary.ts`). */
+export interface SecretaryRequest {
+  applicants: number;
+  look: number;
+  look_two: number;
+  goal: "best" | "two";
+  seed: number;
+}
+
+// ── the crystal that sees double ─────────────────────────────────────────────
+
+/** The engine's `Crystal` (`birefringence.py`) and the page's start: how
+ *  thick, mm; the principal section's turn, °; a cleavage rhomb or a plate cut
+ *  with its axis at an angle from its normal, °; the light, nm; what lies on it
+ *  and the filter's and the second crystal's turns, °. No route: the page asks
+ *  the port (`simulate/spar.ts`). */
+export interface SparRequest {
+  thickness_mm: number;
+  turn_deg: number;
+  cut: "rhomb" | "plate";
+  plate_axis_deg: number;
+  wavelength_nm: number;
+  above: "none" | "filter" | "crystal";
+  filter_deg: number;
+  second_turn_deg: number;
+}
+
+// ── the wheel turned by heat ─────────────────────────────────────────────────
+
+/** The engine's `Wheel` (`curie_wheel.py`) and the page's start: the rim's
+ *  metal; the flame's or the water's temperature, °C; the magnet's field at the
+ *  rim, T; the room, °C. No route: the page asks the port (`simulate/curie.ts`). */
+export interface CurieRequest {
+  material: "nickel" | "gadolinium";
+  heat_c: number;
+  field_t: number;
+  room_c: number;
+}
+
+// ── the clock's escapement ──────────────────────────────────────────────────
+
+/** The engine's `Clock` (`escapement.py`) and the page's start: the driving
+ *  weight, kg; the deadbeat or the anchor; where along the swing the deadbeat
+ *  pushes, ° (< 0 before the middle); the pendulum's quality factor; the
+ *  weight hooked on. No route: the page asks the port (`simulate/escapement.ts`). */
+export interface EscapementRequest {
+  weight_kg: number;
+  kind: "deadbeat" | "anchor";
+  place_deg: number;
+  q: number;
+  hooked: boolean;
+}
+
+// ── the stone on a film of water ─────────────────────────────────────────────
+
+/** The engine's `Stone` (`water_film_stone.py`) and the page's start: the
+ *  column's mass, kg; its foot's radius, m; the pocket's share of it; the
+ *  pump's flow, L/min (naught: off); the hand's push at the rim, N. No route:
+ *  the page asks the port (`simulate/stone.ts`). */
+export interface StoneRequest {
+  mass_kg: number;
+  radius_m: number;
+  pocket: number;
+  flow_l_min: number;
+  force_n: number;
+}
+
+// ── the pump without a motor ─────────────────────────────────────────────────
+
+/** The engine's `Ram` (`hydraulic_ram.py`) and the page's start: the source's
+ *  surface and the tank's above the waste valve, m; the drive pipe's length and
+ *  inner diameter, m; the speed at which the waste valve shuts, m/s. No route:
+ *  the page asks the port (`simulate/ram.ts`). */
+export interface RamRequest {
+  supply_m: number;
+  delivery_m: number;
+  length_m: number;
+  diameter_m: number;
+  closing_m_s: number;
+}
+
+// ── music through the bone ───────────────────────────────────────────────────
+
+/** The engine's `Rod` (`bone_conduction.py`) and the page's start: the tone,
+ *  Hz; how far the rod's end moves either way, nm; the rod across, mm; the
+ *  ear's distance, m; the way to the ear. No route: the page asks the port
+ *  (`simulate/bone.ts`). */
+export interface BoneRequest {
+  frequency_hz: number;
+  amplitude_nm: number;
+  diameter_mm: number;
+  distance_m: number;
+  path: "air" | "teeth" | "plugged";
+}
+
+// ── sticks standing in the air ───────────────────────────────────────────────
+
+/** The engine's `Prism` (`tensegrity.py`) and the page's start: the sticks'
+ *  and the end strings' length, m; how much shorter than they just fit the
+ *  side strings are tied, m. No route: the page asks the port
+ *  (`simulate/tensegrity.ts`). */
+export interface TensegrityRequest {
+  strut_m: number;
+  end_m: number;
+  tighten_m: number;
+}
+
+// ── the grease spot between two lamps ────────────────────────────────────────
+
+/** The engine's `Bench` (`grease_photometer.py`) and the page's start: the
+ *  lamps at the two ends; the bench and the paper's distance from the left
+ *  lamp, m; the disc's open share; the grease's share of the scattering; the
+ *  eye's threshold. No route: the page asks the port (`simulate/photometer.ts`). */
+export interface PhotometerRequest {
+  left: "candle" | "hefner" | "bulb25" | "bulb40" | "bulb60";
+  right: "candle" | "hefner" | "bulb25" | "bulb40" | "bulb60";
+  length_m: number;
+  position_m: number;
+  open_share: number;
+  grease: number;
+  threshold: number;
+}
+
+/** The engine's `Motor` (`homopolar_motor.py`) and the page's start: the
+ *  magnet's diameter and thickness, a copper ring's wall round it, m; how hard
+ *  each leg of the wire presses on it, N; the cell's internal resistance, Ω. */
+export interface HomopolarRequest {
+  diameter_m: number;
+  thickness_m: number;
+  ring_m: number;
+  press_n: number;
+  cell_ohm: number;
+}
+
+/** The engine's `Jump` (`bungee.py`) and the page's start: the jumper, kg; the
+ *  rope's unstretched length, m; its cords; whether its own mass is counted;
+ *  the bridge over the water, m. No route: the page asks the port
+ *  (`simulate/bungee.ts`). */
+export interface BungeeRequest {
+  jumper_kg: number;
+  rope_m: number;
+  cords: number;
+  rope_mass: boolean;
+  height_m: number;
+}
+
+// ── the chain falling on a scale ─────────────────────────────────────────────
+
+/** The page's start (`ScaleIn`, the engine's `Chain` in `chain_scale.py`): the
+ *  chain's length, m, and mass, kg; the ideal chain or Hamm and Géminard's ball
+ *  chain. No route: the page asks the port (`simulate/scale.ts`). */
+export interface ScaleRequest {
+  length_m: number;
+  mass_kg: number;
+  chain: "ideal" | "ball";
+}
+
+// ── the pendulum with a free disc ────────────────────────────────────────────
+
+/** The engine's `Rig` (`clutch_pendulum.py`) and the page's start: the rod's
+ *  length, m, and mass, kg; the disc's mass, kg, radius and its centre below
+ *  the pivot, m; a solid disc or a ring; the start, °; the two pendulums'
+ *  clutches; when a thrown clutch acts. No route: the page asks the port
+ *  (`simulate/clutch.ts`). */
+export interface ClutchRequest {
+  rod_m: number;
+  rod_kg: number;
+  disc_kg: number;
+  radius_m: number;
+  at_m: number;
+  shape: "disc" | "ring";
+  start_deg: number;
+  left: "free" | "clamped";
+  right: "free" | "clamped";
+  wait: "now" | "bottom" | "turn";
+}
+
+// ── the cat that turns as it falls ───────────────────────────────────────────
+
+/** The engine's `Fall` (`falling_cat.py`) and the page's start: the body; each
+ *  half's length over its thickness; the bend at the waist, °; how long the
+ *  bend takes to go once round the body, s; the drop, m. No route: the page
+ *  asks the port (`simulate/cat.ts`). */
+export interface CatRequest {
+  body: "cat" | "astronaut";
+  slender: number;
+  bend_deg: number;
+  round_s: number;
+  drop_m: number;
+}
+
+// ── the ring the water holds ─────────────────────────────────────────────────
+
+/** The engine's `Ring` (`du_nouy_ring.py`) and the page's start: from the axis
+ *  to the wire's middle, m; the wire's radius, m; the liquid. No route: the
+ *  page asks the port (`simulate/tension.ts`). */
+export interface TensionRequest {
+  radius_m: number;
+  wire_m: number;
+  liquid: "water" | "soap" | "ethanol" | "glycerol";
+}
+
+// ── the glass that vanishes in oil ───────────────────────────────────────────
+
+/** The engine's `Tank` (`index_matching.py`) and the page's start: the
+ *  liquid's index at sodium's D line; the light's wavelength, nm, and whether
+ *  it is white or one colour; the rods' radius and the striped wall's distance
+ *  behind their axis, mm; the eye's distance, m, and its acuity, minutes of
+ *  arc. No route: the page asks the port (`simulate/cloak.ts`). */
+export interface CloakRequest {
+  liquid_n: number;
+  wavelength_nm: number;
+  light: "white" | "one";
+  radius_mm: number;
+  wall_mm: number;
+  eye_m: number;
+  acuity_arcmin: number;
+}
+
+// ── the rubber band that warms up ────────────────────────────────────────────
+
+/** The engine's `Band` (`rubber_band.py`) and the page's start: how far the
+ *  hands stretch the band, times its rest length; the room's and the lamp's
+ *  temperature, °C; the weight on the hanging band, kg. No route: the page
+ *  asks the port (`simulate/rubber.ts`). */
+export interface RubberRequest {
+  stretch: number;
+  room_c: number;
+  weight_kg: number;
+  lamp_c: number;
+}
+
+/** The engine's `Woods` (`predator_prey.py`) and the page's start: the hares'
+ *  growth and the lynxes' deaths a year, α and γ; the share a thousand lynxes
+ *  catch and the lynxes' growth per thousand hares a year, β and δ; the hares
+ *  and the lynxes at the start, thousands; whether food limits the hares, and
+ *  how many it feeds, thousands. No route: the page asks the port
+ *  (`simulate/predator.ts`). */
+export interface PredatorRequest {
+  alpha: number;
+  beta: number;
+  gamma: number;
+  delta: number;
+  hares: number;
+  lynxes: number;
+  limited: boolean;
+  capacity: number;
+}
+
+/** The engine's `Outbreak` (`epidemic_sir.py`) and the page's start: R₀, the
+ *  days a boy is infectious, and the share of the other 762 boys vaccinated;
+ *  the school's least-squares fit. No route: the page asks the port
+ *  (`simulate/epidemic.ts`). */
+export interface EpidemicRequest {
+  r0: number;
+  days_ill: number;
+  vaccinated: number;
+}
+
+/** The engine's `Heap` (`compost_heap.py`) and the page's start: the heap's
+ *  volume, m³; the air's temperature, °C; the share of its dry matter that is
+ *  food. No route: the page asks the port (`simulate/compost.ts`). */
+export interface CompostRequest {
+  volume_m3: number;
+  air_c: number;
+  food: number;
+}
+
+/** The engine's `Heart` (`windkessel.py`) and the page's start: beats a minute,
+ *  mL a stroke, the arteries' compliance (mL/mmHg), the whole resistance
+ *  (mmHg·s/mL), and whether the Windkessel has three elements. No route: the
+ *  page asks the port (`simulate/heart.ts`). */
+export interface HeartRequest {
+  rate: number;
+  stroke: number;
+  compliance: number;
+  resistance: number;
+  three: boolean;
+}
+
+/** The engine's `Fibre` and `Stimulus` (`nerve_impulse.py`) and the page's
+ *  start: the whole fibre's diameter (µm), whether it has myelin, the
+ *  stimulus (mV) and a second one's delay (ms), or none. No route: the page
+ *  asks the port (`simulate/nerve.ts`). */
+export interface NerveRequest {
+  diameter_um: number;
+  myelin: boolean;
+  strength_mv: number;
+  second_ms: number | null;
+}
+
+/** The engine's `Bridge` (`ant_bridge.py`) and the page's start: the long
+ *  branch (cm, the short one 12.5), the ants leaving the nest a minute, the
+ *  choice's exponent, the short branch put in late, the run's seed. No route:
+ *  the page asks the port (`simulate/ants.ts`). */
+export interface AntsRequest {
+  long_cm: number;
+  ants_per_min: number;
+  exponent: number;
+  late: boolean;
+  seed: number;
+}
+
+/** The engine's `Animal` (`body_scaling.py`) and the page's start: the mass
+ *  (kg, from Kleiber's mouse up), how it is built, and the mouse's safety
+ *  factor running. No route: the page asks the port (`simulate/scaling.ts`). */
+export interface ScalingRequest {
+  mass_kg: number;
+  build: "mouse" | "needed" | "bones" | "upright";
+  safety: number;
+}
+
+// ── how the zebra gets its stripes ───────────────────────────────────────────
+
+/** The engine's `Coat` (`turing_patterns.py`) and the page's start: the
+ *  activator's and the inhibitor's rate from cell to cell, the inhibitor's
+ *  supply B, the noise's seed, the cells of Turing's ring. No route: the page
+ *  asks the port (`simulate/zebra.ts`). */
+export interface ZebraRequest {
+  d_u: number;
+  d_v: number;
+  supply_b: number;
+  seed: number;
+  ring_cells: number;
+}
+
+// ── why the earth does not freeze ────────────────────────────────────────────
+
+/** The engine's `Planet` (`greenhouse.py`) and the page's start: the sun's
+ *  irradiance, W/m²; the albedo; the share of the ground's infrared the air
+ *  absorbs at 278 ppm; the CO₂, ppm; whether the water vapour doubles the
+ *  CO₂'s step. No route: the page asks the port (`simulate/greenhouse.ts`). */
+export interface GreenhouseRequest {
+  solar_w_m2: number;
+  albedo: number;
+  absorbed: number;
+  co2_ppm: number;
+  vapour: boolean;
+}
+
+// ── ebb and flow ─────────────────────────────────────────────────────────────
+
+/** The engine's `Sky` (`tides.py`) and the page's start: the moon's angle east
+ *  of the sun at the clock's start, degrees; the moon's and the sun's distance,
+ *  km; who pulls. No route: the page asks the port (`simulate/tides.ts`). */
+export interface TidesRequest {
+  phase_deg: number;
+  moon_km: number;
+  sun_km: number;
+  bodies: "both" | "moon" | "sun";
+}
+
+// ── the phases of the moon ───────────────────────────────────────────────────
+
+/** The engine's `Orbit` (`moon_phases.py`) and the page's start: the tilt of
+ *  the moon's path, degrees; the moon's age at the clock's start, days; the
+ *  sun past the ascending node, degrees. No route: the page asks the port
+ *  (`simulate/phases.ts`). */
+export interface PhasesRequest {
+  tilt_deg: number;
+  age_d: number;
+  node_deg: number;
+}
+
+// ── why winter is cold ───────────────────────────────────────────────────────
+
+/** The engine's `Place` (`seasons.py`) and the page's start: the latitude,
+ *  north positive, degrees; the day of 2026, 1 for 1 January; the axis's tilt,
+ *  degrees. No route: the page asks the port (`simulate/seasons.ts`). */
+export interface SeasonsRequest {
+  latitude_deg: number;
+  day: number;
+  tilt_deg: number;
+}
+
+// ── where did the earth shake? ───────────────────────────────────────────────
+
+/** The engine's `Quake` (`earthquake.py`) and the page's start: the epicentre,
+ *  km east and north of the map's middle; its depth, km; the local magnitude;
+ *  the crust's wave speeds, km/s; the lags read to this many seconds, naught
+ *  exactly. No route: the page asks the port (`simulate/quake.ts`). */
+export interface QuakeRequest {
+  east_km: number;
+  north_km: number;
+  depth_km: number;
+  magnitude: number;
+  vp_km_s: number;
+  vs_km_s: number;
+  reading_s: number;
+}
+
+// ── who sorts faster? ────────────────────────────────────────────────────────
+
+/** The engine's `Deck` (`sorting.py`) and the page's start: the cards, sorted,
+ *  reversed or shuffled from the seed; for "many cards" their number and the
+ *  comparisons a second. No route: the page asks the port (`simulate/sorting.ts`). */
+export interface SortingRequest {
+  cards: number;
+  order: "shuffled" | "sorted" | "reversed";
+  seed: number;
+  many: number;
+  speed: number;
+}
+
+// ── why it is colder on the mountain ─────────────────────────────────────────
+
+/** The engine's `Climb` (`lapse_rate.py`) and the page's start: the valley
+ *  and the crest, m above the sea; the valley air's temperature, °C, and
+ *  relative humidity, %. No route: the page asks the port. */
+export interface MountainRequest {
+  valley_m: number;
+  crest_m: number;
+  temp_c: number;
+  humidity_pct: number;
+}
+
+// ── the Game of Life ─────────────────────────────────────────────────────────
+
+/** The engine's `Setup` (`game_of_life.py`) and the page's start: the pattern,
+ *  on the open plane or the torus, and the soup's seed and share of cells
+ *  alive. No route: the page asks the port (`simulate/conway.ts`). */
+export interface ConwayRequest {
+  pattern: "glider" | "pulsar" | "rpentomino" | "pi" | "diehard" | "gun" | "soup" | "empty";
+  torus: boolean;
+  seed: number;
+  density: number;
+}
+
+// ── the tower of Hanoi ───────────────────────────────────────────────────────
+
+/** The engine's `Tower` (`tower_hanoi.py`) and the page's start: the discs
+ *  played, and the discs counted. */
+export interface HanoiRequest {
+  discs: number;
+  count: number;
+}
+
+// ── all the lights on ────────────────────────────────────────────────────────
+
+/** The engine's `Board` (`lights_out.py`) and the page's start: a ring of 3
+ *  to 30 lamps or a grid of 2 × 2 to 9 × 9, the goal, all on or all off, and
+ *  the seed of the first start. No route: the page asks the port (`simulate/lights.ts`). */
+export interface LightsRequest {
+  shape: "ring" | "grid";
+  size: number;
+  goal: "on" | "off";
+  seed: number;
+}
+
+// ── an error that gives itself away ──────────────────────────────────────────
+
+/** The engine's `Line` (`hamming_code.py`) and the page's start: the message,
+ *  Hamming's symbol 0 to 15; whether the eighth bit goes along; the chance the
+ *  line flips a bit, and the seed of its noise. No route: the page asks the
+ *  port (`simulate/hamming.ts`). */
+export interface HammingRequest {
+  message: number;
+  extra: boolean;
+  noise: number;
+  seed: number;
+}
+
+// ── how much is in a message ─────────────────────────────────────────────────
+
+/** The engine's `Choice` (`entropy.py`) and the page's start: a text or one of
+ *  the tables, the bent coin's chance of heads and the tosses that share a
+ *  word. No route: the page asks the port (`simulate/entropy.ts`), and a typed
+ *  text stays in the browser. */
+export interface EntropyRequest {
+  source: "text" | "german" | "english" | "shannon" | "huffman" | "coin" | "die";
+  share: number;
+  block: number;
+}
+
 // ── the pages' starting point ────────────────────────────────────────────────
 
 export interface ExperimentsDefaults {
@@ -3013,6 +3538,46 @@ export interface ExperimentsDefaults {
   vacuum: VacuumRequest;
   acoustic: AcousticRequest;
   catseye: CatseyeRequest;
+  stairs: StairsRequest;
+  benford: BenfordRequest;
+  secretary: SecretaryRequest;
+  table: TableRequest;
+  spar: SparRequest;
+  curie: CurieRequest;
+  escapement: EscapementRequest;
+  stone: StoneRequest;
+  ram: RamRequest;
+  bone: BoneRequest;
+  tensegrity: TensegrityRequest;
+  photometer: PhotometerRequest;
+  homopolar: HomopolarRequest;
+  bungee: BungeeRequest;
+  scale: ScaleRequest;
+  clutch: ClutchRequest;
+  cat: CatRequest;
+  tension: TensionRequest;
+  cloak: CloakRequest;
+  rubber: RubberRequest;
+  predator: PredatorRequest;
+  epidemic: EpidemicRequest;
+  compost: CompostRequest;
+  heart: HeartRequest;
+  nerve: NerveRequest;
+  ants: AntsRequest;
+  scaling: ScalingRequest;
+  zebra: ZebraRequest;
+  greenhouse: GreenhouseRequest;
+  tides: TidesRequest;
+  phases: PhasesRequest;
+  seasons: SeasonsRequest;
+  quake: QuakeRequest;
+  sorting: SortingRequest;
+  mountain: MountainRequest;
+  hanoi: HanoiRequest;
+  conway: ConwayRequest;
+  lights: LightsRequest;
+  hamming: HammingRequest;
+  entropy: EntropyRequest;
   meter_range_a: number;
   settle_s: number;
 }

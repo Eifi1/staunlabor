@@ -17,17 +17,24 @@ from staunlabor.domain.experiments.air_cushion import START_SUPPLY_PA as HOVER_S
 from staunlabor.domain.experiments.air_cushion import Disc as HoverDisc
 from staunlabor.domain.experiments.analemmatic_sundial import Dial as SundialDial
 from staunlabor.domain.experiments.analemmatic_sundial import Moment as SundialMoment
+from staunlabor.domain.experiments.ant_bridge import Bridge as AntBridge
 from staunlabor.domain.experiments.bathtub import Drain as BathtubDrain
 from staunlabor.domain.experiments.beam_bridge import Plank as GirderPlank
 from staunlabor.domain.experiments.bell_vacuum import BellJar as VacuumJar
+from staunlabor.domain.experiments.benford import Setup as BenfordSetup
 from staunlabor.domain.experiments.bimetal import Strip as BimetalStrip
+from staunlabor.domain.experiments.birefringence import Crystal as SparCrystal
 from staunlabor.domain.experiments.birthday import EXHIBIT_BIRTHS as BIRTHDAY_BIRTHS
 from staunlabor.domain.experiments.birthday import EXHIBIT_SEED as BIRTHDAY_SEED
 from staunlabor.domain.experiments.birthday import EXHIBIT_VARIANT as BIRTHDAY_VARIANT
+from staunlabor.domain.experiments.body_scaling import Animal as ScalingAnimal
+from staunlabor.domain.experiments.bone_conduction import START_PATH as BONE_PATH
+from staunlabor.domain.experiments.bone_conduction import Rod as BoneRod
 from staunlabor.domain.experiments.bucket_radio import START_HZ as BUCKET_HZ
 from staunlabor.domain.experiments.bucket_radio import START_ON as BUCKET_ON
 from staunlabor.domain.experiments.bucket_radio import START_VESSEL as BUCKET_VESSEL
 from staunlabor.domain.experiments.bucket_radio import Radio as BucketRadio
+from staunlabor.domain.experiments.bungee import Jump as BungeeJump
 from staunlabor.domain.experiments.caesar_cipher import EXHIBIT_LANGUAGE as CAESAR_LANGUAGE
 from staunlabor.domain.experiments.caesar_cipher import EXHIBIT_SEED as CAESAR_SEED
 from staunlabor.domain.experiments.caesar_cipher import EXHIBIT_SHIFT as CAESAR_SHIFT
@@ -40,16 +47,23 @@ from staunlabor.domain.experiments.cart_pole_paths import PATHS as CARTPOLE_PATH
 from staunlabor.domain.experiments.cart_pole_run import NUDGE_N_S as CARTPOLE_NUDGE_N_S
 from staunlabor.domain.experiments.central_projection import Setup as TrianglesSetup
 from staunlabor.domain.experiments.chain_fountain import Fountain as ChainFountain
+from staunlabor.domain.experiments.chain_scale import START_CHAIN as SCALE_CHAIN
+from staunlabor.domain.experiments.chain_scale import Chain as ScaleChain
 from staunlabor.domain.experiments.cloud_chamber import SEED as CLOUD_SEED
 from staunlabor.domain.experiments.cloud_chamber import Chamber as CloudChamber
 from staunlabor.domain.experiments.cloud_chamber import Descent as CloudDescent
+from staunlabor.domain.experiments.clutch_pendulum import START_SIDES as CLUTCH_SIDES
+from staunlabor.domain.experiments.clutch_pendulum import START_WAIT as CLUTCH_WAIT
+from staunlabor.domain.experiments.clutch_pendulum import Rig as ClutchRig
 from staunlabor.domain.experiments.coin_runs import EXHIBIT_SEED as RUNS_SEED
 from staunlabor.domain.experiments.coin_runs import EXHIBIT_TOSSES as RUNS_TOSSES
+from staunlabor.domain.experiments.compost_heap import Heap as CompostHeap
 from staunlabor.domain.experiments.concave_heat import START_HAND_M as HOTSPOT_HAND_M
 from staunlabor.domain.experiments.concave_heat import START_SOURCE as HOTSPOT_SOURCE
 from staunlabor.domain.experiments.concave_heat import Lamp as HotspotLamp
 from staunlabor.domain.experiments.concave_heat import Mirror as HotspotMirror
 from staunlabor.domain.experiments.corner_reflector import Corner as CatseyeCorner
+from staunlabor.domain.experiments.curie_wheel import Wheel as CurieWheel
 from staunlabor.domain.experiments.depth_amplifier import SCENE as DEPTH_SCENE
 from staunlabor.domain.experiments.depth_amplifier import START_KIND as DEPTH_START_KIND
 from staunlabor.domain.experiments.depth_amplifier import Device as DepthDevice
@@ -66,11 +80,17 @@ from staunlabor.domain.experiments.drum_membrane import LAMP_HZ as DRUM_LAMP_HZ
 from staunlabor.domain.experiments.drum_membrane import START_M as DRUM_START_M
 from staunlabor.domain.experiments.drum_membrane import START_N as DRUM_START_N
 from staunlabor.domain.experiments.drum_membrane import Membrane as DrumMembrane
+from staunlabor.domain.experiments.du_nouy_ring import Ring as TensionRing
+from staunlabor.domain.experiments.earthquake import Quake
 from staunlabor.domain.experiments.echo_tube import CHOSEN_HZ as ECHO_CHOSEN_HZ
 from staunlabor.domain.experiments.echo_tube import START_CALL as ECHO_START_CALL
 from staunlabor.domain.experiments.echo_tube import START_PLACE as ECHO_START_PLACE
 from staunlabor.domain.experiments.echo_tube import Tube as EchoTube
 from staunlabor.domain.experiments.eddy_sorter import Sorter as CoinSorter
+from staunlabor.domain.experiments.entropy import Choice as EntropyChoice
+from staunlabor.domain.experiments.epidemic_sir import Outbreak as EpidemicOutbreak
+from staunlabor.domain.experiments.escapement import Clock as EscapementClock
+from staunlabor.domain.experiments.falling_cat import Fall as CatFall
 from staunlabor.domain.experiments.faraday_rotation import START_CURRENT_A as FARADAY_CURRENT_A
 from staunlabor.domain.experiments.faraday_rotation import START_ON as FARADAY_ON
 from staunlabor.domain.experiments.faraday_rotation import Setup as FaradaySetup
@@ -78,23 +98,38 @@ from staunlabor.domain.experiments.feel_current import Touch as FeelTouch
 from staunlabor.domain.experiments.fire_piston import START_TINDER as PISTON_TINDER
 from staunlabor.domain.experiments.fire_piston import Piston as FirePiston
 from staunlabor.domain.experiments.fire_whirl import Whirl as FireWhirl
+from staunlabor.domain.experiments.game_of_life import Setup as ConwaySetup
+from staunlabor.domain.experiments.grease_photometer import Bench as PhotometerBench
+from staunlabor.domain.experiments.greenhouse import Planet as GreenhousePlanet
+from staunlabor.domain.experiments.hamming_code import Line as HammingLine
 from staunlabor.domain.experiments.heat_pack import Pad as HeatPad
 from staunlabor.domain.experiments.helmholtz import START_AIR_C as BOTTLES_AIR_C
 from staunlabor.domain.experiments.helmholtz import START_BOTTLE as BOTTLES_BOTTLE
 from staunlabor.domain.experiments.helmholtz import START_MELODY as BOTTLES_MELODY
 from staunlabor.domain.experiments.helmholtz import bottle as bottles_bottle
 from staunlabor.domain.experiments.hermann_grid import Grid as HermannGrid
+from staunlabor.domain.experiments.homopolar_motor import Motor as HomopolarMotor
 from staunlabor.domain.experiments.hydraulic_jump import Sink as JumpSink
+from staunlabor.domain.experiments.hydraulic_ram import Ram as HydraulicRam
+from staunlabor.domain.experiments.index_matching import START_LIGHT as CLOAK_LIGHT
+from staunlabor.domain.experiments.index_matching import Tank as CloakTank
 from staunlabor.domain.experiments.ink_fractal import CELL_GAP_M as INK_GAP_M
 from staunlabor.domain.experiments.ink_fractal import CELL_SPEED_M_S as INK_SPEED_M_S
 from staunlabor.domain.experiments.ink_fractal import EXHIBIT_PARTICLES as INK_PARTICLES
 from staunlabor.domain.experiments.ink_fractal import EXHIBIT_SEED as INK_SEED
 from staunlabor.domain.experiments.ink_fractal import EXHIBIT_STICKING as INK_STICKING
+from staunlabor.domain.experiments.lapse_rate import Climb as MountainClimb
 from staunlabor.domain.experiments.laser_conics import Setup as ConicsSetup
+from staunlabor.domain.experiments.lights_out import EXHIBIT_GOAL as LIGHTS_GOAL
+from staunlabor.domain.experiments.lights_out import EXHIBIT_SEED as LIGHTS_SEED
+from staunlabor.domain.experiments.lights_out import Board as LightsBoard
 from staunlabor.domain.experiments.loop_the_loop import Loop as LoopTrack
 from staunlabor.domain.experiments.magdeburg import START_HORSES as MAGDEBURG_HORSES
 from staunlabor.domain.experiments.magdeburg import START_TEAMS as MAGDEBURG_TEAMS
 from staunlabor.domain.experiments.magdeburg import Hemispheres as MagdeburgHemispheres
+from staunlabor.domain.experiments.moon_phases import Orbit as PhasesOrbit
+from staunlabor.domain.experiments.nerve_impulse import Fibre as NerveFibre
+from staunlabor.domain.experiments.nerve_impulse import Stimulus as NerveStimulus
 from staunlabor.domain.experiments.newton_rings import Rings as NewtonRings
 from staunlabor.domain.experiments.parrondo import START_PLAYERS as PARRONDO_PLAYERS
 from staunlabor.domain.experiments.parrondo import START_ROUNDS as PARRONDO_ROUNDS
@@ -107,6 +142,7 @@ from staunlabor.domain.experiments.pedal_generator import Loads as PedalLoads
 from staunlabor.domain.experiments.penrose import START as PENROSE_START
 from staunlabor.domain.experiments.penrose import START_STEPS as PENROSE_STEPS
 from staunlabor.domain.experiments.pi_blocks import Blocks as PiBlocks
+from staunlabor.domain.experiments.predator_prey import Woods as PredatorWoods
 from staunlabor.domain.experiments.prism_goggles import START_SEED as GOGGLES_SEED
 from staunlabor.domain.experiments.prism_goggles import START_WORN as GOGGLES_WORN
 from staunlabor.domain.experiments.prism_goggles import Goggles as PrismGoggles
@@ -124,23 +160,36 @@ from staunlabor.domain.experiments.regelation import START_RIGHT as WIRE_RIGHT
 from staunlabor.domain.experiments.regelation import Wire as RegelationWire
 from staunlabor.domain.experiments.ring_magnets import Ring as StackRing
 from staunlabor.domain.experiments.ring_magnets import Stack as RingStack
+from staunlabor.domain.experiments.rubber_band import Band as RubberBand
 from staunlabor.domain.experiments.rupert import Passage as RupertPassage
+from staunlabor.domain.experiments.seasons import Place as SeasonsPlace
+from staunlabor.domain.experiments.secretary import EXHIBIT_GOAL as SECRETARY_GOAL
+from staunlabor.domain.experiments.secretary import EXHIBIT_SEED as SECRETARY_SEED
+from staunlabor.domain.experiments.secretary import Rule as SecretaryRule
 from staunlabor.domain.experiments.slow_bubbles import Bubbles as SlowBubbles
 from staunlabor.domain.experiments.solar_cell import CELLS as SOLAR_CELLS
 from staunlabor.domain.experiments.solar_cell import START_DISTANCE_M as SOLAR_DISTANCE_M
 from staunlabor.domain.experiments.solar_cell import START_SOURCE as SOLAR_SOURCE
+from staunlabor.domain.experiments.sorting import START_MANY as SORTING_MANY
+from staunlabor.domain.experiments.sorting import START_SPEED as SORTING_SPEED
+from staunlabor.domain.experiments.sorting import Deck as SortingDeck
+from staunlabor.domain.experiments.staircase_echo import Stairs as EchoStairs
 from staunlabor.domain.experiments.superconductor import Setup as SuperconductorSetup
 from staunlabor.domain.experiments.tablecloth import Tablecloth
 from staunlabor.domain.experiments.taylor_couette import START_INNER_RPM as COUETTE_INNER_RPM
 from staunlabor.domain.experiments.taylor_couette import START_OUTER_RPM as COUETTE_OUTER_RPM
 from staunlabor.domain.experiments.taylor_couette import Cylinders as CouetteCylinders
 from staunlabor.domain.experiments.tea_leaves import Cup as TeaCup
+from staunlabor.domain.experiments.tensegrity import Prism as TensegrityPrism
 from staunlabor.domain.experiments.terrella import Terrella
+from staunlabor.domain.experiments.tides import Sky as TidesSky
 from staunlabor.domain.experiments.tippe_top import Top as TippeTop
+from staunlabor.domain.experiments.tower_hanoi import Tower as HanoiTower
 from staunlabor.domain.experiments.tuning_fork import START_AT as TUNINGFORK_START_AT
 from staunlabor.domain.experiments.tuning_fork import START_DISTANCE_M as TUNINGFORK_START_DISTANCE_M
 from staunlabor.domain.experiments.tuning_fork import START_TURN_DEG as TUNINGFORK_START_TURN_DEG
 from staunlabor.domain.experiments.tuning_fork import Fork as TuningFork
+from staunlabor.domain.experiments.turing_patterns import Coat as ZebraCoat
 from staunlabor.domain.experiments.two_views import START_AROUND_DEG as CYLINDER_AROUND_DEG
 from staunlabor.domain.experiments.two_views import START_UP_DEG as CYLINDER_UP_DEG
 from staunlabor.domain.experiments.two_views import Wire as CylinderWire
@@ -159,8 +208,12 @@ from staunlabor.domain.experiments.vowel_tubes import START_VOWEL as VOWELS_STAR
 from staunlabor.domain.experiments.vowel_tubes import TEMPERATURE_C as VOWELS_TEMPERATURE_C
 from staunlabor.domain.experiments.water_arcs import START_VALVE as ARCS_VALVE
 from staunlabor.domain.experiments.water_arcs import Jet as ArcsJet
+from staunlabor.domain.experiments.water_film_stone import Stone as FilmStone
 from staunlabor.domain.experiments.whirl import COUNT as WHIRL_COUNT
 from staunlabor.domain.experiments.whirl import LINK_M as WHIRL_LINK_M
+from staunlabor.domain.experiments.windkessel import Heart as WindkesselHeart
+from staunlabor.domain.experiments.wobbly_table import Ground as TableGround
+from staunlabor.domain.experiments.wobbly_table import Table as WobblyTable
 from staunlabor.domain.experiments.xylophone import ANGLE_DEG as XYLOPHONE_ANGLE_DEG
 from staunlabor.domain.experiments.xylophone import START_AT as XYLOPHONE_START_AT
 from staunlabor.domain.experiments.xylophone import START_MELODY as XYLOPHONE_START_MELODY
@@ -168,65 +221,104 @@ from staunlabor.domain.experiments.xylophone import Bar as XylophoneBar
 from staunlabor.domain.schemas.experiments import (
     AcousticIn,
     AirCushionIn,
+    AntsIn,
     ArcsIn,
     BallisticIn,
+    BenfordIn,
     BimetalIn,
     BirdIn,
     BirthdayIn,
     BlocksIn,
+    BoneIn,
     BottlesIn,
     BubblesIn,
     BucketIn,
+    BungeeIn,
     CaesarIn,
     CapstanIn,
     CartPoleExhibitIn,
+    CatIn,
     CatseyeIn,
     ChainFountainIn,
+    CloakIn,
     CloudChamberIn,
+    ClutchIn,
     CoinSorterIn,
+    CompostIn,
     ConicsIn,
+    ConwayIn,
+    CurieIn,
     CylinderIn,
     DepthIn,
     DilemmaIn,
     DrainIn,
     DrumMembraneIn,
     EchoTubeIn,
+    EntropyIn,
+    EpidemicIn,
+    EscapementIn,
     FaradayIn,
     FeelIn,
     FireWhirlIn,
     GirderIn,
     GogglesIn,
     GraphiteIn,
+    GreenhouseIn,
+    HammingIn,
+    HanoiIn,
+    HeartIn,
     HeatpackIn,
     HermannGridIn,
+    HomopolarIn,
     HotspotIn,
     InkFractalIn,
     JumpIn,
+    LightsIn,
     LoopIn,
     MagdeburgIn,
+    MountainIn,
+    NerveIn,
     ParrondoIn,
     PedalIn,
     PenroseIn,
+    PhasesIn,
+    PhotometerIn,
     PistonIn,
+    PredatorIn,
     PumpingIn,
     PupilIn,
+    QuakeIn,
     RacketIn,
+    RamIn,
     RandomWalkIn,
     RattlebackIn,
     RingsIn,
+    RubberIn,
     RunsIn,
     RupertIn,
+    ScaleIn,
+    ScalingIn,
+    SeasonsIn,
+    SecretaryIn,
     SharesIn,
     SinkingPlatformIn,
     SolarIn,
+    SortingIn,
+    SparIn,
     SparkIn,
     StackIn,
+    StairsIn,
+    StoneIn,
     SundialIn,
     SuperconductorIn,
     TableclothIn,
+    TableIn,
     TaylorCouetteIn,
     TeacupIn,
+    TensegrityIn,
+    TensionIn,
     TerrellaIn,
+    TidesIn,
     TippeIn,
     TrianglesIn,
     TuningForkIn,
@@ -236,6 +328,7 @@ from staunlabor.domain.schemas.experiments import (
     WhirlIn,
     WireIn,
     XylophoneIn,
+    ZebraIn,
 )
 
 LATER_DEFAULTS: dict[str, object] = {
@@ -403,4 +496,48 @@ LATER_DEFAULTS: dict[str, object] = {
     "vacuum": VacuumIn.model_validate(asdict(VacuumJar())),
     "acoustic": AcousticIn.model_validate(asdict(AcousticLevitator())),
     "catseye": CatseyeIn.model_validate(asdict(CatseyeCorner())),
+    "stairs": StairsIn.model_validate(asdict(EchoStairs())),
+    "benford": BenfordIn.model_validate(asdict(BenfordSetup())),
+    "secretary": SecretaryIn.model_validate(
+        {**asdict(SecretaryRule()), "goal": SECRETARY_GOAL, "seed": SECRETARY_SEED}
+    ),
+    "table": TableIn.model_validate({**asdict(TableGround()), **asdict(WobblyTable())}),
+    "spar": SparIn.model_validate(asdict(SparCrystal())),
+    "curie": CurieIn.model_validate(asdict(CurieWheel())),
+    "escapement": EscapementIn.model_validate(asdict(EscapementClock())),
+    "stone": StoneIn.model_validate(asdict(FilmStone())),
+    "ram": RamIn.model_validate(asdict(HydraulicRam())),
+    "bone": BoneIn.model_validate({**asdict(BoneRod()), "path": BONE_PATH}),
+    "tensegrity": TensegrityIn.model_validate(asdict(TensegrityPrism())),
+    "photometer": PhotometerIn.model_validate(asdict(PhotometerBench())),
+    "homopolar": HomopolarIn.model_validate(asdict(HomopolarMotor())),
+    "bungee": BungeeIn.model_validate(asdict(BungeeJump())),
+    "scale": ScaleIn(length_m=ScaleChain().length_m, mass_kg=ScaleChain().mass_kg, chain=SCALE_CHAIN),
+    "clutch": ClutchIn.model_validate(
+        {**asdict(ClutchRig()), "left": CLUTCH_SIDES[0], "right": CLUTCH_SIDES[1], "wait": CLUTCH_WAIT}
+    ),
+    "cat": CatIn.model_validate(asdict(CatFall())),
+    "tension": TensionIn.model_validate(asdict(TensionRing())),
+    "cloak": CloakIn.model_validate({**asdict(CloakTank()), "light": CLOAK_LIGHT}),
+    "rubber": RubberIn.model_validate(asdict(RubberBand())),
+    "predator": PredatorIn.model_validate(asdict(PredatorWoods())),
+    "epidemic": EpidemicIn.model_validate(asdict(EpidemicOutbreak())),
+    "compost": CompostIn.model_validate(asdict(CompostHeap())),
+    "heart": HeartIn.model_validate(asdict(WindkesselHeart())),
+    "nerve": NerveIn.model_validate({**asdict(NerveFibre()), **asdict(NerveStimulus())}),
+    "ants": AntsIn.model_validate(asdict(AntBridge())),
+    "scaling": ScalingIn.model_validate(asdict(ScalingAnimal())),
+    "zebra": ZebraIn.model_validate(asdict(ZebraCoat())),
+    "greenhouse": GreenhouseIn.model_validate(asdict(GreenhousePlanet())),
+    "tides": TidesIn.model_validate(asdict(TidesSky())),
+    "phases": PhasesIn.model_validate(asdict(PhasesOrbit())),
+    "seasons": SeasonsIn.model_validate(asdict(SeasonsPlace())),
+    "quake": QuakeIn.model_validate(asdict(Quake())),
+    "sorting": SortingIn.model_validate({**asdict(SortingDeck()), "many": SORTING_MANY, "speed": SORTING_SPEED}),
+    "mountain": MountainIn.model_validate(asdict(MountainClimb())),
+    "hanoi": HanoiIn.model_validate(asdict(HanoiTower())),
+    "conway": ConwayIn.model_validate(asdict(ConwaySetup())),
+    "lights": LightsIn.model_validate({**asdict(LightsBoard()), "goal": LIGHTS_GOAL, "seed": LIGHTS_SEED}),
+    "hamming": HammingIn.model_validate(asdict(HammingLine())),
+    "entropy": EntropyIn.model_validate(asdict(EntropyChoice())),
 }

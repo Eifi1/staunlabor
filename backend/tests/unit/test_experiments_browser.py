@@ -845,6 +845,260 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert {r[2]["back"] for k in corners for r in k["rays"]} == {True, False}, "rays that come back, and lost ones"
     assert {row[2] is None for row in corner["tir_limits"]} == {True, False}, "a limit, and none"
     assert any(row[4] is None for row in corner["refractions"]), "a ray held by total reflection"
+    flights = stored["stairs"]["sets"]
+    assert {k["elevations"][0][1] < 0 for k in flights} == {True, False}, "the foot below the ear, and not"
+    assert {k["figures"]["first_hz"] > k["figures"]["level_hz"] for k in flights} == {True, False}, (
+        "above c/2T, and not"
+    )
+    assert {len(k["arrivals"]) for k in flights} >= {2, 200}, "the fewest steps and the most"
+    assert {len(k["glide"]) for k in flights} >= {1, 199}, "a chirp of one tone, and of the most"
+    crystals = stored["spar"]["sets"]
+    assert {k["crystal"]["above"] for k in crystals} == set(stored["spar"]["constants"]["ABOVE"]), "every top"
+    assert {k["crystal"]["cut"] for k in crystals} == set(stored["spar"]["constants"]["CUTS"]), "both cuts"
+    assert {k["figures"]["places"] for k in crystals} == {1, 2, 4}, "one image, two and four"
+    assert {k["crystal"]["turn_deg"] < 0 for k in crystals} == {True, False}, "turned either way"
+    clock = stored["escapement"]
+    clocks = clock["sets"]
+    assert {k["clock"]["kind"] for k in clocks} == set(clock["constants"]["KINDS"]), "both escapements"
+    assert {k["figures"]["stops"] for k in clocks} == {True, False}, "a clock that stops, and running ones"
+    assert {k["clock"]["hooked"] for k in clocks} == {True, False}, "the weight on, and off"
+    assert {(k["clock"]["place_deg"] > 0) - (k["clock"]["place_deg"] < 0) for k in clocks} == {-1, 0, 1}
+    assert {e[1] for k in clocks for e in k["run"]["events"]} == {"beat", "turn"}, "every event"
+    assert {bool(events) for _, _, (_, events) in clock["steps"]} == {True, False}, "a push within a step, and none"
+    assert {k["figures"]["settle_s"] is None for k in clocks} == {True, False}, "a settling, and none"
+    rods = stored["bone"]
+    heard = {(path, figures["heard"]) for k in rods["sets"] for path, figures in k["figures"].items()}
+    assert heard == {(p, h) for p in rods["constants"]["PATHS"] for h in (True, False)}, "each path heard, and not"
+    assert {row[4] == 0 for row in rods["tables"]} == {True, False}, "an occlusion, and none above it"
+    tones = set(rods["constants"]["TONES"])
+    assert {row[0] in tones for row in rods["tables"]} == {True, False}, "a table's entry, and between two"
+    benches = stored["photometer"]["sets"]
+    sides = {(k["figures"]["seen_left"], k["figures"]["seen_right"]) for k in benches}
+    assert sides >= {(True, True), (False, False)}, "the spot seen, and gone"
+    assert {k["figures"]["null_left_m"] is None for k in benches} == {True, False}, "a spot, and none"
+    assert {k["figures"]["error_low"] is None for k in benches} == {True, False}, "a stretch's end, and none"
+    assert {k["figures"]["error_high"] is None for k in benches} == {True, False}, "a stretch's end, and none"
+    signs = {(c > 0) - (c < 0) for k in benches for _, c, _ in k["sweep"]}
+    assert signs >= {-1, 1}, "the spot darker, and brighter"
+    assert {row[3] == 0 for row in stored["photometer"]["sheets"]} == {False}, "every sheet lets light through"
+    assert {row[1] is None for row in stored["photometer"]["nulls"]} == {True, False}, "a null, and none"
+    assert {row[3] is None for row in stored["photometer"]["bands"]} == {True, False}, "a bound, and none"
+    tanks = [k["figures"]["boro"] for k in stored["cloak"]["sets"]]
+    assert {(f["ratio"] > 1) - (f["ratio"] < 1) for f in tanks} == {-1, 0, 1}, "glass above, at and under the liquid"
+    assert {f["share"] == 0 for f in tanks} == {True, False}, "a rod gone, and seen"
+    assert {f["focal_mm"] is None for f in tanks} == {True, False}, "no step, and a lens"
+    assert {f["crossing_nm"] is None for f in tanks} == {True, False}, "the curves crossing, and not"
+    rays = [row[2] for row in stored["cloak"]["rays"]]
+    assert {r["exit_x"] is None for r in rays} == {True, False}, "thrown back whole, and through"
+    assert {r["shift"] is None for r in rays if r["exit_x"] is not None} == {True, False}, "past a right angle, and not"
+    assert {row[4] == 0 for row in stored["cloak"]["shares"]} == {True, False}, "unseen, and seen"
+    bands = [k["figures"] for k in stored["rubber"]["sets"]]
+    assert {(f["warm_k"] > 0) - (f["warm_k"] < 0) for f in bands} == {-1, 0, 1}, "warmed, cooled, and not stretched"
+    assert {f["rise_m"] > 0 for f in bands} == {True, False}, "a weight lifted, and one lowered"
+    assert {row[2] == 0 for row in stored["rubber"]["pulls"]} == {True, False}, "a slack band, and a taut one"
+    assert any(row[1] > row[2] for row in stored["rubber"]["quick"]), "a quick release"
+    woods = stored["predator"]["sets"]
+    assert {k["figures"]["cycle"] is None for k in woods} == {True, False}, "a closed cycle, and food limited"
+    kinds = {k["figures"]["settle"]["kind"] for k in woods if k["figures"]["settle"]}
+    assert kinds == {"spiral", "node", "starve"}, "a spiral, a slide, and the lynxes dying out"
+    assert {k["still"] for k in woods} == {True, False}, "at rest on the balance, and moving"
+    assert {e["kind"] for k in woods for e in k["run"]["events"]} == {"hare_peak", "lynx_peak"}, "both peaks placed"
+    assert {k["figures"]["span_yr"] for k in woods} >= {30.0, 300.0}, "the shortest run, and the longest"
+    outbreaks = [k["figures"] for k in stored["epidemic"]["sets"]]
+    assert {f["wave"] for f in outbreaks} == {True, False}, "a wave, and none"
+    assert {f["over_d"] is None for f in outbreaks} == {True, False}, "over, and still growing after a year"
+    assert {f["doubled_d"] is None for f in outbreaks} == {True, False}, "the ill doubling, and never"
+    assert {f["peak"]["day"] == 0 for f in outbreaks} == {True, False}, "a top on its way, and at the start"
+    hearts = stored["heart"]["sets"]
+    assert {k["extremes"]["low_s"] == 0 for k in hearts} == {True, False}, "rising at once, and falling first"
+    assert {k["heart"]["three"] for k in hearts} == {True, False}, "two elements, and three"
+    assert {k["figures"]["settle_beats"] for k in hearts} >= {1, 7}, "settled at once, and over beats"
+    nerves = stored["nerve"]["sets"]
+    assert {len(k["run"]["far_ms"]) for k in nerves} == {0, 1, 2}, "nothing, a pulse, and a second one"
+    assert {k["myelin"] for k in nerves} == {True, False}, "a cable, and a chain of nodes"
+    assert {k["stimulus"]["second_ms"] is None for k in nerves} == {True, False}, "one stimulus, and two"
+    assert {row[2] for row in stored["nerve"]["trials"]} == {True, False}, "a trial that fires, and one that dies"
+    bridges = stored["ants"]["sets"]
+    assert {k["figures"]["short_wins"] for k in bridges} == {True, False}, "the short branch won, and lost"
+    assert {k["decided"] is None for k in bridges} == {True, False}, "a colony settled, and one that never did"
+    assert {k["bridge"]["late"] for k in bridges} == {True, False}, "both branches from the start, and one late"
+    assert {k["bridge"]["exponent"] for k in bridges} >= {1, 2, 3, 4}, "every exponent the engine takes"
+    animals = [k["figures"] for k in stored["scaling"]["sets"]]
+    assert {f["breaks"] for f in animals} == {True, False}, "bones that break, and bones that hold"
+    assert {row[2] is None for row in stored["scaling"]["breaking"]} == {True, False}, "a breaking mass, and none"
+    upright = [row[2] for row in stored["scaling"]["breaking"] if row[0] == "upright" and row[2] is not None]
+    assert {kg < 300 for kg in upright} == {True, False}, "upright bones breaking below 300 kg, and above"
+    zebras = stored["zebra"]
+    assert {c["band"] is None for c in zebras["coats"]} == {True, False}, "waves that grow, and none"
+    assert {r["pattern"]["kind"] for r in zebras["runs"]} == {"flat", "spots", "stripes"}, "even, spots, stripes"
+    assert {row[1]["kind"] for row in zebras["ruled"]} == {"stripes", "spots", "holes", "mixed"}, "every kind drawn"
+    assert {r["pattern"]["rings"] > 0 for r in zebras["runs"]} == {True, False}, "a ringed tail, and a plain one"
+    assert {r["peaks"] > 0 for r in zebras["rings"]} == {True, False}, "a ring with peaks, and an even one"
+    heaps = stored["compost"]["sets"]
+    heaped = [(k["heap"], k["run"]["figures"]) for k in heaps]
+    assert {f["warm_d"] is None for _, f in heaped} == {True, False}, "a heap at 50 °C, and one never"
+    assert {f["steady_c"] == h["air_c"] for h, f in heaped} == {True, False}, "too cold to start, and warming"
+    assert {len(k["turns"]) for k in heaps} >= {0, 1, 3, 6}, "never turned, once, thrice and the most"
+    assert {row[1] == 0 for row in stored["compost"]["factors"]} == {True, False}, "past the cardinal ones, and within"
+    planets = stored["greenhouse"]["sets"]
+    assert {k["figures"]["capped"] for k in planets} == {True, False}, "a layer held to its ends, and free"
+    assert {k["figures"]["emissivity"] for k in planets if k["figures"]["capped"]} == {0.0, 1.0}, "held at both"
+    assert {k["planet"]["vapour"] for k in planets} == {True, False}, "with the water vapour, and without"
+    assert {k["span_y"] for k in planets} >= {10.0, 15.0, 50.0}, "the shortest course, the page's, the longest"
+    ends = [c["surface_k"]["values"] for k in planets for _, c in k["courses"]]
+    assert {(v[-1] > v[0]) - (v[-1] < v[0]) for v in ends} >= {-1, 1}, "warming towards the balance, and cooling"
+    assert {row[1] for k in planets for row in k["settled"]} == {True, False}, "at rest, and not yet"
+    skies = stored["tides"]["sets"]
+    assert {k["sky"]["bodies"] for k in skies} == {"both", "moon", "sun"}, "both pulling, the moon alone, the sun"
+    named = {f["name"] for k in skies for _, f in k["figures"]}
+    assert named == {"spring", "neap", "between"}, "spring and neap tides, and the days between"
+    starts = {w[2][0][0] == w[0] for k in skies for w in k["highs"]}
+    assert starts == {True, False}, "a high water at a window's start, and one later"
+    assert {row[1] for row in stored["tides"]["names"]} == {"spring", "neap", "between"}, "each name at its border"
+    orbits = stored["phases"]["sets"]
+    met = {z["kind"] for k in orbits for w in k["syzygies"] for z in w[2]}
+    assert met == {None, *stored["phases"]["constants"]["KINDS"]}, "every eclipse, and none"
+    assert {s[4] is None for k in orbits for s in k["states"]} == {True, False}, "an eclipse now, and none"
+    assert {n[1] is None for k in orbits for n in k["next"]} == {True, False}, "a next eclipse, and none to the end"
+    assert {row[1] for row in stored["phases"]["names"]} == set(stored["phases"]["constants"]["PHASES"]), "all eight"
+    assert {row[2] == 90.0 for row in stored["phases"]["node_limits"]} == {True, False}, "every syzygy, and limits"
+    places = [k["figures"] for k in stored["seasons"]["places"]]
+    assert {f["polar"] for f in places} == {"day", "night", "none"}, "a polar day, a polar night, and neither"
+    assert {f["spread_m2"] is None for f in places} == {True, False}, "a noon sun up, and down"
+    assert {f["year"]["least_share"] is None for f in places} == {True, False}, "a year with light, and none"
+    rises = {row[3] for row in stored["seasons"]["rises"]}
+    assert {0.0, 180.0} <= rises and len(rises) > 2, "a sun that never rises, one that never sets, and days"
+    quakes = stored["quake"]["sets"]
+    assert {k["quake"]["reading_s"] > 0 for k in quakes} == {True, False}, "lags read exactly, and to a step"
+    found = {k["figures"]["located"]["depth_km"] == 0 for k in quakes}
+    assert found == {True, False}, "a quake found at the surface (or the rounding's naught), and one found deep"
+    fronts = [f for k in quakes for row in k["fronts"] for f in row[1:]] + [row[3] for row in stored["quake"]["fronts"]]
+    assert {f is None for f in fronts} == {True, False}, "a wave still under the ground, and one along it"
+    crossed = {len(row[2]) for k in quakes for row in k["crossings"]}
+    crossed |= {len(row[4]) for row in stored["quake"]["crossings"]}
+    assert crossed == {0, 1, 2}, "two circles apart, touching, and crossing twice"
+    near = {row[1] < 1.0 for row in stored["quake"]["swings"]}
+    assert near == {True, False}, "a swing taken at the nearest kilometre, and one at its distance"
+    assert stored["quake"]["line"] is None, "three stations in a line find nothing"
+    decks = stored["sorting"]["decks"]
+    assert {k["deck"]["order"] for k in decks} == set(stored["sorting"]["constants"]["ORDERS"]), "every deck"
+    assert {k["steps"] is None for k in decks} == {True, False}, "steps written, and decks too long for them"
+    kinds = {step[0] for k in decks if k["steps"] for line in k["steps"].values() for step in line.split()}
+    assert kinds == {"c", "s", "m"}, "comparisons, swaps and merge sort's moves"
+    sizes = {m["cards"] for m in stored["sorting"]["many"]}
+    assert {n <= 1000 for n in sizes} == {True, False}, "the sums, and the series past a thousand cards"
+    boards = stored["lights"]["boards"]
+    assert {k["board"]["shape"] for k in boards} == set(stored["lights"]["constants"]["SHAPES"]), "a ring and a grid"
+    assert {len(k["reduction"]["quiet"]) > 0 for k in boards} == {True, False}, "quiet patterns, and none"
+    starts = [f for k in boards for s in k["starts"] for f in s["figures"].values()]
+    assert {f["solvable"] for f in starts} == {True, False}, "a start that can be solved, and one that cannot"
+    assert {f["presses"] == 0 for f in starts if f["solvable"]} == {True, False}, "at the goal already, and not"
+    assert {k["alone"][1] is None for k in boards} == {True, False}, "a lamp switched alone, and none"
+    assert {"reduced" in k["reduction"] for k in boards} == {True, False}, "rows written out, and too many"
+    climbs = stored["mountain"]["climbs"]
+    assert {k["figures"]["cloudy"] for k in climbs} == {True, False}, "a cloud below the crest, and none"
+    assert any(k["figures"]["cloud_base_m"] == k["climb"]["valley_m"] for k in climbs), "saturated in the valley"
+    assert {w[1]["cloudy"] for k in climbs for w in k["ways"]} == {True, False}, "in the cloud, and clear"
+    assert any(0 < k["climb"]["crest_m"] - k["figures"]["cloud_base_m"] < 10 for k in climbs), "a cloud just under it"
+    towers = [row[4] for row in stored["hanoi"]["places"]]
+    assert {f["solved"] for f in towers} == {True, False}, "a tower standing, and one to move"
+    assert {f["goal"] for f in towers} == {1, 2}, "the middle peg nearer, and the right"
+    assert {f["step"] is None for f in towers} == {True, False}, "on the shortest way, and off it"
+    assert {row[3] for row in stored["hanoi"]["moving"]} == {"same", "empty", "larger", None}, "every refusal, and none"
+    assert {row[1]["unit"] for row in stored["hanoi"]["spans"]} == {u for u, _ in stored["hanoi"]["constants"]["SPANS"]}
+    assert {c["beyond"] for c in stored["hanoi"]["counts"]} == {None, "minute", "hour", "day", "year", "universe"}
+    hamming = stored["hamming"]
+    assert {row[7] for row in hamming["plays"]} == {"clean", "mended", "unseen", "wrong", "refused"}, "every outcome"
+    assert {row[4] for row in hamming["received"]} == {"clean", "mended", "refused"}, "every verdict"
+    sent = [row[3] for row in hamming["texts"]]
+    assert {bool(t["coded_wrong"]) for t in sent} == {True, False}, "texts mended whole, and some not"
+    shown = "".join(ch for t in sent for ch in t["bare"])
+    assert "�" in shown and "·" in shown, "broken bytes and control characters shown"
+    cut = [t["bytes"] == 48 and len(row[0].encode()) > 48 for row, t in zip(hamming["texts"], sent, strict=True)]
+    assert any(cut), "a text cut at 48 bytes"
+    entropy = stored["entropy"]["texts"]
+    assert {len(k["code"]["symbols"]) == 1 if k["code"] else None for k in entropy} == {True, False, None}, (
+        "no text too"
+    )
+    assert any(len(k["text"]) > 120 == len(k["clean"]) for k in entropy), "a text cut at 120 characters"
+    lives = stored["conway"]
+    verdicts = {k["verdict"]["kind"] if k["verdict"] else None for k in lives["setups"] + lives["rows"]}
+    assert verdicts == {"dies", "still", "oscillates", "moves", "settles", "grows", None}, "every verdict, and none"
+    assert {k["setup"]["torus"] for k in lives["setups"]} == {True, False}, "the open plane and the torus"
+    later = [f["verdict"] for _, shown in lives["late"] for f in shown]
+    assert None in later and any(v and v["kind"] == "settles" for v in later), "a verdict gone again, and come"
+    rocks = stored["stone"]["sets"]
+    assert {k["figures"]["floats"] for k in rocks} == {True, False}, "on water, and stone on stone"
+    dry = [s for k in rocks if not k["figures"]["floats"] for s in k["spins"]]
+    held = {(s[0] > 0, s[3]["omega_rad_s"] == 0) for s in dry}
+    assert held >= {(False, True), (True, False), (True, True)}, "held at rest, slowing, and stopped"
+    prisms = stored["tensegrity"]["sets"]
+    shapes = [s for k in prisms for s in k["shapes"]]
+    assert {s["slack"] for s in shapes} == {True, False}, "strings slack, and taut"
+    assert {(s["torque_nm"] > 0) - (s["torque_nm"] < 0) for s in shapes} == {-1, 0, 1}, "pushed back both ways"
+    assert {k["free"] is None for k in prisms} == {True, False}, "a free range, and none"
+    assert {f == back for k in prisms for f, back in k["let_go"]} == {True, False}, "staying put, and turning back"
+    assert {k["figures"]["zero_modes"] for k in prisms} >= {6, 7, 9}, "stiff, just fitting, and loose"
+    assert {g > 0 for k in prisms for g in k["gaps"]} == {True, False}, "sticks apart, and crossing"
+    rams = stored["ram"]["sets"]
+    assert {k["figures"]["beats"] for k in rams} == {True, False}, "a valve that shuts, and one that never does"
+    assert {k["figures"]["shut"] for k in rams if k["figures"]["beats"]} == {True, False}, "both valves shut, and not"
+    assert any(k["figures"]["beats"] and k["figures"]["surges"] == 0 for k in rams), "a hammer too weak to lift"
+    phases = {m[1]["phase"] for k in rams for m in k["moments"]}
+    assert phases == {stored["ram"]["constants"][p] for p in ("OPEN", "LIFT", "SHUT", "RUN")}, "every phase"
+    wheels = stored["curie"]["sets"]
+    assert {k["wheel"]["material"] for k in wheels} == {"nickel", "gadolinium"}, "both metals"
+    assert {k["figures"]["omega"] == 0 for k in wheels} == {True, False}, "a wheel that stands, and turning ones"
+    assert any(0 < k["figures"]["omega"] < 0.1 for k in wheels), "a wheel that creeps"
+    shares = stored["curie"]["shares"]
+    assert {row[4] == 0 for row in shares} == {True, False}, "no magnetisation, and some"
+    metal = {tuple(row[:3]): row[4] for row in shares if row[3] == 0}
+    capped = [row[4] < metal[tuple(row[:3])] for row in shares if row[3] > 0 and row[2] > 0]
+    assert set(capped) == {True}, "the rim's domains holding it below the metal's own"
+    motors = stored["homopolar"]["sets"]
+    assert {k["figures"]["runs"] for k in motors} == {True, False}, "a wire that spins, and one that stands"
+    stops = {k["figures"]["stopping_ring_m"] for k in motors}
+    assert None in stops and 0.0 in stops and any(s for s in stops if s), "no ring stops it, none needed, and one"
+    assert {k["motor"]["ring_m"] > 0 for k in motors} == {True, False}, "a ring round the magnet, and none"
+    assert {p[1] for k in motors for p in k["fluxes"]} >= {0.0}, "circles at the magnet's middle"
+    jumps = stored["bungee"]["sets"]
+    assert {k["jump"]["rope_mass"] for k in jumps} == {True, False}, "the rope's mass counted, and left out"
+    assert {k["figures"]["clearance_m"] < 0 for k in jumps} == {True, False}, "into the water, and clear of it"
+    assert {e[1] for k in jumps for e in k["run"]["events"]} == {"taut", "low", "high"}, "every event"
+    assert {row[1] == 0 for row in stored["bungee"]["states"]} == {True, False}, "a rope that pulls, and none"
+    kinds = {e[1] for row in stored["bungee"]["steps"] for e in row[2][1]}
+    assert kinds == {"taut", "low"}, "a step split at the rope's end, and a turning point placed"
+    chains = stored["scale"]["sets"]
+    assert {k["chain"]["gamma"] == 1 for k in chains} == {True, False}, "an ideal chain, and ones whose curl pulls"
+    assert {m[1]["landed"] for k in chains for m in k["moments"]} == {True, False}, "a chain falling, and landed"
+    assert {k["figures"]["end_weights"] > 3 + 1e-9 for k in chains} == {True, False}, "three times, and beyond it"
+    assert {row[0] < 0.5 * k["chain"]["length_m"] for k in chains for row in k["times"]} == {True, False}, (
+        "the time integral's two pieces, from the top and towards the pan"
+    )
+    falls = stored["cat"]["sets"]
+    assert {k["fall"]["body"] for k in falls} == {"cat", "astronaut"}, "a cat that falls, and an astronaut"
+    assert {k["figures"]["on_feet"] for k in falls} == {True, False, None}, "on its feet, not, and floating"
+    assert {k["run"]["round_end_s"] is None for k in falls} == {True, False}, "a round done, and one cut short"
+    assert {row[3]["phase"] == 1 for row in stored["cat"]["steps"]} == {True, False}, "a step past the round's end"
+    rings = stored["tension"]["rings"]
+    assert {k["ring"]["liquid"] for k in rings} == set(stored["tension"]["liquids"]), "every liquid"
+    assert {k["figures"]["zw_factor"] is None for k in rings} == {True, False}, "inside the fit, and past it"
+    assert {k["figures"]["factor"] > 1 for k in rings} == {True, False}, "pulling more than the rule, and less"
+    queues = stored["secretary"]
+    assert {a for k in queues["sets"] for a in k["accepted"][:-1]} == {0, 1, 2}, "looking, a best, a second best"
+    assert {k["rule"]["look_two"] < k["rule"]["applicants"] for k in queues["sets"]} == {True, False}, "two thresholds"
+    ends = {k == s["rule"]["applicants"] for s in queues["sets"] for _, found in s["rounds"] for k, _ in found}
+    assert ends == {True, False}, "rounds that wait for the last, and rounds taken before it"
+    assert any(seed + len(found) > 2**32 for s in queues["sets"] for seed, found in s["rounds"]), "seeds wrapping round"
+    assert {b[2]["look_two"] < b[0] for b in queues["best"] if b[0] > 2} == {True, False}, "a second best, and none"
+    tables = stored["table"]["sets"]
+    assert {k["ground"]["kind"] for k in tables} == set(stored["table"]["constants"]["KINDS"]), "every ground"
+    assert {s["hanging"] for k in tables for s in k["stances"]} == {0, 3, 4}, "four standing, leg 3, and leg 4 hanging"
+    assert {k["figures"]["turning"]["everywhere"] for k in tables} == {True, False}, "standing everywhere, and not"
+    assert {k["figures"]["next_deg"] is None for k in tables} == {True, False}, "a place to stand, and none"
+    assert {bool(k["figures"]["turning"]["jumps_deg"]) for k in tables} == {True, False}, "a jump, and none"
+    assert {k["figures"]["within"] for k in tables} == {True, False}, "within the theorem, and not"
+    assert {k["table"]["ratio"] < 1 for k in tables} == {True, False}, "a long table, and square ones"
     sink = stored["jump"]["sets"]
     assert {k["figures"]["outcome"] for k in sink} == set(stored["jump"]["constants"]["OUTCOMES"]), "every outcome"
     assert {k["sink"]["liquid"] for k in sink} == set(stored["jump"]["constants"]["LIQUIDS"]), "every liquid"

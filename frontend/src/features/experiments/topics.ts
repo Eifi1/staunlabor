@@ -16,8 +16,11 @@
 import {
   Activity,
   ArrowRightLeft,
+  Cpu,
   Dice5,
+  Earth,
   Eye,
+  Leaf,
   Mountain,
   Rainbow,
   RotateCw,
@@ -56,6 +59,9 @@ export const TOPIC_ENTRIES: Readonly<Record<Topic, TopicEntry>> = {
   chance: { icon: Dice5, picture: "galton", examples: ["galton", "needle", "dice"] },
   light: { icon: Rainbow, picture: "rainbow", examples: ["rainbow", "sky", "polarizer"] },
   perception: { icon: Eye, picture: "moire", examples: ["chair", "moire", "pulfrich"] },
+  life: { icon: Leaf, picture: "zebra", examples: ["predator", "ants", "zebra"] },
+  earth: { icon: Earth, picture: "tides", examples: ["seasons", "tides", "quake"] },
+  information: { icon: Cpu, picture: "conway", examples: ["sorting", "conway", "hamming"] },
 };
 
 /** The page of every exhibit, filtered by the topic (`exhibits-page.tsx`). */

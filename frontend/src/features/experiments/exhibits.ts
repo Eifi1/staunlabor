@@ -200,7 +200,47 @@ export type Exhibit =
   | "bimetal"
   | "vacuum"
   | "acoustic"
-  | "catseye";
+  | "catseye"
+  | "escapement"
+  | "curie"
+  | "stone"
+  | "bone"
+  | "tensegrity"
+  | "ram"
+  | "photometer"
+  | "homopolar"
+  | "bungee"
+  | "clutch"
+  | "cat"
+  | "scale"
+  | "tension"
+  | "spar"
+  | "cloak"
+  | "benford"
+  | "secretary"
+  | "rubber"
+  | "stairs"
+  | "table"
+  | "predator"
+  | "epidemic"
+  | "compost"
+  | "heart"
+  | "nerve"
+  | "ants"
+  | "scaling"
+  | "zebra"
+  | "greenhouse"
+  | "tides"
+  | "seasons"
+  | "phases"
+  | "quake"
+  | "mountain"
+  | "sorting"
+  | "hanoi"
+  | "conway"
+  | "lights"
+  | "hamming"
+  | "entropy";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -217,11 +257,17 @@ export type Topic =
   | "electricity"
   | "chance"
   | "light"
-  | "perception";
+  | "perception"
+  | "life"
+  | "earth"
+  | "information";
 
 /** The order the overview's chips stand in: the mechanics first, then the rest;
  *  chance, the Galton board's, before light and perception. "electricity" was
- *  "induction" until the fourth series brought electrostatics (2026-12-01). */
+ *  "induction" until the fourth series brought electrostatics (2026-12-01).
+ *  Life, the earth and the sky, and information came with the thirteenth
+ *  series (Marcel, 2026-12-21: "Lieber 8+6+6"; `docs/plan.md`, "Areas not
+ *  yet touched"): last, as fields of their own beyond physics. */
 export const TOPICS: readonly Topic[] = [
   "momentum",
   "angular_momentum",
@@ -236,6 +282,9 @@ export const TOPICS: readonly Topic[] = [
   "chance",
   "light",
   "perception",
+  "life",
+  "earth",
+  "information",
 ];
 
 /** The course's lessons an exhibit's computation stands on: the basics, the
@@ -355,6 +404,22 @@ export const TENTH_SERIES = "2026-12-19";
  * round, so no week already drawn moves.
  */
 export const ELEVENTH_SERIES = "2026-12-19";
+
+/**
+ * The day the twelfth series ships (`docs/plan.md`, "The twelfth series"):
+ * twenty exhibits that bring every topic to twenty-three, one release.
+ * Provisional until they ship: the deploy's day replaces it (or the day after,
+ * if that is a Monday), so the week already shown does not move.
+ */
+export const TWELFTH_SERIES = "2026-12-23";
+
+/**
+ * The day the thirteenth series ships (`docs/plan.md`, "The thirteenth
+ * series"): twenty exhibits that open three topics, life (8), the earth and
+ * the sky (6) and information (6), in one release with the twelfth, so the
+ * same day. Provisional until they ship.
+ */
+export const THIRTEENTH_SERIES = "2026-12-23";
 
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
@@ -977,6 +1042,162 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "vacuum", path: "/vacuum", topics: ["sound"], lessons: [], since: ELEVENTH_SERIES },
   { exhibit: "acoustic", path: "/acoustic", topics: ["sound"], lessons: ["second_order"], since: ELEVENTH_SERIES },
   { exhibit: "catseye", path: "/catseye", topics: ["geometry"], lessons: [], since: ELEVENTH_SERIES },
+  // The twelfth series: from TWELFTH_SERIES on.
+  {
+    exhibit: "escapement",
+    path: "/escapement",
+    topics: ["oscillation", "energy"],
+    lessons: ["second_order", "numerics"],
+    since: TWELFTH_SERIES,
+  },
+  {
+    exhibit: "curie",
+    path: "/curie",
+    topics: ["heat", "electricity"],
+    lessons: ["first_order"],
+    since: TWELFTH_SERIES,
+  },
+  {
+    exhibit: "stone",
+    path: "/stone",
+    topics: ["flow", "angular_momentum"],
+    lessons: ["first_order"],
+    since: TWELFTH_SERIES,
+  },
+  { exhibit: "bone", path: "/bone", topics: ["sound", "perception"], lessons: [], since: TWELFTH_SERIES },
+  {
+    exhibit: "tensegrity",
+    path: "/tensegrity",
+    topics: ["equilibrium", "geometry"],
+    lessons: ["eigenvalues", "numerics"],
+    since: TWELFTH_SERIES,
+  },
+  { exhibit: "ram", path: "/ram", topics: ["flow", "momentum"], lessons: ["first_order"], since: TWELFTH_SERIES },
+  { exhibit: "photometer", path: "/photometer", topics: ["perception"], lessons: [], since: TWELFTH_SERIES },
+  {
+    exhibit: "homopolar",
+    path: "/homopolar",
+    topics: ["electricity"],
+    lessons: ["first_order"],
+    since: TWELFTH_SERIES,
+  },
+  {
+    exhibit: "bungee",
+    path: "/bungee",
+    topics: ["energy"],
+    lessons: ["first_order", "second_order", "numerics"],
+    since: TWELFTH_SERIES,
+  },
+  {
+    exhibit: "clutch",
+    path: "/clutch",
+    topics: ["oscillation"],
+    lessons: ["second_order", "numerics"],
+    since: TWELFTH_SERIES,
+  },
+  {
+    exhibit: "cat",
+    path: "/cat",
+    topics: ["angular_momentum"],
+    lessons: ["first_order", "numerics"],
+    since: TWELFTH_SERIES,
+  },
+  {
+    exhibit: "scale",
+    path: "/scale",
+    topics: ["momentum"],
+    lessons: ["first_order", "numerics"],
+    since: TWELFTH_SERIES,
+  },
+  {
+    exhibit: "tension",
+    path: "/tension",
+    topics: ["equilibrium"],
+    lessons: ["second_order", "numerics"],
+    since: TWELFTH_SERIES,
+  },
+  { exhibit: "spar", path: "/spar", topics: ["light"], lessons: [], since: TWELFTH_SERIES },
+  { exhibit: "cloak", path: "/cloak", topics: ["light"], lessons: [], since: TWELFTH_SERIES },
+  { exhibit: "benford", path: "/benford", topics: ["chance"], lessons: [], since: TWELFTH_SERIES },
+  { exhibit: "secretary", path: "/secretary", topics: ["chance"], lessons: [], since: TWELFTH_SERIES },
+  {
+    exhibit: "rubber",
+    path: "/rubber",
+    topics: ["heat"],
+    lessons: ["first_order", "numerics"],
+    since: TWELFTH_SERIES,
+  },
+  { exhibit: "stairs", path: "/stairs", topics: ["sound"], lessons: [], since: TWELFTH_SERIES },
+  { exhibit: "table", path: "/table", topics: ["geometry"], lessons: [], since: TWELFTH_SERIES },
+  // The thirteenth series: from THIRTEENTH_SERIES on.
+  {
+    exhibit: "predator",
+    path: "/predator",
+    topics: ["life", "oscillation"],
+    lessons: ["first_order", "eigenvalues", "numerics"],
+    since: THIRTEENTH_SERIES,
+  },
+  {
+    exhibit: "epidemic",
+    path: "/epidemic",
+    topics: ["life"],
+    lessons: ["first_order", "numerics"],
+    since: THIRTEENTH_SERIES,
+  },
+  {
+    exhibit: "compost",
+    path: "/compost",
+    topics: ["life", "heat"],
+    lessons: ["first_order", "numerics"],
+    since: THIRTEENTH_SERIES,
+  },
+  {
+    exhibit: "heart",
+    path: "/heart",
+    topics: ["life", "flow"],
+    lessons: ["first_order"],
+    since: THIRTEENTH_SERIES,
+  },
+  {
+    exhibit: "nerve",
+    path: "/nerve",
+    topics: ["life", "electricity"],
+    lessons: ["first_order", "numerics"],
+    since: THIRTEENTH_SERIES,
+  },
+  { exhibit: "ants", path: "/ants", topics: ["life", "chance"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "scaling", path: "/scaling", topics: ["life", "geometry"], lessons: [], since: THIRTEENTH_SERIES },
+  {
+    exhibit: "zebra",
+    path: "/zebra",
+    topics: ["life"],
+    lessons: ["eigenvalues", "numerics"],
+    since: THIRTEENTH_SERIES,
+  },
+  {
+    exhibit: "greenhouse",
+    path: "/greenhouse",
+    topics: ["earth", "heat"],
+    lessons: ["first_order", "numerics"],
+    since: THIRTEENTH_SERIES,
+  },
+  { exhibit: "tides", path: "/tides", topics: ["earth"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "seasons", path: "/seasons", topics: ["earth"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "phases", path: "/phases", topics: ["earth"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "quake", path: "/quake", topics: ["earth"], lessons: [], since: THIRTEENTH_SERIES },
+  {
+    exhibit: "mountain",
+    path: "/mountain",
+    topics: ["earth", "heat"],
+    lessons: ["first_order", "numerics"],
+    since: THIRTEENTH_SERIES,
+  },
+  { exhibit: "sorting", path: "/sorting", topics: ["information"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "hanoi", path: "/hanoi", topics: ["information"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "conway", path: "/conway", topics: ["information"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "lights", path: "/lights", topics: ["information"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "hamming", path: "/hamming", topics: ["information"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "entropy", path: "/entropy", topics: ["information"], lessons: [], since: THIRTEENTH_SERIES },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

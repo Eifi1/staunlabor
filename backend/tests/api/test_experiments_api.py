@@ -211,6 +211,46 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "vacuum",
         "acoustic",
         "catseye",
+        "stairs",
+        "benford",
+        "secretary",
+        "table",
+        "spar",
+        "curie",
+        "escapement",
+        "stone",
+        "ram",
+        "bone",
+        "tensegrity",
+        "photometer",
+        "homopolar",
+        "bungee",
+        "scale",
+        "clutch",
+        "cat",
+        "tension",
+        "cloak",
+        "rubber",
+        "predator",
+        "epidemic",
+        "compost",
+        "heart",
+        "nerve",
+        "ants",
+        "scaling",
+        "zebra",
+        "greenhouse",
+        "tides",
+        "phases",
+        "seasons",
+        "quake",
+        "sorting",
+        "mountain",
+        "hanoi",
+        "conway",
+        "lights",
+        "hamming",
+        "entropy",
         "meter_range_a",
         "settle_s",
     }
@@ -674,6 +714,154 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "error_arcmin": 0.0,
         "distance_m": 50.0,
         "eye_m": 0.85,
+    }
+    assert body["stairs"] == {
+        "tread_m": 0.262,
+        "riser_m": 0.264,
+        "steps": 92,
+        "distance_m": 10.0,
+        "ear_m": 1.8,
+    }
+    assert body["benford"] == {
+        "data": "countries",
+        "position": 1,
+        "factor": 1.0,
+        "group": "mean",
+        "powers": 96,
+        "houses": 200,
+        "breaks": 1,
+        "seed": 1881,
+    }
+    assert body["secretary"] == {"applicants": 100, "look": 10, "look_two": 100, "goal": "best", "seed": 1960}
+    assert body["spar"] == {
+        "thickness_mm": 30.0,
+        "turn_deg": 0.0,
+        "cut": "rhomb",
+        "plate_axis_deg": 45.0,
+        "wavelength_nm": 589.3,
+        "above": "none",
+        "filter_deg": 0.0,
+        "second_turn_deg": 0.0,
+    }
+    assert body["curie"] == {"material": "gadolinium", "heat_c": 40.0, "field_t": 0.22, "room_c": 20.0}
+    assert body["escapement"] == {
+        "weight_kg": 12 * 0.45359237,
+        "kind": "deadbeat",
+        "place_deg": 0.0,
+        "q": 10000.0,
+        "hooked": True,
+    }
+    assert body["stone"] == {"mass_kg": 8000.0, "radius_m": 0.5, "pocket": 0.53, "flow_l_min": 20.0, "force_n": 100.0}
+    assert body["ram"] == {
+        "supply_m": 3.0,
+        "delivery_m": 35.0,
+        "length_m": 11.9,
+        "diameter_m": 0.038,
+        "closing_m_s": 1.2,
+    }
+    assert body["bone"] == {
+        "frequency_hz": 500.0,
+        "amplitude_nm": 100.0,
+        "diameter_mm": 8.0,
+        "distance_m": 0.3,
+        "path": "air",
+    }
+    assert body["tensegrity"] == {"strut_m": 7 * 0.0254, "end_m": 3 * 0.0254, "tighten_m": 0.001}
+    assert body["table"] == {
+        "kind": "terrace",
+        "steepness_deg": 5.0,
+        "seed": 4,
+        "offset_m": 0.3,
+        "side_m": 0.7,
+        "ratio": 1.0,
+        "leg_m": 0.72,
+    }
+    assert body["bungee"] == {"jumper_kg": 75.0, "rope_m": 20.0, "cords": 4, "rope_mass": True, "height_m": 50.0}
+    assert body["scale"] == {"length_m": 1.0, "mass_kg": 0.1, "chain": "ideal"}
+    assert body["cat"] == {"body": "cat", "slender": 2.0, "bend_deg": 60.0, "round_s": 0.3, "drop_m": 20 * 0.0254}
+    # The NBS ring of 1949: 6.014 cm round, its radius 53.5 times its wire's.
+    nbs_m = 0.06014 / (2 * 3.141592653589793)
+    assert body["tension"] == {"radius_m": nbs_m, "wire_m": nbs_m / 53.5, "liquid": "water"}
+    assert body["cloak"] == {
+        "liquid_n": 1.333,
+        "wavelength_nm": 589.30,
+        "light": "white",
+        "radius_mm": 5.0,
+        "wall_mm": 50.0,
+        "eye_m": 0.5,
+        "acuity_arcmin": 1.0,
+    }
+    assert body["rubber"] == {"stretch": 3.0, "room_c": 20.0, "weight_kg": 0.6, "lamp_c": 60.0}
+    assert body["predator"] == {
+        "alpha": 0.5486,
+        "beta": 0.0283,
+        "gamma": 0.8375,
+        "delta": 0.0264,
+        "hares": 30.0,
+        "lynxes": 4.0,
+        "limited": False,
+        "capacity": 100.0,
+    }
+    assert body["epidemic"] == {"r0": 3.77, "days_ill": 2.26, "vaccinated": 0.0}
+    assert body["compost"] == {"volume_m3": 1.0, "air_c": 15.0, "food": 0.5}
+    assert body["heart"] == {"rate": 75.0, "stroke": 70.0, "compliance": 1.1, "resistance": 1.08, "three": False}
+    assert body["nerve"] == {"diameter_um": 10.0, "myelin": True, "strength_mv": 40.0, "second_ms": None}
+    assert body["ants"] == {"long_cm": 25.0, "ants_per_min": 60.0, "exponent": 2, "late": False, "seed": 1989}
+    assert body["scaling"] == {"mass_kg": 3672.0, "build": "mouse", "safety": 3.0}
+    assert body["zebra"] == {"d_u": 0.25, "d_v": 5.0, "supply_b": 1.55, "seed": 1952, "ring_cells": 20}
+    assert body["tides"] == {"phase_deg": 60.0, "moon_km": 384_399.0, "sun_km": 149_597_870.7, "bodies": "both"}
+    assert body["phases"] == {"tilt_deg": 5.145, "age_d": 3.0, "node_deg": 140.0}
+    assert body["seasons"] == {"latitude_deg": 47 + 29 / 60 + 56 / 3600, "day": 3.0, "tilt_deg": 23.44}
+    assert body["mountain"] == {"valley_m": 556.0, "crest_m": 2502.0, "temp_c": 9.8, "humidity_pct": 76.0}
+    assert body["hanoi"] == {"discs": 5, "count": 64}
+    assert body["hamming"] == {"message": 11, "extra": False, "noise": 0.02, "seed": 1948}
+    assert body["entropy"] == {"source": "text", "share": 0.9, "block": 3}
+    assert body["conway"] == {"pattern": "rpentomino", "torus": False, "seed": 1970, "density": 0.3}
+    assert body["quake"] == {
+        "east_km": 0.0,
+        "north_km": 0.0,
+        "depth_km": 8.0,
+        "magnitude": 4.0,
+        "vp_km_s": 5.8,
+        "vs_km_s": 3.36,
+        "reading_s": 0.0,
+    }
+    assert body["sorting"] == {"cards": 20, "order": "shuffled", "seed": 1945, "many": 1_000_000, "speed": 1e8}
+    assert body["lights"] == {"shape": "ring", "size": 7, "goal": "on", "seed": 5}
+    assert body["greenhouse"] == {
+        "solar_w_m2": 1361.0,
+        "albedo": 0.3,
+        "absorbed": 0.78,
+        "co2_ppm": 278.0,
+        "vapour": False,
+    }
+    assert body["clutch"] == {
+        "rod_m": 1.0,
+        "rod_kg": 0.5,
+        "disc_kg": 3.0,
+        "radius_m": 0.35,
+        "at_m": 0.5,
+        "shape": "disc",
+        "start_deg": 20.0,
+        "left": "free",
+        "right": "clamped",
+        "wait": "now",
+    }
+    assert body["homopolar"] == {
+        "diameter_m": 0.015,
+        "thickness_m": 0.006,
+        "ring_m": 0.0,
+        "press_n": 0.005,
+        "cell_ohm": 0.15,
+    }
+    assert body["photometer"] == {
+        "left": "bulb25",
+        "right": "bulb25",
+        "length_m": 1.2,
+        "position_m": 0.4,
+        "open_share": 1.0,
+        "grease": 0.2,
+        "threshold": 0.01,
     }
     assert body["parrondo"] == {"epsilon": 0.005, "pattern": "AABB", "rounds": 100, "players": 1000, "seed": 1999}
     assert body["cylinder"] == {

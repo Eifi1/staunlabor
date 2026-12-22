@@ -1,60 +1,50 @@
 /**
- * The experiment of the week: random, but with a memory.
+ * The experiment of the week: next, the one from what has been shown least.
  *
  * One exhibit a week, Monday to Sunday (Marcel, 2026-11-20: "Stelle auf
- * Experiment of the week um"; it was one a day before). The weeks from
- * {@link WEEKLY_EPOCH} on are cut into **rounds**, one week per exhibit, and
- * each round is the exhibits in a random order, drawn by a generator seeded
- * with the round's number. So:
+ * Experiment of the week um"; it was one a day before). Since
+ * {@link WEEKLY_BY_TOPICS} each week's exhibit is, of the exhibits shipped by
+ * its Monday (Marcel, 2026-12-21: "Keine Unterscheidung nach Erstelldatum, nur
+ * nach bereits behandelt und als nächstes ein Exponat, das aus den am
+ * wenigsten vorgestellten Bereichen kommt"):
+ *
+ * 1. one **shown the fewest times** so far, so one never shown while there is
+ *    one, and no exhibit twice before every other has had its turn; and not
+ *    last week's, when all have had as many turns;
+ * 2. of those, one whose **least shown topic** has been shown least often: a
+ *    topic's count is the weeks whose exhibit was about it, from the epoch on,
+ *    so the topics the weeks have touched least come next;
+ * 3. of those, one whose **most shown topic** has been shown least often, so
+ *    an exhibit only about a rare topic comes before one also about a common
+ *    one;
+ * 4. a tie, and early there are many, goes by a hash of the week and the
+ *    exhibit: the same for everybody, and not the order the exhibits were
+ *    made in.
+ *
+ * So:
  *
  * - **the same for everybody, and on every reload**: the pick is a function of
  *   the date, worked out in the browser, with no server, no table and nothing
- *   anyone has to do;
- * - **no repeat until all have been**, and **none soon after**: a round is
- *   drawn week by week from the exhibits whose last turn is at least
- *   {@link spacing} weeks back — half a round. A shuffle alone guards only its
- *   own round: the chair could end one and start the next two turns later
- *   (seen on the page, when the pick was a day's);
- * - **two maluses** among those, so that like exhibits are less likely to
- *   follow each other ({@link WEEKLY_WEIGHTS}): half the chance for one about a
- *   topic last week's was about too (the elephant after the smoke ring, both
- *   flow); a quarter for one that followed last week's in the round before, so
- *   that the same two do not come in the same order round after round. A
- *   bonus for every week an exhibit had waited beyond the spacing went on
- *   2026-11-23: its weight a week was fixed while a round grew, so with 45
- *   exhibits it cut late turns by a hundredth, and more exhibits are to come
- *   (Marcel: "Wochenbonus kann dann gestrichen werden"). Weights, not rules: the round and the spacing are the guarantees,
- *   and these only lean the draw within them. The maluses are at half the
- *   strength the first eight exhibits were drawn with (Marcel, 2026-11-15:
- *   they should count less).
+ *   anyone has to do; the weeks are walked from the epoch, a few hundred steps
+ *   for a decade, and the past ones are the same walk ({@link weeklyHistory});
+ * - **a new exhibit takes its turn as soon as it ships**, when its topics'
+ *   counts call for it; it waits for no round. A week already shown does not
+ *   move: a week's exhibit depends only on the weeks before it and on what
+ *   had shipped by its Monday, so `since` is still the day an exhibit
+ *   **ships** (a date in the past would change weeks already shown);
+ * - **no exhibit two weeks running** while there is another (rule 1).
  *
- *   **Measured, not guessed** (400 rounds of all 35 exhibits, with the bonus; a plain shuffle
- *   per round in brackets): a pair of the round before again in the same
- *   order 0.45 times a round (1.20), a triple 0.013 (0.023), two neighbours
- *   sharing a topic 17.4 weeks in a hundred (24.7), a wait of more than a
- *   round and two weeks 35.7 % of turns (36.6 %). The very first version, on
- *   days, spaced turns by six with a full bonus each, and that is a rotation
- *   in disguise: it repeated triples 0.65 times a round, five times as often
- *   as a shuffle — the history showed the chair, the platform and the cannon
- *   in that order two rounds running;
- * - **the past weeks are the rule run backwards** ({@link weeklyHistory}), so
- *   they need no record either. The overview lists none since 2026-11-20 (its
- *   way on is the list of every exhibit); the tests walk them.
+ * **The weeks before {@link WEEKLY_BY_TOPICS}** are what the site showed by its
+ * earlier rule, a random draw in rounds of every exhibit with a memory
+ * (2026-11-12 to 2026-12-27, `docs/experiments.md`), kept here as shown
+ * ({@link SHOWN}): that rule held a new exhibit back to the next round, most
+ * of a year, and is gone. Should the new rule start a week later, the old
+ * rule's next weeks go on the end of `SHOWN`: chladni (2026-12-28), peg
+ * (2027-01-04), foucault, plates, maxwell (worked out on 2026-12-21).
  *
- * The week is Zurich's (`Europe/Zurich`), not the reader's: the museum whose
- * exhibits inspired these stands in Winterthur, and one week's exhibit should
- * be one exhibit, whoever asks. It turns at midnight between Sunday and
- * Monday there.
- *
- * **A new exhibit joins at the next round** that starts on or after its
- * `since` day (`exhibits.ts`), not in the middle of one: a round's order is
- * drawn from its members, and a member added mid-round would redraw weeks
- * already shown. That is also why `since` is the day the exhibit **ships**,
- * not the day it was written: a date in the past would put it into a round
- * that has already begun on the live site. A round of 35 weeks is most of a
- * year, so a new exhibit is first seen in the list of all of them
- * (`/exhibits`) and among the front page's six drawn at random (`sampled`),
- * not by this pick.
+ * The week is Zurich's (`Europe/Zurich`), not the reader's: one week's
+ * exhibit should be one exhibit, whoever asks. It turns at midnight between
+ * Sunday and Monday there.
  *
  * What it deliberately does not do: pick from what this reader has tried. The
  * week's exhibit is one for everybody, so that "this week's" means the same
@@ -64,42 +54,33 @@
 import { EXHIBITS, type Exhibit, type Topic } from "./exhibits";
 
 /**
- * The first Monday of the first round. Nothing before it has an exhibit of its
+ * The first Monday of the first week. Nothing before it has an exhibit of its
  * own: a day before it shows this week's. It must not move once it has
- * shipped: the week's exhibit would change under the readers. Moving it moves
- * no round's order, only its dates: a round is seeded with its number, not
- * its first day. Before it shipped it needed no care, as no page lists past
- * weeks the site never showed (Marcel dropped the dialog of earlier weeks).
+ * shipped: the week's exhibit would change under the readers.
  */
 export const WEEKLY_EPOCH = "2026-11-23";
+
+/**
+ * The first week drawn by the topics: the Monday after the deploy that brings
+ * the rule (provisional until then, as a series' start day is).
+ */
+export const WEEKLY_BY_TOPICS = "2026-12-28";
+
+/** The exhibits of the weeks from the epoch to {@link WEEKLY_BY_TOPICS}, as the
+ *  site showed them: one a week, the earlier rule's first round. */
+const SHOWN: readonly Exhibit[] = ["cradle", "waterwheel", "wave", "coriolis", "sky"];
 
 /** Whose calendar a week is. */
 export const WEEKLY_ZONE = "Europe/Zurich";
 
 const DAY_MS = 86_400_000;
 
-/** One exhibit in the rotation, the day it joins, and what it is about. */
+/** One exhibit the weeks may show, the day it ships, and what it is about. */
 export interface WeeklyMember {
   exhibit: Exhibit;
   since: string;
   topics?: readonly Topic[];
 }
-
-/** How the draw leans, within a round and the spacing. */
-export interface WeeklyWeights {
-  /** What an exhibit's weight is multiplied by when it shares a topic with
-   *  last week's. */
-  topicMalus: number;
-  /** … and when it came right after last week's in the round before. */
-  pairMalus: number;
-}
-
-/** A half for a shared topic, a quarter for last week's follower: half the
- *  strength the first eight were drawn with (Marcel, 2026-11-15:
- *  "Tagesminus sollte weniger zählen"). With 35 exhibits, eleven of them about
- *  energy, ten about oscillation and eight about angular momentum, the
- *  stronger maluses held a topic back on most turns. */
-export const WEEKLY_WEIGHTS: WeeklyWeights = { topicMalus: 0.5, pairMalus: 0.25 };
 
 /** A week, by its Monday, and the exhibit it had. */
 export interface WeeklyPick {
@@ -145,98 +126,82 @@ export function dayIn(now: Date = new Date(), zone: string = WEEKLY_ZONE): strin
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
-/** mulberry32: small, fast, and the same numbers in every browser, which is
- *  all a shuffle shown to everybody needs. `Math.random` cannot be seeded. */
-function generator(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+/** FNV-1a over `text`: a tie-break that is the same in every browser and
+ *  follows neither the alphabet nor the order the exhibits were made in. */
+function hash(text: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+  return h;
 }
 
-/** The fewest weeks between two turns of one exhibit, in a round of `n`: half
- *  a round, so a round's first week still has half the exhibits to choose
- *  from, and never fewer than two, so no exhibit is shown two weeks running
- *  while there is another. More is a rotation: six of eight left the first
- *  turns of a round three exhibits, the last ones of the round before. */
-export function spacing(n: number): number {
-  return Math.max(2, Math.ceil(n / 2));
+/** The rule's ranks for one exhibit, compared in order, the lowest first. */
+function ranks(
+  member: WeeklyMember,
+  shown: ReadonlyMap<Exhibit, number>,
+  about: ReadonlyMap<Topic, number>,
+  key: string,
+  previous: Exhibit | undefined,
+): number[] {
+  const counts = (member.topics?.length ? member.topics : []).map((topic) => about.get(topic) ?? 0);
+  return [
+    shown.get(member.exhibit) ?? 0,
+    member.exhibit === previous ? 1 : 0,
+    counts.length ? Math.min(...counts) : 0,
+    counts.length ? Math.max(...counts) : 0,
+    hash(`${key}:${member.exhibit}`),
+  ];
 }
 
-/** One of `items`, drawn with a chance proportional to its weight. */
-function drawn<T>(items: readonly T[], weight: (item: T) => number, random: () => number): T {
-  const weights = items.map(weight);
-  let at = random() * weights.reduce((sum, w) => sum + w, 0);
-  for (let i = 0; i < items.length; i++) {
-    at -= weights[i];
-    if (at < 0) return items[i];
-  }
-  return items[items.length - 1];
-}
-
-/** A round's order: each week drawn from the exhibits not yet shown in it whose
- *  last turn (in `previous`, the round before) is far enough back, weighed by
- *  `weights`. Should none be far enough back — only when exhibits have been
- *  withdrawn — the one longest ago. */
-function ordered(
-  members: readonly Exhibit[],
-  previous: readonly Exhibit[],
-  topicsOf: ReadonlyMap<Exhibit, readonly Topic[]>,
-  weights: WeeklyWeights,
-  random: () => number,
-): Exhibit[] {
-  const n = members.length;
-  const gap = spacing(n);
-  // Each exhibit's last week, counted from the new round's first: -1 for the
-  // last week of the round before.
-  const last = new Map(previous.map((exhibit, i) => [exhibit, i - previous.length]));
-  // Who came right after whom in the round before.
-  const followed = new Set(previous.slice(1).map((exhibit, i) => `${previous[i]}>${exhibit}`));
-  const left = [...members];
-  const out: Exhibit[] = [];
-  for (let week = 0; left.length > 0; week++) {
-    const since = (exhibit: Exhibit) => week - (last.get(exhibit) ?? -Infinity);
-    const before: Exhibit | undefined = out[week - 1] ?? previous[previous.length - 1];
-    const about = (before && topicsOf.get(before)) || [];
-    const weight = (exhibit: Exhibit) =>
-      ((topicsOf.get(exhibit) ?? []).some((topic) => about.includes(topic)) ? weights.topicMalus : 1) *
-      (followed.has(`${before}>${exhibit}`) ? weights.pairMalus : 1);
-    const ready = left.filter((exhibit) => since(exhibit) >= gap);
-    const pick = ready.length ? drawn(ready, weight, random) : left.reduce((a, b) => (since(b) > since(a) ? b : a));
-    out.push(pick);
-    left.splice(left.indexOf(pick), 1);
-  }
-  return out;
-}
-
-/** The exhibits of the weeks `first` to `last` (counted from the epoch's, both
- *  included), walking the rounds from the epoch: a few dozen draws for a
- *  decade, so nothing is cached. */
-function picks(first: number, last: number, pool: readonly WeeklyMember[], weights: WeeklyWeights): Exhibit[] {
-  const topicsOf = new Map(pool.map((m) => [m.exhibit, m.topics ?? []]));
-  const epoch = dayNumber(WEEKLY_EPOCH);
-  const out: Exhibit[] = [];
-  let start = 0;
-  let round = 0;
-  let previous: Exhibit[] = [];
-  while (start <= last) {
-    const monday = epoch + 7 * start;
-    const members = pool.filter((m) => dayNumber(m.since) <= monday).map((m) => m.exhibit);
-    if (members.length === 0) {
-      start += 1;
-      continue;
+/**
+ * The next exhibit by the rule, of `members`: shown the fewest times
+ * (`shown`, by exhibit), not `previous` if another has as few, then from the
+ * least shown topic (`about`, by topic), then the least shown most common
+ * topic, then the hash of `key` and the exhibit. The weeks use it with a
+ * week's Monday as `key`; anything else that presents the exhibits one after
+ * another can use it with its own counts.
+ */
+export function nextExhibit(
+  members: readonly WeeklyMember[],
+  shown: ReadonlyMap<Exhibit, number>,
+  about: ReadonlyMap<Topic, number>,
+  key: string,
+  previous?: Exhibit,
+): Exhibit {
+  let best = members[0];
+  let bestRanks = ranks(best, shown, about, key, previous);
+  for (const member of members.slice(1)) {
+    const r = ranks(member, shown, about, key, previous);
+    const i = r.findIndex((value, j) => value !== bestRanks[j]);
+    if (i !== -1 && r[i] < bestRanks[i]) {
+      best = member;
+      bestRanks = r;
     }
-    const order = ordered(members, previous, topicsOf, weights, generator(Math.imul(round + 1, 0x9e3779b1)));
-    order.forEach((exhibit, i) => {
-      if (start + i >= first && start + i <= last) out.push(exhibit);
-    });
-    previous = order;
-    start += order.length;
-    round += 1;
+  }
+  return best.exhibit;
+}
+
+/** The exhibits of the weeks 0 to `last` (counted from the epoch's), walked
+ *  from the epoch: what was shown, then the rule, week by week. */
+function picks(last: number, pool: readonly WeeklyMember[]): Exhibit[] {
+  const topicsOf = new Map(pool.map((m) => [m.exhibit, m.topics ?? []]));
+  const shown = new Map<Exhibit, number>();
+  const about = new Map<Topic, number>();
+  const out: Exhibit[] = [];
+  const epoch = dayNumber(WEEKLY_EPOCH);
+  const byTopics = weekNumber(WEEKLY_BY_TOPICS);
+  for (let week = 0; week <= last; week++) {
+    const monday = dayString(epoch + 7 * week);
+    const members = pool.filter((m) => m.since <= monday);
+    const exhibit =
+      week < byTopics
+        ? SHOWN[week]
+        : members.length
+          ? nextExhibit(members, shown, about, monday, out.at(-1))
+          : undefined;
+    if (exhibit === undefined) break;
+    out.push(exhibit);
+    shown.set(exhibit, (shown.get(exhibit) ?? 0) + 1);
+    for (const topic of topicsOf.get(exhibit) ?? []) about.set(topic, (about.get(topic) ?? 0) + 1);
   }
   return out;
 }
@@ -247,30 +212,22 @@ function weekNumber(day: string): number {
 }
 
 /** The exhibit of the week `day` (`YYYY-MM-DD`) is in; a day before the epoch
- *  has the epoch's week's. `weights` for every round, or left out for the
- *  site's. */
-export function weeklyExhibit(
-  day: string,
-  pool: readonly WeeklyMember[] = POOL,
-  weights: WeeklyWeights = WEEKLY_WEIGHTS,
-): Exhibit {
+ *  has the epoch's week's. `pool` for a test's own exhibits, or left out for
+ *  the site's. */
+export function weeklyExhibit(day: string, pool: readonly WeeklyMember[] = POOL): Exhibit {
   const n = weekNumber(day);
-  return picks(n, n, pool, weights)[0];
+  return picks(n, pool)[n];
 }
 
 /** The `count` weeks before the one `day` is in, the most recent first, none
- *  before the epoch's; `weights` as for {@link weeklyExhibit}. */
-export function weeklyHistory(
-  day: string,
-  count: number,
-  pool: readonly WeeklyMember[] = POOL,
-  weights: WeeklyWeights = WEEKLY_WEIGHTS,
-): WeeklyPick[] {
+ *  before the epoch's; `pool` as for {@link weeklyExhibit}. */
+export function weeklyHistory(day: string, count: number, pool: readonly WeeklyMember[] = POOL): WeeklyPick[] {
   const epoch = dayNumber(WEEKLY_EPOCH);
   const last = (mondayOf(dayNumber(day)) - epoch) / 7 - 1;
   const first = Math.max(last - count + 1, 0);
   if (first > last) return [];
-  return picks(first, last, pool, weights)
+  return picks(last, pool)
+    .slice(first)
     .map((exhibit, i) => ({ week: dayString(epoch + 7 * (first + i)), exhibit }))
     .reverse();
 }
