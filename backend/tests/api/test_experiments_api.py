@@ -251,6 +251,26 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "lights",
         "hamming",
         "entropy",
+        "keys",
+        "eratosthenes",
+        "yeast",
+        "sunflower",
+        "drift",
+        "surfer",
+        "salesman",
+        "perceptron",
+        "parallax",
+        "tsunami",
+        "glacier",
+        "iceberg",
+        "carbon",
+        "oxygen",
+        "dose",
+        "adder",
+        "turing",
+        "sleep",
+        "transit",
+        "eye",
         "meter_range_a",
         "settle_s",
     }
@@ -816,6 +836,93 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["hanoi"] == {"discs": 5, "count": 64}
     assert body["hamming"] == {"message": 11, "extra": False, "noise": 0.02, "seed": 1948}
     assert body["entropy"] == {"source": "text", "share": 0.9, "block": 3}
+    assert body["keys"] == {"p": 23, "g": 5, "a": 6, "b": 15, "m": 9, "bits": 16, "seed": 1976}
+    assert body["eratosthenes"] == {
+        "south_deg": 24.0889,
+        "north_deg": 31.1975,
+        "east_deg": -3.0,
+        "third_deg": 53.55,
+        "sun_deg": 23.73,
+        "error_mm": 5.0,
+        "measure": "north",
+        "stadion_m": 185.0,
+    }
+    assert body["drift"] == {"animals": 16, "share": 0.5, "seed": 1956}
+    assert body["salesman"] == {"board": "swiss", "n": 10, "seed": 1954}
+    assert body["perceptron"] == {"board": "rule", "n": 20, "gap": 0.1, "seed": 5, "step": 1.0}
+    assert body["surfer"] == {"network": "eleven", "farm": 0, "d": 0.85, "seed": 1998}
+    assert body["sunflower"] == {"angle_deg": x.phyllotaxis.GOLDEN_DEG, "florets": 500}
+    assert body["yeast"] == {
+        "r_per_h": 0.5355,
+        "capacity": 665.0,
+        "start": x.logistic_growth.PEARL_START,
+        "harvest_per_h": 0.0,
+        "harvest_from_h": 18.0,
+    }
+    assert body["parallax"] == {"star": "cygni", "error_mas": 20.0}
+    assert body["dose"] == {
+        "mass_kg": 70.0,
+        "half_life_h": x.caffeine_kinetics.HALF_LIFE_H,
+        "volume_l_per_kg": x.caffeine_kinetics.VOLUME_L_PER_KG,
+        "absorb_per_h": x.caffeine_kinetics.ABSORB_PER_H,
+        "cups": 3,
+        "first_h": 7.0,
+        "every_h": 6.0,
+        "mg": 90.0,
+        "bed_h": 23.0,
+    }
+    assert body["glacier"] == {
+        "thickness_m": 800.0,
+        "slope_deg": 2.7,
+        "temperature_c": 0.0,
+        "slide_share": 0.28,
+        "valley": True,
+    }
+    assert body["iceberg"] == {
+        "berg": {"height_m": 50.0, "density": 917.0, "under": 1025.0},
+        "mountain": {"height_m": 2500.0, "density": 2750.0, "under": 3300.0},
+        "sheet": {"ice_m": 3000.0, "under": 3300.0, "width_km": 2000.0, "viscosity": 5e20},
+    }
+    assert body["carbon"] == {"age": 4550.0, "error": 27.0, "grams": 4.5, "seed": 1991}
+    assert body["tsunami"] == {
+        "sea_m": 4000.0,
+        "coast_m": 20.0,
+        "rise_km": 200.0,
+        "height_m": 0.5,
+        "period_min": 20.0,
+        "trough_first": False,
+    }
+    assert body["oxygen"] == {
+        "height_m": 0.0,
+        "breathing": 1.0,
+        "tissue_mmhg": 40.0,
+        "tissue_ph": 7.4,
+        "p50_mmhg": 26.6,
+        "hill": 2.7,
+        "bohr": 1.2,
+    }
+    assert body["sleep"] == {
+        "rise_h": 18.18,
+        "fall_h": 4.2,
+        "swing": 0.12,
+        "what": "awake",
+        "awake_h": 40.0,
+        "nap_at": 15.0,
+        "nap_h": 1.0,
+        "nights": 4.0,
+        "zones": 6.0,
+    }
+    assert body["turing"] == {"code": "1RB1LB_1LA1RH", "ones": []}
+    assert body["adder"] == {"a": 6, "b": 7, "one": 0, "width": 40, "seed": 1946}
+    assert body["transit"] == {"world": "osiris", "noise_ppm": pytest.approx(564.0158567)}
+    assert body["eye"] == {
+        "extra_mm": 1.5,
+        "age": 30.0,
+        "glass_d": 0.0,
+        "book_m": 0.25,
+        "pupil_mm": 4.0,
+        "looks_at": "book",
+    }
     assert body["conway"] == {"pattern": "rpentomino", "torus": False, "seed": 1970, "density": 0.3}
     assert body["quake"] == {
         "east_km": 0.0,

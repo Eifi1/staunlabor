@@ -3346,6 +3346,275 @@ export interface EntropyRequest {
   block: number;
 }
 
+// ── a secret agreed in public ────────────────────────────────────────────────
+
+/** The page's start (`key_exchange.py`): the public prime and base, the two
+ *  secrets and that of somebody in the middle, the contest's prime in binary
+ *  digits and the seed of its secrets. No route: the page asks the port
+ *  (`simulate/keys.ts`). */
+export interface KeysRequest {
+  p: number;
+  g: number;
+  a: number;
+  b: number;
+  m: number;
+  bits: number;
+  seed: number;
+}
+
+// ── how big is the earth? ────────────────────────────────────────────────────
+
+/** The engine's `Trial` (`eratosthenes.py`) and the page's start: two sticks and
+ *  a third, degrees north, the northern one's longitude east of the southern, the
+ *  latitude under the noon sun, the reading, how the ground is measured. No
+ *  route: the page asks the port (`simulate/eratosthenes.ts`). */
+export interface EratosthenesRequest {
+  south_deg: number;
+  north_deg: number;
+  east_deg: number;
+  third_deg: number;
+  sun_deg: number;
+  error_mm: number;
+  measure: "north" | "direct" | "stadia";
+  stadion_m: number;
+}
+
+// ── growth that levels off ───────────────────────────────────────────────────
+
+/** The engine's `Flask` (`logistic_growth.py`) and the page's start: how fast a
+ *  little yeast grows, a share of itself an hour, the most the flask holds, the
+ *  yeast sown, the harvest an hour and the hour it begins. No route: the page
+ *  asks the port (`simulate/yeast.ts`). */
+export interface YeastRequest {
+  r_per_h: number;
+  capacity: number;
+  start: number;
+  harvest_per_h: number;
+  harvest_from_h: number;
+}
+
+// ── why one gets tired ───────────────────────────────────────────────────────
+
+/** The engine's `Sleeper` (`sleep_two_process.py`) and the page's start: how
+ *  slowly the sleep pressure climbs and falls, h, how far the inner clock moves
+ *  the thresholds, and what disturbs the week. No route: the page asks the port
+ *  (`simulate/sleep.ts`). */
+export interface SleepRequest {
+  rise_h: number;
+  fall_h: number;
+  swing: number;
+  what: "usual" | "awake" | "nap" | "shift" | "flight";
+  awake_h: number;
+  nap_at: number;
+  nap_h: number;
+  nights: number;
+  zones: number;
+}
+
+// ── how long the coffee lasts ────────────────────────────────────────────────
+
+/** The engine's `Day` (`caffeine_kinetics.py`) and the page's start: the
+ *  drinker's mass, the half-life of their caffeine, the water it spreads in and
+ *  how fast a cup goes over; then the cups, the first one's hour, the hours
+ *  between them, their caffeine and when the drinker goes to bed. No route: the
+ *  page asks the port (`simulate/dose.ts`). */
+export interface DoseRequest {
+  mass_kg: number;
+  half_life_h: number;
+  volume_l_per_kg: number;
+  absorb_per_h: number;
+  cups: number;
+  first_h: number;
+  every_h: number;
+  mg: number;
+  bed_h: number;
+}
+
+// ── how far is a star? ───────────────────────────────────────────────────────
+
+/** The page's start (`stellar_parallax.py`): one of the engine's stars and how
+ *  well its parallax is measured, milliarcseconds. No route: the page asks the
+ *  port (`simulate/parallax.ts`). */
+export interface ParallaxRequest {
+  star: "proxima" | "barnard" | "cygni" | "vega" | "regulus" | "polaris";
+  error_mas: number;
+}
+
+// ── the sunflower's spirals ──────────────────────────────────────────────────
+
+/** The engine's `Head` (`phyllotaxis.py`) and the page's start: the turn from
+ *  floret to floret and how many there are. No route: the page asks the port
+ *  (`simulate/sunflower.ts`). */
+export interface SunflowerRequest {
+  angle_deg: number;
+  florets: number;
+}
+
+// ── the glacier flows ────────────────────────────────────────────────────────
+
+/** The engine's `Glacier` (`glacier_flow.py`) and the page's start: the ice's
+ *  thickness, m, its slope and temperature in degrees, the sliding's share of the
+ *  speed and whether it lies in a valley. No route: the page asks the port
+ *  (`simulate/glacier.ts`). */
+export interface GlacierRequest {
+  thickness_m: number;
+  slope_deg: number;
+  temperature_c: number;
+  slide_share: number;
+  valley: boolean;
+}
+
+// ── how old Ötzi is ──────────────────────────────────────────────────────────
+
+/** The page's start (`radiocarbon.py`): the radiocarbon age the ETH found for Ötzi and
+ *  its error, years, the carbon in the counter, g, and the first count's seed. No
+ *  route: the page asks the port (`simulate/carbon.ts`). */
+export interface CarbonRequest {
+  age: number;
+  error: number;
+  grams: number;
+  seed: number;
+}
+
+// ── why mountains have roots ─────────────────────────────────────────────────
+
+/** The page's start (`isostasy.py`): its iceberg and its mountain range, each with
+ *  how far it stands out, m, its density and that of what it floats on, kg/m³; and
+ *  the ice sheet on the land: the ice's thickness, m, the mantle's density, the
+ *  load's width, km, and the mantle's viscosity, Pa·s. No route: the page asks the
+ *  port (`simulate/iceberg.ts`). */
+export interface IcebergRequest {
+  berg: { height_m: number; density: number; under: number };
+  mountain: { height_m: number; density: number; under: number };
+  sheet: { ice_m: number; under: number; width_km: number; viscosity: number };
+}
+
+// ── the wave nobody notices at sea ───────────────────────────────────────────
+
+/** The engine's `Tsunami` (`shallow_water_wave.py`) and the page's start: the
+ *  depths of the open sea and off the coast, m, the floor's rise between them,
+ *  km, the crest at sea, m, the period, minutes, and whether the trough comes
+ *  first. No route: the page asks the port (`simulate/tsunami.ts`). */
+export interface TsunamiRequest {
+  sea_m: number;
+  coast_m: number;
+  rise_km: number;
+  height_m: number;
+  period_min: number;
+  trough_first: boolean;
+}
+
+// ── the surfer who throws dice ───────────────────────────────────────────────
+
+/** The page's start (`page_rank.py`): one of the engine's webs, the link farm's
+ *  pages, the probability of following a link and the seed of the dice. No
+ *  route: the page asks the port (`simulate/surfer.ts`). */
+export interface SurferRequest {
+  network: "eleven" | "three" | "ring";
+  farm: number;
+  d: number;
+  seed: number;
+}
+
+// ── chance in heredity ───────────────────────────────────────────────────────
+
+/** The page's start (`genetic_drift.py`): the flies of a bottle, the variant's
+ *  share at the start and the dice's seed. No route: the page asks the port
+ *  (`simulate/drift.ts`). */
+export interface DriftRequest {
+  animals: number;
+  share: number;
+  seed: number;
+}
+
+// ── the shortest round trip ──────────────────────────────────────────────────
+
+/** The page's start (`travelling_salesman.py`): one of the engine's boards, the
+ *  pins on it where they are to be chosen, the seed of the thrown ones. No
+ *  route: the page asks the port (`simulate/salesman.ts`). */
+export interface SalesmanRequest {
+  board: "swiss" | "random" | "ring" | "burma" | "hundred";
+  n: number;
+  seed: number;
+}
+
+// ── a machine that learns from its mistakes ─────────────────────────────────
+
+/** The page's start (`perceptron.py`): one of the engine's boards; for the one
+ *  with a hidden rule the dots taught, how far they stay from it and its seed;
+ *  the size of a step. No route: the page asks the port (`simulate/perceptron.ts`). */
+export interface PerceptronRequest {
+  board: "rule" | "own" | "corners" | "iris" | "mixed";
+  n: number;
+  gap: number;
+  seed: number;
+  step: number;
+}
+
+// ── how blood loads and unloads oxygen ──────────────────────────────────────
+
+/** The engine's `Blood` (`oxygen_binding.py`) and the page's start: the height
+ *  and how hard one breathes, the oxygen pressure and pH where the blood gives,
+ *  and the carrier's p50, Hill coefficient and shift by acid. No route: the page
+ *  asks the port (`simulate/oxygen.ts`). */
+export interface OxygenRequest {
+  height_m: number;
+  breathing: number;
+  tissue_mmhg: number;
+  tissue_ph: number;
+  p50_mmhg: number;
+  hill: number;
+  bohr: number;
+}
+
+// ── reckoning with switches ──────────────────────────────────────────────────
+
+/** The page's start (`binary_adder.py`): the two numbers on the eight switches,
+ *  the ninth switch, the wider row's places and the seed of its numbers. No
+ *  route: the page asks the port (`simulate/adder.ts`). */
+export interface AdderRequest {
+  a: number;
+  b: number;
+  one: number;
+  width: number;
+  seed: number;
+}
+
+// ── the machine of four rules ───────────────────────────────────────────────
+
+/** The page's start (`turing_machine.py`): the cards, as `1RB1LB_1LA1RH`, and
+ *  the squares that say 1 on the tape beforehand, counted from the head. No
+ *  route: the page asks the port (`simulate/turing.ts`). */
+export interface TuringRequest {
+  code: string;
+  ones: number[];
+}
+
+// ── the shadow of another world ─────────────────────────────────────────────
+
+/** The page's start (`exoplanet_transit.py`): one of the engine's planets and the
+ *  error of an hour's mean brightness, millionths. No route: the page asks the
+ *  port (`simulate/transit.ts`). */
+export interface TransitRequest {
+  world: "osiris" | "pegasi" | "trappist" | "earth" | "jupiter";
+  noise_ppm: number;
+}
+
+// ── seeing sharply, near and far ────────────────────────────────────────────
+
+/** The engine's `Eye` (`eye_accommodation.py`) and the page's start: how much
+ *  longer the eyeball is than fits, its age, the glass, the book's distance, the
+ *  pupil and what the eye looks at. No route: the page asks the port
+ *  (`simulate/eye.ts`). */
+export interface EyeRequest {
+  extra_mm: number;
+  age: number;
+  glass_d: number;
+  book_m: number;
+  pupil_mm: number;
+  looks_at: "book" | "mountain";
+}
+
 // ── the pages' starting point ────────────────────────────────────────────────
 
 export interface ExperimentsDefaults {
@@ -3578,6 +3847,26 @@ export interface ExperimentsDefaults {
   lights: LightsRequest;
   hamming: HammingRequest;
   entropy: EntropyRequest;
+  keys: KeysRequest;
+  eratosthenes: EratosthenesRequest;
+  yeast: YeastRequest;
+  dose: DoseRequest;
+  drift: DriftRequest;
+  surfer: SurferRequest;
+  sunflower: SunflowerRequest;
+  salesman: SalesmanRequest;
+  perceptron: PerceptronRequest;
+  parallax: ParallaxRequest;
+  tsunami: TsunamiRequest;
+  glacier: GlacierRequest;
+  iceberg: IcebergRequest;
+  carbon: CarbonRequest;
+  oxygen: OxygenRequest;
+  adder: AdderRequest;
+  turing: TuringRequest;
+  sleep: SleepRequest;
+  transit: TransitRequest;
+  eye: EyeRequest;
   meter_range_a: number;
   settle_s: number;
 }

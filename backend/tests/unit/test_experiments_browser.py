@@ -1021,6 +1021,50 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
         "no text too"
     )
     assert any(len(k["text"]) > 120 == len(k["clean"]) for k in entropy), "a text cut at 120 characters"
+    trials = stored["eratosthenes"]["trials"]
+    assert {k["figures"]["girth_high_m"] is None for k in trials} == {True, False}, "a most girth, and none"
+    assert {k["trial"]["measure"] for k in trials} == {"north", "direct", "stadia"}, "every way to measure the ground"
+    flasks = [k["figures"] for k in stored["yeast"]["sets"]]
+    assert {f["settles"] is None for f in flasks} == {True, False}, "a harvest beyond the most, and one below"
+    assert {f["empty_h"] is None for f in flasks if f["settles"] is not None} == {True, False}, "begun too early too"
+    assert {f["turn_h"] is None for f in flasks} == {True, False}, "at least half sown, and less"
+    assert any(f["settles"] == f["watershed"] for f in flasks), "exactly the largest harvest that lasts"
+    days = [k["figures"] for k in stored["dose"]["days"]]
+    assert {f["last_share"] is None for f in days} == {True, False}, "bedtime before the last cup too"
+    assert {f["quiet_h"] is None for f in days} == {True, False}, "a day that never costs sleep, and days that do"
+    assert any(f["bed_mg"] == 0 for f in days), "a day without caffeine"
+    assert {k["day"]["cups"] == 0 for k in stored["dose"]["days"]} == {True, False}, "no cups at all too"
+    weeks = stored["sleep"]["weeks"]
+    assert {k["sleeper"]["what"] for k in weeks} == set(stored["sleep"]["constants"]["DISTURBANCES"]), "every week"
+    naps = [any(s["start"] == 24 + k["sleeper"]["nap_at"] for s in k["stretches"]) for k in weeks]
+    assert {n for n, k in zip(naps, weeks, strict=True) if k["sleeper"]["what"] == "nap"} == {True, False}, "no nap too"
+    assert {row[4] > 0 for k in weeks for row in k["hours"] if row[4]} == {True, False}, "a clock behind, and ahead"
+    looks = [k["figures"] for k in stored["parallax"]["trials"]]
+    assert {f["read_mas"] is None for f in looks} == {True, False}, "a blind day, and days that show the star move"
+    assert {f["high_ly"] is None for f in looks if f["low_ly"] is not None} == {True, False}, "no furthest, and one"
+    dips = [k["figures"] for k in stored["transit"]["trials"]]
+    assert {f["needed"] is None for f in dips} == {True, False}, "planets that miss their star, and that cross it"
+    assert {f["ratio"] > 1 for f in dips} == {True, False}, "a planet larger than its star, and smaller ones"
+    waves = [k["wave"] for k in stored["tsunami"]["runs"]]
+    assert {w["rise_km"] == 0 for w in waves} == {True, False}, "an edge in the sea floor, and a rise"
+    assert {w["trough_first"] for w in waves} == {True, False}, "the crest first, and the trough"
+    ices = [k["glacier"] for k in stored["glacier"]["sets"]]
+    assert {g["valley"] for g in ices} == {True, False}, "a valley, and a wide field"
+    assert {g["temperature_c"] < -10 for g in ices if g["temperature_c"] < 0} == {True, False}, "both cold laws"
+    assert {k["film"] < 50 for k in stored["glacier"]["sets"]} == {True, False}, "out of the drawing, and still in it"
+    broods = [s for k in stored["drift"]["runs"] for s in k["stops"]]
+    assert {s["generation"] < s["asked"] for s in broods} == {True, False}, "stopped where all is decided, and going on"
+    assert {f for s in broods for bottle in s["flies"] for f in bottle} == {0, 1, 2}, "a fly with none, one and two"
+    assert any(s["tally"]["taken"] for s in broods) and any(s["tally"]["lost"] for s in broods), "both ends reached"
+    eyes = [k["figures"] for k in stored["eye"]["eyes"]]
+    assert {f["near_m"] is None for f in eyes} == {True, False}, "an eye that sees nothing sharply, and others"
+    assert {f["far_m"] is None for f in eyes} == {True, False}, "sharp as far as one likes, and only to somewhere"
+    assert {f["mountain"]["acuity"] is None for f in eyes} == {True, False}, "a pupil beyond the acuities measured"
+    assert {f["used_d"] < f["amplitude_d"] for f in eyes} == {True, False}, "a lens at its end, and one with some left"
+    bloods = [k["figures"] for k in stored["oxygen"]["bloods"]]
+    assert {f["given_share"] is None for f in bloods} == {True, False}, "no oxygen left in the lung, and some"
+    assert {f["rest_at_mmhg"] is None for f in bloods if f["loaded"] > 0} == {True, False}, "a load too small for rest"
+    assert any(f["tissue_mmhg"] == f["lung_mmhg"] > 0 for f in bloods), "the tissue held to the lung's pressure"
     lives = stored["conway"]
     verdicts = {k["verdict"]["kind"] if k["verdict"] else None for k in lives["setups"] + lives["rows"]}
     assert verdicts == {"dies", "still", "oscillates", "moves", "settles", "grows", None}, "every verdict, and none"

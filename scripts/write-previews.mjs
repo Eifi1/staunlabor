@@ -528,6 +528,61 @@ const SETTLE = {
   // How much is in a message 7 s into the preview, the tree built in six seconds and whole
   // for two: all of the sentence's characters hung up, the e near the top.
   entropy: 7000,
+  // A secret agreed in public 7.6 s into the preview: A and B across the room and noted
+  // by the listener, both keys out, hers a question mark.
+  keys: 7600,
+  // How big is the earth 4 s into the preview, the northern stick walking from Alexandria
+  // to Lugano and back in twelve seconds: three quarters of the way, a wide angle at the centre.
+  eratosthenes: 4000,
+  // How far is a star 7.5 s into the preview, a year in twelve seconds: the earth past the
+  // far side of the sun, the second photograph taken, the star across its ellipse.
+  parallax: 7500,
+  // The shadow of another world 5.6 s into the preview, a transit in eight seconds: the
+  // planet on its way off the disc, the dip measured, the light coming back.
+  transit: 5600,
+  // Growth that levels off 2.2 s into the preview, four hours a second: hour 8.8, the
+  // flask nearly two thirds full, still growing fast.
+  yeast: 2200,
+  // The sunflower's spirals 0.6 s into the preview: some 540 florets, 34 and 55 spirals at the rim.
+  sunflower: 600,
+  // The surfer who throws dice 6 s into the preview, forty clicks a second: some 240 clicks,
+  // the eleven rings nearly filled as far as they should be.
+  surfer: 6000,
+  // The shortest round trip 6 s into the preview: the string wound and untangled.
+  salesman: 6000,
+  // A machine that learns from its mistakes 11 s into the preview, six dots a second: the
+  // line past its first jumps, a dot or two still on the wrong side.
+  perceptron: 11000,
+  // The glacier 8 s into the preview, two seconds a year: year four, the stakes bent and
+  // pushed along by more than an ice thickness.
+  glacier: 8000,
+  // How old Ötzi is 1.5 s into the preview: fifteen hours of decays counted, the band
+  // on the curve still wide enough to see.
+  carbon: 1500,
+  // Why mountains have roots 2.6 s into the preview: a slice off the iceberg's top a
+  // second ago, the rest halfway up, dashed where it stood before.
+  iceberg: 2600,
+  // The wave nobody notices at sea 12.5 s into the preview, the whole way in sixteen
+  // seconds: the crest off the coast, the wave a narrow strip there.
+  tsunami: 12500,
+  // The machine of four rules 9 s into the preview, four steps a second: the champion of
+  // four cards after some 36 steps, a row of ones on the tape, the head among them.
+  turing: 9000,
+  // Why one gets tired 5 s into the preview, six hours a second from midnight: hour 54, six in
+  // the morning of the night without sleep, the pressure far above the sleep threshold.
+  sleep: 5000,
+  // Reckoning with switches 4 s into the preview, a gate every 0.6 s: 1111 + 0001, the
+  // carry in the third place, the lamps showing 8.
+  adder: 4000,
+  // How long the coffee lasts 3.5 s into the preview, four hours a second from 06:00:
+  // 20:00, just past the third cup, the day at its highest level.
+  dose: 3500,
+  // Chance in heredity 9 s into the preview, two generations a second: generation 18,
+  // about a quarter of the bottles decided, the others at every height.
+  drift: 9000,
+  // Seeing sharply 1.5 s into the preview: the eye looks at the book, its lens bulged,
+  // the mountain's light meeting before the retina.
+  eye: 1500,
   // The Game of Life 8 s into the preview, thirty generations a second: the R-pentomino in
   // generation 240, grown from five cells to a seething cloud, its first gliders leaving.
   conway: 8000,

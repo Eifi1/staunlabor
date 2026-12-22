@@ -26745,6 +26745,220 @@ Wikipedia, to every digit printed; `english`, MacKay's Huffman code, 4.145 again
 
 **Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
+## A secret agreed in public (`experiments.keys`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md`; the topic information). Anna and Ben, who have
+never met, call four numbers across a room full of people and then hold the same secret number; everybody has heard
+the four. A listener in the middle writes them down and tries exponents; the reader can stand there, or put somebody
+there who swaps the numbers. No model at the museum: the Explorer list of 2026-12-17 has ciphers («Knack den Code»,
+«Krypto-Schablone», «Das Rad Caesars», «Zeichen im Nebel»), nothing on agreeing a key, so the page names no museum.
+Title "Ein Geheimnis, vor aller Ohren vereinbart", short "Schlüsseltausch"; `en` "A secret agreed in public", short
+"Key exchange": the site's own words. The page says that it is a demonstration, not for real secrets.
+
+**The model** (`domain/experiments/key_exchange.py`, the page `keys`). **The exchange**: `A = gᵃ mod p`, `B = gᵇ mod
+p`, `K = Bᵃ = Aᵇ = gᵃᵇ mod p` (Diffie and Hellman 1976, p. 649), exact in whole numbers. **A power**: along the
+exponent's binary digits, a squaring for every further digit and a multiplication for every further 1, their "at most
+2 × log₂ q". **The base's order**: its powers counted until 1 comes back, a divisor of `p − 1`; the primitive roots
+are those of order `p − 1`. **The listener**: exponents from 1 until `A` appears, or Shanks's baby steps and giant
+steps with a table of `⌈√(p − 1)⌉` powers. **In the middle**: `M = gᵐ` handed to both, `K_A = gᵃᵐ`, `K_B = gᵇᵐ`.
+**The larger primes**: 5 to 26 binary digits, for each the largest safe prime (`(p − 1)/2` prime too) with its least
+primitive root, the secrets from Mulberry32 (the birthday page's draws); the tries are the secret itself, stated and
+not made. To 256 digits the estimate: `2·n` multiplications, `2ⁿ` tries, `2^(n/2)` steps with a table. **The start**:
+`p = 23`, `g = 5`, `a = 6`, `b = 15`, the forger's `m = 9`; the larger prime 16 digits, seed 1976. Bounds: the play's
+primes 5 to 101; 26 digits because a product must stay below 2⁵³ in the browser. One request's cost: no route; the
+dearest call, 26 digits, is a table of 8192 and at most as many leaps.
+
+**What checking found.** The row's example (Wikipedia's `a = 4`, `b = 3`, key 18) holds and is a check, but `5⁴ mod 23`
+is 4 again, so Anna's secret would be the number she calls: the page opens with 6 and 15 instead. "√p tries for the
+listener" is Diffie and Hellman's own measure of 1976 and right for the shorter way shown; for primes as large as those
+in use it is too high, since the number field sieve is faster, and the page says so. The largest logarithm modulo a
+prime: 795 bits, 240 decimal digits, 2019 (Boudot and others, arXiv 2006.06197, about 3200 core-years; English
+Wikipedia prints 3100); a search on 2026-12-22 found no larger one, which is no proof, and the page words it so. Read:
+the paper of 1976 from Hellman's page at Stanford as page images; RFC 3526 (the 2048-bit prime, generator 2) and RFC
+7919; English Wikipedia's "Diffie–Hellman key exchange", "Discrete logarithm records", "Primitive root modulo n",
+"Multiplicative order", "Exponentiation by squaring", "Baby-step giant-step", "Shor's algorithm" and German
+Wikipedia's "Babystep-Giantstep-Algorithmus" from their wikitext. GCHQ's part (Ellis, Cocks, Williamson, known since
+1997) and Merkle's are given after Wikipedia. That no quick way back exists is unproved, and said.
+
+**What it shows.** Anna calls 8 (`5⁶ = 15 625 = 679·23 + 8`), Ben 19, both get 2; the listener needs 6 tries, or a
+table of 5 and one leap; Anna 3 multiplications. With the forger Anna holds 9 and Ben 10. Modulo 23 the 5 reaches all
+22 numbers, as 10 bases do, the 2 reaches 11, the 22 only 2; with `p = 31`, `g = 5` three keys are possible. `5⁶, 5⁷,
+5⁸` leave 8, 17, 16: a try tells nothing about the next. 16 digits: `p = 65 267`, 20 multiplications against 33 846
+tries, or 256 entries and 132 leaps; 26 digits up to 67 million tries, or 8192 entries. A digit more costs Anna two
+multiplications at most and doubles the listener's tries; at 200 digits 400 against about 10³⁰. Real primes start at
+2048 bits, 617 decimal digits, 4096 multiplications at most.
+
+**The page.** "Vier Zahlen durch den Raum": the room (secrets and keys on dashed slips, the numbers called crossing
+it, the third person's notes) and the clock of the `p` remainders, full dots the numbers the base reaches, the tries
+as jumps from 1. Run plays the exchange in eight seconds, then the listener's tries, one every 0.45 s; Restart, "+1"
+(one try more), «Neue Geheimnisse». Who stands in the middle is a choice: a listener, the reader (the secrets drawn
+anew and covered until an exponent gives `A`), a forger (the clock then shows her way to `M`). Sliders for the prime
+(it moves from prime to prime), the base, the secrets, the try or the forger's exponent; a status and six figures, a
+weak base in the warning's tone. A second card, «Dasselbe mit grösseren Zahlen»: the prime's length from 5 to 256
+digits, the steps in powers of ten for Anna, for trying and for the table, a year at a billion steps a second, a
+status, three figures. **Nothing is held**: the play itself answers the question. "The trick": the exchange as paint,
+and the base's powers as leaping dots. Topic information; no lesson of the course fits (no differential equation).
+**No route**: the defaults carry the numbers; the port (`simulate/keys.ts`) is held to the engine over eight
+exchanges, five clocks, every length from 5 to 26 digits and six estimates. The page adds seven equations (five in the
+mathematical background, two in how it is computed), thirteen with the checks'. No sound. The preview plays the
+exchange over and over.
+
+**Left out, and said:** the number field sieve, the attack through the divisors of `p − 1` (Pohlig and Hellman),
+elliptic curves, signatures, and what is then encrypted with the key.
+
+**Checked by** `tests/unit/test_experiment_keys.py` (15 tests): the start's numbers; both keys alike and any exponent
+that gives `A` giving the key, for every base and pair of secrets modulo 5, 7, 11 and 13; a power's steps to the
+exponent 399, the 18th in five, `4¹³ mod 497`; products below 2⁵³; the orders for every base of every prime, 22, 11
+and 2, the ten roots, three keys modulo 31; 8, 17, 16 and 22 tries at most; the shorter way against trying; the
+forger; every safe prime the largest of its length and its root the least; the tries the secret itself; the birthday
+page's draws; two steps a digit, 400, 10³⁰; RFC 3526's prime with its 617 digits and 240 for 795 bits; the refusals;
+the six checks and their words' figures. `keys-page.test.tsx` (8 tests): the views and thirteen legends; the
+listener's tries; the reader's; the forger; primes and a weak base; 16, 200 and 60 digits; two "Set it up"; the
+preview. `simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/keys.py`; read on 2026-12-22): `textbook`, `a = 4`, `b = 3`, the key 18 against
+Wikipedia, exact; `eighteen`, the 18th power in 5 steps against Diffie and Hellman's own example, exact;
+`comes_round`, the order 3 of 4 modulo 7 against Wikipedia, exact; `ten_roots`, 23's ten primitive roots against
+Wikipedia's table, exact; `leaps`, `11ˣ mod 29 = 3`, x = 17 against German Wikipedia, exact; `two_hundred`, the power
+of ten of the steps at 200 digits, 30.10 against the paper's 30, within its rounding.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## Reckoning with switches (`experiments.adder`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md`; the topic information). Eight toggle switches set
+two numbers of four binary places, five lamps show the sum, and in between sit twenty gates that know nothing of
+numbers. The reader throws a switch and follows the carry from right to left, one gate's step after another, and opens
+a place to see what is in it. No model at the museum: the Explorer list of 2026-12-17 was searched for binary, adding
+and calculating machines, switches, relays, logic and computers and has none, so the page names no museum. Title
+"Rechnen mit Schaltern", short "Addierwerk"; `en` "Reckoning with switches", short "Adder": the site's own words.
+
+**The model** (`domain/experiments/binary_adder.py`, the page `adder`). **A place**: two half adders and an OR, five
+gates (`x = a ⊕ b`, `g = a·b`, `s = x ⊕ c`, `t = x·c`, `c' = g ∨ t`), or nine NAND, four for each exclusive or and one
+for the carry. **The row**: each place's carry is the next one's third wire; a ninth switch sets the first. **Time**:
+every gate looks at its inputs as they were a step before, all at once, until nothing changes. **The worst case**:
+`2n + 1` steps, 9 for four places, 65 for 32. **With a sign**: the same wires, the highest place counting `−2^(n−1)`;
+`−B` is `B` with every switch thrown, plus one. **How far a carry runs**: from a place where both digits are 1 through
+those where exactly one is; the average of the longest over all pairs from the recursion of Burks, Goldstine and von
+Neumann (1946, §5.6), exact and not drawn. **The wider rows**: 1 to 64 places, the digits from Mulberry32. **The
+start**: 6 + 7, Leibniz's first example; the wider row 40 places, seed 1946. Bounds: the play's four places; 64
+because that is a processor's width. No route, so no request's cost beyond the defaults'.
+
+**What checking found.** "Two gate delays a place" holds, but the first place takes three: `2n + 1`. The familiar
+1111 + 0001 is not quite the worst: its first carry comes straight from the AND, so it takes 8 steps, and 9 only when
+the ninth switch starts it. "255 + 1 = 0" is shown with four places, 15 + 1. Shannon writes 1 for an *open* circuit
+("hinderance"), so his plus is the series connection; the page says "series is AND" in today's convention. Stibitz's
+one-place adder is dated November 1937 by Wikipedia and 1936 by the Computer History Museum's page on its replica: the
+page says "about the same time". Read: Shannon's thesis of 1937 as page images from an MIT course page (DSpace's copy
+answers with a bot check and was left alone), pp. 4–6 and 59–61; Leibniz's "Explication de l'arithmétique binaire" in
+the French original as page images, pp. 85–89, not a translation; Burks, Goldstine and von Neumann's report from the
+Institute for Advanced Study, pp. 17–19; English Wikipedia's "Adder (electronics)", "NAND logic", "Two's complement",
+"Integer overflow", "Carry-lookahead adder", "XOR gate", "Relay logic", "Multiway switching", "George Stibitz" and
+"Model K (calculator)" from their wikitext. Weinberger and Smith's look-ahead (1958) is given after Wikipedia.
+
+**What it shows.** 6 + 7 = 13 with two carries; 5 + 11 = 16 with all four, 14 + 17 of Leibniz's page with none. After
+1111 + 0000 the first one of B sends the lamps through 14, 12, 12, 8, 8 and 0 to 16; 8 + 0 to 8 + 1 takes two steps.
+Without the fifth lamp 15 + 1 is 0. Read with a sign, 7 + 1 shows −8 and 7 − 3, as 0111 + 1100 + 1, shows 4. Twenty
+gates for the row, 36 of NAND. The longest carry averages 1.2 places of 4, 4.3 of 32, 4.62 of 40 and 5.3 of 64: twice
+the places, about one more.
+
+**The page.** "Acht Schalter, fünf Lampen": the switches, the four places with a dot for each of their wires, the
+carry's wire and the lamps in one drawing, pressed by finger, mouse or keyboard; under it the open place with its gates
+and lit wires. A gate's step takes 0.6 s; Run, «Noch einmal» (the last change over again) and one step at a time. Three
+things to try (`1111 + 0001`, B into −B, all off), the reading with a sign as a switch, the open place and its build as
+choices, a status and three figures. A second card, «Und mit 64 Stellen?»: two numbers drawn, a bar for every carry,
+and the longest carry over the width, worst and average. **Nothing is held**: the play itself answers the question.
+"The trick": the four counts of three wires as binary numbers, and the gates as two switches in series, in parallel
+and as a staircase's light. The text names «Alle Lampen an» and «Ein Fehler, der sich selbst verrät», which live by odd
+and even. Topic information; no lesson of the course fits (no differential equation). **No route**: the port
+(`simulate/adder.ts`) is held to the engine. The page adds nine equations (eight in the mathematical background, one in
+how it is computed), fifteen with the checks'. No sound. The preview runs the longest carry over and over.
+
+**Left out, and said:** voltages, gates of different speed, the look-ahead, the clock, multiplication.
+
+**Checked by** `tests/unit/test_experiment_adder.py` (16 tests): every sum of the four places in both builds, the
+steps on the way, the longest way against `2n + 1`, the reading with a sign, the carries' runs, the averages against
+all pairs of small rows, the draws, the refusals, the six checks and their words' figures. `adder-page.test.tsx` (8
+tests): the views and fifteen legends; switches thrown by click and key; the longest way line by line; −B; the open
+place and nine NAND; 64 places; three "Set it up"; the preview. `simulate.test.ts` (5 tests).
+
+**Its checks** (six, `domain/checks/adder.py`; read on 2026-12-22): `leibniz`, 101 + 1011 = 10000, exact; `shannon`,
+his rule for the sum digit and the carry in all eight rows, exact; `nine_nand`, nine gates a place against Wikipedia,
+exact; `sixty_five`, 32 places' 65 delays against Wikipedia, stepped and not taken from the formula, exact;
+`minus_one`, 1111 + 0011 read as −1 + 3 = 2 against Wikipedia, exact; `average`, 4.619 for 40 places against the
+report's 4.62, within its rounding.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## The machine of four rules (`experiments.turing`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md`; the topic information). A tape of squares that say
+0 or 1, a head on one of them, and cards of two rules each: what to write, which way to go, which card is next. The
+reader runs the machines that take the longest, writes rules of their own, and asks whether a machine ever stops. No
+model at the museum: the Explorer list of 2026-12-17 has a programmed path of coloured floor plates ("Programmierter
+Weg") and a robot ("Plantoid"), which are about following a programme and not about a tape and a head, so the page
+names no museum. Title "Ein Band, ein Kopf und vier Regeln", short "Turingmaschine"; `en` "A tape, a head and four
+rules", short "Turing machine".
+
+**The model** (`domain/experiments/turing_machine.py`, the page `turing`). **A machine**: one to six cards, written as
+the literature writes them (`1RB1LB_1LA1RH`; `H` is halt), and ones on the tape beforehand, within six squares of the
+head. **A step** looks the card up and changes the symbol, the place and the card. The word card is Radó's own of 1962,
+who found that "state" and the like "had a mysterious connotation for beginners". **Whether it stops** (`fate`): run
+2,000 steps; it never stops if no card it can come to has an `H`, or if its way comes back (the same card and the same
+symbols on every square seen in between, moved or not, with an empty tape beyond both times); otherwise the page says it
+cannot tell. **All 20,736 machines of two cards** are decided that way, so S(2) = 6 is found and not quoted. **The
+champion of five cards** in laps: `C(3k) → C(5k+6)`, `C(3k+1) → C(5k+9)`, `C(3k+2)` stops (Michel, after Buro). **How
+many there are**: Radó's `(4(n+1))^(2n)`; the collaboration's `(4n+1)^(2n)` where rules that stop count once.
+**Antihydra**: `m → ⌊3m/2⌋` from 8. No route, so no request's cost beyond the defaults'.
+
+**What checking found** (2026-12-22). Five statements of the plan's row were put more carefully. **The halting problem
+is not in Turing's paper**: he proved in 1936 that no machine can tell of every other whether it goes on giving digits
+for ever; the question as we know it is Martin Davis's of the 1950s (Wikipedia, "Halting problem", §Origin), and the
+page says so. **The longest and the fullest are not one machine**: with three cards the 21 steps leave five ones; the
+six come from others, done after 11 to 14 steps. **The champion of five does run to its end in the browser**, all
+47,176,870 steps, some five seconds at ten million a second; the row wanted it left out. **Machines are counted in two
+ways**, and the page gives both. **"It can compute whatever a computer can"** is Church's and Turing's thesis and no
+theorem, so the page says "as far as anyone knows", and that a real computer's memory is finite. The first `fate`
+left twelve machines of two cards undecided, those that write ever more without repeating and have no `H` in reach;
+the second reason above decides them. Read: Turing 1936 (a scan at the University of Virginia, §§1–3, 6 and 8), Radó
+1962 (a scan at gwern.net), the bbchallenge collaboration's paper (arXiv:2509.12337v2, 23 March 2026), Michel's page on
+the champions, and English Wikipedia's "Busy beaver", "Turing machine", "Turing machine examples", "Halting problem",
+"Universal Turing machine" and "Turing's proof" from their wikitext. Not read, and given after these: Lin and Radó 1965,
+Brady 1983, Marxen and Buntrock 1990, Buro 1991, Davis 1958. The collaboration's wiki answers with a check for bots and
+was left alone.
+
+**What it shows.** Two cards: 6 steps, 4 ones; three: 21 and 5; four: 107 and 13; five: 47,176,870 and 4,098 on 12,289
+squares, 15 laps of which the one before last takes 30,196,527 steps. One card counts 1011 on to 1100; two strokes and
+three become five; three strokes are copied. Of the 20,736 machines of two cards 9,784 stop and 10,952 never do; 40 go
+the full six steps. Of Antihydra's first 1000 numbers 501 are odd and 499 even.
+
+**The page.** "Karten, Band und Kopf": the tape with the head and the card in the machine, the rule in force lit; under
+it the whole way, a row of the tape under the other, thinned out so that never more than 200 are kept; Run, Restart, one
+step on; nine machines by name; 3, 30, 3,000 or ten million steps a second; "Hält sie je an?" answered only when asked;
+three figures; the cards as buttons, the rule chosen changed below, one to six of them. Before the start a square is
+turned with a click or a key. A second card, "Alle Maschinen mit zwei Karten": a map of 144 by 144 machines coloured by
+their steps, whose legend counts each kind and leads to another of it; "Oben einsetzen" runs the one chosen. "The
+trick": the examining machine and the contrary one that asks it about itself, both answers wrong. Topic information; no
+lesson of the course fits (no differential equation). **No route**: the port (`simulate/turing.ts`) is held to the
+engine. The page adds six equations (five in the mathematical background, one in how it is computed), twelve with the
+checks'. No sound. The preview runs the champion of four cards over and over.
+
+**Left out, and said:** Turing's own machines with more symbols, the universal machine, the proofs for the hard
+machines of five cards, all that a real computer needs besides.
+
+**Checked by** `tests/unit/test_experiment_turing.py` (18 tests): the champions one step before their end and at it; the
+adding, counting and copying on many tapes; the repeats walked on for three rounds; the census; the laps against the
+machine's own steps; Antihydra's start; the refusals; the six checks. `turing-page.test.tsx` (10 tests): the views and
+twelve legends; steps, runs and the restart; a square and a rule turned; the verdicts; the map; two "Set it up"; the
+preview; the picture's rows. `simulate.test.ts` (5 tests), one of which walks the champion of five cards to its end.
+
+**Its checks** (six, `domain/checks/turing.py`; read on 2026-12-22; all exact): `two`, 6 as the longest of all 20,736
+machines; `three`, 21, and `four`, 107, run; `five`, 47,176,870 as the sum of the laps, whose rule is Michel's; `copy`,
+15 steps between the 16 configurations Wikipedia lists for two strokes; `count`, 16,679,880,978,201 machines of five
+cards.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
 ## All the lights on (`experiments.lights`)
 
 **The exhibit** (2026-12-22, the thirteenth series, `docs/plan.md` #38; the topic information). Seven lamps in a
@@ -26835,6 +27049,1148 @@ Sitaraman's lemma, exact; `ring_six` (derived), 16 of 64 against Sitaraman's pat
 `fifteen`, 5 × 5 all on to all off in 15 against OEIS A075464 and Jaap's Puzzle Page, exact.
 
 **Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+
+## Growth with a limit (`experiments.yeast`)
+
+**The exhibit** (2026-12-22, the fourteenth series, row 41 of its plan). A flask of yeast:
+at first it doubles and doubles, then it slows, and at last nothing is added any more. The
+hours run at one, three or ten a second; the reader sets how fast the yeast grows, how much
+the flask holds, how much is sown, and a harvest an hour with the hour it begins. No
+model at the museum (its bacteria aquarium and its compost heap show no growth to a limit),
+and the page says nothing of one.
+
+**The model** (`domain/experiments/logistic_growth.py`, the page `yeast`; the module is named
+after the equation). `dN/dt = r·N·(1 − N/K) − H`, Verhulst's logistic growth and a steady
+harvest from an hour on, in closed form, no time steps. Without a harvest
+`N = K/(1 + (K/N₀ − 1)·e^(−rt))`; with one, `u = N − K/2` and `w² = K²/4 − H·K/r` give
+`u = (u₀ + τ·w²)/(1 + τ·u₀)`, `τ = tanh(r·w·s/K)/w`, which turns into a tangent where
+`w² < 0` and into `τ = r·s/K` where the harvest is exactly the most. The levels are
+`K/2 ± w`, the hour the flask is empty is where `u = −K/2`. `N` is Carlson's "amount of
+yeast", without a unit: Pearl says it was centrifuged and its volume and mass measured,
+"directly and with a high degree of accuracy proportional" to the cells. The start is
+Pearl's fit: `K` 665, `r` 0.5355 an hour, `665/(1 + e^4.1896)` = 9.93 sown. Bounds: `r` 0.01
+to 3, `K` 10 to 10,000, 0.01 to 10,000 sown, a harvest up to 10,000, 1000 hours.
+
+**What checking found.** Read: Pearl, *The Biology of Population Growth* (1925), from the open
+scan at the Internet Archive (p. 10 and the Appendix's Table 4, p. 217, the page images);
+the same nineteen amounts in hours at the University of Arizona (Lomen and Lovelock) and at
+San Diego State (Mahaffy, "every hour for 18 hours"); Gause, *The Struggle for Existence*
+(1934), the open text; Wikipedia's "Logistic function", "Maximum sustainable yield" and
+"Doubling time" from their wikitext. **Not read**: Carlson's paper of 1913 (Biochem. Z. 57,
+313), Verhulst's of 1838 and Pearl's of 1927 (its publisher's page answered 403 and was left
+alone); the page says that Carlson's was not. Pearl's print has two slips: the equation says
+**66.5** where his table is computed with 665 (66.5 would give 50.7 at ten hours, not 506.9),
+and "time in days" where the other sources say hours. His table's "Calculated" is the page's
+curve to a digit in the last place, his "root mean square deviation 3.59" the page's 3.60,
+which is unrounded. The plan's "doubles every few hours" does not hold for this yeast: the
+first doubling takes 1.32 h, without a limit 1.29 h. That the sugar runs out is not the
+reason for the limit: Gause has the alcohol kill the young buds while sugar is left, and
+quotes Richards (1928), 65 % of the control's yeast with 1.2 % of alcohol added; he also
+reports that Klem (1933) disagreed, which the page leaves out.
+
+**What it shows** (Pearl's fit). Half full after 7.8 h, growing 89.0 an hour there; Carlson
+measured 93.4 in his best hour, the eighth, and 2.2 in the last; from a quarter to a half
+2.05 h, from half on never doubled again; without a limit 229 flasks after 18 h. A harvest
+from hour 18: 50 settles at 552.6, 89 at 338, 90 empties the flask at hour 122.8, 100 at
+44.2. Begun at hour 5 (120 units) 50 lasts, at hour 4 (76, below the watershed of 112.4) the
+flask is empty at 6.8. A least-squares fit of the site's own gives `K` 663.0, `r` 0.5470,
+9.1 sown and misses by 3.2.
+
+**The page.** The flask (its yeast as dots and a level, the harvest drawn off), beside it the
+course over the hours with Carlson's nineteen dots, the curve without a limit and the line of
+what the flask holds; under them the growth over the amount, a parabola with the harvest as a
+level line and its two crossings. Run/Pause, Restart, "As in 1913" and "To the end"; sliders;
+a status for growing, slowing, full, above, lasting, emptying and empty; seven figures.
+**Nothing is held**: every setting is the reader's or a button's. "The trick": a unit's pace
+over the amount, Carlson's eighteen hours as dots on the straight line from `r` to naught.
+Topic life; the lesson first order. **No route**: the defaults carry the flask; the port
+(`simulate/yeast.ts`) is held to the engine over sixteen flasks at eleven hours. The page
+adds seven equations, thirteen with the checks'. No sound. The preview runs four hours a
+second.
+
+**Left out, and said:** the first hours, in which freshly sown yeast often hardly grows; the
+days after, in which the cells die; sugar and alcohol as quantities of their own; single
+cells and chance. A harvest from a real flask would leave the alcohol behind: with a harvest
+the equation is rather a fish stock's, and the page says so and that the largest lasting
+harvest is thought dangerous there.
+
+**Checked by** `tests/unit/test_experiment_yeast.py` (15 tests): Carlson's gains; Pearl's
+table and 3.59; the doublings; half full at 7.8 h; the harvests of 89, 90, 100 and 50, early
+and late; the largest harvest after a bad year; the closed forms against Runge–Kutta steps to
+10⁻¹⁰; more sown than the flask holds; the least-squares fit as a minimum; a unit's pace; the
+refusals; the six checks and their words' figures. `yeast-page.test.tsx` (7 tests) and
+`simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/yeast.py`, read on 2026-12-22): `pearl`, 506.94 after ten
+hours against his table's 506.9, 7.5·10⁻⁵ off, allowed 10⁻⁴; `steepest`, the eighth hour's
+gain of 87.8 against Carlson's 93.4, 5.9 % off, allowed 10.9 % (twice Pearl's 3.59 for a
+difference of two); `doubling`, 1.323 h against Wikipedia's `ln 2/r` 1.294 h, 2.2 % off for
+the share of the flask already taken, allowed 3 %; `fastest`, 89.03 an hour against
+Wikipedia's `K·r/4`, exact; `settles` (derived), 552.6 with a harvest of 50 against the
+quadratic solved by hand; `emptied` (derived), hour 44.2 with a harvest of 100 against
+`∫dN/(H − growth)` by Simpson's rule, allowed 10⁻⁹.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## Chance in heredity (`experiments.drift`)
+
+**The exhibit** (2026-12-22, the fourteenth series, row 42 of its plan). A shelf of 107
+bottles of fruit flies, as Peter Buri kept them for his experiment of 1956: sixteen flies to a
+bottle, each with one copy of a gene for white and one for red eyes, neither of which helps or
+harms. Each generation is drawn at random from the last; in one bottle the red copy
+disappears, in another there is soon nothing else. The reader sets the flies in a bottle and
+the red copy's share at the start, runs the generations at two, ten or fifty a second and
+throws other dice. No model at the museum (its list has nothing on heredity), and the page
+says nothing of one.
+
+**The model** (`domain/experiments/genetic_drift.py`, the page `drift`). Wright and Fisher's:
+`2N` copies, each copy of the next generation drawn from all of the last and put back, so `k`
+of `2N` become `j` with the binomial probability at `x = k/2N`. The dice are Mulberry32's, one
+throw a copy, numbered by generation, bottle and copy, so a run is the same in one go or in
+steps. Without a throw: the whole distribution over the copies handed on from generation to
+generation (the bottles still undecided, the mixedness `2x(1 − x)`), and by elimination the
+chance to take over and the mean times until a bottle is decided, until it is all red and
+until it is all white. Bounds: 2 to 100 flies, a share between 0 and 1 taken to whole copies
+(at least one, at most all but one), 2000 generations.
+
+**What checking found.** Read: Buri's paper itself (*Evolution* 10, 367, 1956), in the copy a
+Caltech course offers openly; a teaching note on it (Clendenin et al., *Dros. Inf. Serv.* 97,
+181, 2014), which gives the same 107, 30 and 28 and the "population size of nine, instead of
+16"; Wikipedia's "Genetic drift", "Fixation (population genetics)", "Hardy–Weinberg principle"
+and "Population bottleneck". **Not read**: Kimura and Ohta (1969), whom Wikipedia credits with
+`4N`. The task's numbers held: 107 bottles, 8 and 8 flies, one half, 19 generations. Buri had
+two series, 107 and 105 bottles (some lecture slides show the second); the page takes the
+first. His table 13 (every
+bottle's genes in every generation) was typed in from the page's picture; its rows and columns
+agree with its own sums, with table 7's mean shares and, but for two entries, with table 17's
+variances: there generations 2 and 15 print .026 and .140 where table 13 gives .023 and .149.
+The page takes the mixedness from table 13 and does not mention this.
+
+**What it shows.** After 19 generations 30 bottles had lost the red copy and 28 had nothing
+else, 49 still held both. The model with 16 flies expects 82, with 9 it expects 50.2: sixteen
+flies that drift like nine. Over all nineteen generations 9 and 10 come nearest. Buri's own
+estimate is 17.86 effective copies of 32. The mean share stayed between 46.9 and 50.6 %, the
+mixedness fell from 50 to 16.2 % (the model: 16.9 % with 9 flies, 27.4 with 16, 45.5 with
+100). A new copy among 16 flies takes over once in 32 times and needs 61 generations for it,
+or is gone after 6.5. From one half it takes 42.7 generations with 16 flies, 275 with 100.
+
+**The page.** The shelf, each bottle filled as high as the red copy's share, bottle 1 drawn
+bold; bottle 1 close up, its flies with the eyes their two copies give them (red, light red,
+white, as Buri told them apart); the share in every bottle as 107 lines with the bottles
+counted by height at their right; and the bottles that still hold both, the run's line against
+the model's mean, with Buri's counts as dots where the start is one half. Run/Pause, Restart,
+"Throw again", "As Buri", "To the end"; two sliders; a status; seven figures. **Nothing is
+held**: a button sets the answer. "The trick": the mean share stays while the mixedness goes,
+for 9, 16 and 100 flies, Buri's bottles as dots on both. Topics life and chance; no lesson of
+the course fits (they are differential equations). **No route**: the defaults carry the
+bottles and the seed (1956); the port (`simulate/drift.ts`) is held to the engine over eight
+kinds of bottle and five runs, copy for copy. The page adds eight equations, fourteen with the
+checks'. No sound. The preview runs two generations a second, forty, then other dice.
+
+**Left out, and said:** selection (Buri found none to speak of), new mutations, flies from
+outside, bottles whose number of flies varies, the two sexes, and that a fly's two copies come
+from two parents, for which Buri's own reckoning keeps a generation's lag (his expected
+heterozygosis is still 50 % in generation 2, the page's 44.6). The European bison's twelve
+founders are Wikipedia's ("Population bottleneck").
+
+**Checked by** `tests/unit/test_experiment_drift.py` (19 tests): Buri's table 13 against its
+sums, his table 7 and the engine's counts; 82, 50 and 49, and nine or ten flies as the nearest;
+his second series as eleven flies would; one bottle in seven; the throw's 8.8 and 3.5 points;
+the mixedness falling by `1/2N` a generation; the chance to take over as the share; the mean
+times against the formula and against the sum of the undecided; twelve runs of the dice against
+the distribution; a run in steps; the flies adding up to the bottle's copies; the refusals; the
+six checks and their words' figures. `drift-page.test.tsx` (5 tests) and `simulate.test.ts`
+(4 tests).
+
+**Its checks** (six, `domain/checks/drift.py`, read on 2026-12-22, none derived): `four`, 87.5 %
+of the bottles of two flies still with both copies after one generation, against Wikipedia's
+sixteen equally likely ways, exact; `spread`, the variance of the share after 19 generations
+with nine flies, 0.1656 against the 0.166 of Buri's table 17, 0.24 % off, allowed half of the
+last digit; `buri`, 50.2 bottles with both against his 49, 2.5 % off, allowed 21 % (twice what
+chance scatters such a count by); `fifth`, 4 of 20 copies take over with 20 % against
+Wikipedia's rule, exact; `newcomer`, 196.7 generations for one copy of 100 against `4N` = 200,
+1.6 % off, allowed 2 %; `half`, 42.7 generations from one half with 16 flies against the
+diffusion formula's 44.4, 3.7 % off, allowed 5 %.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## How big is the earth? (`experiments.eratosthenes`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md` #48; the topic earth). On a screen the earth in
+section with two sticks a metre long, one far to the north of the other, and a third; at noon their shadows are read,
+the angle between them and the ground between them give the earth's girth. Then the other explanation: a flat earth
+under a near sun gives the same two shadows, and the third stick refutes it. No model at the museum: the Explorer list
+of 2026-12-17 has nothing on the earth's size or on shadows as a measure, so the page names no museum. Title "Wie
+gross ist die Erde?", short "Erdumfang"; `en` "How big is the earth?".
+
+**The model** (`domain/experiments/eratosthenes.py`, the page `eratosthenes`). **The shadow**: at noon the sun stands
+`z = φ − δ` off the zenith (English Wikipedia, "Solar zenith angle"), a metre's stick throws `tan z`, north positive.
+**The girth**: `U = D·360°/Δz`, `Δz = z₂ − z₁`, the declination dropping out. **The ground**: so that the answer is not
+what was put in, the meridian's arc on the WGS 84 ellipsoid, `∫ a(1 − e²)/(1 − e² sin²φ)^{3/2} dφ`, by Simpson in 200
+steps; or the great circle from place to place on a sphere of the meridian's length; or 5000 stadia of 150 to 210 m.
+**The reading**: each shadow wrong by up to `e`, the girth's two ends, the upper open where the shadows could be
+equal; the penumbra from the sun's radius and distance. **The disc**: `H = D/(tan z₂ − tan z₁)`, the near sun that
+throws the same two shadows, and the shadow it expects of the third stick. **The rays**: the parallax the sun's real
+distance adds. The page's sticks are Syene (Aswan, 24.0889°) and Alexandria (31.1975°, 3° west), the third in Hamburg
+(53.55°), the sun at 23.73° as on the summer solstice of 240 BC. Bounds: latitudes to 65°, the two sticks at least
+a degree apart, 60° of longitude, the sun to 24°, a reading's error to 50 mm.
+
+**What checking found.** The row was written from memory. Cleomedes holds (Heath's translation, read as Roger Pearse
+quotes it): one meridian, 5000 stadia, parallel rays, a fiftieth, 250,000 stadia. He tells of sundials whose pointers
+throw no shadow at Syene; the well is not in the passage quoted there, so the page tells of sundials, not the row's
+well. 7.2° is a fiftieth of the circle, but the real latitudes lie 7.11° apart. The row's stadion of 157.5 to 185 m
+became English Wikipedia's 150 to 210 m ("Stadion (unit)"), its near sun "at about 6400 km" 6311 km (6316 km with
+7.2°). Syene did not lie on the tropic: 23.44° and 46.8″ a century (English Wikipedia, "Axial tilt") put it at 23.73°
+in 240 BC, 0.36° south of Aswan, 6 mm of shadow. Geneva was left for Lugano, which with Hamburg makes the pair to do
+oneself. The Huainanzi's height of the sun by the same triangles is English Wikipedia's ("Flat Earth"). **Not read**:
+Carman and Evans, "The two earths of Eratosthenes" (*Isis*, 2015), whose PDF at CONICET arrived as a web page; nothing
+on the page rests on it.
+
+**What it shows.** Syene and Alexandria: 0.6 and 13.1 cm, 7.11°, 50.6 times in the circle, 787.7 km, 39,893 km, 0.3 %
+under the meridian's 40,007.863 km; from place to place 843 km and 42,706 km, 6.7 % too much; 250,000 stadia are
+37,500, 39,250, 46,250 and 52,500 km at 150, 157, 185 and 210 m, and the true girth asks for 160 m. Read to 5 mm:
+36,942 to 43,359 km, 7 % less to 9 % more, the shadow's edge itself blurred over 9 mm; from Syene to Hamburg under 2 %.
+Lugano and Hamburg: 839 km and 40,041 km on any day of the year. The disc's sun at 6311 km expects 52.4 cm in Hamburg,
+the ball gives 57.3, 49 mm more; at 65° north 72.7 and 87.8 cm; for Lugano and Hamburg it would stand at 5105 km in
+June, 2637 km at the equinoxes, 505 km in December. The sun's real distance adds 1.1″ to the angle and takes 1.7 km
+off the girth. A degree of latitude is 110.6 km at the equator, 111.5 km at 65°.
+
+**The page.** "Zwei Stäbe am Mittag": the globe in section with the pole up and the far sun's rays, the sticks drawn
+giant and to be dragged along it, the angle at its middle filled; beside it each stick close up with its shadow to
+scale; as a disc the flat ground under its near sun, the third stick's expected shadow dashed under the one measured.
+Below it the girth on a scale from 30,000 to 50,000 km with the reading's range. Buttons for the places (Syene and
+Alexandria, Lugano and Hamburg), the world (ball, disc) and the ground's measure (north, place to place, 5000 stadia,
+which bring the sticks back to Egypt and leave when one is moved); sliders for the three latitudes, the sun, the
+longitude, the reading's error and, with stadia, their length; Restart; a status line with the sum or the disc's
+verdict; ten figures. **Nothing is held**: every number is the page's subject. The disc is called refuted only where
+the third stick's two shadows lie further apart than a reading's error. "The trick": the noon shadow over the latitude
+on the ball and on the disc. No lesson fits, so none is linked. **No route**: the defaults carry the trial; the port
+(`simulate/eratosthenes.ts`) is held to the engine over its bounds, every trial of the cases, arcs and shadows. The page
+adds seven equations (five in the mathematical background, two in how it is computed), thirteen with the checks'. No
+sound. The preview walks the northern stick from Alexandria to Lugano and back in twelve seconds.
+
+**Left out, and said:** refraction, which lifts a low sun; hills and crooked sticks; an error in the ground's length,
+which falsifies the girth in the same proportion; the sun's drift between the two noons.
+
+**Checked by** `tests/unit/test_experiment_eratosthenes.py` (24 tests with their parameters): every figure above, the
+disc through both sticks by construction, the refusals, the six checks and their words' figures.
+`eratosthenes-page.test.tsx` (7 tests): the views and thirteen legends, 39,893 km; 40,041 km on any day; the stadia;
+the sticks a degree apart; the disc refuted, and not with the third stick near; two cases' "Set it up"; the preview.
+`simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/eratosthenes.py`; read on 2026-12-22): `cleomedes`, fifty times 5000 stadia,
+250,000, exact; `syene` (derived), the shadow in Syene in 240 BC, 6.264 mm on the page's rounded 23.73° against
+6.245 mm by hand, allowed a hundredth; `ground`, Lugano to Hamburg, 839,189 m against English Wikipedia's series
+("Meridian arc"); `crow`, Syene to Alexandria from place to place, 843,280 m against the spherical law of cosines
+("Great-circle distance") with its coordinates, 843,278 m; `disc` (derived), Cleomedes' 7.2° on a flat earth,
+6315.7 km; `meridian`, the whole meridian, 40,007.863 km ("Earth's circumference").
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## The surfer who throws dice (`experiments.surfer`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md` #56; the topics information and chance). Eleven web
+pages and their links; a surfer follows a link drawn by dice, now and then is bored and jumps to any page, and is met
+most often on the pages a search puts first. The reader draws links and takes them out, sets the boredom and builds a
+link farm. No model at the museum: the Explorer list of 2026-12-17 has dice («Würfel-Zerfall», «Würfelschlange»,
+«Efronsche Würfel»), nothing on links, searching or a walk over a net, so the page names no museum. Title "Der Surfer,
+der würfelt", short "Zufallssurfer"; `en` "The surfer who throws dice", short "Random surfer": the site's own words. The
+page says that the method is the one of 1998 and that a search engine today looks at much more.
+
+**The model** (`domain/experiments/page_rank.py`, the page `surfer`). **The shares**: `x_i = (1 − d)/N + d·Σ x_j/L_j`,
+a page without links counting as one that links to all (Wikipedia, "PageRank"), solved by elimination without
+pivoting, since each column's diagonal outweighs the rest; they add up to 1. **The rounds**: every page hands its share
+on along its links, from equal shares; what is wrong is half the differences' sum. **The run**: Mulberry32 from a seed
+(the birthday page's draws), one draw a click, below `d` its place gives the link, above it the page jumped to; the
+distance from the shares is written down at 10, 15, 20, 30, 50, 70 and their powers of ten. **Never bored**: at `d = 1`
+the shares are the limit `d → 1`, computed at `1 − 10⁻⁹`, which is the long average from an even start. **The farm**: `m`
+pages that link only to the web's last page, which links only to them (Leskovec, Rajaraman and Ullman, "Mining of
+Massive Datasets", §5.4). **The start**: Wikipedia's eleven pages, `d = 0.85`, no farm, seed 1998. Bounds: webs of 2 to
+32 pages, 23 at most on the page, a farm of 12, 100,000 clicks, 200 rounds. One request's cost: no route; the dearest
+call, 100,000 clicks at once, takes about a hundredth of a second (measured in Node).
+
+**What checking found.** The row's numbers for the eleven pages hold, and their file on Commons gives them as exact
+fractions and as polynomials for any `d`, both now checks. Two slips of the paper of 1998 are on the page: its formula
+has `1 − d` without the `N`, so its numbers add up to `N`, not to one as it says (Wikipedia says so too), and it calls
+`d` the probability of getting bored, which its own formula makes `1 − d`. "Haveliwala and Kamvar: at most `d`" holds;
+they prove "equal to `d`" for a web with two closed groups of pages, which the eleven do not have: here it is `−d`,
+because B and C swap their shares every round, so the error still shrinks by exactly `d`, and at `d = 1` the rounds
+never settle. The Stanford hosts did not answer on 2026-12-22, so the paper, the report of 1999 (its figure 3 read off
+the page image), Haveliwala and Kamvar's note and the textbook's chapter were read as the Internet Archive keeps them,
+and the checks link there. The report's 52 rounds for 322 million links and the paper's 26 million pages in a few hours
+hold; Landau's chess tournament of 1895 and "one of many criteria today" are Wikipedia's. The textbook drops the target
+page's own `(1 − d)/N`; on so small a web it counts, and the check says how it is put in.
+
+**What it shows.** B 38.4 %, C 34.3 % with one link to it, E 8.1 % with six, D and F 3.9 %, A 3.3 %, the others 1.6 %.
+A new link from B lifts K from 1.6 to 13.3 %, one from J to 2.3 %. Six farm pages lift K to 21.4 %, ahead of B; without
+dead ends a farm amplifies what comes from outside 3.6 times and adds `0.46·m/N`. At `d = 1` B and C share the time, at
+`d = 0` each page has 9.1 %. The surfer is back on B after 2.6 clicks, on G after 62. After 29 rounds less than a
+thousandth lies wrong; the run misses 9 % after 100 clicks and 0.9 % after 10,000, ten times less for a hundred times the
+clicks. As the paper writes it, B has 4.23.
+
+**The page.** "Auf gut Glück durchs Netz": the web, a ring's area the page's share, its filling the surfer's visits so
+far, a link as thick as what it carries, the farm's pages round the last page; the surfer walks along the link or flies in
+an arc at two clicks a second, and stands on the page at 50 and 5000. Two pages pressed one after the other (or by
+keyboard) put a link in or take it out. Below, the shares as bars, reckoned and counted, and how much lies wrong over
+clicks and over rounds, both axes in powers of ten. Run, Restart (the same dice), "+1", «Neue Würfe»; three webs
+(eleven, the report's three, six in a ring), three speeds; sliders for `d` and the farm; «Links wie am Anfang»; a status
+line; six figures. **Nothing is held**: the run answers the question. With a farm the last page's own links are the
+farm's and a press on them changes nothing. "The trick": links to a page beside its share, and the shares over `d`, both
+of the reader's web without its farm. The lesson linked is eigenvalues: the shares are the eigenvector for 1. **No
+route**: the defaults carry the start; the port (`simulate/surfer.ts`) is held to the engine over 24 webs and four runs.
+The page adds seven equations (four in the mathematical background, three in how it is computed), thirteen with the
+checks'. No sound. The preview runs forty clicks a second over 600 clicks, again and again.
+
+**Left out, and said:** the words searched for, links that count more than others, pages that come and go; and nobody
+clicks like this.
+
+**Checked by** `tests/unit/test_experiment_surfer.py` (22 tests with their parameters): the exact fractions and the
+polynomials; one more round changing nothing on nine webs; the links' worth; the paper's numbers; both ends of `d`; the
+limit against the average of 20,000 rounds; the rounds' factor; the swing at `d = 1`; the run's nearing, its return, its
+draws; the farm and the textbook's formula; the refusals; the checks and their words' figures. `surfer-page.test.tsx` (8
+tests): the views and thirteen legends; clicks and a jump; a link drawn and taken back; both ends of `d`; the farm; the
+other webs; two "Set it up"; the preview. `simulate.test.ts` (5 tests).
+
+**Its checks** (six, `domain/checks/surfer.py`; read on 2026-12-22): `eleven`, B's 38.44 % against the exact fraction on
+Commons; `half`, E's 15.18 % at `d = 0.5` against its polynomials; `three`, A's 40 % at `d = 1` against the report's
+figure 3; `farm` (derived), F's 41.68 % on the ring with six farm pages against the textbook's formula; `rate`, the
+error's factor from round 59 to 60, 0.85, after Haveliwala and Kamvar; `run`, 38.49 % of 100,000 clicks on B against
+38.44 %, allowed one per cent of it, some three times the scatter.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## How far is a star? (`experiments.parallax`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md` #49; the topic earth). On a screen the earth goes
+round the sun in a year, a near star shifts against the far ones, and three photographs half a year apart part that
+shift from the star's own motion and give its distance, with the naked eye, Bessel's telescope of 1838, Hipparcos or
+Gaia. No model at the museum: the Explorer list of 2026-12-17 has nothing on parallax or on a star's distance, so the
+page names no museum. Title "Wie weit ist ein Stern?", short "Sternparallaxe"; `en` "How far is a star?".
+
+**The model** (`domain/experiments/stellar_parallax.py`, the page `parallax`). **The triangle**: `tan p = 1 au/d`,
+`p` half the shift of half a year, 206,265 au or 3.26 light-years to a second of arc. **The ellipse** (derived):
+the star is seen shifted towards the sun, `x = p·sin L`, `y = −p·sin β·cos L`, `L` the sun's longitude less the
+star's, `β` the star's ecliptic latitude, on a circular orbit begun at the equinox of day 79. **The own motion**
+runs straight on, `r(t) = μt + (x, y)`. **The three photographs** (derived): `|(r₁ + r₃)/2 − r₂| = 2p·k`, with
+`k = √(sin²L₁ + sin²β·cos²L₁)` for the chosen day, so the page reads the parallax back without being told it.
+**The error**: `1/(p + e)` to `1/(p − e)`, open where `e ≥ p`, `e` divided by `k` on a bad day; the reach is the
+distance of `p = 10e`. **The speed** across the sight is `μ·d`. The stars' places and motions are the catalogue's,
+turned by 23.44° onto the ecliptic: Proxima, Barnard's Star, 61 Cygni, Vega, Regulus, Polaris. Bounds: parallax 0.01
+to 5000 mas, 20,000 mas a year, the error 0.005 to 60,000 mas.
+
+**What checking found.** The row was written from memory. Bessel's 0.314″ holds (0.3136″ for the middle of the pair),
+but his ±0.0136″ is a probable error; Reid and Menten ("The First Stellar Parallaxes Revisited", arXiv 2009.11913,
+2020) worked his data through again and give a standard error of 0.020″, which the page takes, so today's 0.286″ lies
+1.4 errors off. Gaia's 0.02 mas holds for stars brighter than magnitude 15 only (ESA's DR3 page: 0.02 to 0.03 mas),
+and the page says "bright stars". English Wikipedia's "10 % as far as the Galactic Centre" for Gaia does not follow
+from 20 µas, which give 5000 pc, 16,300 light-years, against 8000 pc; the page gives the sum and says that the centre
+lies beyond. Hipparcos: 0.97 mas is the catalogue's median (ESA), 103 pc at a tenth. Proxima's 768.064 mas and
+4.24647 light-years are the figures of English Wikipedia's article as read. Tycho's "700 times Saturn's distance" is
+right with a minute of arc for the whole shift: 717. **Not read**: Bessel's papers of 1838 themselves.
+
+**What it shows.** 61 Cygni: 0.286″, 11.4 light-years, an ellipse of 0.572″ by 0.450″ at β = 51.9°, 5.28″ of own
+motion a year, so two photographs half a year apart stand 2.08″ from each other; best begun on 27 May or 26 November,
+a quarter of a year off 79 % of the shift is left; Regulus, 0.46° off the ecliptic, keeps about 1 %. Proxima 0.768″
+and 4.25 light-years, its whole jump of 1.54″ a 2 cm coin seen from 2.7 km; Vega 0.130″ and 25.0; Polaris 0.00754″
+and 433. With Bessel's error 61 Cygni lies between 10.7 and 12.3 light-years, with his own angle 10.4, between 9.8
+and 11.1. A tenth is kept to 16 light-years by Bessel, 336 by Hipparcos, 16,300 by Gaia. The naked eye knows only that
+61 Cygni is at least 0.108 light-years off; Proxima jumps 39 times less than the minute of arc Tycho could see.
+Barnard's Star flies 90 km/s across the sight, 61 Cygni 88.
+
+**The page.** "Drei Fotos in einem Jahr": on the left the earth's path, the near star and the patch of far stars, not
+to scale and said so, the line of sight walking round the star's ellipse; on the right the telescope, east to the
+left, the trail, the numbered photographs, the error as a haze and a bar for the scale. A star south of the earth's
+path is drawn from the south, and the higher the star the flatter the look, or the far stars' patch was seen edge on.
+Below it a scale of light-years, tenfold from mark to mark, with the range and the three instruments' reach. A
+choice of star, buttons for the instrument and for the own motion on or off; sliders for the months, the first day,
+the distance, the angle and the error; a star moved by hand becomes "Ihr Stern" and keeps its speed across, so its
+drift shrinks with its parallax. Run and Restart; a status line that tells the photograph just taken and after the
+third the distance, the lost jump or the badly chosen day; ten figures. **Nothing is held**: every number is the
+page's subject. "The trick": two years of 61 Cygni's place, as seen and with the drift taken off. No lesson fits, so
+none is linked. **No route**: the defaults carry the star and the error; the port (`simulate/parallax.ts`) is held to
+the engine over nineteen trials. The page adds nine equations (six in the mathematical background, three in how it is
+computed), fifteen with the checks'. No sound. The preview runs 61 Cygni's year with its own motion taken off.
+
+**Left out, and said:** the earth's slightly elliptic orbit; the aberration of light, which sways near and far stars
+alike by up to 20.5″; the far stars' own tiny parallaxes; the star's motion towards us; double stars circling.
+
+**Checked by** `tests/unit/test_experiment_parallax.py` (27 tests with their parameters): every figure above, the
+places on the ellipse, the refusals, the six checks and their words' figures. `parallax-page.test.tsx` (7 tests): the
+views and fifteen legends; 2.08″ in two photographs and 11.4 light-years in three; the naked eye; the wrong day and
+Regulus' blind one; a star moved by hand; two cases' "Set it up"; the preview. `simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/parallax.py`; read on 2026-12-22): `bessel`, 0.3136″, 10.4004 light-years against
+10.4 (English Wikipedia, "61 Cygni"); `proxima`, 4.24647 light-years; `barnard`, 90.08 km/s against 90 ("Barnard's
+Star"); `ellipse` (derived), 61 Cygni's short axis, 0.450″; `reach` (derived), Hipparcos to a tenth, 336.2
+light-years; `tycho` (derived), 700 Saturn distances, 0.106 light-years against the page's 0.108, allowed 5 % for the
+round 700.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## The shortest round trip (`experiments.salesman`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md` #57; the topics information and geometry). Ten pins
+on a board, each a Swiss town, and a string that is to take in every one and come back. The reader lays it by hand,
+lets it go to the nearest town each time, untangles it, asks for the shortest, or has all 181,440 round trips tried
+one after the other. No model at the museum: the Explorer list of 2026-12-17 has nothing on round trips or strings
+round pins (its «Der kürzeste Weg ist nicht immer der schnellste» is a race of marbles), so the page names no museum.
+Title "Der kürzeste Rundweg", short "Rundweg"; `en` "The shortest round trip", short "Round trip".
+
+**The model** (`domain/experiments/travelling_salesman.py`, the page `salesman`). A board is pins and the lengths
+between any two. **Trying all** (`go_on`): the first pin stays, the others run through their orders as in a
+dictionary, of a trip and its reverse one is tried, so `(n − 1)!/2`. **The shortest** (`shortest`): Bellman's and Held
+and Karp's table of 1962, for every set of pins and every last pin the shortest way there, `(n − 1)(n − 2)·2ⁿ⁻³`
+additions, counted inside the method. **The rules**: always on to the nearest pin (`nearest`); two legs taken out and
+put back the other way round, the pair that gains most each time (`untangle`, 2-opt, Croes 1958). **The bound**
+(`lower_bound`): Held and Karp's of 1970, the first pin's two shortest legs and the shortest net over the others, with
+tolls on the pins moved for 100 rounds; for the hundred pins, where no shortest trip is known. **The boards**: twelve
+towns at the places of their German Wikipedia articles, put on the national grid by swisstopo's approximate formulas,
+to 0.1 km; pins thrown on a square of 200 km (Mulberry32, at least 22 km apart when they are few); a circle;
+`burma14`; a hundred thrown. **The start**: ten towns, seed 1954. Bounds: 4 to 12 pins to choose, 14 for the exact
+method. One request's cost: no route; the port's dearest calls, the table for Burma's fourteen and the bound for a
+hundred pins, take some hundredths of a second (in Node on the building machine), all 181,440 trips together no more.
+
+**What checking found.** The row's figures hold: `(n − 1)!/2`, `burma14` 3323, 25 % for the nearest-town rule, 49
+cities in 1954 and 85,900 points in 2006. Three things behind them did not come as remembered. The TSPLIB's manual of
+1995 rounds the degrees of a place (`nint`); read so, `burma14`'s shortest comes to 3454, not to the 3323 the manual
+lists; its page of questions cuts them off (`(int)`), which gives 3323, and that is what the check quotes. Johnson and
+McGeoch's percentages (25.6 for the nearest neighbour, 4.5 for their 2-opt at 100 points) are over the Held–Karp
+*bound*, not over the shortest trip, which lies some 0.6 % higher (their limits .7124 and .70805), so the check
+compares with their formula for the bound. And `0.7124·√(nA)` is a limit for very many points: at a hundred the edge
+adds some 9 %, so the page does not state it. `n²·2ⁿ`, as the method's cost is usually given, is an order; the page
+counts the additions themselves.
+
+**What it shows.** Through the ten towns the shortest goes by Zurich, Lucerne, Basel, Bern, Lausanne, Geneva, Sion,
+Lugano, Chur and St. Gallen, 768 km; the average of all is 1388 km, and only 13 of the 181,440 are at most 10 %
+longer. From Zurich the nearest-town rule makes 945 km, 23 % too long, with two crossings, and three untanglings reach
+the shortest. With twelve towns and Lausanne as the first, untangling sticks 9 % above. On a hundred pins the rule is
+25 % over the bound, the untangled one some 5 %. At a million a second ten towns take 0.2 s, twelve 20 s, fourteen 52
+minutes, twenty 1900 years, twenty-five nearly ten thousand million; a machine a thousand million times as fast still
+needs 140 million years for thirty. The table takes 9216 additions for ten towns and 45 million for twenty.
+
+**The page.** "Die Schnur legen": the board with the pins and the string, a ring round the first pin, small circles
+where the string crosses itself, a rough outline of Switzerland of its own (straight lines between some seventy places
+at the border, looked up in swisstopo's search). A pin pressed (or reached by keyboard) leads the string on; one it
+hangs on undoes what came after. Below, the lengths as bars (yours, the rule, then untangled, the best tried, the
+shortest) and the lengths tried as a histogram with the average of all. Run («Alle probieren»), Restart («Neu
+beginnen»), «Entwirren», «Neue Nadeln» where chance makes the board; five boards; 4, 1000 or a million a second; a
+slider for the pins; «Immer zum nächsten Ort» and «Kürzester Rundweg»; a status line; how many trips there are and how
+long trying them takes; six figures. While it tries, the trip in hand is a thin line and the best so far the string.
+**Nothing is held**: the count stands beside the board. "The trick": trips and additions over the towns, in powers of
+ten, with what a second, a day, a year and the age of the universe allow; and two crossed legs beside the two that
+replace them. The page links to no lesson and speaks of the ants' page. **No route**: the defaults carry the start;
+the port (`simulate/salesman.ts`) is held to the engine on all five boards. The page adds six equations (four in the
+mathematical background, two in how it is computed), twelve with the checks'. No sound. The preview winds the
+nearest-town string and untangles it, again and again.
+
+**Left out, and said:** roads, railways, mountains and timetables (a leg is as the crow flies), one-way legs, travel
+times; and how the large boards are really solved.
+
+**Checked by** `tests/unit/test_experiment_salesman.py` (39 tests with their parameters): the counts, the times and
+the additions the words give; the exact method against every order on eight thrown boards, against all 181,440 and
+against Burma; the average; the 13 good trips; the rules from Zurich, from Lausanne and on a hundred pins; no crossing
+in a shortest or an untangled trip; the bound never above the shortest; the boards; the refusals; the checks and their
+words' figures. `salesman-page.test.tsx` (9 tests): the views and twelve legends; the string laid, taken back and
+closed by hand; the rule and three untanglings; where it sticks; trying them all; the boards; three "Set it up"; the
+preview. `simulate.test.ts` holds the port.
+
+**Its checks** (six, `domain/checks/salesman.py`; read on 2026-12-22): `burma`, 3323 km against the TSPLIB's list,
+exact; `tours`, 181,440 round trips really tried against `(n − 1)!/2` (Wikipedia, "Hamiltonian path"; OEIS A001710);
+`nearest`, 25.35 % on 200 boards of a hundred pins against Johnson and McGeoch's 25.6 %, allowed 8 % of it, some three
+and a half times the scatter of our average; `steps`, 56,320 additions for twelve towns against Wikipedia's count for
+the Held–Karp algorithm; `mean` (derived), 1077 km as the average of all 2520 trips through eight towns, by each leg's
+share `2/(n − 1)`; `ring` (derived), 621 km round twelve pins on a circle, from the shortest trip not crossing itself.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## The wave nobody notices at sea (`experiments.tsunami`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md` #50; the topics earth and flow). On a screen one
+tsunami wave runs from the deep sea over a rising floor to the coast: a ship is lifted by half a metre in five
+minutes, and off the coast the same wave is seventeen kilometres long instead of 238 and nearly four times as high.
+No model at the museum: the Explorer list of 2026-12-17 has no tsunami (its nearest, a bowl of water under a wind, is
+another matter), so the page names no museum. Title "Die Welle, die auf See niemand bemerkt", short "Tsunami"; `en`
+"The wave nobody notices at sea".
+
+**The model** (`domain/experiments/shallow_water_wave.py`, the page `tsunami`). The linear shallow water equations on
+one line, `∂η/∂t + ∂(hu)/∂x = 0` and `∂u/∂t + g ∂η/∂x = 0`: 400 km of level sea, a rise of 0 to 600 km on which the
+wave's speed `√(gh)` falls evenly, 30 km of level coast water. **The grid** (derived): every cell is as wide as the wave
+gets in one step, `Δx = √(gh)·Δt`, sixty steps to a period, so the leapfrog scheme is exact over a level floor and
+smears nothing. **The two limits**: Green's law `a₂/a₁ = (h₁/h₂)^¼` for a gentle rise, `2√h₁/(√h₁ + √h₂)` for an edge.
+**The current** is `u = a√(g/h)`. **Any wave** obeys `ω² = gk·tanh kh`, solved for `k`, and its height goes with
+`√(c_g1/c_g2)`, which gives the wind wave of the trick's chart. **The way** is `D/√(gh)`. The crest should stay under a
+tenth of the depth, the page's own line, and the status says so where it does not. Bounds: the sea 1000 to 8000 m, the
+coast 5 to 1000 m, the crest 0.01 to 5 m, the period 5 to 60 minutes.
+
+**What checking found.** The row's "as fast as an airliner" holds nearly (713 km/h over 4000 m). "A few decimetres
+high" holds for 2004 (at most 60 cm by the satellites, two hours after); NOAA says "rarely more than three feet", so
+the page starts at half a metre and allows up to 2 m. 1960: 14.8 hours to Hilo (University of Washington) over a great
+circle of 10,686 km, 15.0 hours over 4000 m, though Wikipedia also gives 4280 m for the Pacific's mean depth. Green's
+law alone overstates what a real slope does: George, Ketcheson and LeVeque ("Shoaling on Steep Continental Slopes",
+arXiv 1901.04148, 2019) put real tsunamis between it and the edge, hence the slider for the rise. The Swiss lakes are
+from the handbook on lake tsunamis by ETH Zurich and the University of Bern for the FOEN (doi
+10.3929/ethz-c-000804617): 563, up to 13 m, Geneva; 1601, up to 4 m, Lucerne; an SRF article has 8 m in places for
+1601, and Wikipedia gives other heights for 563. **Not read**: Nigg et al. 2021 on Lake Lucerne (refused), the
+earthquake service's page on 1601 (gone), Kremer et al. 2012 beyond its abstract, Green's paper itself.
+
+**What it shows.** Over 4000 m the wave does 713 km/h, over 4600 m 765, over 20 m 50; 238 km long at sea, 17 km off the
+coast. By Green's law 0.5 m become 1.88 m, over a rise of 200 km the run gives 1.78 m, over 50 km 1.53 m, at an edge
+0.93 m with 0.43 m running back. The current is 2.5 cm/s at sea and 1.2 m/s off the coast; the crest brings some
+9200 m³ to a metre of coast in ten minutes, a wind wave of 8 s with a crest of 1 m 28 m³. The ship is lifted by at most
+2.6 mm a second. From 4000 to 20 m the tsunami grows 3.8 times, the wind wave shrinks to 0.92.
+
+**The page.** "Von der Tiefsee bis vor die Küste": above the surface, its height stretched many thousand times, with the
+ship, the houses and Green's height dashed; below the section with the stretch the wave takes up; under them the level
+at the ship and off the coast over the same twenty minutes. A choice of crest or trough first; sliders for the minutes,
+the depth off the coast, the rise, the crest, the period and the sea's depth; a status line that tells the wave at sea,
+on the rise, off the coast and what it brought, with the part that ran back and the crest too high for the model;
+eleven figures. **Nothing is held**: Run shows it. "The trick": a tsunami and a wind wave over the depth. The lesson on
+numerics is linked. **No route**: the defaults carry the wave; the port (`simulate/tsunami.ts`) is held to the engine
+over ten waves, the still water's rounding (some 1e-17 m) taken as naught. The page adds nine equations (six in the
+mathematical background, three in how it is computed), fifteen with the checks'. No sound. The preview runs the start's
+wave again and again.
+
+**Left out, and said:** breaking and the run-up on land, friction, the coast's own reflection, the spreading over the
+globe, everything beside the one line; the several waves of a real tsunami.
+
+**Checked by** `tests/unit/test_experiment_tsunami.py` (28 tests with their parameters): the figures above, the exact
+run over a level floor, the energy, the refusals, the six checks. `tsunami-page.test.tsx` (7 tests): the views and
+fifteen legends; the wave pushed by hand from the ship to the coast; the edge; the crest too high; the trough first; two
+cases' "Set it up"; the preview. `simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/tsunami.py`; read on 2026-12-22): `speed`, 764.7 km/h against 765 (NOAA
+JetStream); `green`, 1.989 m against 2, and `edge`, 1.6 m (both George, Ketcheson and LeVeque); `long`, 197.7 m/s from
+the dispersion relation; `current` (derived), 1.30 m/s against 1.32, allowed 2 %; `hilo` (derived), 14.98 hours against
+14.8, allowed 3.5 % for a sea not equally deep.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## The glacier flows (`experiments.glacier`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md` #51; the topics earth and flow). On a screen a
+glacier as thick and as steep as the Great Aletsch Glacier below the Konkordiaplatz flows for five years in ten
+seconds: three poles set upright bend above the bed, three rows of painted stones bow out. Half as thick, it is a
+sixteenth as fast. No model at the museum (the list of 2026-12-17 has no glacier), so the page names none. Title "Der
+Gletscher fliesst", short "Gletscher"; `en` "The glacier flows".
+
+**The model** (`domain/experiments/glacier_flow.py`, the page `glacier`). A long glacier, equally thick and equally
+steep: the shear stress at the distance `d` from the middle of the surface is `τ = f·ρ·g·d·sin α`, ice gives way by
+Glen's law `ε̇ = A·τ³`, and the speed is `2A/4·(f·ρ·g·sin α)³·(H⁴ − d⁴)`, integrated exactly, no time step. On a wide
+field `f = 1`; in a valley of half-round section `f = ½`, and the same formula holds to the sides (Nye 1965, exact).
+**Its softness** follows Arrhenius from 3.5·10⁻²⁵ at −10 °C, with 60 kJ/mol below and 115 above (Cuffey and Paterson's
+numbers, by way of Greve, Zwinger and Gong 2014). **The sliding** is given as a share of the surface's speed and is
+naught below the melting point; it is not predicted. Bounds: 20 to 1000 m, 0.5 to 15°, −30 to 0 °C, a share of 0 to 0.9.
+
+**What checking found.** `n = 3`, `A` = 2.4·10⁻²⁴ and "up to 200 metres a year" hold. The Konkordiaplatz is deeper than
+the row's 800 m (over 900; a borehole reached 905 m, Hock, Iken and Wangler 1999); 800 m stand for the ice just below,
+where 199 m a year were measured (Jouvet and others 2011). The slope is in no paper read; 2.7° comes from swisstopo's
+heights (2653.5 m and 2520.8 m, 2.8 km apart). The four coloured rows of stones are the Rhone Glacier's of 1874 (Chen
+and Funk 1990), not Agassiz's, whose six marks of 1840 had melted out a year later (Clarke 1987). **Not read**: Cuffey
+and Paterson's book (only its table in the ETH's notes), Glen 1952 and 1955, Nye 1953, Gerrard, Perutz and Roch 1952
+(refused), Mercanton 1916, GLAMOS's data; the 2.8 km of retreat since 1880 are Jouvet's.
+
+**What it shows.** At the start 205 m a year, 56 cm a day, a kilometre in five years: 147 m creep, 57 m sliding; 170 kPa
+at the bed. Halfway down ice still has 94 % of the creep's speed, honey 75 %. 400 m do 12.8 m a year; a tenth thinner is
+34 % slower; the wide field creeps 8 times as fast. At −5 °C 39 % of the speed at 0 °C, at −10 °C 15 %, at −20 °C 5 %.
+At 100 kPa ice shears by 15 % of its height in a year, at 200 kPa by 121 % (twice `ε̇`). With 3.2° instead of 2.7° it
+would be 341 m, so the match with 199 is luck too, and the page says it.
+
+**The page.** "Stangen und Steine im Eis": above the glacier cut open at its true slope, below the same stretch from
+above to the same scale, the ice always drawn as thick and a bar in metres under it. A choice of valley or wide field and
+of 5, 50 or 500 years; Run, Restart and "Halb so dick"; sliders for the thickness, the slope, the temperature and the
+sliding (off below 0 °C); a status line that tells how far the ice has come, what half the thickness did, the frozen
+bed and a stress no real glacier has (over 300 kPa); eight figures. The film stops where the surface has come one and a
+half thicknesses along. **Nothing is held**. "The trick": two charts, the creep over the depth and the speed over the
+thickness, ice against honey. No lesson linked. **No route**: the defaults carry the glacier; the port
+(`simulate/glacier.ts`) is held to the engine over nine glaciers. The page adds eight equations (seven in the
+mathematical background, one in how it is computed), fourteen with the checks'. No sound. The preview runs the five
+years again and again.
+
+**Left out, and said:** snow and melting, crevasses, the water at the bed, the valley's bends; the glacier gets neither
+thinner nor shorter, and the sliding is set, not computed.
+
+**Checked by** `tests/unit/test_experiment_glacier.py` (15 tests with their parameters): the figures above, the speed
+against the layers added up, the valley's balance of forces, the rest of the table to 3 %, Greve's 18.6 m with his own
+ice, the refusals. `glacier-page.test.tsx` (7 tests): the views and fourteen legends; the start's five years; half as
+thick; the frozen bed; the wide field; a slow glacier watched for longer; the preview. `simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/glacier.py`; read on 2026-12-22): `slab`, 2.105 m a year by Greve's eq. (6.13) with
+the table's `A`; `valley`, an eighth (Nye 1965); `thinner`, 34.4 % against 34 (Nishimura and others 2013); `cold`, 38.9 %
+against 38.75 (the table); `tube` (derived), 1.77 % of the bend in the top 50 of 137 m, where Perutz found the steel
+tube of the Jungfraufirn "rigid"; `aletsch` (derived), 205 m a year against 199, allowed 40 % since the slope enters
+with its cube.
+
+## The sunflower's spirals (`experiments.sunflower`)
+
+**The exhibit** (2026-12-22, the fourteenth series, row 43 of its plan). A sunflower's head from
+the front, every floret turned by one angle from the last: the reader turns the angle by
+hundredths of a degree, lets the head grow and counts the spirals at its rim. No model at the
+museum (nothing there of sunflowers, spirals of leaves or the golden angle), and the page says
+nothing of one.
+
+**The model** (`domain/experiments/phyllotaxis.py`, the page `sunflower`; the module is named after
+the subject). Vogel's of 1979: floret `n` stands `c·√n` from the middle in the direction `n·α`.
+Distances are the law of cosines and exact. The spirals are not drawn into it: at the rim the
+last floret is compared with every other; the two closest that are not on one ray give the two
+numbers, and a second set more than twice as loose as the first counts as not seen (the page's own
+rule, and said). The **narrowest place** is the smallest distance in the whole head over that of a
+honeycomb with the same area a floret, `d₀ = √(2π/√3)·c = 1.905·c`. `settle` is Douady and
+Couder's iteration of 1996: a new element where `Σ 1/d³` is least, the older ones moving out by
+`e^G`, `G` from 1 to 0.01 at the pace of six steps. Bounds: 90° to 180°, 10 to 1500 florets, 2 to
+200 elements.
+
+**What checking found.** Read: Prusinkiewicz and Lindenmayer, *The Algorithmic Beauty of Plants*
+(1990), chapter 4 (the authors' own copy); Swinton, Ochu and the MSI Turing's Sunflower Consortium,
+R. Soc. Open Sci. 3, 160091 (2016), at Europe PMC; Douady and Couder, J. theor. Biol. 178, 255
+(1996), Part I, and the abstract of their Phys. Rev. Lett. of 1992; Zhang and others on gerbera
+heads (PNAS 2021); Wikipedia's "Fermat's spiral", "Golden angle", "Phyllotaxis", "Parastichy",
+"Three-gap theorem", "Common sunflower", "Hurwitz's theorem", "Circle packing" and "Lucas number".
+**Not read**: Vogel's paper of 1979 and Ridley's of 1982 (behind a paywall); Vogel's formula is
+from the book. Three things in the plan's row hold only in part. **34 and 55** are a matter of
+size: on the golden angle 226 to 569 florets show them, 92 to 225 show 21 and 34, 570 to 1460 show
+55 and 89. **"Fills without gaps"**: the narrowest place keeps 84 % of a honeycomb's distance
+(florets 1 and 4), not all of it. And **real heads** do not always keep to it: of 768 reliable
+counts 565 were a Fibonacci number, 74 %; 25 twice one, 41 a Lucas number, 1 of the series 1, 4,
+5, 9; 136 none of these, 49 of them one short.
+
+**What it shows.** Of all hundredths of a degree from 90° to 180° 137.51° keeps the most room at 500
+florets, 84 %, and 99.51°, the Lucas numbers', is the second peak. At 137.3° the narrowest place is
+58 % and 21 arms stand out, at 137.6° 52 % with 34, at 120° there are three straight arms. For 55
+and 89 at the rim of 1000 florets the angle must lie between 137.49° and 137.52°. A set of `m`
+spirals comes closest at `n* = √5·m²/(4π)` florets, 206 for 34 and 538 for 55, always at
+`⁴√(3/5)` = 88 % of a honeycomb. The iteration opens with 180° and sways about 137.45° after a few
+dozen elements, the last 39 of them by at most 0.23°; Douady and Couder give 137.47°.
+
+**The page.** The head, its florets as discs and the spirals of the rim as lines, one hue a set; a
+small head also shows the angle between the last two florets. A set chosen alone has its spirals
+numbered round the rim, so the count is the reader's. Under it how far the last floret stands from
+its neighbour in every set over the number of florets, the sets taking over from each other.
+Run/Pause, Restart, "+1", five angles, which spirals to show, sliders for the angle (a hundredth of
+a degree) and the florets; a status line that counts, or says that there are only arms; three
+figures. **Nothing is held**: the numbers are in the title's line. "The trick": the narrowest place
+over every angle and over one degree, the iteration's angles, and the counts on real heads as bars.
+The running head is the play's own state, not the page's: with the charts below drawn again at every
+floret it grew at half the pace. Topics life and geometry; no lesson fits, so none is linked. **No
+route**: the defaults carry the head; the port (`simulate/sunflower.ts`) is held to the engine. The
+page adds seven equations (five and two), thirteen with the checks'. No sound. The preview grows a
+head and begins again.
+
+**Left out, and said:** florets of different sizes, the head's bulge, everything irregular; and the
+order is turned round: here new florets join at the rim, in a real head the outermost are the
+oldest. That auxin takes part is said, and that the process in the head is not fully settled.
+
+**Checked by** `tests/unit/test_experiment_sunflower.py` (24 tests with their parameters): every
+figure above, the ranges of the pairs floret by floret, the scan over 9001 angles, the search for
+the narrowest place against every pair, the page's approximate distance against the exact one, the
+refusals, the six checks and their words' figures. `sunflower-page.test.tsx` (7 tests) and
+`simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/sunflower.py`, read on 2026-12-22): `golden`, 137.50776°
+(Wikipedia); `rim`, 34 + 55 = 89 (Prusinkiewicz and Lindenmayer count them on a head); `lucas`,
+47 + 76 = 123 at 99.502° (Swinton's series, Douady and Couder's angle); `even` (derived), 88.011 %
+against the page's 88.005 % at 1454 florets, allowed 10⁻⁴; `spokes` (derived), florets 193 and 172
+at 137.3°, 57.727 %; `found`, 137.47° against 137.4505°, 0.014 % off, allowed 0.17 % for the sway
+that is left.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## How blood loads and unloads oxygen (`experiments.oxygen`)
+
+**The exhibit** (2026-12-22, the fourteenth series, row 44 of its plan). Twenty molecules of
+haemoglobin, four seats each, circle between the lung and the tissue: nearly every seat fills
+in the lung, just under one in four empties in a resting body, four in five in a working
+muscle. The reader sets the height, the breath, the tissue's pressure and pH, and the carrier.
+No model at the museum (the list has only the eye's own blood cells), and the page says nothing
+of one.
+
+**The model** (`domain/experiments/oxygen_binding.py`, the page `oxygen`). Hill's curve
+`S = pⁿ/(p₅₀ⁿ + pⁿ)` with `p₅₀` 26.6 mmHg and `n` 2.7; the tissue's `p₅₀·e^(1.2·(7.4 − pH))`;
+the lung by the alveolar gas equation, `0.21·(p₀ − 47) − (40/a)·(0.21 + 0.79/0.85)`, at `a` times
+the breath of rest and never below 0; the air `e^(6.63268 − 0.1112·h − 0.00149·h²)`, West's of
+1996. A litre hands over `201 ml·(S(p_L) − S(p_G))`, 150 g of haemoglobin at 1.34 ml. All in
+closed form, no time steps. Beside it Severinghaus' standard curve of 1979. A tissue's pressure
+above the lung's is taken as the lung's. Bounds: 0 to 9000 m, a breath of 1 to 8, 0.5 to
+150 mmHg, pH 6.8 to 7.4, `p₅₀` 1 to 100, `n` 1 to 4.
+
+**What checking found.** Read: Severinghaus' abstract at Europe PMC, which prints the equations;
+Collins and others 2015; Böning and others 2023; Burchert, Stringer, Dash and others 2025; the
+abstracts of West 1983, 1996 and 1999, Grocott 2009 and Schenkman 1997; the University of
+Michigan's notes on alveolar ventilation; Wikipedia's articles on the curve, Hill's equation,
+the Bohr effect, haemoglobin, foetal haemoglobin, myoglobin, the alveolar gas equation and the
+barometric formula. **Not read**: Hill 1910 and Severinghaus' paper itself (the page says so);
+the measurements at Zenodo, which refuses automated readers and was left alone. Myoglobin's
+2.8 mmHg stands in no source read: 2.39 was measured, on horses. The slope by acid is given as
+0.48 and as 1.2/ln 10 = 0.52; the page takes the second. The standard atmosphere is too low for
+Everest, West's formula about 2 % too high for the Alps. Hill's curve strays from the standard
+one by 3.1 points at 9 mmHg, by less than 0.7 from 20 mmHg on.
+
+**What it shows.** At rest 104 mmHg in the lung, 97.5 % loaded, 75.1 % left, 45.2 ml a litre,
+23 % of the load; at 20 mmHg and pH 7.2 156.9 ml, 80 %. On the Jungfraujoch, at a calm breath,
+half the pressure and still 85 %; on Everest a calm breath leaves nothing, 5.3 times as much
+35 mmHg, 67 % and 71 ml. 40 mmHg less in the lung cost 6 points, 20 less in the tissue free 43.
+Single seats give 39 ml at rest, and 74 for 132 at 20 mmHg. The carrier that would give most at
+rest is half full at 64.5 mmHg (114.3 ml); on Everest it would give 23, and the best there is
+half full at 26.3, almost our 26.6: the page leaves open whether that is chance.
+
+**The page.** The loop with its molecules, the lung and the tissue with a dot for every 2 mmHg;
+the curve with the lung's and the tissue's point, single seats and the standard curve; pressure
+and load over the height. Run/Pause, "Rest", "Work", "Everest"; four carriers (blood, single
+seats, a foetus's blood, myoglobin); six sliders; four status lines; seven figures. How many
+seats are taken is the model's, which ones empty the drawing's, and the caption says so. **Nothing
+is held.** "The trick": what a litre gives over the tissue's pressure, by three carriers. Topic
+life, no lesson. **No route**: the port (`simulate/oxygen.ts`) is held to the engine. The page
+adds seven equations, thirteen with the checks'. No sound.
+
+**Left out, and said:** the oxygen dissolved freely; that blood does not quite reach the lung's
+pressure; warmth; how much blood flows; what a body does about all this. No medical advice, nor
+any for climbing.
+
+**Checked by** `tests/unit/test_experiment_oxygen.py` (17 tests): every figure above; the best
+`p₅₀` against the whole range; West's air against 253 Torr on the summit; the pressure for as
+much as at rest; the refusals; the six checks and their words' figures. `oxygen-page.test.tsx`
+(6 tests) and `simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/oxygen.py`, read on 2026-12-22): `venous`, 74.95 % at 40 mmHg
+by the standard curve against 75.05, allowed 0.73 % (Severinghaus' ±0.0055); `muscle`, 31.98 % at
+20 mmHg against 31.65, allowed 1.7 %; `given` (derived), 46.3 ml against 45.2, allowed 4.8 %;
+`summit`, West's 35 mmHg against 34.6, allowed half a last digit; `acid`, 33.2 mmHg at pH 7.2 by
+Böning's coefficient against 33.8, allowed 2 %, as far as the two published slopes lie apart;
+`best` (derived), `201·tanh(n/4·ln(p_L/p_G))` = 114.3 ml, exact.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## A machine that learns from its mistakes (`experiments.perceptron`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md` #58; the topic information). Twenty dots, circles and
+squares, and a machine that is to say which is which from a dot's place alone. It divides the field by a straight line;
+after a wrong guess the line moves, after a right one nothing changes, and after 21 mistakes every dot is right. The
+reader shows it the dots one by one or from mistake to mistake, sets dots of their own, and finds the arrangement no line
+parts. No model at the museum: its list (`exponat_de.json`) has only a station that recognises faces, so the page names
+no museum. Title "Eine Maschine lernt aus Fehlern", short "Perzeptron"; `en` "A machine that learns from its mistakes",
+short "Perceptron".
+
+**The model** (`domain/experiments/perceptron.py`, the page `perceptron`). Rosenblatt's perceptron: `s = w₁x₁ + w₂x₂ + b`,
+"circle" where `s ≥ 0`; after a mistake `η·y·x` is added to the weights, else nothing (`go_on`, one dot after another in a
+fixed order, whole rounds). **Whole numbers**: the dots lie on a grid of `per` parts to a unit and the weights are counted
+in the grid's parts, so no rounding decides whether a dot lies on the line and the port's run is the engine's, bit for bit;
+`η` only scales what is shown. **The margin** (`margin`): the distance from the origin to the hull of the dots as
+`y·(x₁, x₂, 1)`, by Gilbert's, Johnson's and Keerthi's steps; nought means no line parts them. **The most mistakes**
+(`most`): Novikoff's `(R/γ)²`. **Two layers** (`layered`): "at least one", "not both", and both, nine weights by hand.
+**The boards**: a hidden line and dots thrown at least a gap away from it (Mulberry32, no two in one place), with 1000
+more that are never taught; the reader's own, up to 40; the four corners; Fisher's irises, setosa and versicolor by the
+lengths, versicolor and virginica by the widths. **The start**: twenty dots, gap 0.1, seed 5, step 1. Bounds: 2 to 100
+dots, gap 0.05 to 0.4, step 0.1 to 2. One request's cost: no route; the port's dearest call is the average over a hundred
+rules (`curve`), once per page.
+
+**What checking found.** Novikoff's limit holds in every order tried and is far from tight on a common board (107 against
+21; 2 to 30 in 400 orders). In the plane, with the threshold as third weight, it is reached exactly by two squares either
+side of the middle, which makes a check. Rosenblatt's own paper of 1958 lies behind a paywall and was not read, nor was
+Novikoff's of 1962; the rule and the limit are taken from Michael Collins's note and Wikipedia. Raschka's run on the
+second pair of irises (43 of 100 wrong at a step of 0.01) comes out only with rounding numbers: there, sums that are
+exactly nought fall to either side. In whole numbers it is 47, so no check quotes it. The first draft threw the 1000
+untaught dots without looking whether one lay on a taught dot; three did, and now none can.
+
+**What it shows.** The first dot, at −1.25 and 0.28, moves its sum by 2.64. Taught 5, 20 and 100 dots, the machine has 84,
+97 and 99.5 % of new dots right (100 rules' average). Of the corners' 16 patterns it learns 14; on "either or" it makes
+four mistakes a round from the third on and four sets of weights go round. Setosa and versicolor are parted after ten
+mistakes, in the sixth round nothing is wrong. Versicolor and virginica never are: after 25 rounds in the table's order 47
+of 100 stand wrong, shuffled once 7, for what it saw last counts most.
+
+**The page.** "Der Maschine Punkte zeigen": the field with the two sides, the line, dashed the line before the last
+mistake, a thick rim round what still stands wrong; the sum behind the last answer, each input's line as thick as it
+counts; the mistakes per round. Run («Zeigen»), «Alles vergessen», «Nächster Fehler», «Neue Reihenfolge»; five boards; 3,
+30 or 1000 dots a second; sliders for the dots, the gap and the step; the rule on request; own dots by a press or thrown;
+the corners pressed to change their kind, with one machine or two layers. **Nothing is held**: how it learns is the play.
+"The trick": the weights' length between the straight line it must reach and the root it cannot pass, and the share of
+new dots right over the dots taught. A kind has a shape beside its colour, and the words speak of circles and squares
+only, since the palette is the reader's. The page links to no lesson. **No route**: the defaults carry the start; the port
+(`simulate/perceptron.ts`) is held to the engine. The page adds six equations (five in the mathematical background, one in
+how it is computed), twelve with the checks'. No sound. The preview shows the start's dots, six a second.
+
+**Left out, and said:** Rosenblatt's cells wired at random in front, dots with the wrong label, learning in several layers
+(gradient descent is named in a sentence); and that a nerve cell shares only the basic idea.
+
+**Checked by** `tests/unit/test_experiment_perceptron.py` (33 tests with their parameters): the boards; the rule, dot by
+dot; the margin against every pair and triple tried; the limit in 400 orders and on 39 more rules; the corners' 16 and
+the six dots' 64 colourings, learnt exactly where the margin is above nought; the irises; the second layer; the untaught
+dots; the refusals; the checks and their words' figures. `perceptron-page.test.tsx` (10 tests): the views and twelve
+legends; from mistake to mistake and to the end; the settings; own dots; the corners with one machine and two layers; the
+flowers; four "Set it up"; the preview. `simulate.test.ts` holds the port.
+
+**Its checks** (six, `domain/checks/perceptron.py`; read on 2026-12-22): `iris`, the weight 1.82 per cm that Sebastian
+Raschka's published run ends with; `corners`, 14 of 16 patterns (Wikipedia, "Linear separability"); `colourings`, 32 of 64
+by the count of linear dichotomies `2·Σ C(n − 1, k)`; `layers`, "either or" on all four corners (de Wikipedia,
+"Perzeptron"); `pair` (derived), two mistakes where Novikoff's limit is two; `push` (derived), 2.64 as the first dot's
+length squared.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## Why mountains have roots (`experiments.iceberg`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md` #52; the topics earth and equilibrium). On a screen
+an iceberg floats in the sea, a mountain range on the mantle, and a land lies under an ice sheet. The reader cuts a
+slice off the top and the rest comes up: of 10 m off the iceberg 1.1 m are lost, of a kilometre off the mountains 167 m.
+No model at the museum (the list of 2026-12-17 has neither an iceberg nor isostasy), so the page names none. Title
+"Warum Berge Wurzeln haben", short "Bergwurzeln"; `en` "Why mountains have roots".
+
+**The model** (`domain/experiments/isostasy.py`, the page `iceberg`). Airy's block: the pressure under it is the
+pressure beside it, so `b = h·ρ/(ρu − ρ)` lie below for `h` above; a slice `e` lifts the rest by `e·ρ/ρu` and lowers the
+top by `e·(1 − ρ/ρu)`. Under flat land the crust is 30 km thick. The way there runs down as `e^(−t/τ)`: for the iceberg
+the page draws it without a unit of time (a real one bobs), for the mantle `τ = 4πη/(ρM·g·λ)` (Haskell's formula), with
+320 km and 2.2·10²⁰ Pa·s for the Alps (Mey and others 2016): 8457 years. An ice sheet of thickness `H` dents the land by
+`H·ρi/ρM`. No time step anywhere. Bounds: 0 to 10 km above, 300 kg/m³ to 50 less than what it floats on (at most
+5000), 0 to 5 km of ice, 100 to 5000 km, 10¹⁹ to 10²² Pa·s.
+
+**What checking found.** The root five to six times the height holds (exactly 5 with 2750 and 3300 kg/m³, Schlunegger and
+Kissling's), so do the iceberg's 89.5 % and the 150 to 200 m a removed kilometre costs. The Alps do not float by Airy
+alone: the crust reaches down about 55 km under them (Michailos and others 2023), where 2.5 km of mean height ask for
+42.5; Schlunegger and Kissling put the excess down to the diving European plate, and the page says it. Scandinavia rises
+by up to 11 mm a year (Wikipedia; its German page has 9), not "at most 9". The Swiss Alps rise by 1 to 2 mm a year
+(swisstopo, 1.7 at Davos), not "at most 1.5"; how much of it answers the ice is disputed (about 90 % in Mey and others
+2016, at most 60 % of the highest rates in the western Alps in Nocquet and others 2016). **Not read**: Wagner and others
+2012 (a robot check), Spada and others 2013, Sternai and others 2019, Turcotte and Schubert's book, Haskell 1935, Airy
+1855 and Pratt 1855 (only as quoted), the open textbook's chapter 9.4 (a robot check).
+
+**What it shows.** 50 m of iceberg stand on 425 m, 89.5 % of it under water (91.7 % in a lake); 2.5 km of mountains on
+12.5 km of root, 83.3 %. To level them 15 km of rock have to go; 1 km lower costs 6. At half a millimetre a year a
+kilometre takes 2 million years, over 200 times `τ`. 3000 m of ice dent the land by 834 m; with 2000 km and 5·10²⁰ Pa·s,
+`τ` is 3075 years, and after 10,000 years 801 m are done, 32 left, at 10.5 mm a year; with 3·10²⁰ it would be 2 mm, with
+10·10²⁰ 27. The width is assumed, so the match with 11 mm is luck too, and the page says it. Pratt's mountains would have
+rock of 2540 kg/m³.
+
+**The page.** "Oben abschneiden, unten steigt es nach": a choice of iceberg, mountains and land under ice. The block cut
+open to scale, dashed where it stood before the first cut; beside it the height left against what was cut off, afloat
+and on solid ground. Buttons for a slice off and a slice on, Run (the last rise once more) and "Alles zurück"; sliders
+for the height and the two densities; for the land the ice, its width and the mantle's viscosity, with "Eis schmelzen"
+and "Heute". A status line and four to seven figures. **Nothing is held**. "The trick": Airy's raft of three blocks. The
+lesson on first-order equations is linked. **No route**: the defaults carry the three; the port (`simulate/iceberg.ts`) is held to the engine over six
+blocks and five ice sheets. The page adds eight equations (seven in the mathematical background, one in how it is
+computed), fourteen with the checks'. No sound. The preview cuts 20 m off the iceberg, again and again.
+
+**Left out, and said:** the plate's stiffness, which spreads a load, so that a single mountain needs no root; that the ice
+melted slowly and the sea came in; when an iceberg turns over (that is `ship`'s matter).
+
+**Checked by** `tests/unit/test_experiment_iceberg.py` (19 tests with their parameters): the figures above, the balance
+of weights before and after a slice, the exponential against small steps, the refusals. `iceberg-page.test.tsx` (7
+tests): the drawings and fourteen legends; the iceberg's slice off and on; the mountains' kilometre; the land under the
+ice and today; the slider's end; the check cases; the preview. `simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/iceberg.py`; read on 2026-12-22): `nine_tenths`, 89.8 % with Lomonosov's densities
+against 90; `tibet`, 81.7 km of crust against 82 (Unsworth's lecture); `slice`, 0.167 km against 0.17 (Molnar and England
+1990); `alps` (derived), 25 km of root for a range twice as high as the Alps against "about 30" (Schlunegger and
+Kissling 2015), allowed 20 %; `clock`, 12,300 years against 12,000 (King 2019, who takes g = 10); `bothnia` (derived),
+10.5 mm a year against 11, allowed 30 %.
+
+## Why the afternoon coffee keeps one awake (`experiments.dose`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md` #45; the topic life). The reader pours one to eight
+cups into a day, sets how much caffeine each holds, how heavy the drinker is and how fast the body breaks it down, and
+watches the level in the blood climb for three quarters of an hour and then fall by half every four hours. Of the cup at
+19:00, half is still there at bedtime. No model at the museum (the list of 2026-12-17 has nothing on coffee, caffeine or
+medicines), so the page names none. Title "Wie lange der Kaffee wirkt", short "Koffein"; `en` "How long the coffee
+lasts". The page says in its first lines that every number is an average and gives no advice.
+
+**The model** (`domain/experiments/caffeine_kinetics.py`, the page `dose`). One compartment with an uptake in front of
+it: the cup waits in the stomach, `A' = −k_a·A`, and flows into the body's water, `(V·c)' = k_a·A − k_e·V·c`. Both
+solved in closed form, so the level after one cup is `F·D/V · k_a/(k_a − k_e) · (e^(−k_e·t) − e^(−k_a·t))`, the same two
+exponentials as the middle link of a decay chain; the peak sits at `t_max = ln(k_a/k_e)/(k_a − k_e)` and reaches
+`F·D/V · e^(−k_e·t_max)`. Because both equations are linear, the cups are added up, and a day drunk every day multiplies
+each cup by the geometric series `1/(1 − e^(−24·k_e))`. `k_e = ln2/t½`, `V = m·0.671 L/kg`, `F = 0.99`. No time step
+anywhere; only two hours are searched, the day's highest level (at one of the cups) and the hour the body falls under
+100 mg, the second by halving the last falling stretch fifty times. Bounds: 30 to 200 kg, a half-life of 1.5 to 16 h,
+0.3 to 1.2 L/kg, an uptake of 0.5 to 30 per hour, 0 to 8 cups, the first at hour 0 to 24, 0.5 to 12 h apart, 0 to 400 mg
+a cup, bedtime at hour 12 to 30.
+
+**What checking found.** The half-life of about 4 hours (2 to 8), the complete uptake, `V = 0.671 L/kg` and the peak
+after 30 to 120 minutes are EFSA's, in the version of the public consultation of January 2015; the final opinion at the
+publisher answers automated readers with 403 and was not read, nor was the Institute of Medicine's chapter of 2001,
+which stands behind a bot challenge (neither was worked round). The uptake rate is **not** measured: 4.52 per hour is
+chosen so that the peak falls at 45 minutes, the middle of EFSA's window; the 0.33 per minute of Liu and Xu 2026 would
+put it at 14 minutes, and the page says so. Smokers' 3.5 hours against non-smokers' 6.0, and the 11.5 hours at the end
+of a pregnancy, are Liu and Xu's too (open access). Wikipedia's "Bateman equation" is the decay chain's, not the
+pharmacokinetic Bateman function, so the page cites the chain and derives the rest itself. Plasma levels of 2 to 10 mg/L
+in coffee drinkers (Wikipedia) sit above the model's day: three cups of 90 mg reach 2.49, the low end of the range.
+
+**What it shows.** For 70 kg the body's water is 46.97 L and 0.173 of what is there goes an hour. One cup of 90 mg
+delivers 89, peaks after 45.0 minutes at 1.67 mg/L, with 81 of the 89 mg still in the body; at 50 kg the same cup
+reaches 2.33 mg/L. The usual day — 07:00, 13:00 and 19:00 — tops out at 2.49 mg/L at 19:45 and leaves 1.46 mg/L and
+68 mg at 23:00, exactly half of the last cup; the body is under the 100 mg EFSA names for sleep from 20:49. Drunk every
+day, bedtime rises by 1.6 % with a half-life of 4 hours, but by 31 % with 11.5, where 155 mg are left, 79 % of the last
+cup. Of an afternoon cup a smoker keeps 23 mg to a non-smoker's 41. Eight cups of 400 mg would give 24.3 mg/L, far
+outside what the linear kinetics cover (reported to 10 mg/kg), and the page says it.
+
+**The page.** "Der Kaffee am Nachmittag": the body with its stomach and its water, filling and emptying, and the day
+from 06:00 over 20 hours, with the cups as marks, the 100 mg line and bedtime. Buttons Run/Pause, Restart, "Bis zum
+Schlafengehen" and "Der übliche Tag"; sliders for the cups, the milligrams, the first cup, the hours between, the mass,
+the half-life and bedtime, at one, three and ten hours a second. A status line and eight figures. **Nothing is held**
+(every button sets the answer). "The trick": the same share goes every four hours, never the same milligrams. The lesson
+on first-order equations is linked. **No route**: the defaults carry the day; the port (`simulate/dose.ts`) is held to
+the engine over eleven days and thirteen hours. The page adds six equations (five in the mathematical background, one in
+how it is computed), twelve with the checks'. No sound. The preview runs the usual day and stands at 20:00, just past the
+third cup.
+
+**Left out, and said:** the metabolites, which work themselves; liver, brain and gut as rooms of their own; the time the
+caffeine takes to spread; a full stomach; children, newborns with half-lives up to 100 hours, and the ill. And above all
+the effect — habit, sleep pressure and the inner clock are in no equation here, so the page says what is in the body and
+never what that means for a reader.
+
+**Checked by** `tests/unit/test_experiment_dose.py` (13 tests with their parameters): the figures above, the halving
+between later hours, the peak against the derivative, the sum over the cups against one cup each, the geometric series,
+the refusals. `dose-page.test.tsx` (7 tests): the three drawings and twelve legends; the morning before the first cup;
+bedtime's 68 mg; the long half-life's 155; a day without coffee; the 100 mg line crossed; the check cases; the preview.
+`simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/dose.py`; read on 2026-12-22): `plasma`, 2.49 mg/L against the measured 2 to 10
+(Wikipedia), allowed the range's half width; `peak`, 45 minutes against EFSA's 30 to 120, likewise; `cmax` (derived),
+1.67 mg/L from the derivative set to naught; `bedtime`, 27.5 mg against 26.5 by the half-life alone, 4.0 % apart because
+the cup is counted at the hour it is drunk (`k_a/(k_a − k_e)` = 1.040), allowed 4.5 %; `smoker`, 0.572 against 0.561 for
+the two half-lives, 1.9 % by the same shift, allowed 2.2 %; `repeats` (derived), 1.30783 from `1/(1 − q)`, met to
+2·10⁻⁹.
+
+## How old is Ötzi? (`experiments.carbon`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md` #53; the topics earth and chance). The reader counts
+the carbon-14 left in Ötzi, in coal or in a sample of their own, decay by decay or atom by atom. The age's band narrows
+with every count, and the wood of known years says which calendar years fit. No model at the museum (the list of
+2026-12-17 has nothing on radiocarbon; its dice are `decay`'s model), so the page names none. Title "Wie alt ist Ötzi?",
+short "Ötzi"; `en` "How old is Ötzi?".
+
+**The model** (`domain/experiments/radiocarbon.py`, the page `carbon`). The share left is `F = (N − B)/(r·T)` from the
+counts of the sample and of a blank counted as long, the age `t = −8033·ln F` (Stuiver and Polach 1977), its error
+`8033·σ_F/F` with `σ_F = √(N + B)/(r·T)`. A share under twice its error is told as "older than", one under 200 years as
+"modern". 240 steps, each a Poisson draw from a seed (inversion up to a mean of 30, a rounded normal draw above it).
+Decays: Zagreb's scintillation counter, 50.30 counts a minute for 4.5 g and 0.87 without any, half an hour a step, five
+days in all. Atoms: the Alfred Wegener Institute's MICADAS, 3·10⁵ counts in 48 minutes on a standard of 1.3407 times the
+fresh sample, a blank of 0.18 % of a fresh sample, twelve seconds a step. The calendar: `p(J) ∝ exp(−(t −
+t_J)²/(2(σ_t²+σ_J²)))` on every tenth year of IntCal20 from 4200 to 6400 before 1950 (`radiocarbon_curve.py`, CC BY 4.0,
+credited on the page), `σ_J` 16 years throughout, the best years kept until they make 95.4 %. Bounds: 0 to 60,000 years,
+1 mg to 10 g, 0 to 50 % of fresh carbon.
+
+**What checking found.** The 5700 and 5568 years, the 8033, the 13.6 decays a minute and gram and the ETH's 4550 ± 27
+hold. "3350–3100 BC" does not: the ETH wrote 3359 to 3105 (Bonani and others 1994), today's curve gives 3361 to 3111.
+The Shroud of Turin was dropped, its paper unread. Wikipedia's "250 minutes for ± 80 years with a gram of benzene" does
+not hold as it stands (8 decays a minute make 2000 counts, ± 180 years) and is not used. **Not read**: Kutschera's paper
+on the Iceman (a robot check, left alone), Damon and others 1989, Aitken 1990 (only as Wikipedia quotes him).
+
+**What it shows.** Of a fresh sample's carbon-14 56.8 % are left in Ötzi: 4550 radiocarbon years, 4660 with the
+half-life of 5700. Five days of decays give ± 18 years, 48 minutes of atoms ± 23. The curve leaves 3361 to 3321 BC with
+36 % and 3241 to 3111 BC with 57 %: the wood is 510 to 760 years older than it shows. A gram of fresh carbon holds 59
+billion atoms, one carbon in 850 billion. One per cent of fresh carbon makes Ötzi 61 years younger, a sample of 34,000
+years some 4200, and coal look 37,000 years old. The counter ends at some 59,000 years in five days, the accelerator at
+51,000.
+
+**The page.** "Zählen, was übrig ist": the clock's curve with the share across and the age down, a hundred atoms and the
+counter; below it the calendar. Run, Restart, a new draw and the ETH's value (as published, never rounded); choices of
+the sample and of what is counted; sliders for the carbon, the fresh carbon and the age of one's own sample; a status
+line and seven or eight figures. A count's age is rounded to fives, tens or hundreds, as laboratories do. **Nothing is
+held**. "The trick": the clock is slow, and the tree rings correct it. The lesson on first-order equations is linked.
+**No route**: the defaults carry the start; the port (`simulate/carbon.ts`) is held to the engine over eleven counts and
+four calendars. The page adds seven equations (six in the mathematical background, one in how it is computed), thirteen
+with the checks'. No sound. The preview counts Ötzi's decays, again and again.
+
+**Left out, and said:** that plants take up a little less of the heavier carbon dioxide, the sea's old carbon in shells
+and fish, a laboratory's other errors, the bomb tests' carbon-14; and that nobody would give up grams of Ötzi for a
+counter.
+
+**Checked by** `tests/unit/test_experiment_carbon.py` (34 tests with their parameters), `carbon-page.test.tsx` (7 tests)
+and `simulate.test.ts` (14 tests).
+
+**Its checks** (six, `domain/checks/carbon.py`; read on 2026-12-22): `half`, 50.0 % after 5568 years; `atoms`, 58.6
+million in a milligram against 60 (Wikipedia's 1.2 in 10¹²), allowed 5 %; `scatter` (derived), 17.0 years against 17.7
+from the Alfred Wegener Institute's 1.9 ‰, allowed 5 %; `limit`, 52,158 years against Zagreb's 52,160; `contamination`,
+4162 years against Aitken's 4000, allowed 5 %; `iceman`, 3361 BC against the ETH's 3359.
+
+## The shadow of another world (`experiments.transit`)
+
+**The exhibit** (2026-12-22, the fourteenth series, `docs/plan.md` #54; the topics earth and light). A dark planet
+crosses its star's disc, the star's light dips under it, and transits are laid on top of one another until the dip
+stands out of the noise. Below it the star's wobble, which gives away a planet that never crosses. No model at the
+museum: the Explorer list of 2026-12-17 has nothing on planets of other stars, so the page names no museum. Title
+"Der Schatten eines fremden Planeten", short "Planet vor dem Stern"; `en` "The shadow of another world".
+
+**The model** (`domain/experiments/exoplanet_transit.py`, the page `transit`). **The disc**: brightness
+`I(r) = 1 − γ₁(1 − μ) − γ₂(1 − μ)²`, `μ = √(1 − r²)`, the sun's γ 0.47 and 0.23, HD 209458's 0.296 and 0.34 (Mandel
+and Agol 2002). **The light missing** (derived): ring by ring, each ring's covered arc `2·arccos((r² + z² − p²)/2rz)`
+weighed with its brightness, 64 steps, over the whole disc's light; `z` the distance of the middles in star radii,
+`p = R_p/R⋆`. **The path**: a circle seen `j` degrees off edge on, its size from the year by Kepler's third law,
+`z = (a/R⋆)·√(sin²ωt + (sin j·cos ωt)²)`; the duration `P/π·arcsin(R⋆√((1 + p)² − b²)/(a·cos j))` (Winn 2010,
+Eq. 14); seen from the share `(R⋆ + R_p)/a` of all directions. **The signal** (derived): `S = δ̄/σ·√(N·T)`, `σ` the
+error of one hour's mean, `δ̄` the mean loss over the transit; a planet counts from 7.1 and three transits, Kepler's
+rule. **The wobble**: `K = 2πa/P·m/(M + m)·cos j`. Bounds: 0.3 to 30 earth radii, a year of 0.5 to 10,000 days, the
+noise 1 to 10,000 ppm, at most 1000 transits.
+
+**What checking found.** The row was written from memory. An earth's "84 millionths" is its share of the sun's disc;
+before the bright middle it takes 104 millionths, 91 on average over the transit. HD 209458 b's drop is 1.7 % in English
+Wikipedia, 1.65 % in Mandel and Agol's fit to Hubble's data, 1.63 % here; the page writes 1.6 %. The star stands 157
+light-years off, not 150. 51 Pegasi's wobble was 59 m/s in 1995 and is 55.77 now. Kepler's figures for one transit
+of an earth differ from ours for a reason: Wikipedia's 2.7 is for 6.5 hours, the page's 4.4 for the whole 13.
+**Not read**: Mayor and Queloz 1995 in Nature, behind a paywall; its figures are the Nobel Committee's (2019) and
+Wikipedia's.
+
+**What it shows.** Before a lamp a metre across HD 209458 b is a 12 cm saucer, the earth a 9 mm pea. HD 209458 b: 1.63 %
+for 3.05 hours every 3.52 days, 0.52 star radii off the middle, 0.0468 au, seen from one direction in 8, 85 m/s,
+0.35 g/cm³, a signal of 39 in one night with the camera of 1999. The earth before the sun: 104 millionths for 13.1 hours,
+one direction in 213, at most 0.27° of tilt, 9 cm/s; Kepler gets 4.4 out of one transit and needs three, the camera of
+1999 a hundred and fifty years. Jupiter 1.25 %, 33 hours, once in 12 years, 12.5 m/s. TRAPPIST-1 e 0.6 % for 56
+minutes. 51 Pegasi b passes 6.35 star radii off the middle, never dims its star and moves it by 55 m/s.
+
+**The page.** "Ein Stern wird dunkler": the star and the planet to one scale, the disc darker to its edge, a ring round
+a planet too small to see; under it, on the same axis, the curve of the missing light and 48 measured points, each the
+mean of all transits so far. Below it the star's speed over one year with the 13 m/s of ELODIE as a band. A choice of
+planet, buttons for the camera of 1999, Kepler and CHEOPS; sliders for the hour, the transits, the radius, the year,
+the tilt and the noise; a planet changed by hand becomes "Ihr Planet" and keeps its mass. A transit takes 8 seconds,
+then the next is laid on top. Run and Restart; a status line; ten figures. **Nothing is held**: every number is the
+page's subject. "The trick": an earth's dip at one, four and sixteen transits, 92, 46 and 23 millionths of error to a
+point. No lesson fits, so none is linked. **No route**: the defaults carry the planet and the noise; the port
+(`simulate/transit.ts`) is held to the engine. The page adds nine equations (seven in the mathematical background, two in
+how it is computed), fifteen with the checks'. No sound. The preview runs HD 209458 b's first transit again and again.
+
+**Left out, and said:** paths that are no circles, the planet's own light and air, spots and flicker, the instruments'
+drift, other stars in the same picture; stars other than HD 209458 darken to their edge as the sun does.
+
+**Checked by** `tests/unit/test_experiment_transit.py` (61 tests with their parameters): every figure above, an even
+disc against Mandel and Agol's closed form, the noise that shrinks, the refusals, the six checks and their words'
+figures. `transit-page.test.tsx` (7 tests): the views and fifteen legends; the dip and the light after it; the earth
+with Kepler and with the camera of 1999; 51 Pegasi b; a planet changed by hand; two cases' "Set it up"; the preview.
+`simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/transit.py`; read on 2026-12-22): `depth`, 1.65 % against the page's 1.63, allowed
+1.5 % (Mandel and Agol 2002, a slightly different law for the edge); `duration`, 13.0 hours against 13.1, allowed 2 %
+(Gilliland et al. 2011, Winn 2010: the page counts from the first touch to the last); `distance`, 0.0467 au against
+0.0468 (Charbonneau et al. 2000); `wobble`, 55.77 m/s against 55.3, allowed 2 % (English Wikipedia, "51 Pegasi b", its
+mass to two figures); `middle` (derived), 104.2 millionths; `signal` (derived), 4.46 against 4.43 (Wikipedia's 29
+millionths in 6.5 hours, Tenenbaum et al. 2012).
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## Why one gets tired (`experiments.sleep`)
+
+**The exhibit** (2026-12-22, the fourteenth series, row 46 of its plan). A week awake and
+asleep: a sleep pressure climbs while one is awake and falls in sleep, and an inner clock
+raises and lowers the two marks at which one falls asleep and wakes. On day 2 something
+comes in between: a night without sleep (the start), a nap, night shifts or a flight across
+time zones. No model at the museum, and the page says nothing of one.
+
+**The model** (`domain/experiments/sleep_two_process.py`, the page `sleep`). Borbély's
+two-process model: `S = 1 − (1 − S₀)e^(−t/18.18 h)` awake, `S = S₀e^(−t/4.2 h)` asleep;
+asleep where `S` meets `H = 0.67 + A·C` from below, awake where it meets `L = 0.17 + A·C`
+from above, `A` 0.12; `C` a skewed wave of five sines (0.97, 0.22, 0.07, 0.03, 0.001).
+Closed forms between the thresholds, the crossing searched in six-minute steps and halved;
+three weeks before the one shown settle the habit. The clock's phase, 8.6 h, is the site's
+own choice, so that the usual waking falls on 7:00. A flight lands at noon of day 2 and the
+clock makes good an hour a day; a night shift runs from 22 to 6. Bounds: `rise_h` 10 to 40,
+`fall_h` 2 to 10, `swing` 0 to 0.25, 0 to 90 hours awake.
+
+**What checking found.** Read: Borbély, Daan, Wirz-Justice and Deboer 2016 (the reappraisal,
+full text; it prints no equation), Borbély 2022, Skeldon, Dijk and Derks 2014 (the
+equations), Rajdev and others 2013 (the wave), Hagenauer and Lee 2013 (Fig. 2's caption: the
+numbers), Åkerstedt and Gillberg's symposium report of 1981 at the CDC (full text), a
+transcript of Randy Gardner's interview at NPR; as abstracts Daan, Beersma and Borbély 1984,
+Åkerstedt and Gillberg in *Sleep* 4, Torsvall and others 1981. **Not read**: Borbély 1982 and
+the full text of 1984; the page says so. The working question, why one is more awake at
+seven than at four, **does not hold**: measured sleepiness peaks between 5 and 7, and the
+model has 16 points at four and 17 at seven. The page asks about noon and five instead. The climb is
+18.18 h, not 18.2. Skeldon and others print the third harmonic as 0.007, Rajdev as 0.07; the
+page takes the latter and names the difference, under five minutes at the waking.
+
+**What it shows.** The usual night 22:57 to 7:00, 8.06 h. The night without sleep: 18 points
+above the threshold at 5:41, 3 at 11:46, 28 at 23:00; then 8.6 h of sleep, half an hour more
+than usual, and after two nights 8.7. To bed at 7:00 after 24 h awake: 4.2 h; at 19:00: 11.0.
+A nap of an hour at 15:00 puts the night off to 0:49; before about 11:30 no nap is possible. A
+night shift leaves 4.45 h. Six zones east: 1:44 to 11:20; west: 20:29 to 2:32. Without a
+clock a day of 22.53 h. Six men in Stockholm at seven bedtimes: 0.6 h off on average.
+
+**The page.** The pressure over three days with the sleep shaded and the sleeper up or in
+bed, the week as seven rows, the points above the threshold over the week; Run/Pause,
+Restart, "5:00" and "12:00"; the disturbance as a choice, its own slider or two, and three for
+the sleeper (climb, fall, clock). A clock that swings too little for a fixed hour is said to.
+**Nothing is held**: a button sets the answer. "The trick": noon against five, then the length
+of sleep over the hour of going to bed with the seven measured points. Topics life and
+oscillation; the lesson first order. **No route**; the port (`simulate/sleep.ts`) is held to
+the engine. The page adds eight equations, fourteen with the checks'. No sound. The preview
+runs six hours a second over three days.
+
+**Left out, and said:** light, coffee, alarm clocks and will; the stages of sleep; the hours
+aboard; that night work may shift the clock a little; that pressure and clock influence each
+other. **Wrong, and said:** the afternoon's low point and the wakeful evening before sleep are
+not in the model, and Randy Gardner's "just over 14 hours" after 264 hours awake are little
+more than five here.
+
+**Checked by** `tests/unit/test_experiment_sleep.py` (24 tests), `sleep-page.test.tsx`
+(6 tests) and `simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/sleep.py`, read on 2026-12-22): `sleepiest`, 5.7 o'clock
+against the middle of "between 0500 and 0700", allowed an hour; `morning`, 0.52 against
+"approximately half", allowed 20 %; `evening`, 11.05 h against 672 minutes read off Fig. 3 by
+the site, 1.4 % off, allowed 6 %; `engineers`, 3.61 h less after a night shift against
+Torsvall's 3.3, 9.3 % off, allowed 15 %; `clockless` (derived), 22.53 h against two
+logarithms; `usual` (derived), 8.06 h against the night solved from its two ends.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+
+## Seeing sharply, near and far (`experiments.eye`)
+
+**The exhibit** (2026-12-22, the fourteenth series, row 47 of its plan). An eye in section
+before a book and a mountain, and below it what that eye sees. The reader makes the eyeball
+longer or shorter, ages it, moves the book, narrows the pupil and sets a glass before it. The
+model at the museum is an eye whose lens changes its shape for near and far, with a large and a
+small eyeball and glasses to set right what they do; the page has the same, the title is its own.
+
+**The model** (`domain/experiments/eye_accommodation.py`, the page `eye`). Emsley's reduced eye:
+one surface of 60 dioptres, 1.67 mm behind the cornea, index 4/3 behind it, the retina
+22.22 mm further back; `x` mm too long make `K = −60·x/(22.22 + x)`. Light from `d` arrives with
+`−1/d`, through a glass 12 mm before the eye with `W/(1 − 0.012·W)`. The lens adds what is asked,
+from 0 to `18.5 − 0.3·age` (Hofstetter's average). What is missing times the pupil's width is the
+angle of the disc a point becomes; the acuity left is `1/(1 + ΔD²)`, given only for pupils of 2 to
+5 mm. The drawn lens has the measured radii at 0 and 6 dioptres, its curvature taken evenly
+between and beyond. Closed forms, no time steps. Bounds: −2 to 4 mm, 10 to 80 years, ±12 dioptres,
+the book at 7 cm to 2 m, a pupil of 1 to 8 mm.
+
+**What checking found.** Read in full: Strasburger, Bach and Heinrich 2018 (which prints
+Blendowske's formula); Xiang and others 2021; Atchison and Charman 2025; Zhang and others 2024;
+course notes that give Emsley's numbers (Devine Vision Tech, "Schematic eyes"); Wikipedia on
+vertex distance, near and far point, accommodation, dioptre, presbyopia, myopia, farsightedness
+and the pinhole. Abstracts only: Atchison and others 2004, Anderson and others 2008, Dubbelman
+2005. **Not read**: Emsley 1955, Hofstetter 1950, Duane 1922, Blendowske 2015; two of the archives
+refused automated readers and were left alone. The plan's "1 mm ≈ −2.7 D" is −2.58 for a
+millimetre too much and 2.83 for one too little; measured, 0.35 mm go with a dioptre, the model
+gives 0.38. Hofstetter's formula says what people still call sharp: instruments find about 2.5
+dioptres at 40 instead of 6.5 (Anderson's fit), and the page says so. 22.22 mm are not the eye's
+length, which is 23.9 with the 1.67 before the model's surface.
+
+**What it shows.** At the start, 1.5 mm too long and 30 years old: −3.79 dioptres, sharp from 7.5
+to 26 cm, the mountain blurred by 52 minutes of arc, 1.7 moons, 0.27 mm on the retina; the glass
+−3.97, ground as −4. The fitting eye sees from 10.5 cm on at 30 and has a book at 25 cm until 48;
+at 60 it needs 3.75 dioptres to read, while the short-sighted eye reads at 23 to 26 cm without its
+glasses. A hole of 1 mm leaves a quarter of the blur, 13 minutes.
+
+**The page.** The eye to scale with the light of both things (the mountain's solid, the book's
+dashed) and, enlarged, the disc each leaves on the retina; the view in true
+angles, 10° wide, its lights exactly the discs reckoned, the rest blurred by a bell of the same
+spread (the caption says its edge is softer); the sharp distances over the age. Restart, "Fit
+glasses", "Pinhole"; what it looks at; three eyes; five sliders; one status line for each thing;
+eight figures. The drawn lens eases to its place in about a second, slower than an eye's, the
+figures stand at once. **Nothing is held.** "The trick": counted in dioptres every eye has a
+window; the lens's age sets its width, the eyeball's length its place, and a glass slides it back.
+Topics life and light, no lesson. **No route**: the port (`simulate/eye.ts`) is held to the
+engine. The page adds nine equations, fifteen with the checks'. No sound.
+
+**Left out, and said:** diffraction (about 5 minutes of arc at the 1 mm hole); astigmatism; that
+the pupil narrows for near things; a cornea or a lens that bends too strongly. No advice for
+anybody's eyes.
+
+**Checked by** `tests/unit/test_experiment_eye.py` (23 tests): every figure above, the width of
+the disc against the light cone's by similar triangles, the glass against light from the far
+point, the refusals, the six checks and their words' figures. `eye-page.test.tsx` (8 tests) and
+`simulate.test.ts` (3 tests).
+
+**Its checks** (six, all sourced, `domain/checks/eye.py`, read on 2026-12-22): `fits`, 22.22 mm;
+`longer`, 0.35 mm a dioptre in 88 people against 0.38, allowed the interval's 0.05; `thirty`,
+about 11 cm (Duane) against 10.5, allowed half a centimetre; `glasses`, −8.84 for −8 on the eye
+against −8.85, the source having cut off, not rounded; `blur`, 6 minutes of arc against 5.8,
+allowed half a minute; `lens`, 9.75 mm at 3 dioptres against 9.52, allowed the standard error, 0.24.
+
+**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## The link previews
 

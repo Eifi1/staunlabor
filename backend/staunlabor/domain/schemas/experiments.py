@@ -4309,6 +4309,339 @@ class EntropyIn(_In):
     block: int = Field(ge=1, le=8, default=3)
 
 
+# ── a secret agreed in public ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/keys.ts``).
+
+
+class KeysIn(_In):
+    """The page's start, bounded as the engine's ``Exchange`` (``key_exchange.py``):
+    the public prime and base, the two secrets and that of somebody in the
+    middle; the contest's prime in binary digits and the seed of its secrets."""
+
+    p: int = Field(ge=5, le=101, default=23)
+    g: int = Field(ge=2, le=100, default=5)
+    a: int = Field(ge=1, le=100, default=6)
+    b: int = Field(ge=1, le=100, default=15)
+    m: int = Field(ge=1, le=100, default=9)
+    bits: int = Field(ge=5, le=256, default=16)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1976)
+
+
+# ── how big is the earth? ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/eratosthenes.ts``).
+
+
+class EratosthenesIn(_In):
+    """The page's start, bounded as the engine's ``Trial`` (``eratosthenes.py``):
+    the two sticks' latitudes and how far the northern stands east, the third
+    stick, the latitude under the noon sun, the reading in mm, how the ground is
+    measured and the stadion in m (the sticks a degree apart, which the engine
+    checks)."""
+
+    south_deg: float = Field(ge=-65, le=65, default=24.0889)
+    north_deg: float = Field(ge=-65, le=65, default=31.1975)
+    east_deg: float = Field(ge=-60, le=60, default=-3.0)
+    third_deg: float = Field(ge=-65, le=65, default=53.55)
+    sun_deg: float = Field(ge=-24, le=24, default=23.73)
+    error_mm: float = Field(ge=0, le=50, default=5.0)
+    measure: Literal["north", "direct", "stadia"] = "north"
+    stadion_m: float = Field(ge=150, le=210, default=185.0)
+
+
+# ── growth that levels off ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/yeast.ts``).
+
+
+class YeastIn(_In):
+    """The page's start, bounded as the engine's ``Flask`` (``logistic_growth.py``):
+    how fast a little yeast grows, a share of itself an hour, the most the flask
+    holds, the yeast sown, the harvest an hour and the hour it begins."""
+
+    r_per_h: float = Field(ge=0.01, le=3, default=0.5355)
+    capacity: float = Field(ge=10, le=10_000, default=665.0)
+    start: float = Field(ge=0.01, le=10_000, default=9.925908374101178)
+    harvest_per_h: float = Field(ge=0, le=10_000, default=0.0)
+    harvest_from_h: float = Field(ge=0, le=1_000, default=18.0)
+
+
+# ── seeing sharply, near and far ─────────────────────────────────────────────
+# No route: the page asks the port (``simulate/eye.ts``).
+
+
+class EyeIn(_In):
+    """The page's start, bounded as the engine's ``Eye`` (``eye_accommodation.py``):
+    how much longer the eyeball is than fits, its age, the glass before it, how far
+    the book is held, the pupil and what the eye looks at."""
+
+    extra_mm: float = Field(ge=-2, le=4, default=1.5)
+    age: float = Field(ge=10, le=80, default=30.0)
+    glass_d: float = Field(ge=-12, le=12, default=0.0)
+    book_m: float = Field(ge=0.07, le=2, default=0.25)
+    pupil_mm: float = Field(ge=1, le=8, default=4.0)
+    looks_at: Literal["book", "mountain"] = "book"
+
+
+# ── why one gets tired ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/sleep.ts``).
+
+
+class SleepIn(_In):
+    """The page's start, bounded as the engine's ``Sleeper`` (``sleep_two_process.py``):
+    how slowly the sleep pressure climbs and falls, how far the inner clock moves the
+    thresholds, and what disturbs the week."""
+
+    rise_h: float = Field(ge=10, le=40, default=18.18)
+    fall_h: float = Field(ge=2, le=10, default=4.2)
+    swing: float = Field(ge=0, le=0.25, default=0.12)
+    what: Literal["usual", "awake", "nap", "shift", "flight"] = "awake"
+    awake_h: float = Field(ge=0, le=90, default=40.0)
+    nap_at: float = Field(ge=8, le=21, default=15.0)
+    nap_h: float = Field(ge=0.1, le=3, default=1.0)
+    nights: float = Field(ge=1, le=5, default=4.0)
+    zones: float = Field(ge=-12, le=12, default=6.0)
+
+
+# ── how long the coffee lasts ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/dose.ts``).
+
+
+class DoseIn(_In):
+    """The page's start, bounded as the engine's ``Day`` (``caffeine_kinetics.py``):
+    the drinker's mass, the half-life of their caffeine, the water it spreads in
+    and how fast a cup goes over; then the cups, the first one's hour, the hours
+    between them, their caffeine and when the drinker goes to bed."""
+
+    mass_kg: float = Field(ge=30, le=200, default=70.0)
+    half_life_h: float = Field(ge=1.5, le=16, default=4.0)
+    volume_l_per_kg: float = Field(ge=0.3, le=1.2, default=0.671)
+    absorb_per_h: float = Field(ge=0.5, le=30, default=4.52)
+    cups: int = Field(ge=0, le=8, default=3)
+    first_h: float = Field(ge=0, le=24, default=7.0)
+    every_h: float = Field(ge=0.5, le=12, default=6.0)
+    mg: float = Field(ge=0, le=400, default=90.0)
+    bed_h: float = Field(ge=12, le=30, default=23.0)
+
+
+# ── how far is a star? ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/parallax.ts``).
+
+
+class ParallaxIn(_In):
+    """The page's start: one of the engine's stars (``stellar_parallax.py``) and
+    how well its parallax is measured, milliarcseconds, as Bessel did."""
+
+    star: Literal["proxima", "barnard", "cygni", "vega", "regulus", "polaris"] = "cygni"
+    error_mas: float = Field(ge=0.005, le=60_000, default=20.0)
+
+
+# ── the sunflower's spirals ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/sunflower.ts``).
+
+
+class SunflowerIn(_In):
+    """The page's start, bounded as the engine's ``Head`` (``phyllotaxis.py``):
+    the turn from floret to floret and how many there are."""
+
+    angle_deg: float = Field(ge=90, le=180)
+    florets: int = Field(ge=10, le=1500, default=500)
+
+
+# ── the surfer who throws dice ───────────────────────────────────────────────
+# No route: the page asks the port (``simulate/surfer.ts``).
+
+
+class SurferIn(_In):
+    """The page's start, bounded as the engine (``page_rank.py``): one of its
+    webs, the link farm's pages, the probability of following a link and the
+    seed of the dice."""
+
+    network: Literal["eleven", "three", "ring"] = "eleven"
+    farm: int = Field(ge=0, le=12, default=0)
+    d: float = Field(ge=0, le=1, default=0.85)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1998)
+
+
+# ── chance in heredity ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/drift.ts``).
+
+
+class DriftIn(_In):
+    """The page's start, bounded as the engine's ``Population`` (``genetic_drift.py``):
+    the flies of a bottle, the variant's share at the start and the dice's seed."""
+
+    animals: int = Field(ge=2, le=100, default=16)
+    share: float = Field(gt=0, lt=1, default=0.5)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1956)
+
+
+# ── the glacier flows ────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/glacier.ts``).
+
+
+class GlacierIn(_In):
+    """The page's start, bounded as the engine's ``Glacier`` (``glacier_flow.py``): the
+    ice's thickness, its slope and temperature, the sliding's share of the speed and
+    whether it lies in a valley."""
+
+    thickness_m: float = Field(ge=20, le=1000, default=800.0)
+    slope_deg: float = Field(ge=0.5, le=15, default=2.7)
+    temperature_c: float = Field(ge=-30, le=0, default=0.0)
+    slide_share: float = Field(ge=0, le=0.9, default=0.28)
+    valley: bool = True
+
+
+# ── how old Ötzi is ──────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/carbon.ts``).
+
+
+class CarbonIn(_In):
+    """The page's start (``radiocarbon.py``): the radiocarbon age the ETH found for Ötzi
+    and its error, years, the carbon in the counter, g, and the first count's seed."""
+
+    age: float = Field(ge=0, le=60_000, default=4550.0)
+    error: float = Field(ge=0, le=10_000, default=27.0)
+    grams: float = Field(ge=0.001, le=10, default=4.5)
+    seed: int = Field(ge=0, le=0xFFFFFFFF, default=1991)
+
+
+# ── why mountains have roots ─────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/iceberg.ts``).
+
+
+class FloatingBlockIn(_In):
+    """A block at rest, bounded as the engine's ``Block`` (``isostasy.py``): how far it
+    stands above what it floats on, its density and that of what it floats on."""
+
+    height_m: float = Field(ge=0, le=10_000, default=2500.0)
+    density: float = Field(ge=300, le=4950, default=2750.0)
+    under: float = Field(ge=350, le=5000, default=3300.0)
+
+
+class IceSheetIn(_In):
+    """An ice sheet on the land, bounded as the engine's ``Sheet``: the ice's thickness,
+    the mantle's density, the load's width and the mantle's viscosity."""
+
+    ice_m: float = Field(ge=0, le=5000, default=3000.0)
+    under: float = Field(ge=967, le=5000, default=3300.0)
+    width_km: float = Field(ge=100, le=5000, default=2000.0)
+    viscosity: float = Field(ge=1e19, le=1e22, default=5e20)
+
+
+class IcebergIn(_In):
+    """The page's start: its iceberg, its mountain range and Scandinavia's ice sheet."""
+
+    berg: FloatingBlockIn
+    mountain: FloatingBlockIn
+    sheet: IceSheetIn
+
+
+# ── the wave nobody notices at sea ───────────────────────────────────────────
+# No route: the page asks the port (``simulate/tsunami.ts``).
+
+
+class TsunamiIn(_In):
+    """The page's start, bounded as the engine's ``Tsunami`` (``shallow_water_wave.py``):
+    the depth of the open sea and off the coast, over how far the floor rises, the
+    crest at sea, the time from crest to crest and whether the trough comes first."""
+
+    sea_m: float = Field(ge=1000, le=8000, default=4000.0)
+    coast_m: float = Field(ge=5, le=1000, default=20.0)
+    rise_km: float = Field(ge=0, le=600, default=200.0)
+    height_m: float = Field(ge=0.01, le=5, default=0.5)
+    period_min: float = Field(ge=5, le=60, default=20.0)
+    trough_first: bool = False
+
+
+# ── the shortest round trip ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/salesman.ts``).
+
+
+class SalesmanIn(_In):
+    """The page's start, bounded as the engine (``travelling_salesman.py``): one
+    of its boards, the pins on it where they are to be chosen, and the seed of
+    the thrown ones."""
+
+    board: Literal["swiss", "random", "ring", "burma", "hundred"] = "swiss"
+    n: int = Field(ge=4, le=12, default=10)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1954)
+
+
+# ── a machine that learns from its mistakes ──────────────────────────────────
+# No route: the page asks the port (``simulate/perceptron.ts``).
+
+
+class PerceptronIn(_In):
+    """The page's start, bounded as the engine (``perceptron.py``): one of its
+    boards; for the one with a hidden rule the dots taught, how far they stay
+    from it and its seed; and the size of a step."""
+
+    board: Literal["rule", "own", "corners", "iris", "mixed"] = "rule"
+    n: int = Field(ge=2, le=100, default=20)
+    gap: float = Field(ge=0.05, le=0.4, default=0.1)
+    seed: int = Field(ge=0, le=2**32 - 1, default=5)
+    step: float = Field(gt=0, le=10, default=1.0)
+
+
+# ── how blood loads and unloads oxygen ──────────────────────────────────────
+# No route: the page asks the port (``simulate/oxygen.ts``).
+
+
+class OxygenIn(_In):
+    """The page's start, bounded as the engine's ``Blood`` (``oxygen_binding.py``):
+    the height and how many times as much air as at rest is breathed, the oxygen
+    pressure and pH where the blood gives, and the carrier: half full at which
+    pressure, how strongly its seats help one another, how far acid shifts it."""
+
+    height_m: float = Field(ge=0, le=9_000, default=0.0)
+    breathing: float = Field(ge=1, le=8, default=1.0)
+    tissue_mmhg: float = Field(ge=0.5, le=150, default=40.0)
+    tissue_ph: float = Field(ge=6.8, le=7.4, default=7.4)
+    p50_mmhg: float = Field(ge=1, le=100, default=26.6)
+    hill: float = Field(ge=1, le=4, default=2.7)
+    bohr: float = Field(ge=0, le=3, default=1.2)
+
+
+# ── reckoning with switches ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/adder.ts``).
+
+
+class AdderIn(_In):
+    """The page's start, bounded as the engine's ``Switches`` (``binary_adder.py``):
+    the two numbers on the eight switches and the ninth, a carry into the ones;
+    the wider row's places and the seed its two numbers are drawn from."""
+
+    a: int = Field(ge=0, le=15, default=6)
+    b: int = Field(ge=0, le=15, default=7)
+    one: int = Field(ge=0, le=1, default=0)
+    width: int = Field(ge=1, le=64, default=40)
+    seed: int = Field(ge=0, le=2**32 - 1, default=1946)
+
+
+# ── the machine of four rules ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/turing.ts``).
+
+
+class TuringIn(_In):
+    """The page's start, bounded as the engine's ``Machine`` (``turing_machine.py``):
+    the cards, two rules each, and the squares that say 1 on the tape
+    beforehand, counted from the head."""
+
+    code: str = Field(pattern=r"^([01][LR][A-FH]){2}(_([01][LR][A-FH]){2}){0,5}$", default="1RB1LB_1LA1RH")
+    ones: list[Annotated[int, Field(ge=-6, le=6)]] = Field(default_factory=list, max_length=13)
+
+
+# ── the shadow of another world ──────────────────────────────────────────────
+# No route: the page asks the port (``simulate/transit.ts``).
+
+
+class TransitIn(_In):
+    """The page's start: one of the engine's planets (``exoplanet_transit.py``) and
+    the error of an hour's mean brightness, millionths, as the camera of 1999 had it."""
+
+    world: Literal["osiris", "pegasi", "trappist", "earth", "jupiter"] = "osiris"
+    noise_ppm: float = Field(ge=1, le=10_000, default=564.0)
+
+
 # ── the pages' starting point ────────────────────────────────────────────────
 
 
@@ -4542,7 +4875,27 @@ class ExperimentsDefaultsOut(_Out):
     lights: LightsIn
     hamming: HammingIn
     entropy: EntropyIn
+    keys: KeysIn
+    eratosthenes: EratosthenesIn
+    yeast: YeastIn
+    dose: DoseIn
+    drift: DriftIn
+    surfer: SurferIn
+    sunflower: SunflowerIn
+    salesman: SalesmanIn
+    perceptron: PerceptronIn
+    oxygen: OxygenIn
+    adder: AdderIn
+    turing: TuringIn
+    sleep: SleepIn
     #: The exhibit's meter: digital, ± this many amperes.
+    parallax: ParallaxIn
+    tsunami: TsunamiIn
+    glacier: GlacierIn
+    iceberg: IcebergIn
+    carbon: CarbonIn
+    transit: TransitIn
+    eye: EyeIn
     meter_range_a: float
     #: How long a page waits after the last slider step before asking.
     settle_s: float

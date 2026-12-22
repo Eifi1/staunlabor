@@ -34,10 +34,11 @@ Pure arithmetic and a file write: no database, no settings, nothing random.
 from __future__ import annotations
 
 import importlib
+import itertools
 import json
 import math
 import sys
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
@@ -425,6 +426,47 @@ lights_out = importlib.import_module("staunlabor.domain.experiments.lights_out")
 hamming_code = importlib.import_module("staunlabor.domain.experiments.hamming_code")
 # How much is in a message: the page's name and the engine's module are both ``entropy``.
 entropy = importlib.import_module("staunlabor.domain.experiments.entropy")
+# A secret agreed in public: the page's name is ``keys``, the engine's module ``key_exchange``.
+key_exchange = importlib.import_module("staunlabor.domain.experiments.key_exchange")
+# How big is the earth: the page's name and the engine's module are both ``eratosthenes``.
+eratosthenes = importlib.import_module("staunlabor.domain.experiments.eratosthenes")
+# The glacier flows: the page's name is ``glacier``, the engine's module ``glacier_flow``.
+glacier_flow = importlib.import_module("staunlabor.domain.experiments.glacier_flow")
+# How old Ötzi is: the page's name is ``carbon``, the engine's modules ``radiocarbon`` and its curve.
+radiocarbon = importlib.import_module("staunlabor.domain.experiments.radiocarbon")
+radiocarbon_curve = importlib.import_module("staunlabor.domain.experiments.radiocarbon_curve")
+# Why mountains have roots: the page's name is ``iceberg``, the engine's module ``isostasy``.
+isostasy = importlib.import_module("staunlabor.domain.experiments.isostasy")
+# The wave nobody notices at sea: the page's name is ``tsunami``, the engine's module ``shallow_water_wave``.
+shallow_water_wave = importlib.import_module("staunlabor.domain.experiments.shallow_water_wave")
+# The shortest round trip: the page's name is ``salesman``, the engine's module ``travelling_salesman``.
+travelling_salesman = importlib.import_module("staunlabor.domain.experiments.travelling_salesman")
+# The sunflower's spirals: the page's name is ``sunflower``, the engine's module ``phyllotaxis``.
+phyllotaxis = importlib.import_module("staunlabor.domain.experiments.phyllotaxis")
+# The surfer who throws dice: the page's name is ``surfer``, the engine's module ``page_rank``.
+page_rank = importlib.import_module("staunlabor.domain.experiments.page_rank")
+# How far is a star: the page's name is ``parallax``, the engine's module ``stellar_parallax``.
+stellar_parallax = importlib.import_module("staunlabor.domain.experiments.stellar_parallax")
+# The shadow of another world: the page's name is ``transit``, the engine's module ``exoplanet_transit``.
+exoplanet_transit = importlib.import_module("staunlabor.domain.experiments.exoplanet_transit")
+# Growth that levels off: the page's name is ``yeast``, the engine's module ``logistic_growth``.
+logistic_growth = importlib.import_module("staunlabor.domain.experiments.logistic_growth")
+# Chance in heredity: the page's name is ``drift``, the engine's module ``genetic_drift``.
+genetic_drift = importlib.import_module("staunlabor.domain.experiments.genetic_drift")
+# A machine that learns from its mistakes: the page's name and the engine's module are both ``perceptron``.
+perceptron = importlib.import_module("staunlabor.domain.experiments.perceptron")
+# The machine of four rules: the page's name is ``turing``, the engine's module ``turing_machine``.
+turing_machine = importlib.import_module("staunlabor.domain.experiments.turing_machine")
+# Reckoning with switches: the page's name is ``adder``, the engine's module ``binary_adder``.
+binary_adder = importlib.import_module("staunlabor.domain.experiments.binary_adder")
+# How blood loads oxygen: the page's name is ``oxygen``, the engine's module ``oxygen_binding``.
+oxygen_binding = importlib.import_module("staunlabor.domain.experiments.oxygen_binding")
+# How long the coffee lasts: the page's name is ``dose``, the engine's module ``caffeine_kinetics``.
+caffeine_kinetics = importlib.import_module("staunlabor.domain.experiments.caffeine_kinetics")
+# Why one gets tired: the page's name is ``sleep``, the engine's module ``sleep_two_process``.
+sleep_two_process = importlib.import_module("staunlabor.domain.experiments.sleep_two_process")
+# Seeing sharply, near and far: the page's name is ``eye``, the engine's module ``eye_accommodation``.
+eye_accommodation = importlib.import_module("staunlabor.domain.experiments.eye_accommodation")
 
 TARGET = ROOT / "frontend/src/features/experiments/simulate/engine-cases.json"
 #: Points kept per curve: enough to see a curve that went wrong, few enough that
@@ -12680,6 +12722,26 @@ def _second_series(out: dict[str, Any]) -> None:
     _lights_cases(out)
     _hamming_cases(out)
     _entropy_cases(out)
+    _keys_cases(out)
+    _parallax_cases(out)
+    _tsunami_cases(out)
+    _glacier_cases(out)
+    _iceberg_cases(out)
+    _carbon_cases(out)
+    _surfer_cases(out)
+    _sunflower_cases(out)
+    _salesman_cases(out)
+    _perceptron_cases(out)
+    _eratosthenes_cases(out)
+    _yeast_cases(out)
+    _drift_cases(out)
+    _oxygen_cases(out)
+    _dose_cases(out)
+    _adder_cases(out)
+    _turing_cases(out)
+    _sleep_cases(out)
+    _transit_cases(out)
+    _eye_cases(out)
 
 
 #: Who sorts faster?: the page's twenty cards from 1945, sorted and reversed;
@@ -13083,6 +13145,880 @@ def _entropy_cases(out: dict[str, Any]) -> None:
         "texts": [text(typed) for typed in ENTROPY_TEXTS],
         "merges": [[list(w), [asdict(m) for m in e.merges_of(w)]] for w in ENTROPY_WEIGHTS],
         "blocks": [[p, n, asdict(e.blocks(p, n))] for p in ENTROPY_SHARES for n in range(1, e.MOST_BLOCK + 1)],
+    }
+
+
+#: A secret agreed in public: the page's exchange, Wikipedia's, the smallest
+#: prime at its ends, a base that comes round after three steps and one after two,
+#: a secret that calls 1, the largest prime; the powers round the clock for good
+#: and weak bases; powers up to a product just below 2⁵³; the shorter way with a
+#: leap and without; the contest at five lengths and the seeds' ends.
+KEYS_EXCHANGES = (
+    key_exchange.Exchange(),
+    key_exchange.Exchange(a=4, b=3),
+    key_exchange.Exchange(p=5, g=2, a=1, b=4, m=3),
+    key_exchange.Exchange(p=7, g=4, a=2, b=5, m=3),
+    key_exchange.Exchange(p=31, g=5, a=20, b=13, m=30),
+    key_exchange.Exchange(p=23, g=22, a=7, b=8, m=1),
+    key_exchange.Exchange(p=29, g=11, a=17, b=28, m=2),
+    key_exchange.Exchange(p=101, g=2, a=99, b=64, m=50),
+)
+#: One contest of every length, so every safe prime is met, and the seeds' ends.
+KEYS_DUELS = (*((bits, 1976) for bits in range(5, 27)), (16, 0), (26, 2**32 - 1))
+
+
+def _keys_cases(out: dict[str, Any]) -> None:
+    k = key_exchange
+    names = ("LEAST_BITS", "MOST_DUEL_BITS", "MOST_BITS", "TRIES_PER_S", "YEAR_S")
+    out["keys"] = {
+        "constants": {name: getattr(k, name) for name in names},
+        "primes": [n for n in range(k.LEAST_PRIME, k.MOST_PRIME + 1) if k.is_prime(n)],
+        "exchanges": [{"exchange": asdict(e), "figures": asdict(k.figures(e))} for e in KEYS_EXCHANGES],
+        "cycles": [[p, g, list(k.cycle(p, g))] for p, g in ((23, 5), (23, 2), (31, 5), (101, 2), (5, 4))],
+        "duels": [[bits, seed, asdict(k.duel(bits, seed))] for bits, seed in KEYS_DUELS],
+        "works": [[bits, asdict(k.work(bits))] for bits in (5, 16, 27, 128, 200, 256)],
+    }
+
+
+#: How big is the earth: Syene and Alexandria in 240 BC; Cleomedes' round numbers
+#: in stadia, the sun straight over the southern stick; Lugano and Hamburg at an
+#: equinox, and in June from place to place; both sides of the equator; a degree
+#: apart and read so badly that no girth is the most; the corners, a low sun and
+#: the furthest longitude; the third stick between the two and south of both. The
+#: ground between latitudes, and the ball's and the disc's shadows along a meridian.
+ERATOSTHENES_TRIALS = (
+    eratosthenes.Trial(),
+    eratosthenes.Trial(24.0, 31.2, 0.0, 53.55, 24.0, 5.0, "stadia", 185.0),
+    eratosthenes.Trial(46.005, 53.55, 1.0475, 24.0889, 0.0, 5.0, "north", 157.0),
+    eratosthenes.Trial(46.005, 53.55, 1.0475, 50.0, 23.44, 0.0, "direct", 157.0),
+    eratosthenes.Trial(-33.9, 12.3, 20.0, -50.0, -10.0, 12.5, "direct", 150.0),
+    eratosthenes.Trial(40.0, 41.0, 0.0, 64.0, 5.0, 20.0, "north", 210.0),
+    eratosthenes.Trial(-65.0, 65.0, 60.0, 65.0, -24.0, 50.0, "direct", 210.0),
+)
+ERATOSTHENES_ARCS = ((0.0, 90.0), (0.0, 1.0), (64.0, 65.0), (53.55, 46.005), (-30.0, 30.0))
+
+
+def _eratosthenes_cases(out: dict[str, Any]) -> None:
+    m = eratosthenes
+    lats = (-65.0, 0.0, 23.73, 40.0, 65.0)
+    out["eratosthenes"] = {
+        "constants": {name: getattr(m, name) for name in ("MOST_LAT_DEG", "LEAST_APART_DEG")},
+        "trials": [
+            {"trial": asdict(t), "figures": asdict(m.figures(t)), "disc": [[x, m.disc_shadow_m(t, x)] for x in lats]}
+            for t in ERATOSTHENES_TRIALS
+        ],
+        "arcs": [[a, b, m.meridian_m(a, b)] for a, b in ERATOSTHENES_ARCS],
+        "shadows": [[z, m.shadow_m(z)] for z in (-60.0, 0.0, 7.2, 45.0, 89.0)],
+    }
+
+
+#: How far is a star: the page's six with each instrument; 61 Cygni begun a quarter
+#: of a year late and on a day between; a star over the earth's path, one in its plane
+#: on its best day, a third of the way and on the blind one; the bounds' corners. Each
+#: with its figures and where it is seen over the year, with its own motion and without.
+PARALLAX_TRIALS = (
+    *(stellar_parallax.star(name) for name in stellar_parallax.STARS),
+    *(stellar_parallax.star("cygni", e) for e in stellar_parallax.INSTRUMENTS.values()),
+    stellar_parallax.star("polaris", 0.97),
+    replace(stellar_parallax.star("cygni"), first_day=238.0),
+    replace(stellar_parallax.star("cygni"), first_day=30.5, parallax_mas=313.6),
+    stellar_parallax.Trial(100.0, 200.0, 90.0, 30.0, -40.0, 10.0, 5.0),
+    stellar_parallax.Trial(100.0, 0.0, 0.0, 30.0, -40.0, 79.0 + 365.25 / 4, 5.0),
+    stellar_parallax.Trial(100.0, 0.0, 0.0, 30.0, -40.0, 100.0, 5.0),
+    stellar_parallax.Trial(100.0, 0.0, 0.0, 30.0, -40.0, 79.0, 5.0),
+    stellar_parallax.Trial(0.01, 360.0, -90.0, 20_000.0, -20_000.0, 0.0, 60_000.0),
+    stellar_parallax.Trial(5_000.0, 123.4, -12.3, -20_000.0, 20_000.0, 366.0, 0.005),
+)
+PARALLAX_YEARS = (0.0, 0.2, 0.5, 0.75, 1.0, 2.0)
+
+
+def _parallax_cases(out: dict[str, Any]) -> None:
+    m = stellar_parallax
+    out["parallax"] = {
+        "constants": {name: getattr(m, name) for name in ("INSTRUMENTS", "LEAST_ERROR_MAS", "MOST_ERROR_MAS")},
+        "stars": {name: asdict(m.star(name, 1.0)) for name in m.STARS},
+        "trials": [
+            {
+                "trial": asdict(t),
+                "figures": asdict(m.figures(t)),
+                "places": [[y, list(m.wobble_mas(t, y)), list(m.seen_mas(t, y))] for y in PARALLAX_YEARS],
+            }
+            for t in PARALLAX_TRIALS
+        ],
+        "distances": [[ly, asdict(m.star("barnard", ly=ly))] for ly in (4.0, 11.4, 1_000.0, 300_000.0)],
+        "reaches": [[e, m.reach_ly(e)] for e in m.INSTRUMENTS.values()],
+        "suns": [[day, m.sun_deg(day)] for day in (0.0, 79.0, 366.0)],
+    }
+
+
+#: The glacier flows: the page's glacier, half as thick, on a wide field, frozen to its
+#: bed above and below -10 °C, the checks' glaciers and both ends of every slider.
+GLACIERS = (
+    glacier_flow.Glacier(),
+    glacier_flow.Glacier(thickness_m=400.0),
+    glacier_flow.Glacier(valley=False),
+    glacier_flow.Glacier(temperature_c=-1.0),
+    glacier_flow.Glacier(100.0, 10.0, -10.0, 0.0, False),
+    glacier_flow.Glacier(137.0, 4.0, 0.0, 0.0, False),
+    glacier_flow.Glacier(300.0, 5.0, -18.0, 0.5, True),
+    glacier_flow.Glacier(1000.0, 15.0, 0.0, 0.9, False),
+    glacier_flow.Glacier(20.0, 0.5, -30.0, 0.0, True),
+)
+
+
+def _glacier_cases(out: dict[str, Any]) -> None:
+    m = glacier_flow
+
+    def one(g: Any) -> dict[str, Any]:
+        shares = (0.0, 0.25, 0.5, 0.9, 1.0)
+        return {
+            "glacier": asdict(g),
+            "figures": asdict(m.figures(g)),
+            "speeds": [[x, m.speed_m_a(g, x * g.thickness_m)] for x in shares],
+            "film": m.film_years(g, 50.0),
+        }
+
+    out["glacier"] = {
+        "constants": {name: getattr(m, name) for name in ("GLEN", "HONEY", "OUT_OF_SIGHT", "MOST_KPA")},
+        "sets": [one(g) for g in GLACIERS],
+        "soft": [[t, m.rate_factor(t)] for t in (0.0, -2.0, -5.0, -9.9, -10.0, -20.0, -30.0)],
+        "shapes": [[n, x, m.shape(n, x)] for n in (m.HONEY, m.GLEN) for x in (0.0, 0.3, 0.5, 1.0)],
+    }
+
+
+#: How old Ötzi is: his carbon, coal, a fresh sample, an old one with fresh carbon in it
+#: and next to nothing in the counter.
+CARBON_SAMPLES = (
+    radiocarbon.Sample(),
+    radiocarbon.Sample(dead=True),
+    radiocarbon.Sample(age=0.0),
+    radiocarbon.Sample(age=34_000.0, fresh_percent=1.0),
+    radiocarbon.Sample(age=20_000.0, grams=0.1, fresh_percent=5.0),
+)
+
+
+def _carbon_cases(out: dict[str, Any]) -> None:
+    m = radiocarbon
+
+    def counted(s: Any, name: str, seed: int) -> dict[str, Any]:
+        method = m.METHODS[name]
+        r = m.run(s, method, seed)
+        steps = (1, 2, 7, 40, 240)
+        return {
+            "sample": asdict(s),
+            "method": name,
+            "seed": seed,
+            "share": m.share_in(s),
+            "oldest": [m.oldest(s, method, k) for k in steps],
+            "counts": r.counts[::20],
+            "blanks": r.blanks[::20],
+            "dated": [[k, asdict(m.measure(s, method, r.counts[k], r.blanks[k], k))] for k in steps],
+        }
+
+    def calendar(age: float, error: float) -> dict[str, Any]:
+        found = m.calibrate(age, error)
+        return {"age": age, "error": error, "found": None if found is None else asdict(found)}
+
+    names = ("LIBBY_MEAN_LIFE", "HALF_LIFE", "MODERN_PER_MIN", "YEAR_MIN", "PRESENT", "STEPS", "SIGMAS")
+    more = ("MODERN_AGE", "CURVE_ERROR", "CERTAIN")
+    curve = ("CURVE_FROM", "CURVE_STEP", "CURVE_AGES")
+    out["carbon"] = {
+        "constants": {name: getattr(m, name) for name in names + more}
+        | {name: getattr(radiocarbon_curve, name) for name in curve},
+        "methods": {name: asdict(method) for name, method in m.METHODS.items()},
+        "runs": [counted(s, name, 1991 + k) for k, s in enumerate(CARBON_SAMPLES) for name in m.METHODS],
+        "last_seed": counted(m.Sample(), "atoms", 0xFFFFFFFF),
+        "atoms": m.atoms_in(0.002, m.share_at(4550.0)),
+        "calendars": [calendar(a, e) for a, e in ((4550.0, 27.0), (4550.0, 200.0), (4000.0, 10.0), (20_000.0, 50.0))],
+        "year_bc": m.year_bc(5310),
+    }
+
+
+#: Why mountains have roots: the page's iceberg and mountain, the checks' blocks, a block
+#: worn down to nothing and one hardly lighter than what it floats on.
+FLOATING_BLOCKS = (
+    isostasy.ICEBERG,
+    isostasy.Block(),
+    isostasy.Block(50.0, 920.0, 1025.0),
+    isostasy.Block(5000.0, 2800.0, 3100.0),
+    isostasy.Block(0.0),
+    isostasy.Block(8000.0, 2900.0, 3100.0),
+)
+#: The page's ice sheet, King's, no ice at all and both ends of the sliders.
+ICE_SHEETS = (
+    isostasy.Sheet(),
+    isostasy.Sheet(3000.0, 3300.0, 1000.0, 1e21),
+    isostasy.Sheet(ice_m=0.0),
+    isostasy.Sheet(4000.0, 3300.0, 500.0, 2e21),
+    isostasy.Sheet(4000.0, 3300.0, 4000.0, 1e20),
+)
+
+
+def _iceberg_cases(out: dict[str, Any]) -> None:
+    m = isostasy
+
+    def block(b: Any) -> dict[str, Any]:
+        slices = (0.0, 10.0, 1000.0, -1000.0)
+        return {
+            "block": asdict(b),
+            "figures": asdict(m.block_figures(b)),
+            "slices": [[e, m.lift_m(b, e), m.top_lower_m(b, e)] for e in slices],
+        }
+
+    def sheet(s: Any) -> dict[str, Any]:
+        years = (0.0, 1000.0, m.TODAY_YEARS, 30_000.0)
+        return {"sheet": asdict(s), "years": [[y, asdict(m.sheet_figures(s, y))] for y in years]}
+
+    names = ("ICE", "NORMAL_CRUST_M", "G", "YEAR_S", "ALPS_WIDTH_KM", "ALPS_VISCOSITY", "TODAY_YEARS", "RESTED")
+    out["iceberg"] = {
+        "constants": {name: getattr(m, name) for name in names},
+        "blocks": [block(b) for b in FLOATING_BLOCKS],
+        "sheets": [sheet(s) for s in ICE_SHEETS],
+        "alps_years": m.relax_years(m.ALPS_VISCOSITY, m.ALPS_WIDTH_KM, m.MANTLE),
+        "ways": [[a, b, x, m.on_the_way(a, b, x)] for a, b in ((833.0, 0.0), (-8.9, 3.0)) for x in (0.0, 0.7, 6.0)],
+    }
+
+
+#: The wave nobody notices at sea: the page's wave, its trough first, an edge and a
+#: steep rise in the floor, the checks' seas, a short and a long period, a level floor.
+TSUNAMI_WAVES = (
+    shallow_water_wave.Tsunami(),
+    shallow_water_wave.Tsunami(trough_first=True),
+    shallow_water_wave.Tsunami(rise_km=0.0),
+    shallow_water_wave.Tsunami(rise_km=50.0, coast_m=10.0),
+    shallow_water_wave.Tsunami(4600.0),
+    shallow_water_wave.Tsunami(3200.0, 200.0, 400.0, 1.0, 10.0),
+    shallow_water_wave.Tsunami(3200.0, 200.0, 0.0, 1.0, 10.0),
+    shallow_water_wave.Tsunami(4000.0, 20.0, 400.0, 0.5, 10.0),
+    shallow_water_wave.Tsunami(8000.0, 5.0, 100.0, 5.0, 60.0, True),
+    shallow_water_wave.Tsunami(1000.0, 1000.0, 600.0, 0.01, 5.0),
+)
+
+
+def _tsunami_cases(out: dict[str, Any]) -> None:
+    m = shallow_water_wave
+
+    def run(t: Any) -> dict[str, Any]:
+        r = m.crossing(t)
+        last = len(r.levels) - 1
+        return {
+            "wave": asdict(t),
+            "cells": len(r.x_km),
+            "steps": len(r.levels),
+            "step_s": r.step_s,
+            "ship": r.ship,
+            "brink": r.brink,
+            "x_km": list(r.x_km[::25]),
+            "levels": [[n, list(r.levels[n][::25])] for n in (0, 1, last // 3, 2 * last // 3, last)],
+            "figures": asdict(m.figures(t, r)),
+            "depths": [[x, m.depth_at(t, x)] for x in (0.0, 400.0, 425.0, 630.0)],
+        }
+
+    out["tsunami"] = {
+        "constants": {name: getattr(m, name) for name in ("OCEAN_KM", "SHIP_KM", "STRIP_KM", "SMALL", "WIND_S")},
+        "runs": [run(t) for t in TSUNAMI_WAVES],
+        "speeds": [[h, m.speed(h), m.green(4000.0, h)] for h in (0.5, 20.0, 4000.0)],
+        "shoalings": [
+            [period, h, m.shoaling(period, 4000.0, h)]
+            for period in (m.WIND_S, 1200.0)
+            for h in (4000.0, 50.0, 20.0, 5.0)
+        ],
+    }
+
+
+#: The shortest round trip: the towns all, the ten of the start, eight and four;
+#: thrown pins at three seeds, the largest among them; the circle, whose legs are
+#: alike; ``burma14``; the hundred. The searches: to the end, on into nothing, and
+#: begun among a hundred.
+SALESMAN_BOARDS = (
+    *(("swiss", n, 1954) for n in (4, 8, 10, 12)),
+    ("random", 12, 1954),
+    ("random", 10, 1958),
+    ("random", 12, 2**32 - 1),
+    ("ring", 5, 0),
+    ("ring", 12, 0),
+    ("burma", 10, 0),
+    ("hundred", 10, 1954),
+    ("hundred", 10, 1955),
+)
+SALESMAN_SEARCHES = (
+    ("swiss", 8, 0, (1, 100, 2519, 2520, 9_999)),
+    ("swiss", 10, 0, (181_440,)),
+    ("ring", 5, 0, (12,)),
+    ("burma", 10, 0, (3_000, 5_000)),
+    ("hundred", 10, 1954, (500,)),
+)
+
+
+def _salesman_cases(out: dict[str, Any]) -> None:
+    m = travelling_salesman
+
+    def rule(name: str, n: int, seed: int, start: int) -> dict[str, Any]:
+        board = m.board(name, n, seed)
+        tour = m.nearest(board.km, start)
+        after, _ = m.untangled(board.km, tour)
+        lengths = [m.length(board.km, t) for t in (tour, after)]
+        return {
+            "board": name,
+            "n": n,
+            "seed": seed,
+            "start": start,
+            "nearest": tour,
+            "once": m.untangle(board.km, tour),
+            "untangled": after,
+            "lengths": lengths,
+            "crossings": m.crossings(board.points, tour),
+            "mean": m.mean_length(board.km),
+            "bound": m.lower_bound(board.km, lengths[1]),
+        }
+
+    def stops(name: str, n: int, seed: int, at: tuple[int, ...]) -> list[list[Any]]:
+        km = m.board(name, n, seed).km
+        search, seen = m.begin(km), []
+        for tried in at:
+            search = m.go_on(km, search, tried - search.tried)
+            seen.append([tried, asdict(search)])
+        return seen
+
+    names = ("SWISS", "BOARDS", "LEAST_PINS", "MOST_PINS", "SIDE_KM", "RADIUS_KM", "BINS")
+    out["salesman"] = {
+        "constants": {name: getattr(m, name) for name in names},
+        "boards": [
+            {"board": name, "n": n, "seed": seed, "is": asdict(m.board(name, n, seed))}
+            for name, n, seed in SALESMAN_BOARDS
+            if name != "hundred"
+        ],
+        "rules": [rule(name, n, seed, start) for name, n, seed in SALESMAN_BOARDS for start in (0, 3)],
+        "shortest": [
+            {"board": name, "n": n, "seed": seed, "is": asdict(m.shortest(m.board(name, n, seed).km))}
+            for name, n, seed in SALESMAN_BOARDS
+            if name != "hundred"
+        ],
+        "searches": [
+            {"board": name, "n": n, "seed": seed, "stops": stops(name, n, seed, at)}
+            for name, n, seed, at in SALESMAN_SEARCHES
+        ],
+        "counts": [[n, m.tours(n), m.steps(n)] for n in (*range(3, 31), 100)],
+    }
+
+
+#: A machine that learns from its mistakes: the page's twenty dots, the fewest and the
+#: most, the narrowest gap and the widest, the largest seed; the reader's own first
+#: dots; the corners; both pairs of irises. The lessons: mistake by mistake, to the
+#: end, and on where there is none; in the order they come and shuffled.
+PERCEPTRON_BOARDS = (
+    ("rule", 20, 0.1, 5),
+    ("rule", 2, 0.05, 1),
+    ("rule", 100, 0.05, 36),
+    ("rule", 50, 0.4, 2**32 - 1),
+    ("own", 20, 0.1, 5),
+    ("corners", 20, 0.1, 5),
+    ("iris", 20, 0.1, 5),
+    ("mixed", 20, 0.1, 5),
+)
+
+
+def _perceptron_cases(out: dict[str, Any]) -> None:
+    m = perceptron
+
+    def lesson(name: str, n: int, gap: float, seed: int, shuffled: int) -> dict[str, Any]:
+        at = m.board(name, n, gap, seed)
+        row = m.order(len(at.dots), shuffled)
+        now, stops = m.Lesson(), []
+        for looks, to_mistake in ((1, False), (len(row), True), (7, False), (2 * len(row), True), (3_000, False)):
+            now = m.go_on(at, row, now, looks, to_mistake)
+            stop = {"looks": looks, "to_mistake": to_mistake, "is": asdict(now), "done": m.done(at, now)}
+            stops.append({**stop, "right": m.right_on(at, now.weights, at.dots)})
+        return {
+            "board": name,
+            "n": n,
+            "gap": gap,
+            "seed": seed,
+            "order": shuffled,
+            "row": row,
+            "stops": stops,
+            "shown": m.shown(at, now.weights, 0.2),
+            "lengths": m.lengths(at, row, 30),
+        }
+
+    def board(name: str, n: int, gap: float, seed: int) -> dict[str, Any]:
+        at = m.board(name, n, gap, seed)
+        numbers = {"margin": m.margin(at), "reach": m.reach(at), "most": m.most(at)}
+        return {"board": name, "n": n, "gap": gap, "seed": seed, "is": asdict(at), **numbers}
+
+    def colouring(kinds: tuple[int, ...]) -> list[Any]:
+        at = m.own([(x, y, kind) for (x, y, _), kind in zip(m.OWN, kinds, strict=True)])
+        taught = m.go_on(at, m.order(6, 0), m.Lesson(), 10_000)
+        return [kinds, m.margin(at), taught.mistakes]
+
+    names = (
+        *("BOARDS", "LEAST_DOTS", "MOST_DOTS", "LEAST_GAP", "MOST_GAP", "SIDE", "MOST_OWN", "OWN_PER", "FRESH"),
+        *("ROUNDS", "OWN", "CORNERS", "FIRST", "SECOND", "LAST"),
+    )
+    first = m.go_on(m.board("rule"), m.order(20, 0), m.Lesson(), 1)
+    out["perceptron"] = {
+        "constants": {name: getattr(m, name) for name in names},
+        "boards": [board(*k) for k in PERCEPTRON_BOARDS],
+        "lessons": [lesson(*k, shuffled) for k in PERCEPTRON_BOARDS for shuffled in (0, 3)],
+        "colourings": [colouring(kinds) for kinds in itertools.product((1, -1), repeat=6)],
+        "fresh": m.fresh(0.1, 5)[:5],
+        "curve": m.curve(0.1),
+        "joined": asdict(m.joined(first)),
+        "layered": [[x, y, m.layered(x, y)] for x in (0, 0.5, 1) for y in (0, 0.5, 1)],
+    }
+
+
+#: The sunflower's spirals: the page's angles, small, usual and largest heads on
+#: each; the last head that shows 34 and 55 and the first with 55 and 89; Douady and
+#: Couder's 151.135° and an angle like any other; the bounds' corners, where the
+#: florets stand on straight spokes.
+SUNFLOWER_HEADS = (
+    *(
+        phyllotaxis.Head(angle, florets)
+        for angle in (phyllotaxis.GOLDEN_DEG, phyllotaxis.LUCAS_DEG, 137.3, 137.5, 137.6, 120.0)
+        for florets in (10, 100, 500, 1500)
+    ),
+    phyllotaxis.Head(florets=569),
+    phyllotaxis.Head(florets=570),
+    phyllotaxis.Head(151.135, 800),
+    phyllotaxis.Head(160.71, 700),
+    phyllotaxis.Head(130.0, 100),
+    phyllotaxis.Head(90.0, 10),
+    phyllotaxis.Head(180.0, 1500),
+)
+
+
+def _sunflower_cases(out: dict[str, Any]) -> None:
+    p = phyllotaxis
+    names = ("GOLDEN_DEG", "LUCAS_DEG", "HONEYCOMB", "LEAST_FLORETS", "MOST_FLORETS", "SEEN", "COUNTED")
+    out["sunflower"] = {
+        "constants": {name: getattr(p, name) for name in names},
+        "heads": [
+            {
+                "head": asdict(head),
+                "figures": asdict(p.figures(head)),
+                "apart": [[n, m, p.apart(n, m, head.angle_deg)] for n, m in ((4, 3), (10, 1), (400, 34), (1500, 89))],
+            }
+            for head in SUNFLOWER_HEADS
+        ],
+        "settled": p.settle(100),
+    }
+
+
+#: The surfer who throws dice: the three webs at the usual d, never bored and
+#: always; the farm at its least, at the six pages that take the first place and
+#: at its largest; two loops nothing leads out of; a web without a link. The
+#: runs: the page's, one that is never bored, one on the farm, one on the web
+#: without a link, one to the end of the counting.
+_ELEVEN = page_rank.NETWORKS["eleven"]
+SURFER_WEBS = (
+    *((links, 0, d) for links in page_rank.NETWORKS.values() for d in (0.85, 0.0, 0.5, 0.99, 1.0)),
+    *((_ELEVEN, farm, 0.85) for farm in (1, 5, 6, 12)),
+    (page_rank.NETWORKS["ring"], 6, 0.85),
+    (_ELEVEN, 12, 1.0),
+    (((1,), (0,), (3,), (2,), (0,)), 0, 0.85),
+    (((1,), (0,), (3,), (2,), (0,)), 0, 1.0),
+    (((), (), ()), 0, 0.85),
+)
+SURFER_RUNS = (
+    (_ELEVEN, 0, 0.85, 1998, (0, 1, 2, 3, 21, 1_000, 100_000)),
+    (_ELEVEN, 0, 1.0, 7, (1, 40, 700)),
+    (_ELEVEN, 6, 0.3, 2**32 - 1, (5, 2_000)),
+    (((), (), ()), 0, 0.5, 0, (9, 300)),
+)
+
+
+def _surfer_cases(out: dict[str, Any]) -> None:
+    p = page_rank
+
+    def stops(links: Any, d: float, seed: int, at: tuple[int, ...]) -> list[list[Any]]:
+        walk, seen = p.begin(links, seed), []
+        for clicks in at:
+            walk = p.surf(links, d, walk, clicks - walk.clicks)
+            seen.append([clicks, asdict(walk)])
+        return seen
+
+    out["surfer"] = {
+        "constants": {name: getattr(p, name) for name in ("NETWORKS", "MOST_FARM", "MOST_CLICKS", "MOST_ROUNDS")},
+        "webs": [
+            {
+                "links": links,
+                "farm": farm,
+                "d": d,
+                "whole": p.web(links, farm),
+                "figures": asdict(p.figures(p.web(links, farm), d)),
+                "rounds": p.rounds(p.web(links, farm), d, 40),
+            }
+            for links, farm, d in SURFER_WEBS
+        ],
+        "runs": [
+            {"links": links, "farm": farm, "d": d, "seed": seed, "stops": stops(p.web(links, farm), d, seed, at)}
+            for links, farm, d, seed, at in SURFER_RUNS
+        ],
+        "toggled": [[a, b, p.toggle(_ELEVEN, a, b)] for a, b in ((0, 5), (1, 2), (4, 0), (4, 3), (10, 9))],
+    }
+
+
+#: Growth that levels off: Carlson's flask; harvests that last and that empty it, the
+#: largest exactly, one begun below the watershed and one above it, one of a stock at
+#: just half; more sown than the flask holds, harvested or not; as much sown; half of
+#: it; the engine's corners. Each with its figures and the amount and growth over the
+#: hours, before the harvest, in it and after the last.
+YEAST_FLASKS = (
+    logistic_growth.Flask(),
+    logistic_growth.Flask(harvest_per_h=50.0),
+    logistic_growth.Flask(harvest_per_h=89.0),
+    logistic_growth.Flask(harvest_per_h=90.0),
+    logistic_growth.Flask(harvest_per_h=100.0),
+    logistic_growth.Flask(harvest_per_h=50.0, harvest_from_h=4.0),
+    logistic_growth.Flask(harvest_per_h=50.0, harvest_from_h=5.0),
+    logistic_growth.Flask(0.5, 800.0, 10.0, 100.0, 18.0),
+    logistic_growth.Flask(0.5, 800.0, 10.0, 100.0, 2.0),
+    logistic_growth.Flask(0.5, 800.0, 400.0, 100.0, 0.0),
+    logistic_growth.Flask(0.3, 400.0, 1000.0),
+    logistic_growth.Flask(0.3, 400.0, 1000.0, 150.0, 0.0),
+    logistic_growth.Flask(1.5, 100.0, 100.0, 20.0, 6.5),
+    logistic_growth.Flask(0.1, 1000.0, 500.0),
+    logistic_growth.Flask(0.01, 10_000.0, 0.01, 10_000.0, 1_000.0),
+    logistic_growth.Flask(3.0, 10.0, 10_000.0, 0.0, 0.0),
+)
+YEAST_HOURS = (0.0, 2.5, 7.8, 18.0, 18.25, 24.0, 40.0, 44.0, 45.0, 122.5, 1_000.0)
+
+
+def _yeast_cases(out: dict[str, Any]) -> None:
+    g = logistic_growth
+
+    def one(f: Any) -> dict[str, Any]:
+        amounts = [g.amount(f, h) for h in YEAST_HOURS]
+        return {
+            "flask": asdict(f),
+            "figures": asdict(g.figures(f)),
+            "hours": [[h, n, g.growth(f, n)] for h, n in zip(YEAST_HOURS, amounts, strict=True)],
+        }
+
+    out["yeast"] = {
+        "constants": {name: getattr(g, name) for name in ("CARLSON", "MOST_H", "PEARL_START")},
+        "sets": [one(f) for f in YEAST_FLASKS],
+        "free": [[h, g.free(g.Flask(), h)] for h in YEAST_HOURS],
+        "per_unit": [list(p) for p in g.per_unit()],
+    }
+
+
+#: Chance in heredity: Buri's sixteen flies and the nine they drift like, the checks'
+#: bottles, a single copy, all but one, the fewest flies and the most, each with its
+#: figures and what the model expects; and runs from a seed, some to the end, with a
+#: generation's copies, its count and two bottles' flies at every stop.
+DRIFT_BOTTLES = ((16, 0.5), (9, 0.5), (10, 0.2), (50, 0.01), (2, 0.5), (16, 0.99), (100, 0.37), (3, 0.001))
+DRIFT_RUNS = (
+    (16, 0.5, 1956, (0, 1, 19, 2_000)),
+    (9, 0.5, 1956, (19, 40)),
+    (16, 0.03, 7, (0, 3, 2_000)),
+    (5, 0.8, 0, (0, 2, 2_000)),
+    (100, 0.6, 2**32 - 1, (1, 12)),
+)
+
+
+def _drift_cases(out: dict[str, Any]) -> None:
+    g = genetic_drift
+
+    def stops(p: Any, seed: int, at: tuple[int, ...]) -> list[dict[str, Any]]:
+        run, seen = g.begin(p, seed), []
+        for generation in at:
+            run = g.breed(p, run, generation - (len(run.history) - 1))
+            counts = run.history[-1]
+            seen.append(
+                {
+                    "asked": generation,
+                    "generation": len(run.history) - 1,
+                    "counts": counts,
+                    "tally": asdict(g.tally(p, counts)),
+                    "flies": [g.flies(p, run, bottle) for bottle in (0, 106)],
+                }
+            )
+        return seen
+
+    names = ("BOTTLES", "BURI_ANIMALS", "BURI_LOST", "BURI_TAKEN", "BURI_SHARE", "BURI_MIXED", "BURI_GENERATIONS")
+    names += ("MOST_ANIMALS", "MOST_GENERATIONS", "EXHIBIT_SEED")
+    out["drift"] = {
+        "constants": {name: getattr(g, name) for name in names},
+        "sets": [
+            {
+                "population": asdict(p),
+                "start": p.start,
+                "figures": asdict(g.figures(p)),
+                "outlook": asdict(g.outlook(p, 40)),
+            }
+            for p in (g.Population(*bottles) for bottles in DRIFT_BOTTLES)
+        ],
+        "runs": [
+            {"population": {"animals": n, "share": x}, "seed": seed, "stops": stops(g.Population(n, x), seed, at)}
+            for n, x, seed, at in DRIFT_RUNS
+        ],
+    }
+
+
+#: The machine of four rules: the page's machines after so many steps, one that comes to the
+#: tape's end; more to ask whether they stop: round and round, off to the left, no H, an H
+#: never called, the trail with a one ahead, and every 97th machine of two cards.
+TURING_STEPS = (0, 1, 7, 107, 3000)
+TURING_MORE = (
+    ("1RB1RH_1LA1LB", ()),
+    ("1LA1RH", (-4, 2)),
+    ("1RB1LB_1LA1LA", ()),
+    ("1RB1LB_1LA1LA_1RH1RH", ()),
+    ("1RA0RH", (3,)),
+    ("0RB1RH_0LA1RH", (-6, 6)),
+    ("1RB0RC_0LA1LB_1LC1RH", (0,)),
+)
+
+
+def _turing_cases(out: dict[str, Any]) -> None:
+    e = turing_machine
+    named = [(code, e.TAPES.get(name, ())) for name, code in e.MACHINES.items()]
+    pairs = [(e.write_cards(e.pair(index)), ()) for index in range(0, e.SIDE**2, 97)]
+    runs = [(code, ones, most) for code, ones in (*named, *TURING_MORE) for most in TURING_STEPS]
+    out["turing"] = {
+        "constants": {
+            name: getattr(e, name)
+            for name in ("MOST_CARDS", "REACH", "HALF_TAPE", "LOOK", "STOP", "CENSUS_LOOK", "SIDE")
+        },
+        "machines": e.MACHINES,
+        "tapes": e.TAPES,
+        "counts": [e.machines(n) for n in range(1, 5)],
+        "runs": [
+            [code, ones, most, asdict(e.run(e.Machine(code, ones), most))]
+            for code, ones, most in (*runs, (e.MACHINES["trail"], (), 20_000))
+        ],
+        "fates": [[code, ones, asdict(e.fate(e.Machine(code, ones)))] for code, ones in (*named, *TURING_MORE, *pairs)],
+        "census": "".join(map(str, e.census())),
+        "laps": [asdict(lap) for lap in e.laps()],
+    }
+
+
+#: Why one gets tired: the page's week and the checks'; a nap that is not taken, for the
+#: pressure is still under the lower threshold, one cut short by it, one that ends past
+#: the upper; shifts one to five; flights both ways; no clock and a strong one; sleepers
+#: at the bounds. Each with its stretches, its figures and what the hours show.
+SLEEPERS: tuple[dict[str, Any], ...] = (
+    {},
+    {"what": "usual"},
+    {"what": "usual", "swing": 0.0},
+    {"what": "awake", "awake_h": 24.0},
+    {"what": "awake", "awake_h": 90.0},
+    {"what": "awake", "awake_h": 0.0},
+    {"what": "nap"},
+    {"what": "nap", "nap_at": 8.0, "nap_h": 2.0},
+    {"what": "nap", "nap_at": 12.0, "nap_h": 3.0},
+    {"what": "nap", "nap_at": 21.0, "nap_h": 0.1, "rise_h": 10.0},
+    {"what": "shift"},
+    {"what": "shift", "nights": 5.0, "rise_h": 24.0, "swing": 0.2},
+    {"what": "shift", "nights": 1.0},
+    {"what": "flight"},
+    {"what": "flight", "zones": -6.0},
+    {"what": "flight", "zones": -12.0, "fall_h": 6.0},
+    {"what": "flight", "zones": 2.5, "swing": 0.25},
+    {"what": "awake", "rise_h": 40.0, "fall_h": 10.0, "swing": 0.25},
+    {"what": "usual", "rise_h": 10.0, "fall_h": 2.0, "swing": 0.05},
+)
+SLEEP_HOURS = (0.0, 7.0, 31.5, 36.0, 40.0, 53.0, 60.0, 71.25, 100.0, 144.0, 168.0)
+
+
+def _sleep_cases(out: dict[str, Any]) -> None:
+    e = sleep_two_process
+
+    def one(sleeper: Any) -> dict[str, Any]:
+        stretches = e.week(sleeper)
+        return {
+            "sleeper": asdict(sleeper),
+            "stretches": [asdict(x) for x in stretches],
+            "figures": asdict(e.figures(sleeper)),
+            "hours": [
+                [
+                    t,
+                    e.pressure(sleeper, stretches, t),
+                    e.upper(sleeper, t),
+                    e.lower(sleeper, t),
+                    e.lag(sleeper, t),
+                    e.sleepiness(sleeper, stretches, t),
+                ]
+                for t in SLEEP_HOURS
+            ],
+        }
+
+    names = ("UPPER", "LOWER", "SHARES", "PHASE_H", "DAYS", "SETTLING_DAYS", "LANDING_H", "SHIFT_FROM_H")
+    names += ("SHIFT_TO_H", "DISTURBANCES", "MEASURED")
+    sleepers = [e.Sleeper(**change) for change in SLEEPERS]
+    out["sleep"] = {
+        "constants": {name: getattr(e, name) for name in names},
+        "weeks": [one(sleeper) for sleeper in sleepers],
+        "displaced": [
+            [asdict(sleeper), [[h, e.displaced(sleeper, h)] for h in (0.0, 16.0, 24.0, 31.5, 32.0, 40.0, 90.0)]]
+            for sleeper in (sleepers[0], sleepers[2], sleepers[11], sleepers[17])
+        ],
+        "misses": e.misses(sleepers[0]),
+    }
+
+
+#: Reckoning with switches: from one setting (A, B, the ninth switch) to the next,
+#: the longest way with and without the ninth, Leibniz's sums thrown at once, a
+#: carry taken back, a change that carries nothing; widths and seeds of the wider row.
+ADDER_CHANGES = (
+    ((15, 0, 0), (15, 1, 0)),
+    ((14, 0, 1), (15, 0, 1)),
+    ((0, 0, 0), (6, 7, 0)),
+    ((0, 0, 0), (5, 11, 0)),
+    ((15, 1, 0), (15, 0, 0)),
+    ((8, 0, 0), (8, 1, 0)),
+    ((7, 3, 0), (7, 12, 1)),
+)
+ADDER_WIDE = ((1, 0), (4, 7), (24, 1), (32, 3), (40, 1946), (40, 1947), (64, 0), (64, 2**32 - 1))
+
+
+def _adder_cases(out: dict[str, Any]) -> None:
+    e = binary_adder
+
+    def bits(setting: tuple[int, int, int]) -> tuple[Any, Any, int]:
+        a, b, one = setting
+        return e.digits(a, e.PLACES), e.digits(b, e.PLACES), one
+
+    out["adder"] = {
+        "constants": {name: getattr(e, name) for name in ("PLACES", "MOST_WIDTH")},
+        "builds": {name: asdict(made) for name, made in e.BUILDS.items()},
+        "figures": [
+            [a, b, one, asdict(e.figures(e.Switches(a, b, one)))]
+            for a in range(16)
+            for b in range(16)
+            for one in (0, 1)
+        ],
+        "runs": [
+            [build, list(before), list(after), e.run(build, e.settled(build, *bits(before)), *bits(after))]
+            for build in e.BUILDS
+            for before, after in ADDER_CHANGES
+        ],
+        "wide": [[width, seed, asdict(e.wide(width, seed))] for width, seed in ADDER_WIDE],
+        "mean": [[width, e.mean_longest(width)] for width in range(1, e.MOST_WIDTH + 1)],
+    }
+
+
+#: How blood loads oxygen: at rest, in a working muscle, breathing hard, on the
+#: Jungfraujoch and on Everest, there also with too little breath for any oxygen;
+#: the foetus's blood, myoglobin and single seats; the tissue's pressure above the
+#: lung's; the engine's corners. Each with its figures and its curve in the tissue.
+OXYGEN_BLOODS = (
+    oxygen_binding.Blood(),
+    oxygen_binding.Blood(tissue_mmhg=20.0, tissue_ph=7.2),
+    oxygen_binding.Blood(breathing=2.0),
+    oxygen_binding.Blood(height_m=3454.0),
+    oxygen_binding.Blood(3454.0, 1.5, 20.0, 7.2),
+    oxygen_binding.Blood(height_m=8848.0),
+    oxygen_binding.Blood(8848.0, 40.0 / 7.5, 20.0),
+    oxygen_binding.Blood(height_m=5500.0, tissue_mmhg=60.0),
+    oxygen_binding.Blood(p50_mmhg=19.0),
+    oxygen_binding.Blood(p50_mmhg=2.39, hill=1.0, bohr=0.0),
+    oxygen_binding.Blood(hill=1.0, bohr=0.0),
+    oxygen_binding.Blood(9000.0, 8.0, 0.5, 6.8, 100.0, 4.0, 3.0),
+    oxygen_binding.Blood(0.0, 1.0, 150.0, 7.4, 1.0, 1.0, 0.0),
+)
+OXYGEN_PRESSURES = (0.0, 0.5, 9.0, 20.0, 26.6, 40.0, 104.0, 1000.0)
+
+
+def _oxygen_cases(out: dict[str, Any]) -> None:
+    g = oxygen_binding
+    out["oxygen"] = {
+        "constants": {name: getattr(g, name) for name in ("BOHR", "FULL_ML")},
+        "bloods": [
+            {
+                "blood": asdict(b),
+                "figures": asdict(g.figures(b)),
+                "p50": g.shifted_p50(b),
+                "curve": [[p, g.saturation(p, g.shifted_p50(b), b.hill)] for p in OXYGEN_PRESSURES],
+            }
+            for b in OXYGEN_BLOODS
+        ],
+        "standard": [[p, g.severinghaus(p)] for p in OXYGEN_PRESSURES],
+    }
+
+
+#: How long the coffee lasts: the page's three cups; a single cup; a cup in the
+#: afternoon, as the checks read it; the uptake reported as 0.33 a minute; a long
+#: half-life, where the same day piles up; small cups, which never reach the dose
+#: that costs sleep; an early bedtime, before the last cup; no cups at all and
+#: cups without caffeine; a light drinker with little water; eight cups of 400 mg.
+#: Each with its figures, and the blood, the body and the day repeated at thirteen hours.
+DOSE_DAYS = (
+    caffeine_kinetics.Day(),
+    caffeine_kinetics.Day(cups=1),
+    caffeine_kinetics.Day(cups=1, first_h=16.0),
+    caffeine_kinetics.Day(absorb_per_h=19.8),
+    caffeine_kinetics.Day(half_life_h=11.5),
+    caffeine_kinetics.Day(mg=20.0, cups=2),
+    caffeine_kinetics.Day(bed_h=12.0),
+    caffeine_kinetics.Day(cups=0),
+    caffeine_kinetics.Day(mg=0.0),
+    caffeine_kinetics.Day(mass_kg=30.0, volume_l_per_kg=0.3, half_life_h=1.5, absorb_per_h=0.5),
+    caffeine_kinetics.Day(cups=8, mg=400.0, first_h=24.0, every_h=12.0, bed_h=30.0),
+)
+DOSE_HOURS = (0.0, 7.0, 7.75, 11.0, 13.0, 16.0, 19.0, 19.75, 23.0, 26.0, 30.0, 48.0, 72.0)
+
+
+def _dose_cases(out: dict[str, Any]) -> None:
+    g = caffeine_kinetics
+    names = ("VOLUME_L_PER_KG", "REACHES", "HALF_LIFE_H", "ABSORB_PER_H", "WAKEFUL_MG", "DAY_H", "MOST_H")
+    out["dose"] = {
+        "constants": {name: getattr(g, name) for name in names},
+        "days": [
+            {
+                "day": asdict(d),
+                "figures": asdict(g.figures(d)),
+                "cups": list(g.cup_hours(d)),
+                "water_l": g.water_l(d),
+                "break_down_per_h": g.break_down_per_h(d),
+                "hours": [[h, g.blood_mg_per_l(d, h), g.body_mg(d, h), g.settled_mg_per_l(d, h)] for h in DOSE_HOURS],
+            }
+            for d in DOSE_DAYS
+        ],
+    }
+
+
+#: Seeing sharply: the page's short-sighted eye at the book and at the mountain, in
+#: its glass, through a pinhole; eyes that fit at ten, thirty and sixty, the last with
+#: and without its reading glass; a long-sighted one young and old, whom nothing is
+#: sharp; the engine's corners. Each with its figures and what it sees half accommodated.
+EYE_EYES = (
+    eye_accommodation.Eye(),
+    eye_accommodation.Eye(looks_at="mountain"),
+    eye_accommodation.Eye(glass_d=-4.0, looks_at="mountain"),
+    eye_accommodation.Eye(glass_d=-4.0),
+    eye_accommodation.Eye(pupil_mm=1.0, looks_at="mountain"),
+    eye_accommodation.Eye(extra_mm=0.0, age=10.0, book_m=0.07),
+    eye_accommodation.Eye(extra_mm=0.0),
+    eye_accommodation.Eye(extra_mm=0.0, age=60.0),
+    eye_accommodation.Eye(extra_mm=0.0, age=60.0, glass_d=3.75),
+    eye_accommodation.Eye(age=60.0),
+    eye_accommodation.Eye(extra_mm=-1.0, looks_at="mountain"),
+    eye_accommodation.Eye(extra_mm=-1.0, age=60.0),
+    eye_accommodation.Eye(extra_mm=0.0, glass_d=0.25, looks_at="mountain"),
+    eye_accommodation.Eye(4.0, 80.0, -12.0, 2.0, 8.0, "mountain"),
+    eye_accommodation.Eye(-2.0, 80.0, 12.0, 0.07, 5.0, "book"),
+)
+
+
+def _eye_cases(out: dict[str, Any]) -> None:
+    g = eye_accommodation
+    names = ("POWER_D", "INDEX", "SURFACE_MM", "LENGTH_MM", "VERTEX_M", "SHARP_D", "MOON_ARCMIN", "MOST_GLASS_D")
+    constants = {name: getattr(g, name) for name in names}
+    out["eye"] = {
+        "constants": {**constants, "COMPANY": {name: asdict(e) for name, e in g.COMPANY.items()}},
+        "eyes": [
+            {
+                "eye": asdict(e),
+                "figures": asdict(g.figures(e)),
+                "half": [asdict(seen) for seen in g.look(e, g.used_d(e) / 2)],
+                "lens": list(g.lens_shape(g.used_d(e))),
+                "window": list(g.window_d(e)),
+            }
+            for e in EYE_EYES
+        ],
     }
 
 
@@ -15779,6 +16715,53 @@ def cases() -> dict[str, Any]:
 
 def serialised() -> str:
     return json.dumps(cases(), indent=1, ensure_ascii=False) + "\n"
+
+
+#: The shadow of another world: the page's five with each instrument; HD 209458 b in a
+#: wider orbit that just crosses and one that just misses, seen edge on, and on Charbonneau's
+#: period; an earth beside the middle; the smallest and the largest planet, one larger than
+#: its star; an even disc; the shortest and the longest year. Each with its figures and what
+#: is seen over the window, before the star and beside it.
+TRANSIT_TRIALS = (
+    *(exoplanet_transit.world(name) for name in exoplanet_transit.WORLDS),
+    *(exoplanet_transit.world("earth", noise) for noise in exoplanet_transit.INSTRUMENTS.values()),
+    *(replace(exoplanet_transit.world("osiris"), period_days=days) for days in (3.525, 11.0, 11.2, 0.5, 10_000.0)),
+    replace(exoplanet_transit.world("osiris"), tilt_deg=0.0),
+    replace(exoplanet_transit.world("osiris"), tilt_deg=90.0),
+    replace(exoplanet_transit.world("earth"), tilt_deg=0.2, noise_ppm=1.0),
+    replace(exoplanet_transit.world("earth"), radius=0.3, dark_1=0.0, dark_2=0.0, noise_ppm=10_000.0),
+    replace(exoplanet_transit.world("trappist"), radius=30.0, tilt_deg=0.0),
+    replace(exoplanet_transit.world("trappist"), radius=6.6),
+)
+
+
+def _transit_cases(out: dict[str, Any]) -> None:
+    m = exoplanet_transit
+    names = ("INSTRUMENTS", "WINDOW", "BINS", "THRESHOLD", "LEAST_SEEN", "LEAST_RADIUS", "MOST_RADIUS")
+    names += ("LEAST_PERIOD", "MOST_PERIOD", "LEAST_NOISE", "MOST_NOISE", "MOST_TRANSITS")
+    out["transit"] = {
+        "constants": {name: getattr(m, name) for name in names},
+        "worlds": {name: asdict(m.world(name, 100.0)) for name in m.WORLDS},
+        "trials": [
+            {
+                "trial": asdict(t),
+                "transits": k % 5,
+                "figures": asdict(m.figures(t, k % 5)),
+                "window_h": m.window_h(t),
+                "piece_error": m.piece_error(t),
+                "ratio": m.ratio(t),
+                "seen": [
+                    [hours, m.along(t, hours), m.separation(t, hours), m.dimming(t, hours)]
+                    for hours in (share * m.window_h(t) for share in (-1.0, -0.45, -0.4, -0.2, 0.0, 0.1, 0.42, 0.7))
+                ],
+                "behind": m.dimming(t, 12 * t.period_days),
+                "speeds": [[share, m.velocity_m_s(t, share)] for share in (-0.5, -0.25, 0.0, 0.1, 0.25)],
+            }
+            for k, t in enumerate(TRANSIT_TRIALS)
+        ],
+        "scatters": [[n, list(m.scatter(n))] for n in (1, 2, 16, 100)],
+        "discs": [[r, m.brightness(r, *m.SUN_DARKENING)] for r in (0.0, 0.3, 0.9, 1.0)],
+    }
 
 
 if __name__ == "__main__":
