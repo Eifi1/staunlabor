@@ -18,6 +18,7 @@ import {
   ArrowRightLeft,
   Atom,
   Beaker,
+  Cog,
   Cpu,
   Dice5,
   Earth,
@@ -29,10 +30,10 @@ import {
   Scale,
   Shapes,
   Thermometer,
+  type LucideIcon,
   Volume2,
   Wind,
   Zap,
-  type LucideIcon,
 } from "lucide-react";
 import { EXHIBITS, EXHIBITS_PATH, type Exhibit, type ExhibitEntry, type Topic } from "./exhibits";
 
@@ -66,6 +67,7 @@ export const TOPIC_ENTRIES: Readonly<Record<Topic, TopicEntry>> = {
   information: { icon: Cpu, picture: "conway", examples: ["sorting", "conway", "hamming"] },
   chemistry: { icon: Beaker, picture: "chromatography", examples: ["chromatography", "voltaic", "candle"] },
   atoms: { icon: Atom, picture: "orbitals", examples: ["goldfoil", "electrons", "orbitals"] },
+  technique: { icon: Cog, picture: "escapement", examples: ["escapement", "capstan", "ram"] },
 };
 
 /** The page of every exhibit, filtered by the topic (`exhibits-page.tsx`). */

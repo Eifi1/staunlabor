@@ -1250,6 +1250,86 @@ field not yet opened.
   corrected before the integration. The lists at the size limit continue in
   `exhibit-modules-latest.ts` and `_catalogue_latest.py`.
 
+## The seventeenth series: technique, and all the others (decided 2026-12-23)
+
+Marcel, 2026-12-23, with the sixteenth integrated: "Nach dem Commit starte einen
+workflow mit 60 neuen Exponaten und 20 parallelen Agents". Asked which topics, he
+chose the last open field, mechanisms and technique, as a topic of its own (24), and
+the other 36 for the eighteen standing topics, the smaller ones first. Three standing
+exhibits join the new topic (the clock's escapement, the rope round the bollard, the
+pump without a motor). The rows are the plan's, written from memory; the builders
+rewrite theirs after the sources were read.
+
+| # | Exhibit (id) | At the exhibit | To be checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 131 | Teeth that do not rub (gears) | Two toothed wheels turn each other, one faster, one stronger, and their teeth roll instead of scraping. | Wikipedia 'Involute gear', 'Gear', 'List of gear nomenclature' | technique, geometry | – |
+| 132 | Three gears in one wheel (planetary) | Sun, planets, ring: hold one of them still and the same gear is slow, fast or runs backwards. | Wikipedia 'Epicyclic gearing', 'Hub gear', 'Sturmey-Archer' | technique, angular_momentum | – |
+| 133 | How a car gets round the bend (differential) | In a bend the outer wheel has further to go than the inner, and yet one engine drives both. | Wikipedia 'Differential (mechanical device)', 'Ackermann steering geometry', 'Limited-slip differential' | technique, momentum | – |
+| 134 | A hundred kilos with one hand (pulleys) | The more often the rope goes to and fro, the lighter the load, and the longer the rope one must pull. | Wikipedia 'Block and tackle', 'Pulley', 'Mechanical advantage' | technique, equilibrium | – |
+| 135 | Five pins and one key (lock) | Five little pins stand in the way; only when all are at the right height at once does the cylinder turn. | Wikipedia 'Pin tumbler lock', 'Master keying', 'Key code' | technique, information | – |
+| 136 | What carries a wing (wing) | The air above a wing does arrive earlier, and the usual story of the longer way is wrong. | Wikipedia 'Lift (force)', 'Joukowsky transform', 'Kutta condition' | technique, flow | – |
+| 137 | Four clocks in the sky (gps) | The phone sends nothing: it only listens to clocks overhead and reckons from their lateness where it is. | Ashby 2003 'Relativity in the Global Positioning System' (Living Reviews, open) | technique, earth, geometry | – |
+| 138 | The wind gives no more than 59 per cent (windturbine) | A wheel that took all the wind's motion would stop the wind, and get nothing more. | Wikipedia 'Betz's law', 'Wind turbine', 'Capacity factor' | technique, energy, flow | – |
+| 139 | Heat uphill (heatpump) | The fridge warms the kitchen, and a heat pump draws heat for the parlour from ice-cold air. | Wikipedia 'Heat pump', 'Coefficient of performance' | technique, heat, energy | – |
+| 140 | The balls that throttle the steam (governor) | Two balls swing out when the engine runs too fast and close the steam. Too eager, and the engine hunts to and fro. | Maxwell 1868 'On Governors' (Proc. R. Soc., open) | technique, oscillation | – |
+| 141 | Too hot, too cold, too hot (shower) | The water comes late, so one turns too far, and back again too far. | Wikipedia 'Delay differential equation', 'Smith predictor' | technique, oscillation | – |
+| 142 | Straight out of nothing but circles (linkage) | Every rod turns about a pin and can only draw arcs; together they draw a line. | Wikipedia 'Peaucellier–Lipkin linkage', 'Watt's linkage', 'Chebyshev linkage', 'Four-bar linkage' | technique, geometry | – |
+| 143 | A leg made of eleven rods (strider) | A crank turns evenly; the foot goes flat along the ground, lifts and swings forward. | Wikipedia 'Jansen's linkage', 'Theo Jansen' | technique, geometry | – |
+| 144 | Four strokes, and one of them counts (engine) | Suck, squeeze, bang, blow: only one stroke in four pushes, a flywheel carries the rest. | Wikipedia 'Otto cycle', 'Four-stroke engine', 'Engine efficiency' | technique, heat, energy | – |
+| 145 | Twice as fast, four times as far (brakes) | A car at fifty stops before the ball; at sixty it still does forty where the first stood. | bfu or ASTRA/TCS on stopping distances | technique, momentum | – |
+| 146 | Nothing but triangles (truss) | Take one rod out and the bridge folds; every other rod is pulled or pushed, never bent. | Wikipedia 'Truss bridge', 'Truss', 'Method of joints' | technique, equilibrium | – |
+| 147 | A finger lifts a car (press) | Oil in two cylinders, one narrow and one wide: a small push far becomes a great push a little way. | Wikipedia 'Hydraulic press', 'Pascal's law', 'Bulk modulus', 'Pascal's barrel' | technique, equilibrium | – |
+| 148 | Silence from two sounds (silence) | Headphones play the noise once more, turned upside down, and the two put each other out. | Wikipedia 'Active noise control', 'Least mean squares filter' | technique, sound | – |
+| 149 | Hot and cold on one plate (microwave) | Without the turntable the cheese melts in spots, and the spots tell the speed of light. | Wikipedia 'Microwave oven', 'Dielectric heating' | technique, heat, light | – |
+| 150 | The finger in the field (touch) | The glass feels no pressure: the finger steals a little of the field between two wires. | Wikipedia 'Touchscreen', 'Capacitive sensing', 'Projected capacitive' | technique, electricity | – |
+| 151 | Sharp and blurred (camera) | A small hole makes everything sharp and dark; a large one makes one face sharp and the rest a haze. | Wikipedia 'Depth of field', 'Circle of confusion', 'Hyperfocal distance', 'Pinhole camera' | technique, light | – |
+| 152 | Why the power goes so high (powerline) | At the socket's voltage the wire would eat the whole power station; at 380,000 volts it takes a few per cent. | Swissgrid and BFE on grid levels and losses | technique, electricity, energy | – |
+| 153 | Fifty times a second (mains) | When all of Europe puts the kettle on, thousands of heavy wheels slow down a hair, everywhere at once. | ENTSO-E/UCTE handbook Policy 1 (open) | technique, energy, electricity | – |
+| 154 | The thread that never comes through (sewing) | The needle goes in and out on the same side, and yet two threads hold each other. | Wikipedia 'Lockstitch', 'Sewing machine', 'Bobbin' | technique, geometry | – |
+| 155 | The rocket that throws itself away (staging) | Nine tenths of a rocket are fuel, and on the way up it throws away its own tanks. | Wikipedia 'Tsiolkovsky rocket equation', 'Multistage rocket', 'Delta-v budget' | momentum, energy | – |
+| 156 | A push from Jupiter (slingshot) | A probe falls towards Jupiter, flies on and is faster than before, without a drop of fuel. | Wikipedia 'Gravity assist', 'Voyager 2' | momentum, energy, earth | – |
+| 157 | Thirty centimetres that save (airbag) | The same crash, the same speed: what counts is how long and how far one is slowed down. | Wikipedia 'Crumple zone', 'Airbag' | momentum, technique | – |
+| 158 | The hoop that does not fall (hulahoop) | A small swing of the hips keeps a large ring turning, if it comes in time. | Seyranian & Belyakov 2011 'How to twirl a hula hoop' (Am. J. Phys. 79: 712 | angular_momentum, oscillation | – |
+| 159 | The stick that comes back (boomerang) | Thrown upright and spinning, it leans over by itself and flies a circle. | Hess 1968 'The Aerodynamics of Boomerangs' (Sci. Am.) or his thesis (open, Groningen) | angular_momentum, flow | – |
+| 160 | The Moon brakes the day (moonbrake) | The tides rub, the day grows longer by a blink in a century, and the Moon moves away by the width of a thumb each year. | Williams & Boggs 2016 or Dickey et al. 1994 (Science, laser ranging) | angular_momentum, earth | – |
+| 161 | The lamp that takes all colours (sodium) | Under one yellow lamp a red shirt is grey, and a green one too. | NIST ASD (Na D) | atoms, light, perception | – |
+| 162 | The clock whose pendulums are all alike (atomclock) | Every caesium atom swings alike; ask them twice, half a second apart, and the second is there to fifteen places. | BIPM SI brochure | atoms, technique | – |
+| 163 | The echo out of the water (mri) | The water in the body is a crowd of tiny tops; nudge them in time and they answer. | Wikipedia 'Magnetic resonance imaging', 'Bloch equations', 'Spin echo' | atoms, life, technique | – |
+| 164 | Half a tennis court in the chest (lung) | One tube divides twenty-three times, and in the end there is a surface like a room's floors and walls. | Weibel 1963 table through an open text | life, geometry | – |
+| 165 | The one that is left (resistance) | Among a thousand million bacteria a few are born proof against the drug; then the drug comes. | Luria & Delbrück 1943 (Genetics 28: 491, open) | life, chance | – |
+| 166 | Six corners save wax (honeycomb) | Bees could build squares or triangles; hexagons take the least wax for the same honey. | Hales 2001 'The Honeycomb Conjecture' (arXiv math/9906042) | life, geometry | – |
+| 167 | A lake for a battery (reservoir) | At night the water goes up, at noon it comes down again, and the mountain keeps the current. | The operators' data pages (Axpo, Nant de Drance SA, Grande Dixence SA) | energy, flow | – |
+| 168 | The falling weight that throws (trebuchet) | A box of stones falls a few metres, and a ball flies hundreds. | Denny 2005 'Siege engine dynamics' (Eur. J. Phys.) or Siano 'Trebuchet mechanics' (open) | energy, technique | – |
+| 169 | The small one that topples the big (dominoes) | The first domino is as small as a fingernail; thirteen steps on a slab as heavy as a man falls. | Whitehead 1983 (Am. J. Phys. 51: 182, abstract/readable account) | energy, momentum | – |
+| 170 | The rock that flows upwards (waterfall) | Look at a waterfall for half a minute, then at the rock beside: it climbs, and does not move. | Wikipedia 'Motion aftereffect' | perception | – |
+| 171 | It says red and it is blue (stroop) | Name the colour, not the word: the mouth wants to read. | Stroop 1935 (J. Exp. Psychol. 18: 643, open at York's Classics) | perception, information | – |
+| 172 | The colour that is not there (afterimage) | Stare at a green cross for twenty seconds, look at the white wall: a pink one stands there. | Wikipedia 'Afterimage', 'Opponent process', 'Emmert's law', 'Chromatic adaptation' | perception, light | – |
+| 173 | Where does the sound come from? (locate) | The sound reaches one ear half a thousandth of a second earlier, and at once one knows where to look. | Wikipedia 'Sound localization', 'Interaural time difference' | sound, perception, geometry | – |
+| 174 | Twelve fifths do not meet (temperament) | Go up twelve pure fifths and you should be back home seven octaves higher; you miss by a hair, and every piano hides it. | Wikipedia 'Pythagorean comma', 'Meantone temperament', 'Werckmeister temperament', 'Equal temperament' | sound, geometry | – |
+| 175 | What can be left out (masking) | A loud tone hides a soft one beside it: nine tenths of the music can go, and few notice. | Wikipedia 'Auditory masking', 'Bark scale', 'MP3', 'Absolute threshold of hearing' | sound, information, perception | – |
+| 176 | Blood will not be soured (buffer) | A drop of acid turns water sour at once; blood takes hundreds and hardly notices. | Wikipedia 'Bicarbonate buffer system', 'Henderson–Hasselbalch equation', 'Buffer solution' | chemistry, life | – |
+| 177 | The zinc that gives itself up (rust) | A scratched zinc bucket does not rust; a scratched tin can rusts faster than plain iron. | Wikipedia 'Galvanic corrosion', 'Cathodic protection', 'Hot-dip galvanization', 'Tafel equation' | chemistry, electricity | – |
+| 178 | The ball in the tower (damper) | High up in the tower hangs a ball of 660 tonnes; when the storm shakes the house, the ball swings against it. | Den Hartog 'Mechanical Vibrations' through an open text | oscillation, technique | – |
+| 179 | The ripples in the gravel road (washboard) | No one makes them, no one wants them, and every gravel road gets them: ripples a stride apart. | Taberlet, Morris & McElwaine 2007 'Washboard Road' (Phys. Rev. Lett. 99: 068003, open copy) | oscillation, momentum | – |
+| 180 | The body that always gets up (gomboc) | No weight inside, no trick: however one lays it down, it rolls back to the one spot. | Várkonyi & Domokos 2006 (J. Nonlinear Sci | equilibrium, geometry | – |
+| 181 | The heap gets no steeper (sandpile) | Grain by grain the heap grows, until it is as steep as it can be; then it slides, a little or a lot. | Bak, Tang & Wiesenfeld 1987 (PRL 59: 381) | equilibrium, chance | – |
+| 182 | Why not every month? (eclipse) | Every month the new moon passes the sun, and nearly always above or below it. | NASA eclipse web site (Espenak) | earth, geometry, light | – |
+| 183 | The star that shifts (lensing) | In the eclipse of 1919 stars beside the sun stood a hair off their place, as Einstein had reckoned. | Dyson, Eddington & Davidson 1920 (Phil. Trans. A 220: 291, open) | earth, light | – |
+| 184 | A tap for the current (transistor) | A tiny voltage opens or shuts the way for a hundred times the current: ten thousand million such taps sit in a phone. | Wikipedia 'MOSFET', 'CMOS', 'Subthreshold slope', 'Transistor count' | electricity, technique, information | – |
+| 185 | The field that turns (rotor) | Three coils, none of them moves, and yet something turns between them and takes the wheel along. | Wikipedia 'Rotating magnetic field', 'Induction motor', 'Three-phase electric power' | electricity, technique, angular_momentum | – |
+| 186 | Shorter without loss (zip) | Write the frequent letters short and the rare ones long, and the text shrinks; nothing is lost. | Huffman 1952 (Proc. IRE, readable copy) | information | – |
+| 187 | A hand on the wall (maze) | Keep one hand on the wall and you get out of nearly every maze, though not out of all. | Wikipedia 'Maze-solving algorithm', 'Maze generation algorithm', 'Wilson's algorithm' | information, geometry, chance | – |
+| 188 | Further with dents (golfball) | A smooth golf ball flies half as far as a dented one. | Bearman & Harvey 1976 (Aeronaut. Q., abstract/readable data) | flow, momentum | – |
+| 189 | The picture one can look round (hologram) | A film with nothing on it but fine stripes; in the right light a thing stands behind it that is not there. | Gabor's Nobel lecture 1971 (open) | light, geometry | – |
+| 190 | Greenland is not that big (worldmap) | On the wall map Greenland is as large as Africa; in truth it fits in fourteen times. | Snyder 1987 'Map Projections: A Working Manual' (USGS, open) with its worked examples as checks | geometry, earth | – |
+
+- **One start date,** `SEVENTEENTH_SERIES`, the deploy's day (or the day after, if
+  that is a Monday); provisional until then.
+- **Sober where it could hurt:** principles, no recipes, no picking of locks, no
+  advice on health or driving but in an official body's words.
+- **Reviewed by independent readers** in groups of five and corrected before the
+  integration, as since the fifteenth.
+
 ## Areas not yet touched, for the next series (noted 2026-12-21)
 
 Asked "Sind noch Themenbereiche gar nicht angetastet?", the thirteen topics

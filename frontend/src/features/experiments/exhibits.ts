@@ -352,7 +352,8 @@ export type Topic =
   | "earth"
   | "information"
   | "chemistry"
-  | "atoms";
+  | "atoms"
+  | "technique";
 
 /** The order the overview's chips stand in: the mechanics first, then the rest;
  *  chance, the Galton board's, before light and perception. "electricity" was
@@ -360,7 +361,8 @@ export type Topic =
  *  Life, the earth and the sky, and information came with the thirteenth
  *  series (Marcel, 2026-12-21: "Lieber 8+6+6"; `docs/plan.md`, "Areas not
  *  yet touched"): last, as fields of their own beyond physics. Chemistry and
- *  atoms came with the sixteenth (Marcel, 2026-12-23: "Zwei neue Themen"). */
+ *  atoms came with the sixteenth (Marcel, 2026-12-23: "Zwei neue Themen"),
+ *  mechanisms and technique with the seventeenth, the same evening. */
 export const TOPICS: readonly Topic[] = [
   "momentum",
   "angular_momentum",
@@ -380,6 +382,7 @@ export const TOPICS: readonly Topic[] = [
   "information",
   "chemistry",
   "atoms",
+  "technique",
 ];
 
 /** The course's lessons an exhibit's computation stands on: the basics, the
@@ -537,6 +540,13 @@ export const FIFTEENTH_SERIES = "2026-12-23";
  * quanta (20). Provisional until they ship.
  */
 export const SIXTEENTH_SERIES = "2026-12-23";
+
+/**
+ * The day the seventeenth series ships (`docs/plan.md`, "The seventeenth
+ * series"): sixty exhibits, twenty-four of them open the topic mechanisms and
+ * technique, the others go to the older topics. Provisional until they ship.
+ */
+export const SEVENTEENTH_SERIES = "2026-12-23";
 
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
@@ -1153,7 +1163,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "capstan",
     path: "/capstan",
-    topics: ["equilibrium"],
+    topics: ["equilibrium", "technique"],
     lessons: ["first_order", "numerics"],
     since: ELEVENTH_SERIES,
   },
@@ -1175,7 +1185,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "escapement",
     path: "/escapement",
-    topics: ["oscillation", "energy"],
+    topics: ["oscillation", "energy", "technique"],
     lessons: ["second_order", "numerics"],
     since: TWELFTH_SERIES,
   },
@@ -1201,7 +1211,13 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["eigenvalues", "numerics"],
     since: TWELFTH_SERIES,
   },
-  { exhibit: "ram", path: "/ram", topics: ["flow", "momentum"], lessons: ["first_order"], since: TWELFTH_SERIES },
+  {
+    exhibit: "ram",
+    path: "/ram",
+    topics: ["flow", "momentum", "technique"],
+    lessons: ["first_order"],
+    since: TWELFTH_SERIES,
+  },
   { exhibit: "photometer", path: "/photometer", topics: ["perception"], lessons: [], since: TWELFTH_SERIES },
   {
     exhibit: "homopolar",
@@ -1636,6 +1652,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     since: SIXTEENTH_SERIES,
   },
   { exhibit: "periodic", path: "/periodic", topics: ["atoms", "chemistry"], lessons: [], since: SIXTEENTH_SERIES },
+  // The seventeenth series: from SEVENTEENTH_SERIES on.
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {
