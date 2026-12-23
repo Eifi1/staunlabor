@@ -32083,6 +32083,160 @@ from the titles of Wikipedia's articles in the seven languages.
 principle", counted in NIST's table); `iron`, 3.75 charges, Slater's own example; `neon`, NIST's 21.56 eV against
 Slater's estimate, 30 % allowed. Derived: `sodium`, `R (2.2/3)²` = 7.32 eV, the estimate by hand.
 
+## Why gears have curved teeth (`experiments.gears`)
+
+**The exhibit** (seventeenth series, 2026-12-23, `docs/plan.md` #131, topics `technique` and `geometry`): one toothed
+wheel turns another, half as fast and twice as strong; curved teeth turn it evenly, round pegs jerk it. Title "Warum
+Zahnräder krumme Zähne haben", short "Zahnräder". At the museum: none. Its gear siren plays a tune with the numbers of
+teeth, its wooden machines are for turning together, and its "Antriebs-Wege" has visitors put wheels of several sizes in
+a row; none shows why a tooth has its shape.
+
+**The model** (`domain/experiments/gear_teeth.py`, the page `gears`). Spur wheels of module 4 mm with 17 to 60 teeth. On
+average `ω₂/ω₁ = z₁/z₂` and, without loss, `T₂/T₁ = z₂/z₁`. **At each instant** the teeth push along the normal at
+their contact, and where that line crosses the axes' line, at `x`, the ratio is `x/(a − x)`. **Curved** (`involute`): the
+end of a string unwound from the base circle; the string is the normal, tangent to both base circles, so `x` stays.
+**Pegs**: round rods 5.6 mm thick (assumed) on the pitch circles, touching when their centres are one thickness apart;
+the second wheel's angle is a triangle's, and the pair that has pushed it furthest carries it, the handover found by
+halving. **The rubbing**: `(ω₁ + ω₂)·|CX|` at 4 turns a minute. No route.
+
+**What checking found.** *"Their teeth roll instead of scraping"* (the plan's row, and its title "Teeth that do not rub")
+does not hold: involute flanks slide everywhere but at the pitch point (tec-science), at most 6.3 mm/s here, faster than
+the pegs' 4.0. The page says so and got another title. *Straight-sided teeth* as the comparison: two straight flanks through
+the pitch point are fuller than their mates allow and clash as a pair comes in; round pegs, which Wikipedia names for
+windmills, mesh and still fluctuate, so they took their place. The involute is not the only curve with a fixed ratio
+(the cycloid), and the page says that.
+
+**What it shows.** 18 and 36 teeth: 1.61 pairs in touch, the crossing at rest. With pegs the second wheel runs at 97.1 to
+103.3 % of its average, with 17 and 17 at 93.9 to 106.5 %, with a jump as the next peg takes over. 36 teeth: a tooth
+meets the same two; 37: all. **The trick**: the string taut between the two base circles, a knot in it at three moments.
+
+**The page.** The pair, a close-up ten times larger with the contacts, the line of push and a ring where it crosses the
+axes' line, and the speed over two teeth for both shapes. Both numbers of teeth, the shape, slow motion and the position
+within a tooth are set. The port (`simulate/gears.ts`) is held to the engine.
+
+**Left out**: friction and every loss, give, errors, wear, oil and inertia (a real peg wheel would rattle and lift off);
+teeth under 17, which a rack-shaped cutter undercuts (`2/sin² 20°` = 17.1; in practice 14 is taken, tec-science says).
+
+**Checked by** `tests/unit/test_experiment_gears.py` (13 tests): every figure above, and the curved flanks turned
+against each other point by point, the ratio constant to 10⁻⁹. `gears-page.test.tsx` and `simulate.test.ts` (3 tests)
+for the port. Read: English Wikipedia's "Gear", "Gear train", "Involute gear", "Spur gear"; tec-science's "Meshing of
+involute gears", "Calculation of involute gears", "Undercut of gears".
+
+**Its checks** (six, `domain/checks/gears.py`; read on 2026-12-23). Sourced: `speed`, 21 on 42 teeth, 0.5; `torque`, 17
+on 51, 3; `contact`, 1.611 pairs; `hunting`, all 37 teeth met. Derived: `rubbing`, 6.28 mm/s; `pegs`, 0.9957 of the
+average a quarter tooth on.
+
+## A hundred kilos with one hand (`experiments.pulleys`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #134). A tackle under a ceiling: one rope to and
+fro between two blocks, a hundred kilos on the lower one, its free end in the hand. On four strands a hand of 250 N does
+not lift them, on six it does, slowly, for six metres of rope a metre. Eased off, the friction that was in the way helps
+to hold. The museum has no such exhibit: «Aufwärts», which the plan had with a question mark, is a double cone that seems
+to roll uphill. Title "Mit einer Hand hundert Kilo", short "Flaschenzug".
+
+**The model** (`domain/experiments/block_and_tackle.py`). As many sheaves as strands `n`, half of them below (rounded
+down), the rope led down from the upper block. Behind every sheave the rope is slacker by the sheave friction factor `K`:
+rising, the strands carry `T/K … T/Kⁿ`, so `T = W/(K⁻¹ + … + K⁻ⁿ)`; sinking, `T·K … T·Kⁿ`; between the two pulls the
+load hangs still. That is the oil industry's efficiency `(Kᴺ − 1)/(Kˢ·N·(K − 1))` with `S = N`. `W` is the load and the
+lower sheaves. The ceiling bears what hangs, the upper sheaves and the pull. The fewest strands for the hand and the best
+number come from working through all up to 2000. **Assumed**: 250 N, 0.5 kg a sheave, 0.6 m of rope a second.
+
+**What checking found.** The task's "beyond some number of sheaves nothing is gained" does not follow from friction alone:
+in the model every further weightless sheave still helps, towards `W·(K − 1)`, 11.1 times lighter at `K` = 1.09. What
+turns the curve is the lower block's own weight; that is derived, no source read has it (English Wikipedia's "practical
+point" at which friction outweighs the next sheave is not what its own formula says). The bearings' `K`, 1.04 roller and
+1.09 plain with wire rope, are API RP 9B's as English Wikipedia quotes them; the document itself was not read. **The
+Crosby Group's catalogue** (p. 443, read as PDF) tabulates both directions: lifting, 1 to 20 strands, fits `K` = 1.045 for
+bronze bushings and 1.02 for anti-friction bearings within 0.6 %; lowering ("overhaul factors"), 1 to 10 strands, is met
+within 0.7 % by the same 1.045. It names no `K`; the two are fitted. **Archimedes** only as Plutarch tells it (*Marcellus*
+XIV, Stewart and Long's translation, Project Gutenberg 14114): the loaded three-masted ship, the hand at "the end of a
+system of pullies"; no arrangement is given, and tackles hooked onto tackles multiply, past the limit above. The Loeb
+translation's site had an expired certificate and was not read. Read besides: English Wikipedia's "Block and tackle",
+"Pulley", "Mechanical advantage", German Wikipedia's "Flaschenzug", the page on mechanical advantage of the New South
+Wales rigging guide (3 to 5 % a sheave). Not read: a rigging handbook.
+
+**What it shows.** 100 kg, `K` = 1.09, 0.5 kg a sheave: 306 N on four strands (the load's quarter is 245 N), 222 N on
+six, 132 N in the last strand; the load sinks only below 121 N. 250 N lift on four strands without friction, on five at
+`K` = 1.04, on six at 1.09. Six strands: 1331 J a metre for 981 J, 74 %; 1232 N on the ceiling. Best 43 strands, 100 N;
+with sheaves of 5 kg, 21.
+
+**The page.** "Einscheren und ziehen": the tackle with its sheaves side by side, the tension written on every strand, the
+load rising a metre, a loop on the floor for every metre of rope; the pull on 1 to 20 strands with the load's plain n-th
+part and the hand. Run, Restart, "So viele wie nötig"; sliders for the strands (1 to 12), the hand, the load, the
+friction and a sheave's weight; a status (lifts, at the top, hangs, sinks, on the floor); eight figures. Nothing is held:
+the question asks where the force comes from, and no button says so. The trick: force times way as two areas. Seven
+equations (five in the mathematical background, two in how it is computed), thirteen with the checks'. No course lesson,
+no sound, no route; the port is `simulate/pulleys.ts`. The preview lifts on six strands.
+
+**Left out, and said:** the rope's weight and stretch, strands out of plumb, a `K` that changes with load and rope, the
+jerk at the start, that nobody pulls down harder than he weighs.
+
+**Checked by** `tests/unit/test_experiment_pulleys.py`, `pulleys-page.test.tsx` (5 tests) and two tests in
+`simulate.test.ts`.
+
+**Its checks** (six, `domain/checks/pulleys.py`; read on 2026-12-23): `golden_rule`, 980.7 J on twelve strands;
+`six_hundred`, 444.8 N; `hook`, 1226 N; `plain`, 0.7477, all exact; `lifting`, 7.913 against the catalogue's 7.91 (its
+`K` fitted to that table); `lowering`, 12.84 against 12.80, the same `K` on the other table.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## The one that is left (`experiments.resistance`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #165; the topics life and chance). 87 dishes full of
+bacteria get what kills them; some are empty afterwards, in others hundreds live. The page's question: "Woher kommt ein
+resistenter Keim?" Its answer: out of the dish itself, by a chance copying mistake before the drug came; what gave it away
+is how unevenly the survivors are spread. The museum has bacteria as painters (a Winogradsky column), nothing on
+resistance, so the page names no museum. Title "Einer bleibt übrig", short "Resistenz"; `en` "The one that is left".
+
+**The model** (`domain/experiments/drug_resistance.py`), Lea and Coulson's of 1949. A culture grows from `N₀ = 135` to `N`
+cells; a new one is resistant with the chance `μ`, and its offspring are too. **The dice** (`grow`): a Poisson number of
+mutations of mean `m = μ(N − N₀)`; each falls when the culture had the share `u` of its last size, `u` even, and its family
+is `k` with `u(1 − u)^(k−1)`, read at every moment from one throw, so that it never shrinks. **Without dice**
+(`distribution`): `pₙ = (m/n)·Σ k·q_k·pₙ₋ₖ`, up to 1000. **The other story**: the drug itself makes them, the same throws,
+one survivor to each mutation, a Poisson's count. **Two drugs** (`both_drugs`): `N·(μ·ln(N/N₀))²`, or `N·μ²` in the other
+story. No time loop, no route.
+
+**What checking found** (2026-12-23). **Luria and Delbrück's paper could not be opened** (its free copies stand behind a
+bot check): experiment 23 comes from Zheng 2024 and the points of Holmes et al.'s figure 5, which add up to the same 87
+cultures and 29 empty ones. **Their killer was a virus**, phage T1, not a drug; the page says so, and that the Lederbergs
+showed the same for antibiotics. **The model does not fit experiment 23 well**: 29 dishes with more than five survivors
+against 18.3, six with more than a hundred against one; Holmes et al. reject every simple model on it. Their other
+experiment fits, but does not rule out a small part made by the virus. Both stand on the page. **The row's
+"10⁻⁸ · 10⁻⁸" for two drugs** is not what a grown culture has: its resistant share is `μ·ln(N/N₀)`, 14 times the rate, so
+the page has 1.04 doubly resistant bacteria in a million dishes. **The expected mean is seldom counted**: it hangs on
+families too rare for 87 dishes. **Dropped**: how slowly a drug kills, and how resistance goes back without it.
+
+Read: Q. Zheng, *J. Microbiol. Biol. Educ.* 25 (2024) e00161-23, and *Math. Biosci.* 162 (1999) 1; Holmes, Ghafari, Abbas,
+Saravanan and Nemenman, *Phys. Biol.* 14 (2017) 055004 (arXiv:1701.05627); a historical note in *Pathog. Immun.* (2024);
+English Wikipedia's "Luria–Delbrück experiment", "Esther Lederberg", "Antimicrobial resistance", "Combination therapy" and
+"Escherichia coli"; the WHO's fact sheet on antimicrobial resistance and the Federal Office of Public Health's page, whose
+sentences are quoted. Not read: Luria and Delbrück 1943, Lea and Coulson 1949, the Lederbergs' paper of 1952.
+
+**What it shows.** With 4.58·10⁻⁹ and 240 million cells: 1.10 mutations a dish, a third of the dishes empty in both
+stories, 15.8 survivors on average with a variance 247,000 times as large, a median of one; from the drug, variance and
+mean are both 1.10. Half of the mutations leave one survivor, one in 101 more than a hundred. One survivor fills its dish
+again in 28 doublings, 9.3 h at 20 minutes each. The page's dice, seed 1943: 27 empty, 131 in the fullest; the same throws
+in the other story, 4.
+
+**The page.** The 87 dishes from above, the growth over the doublings, the dishes by their survivors with the model's
+dashes and experiment 23's rings (at 240 million only); the story as a choice; the rate and the cells as sliders; Run,
+Restart, other dice, «Wie 1943», «Mittel geben»; five status lines, six figures. "The trick": two family trees with one
+mutation each, early and late. Seven equations, thirteen with the checks'. No sound, nothing stored, no advice: the two
+sentences on the use of antibiotics are the offices'.
+
+**Left out, and said:** a drug's time and the cells it spares; slower growth of the resistant; dying cells; genes handed
+from one bacterium to another; mutations against several drugs at once.
+
+**Checked by** `tests/unit/test_experiment_resistance.py`: every figure above, the dice against the distribution, the
+refusals; `resistance-page.test.tsx` and `simulate.test.ts` for the page and the port.
+
+**Its checks** (six, `domain/checks/resistance.py`; read on 2026-12-23): `rate`, 4.578·10⁻⁹ from 29 of 87 against Zheng's
+4.58; `up_to_five`, 78.9 % by Lea and Coulson's own algorithm; `average`, 15.8, and `variance`, 3.9 million, by Zheng's
+moments; `median`, 60 at fifteen mutations against the rule's 59.2; `above_five`, 18.3 dishes against the experiment's 29,
+40 % allowed, and the case says that the model is only roughly right there.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
 ## The link previews
 
 A link to the site or to an exhibit, shared in WhatsApp, Signal, Mastodon or
@@ -33095,3 +33249,949 @@ to the engine.
 `mixed`, 40 % of the turn at 70 to 30, exact.
 
 **Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## The ball in the tower (`experiments.damper`)
+
+**The exhibit** (seventeenth series, 2026-12-23, `docs/plan.md` #178, topics `oscillation` and `technique`, lessons
+`second_order` and `two_mass`): a tall tower sways in the wind of its own beat; the reader hangs a ball of 660 t in its
+top and sees the sway die down, then puts it out of tune. Title "Die Kugel im Turm", short "Turmkugel". At the museum:
+none. Its «Resonanzpendel» (a heavy block set swinging by a small magnet) and «Stäbe in Resonanz» show resonance, not a
+mass that takes the swing out of another; resonance has its own page (`resonance`).
+
+**The model** (`domain/experiments/tuned_mass_damper.py`, the page `damper`). Two masses in one line: the part of the
+tower that sways, `x`, and the ball in it, `r`, on ropes `L` (`ω₂ = √(g/L)`), joined by the ropes' pull and the pistons'
+linear brake. The settled swing in complex numbers; the worst beat searched on the curve; the gusts as white noise,
+the rms from the closed integral; the live swing by Runge–Kutta in steps of at most 0.01 s. Best tuning `1/(1 + µ)`,
+best pistons `√(3µ/(8(1 + µ)))` (Den Hartog, Brock). No route: the page asks the port (`simulate/damper.ts`).
+
+**Assumed, and said on the page**: 66,000 t sway (660 t are 0.24 % of the building, so 275,000 t; a quarter of an even
+clamped mast counts at its tip); the tower's own damping of 1 %; a wind whose steady push would lean it 1 cm. Sourced:
+0.15 Hz, 660 t, the ball's 5.5 m, the 92nd floor.
+
+**What checking found.** *"The ball swings against it"* (the plan's row) does not hold at the tower's own beat: the ball is
+a quarter of a sway behind (92°), and so it pulls against the tower's *velocity*, which is what brakes. The page is built
+on that. *"Period about 7 s"*: 6.7 s (0.15 Hz, ESC2016-603). *The peak `√(1 + 2/µ)`* stands in none of the sources read;
+derived from the source's response function and checked as such. *"What share it takes"*: "up to 40 %" is Wikipedia's
+number for Taipei 101; the model's 44 % in gusts hangs on the assumed 1 %, and the page says that it confirms nothing.
+
+**What it shows.** Bare 50 cm; with the ball 9.8 cm, the ball swinging 81 cm, the pistons taking 80 % of the wind's work;
+in the worst wind (7.0 s) 11.6 cm. Ropes of 20 m: 41 cm. Pistons at 60 %: 35 cm. No pistons: 2.0 cm in the tower's beat
+and 53 cm at 7.0 s, more than bare. Five times the ball, tuned anew: 5.9 cm. **The trick**: the tower's speed and the
+ball's place over one sway, opposite; and three ways of braking, whose curves share two points.
+
+**The page.** The room under the top drawn to the ruler's scale sideways, with ball, ropes and pistons, the whole tower
+beside it; the last minute; the curve over the wind's beat with and without the ball. Five sliders (ropes, pistons, ball,
+wind, the tower's own damping), three choices (best tuning, wind in the tower's beat, worst wind), 1× or 5×. Changed while
+paused, the swing is shown settled. No sound, nothing stored, no held answer: the button that sets it is on the card.
+
+**Left out, and said**: the tower's faster ways of swaying and its twisting; wide swings; the real pistons' drag, which
+grows with the square of the speed; the bumpers for earthquakes; the two smaller dampers in the spire. The beat 7 % slower
+in the typhoon is told, not modelled.
+
+**Checked by** `tests/unit/test_experiment_damper.py` (every figure above; the closed form against the steps; the
+two points against the pistons), `damper-page.test.tsx` (6 tests) and `simulate.test.ts` (3 tests) for the port. **Not
+read**: Den Hartog's *Mechanical Vibrations* (no open text found); Puzyrov and Awrejcewicz 2017 and Tuan and Shang 2014
+(behind a bot challenge).
+
+**Its checks** (six, `domain/checks/damper.py`; read on 2026-12-23). Sourced: `bare`, 50 cm by `Q = 1/(2ζ)`; `ropes`,
+11.262 m; `pistons`, 0.134 in Habib and others' example against 0.1336 by the simple rule; `new_beat`, 7.0433 s from the
+zero of the source's denominator. Derived: `points`, 14.177 cm; `still`, the tower at rest and the ball at 100 cm.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## Three gears in one hub (`experiments.planetary`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #132). A sun wheel, planets on
+a carrier and a ring with its teeth inside, always in mesh. The visitor holds one of the three,
+drives another and watches the third; three buttons set a bicycle hub's gears. None at the museum
+(its «Antriebs-Wege» puts gear wheels in a row, its «Maschine mit Granit» twelve worm gears;
+neither holds a part). Title "Drei Gänge in einer Nabe", short "Nabenschaltung".
+
+**The model** (`domain/experiments/planetary_gear.py`, the page `planetary`).
+`N_s·ω_s + N_r·ω_r = (N_s + N_r)·ω_c`, one speed naught, one given: with 20, 20 and 60 teeth and the
+sun held 0.75 or 1.33, with the ring held 0.25 or 4, with the carrier held −1/3 or −3. The output may
+be the driver itself: a hub's middle gear goes past the gearing, whose planets run idly along (it
+does not lock two parts, as an automatic gearbox may). `N_r = N_s + 2N_p`. **Torques** without
+friction: the output's is the driver's over the ratio, the held part is held with the difference,
++1/3 in low gear (so the gear tries to turn the axle backwards) and −1/4 in high (forwards).
+**Planets** fit every `1/(N_s + N_r)` of a turn; evenly where `(N_s + N_r)/n` is whole, else at the
+nearest places; as many as clear each other, `(N_s + N_p)·sin(gap/2) > N_p + 2` in modules (five at
+the start). **The angles** are such that a tooth stands in a gap at every contact, which a test
+counts for every gear. **Chosen**: the start's teeth, one way to a simple hub's 3 to 4.
+
+**What checking found.** The plan's 75, 100 and 133 % hold for the AW (Wikipedia, Sheldon Brown),
+but no source read gives its teeth, so the page does not call 20, 20 and 60 the AW's. The condition
+`(N_s + N_r)/n` is Wikipedia's (in a section without references), and `N_r = N_s + 2N_p` is a rule
+real hubs break: the Sturmey-Archer SW has 20 and 52 and planets of 15 where 16 "would normally"
+belong (sheldonbrown.com); the page says so. Wikipedia's worked example with 24, 16 and 64 teeth
+breaks it too, so the checks take its animation's 24, 16 and 56. The maker's own pages answered 403
+and were not read. Toyota's power split was left out: one idea a page.
+
+**The page.** The gear from the front with light marks and a dial each for driver and output ("1
+turn" turns the driver once); the six ways through the same gear as bars; the trick: a planet rolls
+on the held sun like a wheel, its head twice as fast as its middle, so ring and carrier part ways.
+Nothing is held back: the buttons set the answer. No course lesson fits.
+
+**Tests.** `test_experiment_planetary.py`: every figure the prose states, the relation, the torques
+and the teeth at every contact for all ways and seven sets of teeth, the refusals, the checks.
+`planetary-page.test.tsx` (7 tests), `simulate.test.ts` (3 tests) holds the port to the engine.
+
+**Its checks** (six, `domain/checks/planetary.py`; read on 2026-12-23): `low` 3/4 and `high` 4/3
+(Sheldon Brown), `super_wide` 1.384 of the SW (Wikipedia, within 0.1 %), `ring_held` 0.3 and
+`backwards` −24/56 (Wikipedia), `axle`, a third of the driver's torque on the axle (derived).
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## Blood does not turn sour so easily (`experiments.buffer`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #176; the topics chemistry and life). Three glasses
+of a litre at body heat take the same drops of acid: pure water, blood's bicarbonate buffer under a lid, and the same
+buffer open to a lung. Water is sour after one drop, the lidded glass after 59, the breathing one after 357. The page's
+question: "Warum wird das Blut nach einem Sprint nicht sauer?" Its answer: the bicarbonate catches the acid, and the
+carbon dioxide that comes of it is breathed out; blood turns sourer after a sprint, 7.14 measured, but stays above
+neutral. No model at the museum: none of the 514 entries of the Explorer list of 2026-12-17 is on blood's acid,
+buffers or pH, so the page names no museum. The working title "Das Blut lässt sich nicht säuern" said more than holds
+(it does get sourer) and became "Blut wird nicht so schnell sauer", short "Blutpuffer"; `en` "Blood does not turn sour
+so easily". Next to it stand the titration (one drop turns the glass), the lime in the kettle (the same bicarbonate in
+hard water) and the blood's oxygen; it repeats none of them.
+
+**The model** (`domain/experiments/blood_buffer.py`, the page `buffer`). A drop brings 0.05 mmol/L. **One balance of
+charges per glass** (`hydrogen_mol_l`), `c₀ − a + h = [HCO₃⁻] + K_w/h`: under the lid bicarbonate and carbon dioxide
+together stay 25.2 mmol/L (solved by halving 56 times), with the lung the dissolved carbon dioxide stays at 0.03·pCO₂
+(a quadratic), water has neither. While bicarbonate is left this is `pH = 6.1 + log₁₀([HCO₃⁻]/(0.03·pCO₂))`; past
+its end, where that formula fails, it still holds. **The capacity** (`capacity`, Van Slyke 1922): the acid per step of
+pH, 2.6 mmol/L under the lid and 55 with the lung at pH 7.40, 21 times as much. pK_w at 37 °C, 13.62, is read off a
+straight line between Wikipedia's 30 and 40 °C, which puts neutral at 6.81. No route.
+
+**What checking found** (2026-12-23). 24 mmol/L, 40 mmHg, 6.1 and 0.03 hold and give 7.40 (Wikipedia's closed formula
+has 0.0307, which gives 7.39). **OpenStax's *Chemistry 2e* reckons the blood at 7.7** with a pKa of 6.4, two lines under
+its "about 7.4": not used. The row's "best at pH = pKa" is true of the lidded glass only, and blood stands 1.3 steps
+off it. **"Hardly notices" is too much:** after a minute's sprint 13 men had 7.14 (standard deviation 0.08; Merrells
+2019). **The bicarbonate is not the blood's main buffer in a sample**: whole blood takes 31 to 38 mmol/L per step in
+vitro, bicarbonate 2.5 of it (Bellelli 2025); breathing puts it in front, and the page says so. Read: English
+Wikipedia's "Bicarbonate buffer system", "Henderson–Hasselbalch equation", "Buffer solution", "Acid–base homeostasis",
+"PCO2", "Blood", "PH" and "Self-ionization of water"; OpenStax, *Chemistry 2e* §14.6 and appendix H, *Anatomy and
+Physiology 2e* §§26.4 and 26.5; R. J. Merrells et al., Physiol. Rep. 7 (2019) e14283; A. Bellelli, Physiol. Rep. 13
+(2025) e70333. Not read: Van Slyke 1922, Henderson 1908 and Hasselbalch 1916 themselves.
+
+**What it shows.** One drop: water 6.81 to 4.30, the lidded glass 7.38, the lung's 7.40. A millimole: 7.12 against 7.38,
+because the carbon dioxide goes from 1.2 to 2.2 under the lid and stays with the lung. 200 drops: 6.20 and 7.17. At 480
+the bicarbonate is spent. The breath alone: 7.70 at 20 mmHg, 7.10 at 80. **The sprint** is set to the measured 31.4 mmHg
+and to 273 drops, 13.7 mmol/L, *chosen* so that the measured 7.14 comes out (at 40 mmHg it would be 7.04); with all the
+lactate measured, 16.4 mmol/L, as acid the model comes to 7.01, a third too many hydrogen ions, and the page says that
+the body stands more than the glass.
+
+**The page.** "Tropfen für Tropfen": the three glasses in the colour of their pH, a mark for every millimole in a litre
+(bicarbonate white, carbon dioxide dark, free acid a plus), the carbon dioxide leaving the lung's glass, and below the
+pH of the three over the drops with water's neutral point dashed. Run, Restart, «+1 Tropfen» and «Nach dem Sprint»;
+sliders for the drops (0 to 600) and the carbon dioxide's pressure (20 to 80 mmHg); a status with six cases, six
+figures. Nothing is held back. "The trick": the capacity of both over the pH, blood's place marked. The page adds five
+equations (four in the mathematical background, one in how it is computed), eleven with the checks'. No lesson, no
+sound, nothing stored, no advice. The preview starts at drop 60.
+
+**Left out, and said:** haemoglobin and the other buffers, the kidneys, the body's own answer (it breathes harder by
+itself; here the reader sets it), the time of mixing and breathing, the drops' own water (3 % after 600), carbonate.
+
+**Checked by** `tests/unit/test_experiment_buffer.py`, `buffer-page.test.tsx` (6 tests) and `simulate.test.ts` (3
+tests): every figure above, the balance of charges, the capacity as the slope of the curve, the neutral drops at every
+breath, the refusals, the checks held to their words.
+
+**Its checks** (six, `domain/checks/buffer.py`; read on 2026-12-23): `blood`, 7.40 by Henderson and Hasselbalch; `lid`,
+100 drops, 6.59, and `lungs`, 200 drops, 7.17, both derived; `capacity_lid`, 2.63 by Van Slyke's formula;
+`capacity_lungs`, 55.3, derived; `sprint`, the hydrogen ions measured after a sprint, 72 nmol/L, against the model's 98
+(36 % off, 40 % allowed).
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## The clock whose pendulums are all alike (`experiments.atomclock`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #162). A caesium fountain: a cold
+cloud of atoms is tossed up through a box with a microwave in it and falls back through the same box.
+The reader turns the microwave and sees how many atoms change; asks with one flash or with two;
+then lets the clock turn its own microwave, and finds that it may settle beside the truth. **No
+model at the museum**: none of the exhibit list's 514 entries shows an atomic clock (its clocks are
+two sundials). Title "Die Uhr, deren Pendel alle gleich sind", short "Atomuhr"; `en` "The clock
+whose pendulums are all alike".
+
+**The model** (`domain/experiments/atomic_clock.py`, the page `atomclock`). **The toss**
+`T = 2√(2h/g)`. **One flash**, Rabi's `(b/Ω)²·sin²(Ωτ/2)`; **two flashes**, Ramsey's with the
+flashes' length in it, `cos²(πδT)` for hard ones; `T` from middle to middle. The tests step the
+two-state equations (Runge–Kutta) through both. **Chance**: `N` atoms that each change with the
+chance `p`, drawn from a seed (Mulberry32; above 1000 atoms by the bell curve); on the flank a toss
+reads the pitch to `1/(πQ√N)` (Wynands and Weyers' first term), and it falls with the root of the
+tosses. **The clock** asks half a width low and half a width high in turn and corrects by the
+difference over twice the slope; its first ten pairs count in no mean. **Height** `g·H/c²`. Assumed:
+a flash of 10 ms (the box is flown through at 2.7 m/s), a toss every 1.6 s (Paris) at any height.
+Left out: the generator's flutter, the cloud's spreading, counting noise, and all that shifts the
+caesium's own pitch, which the page names with the Swiss clock's list. Bounds: 5 to 100 cm, 1 to
+10,000,000 atoms, ±5 Hz, 5000 pairs.
+
+**What checking found.** The plan row's "½ s" is Braunschweig's 0.545 s. Wikipedia gives the width
+only as `δ ~ 1/T`; `1/(2T)` follows from its cosine and fits the institute's 0.92 Hz. With the
+flashes' 10 ms the page gets 0.91. The Paris fountain's measured 1.6·10⁻¹⁴ at one second comes out
+as 1.8·10⁻¹⁴, but with Braunschweig's height, Paris's is not given: the case allows 20 %. The Swiss
+fountain is FoCS-2 (BIPM's name METAS-FOC2), and its uncertainty is 1.4·10⁻¹⁵, not 10⁻¹⁶; its
+gravity term, 59.72·10⁻¹⁵, fits 547 m above the sea (derived here). Dropped from the row: "1–30 cm by optical
+clocks" for Bothwell et al.'s millimetre. "Fifteen places" is said as "about fifteen".
+
+**What it shows.** 0.546 s; 0.91 Hz against one flash's 80 Hz, 88 times; the next peak 1.8 Hz off,
+17 µs a day; 3.2·10⁻¹³ after a toss of 10,000 atoms, 1.4·10⁻¹⁵ after a day, 91 times as much with
+one flash; 10⁻¹⁵ is a good seven minutes since the Big Bang.
+
+**The page.** "Ask the atoms": the fountain, heights to scale at half speed, atoms in two colours
+(both at once between the flashes), a dial with the microwave's lead, the share counted at the last
+toss; the fringes over ±5 Hz with a dot for each toss; with the clock in charge a third drawing, the
+mean's error over the tosses against chance. "Ask everywhere" sweeps the window with 101 tosses,
+"+1000 tosses" runs the clock on. A status line, four figures. **Nothing is held.** "The trick" lays
+one flash's curve over two flashes'. Topics atoms and quanta, technique; no lesson. **No route**: the
+defaults carry the start and the seed, the port (`simulate/atomclock.ts`) is held to the engine by
+`engine-cases.json`.
+
+**Checks**, 6, none derived: `toss`, 0.545 s (Weyers et al. 2018), within 0.5 %; `width`, 0.92 Hz
+(the same), within 2 %; `one`, 99.0 % at 5 Hz (Rabi's formula), exact; `two`, 43.0 % at 0.5 Hz
+(Ramsey's), within 2 %, the flashes' length; `chance`, 1.6·10⁻¹⁴ at a second (Guéna et al. 2012),
+within 20 %; `height`, 1.09·10⁻¹⁹ a millimetre (Bothwell et al. 2022), within 0.5 %.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## Silence from two sounds (`experiments.silence`)
+
+**The exhibit** (seventeenth series, 2026-12-23; topics mechanisms and technique, sound). A headphone's microphone hears
+the noise, and the loudspeaker in the cup plays it once more upside down. The page asks how more sound can be quieter
+and answers with the sign of the pressure: one pushes while the other pulls. What the visitor finds out is that "while"
+is measured against a swing: the same 20 µs of delay cost a drone nothing and a hiss a good third. No model at the
+museum: its "Schallwellen werden sichtbar" shows standing waves in a tube, its "Fernhörer" is a dish that gathers sound.
+
+**The model** (`noise_cancelling.py`, closed forms). At the ear `p(t) − g·p(t − τ)`; of a steady tone stays
+`r = √((1 − g)² + 2g(1 − cos 2πfτ))`, in decibels `20·log₁₀ r`. Ten decibels quieter up to `fτ = 0.0505`, a twentieth of
+a swing, no gain from a sixth (`g = 1`; derived, solved for any strength). A bang, `e^(−2(ft)²)·cos 2πft`, does not come
+again; what is left is told by its energy, through its autocorrelation in closed form (derived). In a room, with noise
+from every direction and a loudspeaker's wave opposite to it at one point, `ε = 2(1 − sin(kΔ)/(kΔ)·cos(kΔ·cos φ))` of the
+energy is left at a distance `Δ`, from Rafaely's equation 14 for a pure tone with `r₁ ≈ r₀`; the rim of ten decibels is
+found by halving. Under a millionth of the pressure counts as silence: a tone one whole swing late cancels exactly, and
+the rounding would have left −312 dB of it.
+
+**What reading the sources changed.** Lueg's patent is of 1933, not 1934: filed in Germany on 27 January 1933, in the
+United States on 8 March 1934, granted on 9 June 1936 (US 2,043,416). The tenth of a wavelength is a rule for noise from
+every direction and a loudspeaker near the point; worked out without its first-order approximation it is 0.088 (Rafaely),
+and across the line to the loudspeaker about twice that. The row's "two loudspeakers" became one loudspeaker and noise
+from everywhere, since that is what the rule was made for. The adaptive filter was left out: a second idea on one page.
+Read: B. Rafaely, "Zones of quiet in a broadband diffuse sound field" (2001, arXiv 2310.04191); "Analysis on the
+Influence of Synchronization Error on Fixed-filter Active Noise Control" (2023, arXiv 2310.04249); the patent at Google
+Patents; English Wikipedia's "Active noise control", "Noise-cancelling headphones", "Least mean squares filter",
+"Wave interference", "Decibel", "Speed of sound". Not read: Elliott and Nelson's review of 1993, whose page at
+Southampton asks for the university's network; the tenth is quoted from Rafaely.
+
+**What it shows.** 20 µs late (assumed, 7 mm of way), 100 Hz is 38 dB quieter and 3000 Hz 8.5 dB; the limits are 2500 and
+8300 Hz. Played as it is, 6 dB louder. A tenth off in strength, 20 dB at the most. One swing late, the tone is silent
+again and the bang 1 dB louder. The quiet patch in a room is 30 cm wide at 100 Hz, 10 at 300, 3 at 1000, 1 at 3000. The
+page says that real headphones do not reach the 38 dB, and gives Meeker's earmuff of 1957: about 20 dB at most, 50 to
+500 Hz (Wikipedia).
+
+**The page.** "Lärm und Gegenschall": the cup cut open, beside it the noise, the counter-sound and their sum over four
+swings, a dashed line from a crest to what the loudspeaker makes of it, as slanted as it is late; under it the level over
+every pitch. What the loudspeaker plays (nothing, as it is, upside down), tone or bang, «Eine Schwingung zu spät»,
+buttons for 100 and 3000 Hz, three sliders, a status, six figures. The steady tone can be heard as strong as what is left
+of it, off until asked, nothing stored. "The trick": three quiet patches beside a head, to one scale. The page adds seven
+equations (six in the mathematical background, one in how it is computed), thirteen with the checks'. No course lesson.
+
+**Left out, and said:** the padding, the microphone's, loudspeaker's and ear canal's own response, the electronics' hiss,
+a second microphone inside the cup and constant readjusting, the loudspeaker's fall with distance and the head's own
+effect on the sound.
+
+**Checked by** `tests/unit/test_experiment_silence.py` (15 tests): the page's figures; the limits for every strength; the
+share against the waves added point by point; the patch against the waves of every direction added up; the refusals; the
+six checks. `silence-page.test.tsx` (7 tests) and `simulate.test.ts` (3 tests) hold the page and the port.
+
+**Its checks** (six, `domain/checks/silence.py`; read on 2026-12-23): `late`, 0.375 left at 3000 Hz, and `doubled`,
+6.02 dB, both exact; `weak`, −20 dB, and `ears`, Wikipedia's 800 Hz doubled at the other ear, derived; `knock`, 1.124 by
+a sum over the pressure, derived; `patch`, 0.088 wavelengths at 300 Hz, within the 0.6 % its last digit leaves open.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## The finger in the field (`experiments.touch`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #150). A phone's glass from above,
+two layers of wires crossing under it; a finger is dragged over them, gets a glove, a second finger
+or a drop of water beside it, and the page shows what each crossing reads and the place reckoned from it.
+The question: how does a phone feel a finger, but not one in a glove? No model at the museum: its
+«Feld-Detektor» makes the electromagnetic fields near devices audible; no finger, no grid. Title "Der Finger im Feld".
+
+**The model** (`domain/experiments/touchscreen.py`, the page `touch`). **A crossing**: equation 2-1 of
+Microchip's *Capacitive Touch Sensor Design Guide* (AN2934), `4Cxy²/(4Cxy + Cf) + Cxyt`, `Cf` the
+finger's contact, the body and the phone (100 pF each, the guide's example) in series. The bridge
+`Cxyt = cx·cy/(C + Cb)` is **derived**: one conductor half over the columns, half over the rows (a star
+of capacitors); without a way to earth only it is left, so a drop's reading rises, the guide's "anti
+touch". **The contact**: a disc of 8 mm (the guide), `ε₀A/(d/ε + d_g/ε_g)`, glass 4 (US patent
+8,766,948), glove 2 (the guide's plastic). **The spread** over the wires is a Gaussian, **assumed**, 2.33 mm
+wide, so that a wire 5 mm off gets a tenth (Microchip's TB3064, table 1: 0.5 to 1.0 pF and 0.05 pF).
+**The place**: a peak among its eight neighbours whose nine readings together pass the threshold, at
+their centre of gravity. **Rows and columns alone**: each wire against earth; every column found with
+every row found. Normal noise from a seed (Mulberry32, Box and Muller). Assumed: 1 pF a crossing, a drop
+of 4 mm, 1 mm of glass, 5 fF of noise.
+
+**What checking found.** The guide says that the plate formula "is not applicable" to a grid's
+crossings and that there is "no simple way"; the page uses it for how the contact falls with thickness,
+and says so on the page. The crossings' femtofarads are the model's. The model's wire under a finger gains
+0.75 pF, inside TB3064's 0.5 to 1.0 pF; that it hits the middle is chance. TB3064 interpolates by a ratio of
+three readings (its example, 416, is in the tests); the centre of gravity is this page's choice and
+nearer in this model (under 0.12 mm against 0.4 mm in one direction). "Often 50 %" of the largest delta is the
+guide's threshold. The task's scan rate and lag, and its sausage, were dropped: no open source with numbers was
+read for them. Wikipedia's "Touchscreen" and "Capacitive sensing" were read; they have the words (ghosts,
+a glove mode with "phantom inputs"), not the numbers. TI's note named by the task was not found.
+
+**What it shows** (1 mm of glass, wires 5 mm apart). 12 columns, 9 rows, 108 crossings; 1.78 pF of
+contact; 230 of 1000 fF missing right on a crossing. A glove of 1 mm leaves a third of the contact and
+39 % of the reading; the threshold of 50 % is passed up to 0.6 mm, one of 25 % up to 1.9 mm. A drop
+raises a crossing by up to 82 fF. The centre of gravity is under 0.12 mm off in either direction, at 10 mm between the wires up
+to 2.7 mm, and midway a bare finger is lost; 5 fF of noise shift it by 0.2 mm; 20 fF and an empty glass give one or two false touches in 100
+pictures, about 50 with the threshold at 25 %. Wire by wire: 751 fF, 21 readings, four places for two
+fingers. With TB3064's times 108 ms a picture against 8.4 ms, 12.4 ms for wires first and then four
+crossings.
+
+**The page.** "Where is the finger?": the glass from above (a filled dot's area is what a crossing has
+lost, an open ring a rise, the fingers dashed, the places found with cross hairs, dashed where no finger
+lies; bars at the edge with "Rows and columns only") and the readings along the row nearest finger 1.
+Fingers and drop are dragged, moved by the arrow keys, or the glass is tapped; they stay a mesh off the
+edge (`reach`). Buttons: glove (1 mm), drop, measure again; two choices, five sliders, a status line, four
+figures. Nothing is held: the glove's button sets the answer. "The trick": a crossing from the side,
+thirteen field lines of which three end in the bare finger, one in the gloved; the shares are the port's,
+the lines' shape is schematic. Topics technique and electricity; no lesson (nothing changes in time). **No
+route**: the port (`simulate/touch.ts`) is held to the engine over eleven pictures. Six equations, twelve
+with the checks'. The preview: two fingers wandering. Nothing is stored or sent.
+
+**Left out, and said:** the wires' shape and resistance, the display's noise, the palm, the glass's edge,
+a drop joined to earth, a phone's software over several pictures.
+
+**Checked by** `tests/unit/test_experiment_touch.py`, `touch-page.test.tsx` and `simulate.test.ts`.
+
+**Its checks** (six, `domain/checks/touch.py`; read on 2026-12-23): `plate`, the guide's 0.89 pF,
+0.05 % off (its ε₀ is rounded); `crossing`, 230 fF by equation 2-1 worked by hand, exact; `glove`, a third by the
+patent's layers in series, exact; `wire`, 0.751 pF against the middle of TB3064's range, allowed a third;
+`between` (derived), 23.42 mm for a finger at 23.5 mm; `ghosts`, four places from TB3064's two
+columns and two rows.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## The differential (`experiments.differential`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #133). A car from above and,
+beside it, the bevel gears of its driven rear axle, turning. The visitor steers it, or puts a wheel
+on ice on a slope and locks the differential. No model at the museum: its list has crank tables
+«Kurbeltisch» with several transmissions to try, whose texts name no differential. Title "Wie das Auto
+um die Kurve kommt", short "Differential"; `en` "How a car gets round the bend".
+
+**The model** (`domain/experiments/car_differential.py`, the page `differential`). **The bend**: all
+wheels roll round one centre on the rear axle's line; the front wheels' middle angle `δ` gives the
+curvature `κ = tan δ/L`, the rear wheels run `1 ± κ·w/2` times as far as the axle's middle, so `φ·w`
+apart over an angle `φ`, whatever the radius. The front wheels stand at `tan δ_i = L/(R − w/2)` and
+`tan δ_o = L/(R + w/2)`; the outermost circle is `2·(√((R + w/2)² + L²) + b/2)`. **The gears**:
+`ω_L + ω_R = 2·ω_K`, the small gears turn on their pin at `(ω_L − ω_R)/2·Z/z`, both sides get the same
+torque. **The start on a slope**: the car needs `m·g·sin θ`; the open axle pushes with at most
+`2·min(μ)·N`, the locked one with `(μ_L + μ_R)·N`, `N = m·g·cos θ/4`, so the steepest slopes are
+`min(μ)/2` and `(μ_L + μ_R)/4`, for any mass. Where the push falls short the car stands, held by its
+front brakes; open, the weaker wheel turns twice as fast as the cage. **Assumed**: 1.5 m of track, 2.7 m
+of wheelbase, tyres of 0.3 m and 0.2 m, 1400 kg with half on the rear axle, 16 and 10 teeth, 1 m/s.
+
+**What checking found.** The row's relations hold: the average and the bend in Wikipedia's "Differential
+(mechanical device)", the equal torque in its "Locking differential" and "Limited-slip differential", the
+standing wheel beside one twice as fast in the German "Differentialgetriebe". Wikipedia's "Ackermann
+steering geometry" has no formula; the two angles are from R. Eisele's page at raw.org. The south-pointing
+chariot is left out: the same article calls its mechanism unclear and says that Needham did not find the
+evidence for a differential strong. The grips: 0.9 on dry asphalt and 0.1 on wet ice from The Engineering
+ToolBox; 0.10 on ice as the "representative" value in the abstract of Macnabb et al., "Tire/Ice Friction
+Values" (SAE 960959, 1996; the paper itself was not read), who found "large percentage variations". No
+source gives a steepest slope or the extra `2π·w`; both are derived and say so.
+
+**What it shows.** Steered by 20° the axle's middle runs on 7.4 m: for 10 m the outer wheel has 11.0 m to go,
+the inner one 9.0 m, the front wheels stand at 18° and 22°. 2.36 m further in a quarter bend, 9.42 m in a full
+circle; 11.7 m across at 32°. On 10 % with the left wheel on ice the car needs 1366 N and gets 683, 342 N a
+wheel; locked, the wheel on asphalt pushes with 1025 N and it drives. With one wheel on ice 5 % open and 25 %
+locked, with both on dry asphalt 45 %.
+
+**The page.** "Steuern, und ein Rad auf Eis": one drawing, the car from above on the left (in the bend its rear
+wheels' tracks with a paint mark every quarter turn and the lines to the centre; on the slope the ice and the
+pushes), its axle from behind on the right (`differential-gears.tsx`: ring, cage, pin, four bevel gears, a disc
+for each wheel, drawn in space part by part, a tooth or a spoke of each painted). Run, Restart; bend or ice,
+open or locked, ice under neither, left, right or both; two sliders for each scene, a status, six figures. "The
+trick": the small gear between two rims for three moments, and the steepest slope against the grip, open and
+locked. Nothing is held: the page's question is answered by watching. The page adds seven equations (six in the
+mathematical background, one in how it is computed), thirteen with the checks'. No course lesson, no sound,
+nothing stored. The preview steers from lock to lock.
+
+**Left out, and said:** the tyres' slip under load and at speed; rolling resistance; the load's shift on a slope;
+that a spinning wheel grips less; friction in the gearing; the reduction to the cage; how a locked axle shares a
+push both wheels could carry (taken as even). Limited-slip differentials are named in the engine's docstring only.
+
+**Checked by** `tests/unit/test_experiment_differential.py` (13 tests): the page's figures; the extra way at five
+steering angles; every wheel square to the line from the one centre; the average and the small gears by the teeth's
+speeds; the mirror image; the scrub of a locked axle; the slopes at, under and over their limits; the pushes against
+each wheel's grip for 48 starts; the refusals; the six checks and their words' figures. `differential-page.test.tsx`
+(5 tests), `simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/differential.py`; read on 2026-12-23): `twice`, 6.67 rad/s beside a wheel that
+stands; `inner`, 32.4° on a radius of 5 m; `circle`, 11.7 m at full lock by Wikipedia's "Turning radius"; `extra`
+(derived), 9.42 m in a full circle; `seventy`, the source's 70 N·m on the icy wheel and so on the other; `locked`
+(derived), 25 %. All exact.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## Half a tennis court in the chest (`experiments.lung`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #164). A tube that divides in two, 23
+times, and beside it a tennis court on which the wall at its ends is laid out. The visitor divides it, cuts
+the ends into alveoli, sets how fast the tubes narrow and how hard the breath is. No model at the museum:
+nothing in its list on lungs, alveoli or branching. Title "Ein halbes Tennisfeld in der Brust", short
+"Lunge"; `en` "Half a tennis court in the chest".
+
+**The model** (`domain/experiments/branching_lung.py`, the page `lung`: an engine module may not have a page's
+short name). `2^z` equal tubes after `z` divisions, each `h` times as wide as the one before and three times as
+long as wide; the windpipe 1.8 by 12 cm. The air at the ends is 480 million alveoli of 4.2 million µm³,
+2.0 L, as one ball at every end or 57: `S = (36π)^(1/3)·V^(2/3)·N^(1/3)`. The cheapest `h` is where
+`1/(2h⁴) + 4h²` is least, `2^(−1/3)` (Murray's law halved). The speed is the flow over all cross-sections; oxygen
+is faster by itself where `Pe = l·u/D < 1`, `D` = 0.21 cm²/s. Weibel's table (1963) runs beside it with the same flow.
+
+**What checking found.** The row's figures hold with their terms: 130 ± 12 m² is Weibel's own (2009; Wikipedia
+gives 70 to 80), and it is half a **doubles** court (50 % of 261 m²), two thirds of a singles one. The factor 0.79
+is Weibel's and Gomez's of 1962; a later look at the same data gave about 0.85, which Weibel (2009) reads as a
+safety margin. Taken 23 times in a row 0.85 gives a tree of 8.3 L, more than a full lung: the real tubes stop
+narrowing near the end, which one factor cannot say. Weibel's paper also calls the textbooks' grape at the end of a twig wrong, so
+the page says that the alveoli line the last eight or nine divisions. **Not read**: Weibel's book of 1963, Murray
+(1926), Hess (1914); the table comes from two papers that reprint it (Schmidt 2022, Saab 2021).
+
+**What it shows.** One ball of 2.0 L has 0.077 m² of wall, 8.4 million have 15.7, 480 million 60.4, a floor, since a
+ball has the least surface. The cheapest tree holds 0.35 L, 11 windpipes, with 442 windpipes' wall. At 250 mL/s the
+air slows from 98 cm/s to 4.8 mm/s, in Weibel's table to 0.2; oxygen is faster by itself from division 17 in
+both, by chance: at 0.85 it is 15, and at 1000 mL/s 20 in the model and 19 in the table.
+
+**The page.** The tree (nine divisions drawn, the windpipe shortened, the angle the drawing's own) and the court to
+scale with its net at 130 m²; the speed by division, model and table; "The trick": walls and contents of all
+tubes against the windpipe's. Run (one division every 0.8 s, stops at 23), start again, "+1", "To 23"; one ball or
+57 alveoli; two sliders, a status line, eight figures. Nothing is held: a button sets the answer. Topics life and
+geometry; no lesson (nothing changes in time). **No route**: the port (`simulate/lung.ts`) is held to the engine
+over seven trees. Six equations, twelve with the checks'. The preview divides to 23 and rests. Nothing is stored or sent.
+
+**Left out, and said:** uneven branching; the first branches' shorter build (the model's divisions 0 to 14 hold
+223 mL, the table's 121); breathing in and out; the lining film; the blood. No medical advice.
+
+**Checked by** `tests/unit/test_experiment_lung.py`, `lung-page.test.tsx` and `simulate.test.ts`.
+
+**Its checks** (six, `domain/checks/lung.py`; read on 2026-12-23): `cheapest`, 0.7937, exact; `ends`, 8 388 608,
+exact; `speed`, 8.0 mm/s in the table's division 17, 3.0 % off, allowed half a unit of the source's one digit;
+`balls` (derived), 60.4 m²; `wide` (derived), 8.32 L; `spreading`, Pe 0.98 after 17 divisions.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## Nothing but triangles (`experiments.truss`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #146). A flat bridge of straight rods pinned together in
+triangles, 30 m long, a load that rolls along under its deck, and any rod to be taken out. The Technorama has bridges in
+its Explorer list of 2026-12-17, and none is this: «Balkenbrücke» shows a beam of many small elements bending under a load,
+with pull and push in it; «Hängebrücke» is one to walk on, for its resonance; «Schwankende Strukturen» builds towers of
+rubber rods and wooden blocks. In part, by the first: where a bridge is pulled and where it is pushed. Title "Lauter
+Dreiecke", short "Fachwerkbrücke".
+
+**The model** (`domain/experiments/truss_forces.py`). Frictionless pins and loads on the joints only, so every rod is a
+two-force member. Warren's zigzag (`4n − 1` rods for `n` panels), Pratt's (the diagonals fall towards the middle) and
+Howe's (they rise), `4n − 3` rods; always `b = 2j − 3`. The forces are the joints' `2j` equations solved at once for the
+rods and the three supports (`cart_pole_matrix.solve`, the site's elimination, shared with the inverted pendulum). A load
+between two joints is shared by the lever's rule. **A rod out**: the transposed matrix gives the one motion left; by virtual
+work the loads sink along it exactly if the missing rod carried a force. It is followed by Runge–Kutta over the path (0.2 m
+of the fastest joint a step), downwards, until a joint is at the water 6 m under the deck or the loads lie as low as they
+come. The engine knows the way, not the time: the page draws it in 2.2 s. **Buckling**: Euler's load for a solid round
+steel rod with pinned ends, 200 GPa as in the buckling ruler. **Assumed**: every measure of the page's bridge, the rods'
+100 mm, the 6 m to the water.
+
+**What checking found.** The row's idea holds as written. Wikipedia's "Truss" says "if any member is taken out (or fails),
+then the truss as a whole fails"; in the model that is so only while the rod carries something: with the load in the middle
+Pratt's end hangers are idle and the bridge stands without one, a hair from falling, until the load moves. The middle
+upright of Pratt's bridge carries nothing under any load on the deck; Wikipedia's "Truss bridge" says what such a rod is
+for (it keeps the pushed top from buckling), and the page says so. The common claim that Pratt's pattern is the stronger
+one because its long rods are pulled does not show with rods all alike: the end posts are pushed in both and buckle first,
+at the same load. The page says where the gain is instead (thinner diagonals). The Forth Bridge was read (Wikipedia) and
+left out, as was material against span. The worked example of the checks is Meriam and Kraige's sample problem 4/1, read
+as a page at Glasgow Caledonian University's edShare; *Engineering Statics* (Baker, Haynes) was read as its PDF.
+
+**What it shows** (Warren, six panels of 5 m, 5 m high, 100 kN in the middle, rods 100 mm thick). The top is pushed with
+150 kN, the bottom pulled with 125, the end posts pushed with 55.9; rod 9 buckles first, at 258 kN. Rod 16 is pulled with up
+to 37.3 kN and pushed with up to 55.9 as the load goes over; eight of the ten inner diagonals change, the chords never. Twice
+the height halves the chords' forces; at 90 m by 9 m, Eglisau's truss, a load in the middle would push the top with 2.5
+times its weight. Under an even load an end post buckles first in Pratt's and in Howe's bridge, at 329 kN; Pratt's 5 m
+upright bears 388 kN, Howe's 7.07 m diagonal 194.
+
+**The page.** "Belasten, tippen, herausnehmen": the bridge from the side, each rod as wide as its share of the load, pulled
+ones as two strands, pushed ones as a bar, idle ones dashed (once it folds all are grey: the forces were the whole
+bridge's); a tap or the slider chooses a rod, the button takes it out or
+puts it back; Run rolls the load to and fro in 10 s a crossing and stops where the bridge folds. Under it the chosen rod's
+force along the way of the load. The pattern, the load in one place or spread, and sliders for the rod, the load's place and
+weight, the height, the panels and the rods' thickness. Taking a rod out sets the page's answer, so nothing is held. For a
+reader who asked for reduced motion the fold goes straight to its end. "The trick": a triangle, a square leaning over and a
+square with a rod across. Six equations (four in the background, two in how it is computed), twelve with the checks'. The
+lesson numerics. No sound, no route, nothing stored.
+
+**Left out, and said:** the bridge's own weight, wind, stiff joints and the little bending they bring, the rods' stretching,
+the second girder and the bracing, yielding, brakes, blows, fatigue, spare rods.
+
+**Checked by** `tests/unit/test_experiment_truss.py`: the count for every pattern and length; the balance at every joint;
+the page's figures; the diagonals that change; Pratt against Howe; the fold (every rod keeps its length to 0.1 mm, the load
+only sinks, a pulled rod's ends part and a pushed one's meet); idle rods; the refusals; the checks. `truss-page.test.tsx`
+(9 tests) and `simulate.test.ts` (2 tests, eleven bridges).
+
+**Its checks** (six, `domain/checks/truss.py`; read on 2026-12-23): `count`, 15 rods for 9 joints; `joint`, the textbook's
+34.6 kN at a joint of equilateral triangles, upside down and so pushed; `pratt` and `howe` (derived), ±212.1 kN in the second
+diagonal by a cut; `chord` (derived), 150 kN from the bridge as one beam; `euler`, 258.4 kN; all exact.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## A finger lifts a car (`experiments.press`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #147; the topics technique and equilibrium). A hand
+pump and a car lift cut open: a tank, a narrow piston under a finger, two ball valves, a pipe full of oil, a wide piston
+with a car on it. The visitor pumps one, ten or a hundred strokes, sets both widths and the load, and lets air into the
+pump. Title "Ein Finger hebt ein Auto", short "Hydraulik"; `en` "A finger lifts a car", short "Hydraulics". The page's
+question: "Woher nimmt eine Hebebühne ihre Kraft?" At the museum in part: «David gegen Goliath» (Explorer id 3225) sets
+two cylinders of different width, joined by hoses and full of air, before two visitors who press against each other; the
+page shows the same equal pressure with oil, valves and a load, and pays the way as well.
+
+**The model** (`domain/experiments/hydraulic_press.py`, the page `press`). Pascal's equal pressure: `p = m·g/A₂`,
+`F₁ = p·A₁`. A stroke `s` lifts `(A₁·s − v)·(1 − p/K)/A₂` (`lift_m`): `p/K` is what the oil gives, `v = Vₐ·p/(p₀ + p)`
+(`lost_ml`) what the air in the pump takes, squeezed by Boyle's law before the valve to the lift opens and swelling again
+on the way back (derived). Where `v` is the whole stroke, the car does not rise. `push_n` is the finger's push along the
+stroke, `down_j` its area. No time loop, no route.
+
+**What checking found** (2026-12-23). **Pascal has the whole machine himself**, valves aside: chapter II of his *Traité
+de l'équilibre des liqueurs* (1663) gives one man against a hundred, and the hundredth part of the way; two of the six
+checks are his. **Pascal's barrel** is told as his experiment of 1646 by OpenStax's *University Physics*; English
+Wikipedia's "Pascal's law" finds it nowhere in his preserved works. The page says so. **The oil's give**: a trade article
+has 0.4 to 0.5 % per 1000 psi, up to 4000 psi, so 0.58 to 0.73 % at 100 bar; the page takes the middle, 0.45 %, and
+says it is the middle. Read: OpenStax *College Physics 2e* 11.5 and problem 25 of chapter 11, *University Physics* 14.3;
+Pascal's chapter II at the French Wikisource; B. Casey in *Machinery Lubrication*; "What is Bulk Modulus, and When is it
+Important?" (*Power & Motion*); English Wikipedia's "Hydraulic press", "Pascal's law", "Jack (device)", "Joseph Bramah",
+"Brake bleeding", "Bulk modulus", "Boyle's law".
+
+**What it shows.** 2000 kg on 24 cm (OpenStax's car and lift) with a pump of 1 cm (this site's choice; OpenStax's 2 cm
+takes 136 N): 4.3 bar, 34 N, 0.17 mm a stroke of 10 cm, 1153 strokes and 115 m of way for 20 cm, 3.4 J a stroke. 3 mL
+of air take 31 % of the stroke (1670 strokes); 10 mL all of it, the push ending at 29 N. On a 5 cm piston the same car
+needs 100 bar and 785 N, which is why a jack has a lever before its pump.
+
+**The page.** "Pumpen, bis das Auto oben ist": +1, +10, +100, let it down; the four sliders each let the car down. The
+arrows under the pistons are of one length and as many as the piston is wide; the bubble shrinks and swells; the valves
+open. Under it the push along the stroke, its area split into the air's work and the lift's. "The trick": both pistons
+from above to one scale, 576 dots for 34 N each. Six equations (four in the mathematical background, two in how it is
+computed), twelve with the checks'. No course lesson, no sound, nothing stored.
+
+**Left out, and said:** friction, the pistons' weight, the give of hoses and cylinders, the oil's give in the chart of
+the push, the air's warming and its slow passage to the lift; the oil's own column (20 cm add less than half a per cent).
+The space under the narrow piston is taken as just what the squeezed air needs.
+
+**Checked by** `tests/unit/test_experiment_press.py`: every figure of the prose; the push against Boyle and its area
+against the work; the refusals; the six checks. `press-page.test.tsx` (6 tests): the views and twelve legends; up in 1153
+strokes and down again; 10 mL of air, a wider pump; two "Set it up"; a stroke drawn; the preview. `simulate.test.ts`
+(2 tests) holds the port to the engine.
+
+**Its checks** (six, `domain/checks/press.py`; read on 2026-12-23): `car`, 136.2 N; `hundred`, 100; `path`, 1 mm, within
+0.2 % (the page's oil gives 0.16 %); `oil`, 0.45 % at 1000 psi, which holds the units only, since the modulus is made
+from it; `air`, 2.4317 mL (derived); `work`, 3405 J, within 0.05 %.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## Five pins and one key (`experiments.lock`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #135). A pin tumbler lock cut open: five pins under
+springs reach from the housing into the cylinder, each cut through at a height of its own; the key lifts them, and when
+all the cuts lie at the cylinder's edge at once, it turns. The visitor cuts the key. Title "Fünf Stifte und ein
+Schlüssel", short "Zylinderschloss"; `en` "Five pins and one key", short "Pin tumbler lock". The page's question: "Woran
+erkennt ein Schloss seinen Schlüssel?" **No model at the museum**: its two "Tresortüre" (Explorer ids 3653 and 3519) are
+the doors of a lavatory, "Knack den Code" (3323) is a ciphered text; neither has a key or a pin.
+
+**The model** (`domain/experiments/pin_tumbler.py`, the page `lock`). A key is a row of `P` cuts, each one of `D` depths,
+1 the shallowest. The lock turns when every pin has a cut at the shear line (`figures`). Rows there are `D^P`; the
+makers' rule lets neighbours differ by at most `m` steps, counted exactly pin by pin, `w_{i+1}(b) = Σ w_i(a)` over
+`|a − b| ≤ m` (`count`). With a master key every pin is cut twice and takes either cut, so all `2^P` mixtures turn the
+lock, less those against the rule. A stranger's key fits with `K/N`, and `log₂(N/K)` is the information in the key. New
+locks are drawn evenly among the allowed rows by the same table backwards, from Mulberry32; the master key differs from
+the lock's own at every pin (`drawn`). A key against the rule counts as none, even where its cuts would fit. Bounds: 4 to
+7 pins, 4 to 10 depths, 2 to 9 steps. No route.
+
+**What checking found** (2026-12-23). The task's `d^n`, `2^n` and the makers' rule hold; Blaze's paper has all three, and
+his example of the rule (seven depths, four steps) is the page's lock. **No source counts what the rule leaves**: the
+recursion is derived and checked against every row tried. **Yale**: Wikipedia has 1848 for the father's lock and 1861 for
+the son's flat key; the task's 1865 was found nowhere and is dropped. **Egypt** is "may date as far back as 2000 BC", and
+there lifting the pins far enough was enough; that too far must block as well is Stansbury's patent of 1805. **"Key code"**
+has no count. **Tolerance** is left out: no source read gives a number. Read: M. Blaze, "Cryptology and Physical Security:
+Rights Amplification in Master-Keyed Mechanical Locks" (preprint of 2 March 2003, its formulas on the page's image), for
+the counting only; English Wikipedia's "Pin tumbler lock", "Master keying" and "Bitting (key)" (wikitext), "Key code"
+(in extracts); CLK Supplies' table of the makers' rules. Not read: Allegion's own page on the rule (403).
+**What the page does not do**: say how a lock is opened without its key, or what Blaze's paper is about, how one lock and
+its key give the master key away; the docstring and the page say that it is left out.
+
+**What it shows.** Five pins, seven depths: 16,807 rows, 10,483 (62 %) by the rule, 65,449 with a sixth pin. With a master
+key 32 keys turn the lock where two were meant, and one stranger's key in 328 fits instead of one in 10,483; with six pins
+one in 1023. 13.4 bits, or 8.4. The rows of the locks are made up.
+
+**The page.** "Den Schlüssel zuschneiden": the lock from the side with the key in it, under every pin the key's cut and ✓,
+↑ or ↓, beside it the cylinder from the front. A slider a pin; Turn, a random key, another lock; one key or a master key
+too, with buttons that cut the fitting key, the master key and half of each; sliders for pins, depths and the rule, each
+of which makes a new lock; a status (blocked, fits, master, mixed, no key a maker cuts) and four figures. Nothing is held:
+a button cuts the fitting key. A new key slides in and the pins ride over it; under reduced motion it is in at once.
+"The trick": that the lock checks all pins at once is why the numbers multiply, and why the master key's second cuts
+multiply against it; a chart of the keys for four to seven pins. The page adds six equations (four in the mathematical
+background, two in how it is computed), twelve with the checks'. No course lesson, no sound, nothing stored.
+
+**Left out, and said:** play and wear, the keyway's profile, that makers avoid some rows and do not use each equally often.
+
+**Checked by** `tests/unit/test_experiment_lock.py` (15 tests): the page's figures; the count against every row tried;
+that of all allowed keys only its own turns the lock, and only the 32 mixtures the mastered one; mixtures against the
+rule; even draws; the refusals; the six checks. `lock-page.test.tsx` (7 tests): the views and twelve legends; the key cut
+to fit and turned; a key against the rule; the master key and a mixture; another lock; two "Set it up"; the preview.
+`simulate.test.ts` (3 tests) holds the port to the engine.
+
+**Its checks** (six, `domain/checks/lock.py`; read on 2026-12-23). Sourced: `all_rows`, 7⁵ = 16,807; `stranger`, 1 in
+1024; `lock_a`, 32 (all Blaze); `six_pins`, 64 (Wikipedia, "Master keying"). Derived: `four_steps`, 10,483, and
+`ten_depths`, 79,666, the rule from Blaze and from the dealer's table, the count by trying every row. All exact.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## The body that always gets up (`experiments.gomboc`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #180; the topics equilibrium and geometry). A body lies
+on a table, almost a ball, of one material and without a dent; however it is laid down, it rolls to the same spot. The reader
+lays it down (at random, on its head, or on any point of its map), changes its shape, or takes a flat slice instead, stood on
+its edge, which cannot do it without a weight on its rim. Title "Der Körper, der immer aufsteht", short "Gömböc"; `en` "The
+body that always gets up". The page's question: "Gibt es einen Körper ohne Gewicht im Innern, der nur auf einer einzigen
+Stelle liegen bleibt?" **No model at the museum**: «Kipp-Körper» is about figures one sees in two ways, «Auf schwachem Bein»
+about standing on one leg before moving stripes; neither has a body on a table.
+
+**The model** (`domain/experiments/gomboc.py`, the page `gomboc`). A body lies still where the distance from its centre of
+mass to the skin has a low (stable), a high (unstable) or a saddle (`rests`). **The slice**: `R³ = 1 + 3(a·cos 2φ +
+b·cos 3φ)`, whose centre of mass stays in the middle for every `a` and `b`; a point mass at the rim moves it. The sliders end at 10 and
+4 %, so that no slice has a dent (at 15 and 5 % it had). **The solid** is
+Sloan's (arXiv:2306.14914, eq. 16): `r⁴ = 1 + 4ε·sin θ·cos(φ − P)`, to first order a ball in level slices, each pushed aside
+by `ε`, the direction turning; the page lets it turn `τ` times, his being one. The centre of mass is then off the middle by
+`ε·(4π/3)·sin(πτ)/(πτ)` over the volume (`centre_off`, derived), naught at a whole turn. **The rolling** (`step`): the normal
+runs down the height of the centre of mass by the steepest way, at most 0.8 rad/s; the way is the shape's, the clock the
+page's own. Lengths in radii, drawn at 50 mm. No route.
+
+**What checking found** (2026-12-23). **Sloan's bound does not hold.** His note says `ε = 0.17` or smaller "should suffice"
+for a convex body. By his own equation the skin at the low is hollow along the meridian from `1/(5 + (3π/2)²) = 0.0368` on;
+the page goes to nine tenths of that, where a grid of directions finds it convex for every turn it offers, and says so.
+**"About 0.1 % off a ball"** (the plan's row) is no source's figure for the shape: the first solid's parameter is under
+5·10⁻⁵ (Várkonyi and Domokos 2006), and 10⁻³ is Wikipedia's *tolerance* of the one that was built, marked "citation needed";
+the page has the first only. **The one low comes before the whole turn**, from 0.96 turns on. The Conway-Guy prism (19 faces)
+and later polyhedra are left out: another question, faces and not one spot. Read: Várkonyi and Domokos, *Math. Intelligencer*
+28(4), 34–38 (2006), in full; Sloan in full; English Wikipedia's "Gömböc" and "Monostatic polytope"; *Plus* magazine's "The
+story of the gömböc"; of "Geometry and self-righting of turtles" (*Proc. R. Soc. B* 275, 11, 2008) the abstract. Not read:
+their *J. Nonlinear Sci.* paper and Domokos, Papadopulos and Ruina (1994), only as the 2006 paper gives them.
+
+**What it shows.** At a whole turn one resting place, 48.3 mm under the centre of mass, one tipping point, 51.6 mm, no saddle.
+At 0.9 turns the centre of mass is 0.2 mm off the middle, and there are two, two and two; at half a turn 2.7 mm. The slice
+(oval 10 %, three-cornered 3 %) lies on two sides until the weight on its rim is a third of the mass.
+
+**The page.** "Hinlegen und rollen lassen": the body to scale on its table, one colour where its skin is nearer than the ball's,
+another where further (the reader's palette), with the centre of mass, its plumb line and the point of contact; under it the whole skin unrolled, the
+rests marked by their shape, the way of the contact drawn, a tap lays the body there; for the slice the distance once round.
+Run, a die, «Auf den Kopf», a choice, two or three sliders, a status and seven or eight figures. "The trick": the slices'
+pushes laid end to end, for no turn, half a turn and a whole one. The page adds six equations (five in the mathematical
+background, one in how it is computed), twelve with the checks'. It links the tippe top and the course's lesson on numerics.
+No sound, nothing stored. How the body lies in the drawing (`gomboc-stance.ts`) is the page's own.
+
+**Left out, and said:** momentum (a real one rolls past and rocks), the grip that holds a body beside its rest. The built
+gömböc has edges and another shape; whether Sloan's was ever built is not known here.
+
+**Checked by** `tests/unit/test_experiment_gomboc.py` (18 tests): the figures above; the two lows of every slice; the rests
+against a grid of directions; Poincaré and Hopf's count; the centre of mass by plain sums; the convexity; the rolling downhill
+to the low, and a weighted disc against its integral; the refusals; the checks. `gomboc-page.test.tsx` (6 tests) and
+`simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/gomboc.py`; read on 2026-12-23): `plane`, four equilibria of an oval slice; `toy`, 35 mm
+(derived); `two`, two equilibria of the solid; `low`, 48.26 mm by Sloan's equation; `half_turn`, 2.73 mm against a sum over
+the volume (derived), within 0.1 %; `hollow`, 0.0368 against differences on his equation (derived), within 0.1 %.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## The zinc that gives itself up (`experiments.rust`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #177). A galvanised bucket with a narrow scratch
+hardly rusts there, a tin can scratched on the outside rusts faster than bare iron. The question: "Why does zinc protect
+iron, even where it is scratched?" Its answer: zinc gives up its electrons more easily, they reach the scratch through
+the metal, and the oxygen there takes them instead of the iron's. No model at the museum: the Explorer list has nothing on
+corrosion (its «Schlammbatterien» are bacteria in mud). Title `de-CH` "Das Zink, das sich opfert", short "Zink und Rost";
+`en` "The zinc that gives itself up". Topics chemistry and electricity; it links the lemon battery (`voltaic`).
+
+**The model** (`domain/experiments/corrosion_cell.py`, the page `rust`). A sheet of 0.5 mm, a coat of 85 µm, a drop 20 mm
+across and 1 mm deep in the middle of which a scratch of 0.5 to 16 mm lies bare. **The oxygen** takes `i_O = 4FDc/d` =
+0.196 A/m² on every wetted spot, whatever the metal. **Iron and zinc** give by Tafel's equation, with the fits of N.
+Okada, K. Nishihara and M. Matsumoto (*Nippon Steel & Sumitomo Metal Technical Report* 120 (2018) 60: `α` 0.38 and 1.2,
+0.18 and 0.25 A/m², in 5 % salt water) at their potentials alone in sea water, −0.65 and −1.00 V. **Tin** is a cathode
+only, whose net current fades to naught at its own −0.32 V. **Along the drop** `κd·E″ = i(E) − i_O`, no current through the
+rim, 200 cells over half the drop, Newton's method with a tridiagonal sweep from a start above the answer, whence it comes
+down monotonously. Rain 0.0008, tap water 0.05, sea water 4.8 S/m. Losses by Faraday's law, each the mean over its metal
+within 1 mm to either side: as the drop is taken as a thin layer, finer than its depth the answer means nothing (the peak
+at the edge itself grew with every finer grid; the means move by a hundredth). **The reach** `√(2κd·ΔE/i_O)`.
+
+**What checking found.** The row's potentials hold (−0.76, −0.44, −0.13 V) but are the table's, each metal in its own salt;
+the page takes those read in sea water. Its 11.6 µm a year for 1 µA/cm² holds. "Salt speeds up": in this model only by
+conducting better, so bare iron loses the same in all three waters, and the page says that salt really attacks the
+protecting layers too. "Iron as anode and cathode in a drop" (Evans' drop) is left out and said: it needs the oxygen's way
+from the rim. Zinc does not protect at any width: under rain up to 2.4 mm here. The American Galvanizers Association reports
+2 mm in town air and 5 mm in industrial air by the sea; the closeness hangs on the depth chosen, and the page says so. No
+Swiss town air: the Empa's "um die 7 Gramm" a square metre at all sites of ICP Materials (news on sbfi.admin.ch,
+2026-08-27) gives 87 years for 85 µm. Read: the report, DoITPoMS's package on aqueous corrosion, the notice at asti.com.au
+(zinc and steel), the Ticino's rain table, the Empa's news. Tin's −0.32 V is from a white paper on boats' anodes
+(GPS, galvatest.com, a copy at zeilersforum.nl), which names no reference electrode in its table. Not got: Princeton's page on tinplate (a bot challenge),
+the galvanizers' width studies themselves (only their association's summary) and ISO 9223 itself.
+
+**What it shows.** Bare iron 0.23 mm a year under a standing drop. A 2 mm scratch under tap water: with zinc the iron
+loses some 30 millionths of that, the zinc 0.44 mm a year at the edge, through after 71 days; with tin 9.9 times bare
+iron's loss, a hole after 81 days. In the sea ten times, in rain 2.3 times. The zinc reaches 1.7 mm in rain, 13 mm in tap
+water, 132 mm in sea water. In the open the metal is wet only at times: steel on the Chaumont loses 4 µm a year.
+
+**The page.** "Das Blech zerkratzen": the sheet cut open under its drop, depths five times as large as widths, the hollow
+and the worn coat to scale, oxygen, ions and electrons as dots; under it the loss along the drop with bare iron's dashed.
+Three coats, three waters, a slider for the scratch, Run/Pause and Restart; eight days a second until the zinc's edge or
+the sheet is through, a year at most; any change starts a new sheet. A status for each coat (zinc: spared, or too wide), at
+the clock's end what is through; three to six figures. The trick's drawing: both metals' lines against the oxygen's limit.
+**Nothing is held**: the coat's buttons set the answer. **No route**: the defaults carry the start, the port
+(`simulate/rust.ts`) is held to the engine over the constants, sixteen sheets and the widest scratches spared. The page adds eight
+equations (seven in the mathematical background, one in how it is computed), fourteen with the checks'. No sound, nothing
+stored. The preview shows the scratched zinc.
+
+**Left out, and said:** rust and the zinc's own skin; the dissolved ions, with which rain and tap water conduct better, so
+the zinc should reach further there than computed; the drop's rim; the shape of the attack; tin's own loss; the inside of
+a can. The salt water's fits are used for rain and tap water too, an assumption.
+
+**Checked by** `tests/unit/test_experiment_rust.py` and six check cases: 11.6 µm a year for 1 µA/cm²; bare iron's 0.227 mm
+(derived); the iron beside zinc in sea water, 28 millionths, by one balance for the whole drop (derived, within 3 %); tin's
+ten times (derived); the width under rain against 2 mm (within 25 %, off by 18 %); 86.7 years in the open.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## The lamp that takes all colours (`experiments.sodium`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #161; the topics atoms, light and perception). A red and
+a green shirt on a line, a blue jug, a lemon, an orange and an aubergine on a white cloth, under a yellow sodium lamp: all is
+one yellow, lighter or darker. Daylight, a white LED and a candle bring the colours back; so, for the red and the green
+shirt, does a lamp of almost the same yellow mixed from red and green light. The page's question: "Wohin verschwinden die
+Farben unter einer gelben Lampe?" Its answer: a colour is a thing's selection from many wavelengths; where the lamp has only
+one, nothing is left to select, only how much comes back. Inspired by «Die gelbe Toilette - Herren» at the Technorama (the
+Explorer list of 2026-12-17): a room in yellow light whose walls show no colours until the normal light comes on for a
+moment. The same phenomenon; the mixed yellow and the reader's own lamp are ours. Title "Die Lampe, die alle Farben nimmt",
+short "Natriumlampe"; `en` "The lamp that takes all colours".
+
+**The model** (`domain/experiments/sodium_lamp.py`, the page `sodium`). **A lamp** is a list of wavelengths with strengths:
+sodium's D lines (588.995 and 589.592 nm, 2 : 1), the CIE's D65 and LED-B3, a black body of 1850 K for the candle, 550 and
+640 nm for the mixed one, a band of even strength summed at 41 places for the reader's own (middle 450 to 640 nm, 1 to 100 nm
+wide). **A thing** is a reflectance curve: seven fields of the ColorChecker as Ohta gave them (380 to 780 nm every 5 nm). **The
+eye**: lamp times reflectance, summed with the site's CIE table of 1931 (`colour.py`), then CIELAB with the lamp's own light
+as white; `C*` is how far a thing is from grey. "Colour left" is the mean `C*` of the six coloured things over daylight's.
+**The picture** is either a camera's set to daylight or that of an eye wholly used to the lamp. No route: the page asks the
+port.
+
+**What checking found** (2026-12-23). **The row's claim holds**, with "grey" for an eye used to the light; on a daylight
+camera all is yellow, and the page shows both. **It is not the yellow**: a candle's colour is close to sodium's (x 0.543
+against 0.570) and keeps 95 % of daylight's colour in this model, and any other single wavelength takes the colours as
+well. **The twin is not exact**: with x equal, y differs by 0.0015, so the page says "almost the same yellow"; under it
+the blue jug stays grey, since two lines span only one row of colours. **CIELAB** takes the eye as wholly used to the
+lamp, which no eye is under so yellow a light; the page says so. The reader's own band stops at 100 nm: a wider one round
+blue comes out more colourful than daylight, which is the formula's doing. **Dropped**: the dark shadow of a sodium flame
+in sodium light (another idea; `balmer` has the lines), the colour rendering index as a calculation (one sentence with
+Wikipedia's values, −44, 24 and 83). Read: NIST's Atomic Spectra Database (Na I, 588 to 590 nm); the CIE's dataset of the
+1931 observer; the tables of Ohta's reflectances, D65 and LED-B3 in the open library `colour` (BSD-3; Ohta's book of 1997
+not read); English Wikipedia's "Sodium-vapor lamp", "Color rendering index", "Metamerism (color)", "ColorChecker", "CIELAB
+color space", "Illuminant D65", "Standard illuminant", "Chromatic adaptation" and "Color temperature" (a candle, 1850 K).
+
+**What it shows.** Under sodium the red shirt throws back 11 % of the light, the green one 16 %; by day 12 and 24 %, the red
+one's chroma 59. Under red and green light the red shirt throws back 65 % of the red line and 5 % of the green one, the green
+shirt 8 and 32 %. A lamp of its own round 589 nm: 40 nm of width give back 7 % of the colour, 100 nm 36 %. At 640 nm the red
+shirt is the light one (65 against 8 %), at 520 nm the green one (32 against 4 %).
+
+**The page.** "Sechs Lampen über demselben Tisch": the table in the lamp's light; under it the lamp's light over the
+wavelength, pale, the thing's curve and, strong, what of it reaches the eye. Six lamps, two ways of seeing, seven things to
+follow, two sliders (either one switches to the reader's own lamp), a status of eight sentences, three figures. "The
+trick": the two yellows side by side, their wavelengths and the two shirts. Nothing moves, so there is no run button. The
+page adds five equations (two in the mathematical background, three in how it is computed), eleven with the checks', and
+links to `balmer` and `shadows`. No sound, nothing stored. The preview shows the table half under sodium, half by day.
+
+**Left out, and said:** a real lamp's little neon and argon light, fluorescent dyes, the eye's incomplete adaptation and its
+memory of known colours, colours a screen cannot show. Only the engine's docstring says that things lie matt and evenly lit.
+
+**Checked by** `tests/unit/test_experiment_sodium.py` (11 tests): every figure above, grey for every thing, the one colour on
+the camera, the twin, any single wavelength, the refusals, the checks. `sodium-page.test.tsx` (6 tests) and
+`simulate.test.ts` (3 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/sodium.py`; read on 2026-12-23): `red_grey`, derived: 0.1053 from Ohta's table at the
+lines' mean; `no_colour`, derived: C* = 0 for the orange, 0.02 allowed; `twin_yellow`, derived: x = 0.5702; `red_by_day`,
+L* = 41.3 from the maker's #af363c, the page 40.9, within 3 %; `daylight`, x = 0.31272; `white_led`, x = 0.3756.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## The echo out of the water (`experiments.mri`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #163; topics atoms, life, technique). A crowd of
+arrows, the magnetisation of water's protons, is tipped by a first radio pulse, fans out in a field that is not quite
+even, and is called back by a second: the echo. Under it one row through a made-up head, as a scanner reads it from that
+echo. The page's question: "Wie sieht man in den Körper, ohne Schnitt und ohne Röntgen?" Its answer: the pitch tells
+where the water is, the echo's strength in which tissue. **No model at the museum**: none of the 514 entries of its list
+shows magnetic resonance (its «Echorohr» is a tube for the voice, its «Resonanzpendel» a weight on a rope). Title "Das
+Echo aus dem Wasser", short "MRT"; `en` "The echo out of the water".
+
+**The model** (`domain/experiments/magnetic_resonance.py`, the page `mri`). Bloch's equations in the frame that turns
+with the mean arrow, solved in closed form between instantaneous pulses. **The pitch** `f = γ/(2π)·B`, 42.577 MHz/T
+(CODATA 2022). **The surplus** `tanh(hf/2kT)`. **The fan**: a rectangle of fields, `uneven_ppm` from end to end, as in
+Hahn's simple case, so the mean is `sin(πWt)/(πWt)` times `e^(−t/T₂)` (derived). **The echo**: a second pulse by `θ` about
+the arrows' first direction at `τ` leaves `cos²(θ/2)` running on, turns `sin²(θ/2)` over, and tips what `T₁` has let grow
+back; the echo at `2τ` is `sin²(θ/2)·e^(−2τ/T₂)`. **The picture**: a gradient of 10 mT/m makes place a pitch, 101 readings
+are the row's Fourier coefficients over 200 mm; brightness `sin²(θ/2)·(1 − e^(−TR/T₁))·e^(−TE/T₂)`, water content alike
+everywhere. Bounds: 0 to 3 ppm, 5 to 90 ms, 0 to 180°, 200 to 6000 ms, the first 200 ms watched. No route.
+
+**What checking found.** The plan's row said "ten in a million more": at 1.5 T it is 4.9 in a million, at 3 T 9.9. Hahn's
+echo of 1950 was not made with 180°: he gave two like pulses; Carr and Purcell brought 90° and 180° in 1954. Hahn's
+"maximum available amplitude" at two pulses of 120° follows from this model too. Their second pulse turns about the axis
+across the arrows, so their echo comes on the opposite side; its height is the same. The times are Wikipedia's table for
+1.5 T, which names no source: **Stanisz et al. 2005** was read in its abstract only (T₁ grows with the field, T₂ hardly),
+so the page keeps to 1.5 T and has no slider for the field. **Hanson 2008** could not be read (the institute's certificate
+failed, another copy was gone), and an open review at PMC and a chapter at Michigan stood behind a bot check, not got
+round; that the top's picture does for a crowd but not for one proton is Wikipedia's ("Physics of magnetic resonance
+imaging", "Bloch equations"). Read: Hahn, *Phys. Rev.* 80, 580 (1950) and Carr and Purcell, *Phys. Rev.* 94, 630 (1954),
+scans at Rutgers; NIST's CODATA; Wikipedia's "Physics of magnetic resonance imaging", "Bloch equations", "Spin echo",
+"Relaxation (NMR)", "Magnetic resonance imaging"; Elster's "Image contrast: TR and TE" (mriquestions.com); NIBIB's page
+on MRI, whose sentence on radiation and iron the page repeats.
+
+**What it shows.** 63.9 million turns a second; in a cubic millimetre of water the surplus is still 3.3·10¹⁴ protons; a
+pulse of 1 ms needs 5.9 µT, 255,000 times less than the magnet, over some 64,000 turns. At 1 ppm the fastest arrow makes
+64 turns a second more than the slowest, and after 15.7 ms the signal is nil. Grey matter's echo at 100 ms: 37 %, without
+a second pulse 2 %. One millimetre is 426 Hz, the row 85 kHz, the readings take 1.2 ms. Early (16 ms, every 500 ms) white
+40, grey 36, fluid 11 %; late (100 ms, every 4000 ms) 33, 36 and 57 %: light and dark change places.
+
+**The page.** "Rufen Sie das Echo": the arrows from above in slow motion, 25 of them spread by the golden ratio (evenly
+spaced ones would gather by themselves), the signal over 200 ms with the tissue's own fading dashed; below it the row in
+grey tones and as a curve, with mm and kHz. "Echo rufen" gives the second pulse at that moment; five sliders, the first
+moves time by hand; the tissue; "Frühes Bild" and "Spätes Bild". A status line, a line that names the brightest tissue,
+six figures. **Nothing is held**: a button sets the answer. "The trick" draws the turns ahead of the mean arrow. Links the
+silver atoms (`/spin`) and the course's first-order lesson. The page adds nine equations, fifteen with the checks'. No
+sound, nothing stored.
+
+**Left out, and said:** the water's own movement, which weakens late echoes; pulses that take time; noise; the tissues'
+different water; bone, skin and fat; the unevenness while the picture is read; the other two directions. Not said: the
+second pulse's effect on the next repetition (3 % of the fluid's signal in the early picture).
+
+**Checked by** `tests/unit/test_experiment_mri.py` (23 tests): every figure above; the closed arrows against Bloch's
+equations stepped by Runge–Kutta; the signal against 2000 arrows; the row against the readings summed along it; the
+refusals; the checks' words. `mri-page.test.tsx` (8 tests) and `simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/mri.py`; read on 2026-12-23). Sourced: `pitch`, 63.87 MHz; `excess`, 4.94 in a
+million; `echo`, 0.368; `half`, Hahn's half with 90° twice, 0.478; `contrast`, white matter 0.396. Derived: `fan`, 0.409
+after 10 ms, against 10,000 arrows summed.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## The washboard in the gravel road (`experiments.washboard`)
+
+**The exhibit** (2026-12-23, the seventeenth series, `docs/plan.md` #179). A blade held down by its weight pushes over a
+ring of dry sand, pass after pass. Above a critical speed the slightest unevenness grows into regular ripples; below it
+the same blade smooths them away. No wheel, no spring, no motor. Its question, "Where do the ripples in a gravel road
+come from?", is answered in "The trick": over every bump the blade rises a little too late and too high, and what it
+leaves is its own path. Not inspired by the museum: its «Sandbilder» and «Wind-Landschaften» are sand moved by other
+means, so the page names no museum. Title "Das Waschbrett auf der Kiesstrasse", short "Waschbrett"; `en` "The washboard
+in the gravel road".
+
+**The model** (`domain/experiments/washboard_road.py`, the page `washboard`) is the linear one of Percier, Manneville and
+Taberlet (Phys. Rev. E 87, 012203, 2013, arXiv:1209.5560), with the coefficients they measured: the blade's motion
+`m·ÿ = −m·g + μ·g·M + b·(h₋ − y) + c·(ḣ₋ − ẏ)`, the heap `Ṁ = ρ·v·(h₋ − h)`, the road left `h = 0.9·y`. For one ripple
+that is a complex number a pass, `G`; its size is the growth, its turn the creep. The road is the sum of the 47 waves of
+4 to 50 ripples to a lap of 2.5 m, the range the paper measured; the grader leaves a little of each, drawn from a seed.
+A pass multiplies each by its `G`. **The model ends where the blade takes off**: the sand cannot pull it down, so a pass
+whose path would fall faster than `g` is not made, and the page says so.
+
+**What checking found** (2026-12-23). The plan's row had Taberlet, Morris and McElwaine 2007 as the source; that paper
+and Bitbol and others 2009 name a dimensionless number and no model one can compute, so the page takes the later paper's.
+**A blade, not a wheel**, for that reason; the page says so and that the numbers do not hold for cars. **The sand's
+density is missing in the paper**: 145 kg/m² (times the blade's width) is chosen so that 300 g have the measured 0.9 m/s;
+Bitbol's 1201 kg/m³ would give 1.02. The curves of the paper's Figure 9 did not come out of its printed constants at any
+density tried; the checks use the measured points. **The creep is the model's weak side**: forwards, 18 passes for a
+ripple's length, against 200 to 300 in the simulation with a wheel; and under a blade just above the critical speed the
+ripples of 2009 crept backwards. **The exponent** of the critical speed with the mass is 0.38 here, 0.35 in the paper,
+0.25 in the experiment of 2009. Read: the three papers in full on arXiv (0711.3872, 0903.4586, 1209.5560); Both, Hong and
+Kurtze, "Corrugation of roads" (cond-mat/0011510), its first sections, for the ripples' size on roads and Mather's picture.
+Mather's own papers of 1963 were not read (closed), nor is anything said on his behalf; why a fast car feels the ripples
+less was dropped for want of a source.
+
+**What it shows.** 300 g: critical speed 0.89 m/s; at 1.2 m/s the ripple of 21 cm grows fastest, 9.4 % a pass, and 33
+passes turn 2.3 mm of unevenness into 12.7 mm, eleven ripples to the lap, where the blade takes off. At 0.6 m/s every
+ripple loses at least 5.9 % a pass. 100 g: 0.58 m/s and 10 cm; 1 kg: 1.39 m/s and 50 cm.
+
+**The page.** The ring cut open, the blade under way, two passes a second; below it the road after each of the last 41
+passes, whose slanting crests show the creep; then the change a pass by the ripple's length. Run, one pass, ten, "Grade";
+speeds below and above the limit; two sliders; four figures. "The trick": the blade's path over the same ripple at 0.6 and
+1.2 m/s, 1.05 and 1.22 times as high, of which nine tenths stay. The page adds seven equations (six in the mathematical
+background, one in how it is computed), thirteen with the checks'. Course lesson: second order (the blade on the sand's
+spring and brake). No sound, nothing stored.
+
+**Left out, and said:** ripples once the blade flies (they stop growing, merge, get longer); a wheel, which sinks in and
+packs the sand; suspension and tyres; stones, moisture, sand thrown aside.
+
+**Checked by** `tests/unit/test_experiment_washboard.py`: the page's figures; one speed parting smoothing from rippling at
+every mass; the road driven to the take-off from four seeds; the masses' ends; Bitbol's density and Froude number; the
+creep; the heap that never runs out before the take-off; a single ripple's growth, shift and take-off; the refusals; the
+six checks. `washboard-page.test.tsx` (6 tests) and `simulate.test.ts` (3 tests) hold the page and the port.
+
+**Its checks** (six, `domain/checks/washboard.py`; read on 2026-12-23): `light` and `heavy`, the critical speeds of 150 g
+(0.70 m/s) and 900 g (1.37 m/s) read off the paper's Figure 10, 2.8 and 1.8 % off; `ripple`, the measured 195 mm, 6.8 %
+off (the lap has room for 208 or 192); `rate`, equation (10) by hand; `stepped`, the equation of motion stepped by
+Runge–Kutta, derived, 0.01 % off; `takeoff`, the height at which the path falls with `g`, derived.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+
+## Hot and cold on one plate (`experiments.microwave`)
+
+**The exhibit.** "Heiss und kalt auf einem Teller", "Hot and cold on one plate": a plate covered with cheese in a
+microwave oven seen from above, at rest or on the turntable. At rest it melts in spots and stays cold beside
+them; a ruler lies between two melted spots, and twice their distance times the frequency is the speed of light,
+or would be. The question: why does food in a microwave stay cold in places? No model at the museum.
+
+**The model** (`domain/experiments/microwave_oven.py`). An empty metal box, fed through the mouth of a
+7.8 × 1.8 cm guide at the top of the right wall, midway, whose field is one arch. The field along the layer,
+towards the feed, is the sum over the box's own waves up to 16 half waves an edge, `E ∝ Σ g·cos(k_x·x)·sin(k_y·y)·
+sin(k_z·z) / (k² − k₀²(1 − i/Q))`; the heat is its square, divided by the plate's mean, on 30 rings of 72 places.
+The turntable gives each ring its mean. Time is counted in "even times": at 1 an evenly heated plate would just
+have melted. A spot is a true local maximum no colder than the mean, its place found between the places by a
+parabola. Assumed: `Q = 20`, the cheese 5 cm above the floor, three turns in one even time. Port:
+`simulate/microwave.ts`; no time loop, no route.
+
+**What checking the model found.** The task's row said the hot spots lie half a wavelength, 6.1 cm, apart and give
+the speed of light. In a box they do not: its waves run slantwise, which stretches the distance to `λ/(2·cos α)`,
+and here the nearest two lie 7.7 cm apart, 26 % too much. Stauffer's marshmallow lesson reports "often with less than
+5% error"; Gerling (Chem 13 News, April 2018) shows "a wide variation of distances between hot spots" and warns
+against it. The page says both. The row's depth of 1 to 3 cm became Püschner's 1.4 cm in water at 45 °C and 0.9 cm in
+a raw potato. Vollmer's "Physics of the microwave oven" (2004) was **not read** (a paywall, a login); the oven's
+size and feed come from COMSOL's documented example, the box's waves from a SciELO paper. The turntable's gain is
+real but smaller than "even": the rings still get 0.72 to 1.48 of the mean, and the middle does not move.
+
+**What it shows.** 12.2 cm of wave; six of the box's waves between 2.4 and 2.5 GHz, the nearest at 2.447 GHz with
+4, 1 and 1 half waves. At rest 30 % of the plate gets less than half the mean heat; at time 1 42 % has melted, on the
+turntable 53 %; at time 1.5 all of it on the turntable, at rest 70 % even at time 2. Ice takes up some 560 times
+less than water in the first centimetre, which is why thawing is tricky.
+
+**The page.** "Käse schmelzen": one canvas, the oven from above with the cheese, the share melted, the colours' scale
+and the ruler; below it the heat by the distance from the middle, at rest a band, turning a line. Run, Restart,
+"Next pair"; the plate at rest or turning, the heating time kept; sliders for time, width, depth, height, the
+cheese's height and Q; a status, five figures. "The trick": a straight wave's hot places and those of the waves that
+fit the box. A chart of the depths beside its formula. Nothing is held. The page adds six equations (five in the
+mathematical background, one in how it is computed), twelve with the checks'. No course lesson, no sound, nothing
+stored. The preview melts the plate at rest, again and again.
+
+**Left out, and said:** the shape and place of a real meal, which bends and swallows the waves; heat flowing on in the
+food; the glass plate; a metal stirrer; the magnetron's wandering frequency. The plate's rim beside a wall can be
+hotter than any spot; it is no spot, and the caption says so.
+
+**Checked by** `tests/unit/test_experiment_microwave.py`: the page's figures; the slant's stretch against the box's
+wave; a bite carried round step by step against its ring's mean; the walls' rules on the field; every spot hotter than
+its surroundings; cold places at rest for twelve ovens; the refusals; the six checks and their words' figures.
+`microwave-page.test.tsx` (7 tests), `simulate.test.ts`.
+
+**Its checks** (six, `domain/checks/microwave.py`; read on 2026-12-23): `wave`, 12.2 cm by Wikipedia; `marshmallows`,
+2.99·10⁸ m/s from 6.1 cm; `box`, 2.4547 GHz, and `eighteen`, 18 waves, both of the 259 × 259 × 130 mm cavity of the
+SciELO paper; `depth`, 37 % left at Püschner's depth; `bounce` (derived), the same field summed as waves running to and
+fro between the side walls, 0.4 % off because the page stops at 16 half waves.
+
+**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.

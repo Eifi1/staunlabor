@@ -292,6 +292,7 @@ export type Exhibit =
   | "matching"
   | "seats"
   | "titration"
+  | "rust"
   | "voltaic"
   | "electrolysis"
   | "ammonia"
@@ -309,6 +310,7 @@ export type Exhibit =
   | "soda"
   | "limescale"
   | "isomers"
+  | "touch"
   | "sugarlight"
   | "ozone"
   | "balmer"
@@ -330,7 +332,27 @@ export type Exhibit =
   | "oilfilm"
   | "glow"
   | "bragg"
-  | "periodic";
+  | "press"
+  | "planetary"
+  | "differential"
+  | "gears"
+  | "damper"
+  | "periodic"
+  | "pulleys"
+  | "washboard"
+  | "resistance"
+  | "sodium"
+  | "atomclock"
+  | "microwave"
+  | "lock"
+  | "truss"
+  | "silence"
+  | "buffer"
+  | "gomboc"
+  | "lung"
+  | "mri"
+  | "wing"
+  | "camera";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -543,7 +565,7 @@ export const SIXTEENTH_SERIES = "2026-12-23";
 
 /**
  * The day the seventeenth series ships (`docs/plan.md`, "The seventeenth
- * series"): sixty exhibits, twenty-four of them open the topic mechanisms and
+ * series"): a hundred exhibits, twenty-four of them open the topic mechanisms and
  * technique, the others go to the older topics. Provisional until they ship.
  */
 export const SEVENTEENTH_SERIES = "2026-12-23";
@@ -1653,6 +1675,106 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   },
   { exhibit: "periodic", path: "/periodic", topics: ["atoms", "chemistry"], lessons: [], since: SIXTEENTH_SERIES },
   // The seventeenth series: from SEVENTEENTH_SERIES on.
+  {
+    exhibit: "camera",
+    path: "/camera",
+    topics: ["technique", "light"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "wing",
+    path: "/wing",
+    topics: ["technique", "flow"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "mri",
+    path: "/mri",
+    topics: ["atoms", "life", "technique"],
+    lessons: ["first_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "damper",
+    path: "/damper",
+    topics: ["oscillation", "technique"],
+    lessons: ["second_order", "two_mass"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "differential",
+    path: "/differential",
+    topics: ["technique", "momentum"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "lung", path: "/lung", topics: ["life", "geometry"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "resistance",
+    path: "/resistance",
+    topics: ["life", "chance"],
+    lessons: ["first_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "gomboc", path: "/gomboc", topics: ["equilibrium", "geometry"], lessons: ["numerics"], since: SEVENTEENTH_SERIES },
+  { exhibit: "buffer", path: "/buffer", topics: ["chemistry", "life"], lessons: [], since: SEVENTEENTH_SERIES },
+  { exhibit: "silence", path: "/silence", topics: ["technique", "sound"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "pulleys",
+    path: "/pulleys",
+    topics: ["technique", "equilibrium"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "truss",
+    path: "/truss",
+    topics: ["technique", "equilibrium"],
+    lessons: ["numerics"],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "lock", path: "/lock", topics: ["technique", "information"], lessons: [], since: SEVENTEENTH_SERIES },
+  { exhibit: "rust", path: "/rust", topics: ["chemistry", "electricity"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "microwave",
+    path: "/microwave",
+    topics: ["technique", "heat", "light"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "atomclock",
+    path: "/atomclock",
+    topics: ["atoms", "technique"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "sodium",
+    path: "/sodium",
+    topics: ["atoms", "light", "perception"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "touch", path: "/touch", topics: ["technique", "electricity"], lessons: [], since: SEVENTEENTH_SERIES },
+  { exhibit: "gears", path: "/gears", topics: ["technique", "geometry"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "planetary",
+    path: "/planetary",
+    topics: ["technique", "angular_momentum"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "press", path: "/press", topics: ["technique", "equilibrium"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "washboard",
+    path: "/washboard",
+    topics: ["oscillation", "momentum"],
+    lessons: ["second_order"],
+    since: SEVENTEENTH_SERIES,
+  },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

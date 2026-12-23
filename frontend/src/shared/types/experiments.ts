@@ -4012,6 +4012,18 @@ export interface ElectrolysisRequest {
   room_c: number;
 }
 
+// ── the zinc that gives itself up ────────────────────────────────────────────
+
+/** The engine's `Sheet` (`corrosion_cell.py`) and the page's start: the coat, the water in
+ *  the drop, the scratch across, and how long the sheet has been wet. No route: the page
+ *  asks the port (`simulate/rust.ts`). */
+export interface RustRequest {
+  coat: "none" | "zinc" | "tin";
+  water: "rain" | "tap" | "sea";
+  scratch_mm: number;
+  days: number;
+}
+
 // ── current from a lemon ─────────────────────────────────────────────────────
 
 /** The engine's `Battery` (`voltaic_cell.py`) and the page's start: the two plates, the
@@ -4074,6 +4086,14 @@ export interface StillRequest {
   pair: "spirit" | "alike";
   start_pct: number;
   times: number;
+}
+
+/** The engine's `Drip` (`blood_buffer.py`) and the page's start: the drops of acid in each litre and
+ *  the carbon dioxide's pressure the lung keeps, mmHg. No route: the page asks the port
+ *  (`simulate/buffer.ts`). */
+export interface BufferRequest {
+  drops: number;
+  pco2_mmhg: number;
 }
 
 /** The engine's `Flask` (`acid_titration.py`) and the page's start: the acid, the dye, how
@@ -4179,6 +4199,21 @@ export interface OzoneRequest {
   sun_deg: number;
 }
 
+// ── the finger in the field ─────────────────────────────────────────────────
+
+/** The engine's `Setup` (`touchscreen.py`), the page's start: the glass, the glove, the wires'
+ *  distance, the noise, the threshold and how the wires are read. No route: the page asks the
+ *  port (`simulate/touch.ts`). */
+export interface TouchRequest {
+  cover_mm: number;
+  glove_mm: number;
+  pitch_mm: number;
+  noise_ff: number;
+  threshold_pct: number;
+  seed: number;
+  read: "crossings" | "lines";
+}
+
 // ── Caesar's last breath ────────────────────────────────────────────────────
 
 /** The engine's `Mix` (`caesars_breath.py`) and the page's start: what is mixed into, the
@@ -4201,6 +4236,31 @@ export interface LimescaleRequest {
   ground_c: number;
   cave_percent: number;
   kettle_c: number;
+}
+
+// ── the clock whose pendulums are all alike ──────────────────────────────────
+
+/** The engine's `Setup` (`atomic_clock.py`) and the page's start: one flash or two, how high the
+ *  atoms rise above the box, cm, how many they are, how far off the microwave is, Hz, and the
+ *  first run's seed. No route: the page asks the port (`simulate/atomclock.ts`). */
+export interface AtomclockRequest {
+  flashes: number;
+  height_cm: number;
+  atoms: number;
+  offset_hz: number;
+  seed: number;
+}
+
+// ── what carries a wing ──────────────────────────────────────────────────────
+
+/** The engine's `Wing` (`thin_wing.py`) and the page's start: the angle against the wind in
+ *  degrees, the bend and the thickness in per cent of the chord, the wind in m/s. No route: the
+ *  page asks the port (`simulate/wing.ts`). */
+export interface WingRequest {
+  angle_deg: number;
+  camber_pct: number;
+  thickness_pct: number;
+  speed_m_s: number;
 }
 
 // ── the pages' starting point ────────────────────────────────────────────────
@@ -4433,6 +4493,221 @@ export interface IsomersRequest {
 export interface PeriodicRequest {
   electrons: number;
   order: "rule" | "levels" | "measured";
+}
+
+// ── the echo out of the water ───────────────────────────────────────────────
+
+/** The engine's `Scan` (`magnetic_resonance.py`) and the page's start: the tissue, the field's
+ *  unevenness in millionths, the second pulse's moment and angle, the repetition time. No route:
+ *  the page asks the port (`simulate/mri.ts`). */
+export interface MriRequest {
+  tissue: "white" | "grey" | "fluid";
+  uneven_ppm: number;
+  tau_ms: number;
+  flip_deg: number;
+  tr_ms: number;
+}
+
+// ── under one yellow lamp ───────────────────────────────────────────────────
+
+/** The engine's `Look` (`sodium_lamp.py`) and the page's start: the lamp, the visitor's own
+ *  lamp's middle and width, nm, and the thing whose light is followed. No route: the page asks
+ *  the port (`simulate/sodium.ts`). */
+export interface SodiumRequest {
+  lamp: "sodium" | "day" | "led" | "candle" | "twin" | "own";
+  centre_nm: number;
+  width_nm: number;
+  thing: "red" | "green" | "blue" | "yellow" | "orange" | "purple" | "white";
+}
+
+// ── silence from two sounds ─────────────────────────────────────────────────
+
+/** The engine's `Phones` (`noise_cancelling.py`) and the page's start: the noise and its
+ *  pitch, what the loudspeaker plays, how late, µs, and how strong. No route: the page asks
+ *  the port (`simulate/silence.ts`). */
+export interface SilenceRequest {
+  kind: "tone" | "knock";
+  pitch_hz: number;
+  counter: "off" | "same" | "inverted";
+  delay_us: number;
+  strength: number;
+}
+
+// ── how a car gets round the bend ───────────────────────────────────────────
+
+/** The engine's `Drive` (`car_differential.py`) and the page's start: the front wheels' middle
+ *  angle, the track, the axle, the ice and its grip, the slope; and whether the bend or the ice
+ *  is shown. No route: the page asks the port (`simulate/differential.ts`). */
+export interface DifferentialRequest {
+  scene: "bend" | "ice";
+  steer_deg: number;
+  track_m: number;
+  axle: "open" | "locked";
+  ice: "none" | "left" | "right" | "both";
+  mu_ice: number;
+  slope: number;
+}
+
+// ── a finger lifts a car ─────────────────────────────────────────────────────
+
+/** The engine's `Press` (`hydraulic_press.py`), the page's start. No route: the
+ *  page asks the port (`simulate/press.ts`). */
+export interface PressRequest {
+  narrow_m: number;
+  wide_m: number;
+  stroke_m: number;
+  load_kg: number;
+  air_ml: number;
+}
+
+// ── three gears in one hub ──────────────────────────────────────────────────
+
+/** The engine's `Gear` (`planetary_gear.py`), the page's start: the teeth of sun and planet, how
+ *  many planets, and the parts' roles. No route: the page asks the port (`simulate/planetary.ts`). */
+export interface PlanetaryRequest {
+  sun: number;
+  planet: number;
+  planets: number;
+  held: "sun" | "carrier" | "ring";
+  driver: "sun" | "carrier" | "ring";
+  output: "sun" | "carrier" | "ring";
+}
+
+// ── the ball in the tower ───────────────────────────────────────────────────
+
+/** The engine's `Setup` (`tuned_mass_damper.py`), the page's start: the ball's mass (0: none) and
+ *  ropes, its pistons' and the tower's own damping, the wind's beat. No route: the page asks the
+ *  port (`simulate/damper.ts`). */
+export interface DamperRequest {
+  ball_t: number;
+  rope_m: number;
+  damping: number;
+  own: number;
+  wind_s: number;
+}
+
+// ── why gear teeth are curved ────────────────────────────────────────────────
+
+/** The engine's `Pair` (`gear_teeth.py`), the page's start: the two wheels' teeth, their shape,
+ *  and the teeth the first has turned by. No route: the page asks the port (`simulate/gears.ts`). */
+export interface GearsRequest {
+  teeth_1: number;
+  teeth_2: number;
+  flank: "involute" | "pegs";
+  passed: number;
+}
+// ── a hundred kilos with one hand ────────────────────────────────────────────
+
+/** The engine's `Tackle` (`block_and_tackle.py`): the strands, the load, a sheave's friction and
+ *  weight, the hand's pull. No route: the page asks the port (`simulate/pulleys.ts`). */
+export interface PulleysRequest {
+  parts: number;
+  load_kg: number;
+  friction: number;
+  sheave_kg: number;
+  hand_n: number;
+}
+
+// ── hot and cold on one plate ───────────────────────────────────────────────
+
+/** The engine's `Oven` (`microwave_oven.py`), the page's start: the box's edges, the food's
+ *  height, the frequency, the quality. No route: the page asks the port (`simulate/microwave.ts`). */
+export interface MicrowaveRequest {
+  width_cm: number;
+  depth_cm: number;
+  height_cm: number;
+  food_cm: number;
+  ghz: number;
+  quality: number;
+}
+
+// ── the one that is left ─────────────────────────────────────────────────────
+
+/** The page's start (`drug_resistance.py`): the chance that a new cell is resistant, a culture's
+ *  cells when the drug comes, the dice's seed, and which of the two stories holds. No route: the
+ *  page asks the port (`simulate/resistance.ts`). */
+export interface ResistanceRequest {
+  rate: number;
+  cells: number;
+  seed: number;
+  story: "before" | "drug";
+}
+// ── the washboard in the gravel road ──────────────────────────────────────────
+
+/** The engine's `Blade` (`washboard_road.py`), the page's start: its speed and the mass that holds
+ *  it down, and the draw of the graded road. No route: the page asks the port
+ *  (`simulate/washboard.ts`). */
+export interface WashboardRequest {
+  speed_ms: number;
+  mass_kg: number;
+  seed: number;
+}
+
+/** The engine's `Lung` (`branching_lung.py`), the page's start: the shrink factor, the divisions,
+ *  whether the ends are alveoli, the air's flow. No route: the page asks the port (`simulate/lung.ts`). */
+export interface LungRequest {
+  shrink: number;
+  depth: number;
+  alveoli: boolean;
+  flow_ml_s: number;
+}
+
+/** The engine's `Lock` (`pin_tumbler.py`), the page's start: the depths, the rule for neighbouring
+ *  cuts, the lock's own row, the master key's, and the key in it. No route: the page asks the port
+ *  (`simulate/lock.ts`). */
+export interface LockRequest {
+  depths: number;
+  step: number;
+  code: number[];
+  master: number[];
+  mastered: boolean;
+  key: number[];
+}
+
+// ── nothing but triangles ────────────────────────────────────────────────────
+
+/** The engine's `Bridge` (`truss_forces.py`), the page's start: the pattern, the panels, their
+ *  length and height, the load and where it stands, the rods' thickness, the rod taken out (0 for
+ *  none). No route: the page asks the port (`simulate/truss.ts`). */
+export interface TrussRequest {
+  kind: "warren" | "pratt" | "howe";
+  panels: number;
+  panel_m: number;
+  height_m: number;
+  load_kn: number;
+  spread: "one" | "all";
+  at_m: number;
+  rod_mm: number;
+  out: number;
+}
+
+// ── the body that always gets up ─────────────────────────────────────────────
+
+/** The engine's `Shape` (`gomboc.py`) and the page's start: the slice or the solid, the
+ *  slice's oval, egg and weight, the solid's turn and depth. No route: the page asks the
+ *  port (`simulate/gomboc.ts`). */
+export interface GombocRequest {
+  figure: "slice" | "body";
+  oval: number;
+  egg: number;
+  weight: number;
+  turn: number;
+  depth: number;
+}
+
+// ── sharp and blurred ────────────────────────────────────────────────────────
+
+/** The engine's `Shot` (`depth_of_field.py`), the page's start: the camera, the glass in or out, the
+ *  focal length on the large camera, the stop from f/1.4, the focus, the person behind and the
+ *  widest spot that counts as sharp. No route: the page asks the port (`simulate/camera.ts`). */
+export interface CameraRequest {
+  camera: "large" | "phone";
+  glass: "in" | "out";
+  focal_mm: number;
+  stop: number;
+  focus_m: number;
+  back_m: number;
+  sharp_mm: number;
 }
 
 export interface ExperimentsDefaults {
@@ -4720,6 +4995,7 @@ export interface ExperimentsDefaults {
   bragg: BraggRequest;
   entangled: EntangledRequest;
   voltaic: VoltaicRequest;
+  rust: RustRequest;
   electrolysis: ElectrolysisRequest;
   balmer: BalmerRequest;
   photoeffect: PhotoeffectRequest;
@@ -4755,6 +5031,27 @@ export interface ExperimentsDefaults {
   glow: GlowRequest;
   isomers: IsomersRequest;
   periodic: PeriodicRequest;
+  mri: MriRequest;
+  buffer: BufferRequest;
+  touch: TouchRequest;
+  gears: GearsRequest;
+  damper: DamperRequest;
+  differential: DifferentialRequest;
+  planetary: PlanetaryRequest;
+  press: PressRequest;
+  silence: SilenceRequest;
+  pulleys: PulleysRequest;
+  washboard: WashboardRequest;
+  resistance: ResistanceRequest;
+  sodium: SodiumRequest;
+  atomclock: AtomclockRequest;
+  lung: LungRequest;
+  microwave: MicrowaveRequest;
+  lock: LockRequest;
+  truss: TrussRequest;
+  gomboc: GombocRequest;
+  wing: WingRequest;
+  camera: CameraRequest;
   meter_range_a: number;
   settle_s: number;
 }

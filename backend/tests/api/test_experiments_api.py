@@ -306,6 +306,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "bragg",
         "entangled",
         "voltaic",
+        "rust",
         "electrolysis",
         "balmer",
         "photoeffect",
@@ -341,8 +342,31 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "sugarlight",
         "isomers",
         "periodic",
+        "mri",
+        "touch",
+        "gears",
+        "damper",
+        "planetary",
+        "differential",
+        "buffer",
+        "silence",
+        "pulleys",
+        "press",
+        "wing",
+        "washboard",
+        "resistance",
+        "sodium",
+        "atomclock",
+        "lung",
+        "microwave",
+        "lock",
+        "gomboc",
+        "eclipse",
+        "sandpile",
         "meter_range_a",
         "settle_s",
+        "truss",
+        "camera",
     }
     assert body["rocket"]["fill"] == 0.5 and body["rocket"]["gauge_pa"] == 400000.0
     assert [ball["diameter_m"] for ball in body["cannon"]["balls"]] == [0.10, 0.07, 0.05]
@@ -1072,6 +1096,14 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "leaf_um": 0.4,
         "seed": 1909,
     }
+    assert body["atomclock"] == {
+        "flashes": 2,
+        "height_cm": 36.5,
+        "atoms": 10_000,
+        "offset_hz": 0.3,
+        "seed": 133,
+    }
+    assert body["wing"] == {"angle_deg": 6.0, "camber_pct": 4.0, "thickness_pct": 12.0, "speed_m_s": 30.0}
     assert body["spin"] == {
         "magnets": 1,
         "first_deg": 0.0,
@@ -1114,7 +1146,109 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["osmosis"] == {"cell": "egg", "solute": "salt", "grams_l": 0.0, "celsius": 20.0, "time_s": 0.0}
     assert body["reactor"] == {"next_per_1000": 1000.0, "mode": "late"}
     assert body["isomers"] == {"carbons": 6, "isomer": "n5"}
+    assert body["differential"] == {
+        "scene": "bend",
+        "steer_deg": 20.0,
+        "track_m": 1.5,
+        "axle": "open",
+        "ice": "left",
+        "mu_ice": 0.1,
+        "slope": 0.1,
+    }
+    assert body["press"] == {"narrow_m": 0.01, "wide_m": 0.24, "stroke_m": 0.1, "load_kg": 2000.0, "air_ml": 0.0}
+    assert body["lung"] == {"shrink": 2 ** (-1 / 3), "depth": 5, "alveoli": False, "flow_ml_s": 250.0}
     assert body["periodic"] == {"electrons": 10, "order": "rule"}
+    assert body["camera"] == {
+        "camera": "large",
+        "glass": "in",
+        "focal_mm": 50.0,
+        "stop": 2,
+        "focus_m": 2.0,
+        "back_m": 5.0,
+        "sharp_mm": 0.03,
+    }
+    assert body["truss"] == {
+        "kind": "warren",
+        "panels": 6,
+        "panel_m": 5.0,
+        "height_m": 5.0,
+        "load_kn": 100.0,
+        "spread": "one",
+        "at_m": 15.0,
+        "rod_mm": 100.0,
+        "out": 0,
+    }
+    assert body["lock"] == {
+        "depths": 7,
+        "step": 4,
+        "code": [2, 5, 3, 6, 4],
+        "master": [4, 2, 5, 3, 6],
+        "mastered": False,
+        "key": [3, 5, 3, 2, 4],
+    }
+    assert body["mri"] == {
+        "tissue": "grey",
+        "uneven_ppm": 1.0,
+        "tau_ms": 50.0,
+        "flip_deg": 180.0,
+        "tr_ms": 4000.0,
+    }
+    assert body["touch"] == {
+        "cover_mm": 1.0,
+        "glove_mm": 0.0,
+        "pitch_mm": 5.0,
+        "noise_ff": 5.0,
+        "threshold_pct": 50.0,
+        "seed": 1,
+        "read": "crossings",
+    }
+    assert body["damper"] == {"ball_t": 660.0, "rope_m": 11.26, "damping": 0.06, "own": 0.01, "wind_s": 1 / 0.15}
+    assert body["gears"] == {"teeth_1": 18, "teeth_2": 36, "flank": "involute", "passed": 0.0}
+    assert body["planetary"] == {
+        "sun": 20,
+        "planet": 20,
+        "planets": 4,
+        "held": "sun",
+        "driver": "ring",
+        "output": "carrier",
+    }
+    assert body["buffer"] == {"drops": 0, "pco2_mmhg": 40.0}
+    assert body["silence"] == {
+        "kind": "tone",
+        "pitch_hz": 100.0,
+        "counter": "inverted",
+        "delay_us": 20.0,
+        "strength": 1.0,
+    }
+    assert body["eclipse"] == {"moon": 334, "tilt_deg": 5.145}
+    assert body["gomboc"] == {
+        "figure": "body",
+        "oval": 0.1,
+        "egg": 0.03,
+        "weight": 0.0,
+        "turn": 1.0,
+        "depth": 0.9,
+    }
+    assert body["sandpile"] == {
+        "view": "heap",
+        "repose_deg": 34.0,
+        "height_m": 0.5,
+        "cohesion_pa": 0.0,
+        "side": 30,
+        "seed": 1987,
+    }
+    assert body["pulleys"] == {"parts": 4, "load_kg": 100.0, "friction": 0.09, "sheave_kg": 0.5, "hand_n": 250.0}
+    assert body["washboard"] == {"speed_ms": 1.2, "mass_kg": 0.3, "seed": 1}
+    assert body["resistance"] == {"rate": 4.58e-9, "cells": 2.4e8, "seed": 1943, "story": "before"}
+    assert body["microwave"] == {
+        "width_cm": 26.7,
+        "depth_cm": 27.0,
+        "height_cm": 18.8,
+        "food_cm": 5.0,
+        "ghz": 2.45,
+        "quality": 20.0,
+    }
+    assert body["sodium"] == {"lamp": "sodium", "centre_nm": 589.0, "width_nm": 1.0, "thing": "red"}
     assert body["orbitals"] == {"n": 1, "l": 0, "m": 0, "seed": 1926}
     assert body["molecules"] == {"bonds": 2, "lone": 2, "push": 1.25}
     assert body["breath"] == {"into": "atmosphere", "poured_l": 0.5, "taken_l": 0.5, "seed": 18}
@@ -1135,6 +1269,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "flask_ml": 25.0,
         "drops": 0,
     }
+    assert body["rust"] == {"coat": "zinc", "water": "tap", "scratch_mm": 2.0, "days": 0.0}
     assert body["voltaic"] == {
         "left": "zinc",
         "right": "copper",

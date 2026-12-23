@@ -695,6 +695,27 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert {len(s["vortices"]) for s in wake["streets"]} >= {0, 1}, "none shed, and only the newest drawn"
     assert {v[2] for s in wake["streets"] for v in s["vortices"]} == {-1, 1}, "both turns"
     assert {tuple(s[2]) for s in wake["shed"]} >= {(0, 0), (0, 1), (1, 0)}, "none, only below, only above"
+    lifted = [f for k in stored["press"]["presses"] for _, f in k["figures"]]
+    assert {f["lifts"] for f in lifted} == {True, False}, "a load that rises, and air that takes the whole stroke"
+    assert any(0 < f["lost_share"] < 1 for f in lifted), "air that takes a part"
+    axle = [f for _, f in stored["differential"]["starts"]]
+    assert {f["climbs"] for f in axle} == {True, False}, "a slope climbed, and not"
+    assert {f["left_rad_s"] == 0 for f in axle} == {True, False}, "a wheel that stands, and one that turns"
+    assert {f["radius_m"] is None for _, f in stored["differential"]["bends"]} == {True, False}, "straight, and a bend"
+    trusses = stored["truss"]["bridges"]
+    assert {b["figures"]["state"] for b in trusses} == {"stands", "buckles", "folds", "loose"}, "every end of a bridge"
+    assert {b["fold"]["count"] > 1 for b in trusses} == {True, False}, "folded, and standing"
+    assert {b["figures"]["breaks_kn"] is None for b in trusses} == {True, False}, "a load over a support, and not"
+    piles = stored["sandpile"]
+    leaning = [k["figures"] for k in piles["heaps"]]
+    assert {f["upright"] for f in leaning} == {True, False}, "wet sand as a wall, and leaning"
+    steps = [s for g in piles["grids"] for s in g["steps"]]
+    assert {s["slide"]["size"] > 0 for s in steps} == {True, False}, "a slide, and a grain that moves nothing"
+    assert {s["after"]["fitted"] is None for s in steps} == {True, False}, "too few slides to fit, and enough"
+    shots = [c["figures"] for c in stored["camera"]["shots"]]
+    assert {f["near_m"] is None for f in shots} == {True, False}, "without glass, and with"
+    assert any(f["far_m"] is None and f["near_m"] for f in shots), "sharp to all the distance"
+    assert {f["best_number"] is None for f in shots} == {True, False}, "the one behind at the focus, and not"
     halves = stored["magdeburg"]
     played = [f[2] for b in halves["balls"] for f in b["figures"]]
     assert {f["holds"] for f in played} == {True, False}, "held, and parted"

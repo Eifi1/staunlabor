@@ -635,10 +635,15 @@ const SETTLE = {
   bragg: 13000,
   // Current from a lemon 4 s into the preview: three lemons in a row, the red diode lit, an hour gone.
   voltaic: 4000,
+  // The scratched zinc 5 s into the preview: forty days under the drop, the zinc worn at the scratch.
+  rust: 5000,
   // The silver atoms 9 s into the preview: a hundred of them on the plate behind one magnet.
   spin: 9000,
   // The drop that turns it all 1.5 s into the preview, which starts with the turning drop: the glass pink.
   titration: 1500,
+  // Blood does not turn sour so easily 3.5 s into the preview, which starts at drop 60 with 40 a
+  // second: some 200 drops, the water red, the lid's glass yellow, the lung's still blue.
+  buffer: 3500,
   // Two liquids boiled apart 5 s into the preview, a boiling every 1.2 s: the fifth on its way, 88 per cent.
   still: 5200,
   // The gas in the cellar 2 s into the preview, eight hours a second from the second day on:
@@ -664,6 +669,8 @@ const SETTLE = {
   // The thin shield 5 s into the preview, five days a second: grown from nothing for 25 days,
   // nine tenths of its two and a half millimetres.
   ozone: 5000,
+  // The finger in the field 4 s into the preview: two fingers apart, both found, the crossings under them full.
+  touch: 4000,
   // Caesar's last breath 3 s into the preview, a breath every 2.6 s: the second has arrived, with
   // two of Caesar's molecules in it.
   breath: 3000,
@@ -715,9 +722,43 @@ const SETTLE = {
   molecules: 2400,
   // The isomers 16 s into the preview: the fourth of the five, all its atoms in place.
   isomers: 16000,
+  // Silence from two sounds 4.5 s into the preview: the counter sound at full strength for a
+  // second and a half, two waves above and nothing left below.
+  silence: 4500,
   // Why the table has such gaps 6 s into the preview, an electron every half second from the
   // first: the first two rows full, the third begun.
   periodic: 6000,
+  // Three rows of dust past the wing, each torn in two.
+  wing: 6000,
+  // A hundred kilos with one hand 8.5 s into the preview: the load 85 cm up on six strands, five
+  // loops of rope drawn.
+  pulleys: 8500,
+  // The body that always gets up 1.2 s into the preview: off its head and half over, the path on the map.
+  gomboc: 1200,
+  // Five pins and one key 6 s into the preview: the right key in, the cylinder turned.
+  lock: 6000,
+  // Hot and cold on one plate 3.4 s into the preview, which starts with half the heating done: the
+  // spots melted and the nearest two measured, the rest of the cheese still pale.
+  microwave: 3400,
+  // The second toss at its top, the first one's share still counted, the two hands apart.
+  atomclock: 4200,
+  // The ball in the tower 16 s into the preview, 14 after the ball was hung: over a minute of the
+  // tower's time, the tower nearly quiet and the ball swinging wide.
+  damper: 16000,
+  // Why gear teeth are curved 3 s into the preview: two teeth in touch, a little off the axes' line.
+  gears: 3000,
+  // A finger lifts a car 3.4 s into the preview, two strokes a second and the car up in four:
+  // the car near the top, the piston on its way down.
+  press: 3400,
+  // How a car gets round the bend 2.6 s into the preview: steered fully to the right, the wheels'
+  // paint marks on their two circles.
+  differential: 2600,
+  // Three gears in one hub 5 s into the preview, the hub's low gear at ten turns a minute: the
+  // driver has turned 300 degrees, the wheel 225, the marks well apart.
+  planetary: 5000,
+  // The washboard 5 s into the preview, which starts with 18 passes made and drives two a second:
+  // the ripples stand high, the blade halfway along the road.
+  washboard: 5200,
   // Where is the electron? 5 s into the preview, which starts with 600 looks and grows by half in
   // a second: some thousands of dots, two lobes and the ring between them.
   orbitals: 5000,
@@ -821,6 +862,17 @@ const SETTLE = {
   // 8 s: the slats at 55°, the flame grown into a slender whirling column
   // twice the dashed plain flame's 24 cm.
   tornado: 3000,
+  // The one that is left 4.5 s into the preview, which starts at doubling 12 and gives the drug
+  // after 3: the grey film gone, the survivors in colour.
+  resistance: 4500,
+  // Half a tennis court in the chest 9 s into the preview, which divides every 0.3 s: all 23
+  // divisions done, the alveoli's walls over a quarter of the court, and it rests.
+  lung: 9000,
+  // One yellow lamp and daylight side by side, the border held in the middle of the picture.
+  sodium: 100,
+  // The echo out of the water 0.3 s into the preview, which starts 84 ms after the first pulse:
+  // the arrows still a wide fan on their way back together, the echo rising at 100 ms.
+  mri: 300,
 };
 /** JPEG at this quality: a card is 60–150 kB, under WhatsApp's limit for a
  *  large picture, which a PNG of the same card is not. */

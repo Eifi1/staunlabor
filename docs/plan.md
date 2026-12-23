@@ -1260,6 +1260,12 @@ exhibits join the new topic (the clock's escapement, the rope round the bollard,
 pump without a motor). The rows are the plan's, written from memory; the builders
 rewrite theirs after the sources were read.
 
+The same night, after twenty builders' test runs had used up the machine's memory and
+ended the session, he had it go on differently: "Erweitere auf 100 Exponate
+parallelisiert aber nur mit 10 Agenten. Und das testen vielleicht nach hinten
+schieben". So forty more (191–230) over the standing topics, ten builders, and the
+frontend's tests and the browser in a phase of their own, one heavy run at a time.
+
 | # | Exhibit (id) | At the exhibit | To be checked against | Topic | Model at the museum |
 | --- | --- | --- | --- | --- | --- |
 | 131 | Teeth that do not rub (gears) | Two toothed wheels turn each other, one faster, one stronger, and their teeth roll instead of scraping. | Wikipedia 'Involute gear', 'Gear', 'List of gear nomenclature' | technique, geometry | – |
@@ -1322,6 +1328,46 @@ rewrite theirs after the sources were read.
 | 188 | Further with dents (golfball) | A smooth golf ball flies half as far as a dented one. | Bearman & Harvey 1976 (Aeronaut. Q., abstract/readable data) | flow, momentum | – |
 | 189 | The picture one can look round (hologram) | A film with nothing on it but fine stripes; in the right light a thing stands behind it that is not there. | Gabor's Nobel lecture 1971 (open) | light, geometry | – |
 | 190 | Greenland is not that big (worldmap) | On the wall map Greenland is as large as Africa; in truth it fits in fourteen times. | Snyder 1987 'Map Projections: A Working Manual' (USGS, open) with its worked examples as checks | geometry, earth | – |
+| 191 | Two lights, one movement (phi) | Two lamps blink in turn, and one sees a single light jump to and fro. | Wikipedia 'Phi phenomenon', 'Beta movement', 'Korte's law', 'Phenakistiscope' | perception | – |
+| 192 | A gram more or less (weber) | Between 100 and 105 one feels the difference; between 1000 and 1005 nobody does. | Wikipedia 'Weber–Fechner law', 'Just-noticeable difference', 'Stevens's power law', 'Psychometric function' | perception, information | – |
+| 193 | The same grey twice (samegrey) | Two patches are equal to the last digit, and one looks darker than the other. | Wikipedia 'Contrast effect', 'White's illusion', 'Lateral inhibition', 'Checker shadow illusion' | perception, light | – |
+| 194 | The triangle that cannot be (impossible) | Three beams meet at three right angles; built in wood it closes only from one single spot. | Wikipedia 'Penrose triangle', 'Impossible object', 'Penrose stairs' | perception, geometry | – |
+| 195 | More keys, more time (choice) | One lamp, one key: quick. Eight lamps, eight keys: each doubling costs the same bit of time. | Wikipedia 'Hick's law', 'Mental chronometry', 'Fitts's law' | perception, information | – |
+| 196 | One tone made of many (timbre) | Slide one overtone after another in, and a whistle becomes a clarinet. | Wikipedia 'Timbre', 'Harmonic series (music)', 'Fourier series', 'Gibbs phenomenon', 'Missing fundamental' | sound, oscillation | – |
+| 197 | The bang that flies along (boom) | The jet does not bang once at the sound barrier: it drags the bang with it the whole way. | Wikipedia 'Sonic boom', 'Mach number', 'Mach wave' | sound, flow | – |
+| 198 | Ten violins, twice as loud (decibel) | One violin more than one is much; one more than ten is nothing. | Wikipedia 'Decibel', 'Sound pressure', 'Sone', 'Inverse-square law' | sound, perception | – |
+| 199 | How long a hall rings on (reverb) | Clap: in the bathroom it is over at once, in the church it takes seconds. | Wikipedia 'Reverberation', 'Sabine', 'Mean free path' | sound, geometry | – |
+| 200 | Fast when near, slow when far (areas) | A comet dawdles for decades far out and rushes round the sun in months. | Wikipedia 'Kepler's laws of planetary motion', 'Kepler's equation', 'Halley's Comet' | angular_momentum, earth | – |
+| 201 | The star that pulls itself together (pulsar) | A star as large as the Earth's orbit's inner parts shrinks to a town and spins thirty times a second. | Wikipedia 'Pulsar', 'Neutron star', 'Crab Pulsar', 'Angular momentum' | angular_momentum, earth | – |
+| 202 | Power kept in a wheel (flywheel) | A wheel in a vacuum takes up the braking train's energy and gives it back at the start. | Wikipedia 'Flywheel energy storage', 'Flywheel', 'Gyrobus', 'Specific strength' | angular_momentum, energy, technique | – |
+| 203 | The compass without a magnet (gyrocompass) | A wheel hung so that it stays level turns by itself until it points north. | Wikipedia 'Gyrocompass', 'Earth's rotation' | angular_momentum, earth, technique | – |
+| 204 | The pole star will not stay (precession) | The Earth is a slow top: in some 26,000 years its axis draws a circle on the sky. | Wikipedia 'Axial precession', 'Pole star', 'Dynamical ellipticity' | angular_momentum, earth | – |
+| 205 | Upwind to the mark (sail) | No boat sails straight into the wind, and yet it gets there: in a zigzag. | Wikipedia 'Sailing', 'Point of sail', 'Apparent wind', 'Velocity made good', 'Forces on sails' | momentum, flow, technique | – |
+| 206 | Light that pushes (lightsail) | Sunlight on a sail of foil pushes with less than a grain of sand's weight, but it never stops. | Wikipedia 'Solar sail', 'Radiation pressure', 'IKAROS', 'Crookes radiometer' | momentum, light | – |
+| 207 | Does falling sand weigh? (hourglass) | While the sand is falling some of it touches nothing, and the scale still shows nearly the same. | Wikipedia 'Hourglass' | momentum, equilibrium | – |
+| 208 | Where the blow does not sting (sweetspot) | Hit the ball at the right place of the bat and the hand feels nothing. | Wikipedia 'Center of percussion', 'Sweet spot (sports)' | momentum, angular_momentum | – |
+| 209 | Strength laid by (bow) | The arm draws slowly for a second; the string gives it all back in a hundredth. | Wikipedia 'Bow and arrow', 'Bow draw', 'Compound bow' | energy, technique | – |
+| 210 | What the headwind costs (cruising) | At 50 the tyres take most; at 120 it is nearly all air. | Wikipedia 'Drag coefficient', 'Rolling resistance', 'Fuel economy in automobiles' | energy, flow, technique | – |
+| 211 | Scales for atoms (massspec) | A magnet bends light atoms more than heavy ones, and a line becomes two. | Wikipedia 'Mass spectrometry', 'Isotopes of neon', 'Sector mass spectrometer' | atoms, chemistry, technique | – |
+| 212 | The narrower, the wider (uncertainty) | Close the slit to pin the light down, and it spreads out all the more. | Wikipedia 'Uncertainty principle', 'Diffraction', 'Wave packet' | atoms, light | – |
+| 213 | Two flashes, one place (positron) | A particle meets its opposite, and two flashes fly apart in exactly opposite directions. | Wikipedia 'Positron emission tomography', 'Annihilation', 'Fluorine-18', 'Radon transform' | atoms, life, technique | – |
+| 214 | Why the sun does not go out (fusion) | Per cubic metre the sun's core gives less heat than a person, and it has been burning for four and a half thousand million years. | Wikipedia 'Proton–proton chain', 'Gamow factor', 'Solar core', 'Nuclear fusion' | atoms, earth, energy | – |
+| 215 | The beat of the ice ages (iceage) | The Earth's axis nods, its orbit breathes, and the summers of the far north go up and down. | Wikipedia 'Milankovitch cycles', '100,000-year problem' | earth, oscillation | – |
+| 216 | Too close to Saturn (roche) | Come too near a planet and the tide pulls a moon to pieces. | Wikipedia 'Roche limit', 'Rings of Saturn', 'Comet Shoemaker–Levy 9' | earth, equilibrium | – |
+| 217 | Six arms, never alike (snowflake) | Every flake begins as a small hexagon; where the air is richest in vapour, the corners run ahead. | Wikipedia 'Snowflake', 'Ukichiro Nakaya' | chemistry, earth, geometry | – |
+| 218 | The battery as a rocking chair (lithium) | Loading, the lithium goes across; unloading, it comes back; little else changes. | Wikipedia 'Lithium-ion battery', 'Graphite intercalation compound', 'Lithium cobalt oxide' | chemistry, electricity, energy | – |
+| 219 | Heavy goes slowly (muscle) | The lightest weight flies up; the heaviest hardly moves; the most power lies between. | Wikipedia 'Hill's muscle model', 'Muscle contraction' | life, energy | – |
+| 220 | Three letters, one building block (codon) | Four letters, read in threes: change one, and often nothing happens at all. | Wikipedia 'Genetic code', 'Point mutation', 'Frameshift mutation' | life, information | – |
+| 221 | Red light through the finger (oximeter) | A clip on the finger shines two colours through and reads the oxygen from what comes out. | Wikipedia 'Pulse oximetry', 'Beer–Lambert law', 'Oxygen saturation' | life, light, technique | – |
+| 222 | Who takes the last match (nim) | Three heaps, take as many as you like from one; whoever knows the trick has won before the first move. | Wikipedia 'Nim', 'Nimber', 'Sprague–Grundy theorem' | information | – |
+| 223 | Down to the valley in fog (descent) | One sees only the slope under one's feet, goes a step downhill, and feels again. | Wikipedia 'Gradient descent', 'Learning rate', 'Backpropagation' | information, geometry | – |
+| 224 | Two coils and no wire between (transformer) | The current goes round one coil, and beside it another gives current, joined by iron alone. | Wikipedia 'Transformer', 'Mutual inductance', 'Inductive charging' | electricity, technique | – |
+| 225 | The tuning fork in the watch (quartz) | A sliver of quartz hums 32,768 times a second; halve it fifteen times and the hand moves once. | Wikipedia 'Quartz clock', 'Crystal oscillator', 'Piezoelectricity' | electricity, oscillation, technique | – |
+| 226 | Uphill first, then down (siphon) | Once the tube is full, the water climbs over the rim by itself. | Wikipedia 'Siphon', 'Pythagorean cup', 'Bernoulli's principle' | flow, equilibrium | – |
+| 227 | Nothing keeps warm (thermos) | Between two walls of glass there is nothing at all, and the tea is hot in the evening. | Wikipedia 'Vacuum flask', 'Thermal radiation', 'Emissivity', 'Thermal transmittance' | heat, technique | – |
+| 228 | Two lenses and the moon (telescope) | One lens makes a small picture, the other looks at it through a magnifier: the moon stands upside down and near. | Wikipedia 'Refracting telescope', 'Angular resolution', 'Exit pupil', 'Airy disk' | light, technique | – |
+| 229 | After the best comes the middling (regression) | The best of today are, on average, less good tomorrow, with nobody having done anything. | Wikipedia 'Regression toward the mean', 'Correlation' | chance, life | – |
+| 230 | A sheet with only one side (mobius) | Twist a strip once before gluing, and an ant walks on both sides without crossing the edge. | Wikipedia 'Möbius strip' | geometry | – |
 
 - **One start date,** `SEVENTEENTH_SERIES`, the deploy's day (or the day after, if
   that is a Monday); provisional until then.
