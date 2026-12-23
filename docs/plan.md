@@ -1118,6 +1118,70 @@ reserve.
 - **"Inspired by" only where it holds; sources before code; size limits from
   the first line,** as since the eighth.
 
+## The fifteenth series: thirty more, every topic to twenty-three (decided 2026-12-23)
+
+Marcel, 2026-12-23, as the fourteenth was being finished: "Und wenn du es
+fertig hast starte gleich die nächste Serie in diesem branch für 30 Exponate
+als Workflow". The thirty bring the three youngest topics level with the
+others, by the same wish ("gleichmäßiger aufgestellt"), and open no new topic:
+
+| Topic | 250 | +30 | 280 |
+| --- | --- | --- | --- |
+| life | 15 | 8 | 23 |
+| the earth and the sky | 13 | 10 | 23 |
+| information | 12 | 12 | 24 |
+
+Some count in one of the older topics too, which hold 23 to 27. The rows are
+the plan's, written from memory; the builders rewrite theirs after the sources
+were read.
+
+| # | Exhibit (id) | At the exhibit | To be checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 61 | A helper with only two hands (enzyme) | Double the sugar and the enzyme works twice as fast, until it is busy all the time: then more sugar no longer helps. | Johnson & Goody 2011, 'The Original Michaelis Constant' (Biochemistry 50: 8264, open | life | – |
+| 62 | From one to billions (copies) | Every warming and cooling doubles a piece of DNA: after thirty rounds one has become a billion. | Wikipedia 'Polymerase chain reaction', 'Real-time polymerase chain reaction' | life | – |
+| 63 | Mendel's peas (peas) | Cross round and wrinkled peas and all children are round; among the grandchildren the wrinkled ones are back, one in four. | Mendel 1866 (Versuche über Pflanzen-Hybriden, MendelWeb's text) | life, chance | – |
+| 64 | The moth that turned black (moth) | Around Manchester the dark form of the peppered moth went from rare to almost all within fifty years, and with cleaner air back again. | Haldane 1924 through a readable account | life | – |
+| 65 | The flock without a leader (flock) | Thousands of starlings turn as one, though every bird watches only its nearest neighbours. | Vicsek et al. 1995 (Phys. Rev. Lett. 75: 1226, arXiv:cond-mat/0611743) | life | – |
+| 66 | The dance that shows the way (waggle) | Back in the dark hive a bee dances: the angle to the vertical is the angle to the sun, the length of the waggle is the distance. | Schürch, Couvillon et al. 2013 (J. Comp. Physiol. A 199: 1143, open) or 2019 | life, geometry | – |
+| 67 | How the water gets up the tree (tree) | A redwood lifts water over a hundred metres without a pump: the leaves pull at threads of water. | Koch, Sillett, Jennings & Davis 2004 (Nature 428: 851 | life, flow | – |
+| 68 | Seeing with the ears (bat) | A bat calls into the dark and hears from the echo how far the moth is, how fast it comes and whether it flutters. | Wikipedia 'Animal echolocation', 'Greater horseshoe bat' | life, sound | – |
+| 69 | How fast does rain fall? (raindrop) | Without air a raindrop from two kilometres up would hit at 700 km/h; with it a big one comes at 9 m/s and drizzle hardly at all. | Gunn & Kinzer 1949 (J. Meteorol. 6: 243) via a readable table | earth, flow | – |
+| 70 | Why thunder rolls (thunder) | The flash is over in an instant, the thunder rolls for many seconds: it comes from a channel kilometres long, each piece at its own time. | Few 1975 or 'Thunder' (Wikipedia, 'Thunder', 'Lightning') | earth, sound | – |
+| 71 | The wind that goes round (lows) | Air should rush straight into a low. Instead it circles round it, in the northern half of the earth against the clock. | Wikipedia 'Geostrophic wind', 'Gradient wind', 'Inertial wave' or 'Inertial circle', 'Buys Ballot's law' | earth, flow | – |
+| 72 | When a slope lets go (avalanche) | Snow lies quietly on a slope for weeks; steeper than thirty degrees a layer can break, and a hundred kilometres an hour are reached in seconds. | SLF (slf.ch) on slope angles and avalanche numbers | earth | – |
+| 73 | The pot that boils over (geyser) | Old Faithful waits an hour and a half, then throws tonnes of water forty metres high, and begins again. | Wikipedia 'Geyser', 'Old Faithful' | earth, heat | – |
+| 74 | The shadow inside the earth (core) | After a big quake every station shakes, only in a ring beyond 104 degrees nothing arrives: something in the middle bends the waves away. | Wikipedia 'Shadow zone', 'Preliminary reference Earth model', 'Inge Lehmann', 'Earth's outer core' | earth | – |
+| 75 | Summer comes to the cellar in winter (cellar) | Ten metres down the ground knows no winter; at a few metres it is warmest when outside it is coldest. | Wikipedia 'Thermal diffusivity', 'Geothermal gradient', 'Frost line' | earth, heat | – |
+| 76 | The island drifts away (hawaii) | Hawaii's islands stand in a row, the older the farther: the ground slides over a fire that stays where it is. | Clague & Dalrymple 1987 (USGS Prof. Paper 1350, open) | earth | – |
+| 77 | The planet that turns back (retrograde) | For two years Mars wanders eastwards among the stars, stops, goes back for ten weeks and wanders on. | JPL 'Approximate Positions of the Planets' (Standish | earth, geometry | – |
+| 78 | Everything flies away from us (hubble) | The farther a galaxy, the faster it recedes, whichever way one looks, and yet we are not in the middle. | Hubble 1929 (PNAS 15: 168, open: table 1) | earth | – |
+| 79 | The sieve of primes (primes) | Strike out every second number, every third, every fifth: what is left are the primes, and there is no last one. | Wikipedia 'Sieve of Eratosthenes', 'Prime number theorem', 'Euclid's theorem', 'Ulam spiral' | information | – |
+| 80 | Four colours are enough (fourcolours) | Colour a map so that no two neighbours share a colour: however tangled the countries, four colours do. | Wikipedia 'Four color theorem', 'Graph coloring', 'Cantons of Switzerland' (borders | information, geometry | – |
+| 81 | Why one always waits (queue) | A till that is busy only nine tenths of the time already has nine people standing at it on average. | Wikipedia 'M/M/1 queue', 'M/M/c queue', 'Little's law', 'Pollaczek–Khinchine formula' | information, chance | – |
+| 82 | The jam out of nothing (jam) | No accident, no roadworks, and yet everything stands: one brakes a little, the next a little more, and a wave runs backwards through the traffic. | Nagel & Schreckenberg 1992 (J. Physique I 2: 2221, HAL, open) | information | – |
+| 83 | Eight queens at peace (queens) | Eight chess queens on a board so that none threatens another: 4,426,165,368 ways to put them down, 92 are right. | Wikipedia 'Eight queens puzzle' | information | – |
+| 84 | A million in twenty questions (halving) | Think of a number up to a million: twenty questions, answered with yes or no, always find it. | Wikipedia 'Binary search', 'Twenty questions', 'Rényi–Ulam game' or 'Ulam's game' | information | – |
+| 85 | Seven bridges, one walk (bridges) | Through Königsberg over all seven bridges, each just once: nobody managed it, and Euler showed why nobody can. | Euler 1736 'Solutio problematis ad geometriam situs pertinentis' (Euler Archive E53, translation) | information, geometry | – |
+| 86 | The last digit keeps watch (barcode) | Type one digit of a bar code wrong and the till beeps: the last digit is worked out from all the others. | Wikipedia 'International Article Number', 'ISBN', 'International Bank Account Number', 'Luhn algorithm', 'Verhoeff algorithm' | information | – |
+| 87 | A picture made of waves (pixels) | Take a picture apart into chequered waves and keep only the strongest: a tenth of the numbers and the eye hardly notices. | ITU-T T.81 (W3C's copy, open) | information, perception | – |
+| 88 | The text nobody wrote (babble) | Dice for letters, but let each depend on the last three: soon words appear that almost exist. | Shannon 1948 'A Mathematical Theory of Communication' §3 (Harvard/Bell copy, open) and 1951 'Prediction and Entropy of Printed English' | information, chance | – |
+| 89 | Who goes with whom? (matching) | Apprentices and firms each have their list of wishes. A simple round of asking and putting off ends with nobody better off swapping. | Gale & Shapley 1962 'College Admissions and the Stability of Marriage' (Amer. Math. Monthly 69: 9, readable copy) | information | – |
+| 90 | There are no half seats (seats) | Votes are to become seats, but the shares do not come out whole; and with one more seat to give, a party can lose one. | Wikipedia 'Apportionment paradox', 'D'Hondt method', 'Sainte-Laguë method', 'Biproportional apportionment' | information | – |
+
+In reserve: the honeycomb, the gecko's foot, the water strider, islands and
+their species; Roche's limit, the dark night sky, the stars' colours, the
+meteor; the vote without a winner, rule 30, sampling a sound, the proof that
+tells nothing; and the fourteenth's reserve. After this series the three topics
+are level, so the next could open one of the fields noted below (chemistry,
+atoms, mechanisms), if Marcel wants it.
+
+- **One start date,** `FIFTEENTH_SERIES`, the deploy's day (or the day after,
+  if that is a Monday); provisional until then.
+- **"Inspired by" only where it holds; sources before code; size limits from
+  the first line,** as since the eighth. **New:** each topic's exhibits are read
+  by an independent reviewer and corrected before the integration, as the
+  fourteenth's were (38 findings in twenty exhibits).
+
 ## Areas not yet touched, for the next series (noted 2026-12-21)
 
 Asked "Sind noch Themenbereiche gar nicht angetastet?", the thirteen topics
