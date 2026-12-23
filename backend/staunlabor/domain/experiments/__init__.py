@@ -1148,11 +1148,133 @@ with SciPy before it was written (``docs/experiments.md``).
   orbit seen ``j`` degrees out of its plane; the dip's depth and hours, the noise of
   ``N`` transits laid on top of one another, the star's wobble ``K``. HD 209458 b
   1.6 % for 3.05 hours every 3.52 days, an earth 104 millionths for 13.1 hours.
+* :mod:`prime_sieve` — the sieve of primes (the page ``primes``): a table up to 1000 whose
+  second, third, fifth numbers are struck out, which numbers are surely prime by then, and
+  Euclid's product plus one, whose factors any list of primes lacks (30,031 = 59·509).
+  25 primes up to 100, 78,498 up to a million, where ``li(x)`` says 78,628.
+* :mod:`snow_avalanche` — when a slope lets go (the page ``avalanche``): a slab of snow
+  on a weak layer, held by glue and friction until a crack takes the glue away; from then
+  on it slides where ``tan ψ > µ``, whatever its depth, from 29.7° on for the mean of 34
+  field tests. It breaks up after 20 m and flows with Voellmy's resistance, 50 km/h at 38°.
+* :mod:`geyser_boiling` — why a geyser takes breaks (the page ``geyser``): a shaft 15 m deep
+  fills at 5 l/s and is heated from below, its own weight keeping 116 °C from boiling; once
+  the top boils, a splash of 2 m takes the weight off and the rest follows. The power set by
+  Old Faithful's 92 minutes gives 66 after a short eruption; under 157 kW it only simmers.
+* :mod:`raindrop_fall` — how fast rain falls (the page ``raindrop``): a drop's weight
+  against van Boxel's drag, Stokes's law times one factor for the stirred air and one
+  for the flattened drop, from rest by Runge–Kutta. 2 mm ends at 6.7 m/s, 95 % of it
+  after 5.6 m, however high it came from; without air 198 m/s from 2 km.
+* :mod:`geostrophic_wind` — the wind that goes round (the page ``lows``): air let go
+  from rest round a low 20 hPa deep, pushed in by ``(1/ρ)·∂p/∂r``, aside by ``f·v``,
+  ``f = 2Ω·sin φ``, held back by ``K·v``, by Runge–Kutta over three days. At 47.5° it
+  circles and comes no nearer than 388 km without drag; on the equator it is in the middle
+  after 6.7 hours. Along straight isobars ``v = (1/ρf)·∂p/∂n``, turned by ``tan α = K/f``.
+* :mod:`map_colouring` — four colours are enough (the page ``fourcolours``): Switzerland's 26
+  cantons on a sheet of hexagons, two small maps and drawn ones, painted by the rule of the
+  first free colour in three orders (five, six and four colours for Switzerland) or by a
+  search that takes back, and the number of colourings: 6,314,112 with four, none with three.
+* :mod:`thunder_roll` — why thunder rolls (the page ``thunder``): a jagged channel up to
+  5 km and on through the cloud, heard piece by piece at ``r/c``: 3 km away 8.6 s of
+  thunder, 27 s with 8 km more in the cloud. Its pearls' ``1/r²`` added up tenth by tenth
+  of a second make a stretch across the line of sight a clap, one along it a rumble;
+  below Few's ``h = l²·Γ/(4·T₀)`` nothing is heard, from 24.5 km on not even the top.
+* :mod:`waiting_queue` — why one always waits (the page ``queue``): customers by chance at
+  one to four tills, in one line or a line at each. ``ρ/(1 − ρ)`` people at one till, nine
+  when it is busy nine tenths of its time, none waiting where all goes by the clock; Erlang's
+  C formula for several; a day of ten hours from a seed, and the mean of all such days.
+* :mod:`phantom_jam` — the jam out of nothing (the page ``jam``): Nagel and Schreckenberg's
+  cars on a ring of 120 cells, each braking only for the one ahead and dawdling by chance.
+  Twenty cars at 135 km/h where nobody dawdles, 73 with 30 % dawdling, four of them
+  standing on average; a jam runs backwards at ``27·(1 − p)`` km/h, 18.9 at 30 %.
+* :mod:`bird_flock` — the flock without a leader (the page ``flock``): Vicsek and others'
+  birds, 400 of them, each taking over the mean heading of its seven nearest, or of all within
+  sight, give or take an error. By itself the flock agrees on a heading, 91 % of the birds'
+  way at ±20°; pulled apart at ±40° the order falls from 89 to 33 % within sight and stays
+  75 % with the seven. Its headings are arrows turned by a series, so the port flies bit for bit.
+* :mod:`sap_ascent` — how the water gets up the tree (the page ``tree``): the pull at a
+  height is the soil's, the thread's weight ``ρ·g·h`` and the friction in tubes that widen
+  downwards, ``5.62 µm·(L/1 cm)^0.26``. A pore of 10 nm in a leaf bears 145.5 bar; a redwood
+  of 110 m needs 18.4 at noon, 13.8 at night, and its threads begin to tear at 116 m.
+* :mod:`bat_echolocation` — seeing with the ears (the page ``bat``): a bat flying at an insect
+  in the dark, the echo back after ``2d/(c + v)``, 5.9 ms a metre; heard while the sonar
+  equation (the call's level, a hard ball's target strength, the spreading and ISO 9613-1's
+  absorption twice) leaves 20 dB: 3.1 m for a ball of 1 cm at 45 kHz and 120 dB; and calls
+  that follow each other three echo delays apart, 170 a second at most.
+* :mod:`waggle_dance` — the dance that shows the way (the page ``waggle``): a honey bee's
+  waggle run, at the angle ``b − A`` from straight up for flowers at the bearing ``b`` and the
+  sun at ``A`` (the sundial's), and longer the further they are, Kohl and Rutschmann's two
+  straight lines: 1.72 s for 1 km. Dances scatter by 11.6° in direction, 200 m to either side
+  at 1 km. At noon in June the dance for one place turns 33° in an hour, at seven 10°.
+* :mod:`seismic_shadow` — the shadow of the earth's core (the page ``core``): rays through the
+  IASPEI 1991 model by Bullen's shells, ``p = r·sin i/v``. A liquid core leaves a ring from 98°
+  to 144° without a P wave and none of the S waves from 99° on; the inner core throws P waves
+  back into it from 114° on; with no core at all every place hears both.
+* :mod:`eight_queens` — eight queens at peace (the page ``queens``): queens on a board of 2 to
+  10 rows, none on a line with another, by hand or by a search that goes row by row and turns
+  back at the first clash. Eight queens: 92 solutions, 12 with turned and mirrored ones counted
+  once, among 4,426,165,368 ways to put them down; the search passes through 2057 boards.
+* :mod:`binary_search` — a million in twenty questions (the page ``halving``): a whole number
+  from 1 to ``n`` found by "greater than ``m``?", ``⌈log₂ n⌉`` questions by halving and never
+  fewer for certain, 19.95 on average for a million; other places to cut, 24.8 at a quarter;
+  an answerer who settles on no number; and 25 questions where one answer may be a lie (Pelc).
+* :mod:`image_cosines` — a picture made of waves (the page ``pixels``): blocks of 8 by 8 points
+  taken apart into 64 cosine waves, rounded by the JPEG standard's table and a quality, and the
+  bits its Huffman code needs. The pictures, drawn as arithmetic, are :mod:`image_pictures`.
+* :mod:`letter_babble` — the text nobody wrote (the page ``babble``): letters drawn with the
+  odds a text gives them after the none to eight before, Shannon's series of approximations;
+  how much each leaves open, which words the text has and which passages are copied from it.
+* :mod:`check_digit` — the last digit keeps watch (the page ``barcode``): the sum of an
+  EAN-13 number, each digit counted once or three times in turn, the last digit that makes it a
+  multiple of ten, and the 95 modules of its bars; every slip gone through under five rules. One
+  wrong digit is always noticed, two neighbours changed over unless they differ by five.
+* :mod:`euler_bridges` — seven bridges, one walk (the page ``bridges``): a net of up to six
+  places and sixteen bridges, and by the number of bridges at each place whether a walk crosses
+  every one just once (Euler); the walk (Hierholzer), how many there are, and the fewest bridges
+  to cross twice. Königsberg: 5, 3, 3 and 3, no walk among 372; one bridge more or less, and
+  there is one.
+* :mod:`ground_temperature` — the year's warmth in the ground (the page ``cellar``): the air's
+  yearly swing sinks as ``A·e^(−z/d)·cos(ωt − z/d)``, ``d = √(κP/π)``; in the rock of Edinburgh's
+  Calton Hill 41 % of it is left at 2.5 m, 52 days late, and at 8.8 m, half a year late, 4.3 %.
+  The rock's ``κ`` from Kelvin's swings alone gives the delay he found, 141.4 days for 140.9.
+* :mod:`stable_matching` — who goes with whom (the page ``matching``): 2 to 6 apprentices and as
+  many firms, a list of wishes each; who would rather have each other, every stable placing,
+  and Gale and Shapley's round of asking and putting off, which finds the best for those who
+  ask; for a hundred on each side, on which place of the own list a partner is found.
+* :mod:`seat_apportionment` — there are no half seats (the page ``seats``): four lists' votes
+  shared out as 1 to 60 seats by the largest remainder, D'Hondt or Sainte-Laguë; where one seat
+  more costs a list one, where a list lies outside its rounded share; the states after the
+  census of 1880, the National Council of 2023, and whom a rule favours.
+* :mod:`hydrogen_lines` — light gives the element away (the page ``balmer``): hydrogen's
+  jumps from step to step, ``1/λ = R_H·(1/n² − 1/m²)``, in vacuum and in air, 0.009 nm off
+  the measured red line; the lines NIST has for five lamps, 18 dark ones of the sun, and how
+  many of an element's have one in a light: hydrogen's four and sodium's two in the sun,
+  helium's none, and one of neon's 26 by chance, 0.06 nm beside one of iron's.
 * :mod:`turing_machine` — the machine of four rules (the page ``turing``): a head on a
   tape of 0 and 1 and up to six cards of two rules each; the longest ways, 6, 21, 107
   and 47,176,870 steps with two to five cards (the last added up from its laps); all
   20,736 machines of two cards decided, 9,784 of which stop; whether one stops, as
   far as 2,000 steps can tell.
+* :mod:`enzyme_kinetics` — a helper with only two hands (the page ``enzyme``): Michaelis
+  and Menten's invertase, busy the share ``S/(S + K_m·(1 + F/K_F))`` of its time, half of
+  it at 16.7 mM of sugar; its places one by one, by chance from a seed; and their jars of
+  1913 by their own integral, 29 readings 1.8 percentage points off on average (root mean
+  square). Twice the sugar is 1.81 times as fast at 2 mM, 1.03 times at 256.
+* :mod:`dna_copies` — from one to billions (the page ``copies``): a piece of DNA copied
+  round after round, ``N → N·(1 + e)`` until the starters are used up, 3.6·10¹² copies in
+  the tube; the four kinds of double piece, ``2ⁿ − 2n`` of the wanted length alone; and
+  the round of light, 34 from one piece, 3.32 rounds later for a tenth of the start,
+  beside 24 measured readings 0.18 rounds off their line (root mean square).
+* :mod:`mendel_peas` — Mendel's peas (the page ``peas``): two copies of a gene a pea, one
+  from each parent by chance, wrinkled only with two ``r``. A pod of eight children, and up
+  to 7324 peas of one of them, sown and left to itself (a quarter wrinkled) or dusted by a
+  wrinkled one (half); how far chance throws a harvest off, 37 of 1831, and how often a
+  hidden ``r`` stays unseen, 5.6 % of the time after ten peas.
+* :mod:`peppered_moth` — the moth that turned black (the page ``moth``): one gene, the
+  dark version dominant, selection year by year ``q' = w·q/(w + (1 − w)·p²)`` and pale
+  newcomers, 1848 to 2048. Haldane's 50 % more young bring 1 % dark moths to half in 12
+  years and to 99 % in 45; newcomers of 3 % a year hold 9 % pale ones, ``m·w/(w − 1)``;
+  2.4 percentage points off the 40 counts at Caldy Common (root mean square), to which it
+  was fitted. Recessive, the same gene would need 2020 years for half, not 16.
 * :mod:`binary_adder` — reckoning with switches (the page ``adder``): two numbers of
   four binary places through a row of five gates or nine NAND a place, one gate
   a step; the carry runs from place to place, ``2n + 1`` steps at the most, the
@@ -1333,13 +1455,203 @@ the assumptions its module states.
   millimetres; what its lens adds at an age, a glass 12 mm in front, and the disc a
   point becomes where the light does not meet on the retina. 1.5 mm too long: −3.79
   dioptres, sharp to 26 cm, a star 1.7 moons wide, a glass of −4.
+* :mod:`hotspot_track` — the island drifts away (the page ``hawaii``): Clague and Dalrymple's
+  37 ages along the Hawaiian-Emperor chain, a stiff plate turning over a hot spot that stays,
+  and the least-squares line of age over distance: 86 ± 3 mm a year for the Hawaiian chain,
+  where the satellites measure 72 today. The best slide still misses by some 200 km.
+* :mod:`retrograde_loop` — the planet that turns back (the page ``retrograde``): the earth
+  and Venus, Mars or Jupiter on JPL's ellipses, the line of sight between them, and the
+  loop it draws among the stars: Mars turned back from 10 January to 1 April 2027, 81
+  days and 19.5°; on circles it would be 73 days and 15.9°, every 780 days.
+* :mod:`expanding_universe` — everything flies away from us (the page ``hubble``): a field
+  of galaxies whose distances all grow by one factor, by the flat universe with Planck's
+  matter; from every one of them the others recede by ``v = H₀·d``. Hubble's 24 nebulae of
+  1929 and the best line through them, 424 km/s per Mpc; ``1/H₀`` and the age, 13.8.
 * :mod:`sleep_two_process` — why one gets tired (the page ``sleep``): Borbély's two
   processes with Daan's numbers, a pressure that climbs awake (18.18 h) and falls
   asleep (4.2 h) between two thresholds the inner clock moves; a week with a vigil, a
   nap, night shifts or a flight in it, in closed form from one meeting to the next.
   Asleep from 22:57 to 7:00; to bed at 7:00 after a night without sleep, for 4.2 h.
+* :mod:`water_electrolysis` — water taken apart into two gases (the page ``electrolysis``):
+  Faraday's law for two wires in one current, two electrons a molecule of hydrogen and four
+  one of oxygen, so twice the gas over one of them; 50 mL from half an ampere in 13.4
+  minutes; the least voltage, 1.229 V, and the 50.5 kWh a kilogram takes at 1.9 V.
+* :mod:`voltaic_cell` — current from a lemon (the page ``voltaic``): two metals in citric acid
+  with the voltages Goodisman read (zinc and copper 0.914 V, not the Daniell cell's 1.10 V),
+  lemons in a row, each with an inner resistance, so the current never passes ``E/r``; a red or
+  white diode, a torch bulb that would take thousands of lemons; Faraday's law for the zinc
+  gone, Nernst's for what dissolved zinc does and dissolved copper does not.
+* :mod:`electron_interference` — one electron after another (the page ``electrons``): electrons
+  sent singly at two slits 272 nm apart, each one dot on a film; the wave ``h/p`` with
+  relativity (50 pm at 600 V, 5.4 pm at 50 kV), the chance of a dot with its stripes, the
+  contrast ``√(1 − D²)`` left once the way can be known, and the dots drawn one by one.
+* :mod:`quantum_tunnel` — through the wall (the page ``tunnel``): an electron of 4 eV at a wall
+  of 5 eV and half a nanometre, its wave stepped by Crank and Nicolson's rule, the share through
+  a rectangular wall in closed form and averaged over the packet (17 of 1000), the ball that
+  always rolls back, and a tenfold of the share for every tenth of a nanometre where 5 eV are
+  missing, as under a scanning tunnelling microscope.
+* :mod:`photoelectric` — light knocks electrons out (the page ``photoeffect``): Einstein's
+  ``K = h·f − W`` for a metal plate in an empty tube; zinc's edge at 288 nm, so a hundred
+  milliwatts of red free nothing and a microwatt at 254 nm frees 440 million a second; the
+  voltage that stops the fastest beside Millikan's six readings of 1916, 0.05 V off at most;
+  the wait an even wave would mean, nearly two hours.
+* :mod:`rutherford_scattering` — the shot that came back (the page ``goldfoil``): alphas of
+  7.7 MeV at a gold leaf of 0.4 µm, one in 62,000 turned back; Rutherford's
+  ``tan(φ/2) = d/(2p)``, ``d`` = 29.5 fm, and the same path through a ball of charge of any
+  size: only one smaller than ``3d/2``, 44 fm, sends any back, and the charge spread over the
+  whole atom turns none by more than 0.012°. Beside Geiger and Marsden's counts of 1913.
+* :mod:`haber_equilibrium` — bread from the air (the page ``ammonia``): how much ammonia
+  nitrogen and hydrogen make over hot iron, at most (Gillespie and Beattie's equation, 0.2
+  percentage points off twenty measured shares) and in the time there is (Temkin and Pyzhev's);
+  at 200 atm and 0.2 s the most at 493 °C, 17 %: colder is too slow, hotter too much falls apart.
+* :mod:`acid_titration` — the drop that turns it all (the page ``titration``): one equation
+  of charges for hydrochloric or acetic acid under drops of lye; drop 500 of 25 mL at
+  0.1 mol/L takes the last acid, the pH goes 4.00, 7.00, 10.00 over two drops (vinegar's
+  acid 7.45, 8.73, 10.00), and phenolphthalein, pink only without both its hydrogens, goes
+  from nothing to 74 % at drop 501; methyl orange turns at 23 in acetic acid, no use there.
+* :mod:`decay_chain` — the gas in the cellar (the page ``radon``): radon-222 and its three
+  short-lived children in one well mixed box, fed from the ground, aired and falling apart,
+  Bateman's chain with an inflow, solved exactly; UNSCEAR's model house 55.6 Bq/m³ at one air
+  change an hour, 437 at a tenth, 6089 sealed; airing takes as much as the decay at one air
+  change in five and a half days.
+* :mod:`arrhenius_rate` — cold slows the glow (the page ``glowstick``): Arrhenius's
+  equation and a first-order fading; a glow stick at 60 °C is 88 times as bright as one at
+  0 °C, for minutes instead of hours, and both give the same light in all.
+* :mod:`candle_flame` — where the wax goes (the page ``candle``): a gram of paraffin takes
+  3.45 g of oxygen from the air and becomes 3.12 g of carbon dioxide and 1.33 g of water;
+  the balance falls in the open, rises by the oxygen where the fumes are caught, and stands
+  still under a closed glass, where the flame is out at 14 % of oxygen, 48 s in 3 L.
+* :mod:`bell_inequality` — two coins that made no agreement (the page ``entangled``): the
+  Clauser–Horne–Shimony–Holt inequality as a game two partners play without a word; none of
+  the sixteen pairs of plans wins more than three rounds in four, an entangled pair
+  ``cos²(π/8)``, 85 in a hundred, and each partner's own coin stays fair, so nothing can be
+  sent by it; the best plan does as well as Delft's 196 of 245 rounds in 3.9 % of the tries.
+* :mod:`crystal_diffraction` — the pattern behind the crystal (the page ``bragg``): the waves
+  of a small round grain's atoms added up over a film, for rock salt seen along its cube's
+  edge, a layer of graphite, a Penrose tiling and glass; Bragg's ``2d·sin θ = λ`` (31.7° for
+  salt's first dot in copper's rays), the dot's width ``1.029·λ/(D·cos θ)``, and Ewald's circle.
+* :mod:`quantum_dots` — the colour comes from the size (the page ``quantumdot``): cadmium
+  selenide's measured curve, 483 nm at 2.2 nm across, 640 at 6.95; beside it the electron
+  and the hole in a box, ``E = E_g + h²/(8R²)·(1/m_e + 1/m_h) − 1.8·e²/(4πε₀εR)``, 0.04 eV
+  too high at 7 nm, 0.97 at 3; 2393 atoms in a grain of 5 nm.
+* :mod:`quantum_key` — the eavesdropper who gives herself away (the page ``photonkey``): a key
+  sent in single photons after Bennett and Brassard 1984, half of them kept; who reads them all
+  spoils a quarter of those however her filter stands, unseen in ``n`` bits compared with
+  ``(3/4)ⁿ``; errors up to 11 % leave a key of ``1 − 2h(e)`` (Shor and Preskill 2000).
+* :mod:`stern_gerlach` — up or down, never between (the page ``spin``): silver atoms from an
+  oven at 1000 °C past 3.5 cm of magnet with 10 T/cm land in two lines, 0.19 mm apart in the
+  model (Gerlach and Stern 1922: 0.20 mm), 7 % of them where the beam lands without a field;
+  little arrows that may point anywhere would leave 35 % there. Up to three magnets in a row,
+  from one to the next ``cos²(θ/2)``: up, sideways, up again, and one half comes out down.
+* :mod:`freezing_point` — why salt melts ice (the page ``saltice``): a hundred grams of ice
+  in a glass that lets no heat in, brine's measured freezing curve and the balance of heat;
+  from 0 °C, 4.4 g of salt take it to −21.1 °C with 14 g of ice melted, and no salt takes it
+  further; on the road a gram of salt melts 11.7 g of ice at −5 °C, 6.1 g at −10 °C.
+* :mod:`sphere_packing` — balls that order themselves (the page ``packing``): 195 equal
+  hard discs in a tipped tray, shaken by Metropolis' rule from a seeded draw; they come to
+  rest in rows, each with six neighbours, 90.7 % of the plane covered at best. After a stop
+  at once 38 % of the balls inside have their six, after eight seconds of fading 84 %, the
+  rest being cracks and gaps between grains; in space the same rows fill 74.05 %.
+* :mod:`osmotic_pressure` — the egg that grows in water (the page ``osmosis``): van 't Hoff's
+  ``Π = c·R·T`` and a skin that lets only water through, round an egg without its shell, a red
+  blood cell and a leaf cell with its wall; in water the egg goes from 75.5 to 110 g in a day,
+  the red cell bursts below 4.6 g of salt in a litre, and the leaf cell loses its last bar of
+  turgor at 5.8 g: that is when the salad goes limp.
+* :mod:`laser_threshold` — light that makes light (the page ``laser``): 120 atoms between two
+  mirrors, one of them letting half the light out; Einstein's called flashes and the rate
+  equations' steady state beside the same box played with seeded dice. From 0.41 lifts of an atom
+  a lifetime on, what a photon calls makes up for the mirror: at 1.0 the beam holds 27 photons, 96
+  of a hundred called; a lamp's light has one called in some 3400.
+* :mod:`distillation` — two liquids boiled apart (the page ``still``): Raoult's law with van
+  Laar's coefficients, the vapour caught and boiled again, a step of McCabe and Thiele's
+  staircase each; a wine of 10 per cent by weight makes 51, 78, 85 and creeps up to 96.5 (95.6
+  measured), where ethanol and water boil over together at 78.2 °C; benzene and toluene, which
+  are alike, come apart as far as one likes, 99.4 per cent after eight boilings.
+* :mod:`paper_chromatography` — the black pen drawn apart by water (the page
+  ``chromatography``): water climbs a strip as the root of the time, 130 mm in half an hour,
+  and at every half millimetre each dye molecule rides or stays by lot; two dyes' distance
+  grows as the way, their spots only as its root, so the pen's three are apart after 26
+  minutes. The pens are invented.
+* :mod:`radiation_shield` — paper, sheet metal or lead (the page ``shielding``): americium's
+  alphas, yttrium's betas and caesium's gammas at one plate. The alphas all end after 41 mm of
+  air or half a sheet of paper, the betas thin out and end after 4.1 mm of aluminium, the
+  gammas are halved by every 5.5 mm of lead and never brought to naught; ray by ray from a seed.
+* :mod:`soap_micelles` — how soap carries grease into water (the page ``soap``): sodium alkyl
+  sulfates by the law of mass action; up to 8.2 mmol/L (2.4 g/L, a tail of twelve) every
+  molecule swims alone, beyond it nearly all go into balls of 56 with room for two molecules of
+  oil each; each carbon more in the tail halves the limit (Mukerjee and Mysels's list).
+* :mod:`chain_reaction` — the chain reaction on a leash (the page ``reactor``): point kinetics
+  with uranium-235's six groups of latecomers, 6.5 of a thousand neutrons; with 1001 following on
+  a thousand the power doubles in 38 s, without the latecomers in 0.07 s; from 1006.5 on the
+  chain no longer waits for them; and one term for the brake of warmth.
+* :mod:`binding_energy` — why the sun shines (the page ``binding``): nuclei joined or split on a
+  pair of scales, from AME2020's masses (:mod:`nuclide_masses`). Four hydrogen atoms make a helium
+  atom 0.71 % lighter, 26.73 MeV; two iron nuclei joined would cost 30.6 MeV; split in two, every
+  nucleus gives energy from 93 nucleons on; and the sun loses 4.26 million tonnes a second.
+* :mod:`chain_growth` — a thread out of a beaker (the page ``polymer``): 1200 molecules of two
+  kinds, a hand at each end, join at random, counted; every join leaves one molecule fewer, so
+  ninety in a hundred hands taken make chains of 10 (Carothers), ninety-nine chains of 100, and
+  nylon 6,6 passes the 10,000 of Carothers' patent at 98.9; one hand in a hundred too few and the
+  mean stops at 199; with the red molecules three-handed one net appears at 70.7 (Flory and
+  Stockmayer).
+* :mod:`electron_repulsion` — why water is bent (the page ``molecules``): two to six pairs of
+  electrons as points on a ball that push one another away, a lone one 1.25 times as hard as a
+  bond, come to rest by steepest descent; water ends at 104.4° (104.48 measured), ammonia at
+  106.7 (106.67), without lone pairs water would be straight. Xenon tetrafluoride's flat square
+  comes out wrong: a rule, no law.
+* :mod:`paul_trap` — an atom afloat (the page ``iontrap``): one ion between four rods. In
+  a still field it meets a rod after 36 ns; in one that flips 23.5 million times a second it stays,
+  up to ``q = 0.908`` of Mathieu's equation, 2624 V for calcium-40, stepped flip by flip; the slow
+  swing, the bowl the flipping amounts to, and two ions 5 µm apart.
+* :mod:`caesars_breath` — Caesar's last breath (the page ``breath``): half a litre of air mixed
+  evenly into the 1.07·10⁴⁴ molecules of the atmosphere, so that 1.5 of its molecules come back
+  in every breath, by Poisson at least one in 77 of 100; a drop in Lake Constance (1700 in every
+  drop of it) and Kelvin's glass in the sea, a thousand and not his hundred.
+* :mod:`hydrogen_orbitals` — where is the electron? (the page ``orbitals``): hydrogen's states up
+  to the fourth step from Laguerre's and Legendre's polynomials, looks drawn from ``|ψ|²``; the
+  lowest state's cloud is densest at the nucleus, its likeliest distance one Bohr radius, 52.9 pm,
+  the mean 79.4, nine looks in ten within 141; ``n − l − 1`` empty shells; Bohr's circles are the
+  likeliest distances where ``l = n − 1``.
+* :mod:`henry_soda` — why the bottle fizzes (the page ``soda``): Henry's law with its temperature
+  and a neck of 40 millilitres, so 7 g of carbon dioxide in a litre press with 4.0 bar at 20 °C and
+  6.8 at 45; opened, a bubble grows only from a hollow above 0.5 µm, scratches of 5 µm stop giving
+  any after 36 minutes with 2.2 g still dissolved, and a half-empty bottle shut again loses more
+  than half of what is left to its neck.
+* :mod:`carbonate_water` — scale in the kettle, stone in the cave (the page ``limescale``): the
+  water between limestone and air by Plummer and Busenberg's constants and one balance of charges;
+  2 % of carbon dioxide in the soil let a litre at 10 °C carry 273 mg of stone, 0.1 % in the cave
+  94 and the kettle at 90 °C 22; the rest falls out, at most 92 g a year from a litre a day.
+* :mod:`oil_monolayer` — how thin is thin (the page ``oilfilm``): oil spreads on water until it is
+  one molecule high, 1.12 nm for oleic acid and 1.30 for olive oil's triolein (Langmuir 1917), so a
+  volume over an area measures a molecule: 10 nL in a dish, Rayleigh's tub, Franklin's teaspoon on
+  half an acre; a diameter a tenth too wide makes a mole's molecules 1.77 times as many.
+* :mod:`blackbody_glow` — why glowing things turn red and then white (the page ``glow``): Planck's
+  law beside the old account, whose light at 300 K outshines the sun's surface; a blue portion
+  costs 29 kT at 1100 K, a red one 20, so red leads 1218 times; green leads from some 4860 to
+  5830 K only, red and blue then within a fifth of it, so the sum is white; the colour by the
+  CIE's observer, the visible share and the lumens a watt.
+* :mod:`optical_rotation` — sugar turns the light (the page ``sugarlight``): Biot's law with
+  Drude's dispersion; half a gram of cane sugar in a millilitre turns red by 286° and blue by
+  579° in a metre, so the light scattered to the side stands in coloured, leaning stripes;
+  the mirror molecule turns the other way, half and half not at all.
+* :mod:`alkane_isomers` — same formula, another shape (the page ``isomers``): the carbon skeletons
+  of the alkanes, told apart by a name in brackets, built one by one up to twelve atoms and counted
+  without building up to thirty (4,111,846,763), with Wiener's formula for their boiling points.
+* :mod:`ozone_cycle` — the thin shield (the page ``ozone``): the ozone over the ground in sixty
+  layers, made and unmade by the sun's ultraviolet; Chapman's four reactions of 1930 alone pile up
+  656 Dobson units, nitrogen oxides and the rising air leave 255, two and a half millimetres that
+  let 6 % of the light of 300 nm through; built from nothing in some twenty days; chlorine takes
+  29 % of the ozone at 40 km and 0.6 % of the whole, the polar clouds' hole left out.
+* :mod:`shell_filling` — why the table has such gaps (the page ``periodic``): ``2(2l + 1)`` seats a
+  room, filled by ``n + l``, end the rows at 2, 10, 18, 36, 54, 86 and 118; level after level it would
+  be 28 instead of 18. NIST's ground states sit otherwise in 20 of 108 elements; its ionisation
+  energies fall from neon's 21.6 to sodium's 5.1 eV, whose outermost electron feels 2.2 of the 11
+  charges by Slater's rules.
 """
 
+from staunlabor.domain.experiments.acid_titration import figures as titration_figures
+from staunlabor.domain.experiments.acid_titration import ph_after as titration_ph_after
+from staunlabor.domain.experiments.acid_titration import share as titration_share
 from staunlabor.domain.experiments.acoustic_levitation import figures as acoustic_figures
 from staunlabor.domain.experiments.air_cushion import figures as hover_figures
 from staunlabor.domain.experiments.ames_window import believed_path_deg as trapezoid_believed_path_deg
@@ -1352,8 +1664,13 @@ from staunlabor.domain.experiments.arch import Arch as StoneArch
 from staunlabor.domain.experiments.arch import Load as ArchLoad
 from staunlabor.domain.experiments.arch import Shape as ArchShape
 from staunlabor.domain.experiments.arch import thrust as arch_thrust
+from staunlabor.domain.experiments.arrhenius_rate import figures as glowstick_figures
 from staunlabor.domain.experiments.balance_forks import swing_rad as forks_swing_rad
 from staunlabor.domain.experiments.ballistic import figures as ballistic_figures
+from staunlabor.domain.experiments.bat_echolocation import chase as bat_chase
+from staunlabor.domain.experiments.bat_echolocation import figures as bat_figures
+from staunlabor.domain.experiments.bat_echolocation import pitch_course as bat_pitch_course
+from staunlabor.domain.experiments.bat_echolocation import range_m as bat_range_m
 from staunlabor.domain.experiments.bathtub import figures as drain_figures
 from staunlabor.domain.experiments.beam import dipole_field_t as beam_dipole_field_t
 from staunlabor.domain.experiments.beam_bridge import figures as girder_figures
@@ -1364,6 +1681,15 @@ from staunlabor.domain.experiments.beats import loudness as beats_loudness
 from staunlabor.domain.experiments.beats import mode_shape as prong_mode_shape
 from staunlabor.domain.experiments.beats import sound as beats_sound
 from staunlabor.domain.experiments.bell import throw_z_m as bell_throw_z_m
+from staunlabor.domain.experiments.bell_inequality import figures as entangled_figures
+from staunlabor.domain.experiments.bell_inequality import joint as entangled_joint
+from staunlabor.domain.experiments.bell_inequality import lab_win as entangled_lab_win
+from staunlabor.domain.experiments.bell_inequality import luck as entangled_luck
+from staunlabor.domain.experiments.bell_inequality import note_same as entangled_note_same
+from staunlabor.domain.experiments.bell_inequality import plan_wins as entangled_plan_wins
+from staunlabor.domain.experiments.bell_inequality import round_at as entangled_round_at
+from staunlabor.domain.experiments.bell_inequality import same_chance as entangled_same_chance
+from staunlabor.domain.experiments.bell_inequality import tally as entangled_tally
 from staunlabor.domain.experiments.bell_vacuum import figures as vacuum_figures
 from staunlabor.domain.experiments.benford import significand as benford_significand
 from staunlabor.domain.experiments.benford import tally as benford_tally
@@ -1374,11 +1700,24 @@ from staunlabor.domain.experiments.bimetal import figures as bimetal_figures
 from staunlabor.domain.experiments.binary_adder import figures as adder_figures
 from staunlabor.domain.experiments.binary_adder import way as adder_way
 from staunlabor.domain.experiments.binary_adder import wide as adder_wide
+from staunlabor.domain.experiments.binding_energy import figures as binding_figures
+from staunlabor.domain.experiments.bird_flock import ceiling as flock_ceiling
+from staunlabor.domain.experiments.bird_flock import chance_order as flock_chance_order
+from staunlabor.domain.experiments.bird_flock import long_run as flock_long_run
+from staunlabor.domain.experiments.bird_flock import order as flock_order
+from staunlabor.domain.experiments.bird_flock import seen_within as flock_seen_within
+from staunlabor.domain.experiments.bird_flock import start as flock_start
+from staunlabor.domain.experiments.bird_flock import startled as flock_startled
+from staunlabor.domain.experiments.bird_flock import step as flock_step
+from staunlabor.domain.experiments.bird_flock import watched as flock_watched
 from staunlabor.domain.experiments.birefringence import figures as spar_figures
 from staunlabor.domain.experiments.birthday import birthdays as birthday_birthdays
 from staunlabor.domain.experiments.birthday import chances as birthday_chances
 from staunlabor.domain.experiments.birthday import date_of as birthday_date_of
 from staunlabor.domain.experiments.birthday import first_match as birthday_first_match
+from staunlabor.domain.experiments.blackbody_glow import figures as glow_figures
+from staunlabor.domain.experiments.blackbody_glow import screen as glow_screen
+from staunlabor.domain.experiments.blackbody_glow import shared_out as glow_shared_out
 from staunlabor.domain.experiments.blind_spot import mm_per_px as blindspot_mm_per_px
 from staunlabor.domain.experiments.blind_spot import side as blindspot_side
 from staunlabor.domain.experiments.body_scaling import figures as scaling_figures
@@ -1402,11 +1741,15 @@ from staunlabor.domain.experiments.cafe_wall import tilt_path_deg as tiles_tilt_
 from staunlabor.domain.experiments.cafe_wall import width_path_deg as tiles_width_path_deg
 from staunlabor.domain.experiments.cafe_wall import zoom as tiles_zoom
 from staunlabor.domain.experiments.caffeine_kinetics import figures as dose_figures
+from staunlabor.domain.experiments.candle_flame import figures as candle_figures
+from staunlabor.domain.experiments.candle_flame import per_gram as candle_per_gram
 from staunlabor.domain.experiments.cannon import Ball, BallStack
 from staunlabor.domain.experiments.cannon import drop as cannon_drop
 from staunlabor.domain.experiments.cannon import figures as cannon_figures
 from staunlabor.domain.experiments.cannon import launch as cannon_launch
 from staunlabor.domain.experiments.capstan import figures as capstan_figures
+from staunlabor.domain.experiments.carbonate_water import figures as limescale_figures
+from staunlabor.domain.experiments.carbonate_water import saturated as limescale_saturated
 from staunlabor.domain.experiments.cart_pole import top_weight as cart_pole_top_weight
 from staunlabor.domain.experiments.cart_pole_control import largest_eigenvalue as cart_pole_largest_eigenvalue
 from staunlabor.domain.experiments.cart_pole_control import riccati_residual as cart_pole_riccati_residual
@@ -1422,10 +1765,24 @@ from staunlabor.domain.experiments.central_projection import figures as triangle
 from staunlabor.domain.experiments.central_projection import poses as triangles_poses
 from staunlabor.domain.experiments.central_projection import shapes as triangles_shapes
 from staunlabor.domain.experiments.chain_fountain import figures as chain_figures
+from staunlabor.domain.experiments.chain_growth import figures as polymer_figures
+from staunlabor.domain.experiments.chain_reaction import figures as reactor_figures
 from staunlabor.domain.experiments.chain_scale import figures as scale_figures
 from staunlabor.domain.experiments.chaos import DoublePendulum, lyapunov
 from staunlabor.domain.experiments.chaos import mode_rates as double_mode_rates
 from staunlabor.domain.experiments.chaos import run as run_chaos
+from staunlabor.domain.experiments.check_digit import bars as barcode_bars
+from staunlabor.domain.experiments.check_digit import change as barcode_change
+from staunlabor.domain.experiments.check_digit import check_digit as barcode_check_digit
+from staunlabor.domain.experiments.check_digit import iban_remainder as barcode_iban_remainder
+from staunlabor.domain.experiments.check_digit import mends as barcode_mends
+from staunlabor.domain.experiments.check_digit import module_of as barcode_module_of
+from staunlabor.domain.experiments.check_digit import passes as barcode_passes
+from staunlabor.domain.experiments.check_digit import products as barcode_products
+from staunlabor.domain.experiments.check_digit import shares as barcode_shares
+from staunlabor.domain.experiments.check_digit import swap_passes as barcode_swap_passes
+from staunlabor.domain.experiments.check_digit import swapped as barcode_swapped
+from staunlabor.domain.experiments.check_digit import weighed as barcode_weighed
 from staunlabor.domain.experiments.chladni import Plate as ChladniPlate
 from staunlabor.domain.experiments.chladni import driven_modes as chladni_driven_modes
 from staunlabor.domain.experiments.circuit import Circuit
@@ -1505,8 +1862,14 @@ from staunlabor.domain.experiments.cradle import run as run_cradle
 from staunlabor.domain.experiments.crowd_guess import band as guess_band
 from staunlabor.domain.experiments.crowd_guess import beaten as guess_beaten
 from staunlabor.domain.experiments.crowd_guess import within as guess_within
+from staunlabor.domain.experiments.crystal_diffraction import figures as crystal_figures
 from staunlabor.domain.experiments.curie_wheel import figures as curie_figures
 from staunlabor.domain.experiments.decay import continuous as decay_continuous
+from staunlabor.domain.experiments.decay_chain import after as radon_after
+from staunlabor.domain.experiments.decay_chain import aired as radon_aired
+from staunlabor.domain.experiments.decay_chain import figures as radon_figures
+from staunlabor.domain.experiments.decay_chain import reading as radon_reading
+from staunlabor.domain.experiments.decay_chain import steady as radon_steady
 from staunlabor.domain.experiments.depth_amplifier import base_for_m as depth_base_for_m
 from staunlabor.domain.experiments.depth_amplifier import disparity_curve as depth_disparity_curve
 from staunlabor.domain.experiments.depth_amplifier import reach_curve as depth_reach_curve
@@ -1523,6 +1886,12 @@ from staunlabor.domain.experiments.diver import hover_depth_m as diver_hover_dep
 from staunlabor.domain.experiments.diver import lift_n as diver_lift_n
 from staunlabor.domain.experiments.diver import run as diver_run
 from staunlabor.domain.experiments.diver import step as diver_step
+from staunlabor.domain.experiments.distillation import figures as still_figures
+from staunlabor.domain.experiments.dna_copies import dilution_round as copies_dilution_round
+from staunlabor.domain.experiments.dna_copies import figures as copies_figures
+from staunlabor.domain.experiments.dna_copies import light_round as copies_light_round
+from staunlabor.domain.experiments.dna_copies import run as copies_run
+from staunlabor.domain.experiments.dna_copies import tenfold_rounds as copies_tenfold_rounds
 from staunlabor.domain.experiments.doppler import mach as doppler_mach
 from staunlabor.domain.experiments.doppler import pitch_hz as doppler_pitch_hz
 from staunlabor.domain.experiments.doppler import window_s as doppler_window_s
@@ -1541,6 +1910,18 @@ from staunlabor.domain.experiments.echo_tube import plane_echo as echo_plane
 from staunlabor.domain.experiments.echo_tube import spectrum as echo_spectrum
 from staunlabor.domain.experiments.echo_tube import sweep as echo_sweep
 from staunlabor.domain.experiments.echo_tube import trace as echo_trace
+from staunlabor.domain.experiments.eight_queens import clashes as queens_clashes
+from staunlabor.domain.experiments.eight_queens import completions as queens_completions
+from staunlabor.domain.experiments.eight_queens import forms as queens_forms
+from staunlabor.domain.experiments.eight_queens import free as queens_free
+from staunlabor.domain.experiments.eight_queens import levels as queens_levels
+from staunlabor.domain.experiments.eight_queens import next_solution as queens_next_solution
+from staunlabor.domain.experiments.eight_queens import placements as queens_placements
+from staunlabor.domain.experiments.eight_queens import solutions as queens_solutions
+from staunlabor.domain.experiments.eight_queens import step as queens_step
+from staunlabor.domain.experiments.eight_queens import to_the_end as queens_to_the_end
+from staunlabor.domain.experiments.electron_interference import figures as electron_figures
+from staunlabor.domain.experiments.electron_repulsion import look as molecules_look
 from staunlabor.domain.experiments.electrostatic_dance import run as dance_run
 from staunlabor.domain.experiments.elephant import Elephant, ElephantRun, FloatingBall, Jet
 from staunlabor.domain.experiments.elephant import Move as ElephantMove
@@ -1549,13 +1930,31 @@ from staunlabor.domain.experiments.elephant import run as run_elephant
 from staunlabor.domain.experiments.entropy import blocks as entropy_blocks
 from staunlabor.domain.experiments.entropy import code_of as entropy_code_of
 from staunlabor.domain.experiments.entropy import text_figures as entropy_text_figures
+from staunlabor.domain.experiments.enzyme_kinetics import advance as enzyme_advance
+from staunlabor.domain.experiments.enzyme_kinetics import begin as enzyme_begin
+from staunlabor.domain.experiments.enzyme_kinetics import figures as enzyme_figures
+from staunlabor.domain.experiments.enzyme_kinetics import full_equations as enzyme_full_equations
+from staunlabor.domain.experiments.enzyme_kinetics import jar_minutes as enzyme_jar_minutes
 from staunlabor.domain.experiments.epidemic_sir import figures as epidemic_figures
 from staunlabor.domain.experiments.eratosthenes import figures as eratosthenes_figures
 from staunlabor.domain.experiments.escapement import figures as escapement_figures
 from staunlabor.domain.experiments.escapement import swing_at as escapement_swing_at
+from staunlabor.domain.experiments.euler_bridges import attempts as bridges_attempts
+from staunlabor.domain.experiments.euler_bridges import counts as bridges_counts
+from staunlabor.domain.experiments.euler_bridges import letters as bridges_letters
+from staunlabor.domain.experiments.euler_bridges import net_of as bridges_net_of
+from staunlabor.domain.experiments.euler_bridges import odd as bridges_odd
+from staunlabor.domain.experiments.euler_bridges import pieces as bridges_pieces
+from staunlabor.domain.experiments.euler_bridges import route as bridges_route
+from staunlabor.domain.experiments.euler_bridges import shortest as bridges_shortest
+from staunlabor.domain.experiments.euler_bridges import starts as bridges_starts
+from staunlabor.domain.experiments.euler_bridges import twice as bridges_twice
+from staunlabor.domain.experiments.euler_bridges import ways as bridges_ways
 from staunlabor.domain.experiments.exoplanet_transit import figures as transit_figures
 from staunlabor.domain.experiments.exoplanet_transit import piece_error as transit_piece_error
 from staunlabor.domain.experiments.exoplanet_transit import world as transit_world
+from staunlabor.domain.experiments.expanding_universe import figures as hubble_figures
+from staunlabor.domain.experiments.expanding_universe import seen as hubble_seen
 from staunlabor.domain.experiments.eye_accommodation import figures as eye_figures
 from staunlabor.domain.experiments.falling_cat import figures as cat_figures
 from staunlabor.domain.experiments.faraday_rotation import figures as faraday_figures
@@ -1582,6 +1981,10 @@ from staunlabor.domain.experiments.foucault import (
 )
 from staunlabor.domain.experiments.foucault import period_s as foucault_period_s
 from staunlabor.domain.experiments.foucault import position as foucault_position
+from staunlabor.domain.experiments.freezing_point import figures as saltice_figures
+from staunlabor.domain.experiments.freezing_point import freezing_c as saltice_freezing_c
+from staunlabor.domain.experiments.freezing_point import ice_per_salt as saltice_ice_per_salt
+from staunlabor.domain.experiments.freezing_point import line_c as saltice_line_c
 from staunlabor.domain.experiments.galileo_ramp import bell_hz as ramp_bell_hz
 from staunlabor.domain.experiments.galileo_ramp import equal_bells as ramp_equal_bells
 from staunlabor.domain.experiments.galileo_ramp import ring_level as ramp_ring_level
@@ -1596,6 +1999,11 @@ from staunlabor.domain.experiments.genetic_drift import breed as drift_breed
 from staunlabor.domain.experiments.genetic_drift import figures as drift_figures
 from staunlabor.domain.experiments.genetic_drift import flies as drift_flies
 from staunlabor.domain.experiments.genetic_drift import outlook as drift_outlook
+from staunlabor.domain.experiments.geostrophic_wind import figures as lows_figures
+from staunlabor.domain.experiments.geostrophic_wind import path as lows_path
+from staunlabor.domain.experiments.geyser_boiling import erupting as geyser_erupting
+from staunlabor.domain.experiments.geyser_boiling import figures as geyser_figures
+from staunlabor.domain.experiments.geyser_boiling import threshold_w as geyser_threshold_w
 from staunlabor.domain.experiments.glacier_flow import figures as glacier_figures
 from staunlabor.domain.experiments.glacier_flow import film_years as glacier_film_years
 from staunlabor.domain.experiments.glacier_flow import shape as glacier_shape
@@ -1604,12 +2012,15 @@ from staunlabor.domain.experiments.glass import figures as glass_figures
 from staunlabor.domain.experiments.glass import nodes_rad as glass_nodes_rad
 from staunlabor.domain.experiments.grease_photometer import figures as photometer_figures
 from staunlabor.domain.experiments.greenhouse import figures as greenhouse_figures
+from staunlabor.domain.experiments.ground_temperature import figures as cellar_figures
+from staunlabor.domain.experiments.ground_temperature import left_after as cellar_left_after
 from staunlabor.domain.experiments.gyroscope import Release as GyroRelease
 from staunlabor.domain.experiments.gyroscope import Wheel as GyroWheel
 from staunlabor.domain.experiments.gyroscope import nutation_rad_s as gyro_nutation
 from staunlabor.domain.experiments.gyroscope import precession_rad_s as gyro_precession
 from staunlabor.domain.experiments.gyroscope import run as run_gyroscope
 from staunlabor.domain.experiments.gyroscope import suitcase_torque_n_m as gyro_suitcase_torque
+from staunlabor.domain.experiments.haber_equilibrium import figures as ammonia_figures
 from staunlabor.domain.experiments.hamming_code import cousins as hamming_cousins
 from staunlabor.domain.experiments.hamming_code import figures as hamming_figures
 from staunlabor.domain.experiments.hamming_code import send as hamming_send
@@ -1618,6 +2029,7 @@ from staunlabor.domain.experiments.harmonograph import draw as harmonograph_draw
 from staunlabor.domain.experiments.harmonograph import figures as harmonograph_figures
 from staunlabor.domain.experiments.heat_pack import figures as heatpack_figures
 from staunlabor.domain.experiments.helmholtz import figures as bottles_figures
+from staunlabor.domain.experiments.henry_soda import figures as soda_figures
 from staunlabor.domain.experiments.hermann_grid import eccentricity_path as hermann_eccentricity_path
 from staunlabor.domain.experiments.hermann_grid import filtered as hermann_filtered
 from staunlabor.domain.experiments.hermann_grid import picture as hermann_picture
@@ -1626,10 +2038,28 @@ from staunlabor.domain.experiments.hollow_face import eye_points as mask_eye_poi
 from staunlabor.domain.experiments.hollow_face import gap_path_arcmin as mask_gap_path_arcmin
 from staunlabor.domain.experiments.hollow_face import turn_path_deg as mask_turn_path_deg
 from staunlabor.domain.experiments.homopolar_motor import figures as homopolar_figures
+from staunlabor.domain.experiments.hotspot_track import best as hawaii_best
+from staunlabor.domain.experiments.hotspot_track import figures as hawaii_figures
+from staunlabor.domain.experiments.hotspot_track import line as hawaii_line
+from staunlabor.domain.experiments.hotspot_track import oldest_ma as hawaii_oldest_ma
+from staunlabor.domain.experiments.hotspot_track import satellite as hawaii_satellite
+from staunlabor.domain.experiments.hotspot_track import summit_m as hawaii_summit_m
 from staunlabor.domain.experiments.hydraulic_jump import figures as jump_figures
 from staunlabor.domain.experiments.hydraulic_jump import push_m3_s2 as jump_push_m3_s2
 from staunlabor.domain.experiments.hydraulic_jump import travel_s as jump_travel_s
 from staunlabor.domain.experiments.hydraulic_ram import figures as ram_figures
+from staunlabor.domain.experiments.hydrogen_lines import figures as balmer_figures
+from staunlabor.domain.experiments.hydrogen_orbitals import figures as orbitals_figures
+from staunlabor.domain.experiments.image_cosines import block_bits as pixels_block_bits
+from staunlabor.domain.experiments.image_cosines import first_waves as pixels_first_waves
+from staunlabor.domain.experiments.image_cosines import forward as pixels_forward
+from staunlabor.domain.experiments.image_cosines import inverse as pixels_inverse
+from staunlabor.domain.experiments.image_cosines import result as pixels_result
+from staunlabor.domain.experiments.image_cosines import rounded as pixels_rounded
+from staunlabor.domain.experiments.image_cosines import saved as pixels_saved
+from staunlabor.domain.experiments.image_cosines import steps_at as pixels_steps_at
+from staunlabor.domain.experiments.image_cosines import strengths_of as pixels_strengths_of
+from staunlabor.domain.experiments.image_pictures import picture as pixels_picture
 from staunlabor.domain.experiments.index_matching import figures as cloak_figures
 from staunlabor.domain.experiments.inductor import flux_wb as inductor_flux_wb
 from staunlabor.domain.experiments.inductor import total_t as inductor_total_t
@@ -1656,8 +2086,14 @@ from staunlabor.domain.experiments.lapse_rate import figures as mountain_figures
 from staunlabor.domain.experiments.lapse_rate import parcel_at as mountain_parcel_at
 from staunlabor.domain.experiments.laser_conics import at_spot as conics_at_spot
 from staunlabor.domain.experiments.laser_conics import figures as conics_figures
+from staunlabor.domain.experiments.laser_threshold import figures as laser_figures
 from staunlabor.domain.experiments.lasso import drift_m_s as lasso_drift_m_s
 from staunlabor.domain.experiments.leidenfrost import figures as leidenfrost_figures
+from staunlabor.domain.experiments.letter_babble import babble as babble_text
+from staunlabor.domain.experiments.letter_babble import copied as babble_copied
+from staunlabor.domain.experiments.letter_babble import followers as babble_followers
+from staunlabor.domain.experiments.letter_babble import known_share as babble_known_share
+from staunlabor.domain.experiments.letter_babble import spread as babble_spread
 from staunlabor.domain.experiments.levitation import Base as LevitationBase
 from staunlabor.domain.experiments.levitation import Top as LevitationTop
 from staunlabor.domain.experiments.levitation import hover as levitation_hover
@@ -1668,6 +2104,15 @@ from staunlabor.domain.experiments.logistic_growth import figures as yeast_figur
 from staunlabor.domain.experiments.logistic_growth import per_unit as yeast_per_unit
 from staunlabor.domain.experiments.loop_the_loop import figures as loop_figures
 from staunlabor.domain.experiments.magdeburg import figures as magdeburg_figures
+from staunlabor.domain.experiments.map_colouring import atlas as fourcolours_atlas
+from staunlabor.domain.experiments.map_colouring import clashes as fourcolours_clashes
+from staunlabor.domain.experiments.map_colouring import fewest as fourcolours_fewest
+from staunlabor.domain.experiments.map_colouring import listed_order as fourcolours_listed
+from staunlabor.domain.experiments.map_colouring import paint_in_order as fourcolours_paint
+from staunlabor.domain.experiments.map_colouring import painted_before as fourcolours_before
+from staunlabor.domain.experiments.map_colouring import search as fourcolours_search
+from staunlabor.domain.experiments.map_colouring import unlucky_order as fourcolours_unlucky
+from staunlabor.domain.experiments.map_colouring import ways as fourcolours_ways
 from staunlabor.domain.experiments.maxwell import (
     MaxwellWheel,
     Shape,
@@ -1678,6 +2123,12 @@ from staunlabor.domain.experiments.maxwell import (
     state_at,
 )
 from staunlabor.domain.experiments.maxwell import bounce as wheel_bounce
+from staunlabor.domain.experiments.mendel_peas import chances as peas_chances
+from staunlabor.domain.experiments.mendel_peas import children as peas_children
+from staunlabor.domain.experiments.mendel_peas import crop as peas_crop
+from staunlabor.domain.experiments.mendel_peas import figures as peas_figures
+from staunlabor.domain.experiments.mendel_peas import scatter as peas_scatter
+from staunlabor.domain.experiments.mendel_peas import unseen as peas_unseen
 from staunlabor.domain.experiments.metronomes import Metronomes
 from staunlabor.domain.experiments.metronomes import Start as MetronomeStart
 from staunlabor.domain.experiments.metronomes import in_step_s as metronomes_in_step_s
@@ -1700,13 +2151,16 @@ from staunlabor.domain.experiments.nerve_impulse import profile_at as nerve_prof
 from staunlabor.domain.experiments.newton_cannon import angular_momentum_per_kg as orbit_angular_momentum_per_kg
 from staunlabor.domain.experiments.newton_cannon import grazing_speed_m_s as orbit_grazing_speed_m_s
 from staunlabor.domain.experiments.newton_rings import figures as rings_figures
+from staunlabor.domain.experiments.oil_monolayer import figures as oilfilm_figures
 from staunlabor.domain.experiments.oloid import edges as oloid_edges
 from staunlabor.domain.experiments.oloid import placed as oloid_placed
 from staunlabor.domain.experiments.oloid import segment as oloid_segment
+from staunlabor.domain.experiments.optical_rotation import figures as sugarlight_figures
 from staunlabor.domain.experiments.organ_pipes import cents as pipes_cents
 from staunlabor.domain.experiments.organ_pipes import motion_share as pipes_motion_share
 from staunlabor.domain.experiments.organ_pipes import normal_diameter_m as pipes_normal_diameter_m
 from staunlabor.domain.experiments.organ_pipes import pressure_share as pipes_pressure_share
+from staunlabor.domain.experiments.osmotic_pressure import figures as osmosis_figures
 from staunlabor.domain.experiments.overhang import BLOCK_HEIGHT_M, BLOCK_LENGTH_M, EXHIBIT_BLOCKS
 from staunlabor.domain.experiments.overhang import blocks_for as blocks_for_reach
 from staunlabor.domain.experiments.overhang import even as even_stack
@@ -1716,6 +2170,8 @@ from staunlabor.domain.experiments.overhang import layers as stack_layers
 from staunlabor.domain.experiments.overhang import overhang as stack_overhang
 from staunlabor.domain.experiments.oxygen_binding import figures as oxygen_figures
 from staunlabor.domain.experiments.oxygen_binding import severinghaus as oxygen_standard
+from staunlabor.domain.experiments.ozone_cycle import figures as ozone_figures
+from staunlabor.domain.experiments.ozone_cycle import step as ozone_step
 from staunlabor.domain.experiments.page_rank import begin as surfer_begin
 from staunlabor.domain.experiments.page_rank import figures as surfer_figures
 from staunlabor.domain.experiments.page_rank import rounds as surfer_rounds
@@ -1723,12 +2179,14 @@ from staunlabor.domain.experiments.page_rank import shares as surfer_shares
 from staunlabor.domain.experiments.page_rank import surf as surfer_surf
 from staunlabor.domain.experiments.page_rank import toggle as surfer_toggle
 from staunlabor.domain.experiments.page_rank import web as surfer_web
+from staunlabor.domain.experiments.paper_chromatography import figures as chromatography_figures
 from staunlabor.domain.experiments.parabola import Vessel, dry_rate, height_at, spill_rate, spin_up_time_s, surface
 from staunlabor.domain.experiments.parabola import spin as water_spin
 from staunlabor.domain.experiments.parrondo import figures as parrondo_figures
 from staunlabor.domain.experiments.paschen import figures as spark_figures
 from staunlabor.domain.experiments.paschen import paschen_1889 as spark_paschen_1889
 from staunlabor.domain.experiments.paschen import pumped_pa as spark_pumped_pa
+from staunlabor.domain.experiments.paul_trap import figures as iontrap_figures
 from staunlabor.domain.experiments.pedal_generator import figures as pedal_figures
 from staunlabor.domain.experiments.peg import (
     Mode,
@@ -1754,6 +2212,14 @@ from staunlabor.domain.experiments.pendulum import (
 from staunlabor.domain.experiments.penrose import figures as penrose_figures
 from staunlabor.domain.experiments.penrose import substitution as penrose_substitution
 from staunlabor.domain.experiments.penrose import vertices as penrose_vertices
+from staunlabor.domain.experiments.peppered_moth import figures as moth_figures
+from staunlabor.domain.experiments.peppered_moth import genes_of as moth_genes_of
+from staunlabor.domain.experiments.peppered_moth import hidden as moth_hidden
+from staunlabor.domain.experiments.peppered_moth import next_year as moth_next_year
+from staunlabor.domain.experiments.peppered_moth import pale_floor as moth_pale_floor
+from staunlabor.domain.experiments.peppered_moth import race as moth_race
+from staunlabor.domain.experiments.peppered_moth import run as moth_run
+from staunlabor.domain.experiments.peppered_moth import seen as moth_seen
 from staunlabor.domain.experiments.perceptron import board as perceptron_board
 from staunlabor.domain.experiments.perceptron import curve as perceptron_curve
 from staunlabor.domain.experiments.perceptron import done as perceptron_done
@@ -1782,6 +2248,15 @@ from staunlabor.domain.experiments.perspective import (
     widest_gap,
 )
 from staunlabor.domain.experiments.perspective import analysis as chair_analysis
+from staunlabor.domain.experiments.phantom_jam import calm_cars as jam_calm_cars
+from staunlabor.domain.experiments.phantom_jam import calm_speed_kmh as jam_calm_speed_kmh
+from staunlabor.domain.experiments.phantom_jam import exact_per_hour as jam_exact_per_hour
+from staunlabor.domain.experiments.phantom_jam import flow_curve as jam_flow_curve
+from staunlabor.domain.experiments.phantom_jam import jam_kmh as jam_backwards_kmh
+from staunlabor.domain.experiments.phantom_jam import long_run as jam_long_run
+from staunlabor.domain.experiments.phantom_jam import start as jam_start
+from staunlabor.domain.experiments.phantom_jam import step as jam_step
+from staunlabor.domain.experiments.photoelectric import figures as photoeffect_figures
 from staunlabor.domain.experiments.phyllotaxis import apart as sunflower_apart
 from staunlabor.domain.experiments.phyllotaxis import figures as sunflower_figures
 from staunlabor.domain.experiments.phyllotaxis import nearest as sunflower_nearest
@@ -1801,10 +2276,19 @@ from staunlabor.domain.experiments.plucked_string import figures as pluck_figure
 from staunlabor.domain.experiments.plucked_string import heard as pluck_heard
 from staunlabor.domain.experiments.plucked_string import ring_down as pluck_ring_down
 from staunlabor.domain.experiments.predator_prey import figures as predator_figures
+from staunlabor.domain.experiments.prime_sieve import count_primes as primes_counted
+from staunlabor.domain.experiments.prime_sieve import digits_of_mersenne as primes_digits
+from staunlabor.domain.experiments.prime_sieve import log_integral as primes_integral
+from staunlabor.domain.experiments.prime_sieve import missing as primes_missing
+from staunlabor.domain.experiments.prime_sieve import sieve as primes_sieve
+from staunlabor.domain.experiments.prime_sieve import simple_estimate as primes_estimate
 from staunlabor.domain.experiments.prism_goggles import figures as goggles_figures
 from staunlabor.domain.experiments.pumped_pendulum import figures as pumping_figures
 from staunlabor.domain.experiments.pupil import figures as pupil_figures
 from staunlabor.domain.experiments.pupil import fit as pupil_fit
+from staunlabor.domain.experiments.quantum_dots import figures as quantumdot_figures
+from staunlabor.domain.experiments.quantum_key import figures as photonkey_figures
+from staunlabor.domain.experiments.quantum_tunnel import figures as tunnel_figures
 from staunlabor.domain.experiments.race import CurveKind, Race, RaceBall, cycloid_through
 from staunlabor.domain.experiments.race import entries as race_entries
 from staunlabor.domain.experiments.race import race as run_race
@@ -1814,6 +2298,7 @@ from staunlabor.domain.experiments.racket_flip import energy_drift as racket_ene
 from staunlabor.domain.experiments.racket_flip import figures as racket_figures
 from staunlabor.domain.experiments.racket_flip import polhode as racket_polhode
 from staunlabor.domain.experiments.racket_flip import rotate as racket_rotate
+from staunlabor.domain.experiments.radiation_shield import figures as shielding_figures
 from staunlabor.domain.experiments.rainbow import GLASS as GLASS_BEAD
 from staunlabor.domain.experiments.rainbow import WATER as WATER_DROP
 from staunlabor.domain.experiments.rainbow import Bead, rainbow_angle, rainbow_impact
@@ -1824,6 +2309,7 @@ from staunlabor.domain.experiments.rainbow import profile as rainbow_profile
 from staunlabor.domain.experiments.rainbow import ray_share as rainbow_ray_share
 from staunlabor.domain.experiments.rainbow import ring as rainbow_ring
 from staunlabor.domain.experiments.rainbow import trace as rainbow_trace
+from staunlabor.domain.experiments.raindrop_fall import figures as raindrop_figures
 from staunlabor.domain.experiments.random_walk import expected_visits as wander_expected_visits
 from staunlabor.domain.experiments.random_walk import home_by as wander_home_by
 from staunlabor.domain.experiments.rattleback import contact_m as rattleback_contact_m
@@ -1843,6 +2329,9 @@ from staunlabor.domain.experiments.resonance import Rack as ResonanceRack
 from staunlabor.domain.experiments.resonance import natural_hz as rod_hz
 from staunlabor.domain.experiments.resonance import run as run_resonance
 from staunlabor.domain.experiments.resonance import steady_m as rod_steady_m
+from staunlabor.domain.experiments.retrograde_loop import circles as retrograde_circles
+from staunlabor.domain.experiments.retrograde_loop import loop_for as retrograde_loop_for
+from staunlabor.domain.experiments.retrograde_loop import sight as retrograde_sight
 from staunlabor.domain.experiments.rijke import figures as rijke_figures
 from staunlabor.domain.experiments.rijke import motion_share as rijke_motion_share
 from staunlabor.domain.experiments.rijke import pressure_share as rijke_pressure_share
@@ -1852,13 +2341,32 @@ from staunlabor.domain.experiments.ring_magnets import figures as stack_figures
 from staunlabor.domain.experiments.rubber_band import figures as rubber_figures
 from staunlabor.domain.experiments.rupert import cube_map as rupert_cube_map
 from staunlabor.domain.experiments.rupert import figures as rupert_figures
+from staunlabor.domain.experiments.rutherford_scattering import figures as goldfoil_figures
+from staunlabor.domain.experiments.sap_ascent import figures as tree_figures
+from staunlabor.domain.experiments.sap_ascent import pull_bar as tree_pull_bar
+from staunlabor.domain.experiments.sap_ascent import rise_m as tree_rise_m
+from staunlabor.domain.experiments.sap_ascent import suction_m as tree_suction_m
 from staunlabor.domain.experiments.seasons import figures as seasons_figures
+from staunlabor.domain.experiments.seat_apportionment import apportion as seats_apportion
+from staunlabor.domain.experiments.seat_apportionment import bias as seats_bias
+from staunlabor.domain.experiments.seat_apportionment import cantons as seats_cantons
+from staunlabor.domain.experiments.seat_apportionment import election as seats_election
+from staunlabor.domain.experiments.seat_apportionment import losers as seats_losers
+from staunlabor.domain.experiments.seat_apportionment import outside as seats_outside
+from staunlabor.domain.experiments.seat_apportionment import shares as seats_shares
+from staunlabor.domain.experiments.seat_apportionment import sizes as seats_sizes
+from staunlabor.domain.experiments.seat_apportionment import states as seats_states
 from staunlabor.domain.experiments.secretary import figures as secretary_figures
 from staunlabor.domain.experiments.secretary import places_so_far as secretary_places_so_far
+from staunlabor.domain.experiments.seismic_shadow import arrivals as core_arrivals
+from staunlabor.domain.experiments.seismic_shadow import figures as core_figures
+from staunlabor.domain.experiments.seismic_shadow import globe_of as core_globe
+from staunlabor.domain.experiments.seismic_shadow import shadow as core_shadow
 from staunlabor.domain.experiments.shallow_water_wave import crossing as tsunami_crossing
 from staunlabor.domain.experiments.shallow_water_wave import depth_at as tsunami_depth_at
 from staunlabor.domain.experiments.shallow_water_wave import figures as tsunami_figures
 from staunlabor.domain.experiments.shallow_water_wave import shoaling as tsunami_shoaling
+from staunlabor.domain.experiments.shell_filling import figures as periodic_figures
 from staunlabor.domain.experiments.shepard import direction as shepard_direction
 from staunlabor.domain.experiments.shepard import figures as shepard_figures
 from staunlabor.domain.experiments.shepard import nearest_step as shepard_nearest_step
@@ -1891,18 +2399,33 @@ from staunlabor.domain.experiments.smoke import Drum, Push, Room, SmokeExhibit, 
 from staunlabor.domain.experiments.smoke import figures as smoke_figures
 from staunlabor.domain.experiments.smoke import flight as smoke_flight
 from staunlabor.domain.experiments.snake import mean_step as snake_mean_step
+from staunlabor.domain.experiments.snow_avalanche import figures as avalanche_figures
+from staunlabor.domain.experiments.soap_micelles import figures as soap_figures
 from staunlabor.domain.experiments.solar_cell import figures as solar_figures
 from staunlabor.domain.experiments.sorting import figures as sorting_figures
 from staunlabor.domain.experiments.sphere import BallKind, Drive, Sphere, lowest_orbit_hz, orbit, orbit_at, swing_hz
 from staunlabor.domain.experiments.sphere import figures as sphere_figures
 from staunlabor.domain.experiments.sphere import run as run_sphere
+from staunlabor.domain.experiments.sphere_packing import attempt as packing_attempt
+from staunlabor.domain.experiments.sphere_packing import look as packing_look
 from staunlabor.domain.experiments.spring import tuned_radius_m as spring_tuned_radius_m
+from staunlabor.domain.experiments.stable_matching import answered as matching_answered
+from staunlabor.domain.experiments.stable_matching import asks as matching_asks
+from staunlabor.domain.experiments.stable_matching import crowd as matching_crowd
+from staunlabor.domain.experiments.stable_matching import drawn as matching_drawn
+from staunlabor.domain.experiments.stable_matching import most_asks as matching_most_asks
+from staunlabor.domain.experiments.stable_matching import most_rounds as matching_most_rounds
+from staunlabor.domain.experiments.stable_matching import places as matching_places
+from staunlabor.domain.experiments.stable_matching import rather as matching_rather
+from staunlabor.domain.experiments.stable_matching import stable as matching_stable
+from staunlabor.domain.experiments.stable_matching import to_the_end as matching_to_the_end
 from staunlabor.domain.experiments.staircase_echo import figures as stairs_figures
 from staunlabor.domain.experiments.stellar_parallax import figures as parallax_figures
 from staunlabor.domain.experiments.stellar_parallax import star as parallax_star
 from staunlabor.domain.experiments.sticker_album import collect as album_collect
 from staunlabor.domain.experiments.sticker_album import contents as album_contents
 from staunlabor.domain.experiments.sticker_album import each as album_each
+from staunlabor.domain.experiments.stern_gerlach import figures as spin_figures
 from staunlabor.domain.experiments.stirling import ideal_loop as stirling_ideal_loop
 from staunlabor.domain.experiments.stirling import loop as stirling_loop
 from staunlabor.domain.experiments.string import Cord as StringCord
@@ -1919,6 +2442,9 @@ from staunlabor.domain.experiments.tea_leaves import press as teacup_press
 from staunlabor.domain.experiments.tensegrity import figures as tensegrity_figures
 from staunlabor.domain.experiments.terrella import stormer_integral as terrella_stormer_integral
 from staunlabor.domain.experiments.thermal_image import spectral_radiance as thermal_spectral_radiance
+from staunlabor.domain.experiments.thunder_roll import figures as thunder_figures
+from staunlabor.domain.experiments.thunder_roll import roll as thunder_rolled
+from staunlabor.domain.experiments.thunder_roll import strike as thunder_strike
 from staunlabor.domain.experiments.tides import figures as tides_figures
 from staunlabor.domain.experiments.tippe_top import figures as tippe_figures
 from staunlabor.domain.experiments.tower_hanoi import figures as hanoi_figures
@@ -1950,6 +2476,7 @@ from staunlabor.domain.experiments.vessel import jet_path as vessel_jet_path
 from staunlabor.domain.experiments.vessel import level_exact as vessel_level_exact
 from staunlabor.domain.experiments.vestibular import felt_direction as sinking_felt_direction
 from staunlabor.domain.experiments.visual_shares import figures as shares_figures
+from staunlabor.domain.experiments.voltaic_cell import figures as voltaic_figures
 from staunlabor.domain.experiments.vortex_street import figures as vortex_figures
 from staunlabor.domain.experiments.vortex_street import quoted_strouhal as vortex_quoted_strouhal
 from staunlabor.domain.experiments.vortex_street import shed as vortex_shed
@@ -1957,10 +2484,25 @@ from staunlabor.domain.experiments.vortex_street import vortices as vortex_vorti
 from staunlabor.domain.experiments.vowel_tubes import figures as vowels_figures
 from staunlabor.domain.experiments.vowel_tubes import harmonics as vowels_harmonics
 from staunlabor.domain.experiments.vowel_tubes import nomogram as vowels_nomogram
+from staunlabor.domain.experiments.waggle_dance import course as waggle_course
+from staunlabor.domain.experiments.waggle_dance import distance_of_m as waggle_distance_of_m
+from staunlabor.domain.experiments.waggle_dance import figures as waggle_figures
+from staunlabor.domain.experiments.waggle_dance import miss as waggle_miss
+from staunlabor.domain.experiments.waggle_dance import run_s as waggle_run_s
+from staunlabor.domain.experiments.waiting_queue import chance_people as queue_chance_people
+from staunlabor.domain.experiments.waiting_queue import course as queue_course
+from staunlabor.domain.experiments.waiting_queue import day as queue_day
+from staunlabor.domain.experiments.waiting_queue import erlang_c as queue_erlang_c
+from staunlabor.domain.experiments.waiting_queue import even_people as queue_even_people
+from staunlabor.domain.experiments.waiting_queue import figures as queue_figures
+from staunlabor.domain.experiments.waiting_queue import so_far as queue_so_far
+from staunlabor.domain.experiments.waiting_queue import steps as queue_steps
 from staunlabor.domain.experiments.warm_front import parcel_c as front_parcel_c
 from staunlabor.domain.experiments.water_arcs import figures as arcs_figures
 from staunlabor.domain.experiments.water_film_stone import figures as stone_figures
 from staunlabor.domain.experiments.water_hose import LENGTH_MAX_M as HOSE_LENGTH_MAX_M
+from staunlabor.domain.experiments.water_electrolysis import advance as electrolysis_advance
+from staunlabor.domain.experiments.water_electrolysis import figures as electrolysis_figures
 from staunlabor.domain.experiments.water_hose import LENGTH_MIN_M as HOSE_LENGTH_MIN_M
 from staunlabor.domain.experiments.water_hose import figures as hose_figures
 from staunlabor.domain.experiments.water_hose import loci as hose_loci
@@ -2108,15 +2650,39 @@ __all__ = [
     "album_collect",
     "album_contents",
     "album_each",
+    "ammonia_figures",
     "angle_deg",
     "ants_figures",
     "arch_thrust",
     "arcs_figures",
+    "avalanche_figures",
     "axis_height_m",
     "axis_slope",
+    "babble_copied",
+    "babble_followers",
+    "babble_known_share",
+    "babble_spread",
+    "babble_text",
     "ball_bounces",
     "ball_state",
     "ballistic_figures",
+    "balmer_figures",
+    "barcode_bars",
+    "barcode_change",
+    "barcode_check_digit",
+    "barcode_iban_remainder",
+    "barcode_mends",
+    "barcode_module_of",
+    "barcode_passes",
+    "barcode_products",
+    "barcode_shares",
+    "barcode_swap_passes",
+    "barcode_swapped",
+    "barcode_weighed",
+    "bat_chase",
+    "bat_figures",
+    "bat_pitch_course",
+    "bat_range_m",
     "beam_dipole_field_t",
     "beat_s",
     "beats_figures",
@@ -2128,6 +2694,7 @@ __all__ = [
     "bicycle_figures",
     "bicycle_stable",
     "bimetal_figures",
+    "binding_figures",
     "binocular_gap",
     "bird_measured_interval_s",
     "birthday_birthdays",
@@ -2144,6 +2711,17 @@ __all__ = [
     "bottles_figures",
     "bounce_figures",
     "bounces",
+    "bridges_attempts",
+    "bridges_counts",
+    "bridges_letters",
+    "bridges_net_of",
+    "bridges_odd",
+    "bridges_pieces",
+    "bridges_route",
+    "bridges_shortest",
+    "bridges_starts",
+    "bridges_twice",
+    "bridges_ways",
     "brownian_normals",
     "brownian_relaxation_s",
     "brownian_spread_um",
@@ -2155,6 +2733,8 @@ __all__ = [
     "caesar_crack",
     "caesar_fewest",
     "caesar_random_letters",
+    "candle_figures",
+    "candle_per_gram",
     "cannon_drop",
     "cannon_figures",
     "cannon_launch",
@@ -2172,10 +2752,13 @@ __all__ = [
     "catseye_figures",
     "catseye_ray_path",
     "caustic_crossing",
+    "cellar_figures",
+    "cellar_left_after",
     "chain_figures",
     "chair_analysis",
     "chill_freeze_minutes",
     "chladni_driven_modes",
+    "chromatography_figures",
     "circuit_energies",
     "circuit_figures",
     "circuit_state",
@@ -2202,6 +2785,15 @@ __all__ = [
     "convection_neutral_rayleigh",
     "convection_shape",
     "conway_figures",
+    "copies_dilution_round",
+    "copies_figures",
+    "copies_light_round",
+    "copies_run",
+    "copies_tenfold_rounds",
+    "core_arrivals",
+    "core_figures",
+    "core_globe",
+    "core_shadow",
     "coriolis_leaves_s",
     "couette_figures",
     "couette_onset",
@@ -2209,6 +2801,7 @@ __all__ = [
     "coupling",
     "couplings",
     "cradle_impact",
+    "crystal_figures",
     "cup_level",
     "curie_figures",
     "cycloid_through",
@@ -2254,11 +2847,28 @@ __all__ = [
     "echo_spectrum",
     "echo_sweep",
     "echo_trace",
+    "electrolysis_advance",
+    "electrolysis_figures",
+    "electron_figures",
     "elephant_figures",
     "ellipk",
+    "entangled_figures",
+    "entangled_joint",
+    "entangled_lab_win",
+    "entangled_luck",
+    "entangled_note_same",
+    "entangled_plan_wins",
+    "entangled_round_at",
+    "entangled_same_chance",
+    "entangled_tally",
     "entropy_blocks",
     "entropy_code_of",
     "entropy_text_figures",
+    "enzyme_advance",
+    "enzyme_begin",
+    "enzyme_figures",
+    "enzyme_full_equations",
+    "enzyme_jar_minutes",
     "epidemic_figures",
     "eratosthenes_figures",
     "escapement_figures",
@@ -2273,6 +2883,15 @@ __all__ = [
     "figures",
     "film_radius_at",
     "film_tears",
+    "flock_ceiling",
+    "flock_chance_order",
+    "flock_long_run",
+    "flock_order",
+    "flock_seen_within",
+    "flock_start",
+    "flock_startled",
+    "flock_step",
+    "flock_watched",
     "flux_linkage",
     "forest_spread",
     "forest_sweep",
@@ -2280,8 +2899,20 @@ __all__ = [
     "forks_swing_rad",
     "foucault_period_s",
     "foucault_position",
+    "fourcolours_atlas",
+    "fourcolours_before",
+    "fourcolours_clashes",
+    "fourcolours_fewest",
+    "fourcolours_listed",
+    "fourcolours_paint",
+    "fourcolours_search",
+    "fourcolours_unlucky",
+    "fourcolours_ways",
     "front_parcel_c",
     "full_turn_h",
+    "geyser_erupting",
+    "geyser_figures",
+    "geyser_threshold_w",
     "girder_figures",
     "glacier_figures",
     "glacier_film_years",
@@ -2289,7 +2920,12 @@ __all__ = [
     "glacier_speed_m_a",
     "glass_figures",
     "glass_nodes_rad",
+    "glow_figures",
+    "glow_screen",
+    "glow_shared_out",
+    "glowstick_figures",
     "goggles_figures",
+    "goldfoil_figures",
     "graphite_figures",
     "graphite_hump_m",
     "graphite_window",
@@ -2308,6 +2944,12 @@ __all__ = [
     "harmonic_stack",
     "harmonograph_draw",
     "harmonograph_figures",
+    "hawaii_best",
+    "hawaii_figures",
+    "hawaii_line",
+    "hawaii_oldest_ma",
+    "hawaii_satellite",
+    "hawaii_summit_m",
     "heart_figures",
     "heatpack_figures",
     "height_at",
@@ -2322,6 +2964,8 @@ __all__ = [
     "hotspot_figures",
     "hotspot_hottest_m",
     "hover_figures",
+    "hubble_figures",
+    "hubble_seen",
     "image",
     "inductor_flux_wb",
     "inductor_total_t",
@@ -2330,7 +2974,16 @@ __all__ = [
     "ink_newest_places",
     "ink_radius",
     "ink_words",
+    "iontrap_figures",
     "jacobi",
+    "jam_backwards_kmh",
+    "jam_calm_cars",
+    "jam_calm_speed_kmh",
+    "jam_exact_per_hour",
+    "jam_flow_curve",
+    "jam_long_run",
+    "jam_start",
+    "jam_step",
     "jet_axis_normal",
     "jet_axis_y",
     "joints",
@@ -2352,6 +3005,7 @@ __all__ = [
     "keys_work",
     "lag_deg",
     "laser_colour",
+    "laser_figures",
     "laser_pattern",
     "lasso_drift_m_s",
     "latitude_curve",
@@ -2363,20 +3017,43 @@ __all__ = [
     "lights_alone",
     "lights_figures",
     "lights_solve",
+    "limescale_figures",
+    "limescale_saturated",
     "loop_figures",
     "lowest_orbit_hz",
+    "lows_figures",
+    "lows_path",
     "lyapunov",
     "magdeburg_figures",
     "mask_eye_points",
     "mask_gap_path_arcmin",
     "mask_turn_path_deg",
+    "matching_answered",
+    "matching_asks",
+    "matching_crowd",
+    "matching_drawn",
+    "matching_most_asks",
+    "matching_most_rounds",
+    "matching_places",
+    "matching_rather",
+    "matching_stable",
+    "matching_to_the_end",
     "metronomes_in_step_s",
     "miss_deg",
     "mode_rates",
     "moire_dark_bands_m",
+    "molecules_look",
     "moon_energies_j_kg",
     "moon_leg_push",
     "moon_stride",
+    "moth_figures",
+    "moth_genes_of",
+    "moth_hidden",
+    "moth_next_year",
+    "moth_pale_floor",
+    "moth_race",
+    "moth_run",
+    "moth_seen",
     "mountain_figures",
     "mountain_parcel_at",
     "mozart_hz",
@@ -2388,6 +3065,7 @@ __all__ = [
     "nearest_ratio",
     "nerve_figures",
     "nerve_profile_at",
+    "oilfilm_figures",
     "oloid_edges",
     "oloid_placed",
     "oloid_segment",
@@ -2395,13 +3073,25 @@ __all__ = [
     "orbit_angular_momentum_per_kg",
     "orbit_at",
     "orbit_grazing_speed_m_s",
+    "orbitals_figures",
+    "osmosis_figures",
     "outcome",
     "outside",
     "oxygen_figures",
     "oxygen_standard",
+    "ozone_figures",
+    "ozone_step",
+    "packing_attempt",
+    "packing_look",
     "parallax_figures",
     "parallax_star",
     "parrondo_figures",
+    "peas_chances",
+    "peas_children",
+    "peas_crop",
+    "peas_figures",
+    "peas_scatter",
+    "peas_unseen",
     "pedal_figures",
     "peg_step",
     "penrose_figures",
@@ -2424,14 +3114,27 @@ __all__ = [
     "perceptron_shown",
     "period_factor",
     "period_s",
+    "periodic_figures",
     "phases_figures",
+    "photoeffect_figures",
     "photometer_figures",
+    "photonkey_figures",
     "pi_dates_found",
     "pipes_cents",
     "pipes_motion_share",
     "pipes_normal_diameter_m",
     "pipes_pressure_share",
     "piston_figures",
+    "pixels_block_bits",
+    "pixels_first_waves",
+    "pixels_forward",
+    "pixels_inverse",
+    "pixels_picture",
+    "pixels_result",
+    "pixels_rounded",
+    "pixels_saved",
+    "pixels_steps_at",
+    "pixels_strengths_of",
     "plane_deg",
     "plate_figures",
     "plate_motion",
@@ -2440,19 +3143,50 @@ __all__ = [
     "pluck_figures",
     "pluck_heard",
     "pluck_ring_down",
+    "polymer_figures",
     "position",
     "predator_figures",
+    "primes_counted",
+    "primes_digits",
+    "primes_estimate",
+    "primes_integral",
+    "primes_missing",
+    "primes_sieve",
     "prong_mode_shape",
     "pumping_figures",
     "pupil_figures",
     "pupil_fit",
     "quake_figures",
+    "quantumdot_figures",
+    "queens_clashes",
+    "queens_completions",
+    "queens_forms",
+    "queens_free",
+    "queens_levels",
+    "queens_next_solution",
+    "queens_placements",
+    "queens_solutions",
+    "queens_step",
+    "queens_to_the_end",
+    "queue_chance_people",
+    "queue_course",
+    "queue_day",
+    "queue_erlang_c",
+    "queue_even_people",
+    "queue_figures",
+    "queue_so_far",
+    "queue_steps",
     "race_entries",
     "race_valley",
     "racket_energy_drift",
     "racket_figures",
     "racket_polhode",
     "racket_rotate",
+    "radon_after",
+    "radon_aired",
+    "radon_figures",
+    "radon_reading",
+    "radon_steady",
     "rail_height_m",
     "rainbow_angle",
     "rainbow_exit_angle",
@@ -2463,6 +3197,7 @@ __all__ = [
     "rainbow_ray_share",
     "rainbow_ring",
     "rainbow_trace",
+    "raindrop_figures",
     "ram_figures",
     "ramp_bell_hz",
     "ramp_equal_bells",
@@ -2480,7 +3215,11 @@ __all__ = [
     "reaction_layer_start",
     "reaction_layer_step",
     "reaction_layer_wipe",
+    "reactor_figures",
     "regime",
+    "retrograde_circles",
+    "retrograde_loop_for",
+    "retrograde_sight",
     "rijke_figures",
     "rijke_motion_share",
     "rijke_pressure_share",
@@ -2527,9 +3266,22 @@ __all__ = [
     "salesman_tours",
     "salesman_untangle",
     "salesman_untangled",
+    "saltice_figures",
+    "saltice_freezing_c",
+    "saltice_ice_per_salt",
+    "saltice_line_c",
     "scale_figures",
     "scaling_figures",
     "seasons_figures",
+    "seats_apportion",
+    "seats_bias",
+    "seats_cantons",
+    "seats_election",
+    "seats_losers",
+    "seats_outside",
+    "seats_shares",
+    "seats_sizes",
+    "seats_states",
     "secretary_figures",
     "secretary_places_so_far",
     "settle_race",
@@ -2538,6 +3290,7 @@ __all__ = [
     "shepard_direction",
     "shepard_figures",
     "shepard_nearest_step",
+    "shielding_figures",
     "sinking_felt_direction",
     "siren_open_share",
     "sky_air_mass",
@@ -2567,6 +3320,8 @@ __all__ = [
     "smoke_figures",
     "smoke_flight",
     "snake_mean_step",
+    "soap_figures",
+    "soda_figures",
     "solar_figures",
     "sorting_figures",
     "spar_figures",
@@ -2576,6 +3331,7 @@ __all__ = [
     "sphere_figures",
     "spill_rate",
     "spin",
+    "spin_figures",
     "spin_up_time_s",
     "spring_tuned_radius_m",
     "stack_figures",
@@ -2589,10 +3345,12 @@ __all__ = [
     "steady_x",
     "stirling_ideal_loop",
     "stirling_loop",
+    "still_figures",
     "stone_figures",
     "string_figures",
     "string_half_waves",
     "string_strobe_m",
+    "sugarlight_figures",
     "sundial_hour_point",
     "sundial_least_hand_m",
     "sundial_year_curve",
@@ -2621,6 +3379,9 @@ __all__ = [
     "terrella_stormer_integral",
     "thermal_spectral_radiance",
     "threshold_deg",
+    "thunder_figures",
+    "thunder_rolled",
+    "thunder_strike",
     "tides_figures",
     "tiles_offset_path_deg",
     "tiles_tilt_path_deg",
@@ -2628,6 +3389,9 @@ __all__ = [
     "tiles_zoom",
     "timing_curve",
     "tippe_figures",
+    "titration_figures",
+    "titration_ph_after",
+    "titration_share",
     "tolerance",
     "tornado_inflow_turn_rad",
     "transit_figures",
@@ -2635,6 +3399,10 @@ __all__ = [
     "transit_world",
     "trapezoid_believed_path_deg",
     "trapezoid_mullions",
+    "tree_figures",
+    "tree_pull_bar",
+    "tree_rise_m",
+    "tree_suction_m",
     "triangles_figures",
     "triangles_poses",
     "triangles_shapes",
@@ -2643,6 +3411,7 @@ __all__ = [
     "tsunami_figures",
     "tsunami_shoaling",
     "tuningfork_figures",
+    "tunnel_figures",
     "turing_census",
     "turing_fate",
     "turing_hydra",
@@ -2655,6 +3424,7 @@ __all__ = [
     "vertical_rate",
     "vessel_jet_path",
     "vessel_level_exact",
+    "voltaic_figures",
     "vortex_figures",
     "vortex_quoted_strouhal",
     "vortex_shed",
@@ -2662,6 +3432,11 @@ __all__ = [
     "vowels_figures",
     "vowels_harmonics",
     "vowels_nomogram",
+    "waggle_course",
+    "waggle_distance_of_m",
+    "waggle_figures",
+    "waggle_miss",
+    "waggle_run_s",
     "wander_expected_visits",
     "wander_home_by",
     "water_spin",

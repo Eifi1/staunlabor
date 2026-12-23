@@ -28223,6 +28223,3847 @@ allowed half a minute; `lens`, 9.75 mm at 3 dioptres against 9.52, allowed the s
 
 **Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
+## How fast does rain fall? (`experiments.raindrop`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #69; the topics earth and flow). Four drops let go
+together: the reader's, one of 5 mm, one of 0.5 mm, and one like the reader's without any air. Beside them the reader's
+drop magnified, with its weight and the drag. No model at the museum (the list of 2026-12-17 has raindrops as drums and
+under a stroboscope, nothing on how fast they fall), so the page names none. Title "Wie schnell fällt der Regen?", short
+"Regentropfen"; `en` "How fast does rain fall?".
+
+**The model** (`domain/experiments/raindrop_fall.py`). J. H. van Boxel's (Ghent 1997): `dV/dt = g − 18·μ·V/(ρ_w·d²) ·
+C_t·C_d`, with `C_t = 1 + 0.16·Re^(2/3)` for the swirling air and `C_d = 1 + a·(We + b)^c − a·b^c` for the flattened
+drop, `a` 0.013, `b` 2.28, `c` 2.12 fitted by him to Gunn and Kinzer's speeds; `g` 9.81, `ρ_w` 1000, `μ` 18·10⁻⁶, `σ`
+0.073 as he has them, `ρ_a` 1.2041 (20 °C; he prints none). Runge–Kutta from rest, 50 steps to `V_end/g`, 20 of these
+times; after that the end speed, found by 100 halvings. Without air `√(2gh)`. The drop's shape is Green's (1975)
+spheroid by Loftus and Wordsworth's equation (2), for the drawing only: the drag has its flattening in `C_d`. Bounds:
+0.01 to 6 mm, 0.5 to 5000 m.
+
+**What checking found.** The row's 700 km/h, 9 m/s, 9.17 m/s and "a million droplets" hold. "Breaks up above 5 to 6 mm"
+does not as a limit: Villermaux and Bossa give 6 mm, van Boxel 9, the largest recorded had 8.8; the page says that drops
+over some 6 mm are rare and easily torn. The model is fitted, and the page says so. **Not read**: Gunn and Kinzer's
+paper itself (the publisher answered 403, left alone); its table was read number by number in Dingle's report of 1970,
+whose pages are cited. Marshall and Palmer 1948 was not read, so a shower's mix of sizes and the rain rate stay out.
+
+**What it shows.** 2 mm: 24.1 km/h from 2 km, after 5.0 minutes, 23.9 from a roof's 10 m; 95 % of the end speed after
+5.6 m; without air 713 km/h and 876 times the energy. Up to 6 mm no drop needs more than 7.4 m for the 95 %. 0.5 mm: 7.4
+km/h; 5 mm: 33 km/h, where a rigid ball reaches a good 40 (Morrison's formula for spheres, 2013; worked out in the unit
+test). Without `C_d` the model gives 56, which is **no** round drop's speed: `C_t` alone brakes a large ball too little
+(a drag coefficient of 0.27 at the 5 mm drop's end speed, a ball's is about 0.4), and the fitted `C_d` makes up for it.
+The page says so. A cloud droplet of 0.02 mm sinks 1.2 cm/s, 46 hours for 2 km. Against the 34 measured speeds the model
+is at most 3.1 % off from 0.2 mm up (worst at 2 mm), 8 % too slow at 0.1 mm.
+
+**The page.** "Tropfen fallen lassen": the four lanes with their speeds, the magnified drop, and below the speed over the
+distance fallen (a logarithmic scale). The fall always takes six seconds, and the picture says how much faster or slower
+than life that is. Run, Restart, "Vom Dach, 10 m" and "Aus der Wolke, 2 km"; sliders for the diameter and the height; a
+status line and eight figures. **Nothing is held**. "The trick" draws the end speed over the size with the measurements,
+levelling off near 9 m/s, and dashed the model without its second factor. The lessons on first-order equations and on numerical solution
+are linked. **No route**: the defaults carry the start; the port (`simulate/raindrop.ts`) is held to the engine. The page
+adds seven equations (six in the mathematical background, one in how it is computed), thirteen with the checks'. No sound.
+The preview lets the 2 mm drop fall from 2 km, again and again.
+
+**Left out, and said:** wind, updraughts and the thinner air higher up; evaporation, collisions and break-up on the way;
+the wobble of large drops; buoyancy (1.2 ‰ of the weight).
+
+**Checked by** `tests/unit/test_experiment_raindrop.py` (19 tests with their parameters), `raindrop-page.test.tsx` (6
+tests) and `simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/raindrop.py`; read on 2026-12-23): `droplet`, 1.20 cm/s at 0.02 mm against Stokes's
+1.21, allowed 2 %; `drizzle`, 205 cm/s at 0.5 mm against 206 measured, allowed 2 %; `two_mm`, 669 cm/s against 649,
+allowed 4 % (the author's own figure for this place); `largest`, 929 cm/s at 5.8 mm against 917, allowed 2 %; `run_up`,
+95 % after 5.60 m against van Boxel's 5.6, allowed 2 %; `no_air`, 198.1 m/s from 2 km.
+
+## When does an avalanche start? (`experiments.avalanche`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #72; the topic earth). A slab of snow on a slope, a
+weak layer under it: the reader lets the layer crack. Below some thirty degrees the slab settles and stays, above it
+goes, runs down and stops on the flat. No model at the museum (the list of 2026-12-17 has two exhibits with avalanches
+in their names, both of beads sliding under water; this is a slab on a weak layer), so the page names none. Title "Wann
+geht eine Lawine ab?", short "Lawine"; `en` "When does an avalanche start?". People die in avalanches, so the page opens
+with that, says that it is no basis for a decision in the mountains, and links slf.ch.
+
+**The model** (`domain/experiments/snow_avalanche.py`). Before the crack Mohr and Coulomb's strength as Gaume et al.
+(2014) write it, `τ < c + μ·σ`, with `τ = ρgh·sin ψ`, `σ = ρgh·cos ψ`, `c` 1 kPa and `ρ` 200 kg/m³. The crack takes `c`
+away; what is left is the crack faces' friction `μ`, 0.52 to 0.68 and 0.57 on average in van Herwijnen and Heierli's 34
+field experiments (2009): the slab goes where `tan ψ > μ`, with `a = g(sin ψ − μ·cos ψ)`. It slides whole for 20 m, then
+as a Voellmy fluid, `dv/dt = g(sin ψ − μ_f·cos ψ − v²/(ξh))`, `μ_f` 0.300 for small and 0.155 for large avalanches, `ξ`
+1000 m/s² (Bartelt, Salm and Gruber 1999, who print the Swiss guidelines' values). The slope is 200 m long and flattens
+evenly over 50 m. Runge–Kutta in steps of 0.05 s until it stands. Bounds: 15 to 60°, 0.1 to 3 m, friction 0.52 to 0.68.
+
+**What checking found.** "A slab needs about thirty degrees" and "most let go near 38" hold: SLF says 30, and 617
+avalanches set off by people in the Swiss Alps from 1987 to 1997 have the median 38° and the quartiles 36 and 40
+(Schweizer and Lütschg 2000). The reasons given with them do not. **Not the layer's strength** sets the least angle but
+the friction after the crack; no maximum of the shear stress explains the 38°, and this model has no upper limit at all.
+The page says so, and gives as probable that very steep slopes unload in small slides (SLF: loose dry powder from about
+40°), and that the count also shows where people go. "A hundred km/h in seconds" holds only for a thick slab: 12 s with
+2 m of snow. Thirty degrees is no guarantee: Perla's 205 slabs began at 25° (his abstract), wet snow goes on gentler
+slopes still, and a slope can be released from the flat. **Not read**: Voellmy's paper of 1955 and the guidelines of
+1990 (taken from Bartelt et al.); the pages of RAMMS did not answer. The speeds are held to the equations only; no
+measured speed of such an avalanche was found.
+
+**What it shows.** 0.5 m at 38°: bond and friction hold 2.4 times the pull; cracked, it starts with 1.63 m/s², reaches
+50 km/h and stands after 25 s, 50 m beyond the slope's foot. The limit is 29.7° (27.5 to 34.2 over the friction
+measured): at 29° it stays, at 31° it goes, at up to 41 km/h. 2 m with a large avalanche's friction: 100 km/h after 12
+s, 104 at most, 162 m beyond the foot. Researchers at SLF give 50 to 200 km/h for large dry avalanches (Schweizer et al.
+2021), SLF's page 300 for powder avalanches, which this model leaves out. 2 m at 45° break the layer by themselves. Four
+times as thick is twice as fast, and starts no sooner.
+
+**The page.** "Die Schicht brechen lassen": the slope in section, to scale but for the snow's thickness, with the pull
+and what holds it as bars; below the speed along the way. The run always takes eight seconds, and the picture says how
+much faster than life that is. Run, Restart, "Bei 29°", "Bei 31°" and "Grosse Lawine"; sliders for the slope, the slab
+and the friction, a choice of the friction on the way; a status line and up to six figures. **Nothing is held**. "The
+trick" draws the acceleration after the crack over the slope, with the band of the friction measured, the middle half of
+the 617 avalanches and the loose snow from 40°. The lessons on first-order equations and on numerical solution are
+linked. **No route**: the defaults carry the start; the port (`simulate/avalanche.ts`) is held to the engine. The page
+adds seven equations (six in the mathematical background, one in how it is computed), thirteen with the checks'. No
+sound. The preview lets the page's slab go again and again.
+
+**Left out, and said:** how the crack begins and how far it runs; the slab's hold at its sides and its top; snow taken
+along or left behind; the powder cloud; hollows, trees and rocks. The slope's length and the 20 m are the page's own,
+and it says so.
+
+**Checked by** `tests/unit/test_experiment_avalanche.py` (19 tests with their parameters), `avalanche-page.test.tsx` (7
+tests) and `simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/avalanche.py`; read on 2026-12-23): `rest`, 29.7° for the mean friction against
+"close to 30 degrees", allowed 3.3 %; `roughest`, 34.2° against 34, allowed 1.5 %; `start`, 1.63 m/s² at 38°; `intact`,
+2.39 times the pull; `foot`, 13.8 m/s at the slope's foot, stepped against the solution worked out from the source's
+equation (derived); `thicker`, 2 m twice as fast as 0.5 m.
+
+## Why thunder rolls (`experiments.thunder`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #70; the topics earth and sound). A flash seen from
+the side, kilometres long, and the reader on the ground beside it; a ring grows round them at the speed of sound, and
+where it crosses the channel, that is what they hear now. Below it the thunder's pressure over the seconds. No model
+at the museum (its list was searched for thunder, lightning, storm and echo), so the page names none. Title "Warum der
+Donner grollt", short "Donner"; `en` "Why thunder rolls".
+
+**The model** (`domain/experiments/thunder_roll.py`). A. A. Few's string of pearls: the channel is 20 pieces that
+climb 250 m each and shift by up to 200 m sideways by a seed, then, if asked, up to 12 km through the cloud away from
+the listener or over them; a pearl about every 10 m, each heard after `r/c`, `c = 331.3·√(1 + ϑ/273.15)`, 20 °C. The
+energies `1/r²` are added in tenths of a second, the pressure is their root, against the loudest tenth. A piece counts
+as a clap where the listener is within 30° of the plane across it (Few's band). Heard is only what lies above Few's
+parabola `l² = 4·T₀·h/Γ`, `Γ` 9.8 K/km. The sizes of the jags are chosen for the look, and the page says so. Bounds:
+0.2 to 30 km, 12 km through the cloud either way.
+
+**What checking found.** The row's 3 s a kilometre holds (2.9). "Silent beyond 15 to 25 km" became 25 km: Few's figure
+for 30 °C and a flash 5 km high, 24.5 km at the page's 20 °C; the US National Weather Service gives 10 miles for what
+is heard in practice, and the page quotes both. The 30-30 rule is **dropped**: no official source for it was read;
+what the page says on safety is the weather service's sentence, by name. The swallowed high tones are named as left
+out. **Not read**: Few's article of 1975 (his chapter of 1986 in *The Earth's Electrical Environment* was, in NASA's
+scan) and Ribner and Roy 1982 (known from Few and a search excerpt only, so the page does not name them); MeteoSwiss's
+page came without its text.
+
+**What it shows.** The page's flash, 3 km away, 5.5 km long: the first sound after 8.8 s, the last after 17.4, the
+thunder 8.6 s; with 8 km more through the cloud 27 s. Over the reader's head, from a strike 10 km away, the first sound
+comes from the cloud, 4.8 km away. From the page's own flash at 25 km nothing (after "Neuer Blitz" about one zigzag in
+seven comes near enough to be heard there, and the status says so). A smooth upright flash: 14 s at 200 m, 8.2 at 3 km,
+3.3 at 10 km, so an upright flash thunders the *shorter* the farther it is, and a long far rumble needs the run through
+the cloud (outdoors echoes too). Tenths that clap press twice as hard as the others on average (300 seeds).
+
+**The page.** "Blitz und Donner" runs in real time: Run, Restart, a new flash, "Zum Donner" (on to a second before the
+first sound); buttons for a flash into the ground, on through the cloud, over the head and 25 km away; sliders for the
+clock, the distance and the run through the cloud; a status line and eight figures. **Nothing is held**. The status
+says so where a far thunder pauses because its next piece lies below the parabola. "The trick" draws how long it lasts
+over the distance, upright and with 8 km of cloud. The sound (off by default) is a pressure pulse of 5 ms for every
+pearl at its time, every thunder equally loud. No lesson fits. **No route**: the defaults carry the start; the port
+(`simulate/thunder.ts`) is held to the engine. The page adds five equations (four in the mathematical background, one
+in how it is computed), eleven with the checks'. The preview shows the ring on the channel. The chart and the trick
+carry `data-no-dock`: undeclared, the chart docked on the phone's stage and covered the flash.
+
+**Left out, and said:** bent paths and the colder, slower air above (some 5 % later from 5 km overhead); the air's
+swallowing of high tones; wind and warm air over cold; echoes; branches and further strokes; turns out of the
+picture's plane; Few's two other reasons for a clap (a stretch radiates across itself, and there the pulses arrive in
+step).
+
+**Checked by** `tests/unit/test_experiment_thunder.py` (23 tests with their parameters), `thunder-page.test.tsx` (11
+tests) and `simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/thunder.py`; read on 2026-12-23): `speed`, 343.2 m/s at 20 °C; `mile`, 4.69 s
+against the weather service's 5, allowed 10 %; `bolt`, 8.246 s against Glassner's 8.25 for 5 km at 3 km, allowed 0.2
+%; `lowest`, 75.2 m unheard at 3 km against Glassner's 82 by a circle of 55 km, allowed 10 %; `silence`, 24.46 km
+against Few's 25, allowed 3 %; `farther`, derived, 3.34 s for the same bolt at 10 km.
+
+## A helper with only two hands (`experiments.enzyme`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #61; the topic life). Twelve places of an enzyme,
+drawn as helpers with two hands, catch pieces of table sugar and split them. Twice the sugar is almost twice as fast
+while there is little, a third faster at 16.7 mM, and hardly any faster at 256 mM: the hands are always full. Fructose
+fits the same hands and is not split. No model at the museum: the 514 entries of the Explorer list of 2026-12-17 have
+nothing on enzymes, ferments or catalysts, so the page names no museum. Title "Ein Helfer mit nur zwei Händen", short
+"Enzym"; `en` "A helper with only two hands", short "Enzyme". The page's question: "Warum wird ein Enzym nicht immer
+schneller, je mehr es zu tun gibt?"
+
+**The model** (`domain/experiments/enzyme_kinetics.py`, the page `enzyme`). **The law** (`figures`): a place is empty,
+holds a sugar or holds a fructose; the share of the time it has sugar is `S/(S + K_m(1 + F/K_F))`, with Michaelis's and
+Menten's constants for invertase as Johnson and Goody give them, 16.7 mM for sucrose and 58.8 mM for fructose. **The
+helpers** (`begin`, `advance`): each place changes by chance; the pause to the next change of any and then which one
+are drawn (Gillespie's direct method, Mulberry32), so a bench reaches the same place in one step or in many. The rates
+are **assumed**: a piece a second split, as many let go unsplit, a fructose kept a second; only `K_m` and `K_F` move the
+law, and a test changes the two others. **The jars of 1913** (`jar_minutes`): the integrated law with both products in
+the way (glucose 91 mM), without steps, at the one constant 0.0454 a minute. **The law's assumption**
+(`full_equations`): the mass-action equations stepped (Runge–Kutta) until the filled places are most; not ported, for a
+check and three figures in the text. No route.
+
+**What checking found** (2026-12-23). Of the plan's row, 16.7 mM holds; it was measured as the equilibrium constant of
+catching and letting go, which the page's `K_m` takes over. Three things were dropped. **Invertase's turnover number**:
+the paper of 1913 has none, since nobody could count the enzyme, and later values differ by orders of magnitude, so the
+picture's clock runs in its own unit, a second a piece, and the page says so. **Warmth** (Q10, unfolding): it
+would only have lengthened the page, and no source for it was read. **Catalase and lactase**: not needed. "Twice as
+fast" became "almost": 1.81 times at 2 mM. The rival is no foreign substance but fructose, made by the enzyme itself.
+**The table of 1913 as printed in 2011** gives the constant for each reading; recomputed from the readings most agree,
+a few do not: at 41.6 mM 0.0515 and 0.0474 (133 and 155 minutes; printed 0.0443 and 0.0405), at 83 mM 0.0485 (90
+minutes; 0.0447), at 166.7 mM 0.0485 (8 minutes; 0.0444), and at 20.8 mM after 1372 minutes 0.0058 for a bracketed
+0.058. The page uses the readings and the mean, not that column. Read: Johnson and Goody, "The Original Michaelis
+Constant: Translation of the 1913 Michaelis–Menten Paper", Biochemistry 50 (2011), 8264–8269, doi:10.1021/bi201284u, in
+the authors' manuscript (PMC3381512, its table 1 included), and English Wikipedia's "Michaelis–Menten kinetics",
+"Competitive inhibition" and "Turnover number" from their wikitext. Not read, and given after these: the paper of 1913
+itself, Briggs and Haldane 1925.
+
+**What it shows.** At 2 mM a helper has sugar 11 % of its time and waits 8.35 s for a piece it works on for 1 s; at 256
+mM it waits 0.07 s, and twice the sugar brings 1.03 times as much. Nine tenths of the time take 150 mM. With 58.8 mM of
+fructose a third is left of the half at 16.7 mM, but 94 of 97 % at 512 mM. 24 helpers counted for 2000 s split 0.4999 a
+second each; the first minute at the page's start brings 68 pieces where the law has 77. With a place to a thousand
+pieces at most 49.96 % are filled at once, to ten 47.5 %, to one 33 %, where the law has 50; the 33 % hang on the
+assumed letting go and would be 31 to 38 % with another, which the page says. The 29 readings of 1913 up to 250 minutes
+lie 1.8 percentage points off the curves (root mean square).
+
+**The page.** "Zucker, Helfer und einer, der im Weg ist": the helpers with the free pieces drifting about them (one for
+2 mM; where they drift is drawn, not computed); beside it the speed over the sugar, with the line of "twice the sugar,
+always twice as fast", the sugar now, twice as much, and the count as a cross. Run, Restart, «Zucker ÷2», «Zucker ×2»,
+single or tenfold speed, three sliders (sugar, fructose, helpers), a status of two sentences, whose second turns to
+"more sugar hardly helps" below 1.1 times, and six figures. "The trick": the time for a piece as a bar of two parts, of which
+more sugar shortens one. "How it is computed": the five jars of 1913, measured and computed. Topic life; lesson
+`first_order`. The page adds eight equations (six in the mathematical background, two in how it is computed), fourteen
+with the checks'. No sound, nothing stored. The preview runs at 16.7 mM.
+
+**Left out, and said:** warmth and acidity, the water spent in splitting, glucose in the helpers' picture, enzymes whose
+places influence each other, and the crowded cell that governs its enzymes. The curves of 1913 are not an independent
+test, as their constant comes from the same readings; the page says that too, and that two late readings are not drawn.
+
+**Checked by** `tests/unit/test_experiment_enzyme.py` (16 tests): the law, its halves and doublings; the balance behind
+it; the helpers counted, in one step and in many, and with other assumed rates; the full equations; the jars against the
+readings and against their equation stepped; the refusals; the six checks. `enzyme-page.test.tsx` (6 tests): the views
+and fourteen legends; the doublings to the end; the fructose; two "Set it up"; the count; the preview.
+`simulate.test.ts` (5 tests) holds the port to the engine.
+
+**Its checks** (six, `domain/checks/enzyme.py`; read on 2026-12-23): `half`, half the top speed at 16.7 mM, `rival`, a
+third with fructose, and `turned`, 1 + 16.7/4 = 5.175 seconds a piece, exact; `counted`, half a piece a second over 2000
+seconds, within 2 %, three times the count's own scatter; `scarce`, derived: the full equations at a place to a thousand
+pieces against the law, within 0.3 %; `middle`, the middle reading of the middle jar of 1913, 69.0 % after 125 minutes,
+computed 126.0, within the 7 % by which the authors' constant scatters.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## The sieve of primes (`experiments.primes`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #79; the topic information). A table of the numbers up
+to 100: take one, and its multiples are struck out. After 2, 3, 5 and 7 only the 25 primes stand. Beside it Euclid's
+argument to try out: a list of primes, their product plus 1, and always a prime that is not on the list. No model at the
+museum: the 514 entries of the Explorer list of 2026-12-17 have nothing on primes, sieves or divisibility, so the page
+names no museum. Title "Das Sieb der Primzahlen", short "Primzahlen"; `en` "The sieve of primes", short "Prime numbers".
+The page's question: "Hören die Primzahlen irgendwann auf?"
+
+**The model** (`domain/experiments/prime_sieve.py`). Whole numbers, nothing divided. **The sieve** (`sieve`): numbers may
+be taken in any order, composite ones too; each strikes the multiples above itself that still stand, and the table keeps
+which number struck which. What stands below the square of the smallest number not yet taken is certainly prime (gold);
+the table is done when that square lies beyond its end. **The list** (`missing`): the product plus 1, what each prime of
+the list leaves over, and the factors by trial division, for products below 10¹². **The counts** (`count_primes`, up to
+a million; the one for a billion is the published 50,847,534, which the engine does not count) beside `x/ln x` and
+`li(x)`, the integral from 0, by its series of 199 terms. Bounds: a table of 30 to 1000, 4 to 30 a row. No route.
+
+**What checking found.** All figures of the plan's row hold: 168 up to 1000, 78,498 up to a million, 30,031 = 59 · 509,
+and the largest known prime, 2^136,279,841 − 1 with 41,024,320 digits, still the largest in December 2026. Three points
+of wording: the product plus 1 need not be prime, only its factors are new; Euclid shows it for three primes and does
+not need the list to be complete; Wikipedia's table has `li(x)`, not the integral from 2. Read on 2026-12-23: Euclid IX,
+20 (D. E. Joyce's text); OEIS A006880, A007508 and A000945; GIMPS's announcement of 21 October 2024; from their wikitext
+English Wikipedia's "Sieve of Eratosthenes", "Prime number theorem", "Euclid's theorem", "Euclid number",
+"Euclid–Mullin sequence", "Logarithmic integral function", "Largest known prime number" and "Twin prime". Not read, and
+given after these: Nicomachus, who describes the sieve, Hadamard and de la Vallée Poussin 1896, Mullin 1963.
+
+**What it shows.** Up to 100, taking 2, 3, 5 and 7 strikes 49, 16, 6 and 3 numbers, and 11 finds nothing. Up to 1000
+eleven rounds are enough, and the last, with 31, strikes a single number, 961. Six a row, all primes from 5 on stand in
+the first and the fifth column, and the twins (8 pairs up to 100, 35 up to 1000) on both sides of a multiple of 6. One
+number in 4 is prime up to 100, one in about 20 up to a billion. `li(1000)` is 178 where 168 are counted, `x/ln x` 145;
+at 100 `x/ln x` is still the nearer (22 and 30 for 25), from 227 on (tried up to 3000) `li` always is.
+
+**The page.** "Das Sieb": the table, whose numbers can be clicked; gold for the sure primes, a colour each for 2, 3, 5
+and 7, grey for the rest, strongest what went last; a long table goes on beside itself, without its numerals where they
+would be too small. Run (a number at a time), Restart, "Nächste Zahl nehmen", three sliders and "Vielfache streichen" for
+a reader without a mouse, a status line and four figures. "Eine fehlt immer": the calculation, a bar for each prime of
+the list with the 1 left over, a golden one for each prime found, and a button that puts the smallest of these on the
+list. **Nothing is held back**: the reader's own list makes the answer. "The trick" lays 31 squares with twos, threes and
+fives. The page adds six equations (four in the mathematical background, two in how it is computed), twelve with the
+checks'. No lesson, no sound, nothing stored. The preview sieves up to 100, over and over.
+
+**Left out, and said:** sieving in pieces, the tests for single large numbers, the longest gaps between primes, and
+Ulam's spiral.
+
+**Checked by** `tests/unit/test_experiment_primes.py` (15 tests), `primes-page.test.tsx` (9 tests) and `simulate.test.ts`
+(5 tests), which holds the port (`simulate/primes.ts`) to the engine.
+
+**Its checks** (six, all sourced, `domain/checks/primes.py`; read on 2026-12-23): `hundred`, 25 primes after four
+rounds; `thousand`, 168 after eleven; `twins`, 35 pairs; `integral`, `li(1000)` 177.6 against the table's 168 + 10,
+within the half its rounding leaves; `euclid`, 59, the smaller factor of 30,031; `mullin`, 6,221,671, the eighth term of
+the Euclid–Mullin sequence.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## From one to billions (`experiments.copies`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #62; the topic life). One piece of DNA in a small
+tube; heating, cooling and copying make two of it, round after round. After thirty rounds it is a billion, in round 34
+the tube shines, and near four million million the starters run out. No model at the museum: the 514 entries of the
+Explorer list of 2026-12-17 have nothing on DNA, genes or copying them, so the page names no museum. Title "Aus einem
+werden Milliarden", short "DNA-Kopien"; `en` "From one to billions", short "DNA copies". The page's question: "Wie
+findet man ein einziges Stück DNA in einem Tropfen Speichel?"
+
+**The model** (`domain/experiments/dna_copies.py`, the page `copies`). **The rounds** (`run`): `N` pieces become
+`N + e(1 − (N − N₀)/P)N`; `e` is the share copied while there are starters enough, `P` the pairs of starters, 0.3 µmol/l
+in 20 µl, 3.61·10¹². Averages, no chance. Four kinds of piece are kept apart by their two strands (from the start, too
+long, of the wanted length); of one piece `2ⁿ − 2n` have exactly the wanted length after `n` perfect rounds. **The
+light** (`light_round`): the machine sees 10¹⁰ copies, the round read between two whole ones on the logarithmic scale.
+**The readings** (`dilution_round`): six solutions, each ten times as strong as the last, on a line of slope
+`−ln 10/ln(1 + e)`. No route.
+
+**What checking found** (2026-12-23). Of the plan's row, 2³⁰ and the 3.3 rounds for ten times less hold. **The end**:
+that the starters run out is Jansson's and Hedman's finding (2019); others, such as Kainz in 2000, saw the enzyme
+blocked by the many finished copies. The page follows the first, names the second, and says that the straight fall of
+the copied share is its own assumption, and that all tubes end alike "in this model". **The rule of the laboratory**,
+ten pieces shine after about 35 rounds, does not come out: 32.3 at 90 %; a threshold 5.7 times as high would give it.
+**Svec and colleagues print 3.33** for log₂ 10, which is 3.32. **`2ⁿ − 2n`** was found in no source; its check is marked
+derived. **Mullis** gives the drive no year in his Nobel lecture and names Highway 128, Wikipedia the year 1983 and the
+Pacific Coast Highway: the page says 1983 and no road. Kleppe's and Khorana's group had described such copying before;
+the page leaves the priority alone. Read: English Wikipedia's "Polymerase chain reaction", "Real-time polymerase chain
+reaction", "Primer (molecular biology)", "Human genome", "Poisson distribution", "Kary Mullis", "Taq polymerase" and
+"Digital PCR" from their wikitext; Mullis's Nobel lecture; Svec, Tichopad, Novosadova, Pfaffl and Kubista, "How good is
+a PCR efficiency estimate", Biomolecular Detection and Quantification 3 (2015), 9–16, doi:10.1016/j.bdq.2015.01.005,
+with its supplementary table 1; Jansson and Hedman, the same journal 17 (2019), 100082, doi:10.1016/j.bdq.2019.100082;
+Ruiz-Villalba and others, Life 11 (2021), 496 (PMC8229287), for the rule; BMC Medical Genomics 9 (2016), 17
+(PMC4823890), for the DNA in saliva. Not read, as they are not open: the MIQE guidelines of 2009, Kainz 2000 (known from
+Jansson and Hedman), Saiki 1988.
+
+**What it shows.** One piece shines in round 34 (33.2 read between the rounds), at 90 % in round 36, a million pieces in
+round 14. Ten times less costs 3.32 rounds at 100 %, 3.59 at 90 %, 3.92 at 80 %. After five rounds 22 of 32 pieces have
+the wanted length, after ten 1004 of 1024. A billion copies of 156 letters hold 54 times the letters of the human
+genome; a starter of 20 letters has 177 times as many forms as the genome has places. A drop of saliva of 0.05 ml holds
+about 860 million million letters of DNA, by the mean of one study whose people differ widely.
+
+**The page.** "Eine Runde nach der anderen": the strands of one piece, all of them up to sixteen, then sixteen in the
+right shares, parting at 95 °C, taking their starters at 60 °C, growing at 72 °C; beside them the tube, dark or shining;
+below, the copies over the rounds. It waits for Start, so that the first round is not missed while the text is read.
+Run, Restart, «+1 Runde», «+10», single or tenfold speed, three sliders (pieces at the start, copied per round, rounds),
+a status of two sentences and six figures. "The trick": the drop of saliva, and seven tubes from one piece to a million,
+3.3 rounds apart. "How it is computed": Svec's 24 readings with the line at 95.1 %. Topic life; lesson `first_order`.
+The page adds six equations (four in the mathematical background, two in how it is computed), twelve with the checks'.
+No sound, nothing stored. The preview runs the first rounds over and over.
+
+**Left out, and said:** chance with few pieces, letters copied wrongly, starters in the wrong place or on each other,
+the time the tube takes to warm and cool, and how the DNA gets from the saliva into the tube. The 24 readings are no
+independent test of the 95.1 %, which comes from them; that they lie on a line is one. How bright the tube is drawn is
+not computed; the caption says so.
+
+**Checked by** `tests/unit/test_experiment_copies.py` (17 tests): the doubling and the rounds, the four kinds of piece,
+the starters' end against the copies measured, the light, the readings, the figures of the text, the refusals and the
+six checks. `copies-page.test.tsx` (7 tests): the views, twelve legends and no key left unread; the rounds to the light
+and to the end; a million pieces and worse copying; two "Set it up"; the parting strands; which strands are drawn; the
+preview. `simulate.test.ts` (3 tests) holds the port to the engine.
+
+**Its checks** (six, `domain/checks/copies.py`; read on 2026-12-23): `billion`, 2³⁰ against the run, 0.015 % less for
+the starters used, 0.1 % allowed; `wanted`, derived, 22 of 32, and `eighty`, 180 from 100 at 80 %, exact but for
+rounding; `tenfold`, 3.32 rounds against the 3.33 printed, within 0.3 %; `diluted`, Svec's thinnest against his
+strongest solution, 17.23 rounds computed and 17.20 measured, within 1.2 %; `spent`, 299 ng after 45 rounds, 3.31·10¹²
+copies measured against 3.61·10¹² computed, 9 % apart, 20 % allowed, as the authors' own six runs span 82 to 114 %.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## Four colours are enough (`experiments.fourcolours`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #80; the topics information and geometry). A map to
+paint so that no two neighbours share a colour: Switzerland's 26 cantons, a ring of six countries, twelve countries of
+five neighbours each, or a drawn map of 5 to 40. The reader paints, or has the page paint. No model at the museum: the
+514 entries of the Explorer list of 2026-12-17 have nothing on maps to colour, so the page names no museum. Title "Vier
+Farben genügen", short "Vier Farben"; `en` "Four colours are enough", short "Four colours". The page's question: "Wie
+viele Farben braucht eine Landkarte höchstens?"
+
+**The model** (`domain/experiments/map_colouring.py`). A map is a sheet of 23 by 17 hexagons; two countries are
+neighbours if two of their hexagons share a side, a corner does not count. **The rule** (`paint_in_order`) goes through
+the countries in a given order and takes the first colour no painted neighbour has: as listed, in the worst of 300
+shuffled orders (`unlucky_order`), or peeled (`peeled_order`: the country with the fewest neighbours left is taken off,
+again and again, then all are painted backwards). **The search** (`search`) takes back and tries on; it opens a new
+colour only when all earlier ones are in use, so a search that fails is a proof. **The count** (`ways`) goes from west to
+east and keeps, of the painted countries with unpainted neighbours, only which are alike. Bounds: 5 to 40 countries, 3 to
+7 colours. No route.
+
+**The map of Switzerland** is this site's own drawing. Who borders on whom, and for how far, was computed on 2026-12-23
+from swisstopo's swissBOUNDARIES3D (free to use, the source to be named, which the caption does): 57 pairs, from 260 m
+(Jura and Neuchâtel) to 302 km (Fribourg and Vaud), borders in lakes included; the list stands in the unit test. The
+drawing has 56 of them: Obwalden and Uri touch only at Engelberg, an exclave, and the theorem asks for countries in one
+piece. With that border there would be 4,292,352 ways instead of 6,314,112.
+
+**What checking found.** Three colours are too few and four are enough, as the plan's row has it. "Any order of painting
+leads to four" does not hold: the rule needs five colours in the constitution's order and six in an unlucky one, and an
+exhaustive search in the tests shows that no order at all needs seven. The numbers of Appel and Haken's cases differ
+between the sources (1,834 and 1,482, or 1,936 and 1,476), so the page says "well over a thousand"; 633 for the later
+proof agrees everywhere. Read on 2026-12-23: Gonthier's report of 2005 on the proof checked by a proof assistant;
+Robertson, Sanders, Seymour and Thomas's page; OEIS A218514; from their wikitext English Wikipedia's "Four color
+theorem", "Five color theorem", "Greedy coloring", "Wheel graph", "Chromatic polynomial", "Planar graph" and "Graph
+coloring", German Wikipedia's "Vier-Farben-Satz", "Kanton (Schweiz)" (the constitution's order), "Kanton Bern", "Kanton
+Schwyz" and "Kanton Obwalden". Not read: Gonthier's article of 2008 in the Notices of the AMS, which stood behind a
+check of the browser; Kempe 1879, Heawood 1890 and Appel and Haken 1976, given after the Wikipedia.
+
+**What it shows.** Schwyz has seven neighbours, each bordering on the next: an odd ring needs three colours, Schwyz the
+fourth. In the constitution's order Aargau comes nineteenth, with six painted neighbours in all four colours. In the
+peeled order no canton ever meets more than three, which proves four for this map by hand. The page names exam timetables as the
+same task and says that four times are not always enough there: such a net need not be a map's. On the twelve countries, the
+net of an icosahedron, even the peeled order needs five, and only the search finds four. 6,314,112 ways with four colours
+in Switzerland, 240 on the twelve, 120 on the ring.
+
+**The page.** The map, whose countries are painted by tap or by key, a brush for each colour, borders between two alike
+in red; "Ausmalen lassen" (a step every 0.45 s, with Pause), "Karte leeren", "Neue Karte losen"; how the page paints, the
+colours in the pot, the countries of a drawn map, and the net laid over the map. A status line (a clash, how far, stuck,
+taken back, every way tried, done and whether fewer would do), three figures and the number of ways. **Nothing is held
+back.** "The trick" draws the ring round Schwyz and, for both orders, how many painted neighbours each canton meets. The
+page adds five equations (three in the mathematical background, two in how it is computed), eleven with the checks'. No
+lesson, no sound, nothing stored. The preview paints Switzerland in the peeled order, over and over.
+
+**Left out, and said:** why four always do (the page tells the history of the proof and why the argument for six and
+five does not carry over), countries in several pieces, the sea as a country, maps on other surfaces.
+
+**Checked by** `tests/unit/test_experiment_fourcolours.py` (26 tests, several over 51 maps; the count of the ways against
+deletion and contraction), `fourcolours-page.test.tsx` (8 tests) and `simulate.test.ts` (9 tests), which holds the port
+(`simulate/fourcolours.ts`) to the engine.
+
+**Its checks** (six, `domain/checks/fourcolours.py`; read on 2026-12-23). Sourced: `ring`, 120 ways from the wheel's
+polynomial; `twelve`, 240 ways (OEIS A218514); `bern`, eleven neighbours. Derived: `edges`, 30 borders, the most twelve
+countries can have; `schwyz`, four colours from the odd ring; `peeled`, four colours, one more than the three painted
+neighbours.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## Mendel's peas (`experiments.peas`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #63; the topics life and chance). A round and a
+wrinkled pea, crossed: all the children are round. One of them sown and left to itself bears wrinkled ones again, about
+one in four. No model at the museum: the 514 entries of the Explorer list of 2026-12-17 have nothing on peas, Mendel,
+heredity, genes or breeding, so the page names no museum. Title "Mendels Erbsen", short "Erbsen"; `en` "Mendel's
+peas", short "Peas". The page's question: "Wie kann ein Merkmal eine Generation überspringen?"
+
+**The model** (`domain/experiments/mendel_peas.py`, the page `peas`). A pea is told by how many copies of `r` it
+carries, 0, 1 or 2, and is wrinkled only with two. **The dice** (`children`, `crop`): from a seed, one throw for the
+egg cell and one for the pollen, eight children of the grandparents and up to 7324 peas of the child sown, left to
+itself or dusted by a wrinkled one. **Without dice** (`chances`): `(1 − m)(1 − f)`, `m(1 − f) + (1 − m)f`, `m·f`, where
+`m` and `f` are the chances that egg cell and pollen bring an `r`. **How far chance throws a harvest off** (`scatter`):
+`√(p(1 − p)/n)` of the share; **how often a hidden copy stays unseen** (`unseen`): `(1 − p)ⁿ`. Mendel's ten plants, his
+two extremes and his total are constants, drawn beside the harvest and never part of it. No route.
+
+**What checking found** (2026-12-23). The plan's row holds: 5474 to 1850 of 7324, 372 of 565, 0.75¹⁰ = 0.0563.
+**Fisher's 7 in 100,000**: his Table V gives .99993 as the probability of a larger χ² (41.6056 on 84 degrees of
+freedom); his approximation gives that, the closed sum gives 3 in 100,000, so the page says "fewer than one of 10,000",
+which holds for both. **Falsified or not** is contested: Fisher (1936) concluded it, perhaps by an assistant; Hartl and
+Fairbanks (2007) find 399 to 201 within chance (P = 0.069) and no convincing evidence; Wikipedia names others who agree
+with Fisher that the numbers are strikingly good. The page gives both sides by name. **The gene** found in 1990 is
+assumed to be Mendel's; the page says "assumed". **MendelWeb** answers without encryption only, so the checks quote the
+open English translation. Read: Mendel, "Versuche über Pflanzen-Hybriden" (1866), MendelWeb's German text, and its
+translation by Abbott and Fairbanks, Genetics 204 (2016), 407–422, doi:10.1534/genetics.116.195198 (PMC5068836);
+Fisher, "Has Mendel's work been rediscovered?", Annals of Science 1 (1936), 115–137, in the University of Adelaide's
+copy as archived; Hartl and Fairbanks, "Mud sticks", Genetics 175 (2007), 975–979 (PMC1840063); Reid and Ross,
+"Mendel's genes", Genetics 189 (2011), 3–10 (PMC3176118); English Wikipedia's "Mendelian inheritance", "Gregor Mendel",
+"Punnett square", "Test cross", "Dihybrid cross" and "Genetic linkage"; the four o'clock's pink children and the many
+genes of a person's height are the first one's. Not read: Bhattacharyya and others, Cell 60 (1990), who found the gene
+(known from Reid and Ross).
+
+**What it shows.** The page opens with a pod of eight children, all `Rr`, and one wrinkled pea among the first one's
+eight. In a pod of eight 2 ± 1.2 are wrinkled in the mean, none in 10 % of pods; in 7324 it is 1831 ± 37, and Mendel's
+1850 lie half a usual deviation above. His ten plants had 18 to 34 % wrinkled, all within twice the usual deviation; the
+two extremes he names lie 3.2 and 3.3 of them out. After 30 round peas a hidden copy is left in 0.02 % of the cases.
+The riddle of the hint, `RR` by `Rr`: eight round children, some with a hidden copy, told apart only by sowing them.
+
+**The page.** "Kreuzen, säen, ernten": three generations in one drawing, the child sown ringed and pressable, its last
+two pods below; the share of wrinkled ones over the harvest on a logarithmic axis, with the band of twice the usual
+deviation and, where the child dusts itself, Mendel's plants. "In die Erbsen hineinsehen" writes `RR`, `Rr`, `rr` into
+the peas, off at the start, as Mendel could not see it. It waits for Start. Run, Restart, new dice, «+1 Hülse», both
+grandparents, the pollen, two sliders (child, peas harvested), a status of six kinds and seven figures. "The trick":
+Punnett's square. The page adds six equations (four in the mathematical background, two in how it is computed), twelve
+with the checks'. No lesson, no sound, nothing stored. The preview harvests on with the peas looked into.
+
+**Left out, and said:** pollen that is faster than other pollen, seeds that do not sprout, linked genes, copies of which
+neither hides the other, traits of many genes, and that no plant bears 7324 peas. Two traits at once stand in the
+background only, with Mendel's 315, 101, 108 and 32 of 556.
+
+**Checked by** `tests/unit/test_experiment_peas.py` (25 tests): Punnett's square counted field by field for all nine
+pairs, the dice against it for every pair and both kinds of pollen, the harvest that only grows, the refusals, the six
+checks, and every figure of the text, Fisher's and Hartl and Fairbanks' among them. `peas-page.test.tsx` (7 tests): the
+views and twelve legends, the harvest, the riddle, looking inside, the backcross, two "Set it up", the preview.
+`simulate.test.ts` (3 tests) holds the port to the engine, pea for pea.
+
+**Its checks** (six, `domain/checks/peas.py`; read on 2026-12-23, none derived): `children`, all round, and `quarter`,
+25 %, exact; `harvest`, 1850 counted against 1831, 1.0 % apart, 4 % allowed; `hiding`, 65.8 % counted against 66.7 %,
+1.3 % apart, 6 % allowed; `back`, 102 counted against 104, 2.0 % apart, 14 % allowed, each twice what chance alone
+scatters; `ten`, Fisher's 0.0563, to the digits he prints.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## The wind that goes round (`experiments.lows`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #71; the topics earth and flow). A weather chart with a
+round low in the middle and 28 parcels of air round it, all at rest, one of them the reader's. Let go on the equator,
+they run straight into the middle; at 47.5° north they bend off and go round it against the clock, in the south with it.
+Beside the chart the reader's parcel by itself, with its wind and the three forces on it. No model at the museum (the
+list of 2026-12-17 was searched for Coriolis, weather, low, vortex and tornado: a Coriolis fountain and a turning globe
+are near, none shows the wind round a low), so the page names none. Title "Der Wind, der im Kreis geht", short "Wind
+ums Tief"; `en` "The wind that goes round".
+
+**The model** (`domain/experiments/geostrophic_wind.py`). A parcel in a plane that turns with the earth: `u̇ = −P·x + f·w
+− K·u`, `ẇ = −P·y − f·u − K·w`, `f = 2Ω·sin φ`, drag in proportion to the wind (as Stull's on a day with thermals),
+the pressure `p₀ − Δp·e^(−r²/2a²)`, `a` 500 km, `ρ` 1.2 kg/m³. Runge–Kutta in steps of 300 s for 72 hours, or until 50 km
+from the middle. The low's shape is the page's choice, and it says so. The two balanced winds beside it are closed:
+`v_g = (Δp/Δn)/(ρ·f)` along straight isobars, the root with the plus sign round a low. Bounds: 5 to 40 hPa, 90° south to
+90° north, 0 to 0.5 of the speed an hour, a start 100 to 1200 km out. Below 10° of latitude the wind along straight lines
+is left blank.
+
+**What checking found.** The row's `f`, its 7.7 m/s and its 16.2 hours hold. "A parcel let go from rest turns into the
+geostrophic wind" does **not** without drag: it swings about it for ever (Stull, p. 304), and so does the page's. "10 to
+30° over land" became some 30° on average over land and usually less over the sea (Seman, Penn State); the 10° was not
+found. The row's high is a paragraph and its limit, 1.7 hPa in 100 km at 500 km, not a second chart. Wikipedia's
+"Balanced flow" takes 0.000115 1/s for 45°, where `f` is 0.000103, so its table is not used. **Not read**: the
+American Meteorological Society's glossary and the US weather service's pages (both answered with a block, left alone),
+MeteoSwiss, and Holton's textbook, known only as Wikipedia cites it.
+
+**What it shows.** 600 km from a low of 20 hPa: 2.3 hPa in 100 km, a push of 1.9 mN/kg; 65 km/h along straight lines, 53
+round the low. On the equator the middle after 6.7 hours, 7.5 with the page's drag of 10 % an hour. At 47.5° without
+drag never nearer than 388 km, because `r·v + f·r²/2` stays: at 300 km it would need 174 km/h and gets 123. With 10 %
+an hour 104 km away after three days; with 22 %, whose angle is 30°, in the middle after 51 hours.
+
+**The page.** "Luft loslassen": the chart, the forces, "47.5° Nord", "Äquator", "47.5° Süd", Run and Restart; a tap on
+the chart puts the parcel there; sliders for the latitude, the drag, the depth and the start; a status line and eight
+figures. Four hours go by in a second. **Nothing is held**. "The trick" draws the distance from the middle over three
+days, on the equator, without drag and as set. The lessons on second-order systems and on numerical solution are linked.
+**No route**: the defaults carry the start; the port (`simulate/lows.ts`) is held to the engine. The page adds six
+equations (five in the mathematical background, one in how it is computed), twelve with the checks'. No sound. The
+preview runs the chart again and again. The depth starts at 5 hPa: below 2.5 the chart had no line to draw.
+
+**Left out, and said:** the inflow that fills a low, for the pressure is given; rising and sinking; the change of `f`
+across the low; that real drag grows faster than the wind and fades with height; wandering lows and fronts.
+
+**Checked by** `tests/unit/test_experiment_lows.py` (19 tests with their parameters), `lows-page.test.tsx` (7 tests) and
+`simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/lows.py`; read on 2026-12-23; four against worked examples in Stull's *Practical
+Meteorology*): `swing`, 17.45 h at `f` = 10⁻⁴ 1/s; `straight`, 18.9 m/s for 2 kPa in 800 km; `round`, 8.54 m/s for 10
+along straight lines, 500 km out; `drag`, 31.4° on a day with thermals; `nearest`, derived, 387.7 km, allowed 0.1 %;
+`equator`, derived, 41.2 m/s at 50 km, allowed 0.1 %.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## Why one always waits (`experiments.queue`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #81; the topics information and chance). A shop with
+one till that has six minutes an hour to spare, and nine people at it on average in the long run. Chance switched off, nobody waits. No
+model at the museum: the 514 entries of the Explorer list of 2026-12-17 have nothing on queues, so the page names no
+museum. Title "Warum man immer wartet", short "Warteschlange"; `en` "Why one always waits", short "Queue". The page's
+question: "Warum steht eine Schlange, obwohl die Kasse Zeit übrig hat?"
+
+**The model** (`domain/experiments/waiting_queue.py`). M/M/c with a mean service of one minute. **The long run**
+(`figures`): Erlang's C formula for one line at all the tills, a till of its own for a line at each; the mean only where
+the tills are busy less than all their time. **A day** (`day`): customer by customer from a seed over 600 minutes; one
+line and a line at each get the same people with the same baskets, and the one at the head goes to the till that is free
+first. **The mean of all days** (`course`): the states' first-order equations from an empty shop, solved by a random
+beat (uniformisation), every 10 minutes. **By the clock** both times are fixed. **Equal services** (`even_people`): one
+till, Pollaczek and Khinchine. Bounds: 6 arrivals an hour to 66 a till, 1 to 4 tills. The browser runs its port; no
+route.
+
+**What checking found.** The plan's figures hold: at 90 % nine people, 8.1 of them waiting, and 19 at 95 %. Changed or
+left out: "the other queue is faster" is a second idea with popular sources only; for several tills with equal services
+there is no simple formula, so that curve is for one till; Little's own proof of 1961 was not read, his review of 2011
+was; Erlang's paper of 1909 has equal calls, and the C formula, by Wikipedia, is of 1917. A line at each till is so much
+worse only because the model's customers choose blindly and never change over; the page says so. Read on 2026-12-23:
+Adan and Resing, *Queueing Systems* (2015), chapters 3–5 and 7; Erlang 1909 in the translation of 1948; Little 2011;
+Abate and Whitt 1987; from their wikitext English Wikipedia's "M/M/1 queue", "M/M/c queue", "M/D/1 queue", "Little's
+law", "Pollaczek–Khinchine formula", "Queueing theory" and "Agner Krarup Erlang".
+
+**What it shows.** 1 person at 50 %, 4 at 80 %, 9 at 90 %, 19 at 95 %. A second till for the same 54 people an hour:
+1.1. Two tills at 90 %: 9.5 people and 4.3 minutes in one line, 18 people and 9 minutes in two. From an empty morning
+the mean of all days is 8.8 after ten hours, and within 1 % of 9 after about fourteen. On about one day in five the
+day's mean is below 4.5, on about one in four above 9.
+
+**The page.** The shop from the side, the line folded where it is long and drawn as large as the day's longest one
+allows, a till with nothing to do marked "frei"; below it the day's course beside the mean of all days and the long run.
+Start, Restart, "Neuer Tag", "Bis Ladenschluss", the switches for chance, lines and speed, two sliders, a status line
+and the tiles for the long run and for today. **Nothing is held back**: the switch to the clock is the answer. "The
+trick" draws the people at one till by how busy it is, for chance, equal services and the clock. The page adds eight
+equations (six in the mathematical background, two in how it is computed), fourteen with the checks'. It leads to the
+lesson on first-order systems. No sound, nothing stored. The preview stands at 3:20 and runs on.
+
+**Left out, and said:** rush hours, groups, people who turn back, look for the shorter line or change over, cashiers who
+hurry, and that real service times are distributed differently.
+
+**Checked by** `tests/unit/test_experiment_queue.py` (20 tests), `queue-page.test.tsx` (8 tests) and `simulate.test.ts`
+(4 tests), which holds the port (`simulate/queue.ts`) to the engine.
+
+**Its checks** (six, all sourced, `domain/checks/queue.py`; read on 2026-12-23): `nine`, 9 people at 90 %; `telephone`,
+Erlang's 0.100 of 1909, so 90 % wait; `together`, 4.26 minutes at two tills with one line; `spare`, 9.26 minutes at two
+tills of 95 %; `even`, 0.6667 waiting at two thirds with equal services; `morning`, 7.65 people after 200 services from
+Abate and Whitt's table.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## The moth that turned black (`experiments.moth`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #64; the topic life). The peppered moth around
+Manchester: a black one is a rarity in 1848, almost all are black within fifty years of soot, and the pale ones are back
+once the air is clean. No model at the museum: the 514 entries of the Explorer list of 2026-12-17 have nothing on moths,
+butterflies, selection, evolution, camouflage or heredity, so the page names no museum. Title "Der Falter, der schwarz
+wurde", short "Falter"; `en` "The moth that turned black", short "Moth". The page's question: "Wie schnell kann sich
+eine Art verändern?"
+
+**The model** (`domain/experiments/peppered_moth.py`, the page `moth`). One gene, two versions, two copies a moth, one
+generation a year; one dark copy makes the moth dark. `q` is the dark version's share, `p = 1 − q`. **A year**
+(`next_year`): `q' = (1 − m)·wq/(w + (1 − w)p²)`, with `w` young of a dark moth for one of a pale one's, above 1 in
+sooty and below 1 in clean air, and `m` the share of moths that move in from clean country, all pale. **What the
+newcomers keep up in soot** (`pale_floor`): `m·w/(w − 1)` of the moths. **How many dark ones hide a pale copy**
+(`hidden`): `2p/(1 + p)`. **The distance from the counts** (`misfit`): the root of the mean square over the 40 years at
+Caldy Common (`CALDY`, 18 255 moths). **The trick** (`race`): one dark copy in a thousand, dominant or recessive. No
+route: the browser's port runs the 200 years.
+
+**What checking found** (2026-12-23). The plan's "selection about 0.33" is Haldane's "50 % greater fertility":
+1/(1 − 1/3) = 1.5. He assumed 1 % in 1848 and 99 % fifty generations later; neither was counted. **Reckoned year by
+year** 43 % is enough, and 50 % take 45 years. A smooth curve, `dq/dt = k·q·p²` with `k = 1 − 1/w`, asks for 49 %; that
+holds for a small `k` only, and whether Haldane's 50 comes from there is not known here, as his paper was not read.
+**Without newcomers the return fails**: the pale version is hidden, the pale moths would need more than two centuries of
+clean air. So the model has newcomers, which the plan's row did not. **The return is counted at Caldy Common near
+Liverpool**, not in Manchester, whose table is not open. **Kettlewell's dispute** is told with both its halves: too many
+moths on trunks, a just reproach; fraud, groundless by Cook and others (2012), who evaluate Majerus's experiment.
+Wikipedia's "2 % in 1848, 95 % in 1895" for Haldane contradicts Cook and Turner and is not used. Read: Cook and Turner,
+"Fifty per cent and all that: what Haldane actually said", Biol. J. Linn. Soc. 129 (2020), 765–771; Cook, Grant,
+Saccheri and Mallet, "Selective bird predation on the peppered moth", Biol. Lett. 8 (2012), 609–612 (PMC3391436); Cook
+and Saccheri, "The peppered moth and industrial melanism", Heredity 110 (2013), 207–212 (PMC3668657); Saccheri and
+others, PNAS 105 (2008), 16212–16217 (PMC2571026); Grant and Clarke, J. Lepid. Soc. 53 (1999), 99–103, Table 1; Clarke,
+Clarke and Grant, J. Lepid. Soc. 47 (1993), 17–21; Cook, "A century and a half of peppered moths", Entomologist's Record
+112 (2000); English Wikipedia's "Peppered moth evolution", "Peppered moth" and "Kettlewell's experiment". Of Cook,
+Dennis and Mani (1999) the abstract only. Not read: Haldane (1924), Kettlewell's papers, Van 't Hof and others (2011,
+2016) on the gene.
+
+**What it shows.** With the page's setting (1 %, 150, 85, 3 %, 1974) half the moths are dark after 14 years, 91 % at
+most, and 12 years after the soot it is fewer than half again; the 40 counts lie 2.4 points off, 46 without newcomers.
+Newcomers, the year and the 85 are **fitted** to the counts, the best of a grid round them, and the page says that this
+is no forecast and that 2.5 %, 1973 and 83 do almost as well (2.5 points). Where 9 % are pale, 30 % of the copies are,
+seven in ten of them unseen. The trick: 16 years to half for a dominant version, 2020 for a recessive one.
+
+**The page.** "Zwei Jahrhunderte am Stamm": a hundred moths on bark that soot blackens and clean air clears, the well
+camouflaged ones hard to see on purpose; below it the share of dark ones from 1848 to 2048 with the counts. "Das
+verborgene helle Gen zeigen" puts a yellow dot on every dark moth that hides a pale copy, off at the start. It waits for
+Start. Run, Restart, +1 and +10 years, six sliders (year, young in sooty air, in clean air, newcomers, the first clean
+year, the start), a status of seven kinds and seven figures. "The trick": the race over a logarithmic time axis. The
+page adds six equations (four in the mathematical background, two in how it is computed), twelve with the checks'. The
+lesson "first_order" of the course stands below, for the smooth curve. No sound, nothing stored. The preview runs from
+1848 to 2012 over and over.
+
+**Left out, and said:** chance, the in-between form *insularia* (the counts put it with the pale ones), how woods
+differ, dark newcomers, anything but the colour that helps or harms. The air clears in one year; in truth it took many.
+
+**Checked by** `tests/unit/test_experiment_moth.py` (20 tests): Haldane's years, the smooth curve, the hidden copies,
+the newcomers' floor, the way back, the counts and their totals, the fit against a grid, the race, Majerus's numbers,
+the refusals, the six checks. `moth-page.test.tsx` (7 tests): the views and twelve legends, each status line, a place
+without newcomers, the hidden copies, two "Set it up", the preview. `simulate.test.ts` (4 tests) holds the port to the
+engine.
+
+**Its checks** (six, `domain/checks/moth.py`; read on 2026-12-23): `year`, 1 % becomes 1.49 % by the published rule,
+exact; `fifty`, 45 years against 50, 10 % apart, 15 % allowed; `hidden`, 38.8 % against "~40 %", 3.0 % apart, 12.5 %
+allowed; `floor`, 9 % (derived); `half`, 54.2 % against 460 of 860 in 1985, 1.3 % apart, 6.4 % allowed; `quarter`, 28.0 %
+against 25.8 % of 933 in 1991, 8.5 % apart, 11 % allowed, the last two twice what chance alone scatters. These two
+counts are among those the model was fitted to, or of the same place and years, and the page says so.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## The jam out of nothing (`experiments.jam`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #82; the topic information). Twenty cars on a ring
+road, evenly spaced, nothing in their way; after 19 seconds the first stands, and the jam runs backwards. No model at
+the museum: the 514 entries of the Explorer list of 2026-12-17 have nothing on traffic, so the page names no museum.
+Title "Der Stau aus dem Nichts", short "Stau"; `en` "The jam out of nothing", short "Traffic jam". The page's question:
+"Woher kommt ein Stau, wenn nichts die Strasse versperrt?"
+
+**The model** (`domain/experiments/phantom_jam.py`). Nagel and Schreckenberg's cellular automaton of 1992: 120 cells of
+7.5 m in a ring, steps of a second, all cars at once. **A second** (`step`): one cell a second faster, up to the top
+speed and the free cells ahead; with the chance p one slower ("dawdling"); drive. One car can be made to stop for a
+second. **The long run** (`long_run`): means over 6000 seconds after the first 600, from a fixed seed. **Known without
+a run**: the mean speed and the most cars at full speed where nobody dawdles, the flow with dawdling at a top speed of
+one cell a second, and a jam's way back, `27·(1 − p)` km/h. Every car has a random number of its own in every second
+(Mulberry32), so a run is the same at any speed of the page. Bounds: 5 to 60 cars, 0 to 50 % dawdling, 1 to 5 cells a
+second. The browser runs its port; no route.
+
+**What checking found.** The plan's figures hold: `1/(v_max + 1)`, the exact flow for `v_max = 1`, 7.5 m, a second, 135
+km/h, 22 cars on 230 m and about 20 km/h backwards. The measured 15 km/h is in Nagel and Schreckenberg's own paper, the
+20 km/h in Sugiyama's; the page gives both. Dropped: the calm driver who dissolves the jam. None of the sources read
+has him, and this model cannot show him, since its drivers see only the next car; in his place the page has a lower top
+speed, which calms the road and hardly costs time. Sugiyama's ring is told, not computed: at 10.5 m a car and 30 km/h
+it is too crowded for cells of 7.5 m. The model's most cars an hour are too few by nearly half beside a real lane's
+2000, as its authors say; the page says so. The ring is short: at 50 % dawdling and a tenth of the cells taken it lets
+more through than their 10,000 cells, and the page says that the peak's place depends on the ring's length. Read on
+2026-12-23: Nagel and Schreckenberg 1992 (HAL); Schreckenberg, Schadschneider, Nagel and Ito 1994
+(arXiv:cond-mat/9412045); Eisenblätter and others 1997 (arXiv:cond-mat/9706041); of Chowdhury, Santen and
+Schadschneider's review of 2000 (arXiv:cond-mat/0007053) the sections on this model; Barlovic and others 1998
+(arXiv:cond-mat/9804170) in part; Sugiyama and others 2008 (New J. Phys. 10, 033001); English Wikipedia's
+"Nagel–Schreckenberg model" from its wikitext.
+
+**What it shows.** Without dawdling 20 cars drive at 135 km/h; with 30 % they average 73 km/h and four of them stand.
+Ten cars average 126 km/h, forty 31. Past a point come 1400, 1600 and 1400 cars an hour, the most with about 15.
+Without dawdling a single stop goes once through all 20 cars and has faded; with 15 no second car stops; with 24 one
+car stands for ever, 27 km/h backwards. With 24 cars and 30 % dawdling a top speed of 81 instead of 135 km/h leaves 2.3
+cars standing instead of 6.6, at a mean of 57 instead of 60 km/h.
+
+**The page.** The ring from above, cars that stand in red, the rest in cyan, one outlined; below it place and time:
+each car's way through the last hundred seconds, the standing ones as red dashes, and a dashed line as steep as a jam's
+front runs back. Start, Restart, "Neuer Lauf", "Eines hält an", three speeds, sliders for the cars, the dawdling and
+the top speed (the last two change the drivers while the traffic runs), a status line and the tiles. **Nothing is held
+back**: the sliders and the stop set the answer. "The trick" draws the cars an hour over the cars on the ring, with
+dawdling and without. The page adds six equations (five in the mathematical background, one in how it is computed),
+twelve with the checks'. No lesson is linked: there is no differential equation in it. No sound, nothing stored. The
+preview starts at 1:00 with a jam on the ring.
+
+**Left out, and said:** overtaking, further lanes, slip roads, lorries, drivers who look past the next car, and how
+hard a real car can brake: "The trick" says that one second's distance is the model's rule and that a real car needs far
+more.
+
+**Checked by** `tests/unit/test_experiment_jam.py` (15 tests), `jam-page.test.tsx` (7 tests) and `simulate.test.ts` (4
+tests), which holds the port (`simulate/jam.ts`) to the engine.
+
+**Its checks** (six, all sourced, `domain/checks/jam.py`; read on 2026-12-23): `edge`, a sixth of the cells, by the
+most cars that recover from a stop; `crowded`, 2400 cars an hour with 40 cars and no dawdling; `coasting`, about 120
+km/h for nearly free cars with 50 % dawdling (the engine: 121); `exact`, 527 an hour by the formula for one cell a
+second (the engine's run: 532, 0.9 % off, allowed 2 %); `stop`, 27 km/h backwards; `ring`, the about 20 km/h of the
+real ring against 18.9 at 30 % dawdling, 5.5 % off, allowed 10 %; that share is the page's choice, and the page says
+so.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## Why a geyser takes breaks (`experiments.geyser`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #73; the topics earth and heat). A shaft cut open fills
+with hot water and is heated from below; beside it, at the same heights, how hot the water is and where it would boil.
+The top boils, a splash takes two metres of water away, and the rest is too hot at once. No model at the museum (the
+list of 2026-12-17 has no geyser, only convection cells), so the page names none. Title "Warum ein Geysir Pausen macht",
+short "Geysir"; `en` "Why a geyser takes breaks".
+
+**The model** (`domain/experiments/geyser_boiling.py`). O'Hara and Esawi's shaft for Old Faithful (GSA Today 23(6),
+2013): 1.5 m² wide, 15 m of water in three well-mixed parcels, 5 l/s at 80 °C, 12 000 W/(m² K) between two parcels.
+`p = p₀ + ρgz` with 772 hPa of air (the standard atmosphere at 2240 m) and 960 kg/m³; the boiling point by Clausius and
+Clapeyron with a constant 2.257 MJ/kg. A parcel boils at its top, and its surplus heat rises into the next. When the top
+parcel of the full shaft boils, a splash of 2 m goes, the 0.2 bar measured by Hutchinson et al. as O'Hara and Esawi quote
+them; if the middle one is then over its boiling point too, the shaft empties at 0.11 m³/s, wholly or down to a third.
+Steps of two seconds; a day without an eruption is a boiling spring. Steam `x = c(T−T₀)/L`; the work at best `c(T − T₀ −
+T₀·ln(T/T₀))`; the jet `h = η·w̄/g`, `v = √(2gh)`. Bounds: 6 to 20 m, 100 to 900 kW, 2 to 15 l/s.
+
+**Set, not predicted, and the page says so:** 470 kW, for the 92 minutes; `η` = 0.32, for the average 40 m; the outflow,
+for eruptions of 3.4 and 2.3 minutes. The 66 minutes after a short eruption follow. Unlike O'Hara and Esawi's, which
+heats each parcel at a fixed temperature difference without taking the heat from the one below, this model conserves
+energy; with a source at a fixed 118 °C it never erupted, hence the constant power.
+
+**What checking found.** The row's "about 120 °C ten metres down" does not hold: it is 116 °C at 10 m and 123 at 15. The
+92 and 65 minutes are the park's leaflet of 2004; its median was 102 minutes in January 2025, and the page says so.
+Kieffer's 3.9 kJ/kg of work, as quoted by Hurwitz and Manga (2017) for 116 °C, could not be reproduced (about 2.9 here
+and by the steam tables), so it is not on the page. **Read**: O'Hara and Esawi; Hurwitz et al. 2026 (JVGR 474, 108624);
+Hurwitz and Manga; the leaflet Yell 254 (05/04) and the park's pages. **Not read**: Hutchinson et al. 1997, Birch and
+Kennedy 1972, Kieffer 1984 and 1989, only as the others quote them.
+
+**What it shows.** Boiling at 92.4, 105.9, 115.6 and 123.2 °C at 0, 5, 10 and 15 m. Full after 75.0 minutes, erupting
+after 88.7, 92.1 from one eruption to the next, 66.0 with short ones. At the end 115.6, 104.0 and 92.4 °C; two metres
+less, and the middle boils at 101.1. Under 157 kW it stays a spring (0 at 6 m, 229 at 20 m). 2.1 % turns to steam (4.3 at
+the bottom), 47 l from a kilogram; 126 m at best, 40 with `η`, 101 km/h, 22.5 m³ (measured: 12.2 to 44.3). A step four
+times finer moves the eruption by less than 15 seconds.
+
+**The page.** "In den Schacht schauen": the shaft with its jet and the bars against the boiling curve; below, one wait's
+three temperatures. The film takes 24 seconds for the wait, stands still for four at the splash and empties in seven; the
+picture says how much faster than life it runs. Run, Restart and "Zum Ausbruch"; "Wie Old Faithful" and "Zu schwach
+geheizt" (150 kW); sliders for depth, heat and inflow, long or short eruptions; a status line and eight figures, two for a
+spring. **Nothing is held**. "The trick" draws the reader's shaft right after the splash, dashed the boiling curve before.
+The lessons on first-order systems and on numerical solution are linked. **No route**: the defaults carry the start; the
+port (`simulate/geyser.ts`) is held to the engine. The page adds six equations (five in the mathematical background, one
+in how it is computed), twelve with the checks'. No sound. The preview loops the splash and the eruption.
+
+**Left out, and said:** a side chamber with steam, narrow places, gases in the water, heat lost to rock and air, the
+inflow into the full shaft, minutes of splashing before the eruption, why some eruptions are short.
+
+**Checked by** `tests/unit/test_experiment_geyser.py` (20 tests with their parameters), `geyser-page.test.tsx` (6 tests)
+and `simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/geyser.py`; all sourced, read on 2026-12-23): `thin_air`, 92.4 °C against the
+leaflet's 93, allowed 1 %; `weight`, 103.6 °C under 4 m against O'Hara and Esawi's 105, allowed 2 %; `long_wait`, 92.1
+minutes against 92, allowed 1 % (the model is set to it, and its text says so); `short_wait`, 66.0 against 65, allowed
+8 %; `steam`, 4.8 % at 118 °C against Hurwitz et al.'s 4.5, allowed 7 %; `jet`, 28.1 m/s against 28.0, allowed 1 %.
+
+## Eight queens at peace (`experiments.queens`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #83; the topic information). A chessboard and as many
+queens as it has rows, none on a line with another. The reader sets them, or has the page search, row by row and back
+again where nothing fits. No model at the museum: the 514 entries of the Explorer list of 2026-12-17 have a chess set
+drawn askew and a table of string and wood puzzles, but no queens and no search, so the page names no museum. Title
+"Acht Damen ohne Streit", short "Acht Damen"; `en` "Eight queens at peace", short "Eight queens". The page's question:
+"Wie findet man 92 Nadeln in einem Heuhaufen aus vier Milliarden Halmen?"
+
+**The model** (`domain/experiments/eight_queens.py`). Two queens threaten each other in a row, a column or a diagonal;
+whether a third stands between them does not matter. **The search** (`step`) sets the queen of the next row on the first
+square no queen above threatens, and takes the last one back where there is none; it counts the boards it passes through
+(the empty one included), the squares it tests and the solutions. **All boards without a clash** (`boards`) come in the
+same order from a walk of their own, from which the page takes the counts row by row, the solutions, and how many of
+them hold the queens already set (`completions`). **Turned and mirrored** solutions are counted once (`forms`). Bounds:
+boards of 2 to 10 rows. No route.
+
+**What checking found.** 4,426,165,368 ways, 92 solutions, 12 with turned and mirrored ones counted once, 16,777,216,
+40,320, 2057 boards and 114 to the first solution hold. **"The known record n = 27" does not**: the On-Line Encyclopedia
+of Integer Sequences lists values up to 30 (A000170, read on 2026-12-23), so the page tells of 27 without calling it the
+record. That Gauss solved the puzzle is a story: he found 72 (Bowtell and Keevash after Campbell 1977). Left out as a
+play: the start by chance repaired queen by queen; the page is about turning back, and one sentence names the other way.
+Read on 2026-12-23: English Wikipedia's "Eight queens puzzle" and "Min-conflicts algorithm" and German Wikipedia's
+"Damenproblem", from their wikitext; OEIS A000170, A002562, A319235 and A319283; the Q27 project's README (TU Dresden's
+T. Preußer); Wirth's *Algorithms and Data Structures* (Oberon version), §3.5; the introduction of Bowtell and Keevash
+(arXiv:2109.08083); of Minton and others' report (NASA, NTRS 19930006097) the introduction and the timing. Not read:
+Campbell's article itself, and Bezzel's, Nauck's, Glaisher's and Pauls's papers, given after Bowtell and Keevash.
+
+**What it shows.** At a board a second, looking at every way to put eight queens down takes 140 years, with one queen a
+row 194 days, with one a row and column 11 hours, and turning back at the first clash 34 minutes: 2057 boards, 15,720
+squares tested, the first solution after 876. Without a clash there are 8, 42, 140, 344, 568, 550, 312 and 92 boards
+with one to eight queens. A queen in the corner and one on the third square of the second row are at peace, yet no
+solution holds both; the search finds out after 38 boards, the page says so at once.
+
+**The page.** The board with a dot on each threatened square and a red line between queens that threaten each other; the
+tree of all boards without a clash, what the search has seen in colour, the way to the present board thick, the
+solutions as dots; "Suchen lassen" (with Pause, at three paces), "Brett leeren", "Nächste Lösung"; a slider for the
+rows. A status line, by hand: a clash, how many are missing, a way that leads nowhere, no square left, no solution on
+this board, solved and as which of the 92; for the search: set, taken back, found, finished. By hand the figures are the
+free squares and the solutions still possible, for the search the boards, the tests and the solutions. **Nothing is held
+back**: the buttons set the answer. "The trick" draws the four ways of looking with their times, and the boards row by
+row. The page adds six equations (four in the mathematical background, two in how it is computed), twelve with the
+checks'. No lesson, no sound, nothing stored. The preview runs the search from 24 steps before its first solution.
+
+**Left out, and said:** the shortcut through mirror images, building plans for a single solution, and the repair of a
+full board that finds room for a million queens.
+
+**Checked by** `tests/unit/test_experiment_queens.py` (22 tests; the solutions against every permutation up to eight
+rows), `queens-page.test.tsx` (8 tests) and `simulate.test.ts` (11 tests), which holds the port (`simulate/queens.ts`)
+to the engine.
+
+**Its checks** (six, `domain/checks/queens.py`; read on 2026-12-23). Sourced: `ways`, 4,426,165,368; `families`,
+11 · 8 + 1 · 4 = 92; `four`, 17 boards for four queens (OEIS A319283); `nodes`, 2057 boards (A319235); `first`, 876
+tests to the first solution (Wirth). Derived: `tests`, 8 · (2057 − 92) = 15,720, whose result alone the source has.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## The flock without a leader (`experiments.flock`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #65; the topic life). Four hundred birds, each at first
+flying any way; each takes over the mean heading of its seven nearest, a little wrongly, and soon nearly all fly roughly
+one way that nobody chose. No model at the museum: the Explorer list of 2026-12-17 has no flock, shoal or herd, so the
+page names no museum. Title "Der Schwarm ohne Anführer", short "Schwarm"; `en` "The flock without a leader", short
+"Flock". The page's question: "Wer steuert einen Vogelschwarm?"
+
+**The model** (`domain/experiments/bird_flock.py`). Vicsek and others' of 1995: on a closed square field (out at one
+edge, in at the opposite one) all birds step at once; each adds up its own heading and those of the birds it watches,
+takes the sum's direction, errs by an angle drawn evenly from ±a and flies on. It watches **its seven nearest** (after
+Ballerini and others' starlings) or **all within one range of sight**, as in 1995. The order is the length of the mean
+heading. Lengths are in mean spacings, 20 × 20 of them, a step 0.2: so with the seven nearest the spacing does not enter
+at all. Reynolds' three rules (1987) are the richer model left aside: keeping apart and staying together need several
+weights that nobody measured, and the page's one idea does not. The headings are arrows turned by the engine's own
+series, with sums, products, quotients and square roots alone, so the browser's port flies the same flock to the last
+digit. **The long run** is a table: means over 8000 steps after the first 400, all flying the same way at the start.
+Bounds: error 0 to 180°, spacing 0.5 to 2 ranges of sight. No route.
+
+**What checking found.** The row's reference holds; so do the six to seven neighbours (6.5 ± 0.9, in ten flocks of up to
+2600 birds). **Vicsek's figure 2a is not met at large errors**: read off for 400 birds on a field of ten ranges it has
+0.91 at ±30° and 0.69 at ±60°, the engine 0.94 and 0.77. A second program written independently, with arctangents and
+the browser's own random numbers, gives 0.940 and 0.772, so the page says that the difference is there and that we do
+not know where it comes from. Whether the order goes gradually (Vicsek 1995) or at a stroke (Chaté and others 2008)
+cannot be seen with 400 birds; the page says so and names no critical error. Dropped: the falcon, a
+further rule the page's idea does not need. A turn that runs through a real flock starts at its elongated edges (Attanasi and others), told, not
+computed: this model does not have the wave. Read on 2026-12-23: Vicsek, Czirók, Ben-Jacob, Cohen and Shochet 1995
+(arXiv:cond-mat/0611743); Ballerini and others 2008 (arXiv:0709.1916, the preprint of PNAS 105, 1232); Reynolds' page
+(red3d.com/cwr/boids); Ginelli 2016 (arXiv:1511.01451); in part Czirók, Stanley and Vicsek 1997
+(arXiv:cond-mat/0611741), Chaté and others 2008 (arXiv:0712.2062), Ginelli and Chaté 2010 (arXiv:1007.1783) and Attanasi
+and others 2014 (arXiv:1303.7097 and 1410.3330); English Wikipedia's "Rayleigh distribution".
+
+**What it shows.** With the seven nearest the order in the long run is 91 % at ±20°, 45 % at ±60°, 13 % at ±100° and 4 %,
+pure chance, at ±180°. With all within sight a dense flock bears more (77 % at ±60°), for it has more than seven
+within the circle; pulled apart from half a range to two, it falls at ±40° from 89 to 33 %, where the seven nearest keep
+75 % at every spacing. Half a range of spacing has 12.5 others within sight if they are spread at random, two ranges 0.8.
+
+**The page.** The field from above with one bird marked and those it watches in a colour of their own (with the circle
+where that counts), beside it the mean heading as an arrow and the order; below it the order over the last 400 steps
+against its mean in the long run. Start, Restart, "Aufschrecken" (every heading anew, the birds where they are), whom a
+bird watches, two speeds, sliders for the error and the spacing, a status line and the tiles. **Nothing is held back.**
+"The trick" draws the order in the long run over the error, for the seven nearest and for the circle at each spacing,
+under the ceiling `sin a / a`. The page adds five equations (four in the mathematical background, one in how it is
+computed), eleven with the checks'. No lesson is linked: there is no differential equation in it. No sound, nothing
+stored. The preview starts at step 120, before the birds agree.
+
+**Left out, and said:** keeping apart and staying together, height, wind, differing speeds and the falcon.
+
+**Checked by** `tests/unit/test_experiment_flock.py` (14 tests), `flock-page.test.tsx` (6 tests) and `simulate.test.ts`
+(5 tests), which holds the port (`simulate/flock.ts`) to the engine and flies one whole long run.
+
+**Its checks** (six, `domain/checks/flock.py`; read on 2026-12-23): `ceiling`, derived, one step from the same heading at
+±60°, 0.827 (the engine: 0.815, allowed 3 %); `chance`, `√(π/4N)` = 0.0443 at ±180° (0.0438, 2 %); `calm` and `loud`, the
+figure of 1995, 0.91 (0.939, 5 %) and 0.69 (0.772, 11.9 % off, allowed 15 %; the wide margin is said in its text);
+`seen`, derived, 12.5 others within sight at a spacing of 0.5 (13.0, 5 %); `apart`, the same flight at spacing 2 as at
+0.5 with the seven nearest, exact.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## The dance that shows the way (`experiments.waggle`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #66; the topics life and geometry). In the dark hive a
+bee waggles straight ahead on the upright comb: the run's angle from "up" is the flowers' bearing from the sun, and its
+time their distance. No model at the museum: the 514 entries of the Explorer list of 2026-12-17 have nothing on bees,
+insects or their dance (its "Vergängliche Schatten" follows the sun, but is an art installation), so the page names no
+museum. Title "Der Tanz, der den Weg zeigt", short "Bienentanz"; `en` "The dance that shows the way", short "Waggle
+dance". The page's question: "Wie sagt eine Biene den anderen, wo die Blumen sind?"
+
+**The model** (`domain/experiments/waggle_dance.py`, the page `waggle`). **The angle** (`dance_deg`): `α = β − A`, the
+flowers' bearing less the sun's, within half a turn. **The sun** (`sun_at`) is the sundial's
+(`analemmatic_sundial.reading`), over Winterthur by its clock, in 2026; another year moves it by less than a degree.
+**The time of a run** (`run_s`): `0.29 + 1.43·d` seconds up to 1.03 km and `1.08 + 0.67·d` beyond, `d` in kilometres;
+`distance_of_m` reads it back. **The scatter**: `σ = 1/√κ` with `κ = 24.5`, 11.6° in direction, and in time a straight
+line through the two measured ends, 0.10 s at 100 m and 0.19 s at 1.7 km. **A reader's guess** (`miss`) counts as well
+read while neither the direction nor the time is off by more than that scatter. **The trick** (`turn_deg`, `course`):
+the dance for one place turns as the sun does, the other way. No route: the browser's port reckons every picture.
+
+**What checking found** (2026-12-23). The plan's "the length of the waggle is the distance" is its **time**: the length
+on the comb is not to scale here, and the page says so. The plan's "about 1 s a kilometre" does **not hold** for these
+bees: one second means 500 m, 1.7 s one kilometre, and every second more about 1.5 km (4.1 s at 4.5). The calibration is
+**not a straight line**: Kohl and Rutschmann (2021) fit two, on 56 dances with feeders from 100 m to 1.7 km. Beyond that
+the second line is merely carried on; von Frisch's "about 4 seconds" at 4500 m, to which it was not fitted, agrees with
+it. Bees and landscapes differ: another calibration reads 2.8 km from 4 s, this one 4.4 km. **How near the recruits
+land**: the plan's Riley et al. (2005) is open as an abstract only, so the page tells Wang et al. (2023), where 3 of 47
+bees released at the hive found the unscented feeder. **A straight line between the two measured scatters is our
+assumption**, and the page says so. Read: von Frisch, "Decoding the language of the bee", Nobel lecture (1973); Kohl and
+Rutschmann, PeerJ 9 (2021), e11187 (PMC8029670); Schürch and Couvillon, Commun. Integr. Biol. 6 (2013), e22298
+(PMC3655781); Wang and others, PNAS 120 (2023), e2213068120 (PMC10041085); Wang and others, Behav. Ecol. Sociobiol. 79
+(2025), 53; the U.S. Naval Observatory's "Computing Altitude and Azimuth". In parts: Couvillon and others, Biol. Open 1
+(2012), 467 (PMC3507209); the methods of Ohlinger and others, Ecol. Evol. 15 (2025), e71401 (PMC12081323) and of Ostrom
+and others, Biol. Open 14 (2025), bio061807 (PMC12231104), for `κ`. Of Riley and others (2005) and of Schürch and others
+(J. Comp. Physiol. A 199, 2013) the abstracts only; Schürch and others (2019) by way of others.
+
+**What it shows.** With the page's setting (1000 m at 165°, 21 June, 11:00) the sun stands at 116°; the bee dances 49°
+to the right of up for 1.72 s. In the next hour the dance turns 20° to the left, and the old angle would then miss by
+350 m. The dances scatter 202 m to either side, but only from about 890 to 1190 m in distance. The trick: on 21 June
+the dance turns about 10° an hour in the early morning and 33° around true noon, at 13:27; keeping to the angle of
+13:00 for an hour misses by 570 m at one kilometre. On 23 September it is 20° at most.
+
+**The page.** "Die Wabe und die Karte": the comb with the dancing bee and a ring of marks every 10°, beside it the map
+with the hive, the sun and the flowers, which a press or a drag moves; below, the curve of the run's time. "Blumen
+setzen" has "+1 Stunde". "Tanz lesen" hides the flowers and every figure that gives them away; the reader plants a flag
+and presses "Prüfen". Sliders for distance, direction, time and day; two switches: the map turned until the sun is up,
+when both pictures show the same, and the patch nearly half of the dances (47 %) point into. Seven status lines and six
+figures. "The trick": the turn in an hour, through a day in June and one in September. The page adds four equations
+(three in the mathematical background, one in how it is computed), ten with the checks'. No sound, nothing stored, no
+course lesson. The preview runs through a day over and over.
+
+**Left out, and said:** wind, hills and detours, the scatter from run to run within a dance, the round dance, the
+regular errors at some angles, how lively the dance is, and what the bees already know of their country.
+
+**Checked by** `tests/unit/test_experiment_waggle.py` (23 tests): up stands for the sun, noon at 13:27, another year's
+sun, the measured times, the rounded formula, a time read back, the scatter and the patch, the guess across north, the
+turn against the sun's, June and September, the refusals, the six checks. `waggle-page.test.tsx` (8 tests): the views
+and ten legends, each side of the sun and the night, the passing hours, a dance to read, the map turned, two "Set it
+up", the preview. `simulate.test.ts` (4 tests) holds the port to the engine.
+
+**Its checks** (six, `domain/checks/waggle.py`; read on 2026-12-23): `left`, 39.9° to the left against von Frisch's
+40°, 1.25 % allowed; `west`, 90° at true noon for food in the west; `run`, 2.21 s against 2.20 s at 1.7 km, the scatter
+of 8.6 % allowed, a test of the fit and no forecast; `far`, 4.08 s against "about 4 seconds" at 4500 m, 12.5 % allowed;
+`noon`, 33.2° in an hour against 33.8° for the moment of noon (derived), 3 % allowed; `aside`, 202 m (derived), exact.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## A million in twenty questions (`experiments.halving`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #84; the topic information). The reader thinks of a
+whole number from 1 to a million; the page asks "is it greater than …?" and has it after twenty answers at the most.
+Or the reader asks, for a number the page has drawn or for none at all: the page that dodges settles on nothing and
+answers so that the larger part is left. No model at the museum: the 514 entries of the Explorer list of 2026-12-17 have
+no guessing by halves (searched for Halbieren, erraten, Fragen, binär, Suche, Lexikon, Telefonbuch), so the page names
+no museum. Title "Eine Million in zwanzig Fragen", short "Halbieren"; `en` "A million in twenty questions", short
+"Halving". The page's question: "Wie findet man einen Namen unter einer Million im Nu?"
+
+**The model** (`domain/experiments/binary_search.py`). What is still possible is a run of whole numbers; "greater than
+m?" cuts it, the lower part getting a share of 5 to 50 % rounded down, one number at least. `effort` counts the most and
+the mean of a way of cutting exactly, through the lengths of the runs; `least` is ⌈log₂ n⌉, below which no way of asking
+is sure, since q answers come out in 2^q ways; `dodged` plays that argument; `with_a_lie` is Pelc's theorem for at most
+one untrue answer. Bounds: 2 to 10,000,000,000 numbers. No route.
+
+**What checking found.** 1,048,576, twenty, half a million looks one after another (500,000.5) and Ulam's 25 questions
+against one lie hold. The theorem behind the 25 has two cases, n ≤ 2^q/(q + 1) for an even n and a slightly stricter one
+for an odd n, and allows any yes-or-no question, not only "greater?"; the page says both. Halving need not be exact: a
+third costs 2.2 questions more on average, a quarter 4.9. That a sorted list "is the condition" got its price: at least
+18.5 million comparisons for a million names, so sorting pays from some forty searches on. The sources differ on the
+first right program (Lehmer 1960 in Wikipedia, 1962 in Bentley after Bloch), so the page leaves it out and tells of
+Bloch's own error alone. Read on 2026-12-23: from their wikitext English Wikipedia's "Binary search", "Twenty questions",
+"Ulam's game", "Linear search", "Interpolation search", "Comparison sort", "Binary entropy function" and "World
+population" and German Wikipedia's "Binäre Suche"; Bloch's article of 2006 (Google Research); Osthus and Watkinson
+(arXiv:0705.1220), in full; of Teheux (arXiv:1401.7234) the passage that quotes Ulam. **Not read:** Pelc's article of 1987 and his
+survey of 2002, whose publisher answered 403, and Knuth's volume 3, both given after the others.
+
+**What it shows.** For a million 20 questions at the most and 19.95 on average (48,576 numbers are found after nineteen);
+for 16, a thousand, a thousand million and ten thousand million 4, 10, 30 and 34; 33 for every person on earth. Cut at a
+quarter 24.81 on average and 48 at the most, at a tenth 42.17 on average. One look a second: twenty seconds against
+almost six days. With 16 numbers the answers spell the number less one in binary.
+
+**The page.** The whole number line to scale with what is left, and drawn out from it the last four questions and what is
+left now, with the mark of the next cut; the stairs of what is left on a logarithmic scale beside the dots of halving;
+who thinks of the number (I, the page, the page dodges); Yes, No and Back, or Ask and To the middle; five lengths; the
+page's share or the reader's own cut, which begins at a quarter, not at the middle, and keeps its share from question to
+question. Another share or length begins a new game, so that "at most" stays true. **Nothing is held back**: the page
+halves before the reader's eyes. "The trick" draws the tree of three questions with its eight ends and the mean over
+where one cuts, a valley with a flat floor. The page adds seven equations (five in the mathematical background, two in
+how it is computed), thirteen with the checks'. No lesson, no sound, nothing stored. The preview searches by itself, a
+question every 0.7 s.
+
+**Left out, and said:** the look at a list that hits the name early (it saves about one look on average) and guessing the
+place from the name, as one opens a dictionary (interpolation search). Playing against a liar is told, not played.
+
+**Checked by** `tests/unit/test_experiment_halving.py` (55 tests; the fewest questions against every place to cut up to
+199 numbers), `halving-page.test.tsx` (9 tests) and `simulate.test.ts` (16 tests), which holds the port
+(`simulate/halving.ts`) to the engine.
+
+**Its checks** (six, `domain/checks/halving.py`; read on 2026-12-23). Sourced: `million`, 20; `average`, 19.951424 by
+Knuth's mean of a search that ends in a gap; `one`, 500,000.5; `lie`, 25. Derived: `quarter`, 24.57 by the bits of an
+answer against the count's 24.81, 2 % allowed; `dodge`, 30 questions against the page that dodges, a thousand million
+numbers, played to the end.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## The shadow of the earth's core (`experiments.core`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #74; the topic earth). The earth cut open with a
+quake on top: its waves run down and up again as the clock goes, a station every ten degrees lights up where one
+arrives, and once all are up the ground none of them reached is marked. Four earths: without a core, with a liquid
+core, with the inner core in it, and Inge Lehmann's sketch of 1936. The one idea: the ring where the waves are missing
+tells how deep the core lies. No model at the museum (the 514 entries of its list were searched for earthquakes,
+seismic waves, the earth's core, shadows, refraction and lenses), so the page names none. Title "Der Schatten des
+Erdkerns", short "Erdkern"; `en` "The shadow of the earth's core", short "Earth's core".
+
+**The model** (`domain/experiments/seismic_shadow.py`). Rays through a round, layered earth. The speeds are the
+polynomials of IASPEI 1991 (Kennett and Engdahl), eleven layers, cut into shells of at most 100 km; in each the speed
+is `v = a·r^b`, so the angle and the time across it are closed forms (no stepping). Along a ray `p = r·sin i/v` stays;
+it turns where `r/v` falls to `p`, bounces where a jump of the speed leaves no way on, and stops where the speed is
+nought, which is how an S wave ends at the liquid core. The arrivals at a station are found by halving the range of
+`p` between two rays. `none` and `liquid` are **invented**: the mantle's last speed (13.7 km/s) down to the centre,
+the outer core's last (10.3 km/s) down to the centre. `sketch` is Lehmann's: 10 and 8 km/s, a core of 5/9 of the
+radius, P waves only. Bounds: 1° to 180°, a quake at the surface.
+
+**What checking found.** The row's 104° is not what the rays give: the last one past the core comes up at 98.4°, the
+nearest one through it at 144.5°. Books print 104° to 140° and 103° to 142° (Wikipedia, "Shadow zone" and "P wave"),
+Lehmann 102° to 143°; the page gives all of them beside its own. "Nothing arrives there" became "no *direct* wave":
+diffracted, surface and bounced waves do, S waves that crossed the core as P waves too, and the page says so.
+Gutenberg's 2900 km is put in 1914 after the German Wikipedia, which was all that was read on him. The hint from the
+earth's mean density and the turning of the quake were **dropped**: one idea is enough, and on a round earth it is the
+station that moves. **Not read**: Kennett and Engdahl's article (*Geophys. J. Int.* 105, 1991; the abstract only),
+Lehmann's *P′* of 1936 and Kölbl-Ebert's article on her; read instead were ObsPy's table and test output of the model,
+and Lehmann's own account, "Seismology in the Days of Old" (*Eos* 68(3), 1987).
+
+**What it shows.** P waves miss 98° to 144° with a liquid core, and 98° to 114° with the inner core in it: that is how
+Lehmann found it. S waves are gone from 99° on. A station 90° away hears the P wave after 13.0 minutes and the S wave
+after 23.9; straight through the earth takes a P wave 20.2. At 120°, where a liquid core leaves nothing, the inner
+core sends a wave after 18.9 minutes. The trick: every distance has its depth, 30° 800 km, 60° 1500, 90° 2700, and
+the last at 98° is the core's 2889 km; the straight way there would be 2200 km deep. From about 14° to 28° several waves
+arrive, for the speed jumps at 410 and 660 km; the drawing shows it as a zigzag and its caption says why.
+
+**The page.** A minute takes a second: Run, Restart, "Alle Wellen" (to the end; from there another earth shows all its
+waves at once, before that the clock starts over). Toggles for the earth and the wave, the station dragged along the
+ground or by its slider, a slider for the clock, a status line, six figures. **Nothing is held.** The status calls the
+shadow only when every wave is up. Below, the arrival times over the distance; "the trick" draws the depth over the
+distance. The shadow's name stands inside the globe, as a long word ran out of the drawing beside it. The two charts
+carry `data-no-dock`. No lesson fits. **No route**: the defaults carry the start; the port (`simulate/core.ts`) is
+held to the engine. The page adds five equations (four in the mathematical background, one in how it is computed),
+eleven with the checks'. The preview shows the waves nearly all up on the earth with a liquid core.
+
+**Left out, and said:** waves that bounce or change their kind, S waves that cross the core as P waves among them;
+diffracted and surface waves; a wave's strength; the quake's depth; the flattening of the earth and all differences
+from place to place. That the core is liquid is put in, not found.
+
+**Checked by** `tests/unit/test_experiment_core.py` (58 tests with their parameters), `core-page.test.tsx` (8 tests)
+and `simulate.test.ts` (12 tests).
+
+**Its checks** (six, all sourced, `domain/checks/core.py`; read on 2026-12-23): `quarter`, 781.37 s against TauP's
+781.33 for P at 90°; `shear`, 1435.83 s against 1435.77 for S at 90°; `through`, 1212.16 s against 1212.08 for P at
+180° (each allowed 0.02 %, the hundredths are the shells'); `ring`, 144.5° against the German Wikipedia's 145, allowed
+1 %; `sketch_near`, 112.5° against Lehmann's 112, and `sketch_far`, 153.9° against her 154, allowed 0.5 %.
+
+## How the water gets up the tree (`experiments.tree`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #67; the topics life and flow). A coast redwood of 110
+m whose leaves pull at threads of water, its trunk the redder the stronger the pull, and two lenses: a pore in the wall
+of a leaf and a tube at the trunk's foot. No model at the museum: the 514 entries of the Explorer list of 2026-12-17
+have nothing on trees, capillaries or transpiration, so the page names no museum. Title "Wie das Wasser in den Baum
+kommt", short "Baum"; `en` "How the water gets up the tree", short "Tree". The page's question: "Wie trinkt ein Baum
+ohne Herz?" The one idea: a pump sucks and ends at 10 m, a leaf pulls; only the very top has to be narrow.
+
+**The model** (`domain/experiments/sap_ascent.py`, the page `tree`), in bar of pull, counted from the air's pressure.
+**The pull** (`pull_bar`): the soil's, the thread's weight `ρ·g·h` and the friction. **What an opening bears**
+(`hold_bar`): `4γ·cos θ/D` with `θ = 60°`; divided by `ρ·g` it is how far a tube lifts water by itself (`rise_m`). **The
+tubes** widen downwards, `D = 5.62 µm·(L/1 cm)^0.26` with `L` the distance from the top, and stay as narrow within the
+last centimetre. **The friction** is Hagen and Poiseuille's, 1.67 times for the end walls, summed in closed form
+(`narrow_m`: the length of narrowest tube with the same friction). **The noon** (`NOON_M3_S`) is fitted: 4.6 bar of
+friction at 110 m. **Where it gives** (`bears_bar`, `state_of`, `limit_m`): the threads begin to tear at 19 bar, or slip
+from their pores if those bear less; the limit by halving. **A drop's way** (`climb_days`, `climbed`): the tube's
+content over its flow. No route: the browser's port reckons every picture.
+
+**What checking found** (2026-12-23). The plan's "vessels" are **tracheids** in a redwood, and its capillary rise of 15
+cm for 100 µm took a contact angle of naught; the page has 23 cm for the 63 µm at the foot and 2.6 m for the narrowest,
+at 60°. The pull "at 112 m" is, read off G. W. Koch's diagram of ten trees, 13.8 bar before sunrise and 18.4 at midday
+at about 110 m. **Koch's 122 to 130 m** come from how the leaves change with height, not from tearing threads; the
+model's 116 m stand on the fitted noon, the soil's 3 bar and the threshold of 19 bar, and one bar makes 10 m, so its
+nearness to Hyperion's 116.22 m is partly luck, and the page says so. **All the noon's friction is put on the tubes**,
+though roots and leaves take their share; a drop then needs 34 days, more than the "as long as 24 days" estimated for
+redwoods, so the model is rather too slow, and the page says that too. **The theory is disputed**: most hold with
+cohesion and tension, some with several forces together (Bentrup 2017). Litres a day of a coast redwood were not found;
+the page has a giant sequoia's 2227 to 3752. Read: Venturas, Sperry and Hacke, J. Integr. Plant Biol. 59 (2017), 356;
+Sperry, "Hydraulics of Vascular Water Transport" (2011); Koch's lecture 7 of BIO 426 (Northern Arizona University,
+2006); Williams and others, Trees 33 (2019), 1299; Bentrup, Protoplasma 254 (2017), 627; Ambrose and others (2010). In
+parts: Domec and others, PNAS 105 (2008), 12069. Abstracts only: Koch and others, Nature 428 (2004), 851, with the
+caption of its figure 1; Tree Physiol. 41 (2021), on giant sequoias. Not read: Tyree (1997), Koch's essay 4.4 (behind a
+login).
+
+**What it shows.** At noon the top pulls with 3.0 + 10.8 + 4.6 = 18.4 bar, at night with 13.8. A pore of 10 nm bears
+145.5 bar, 7.9 times as much, or 1483 m of water; one of 100 nm bears 14.55, and the water slips away. The 110 m rub as
+much as 8.8 cm of the narrowest tube, 80 % of it in the top 10 m; 10 m rub as much as 7.0 cm. Tubes as narrow all the
+way would take 5770 bar. With the page's setting the threads hold up to 116 m, by night up to 163 m.
+
+**The page.** "An den Fäden ziehen": the tree beside a ruler to 200 m and the line at 10 m where a pump ends, drops on
+their way up, bubbles where the threads tear, a dry top where they slip; below it the pull over the height, by night and
+now, with Koch's readings. Sliders for the height, the evaporation, the soil's dryness, the narrowest tubes and the
+pores; buttons for night, noon and the tallest tree that holds. Five status lines, a sixth where no pump would do, and
+eight figures. "The trick": four tubes to one scale, a pump's, the wide and the finest by themselves, and the wide one
+under a wall with pores. The page adds six equations (five in the mathematical background, one in how it is computed),
+twelve with the checks'. No sound, nothing stored, no course lesson. The preview shows the tree with its drops.
+
+**Left out, and said:** that trees shut their leaves before the threads tear, the resistance of roots and leaves, water
+stored in the wood, fog the leaves drink, that air fills one tube after another, frost and wind.
+
+**Checked by** `tests/unit/test_experiment_tree.py` (21 tests): every figure of the text, the closed forms against sums
+taken in steps, the limit against its neighbours, the refusals; `engine-cases.json` holds the port to thirteen trees.
+
+**Its checks** (six, all sourced): `pore` 145.5 bar against Venturas and others' 14.5 MPa; `ten_metres` 0.981 against
+0.99 bar; `predawn` 0.0981 against 0.096 ± 0.007 bar a metre; `foot` 62.0 against 59.8 µm; `noon` 11.7 against 11.0 bar
+at 45 m, where nothing was fitted; `limit` 116.0 against 116.22 m, no forecast.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## Nine metres down, summer comes in January (`experiments.cellar`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #75; the topics earth and heat). A garden cut open to
+15 m under a year of air that goes by in 18 seconds: warm and cold sink through the ground and fade. A thermometer is
+pulled down through it; beside it, at the same heights, the temperature now and the bounds it keeps to all year. No model
+at the museum: the 514 entries of the Explorer list of 2026-12-17 have no cellar, no ground temperature and no frost, so
+the page names no museum. Title "Neun Meter tief ist im Januar Sommer", short "Erdkeller"; `en` "Nine metres down, summer
+comes in January", short "Cellar". The page's question: "Warum ist ein Keller im Sommer kühl und im Winter mild?"
+
+**The model** (`domain/experiments/ground_temperature.py`). Conduction alone, `∂T/∂t = κ·∂²T/∂z²`, under a cosine of one
+year: `T = T_m + A·e^(−z/d)·cos(ω(t − t₀) − z/d)`, `d = √(κP/π)`. One length does both: a `d` down 37 % of the swing is
+left, 58 days late, so what is left depends on the delay alone, `e^(−2π·Δt/P)`, in any ground. That is the page's one
+idea. Half a year late is `π·d`; it freezes to `d·ln(A/T_m)` where `A > T_m`. The surface is as warm as the air. Bounds:
+`κ` 5·10⁻⁸ to 3·10⁻⁶ m²/s, a mean of 1 to 15 °C, a swing of 2 to 15 K, 0 to 15 m.
+
+**Where the numbers come from.** The rock of Calton Hill in Edinburgh, 7.83·10⁻⁷ m²/s, from Kelvin's swings at 3 and 24
+French feet alone (1837–1854); Japan's soil, 2.7·10⁻⁷, from Ingersoll and Zobel after Tamura; dry and wet sand and rock,
+1, 10 and 20·10⁻⁷, from the Canadian Building Digest 180, which calls them approximate. The air of Bern (9.5 °C ± 9.4 K,
+warmest on 18 July) and Davos (4.0 °C ± 9.0 K): the first harmonic of the monthly means of 1991–2020 in MeteoSwiss's open
+data.
+
+**What checking found.** A working title that made summer come to the cellar in winter does not hold: at a cellar's 2.5 m
+it is 52 days late, September. Half a year needs 3 to 14 m, 8.8 in Edinburgh's rock, and then 4 % is left, ±0.4 K; the
+title says nine metres and the summary "much weakened". MeteoSwiss measures the soil no deeper than 20 cm, so the measured
+series are Edinburgh's and Japan's. Near the surface Japan's lie up to a fifth of the swing under the curve, and the
+caption says so. Bern never freezes in this model, for it has no cold weeks; Davos would to 2.3 m, but its soil at 20 cm
+has no monthly mean under 0.7 °C, for snow keeps it warm: both stand on the page. The 60 to 120 cm that builders in
+Central Europe reckon with are German Wikipedia's ("Frosttiefe"); no authoritative Swiss figure was found. **Read**:
+Thomson's paper in *Mathematical and Physical Papers* III, art. XCIII; Ingersoll and Zobel 1913, art. 46; the digest;
+Caprais et al., arXiv:2405.15284; Kusuda and Achenbach 1965, in part. **Not read**: Forbes 1846 and Tamura 1905, only as
+the others quote them.
+
+**What it shows.** In Edinburgh's rock under Bern's air: `d` 2.80 m (0.147 for the day); at 2.5 m 41 % is left, 5.6 to
+13.4 °C, warmest on 7 September; on 18 July 11.9 °C against 18.9 outside, on 16 January 7.1 against 0.1. At 8.8 m warmest
+on 16 January; 1 % at 12.9 m. Half a year late at 3.1 m in dry sand, 5.2 in Japan's soil, 10.0 in wet sand, 14.1 in rock.
+
+**The page.** "Das Thermometer hinablassen": the ground (red warmer, blue colder than the yearly mean; the colour takes a
+power of 0.45 of the difference, and the caption says that it exaggerates), the profile with its bounds, and the year
+outside and at the thermometer, each on its own scale. Run, Restart, "Januar" and "Juli"; "Kellertiefe" (2.5 m) and
+"Halbes Jahr zu spät"; the bulb can be dragged; five grounds, two places, sliders for depth, mean and swing; a status line
+for the surface, a depth in between, half a year late (within eight days) and a still thermometer (under ±0.05 K); five
+figures, the frost as a sixth where it freezes. **Nothing is held**. "The trick" draws the one curve with Edinburgh's four
+and Japan's seven thermometers and the reader's own. No lesson is linked. **No route**: the defaults carry the start; the
+port (`simulate/cellar.ts`) is held to the engine. The page adds five equations (three in the mathematical background, one
+in how it is computed, one in the trick), eleven with the checks'. No sound. The preview is the ground with the year going
+by.
+
+**Left out, and said:** the cellar itself with its door and a heated house, snow, sun and shade, cold weeks, the heat of
+freezing water, seeping rain (at Saclay the year's `d` is 15 times the day's, not 19), layers, the earth's own heat (less
+than half a degree over 15 m).
+
+**Checked by** `tests/unit/test_experiment_cellar.py` (22 tests with their parameters), `cellar-page.test.tsx` (7 tests)
+and `simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/cellar.py`; read on 2026-12-23): `late`, 141.4 days from the topmost to the deepest
+thermometer in Edinburgh against Kelvin's 140.9, allowed 1 %, the rock set by the swings alone; `middle`, ±1.41 K at 12
+French feet against 1.34, 5.3 % off, allowed 8 %, for the rock is not even, as Kelvin noticed; `japan`, 176.5 days at 5 m
+against 177.5, allowed 2 %; `year_reach`, 14.6 m for a hundredth of the year against the digest's 14.5, allowed 2 %;
+`day_reach`, 0.76 m for the day against 0.80, allowed 5 %, the digest rounds; `frost`, 2.27 m under the air of Davos,
+**derived** from the wave.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## Seven bridges, one walk (`experiments.bridges`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #85; the topics information and geometry). Königsberg in
+the 18th century: two banks, two islands, seven bridges, and the question whether one can walk over all of them, over
+each just once. The reader walks by tapping, builds and pulls down bridges, turns the town into its net, or draws a net
+between six dots. No model at the museum: the 514 entries of the Explorer list of 2026-12-17 have bridges to build and to
+swing, but none to choose a way over, so the page names no museum. Title "Sieben Brücken, ein Spaziergang", short "Sieben
+Brücken"; `en` "Seven bridges, one walk", short "Seven bridges". The page's question: "Sieht man einer Stadt an, ob ein
+Spaziergang über alle ihre Brücken möglich ist?"
+
+**The model** (`domain/experiments/euler_bridges.py`). A net of up to six places and sixteen bridges, two of which may
+join the same two places. `counts` and `odd` are the bridges at each place; `starts` is Euler's rule: with all bridges
+joined, a round trip where no place is odd, a walk from one to the other where two are, else none. `ways` counts the
+walks over the sets of bridges still free, `attempts` every way one can take until no new bridge leads on, sorted by
+how many it crosses. `route` is Hierholzer's walk; `twice` puts the odd places into pairs, every way of it, for the
+fewest bridges to cross twice, and `shortest` walks that. No route.
+
+**What checking found.** Euler showed that more than two odd places rule the walk out; that the walk exists otherwise he
+only stated, and Hierholzer's proof came out in 1873, after his death, so the page names both. The paper was presented in
+1735, stands in the volume for 1736 and was printed in 1741; the page says 1735. **"Two of the bridges are gone" is half
+the story**: two were destroyed in the war and not replaced, and an elevated road of 1972 stands in the place of two
+others, so five of the seven *sites* are bridged, which is what the page says; the sources differ on the details
+(Stallmann writes that all were destroyed and five rebuilt). Read on 2026-12-23: Euler's E53 in M. Behrend's Latin
+transcription and English translation (cantab.net), whole; English Wikipedia's "Seven Bridges of Königsberg", "Eulerian
+path", "Chinese postman problem", "Carl Hierholzer" and parts of "Hamiltonian path problem", and German Wikipedia's
+"Königsberger Brückenproblem", "Königsberger Pregelbrücken", "Haus vom Nikolaus" and "Algorithmus von Hierholzer", from
+their wikitext; T. Sillke's count of the house; Stallmann (2006) and P. Taylor (2000) on the bridges today; OEIS A007082
+and A135388; J. H. Barnett's classroom project, for Hierholzer. Not read: the Euler Archive's own translation and
+Grötschel and Yuan (2012), both behind a bot check, and Hierholzer's paper itself.
+
+**What it shows.** 5 + 3 + 3 + 3 = 14, four odd places, no walk. Of the 372 ways through old Königsberg 256 cross six
+bridges and none seven. Any one bridge more or fewer makes a walk; with the Kaiserbrücke of 1905 as the eighth it goes
+from the Altstadt to the Kneiphof or back, in 384 ways. One bridge crossed twice does for a walk, two for a round trip.
+On the five sites of today there are 12 walks, from island to island. The house: 44 from either lower corner. Euler's
+example of fifteen bridges: 481,536 walks among 2,531,770 ways.
+
+**The page.** The town, drawn by the page and no map, which turns into the net at a switch; circles with the number of
+bridges, odd ones coloured; the bridges that lead on from here glow, crossed ones carry their turn. "Gehen lassen" (with
+Pause) walks on from where the reader stands if that can still succeed, else from the start, and shows the shortest walk
+where some bridge has to be crossed twice; "Von vorn", "Schritt zurück". Six nets, "Gehen" or "Bauen". A status line,
+three figures (while one walks, two others: the bridges left and the ways on from here) and the rule's verdict on
+the net. **Nothing is held back**: the button shows that the seven need an eighth crossing. "The trick" draws the pairs
+of bridges at a place and the 372 ways. The page adds four equations (three in the mathematical background, one in how it
+is computed), ten with the checks'. No lesson, no sound, nothing stored. The preview crosses six bridges and is stuck.
+
+**Left out, and said:** how long the ways are; that a walk to every *place* once is a different and hard problem gets one
+paragraph. Left out without a word: Fleury's way to find the walk.
+
+**Checked by** `tests/unit/test_experiment_bridges.py` (18 tests; the rule, the counts and the ways against every walk
+gone through one by one, and the fewest bridges twice against every choice of them, on 200 nets drawn at random),
+`bridges-page.test.tsx` (9 tests) and `simulate.test.ts` (17 tests), which holds the port (`simulate/bridges.ts`) to the
+engine.
+
+**Its checks** (six, `domain/checks/bridges.py`; read on 2026-12-23). Sourced: `letters`, 3 + 2 + 2 + 2 = 9 (Euler, §14);
+`fifteen`, 16 (§15); `house`, 64 − 8 − 4 − 8 = 44 (Sillke). Derived: `star`, 264 · 10 = 2640 (A135388); `today`, 12;
+`round`, 7 + 4/2 = 9 crossings.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## Seeing with the ears (`experiments.bat`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #68; the topics life and sound). A bat calls into the
+dark and hears from the echo that a moth is there, how far, and how fast the two are closing. No model at the museum:
+the 514 entries of the Explorer list of 2026-12-17 have nothing on bats or ultrasound, only the "Echorohr", which is
+`echo`'s, so the page names no museum. Title "Sehen mit den Ohren", short "Echoortung"; `en` "Seeing with the ears",
+short "Echolocation". The page's question: "Wie fängt eine Fledermaus im Stockdunkeln einen Falter?"
+
+**The model** (`domain/experiments/bat_echolocation.py`, the page `bat`), a summer night of 15 °C and 80 % humidity.
+**The delay** (`delay_s`): `t = 2d/(c + v)`, 5.9 ms a metre. **The echo's level** (`figures`): the sonar equation
+`L = L0 + S − 40·log10(d/0.1) − 2α(d − 0.1)`, heard from 20 dB. **The insect** (`strength_db`) is a hard ball: Rayleigh's
+`5/6·(ka)²·a` while small, `a/2` when large, and a smooth joint between. **The air** (`air_db_per_m`): ISO 9613-1. The
+formula stands here a second time: the whispering dishes' refuses more than 20 kHz, and a change there would uncheck
+that exhibit. **The shift**: `f·2v/(c − v)`. **The calls** (`pause_s`, `chase`): every 100 ms while nothing is heard, then
+three times the echo's delay, never under 1/170 s, down to 10 cm. **The trick** (`range_m`, `pitch_course`): the range
+over the pitch has a best tone for each size.
+
+**What checking found** (2026-12-23). The plan's "buzz limited by the echo before the next call" does not hold: Elemans
+and others (2011) find the larynx's muscles to be the limit, and the echo would allow at least three times as many
+calls, in this model at every distance, as the bat waits three delays. That this takes more than 170 calls a second
+nearer than 34 cm follows from the assumed three, and the page says "in this model". "About 200 a second" is about 170
+in Moss and Surlykke (2010), whose number the model takes, and up to 220 in Ratcliffe and others (2013). The horseshoe
+bat holds the echoes **of the walls** at its reference tone, not the moth's (Yoshida and others, 2026); the moth's wings
+glint above it. 5.8 ms a metre is 5.9 at 15 °C. **Ours, and said so on the page:** the factor of three and the smooth
+joint. The ball is heard farther away than real insects are taken to be: Boonman and others (2013) reckon 2 to 4 m for
+insects of 3.5 to 18 mm where this model has about 3 to 5 m, and hunting pipistrelles were seen to react at one to two
+metres; the page says the latter. In the air of Panama (28 °C, 100 %) the model comes within 12.4 % of all 27 ranges in
+Surlykke and Kalko's Table 2. Read: Surlykke and Kalko, PLoS ONE 3 (2008), e2036 (PMC2323577); Wikipedia "Animal
+echolocation", "Greater horseshoe bat", "Common pipistrelle", "Target strength"; Sengpiel's page on ISO 9613-1, not the
+standard itself. In parts: Moss and Surlykke, Front. Behav. Neurosci. 4 (2010), 33 (PMC2927269); Boonman and others,
+Front. Physiol. 4 (2013) (PMC3769648); Yoshida and others, Commun. Biol. (2026) (PMC13187479); Schoeppler and others, J.
+Comp. Physiol. A (2023) (PMC9898408); Stidsholt and others, Sci. Adv. 7 (2021) (PMC7929515); Ma and others, BMC Biol. 23
+(2025) (PMC12574097). The abstracts only: Elemans and others, Science 333 (2011), 1885; Ratcliffe and others, Biol.
+Lett. (2013); Schnitzler and Denzinger (2011); Geberl and others, PNAS (2015); Kick and Simmons (1984); Stilz and
+Schnitzler (2012).
+
+**What it shows.** With the page's setting (45 kHz, 120 dB, an insect of 10 mm at 4 m, 5 m/s) the echo comes back at
+12.8 dB, too faint; the insect is heard from 3.07 m. At 2.5 m the echo takes 14.5 ms and has 25.2 dB. The hunt takes 35
+calls in 0.78 s, the last 34 cm at 170 a second. Ten times the sound pressure, 140 dB, only doubles the range. A moth
+that hears from 54 dB notices the bat from about 16 m. The best tone is 33 kHz for 3 mm (2.0 m), 12.5 kHz for 10 mm
+(4.3 m).
+
+**The page.** "Die Jagd in Zeitlupe", 50 or 10 times slower: the bat and the moth, the call yellow, the echo blue, dashed
+if too faint, and a bar of the time since the call on a scale of metres, as long as the distance when the echo is back.
+Below it the calls a second over the distance, with the most the echo would allow. Sound, muted by default: calls and
+echoes slowed as the picture is. Five sliders, five status lines (too faint, near, buzz, caught, flown past), six
+figures. "The trick": the range over the pitch for 3, 10 and 20 mm. The page adds five equations (four in the
+mathematical background, one in how it is computed), eleven with the checks'. No course lesson. The preview runs a hunt
+from 3 m over and over.
+
+**Left out, and said:** the direction, the time to think, echoes from leaves and the ground, the moth's escape, the
+falling pitch of a real call, softer calls near by, the bat's own deafness right after a call, real insects' shapes.
+
+**Checked by** `tests/unit/test_experiment_bat.py` (31 tests): the delay, the page's setting, distance, air and loudness,
+both ends of the ball, Table 2, the moth's ear, the shift, the rates, the chase, the best tones, the check by hand, the
+refusals, the six checks. `bat-page.test.tsx` (6 tests): the views and eleven legends, the status lines, a hunt to its
+catch and one flown past, two "Set it up", the preview. `simulate.test.ts` holds the port to the engine.
+
+**Its checks** (six, `domain/checks/bat.py`; read on 2026-12-23): `near`, 5 ms for 85 cm (Wikipedia; 4.98, 1 % allowed);
+`pause`, 17 m in a pause of 100 ms (Wikipedia; 17.01, 1.5 %); `range`, 7 m for *Lasiurus ega* and a small moth
+(Surlykke and Kalko; 6.32 in our drier, cooler air, one metre allowed); `shift`, 625 Hz at 3.8 m/s (Schoeppler and others;
+644, 5 %); `ball`, −20 dB for a large ball, derived; `echo`, 38.0 dB by the sonar equation, derived.
+
+## The last digit keeps watch (`experiments.barcode`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #86; the topic information). The number under a bar
+code: change a digit, change over two neighbours, let chance make a slip, or type the number of a packet, and see what
+the till reckons. A second card compares five rules for a check digit. No model at the museum: the Explorer list of
+2026-12-17 has no entry on bar codes, check digits or check sums, so the page names no museum. Title "Die letzte Ziffer
+passt auf", short "Strichcode"; `en` "The last digit keeps watch", short "Bar code". The page's question: "Woran merkt
+die Kasse, dass eine Ziffer falsch ist?"
+
+**The model** (`domain/experiments/check_digit.py`). `products` weighs the thirteen digits by 1 and 3 in turn, `passes`
+asks for a multiple of ten, `check_digit` finds the thirteenth, `mends` the one other digit at each place with which the
+sum would come out. `bars` is the label's 95 modules, the first digit hidden in the choice of the sets A and B.
+`RULES` holds five rules (plain sum, bar code, Luhn, ISBN-10, IBAN) and `shares` goes through every slip at every place
+to say how many each notices; nothing is estimated. No route.
+
+**What checking found.** Wikipedia's "90 %" of the changed-over neighbours counts the ten pairs of equal digits as
+noticed; of the 90 unlike pairs 80 are, 88.9 %, which is what the page says. "The till beeps" on a wrong digit is the
+wrong way round: a scanner's beep acknowledges a reading, so the page's till refuses the number. The Swiss social
+security number has the same check digit, but the authority works no example, and the made-up 756.1234.5678.90 in its
+handbook would have to end in 7; the page's own is 756 and then 1 to 9, and says that it is made up. Two wrong digits
+slip through one time in nine, not one in ten as random numbers do. Read on 2026-12-23: GS1 General Specifications 26.0
+(§5.2 and §7.9.1); English Wikipedia's "International Article Number", "ISBN", "International Bank Account Number",
+"Luhn algorithm", "Verhoeff algorithm", "Universal Product Code" and "Check digit", German Wikipedia's "European Article
+Number" and "Alters- und Hinterlassenenversicherung", from their wikitext; the ZAS's UPI handbook 3.4, two explanatory
+reports of the Confederation and the BSV's page on the number. Not read: GS1's own page on the check digit (it refuses
+the request), ISO 13616 and ISO 7064, and Verhoeff's book of 1969, whose counts are cited after Wikipedia.
+
+**What it shows.** The pen 4006381333931 sums to 90, the book 9780306406157 to 100, the social security number to 130.
+All 117 single wrong digits of a number are noticed. Neighbours changed over: bar code 88.9 % (the ten pairs that differ
+by 5 slip through), Luhn 97.8 % (all but 09 and 90), old ISBN and IBAN 100 %, plain sum 0. Two wrong digits: bar code
+88.9 %, IBAN 99.1 %. Random numbers pass one time in ten, in eleven, in 97. Of Verhoeff's 12,112 slips 79 % were a
+single digit and 10 % two neighbours changed over.
+
+**The page.** The label with its digits as buttons, what each counts and the sum; yellow behind the bars of the digits
+last touched, red the digits that differ from the printed number. Pen, book, social security number or one's own, which
+is not stored. A tap means "one more" or "change over with the right"; "Vertippen" makes a slip by chance, always from
+the printed number. A switch shows at each place the digit that would mend the sum: thirteen of them, so the till knows
+that something is wrong, but not where; the page names /hamming's for that. The second card has the board of all pairs,
+those that slip through framed, and four shares. Each card keeps its own drawing on a phone (`SIDE.own`): the label
+says nothing about the rules, nor the board about the label. The page adds five equations (three in the mathematical
+background, two in how it is computed), eleven with the checks'. No lesson, no sound, nothing stored.
+
+**Left out, and said:** missing and extra digits; what a scanner checks in the bars themselves; that a sum that comes out
+does not say the number exists.
+
+**Checked by** `tests/unit/test_experiment_barcode.py` (22 tests), `barcode-page.test.tsx` (8 tests) and
+`simulate.test.ts` (26 tests), which holds the port (`simulate/barcode.ts`) to the engine.
+
+**Its checks** (six, `domain/checks/barcode.py`; read on 2026-12-23). Sourced: `pen`, 89; `swap`, 10; `missed`, 10/90 =
+11.11 %; `isbn`, 132 = 12 · 11; `iban`, remainder 1. Derived: `ahv`, 130 − 123 = 7.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## The island drifts away (`experiments.hawaii`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #76; the topic earth). Hawaii's islands stand in a row,
+the farther the older; the reader slides the plate over the hot spot until its volcanoes hit the real ones, and has the
+speed of the ground. No model at the museum: the 514 entries of the Explorer list of 2026-12-17 have magma bubbles and
+rift zones in sand, neither shows this, so the page names no museum. Title "Die Insel wandert weg", short "Hawaii"; `en`
+"The island drifts away". The page's question: "Wie schnell bewegt sich der Boden unter unseren Füssen?"
+
+**The model** (`domain/experiments/hotspot_track.py`, the page `hawaii`). **The volcanoes**: 37 with distance and
+potassium-argon age, Table 1.4 of Clague and Dalrymple (1987); 33 have a place on the globe (Wikipedia). **The slide**
+(`place`): a stiff plate turns on the globe, so the ground over a fixed hot spot moves on a great circle; before 43.1
+million years ago `turn` degrees more to the north, at the same speed. **The miss** (`miss_km`): the root mean square of
+the distances to the real volcanoes; `best` finds the whole numbers of speed, direction and turn that make it least.
+**The line** (`line`): the least-squares line of age on distance and its error. **Today** (`satellite`): the GPS stations
+on Mauna Kea and at Zimmerwald. The map keeps distance and direction from Kilauea true.
+
+**What checking found** (2026-12-23). "As fast as a fingernail" does not hold: a nail grows 42 mm a year (3.47 a month,
+Yaemsiri and others, 2010), Mauna Kea goes 72, 1.7 times as fast. 86 mm a year is the Hawaiian chain's simple line; the
+authors' weighted one gives 92 ± 3, the whole chain 77 ± 2. The satellite's 72 is less by more than the errors, and the
+page says so with what differs: 39 million years against 28, the hot spot against the earth as a whole. The bend at 47
+million years is the newer dating; the table's own is 43.1 ± 1.4, which the model takes, since it takes the table's ages.
+Whether the plate turned or the hot spot moved is disputed, and the page says that too. The depth-with-age formula is not
+on the page: the paper finds the islands sink far faster. **Read**: Clague and Dalrymple, USGS Professional Paper 1350
+(1987), pp. 5, 12, 16, 18 and 19 of the scan; the Nevada Geodetic Laboratory's MIDAS file for IGS14 and its readme;
+Wikipedia "Hawaiian–Emperor seamount chain", "List of volcanoes in the Hawaiian–Emperor seamount chain", "Pacific plate",
+"Hawaii hotspot" and the pages of the seven summits; the coasts are Natural Earth's (public domain), thinned. **The
+abstracts only**: Yaemsiri and others (2010); Sharp and Clague (2006); Tarduno and others (2003); O'Connor and others
+(2013). **Not read**: Parsons and Sclater (1977).
+
+**What it shows.** The page's setting (50 mm a year towards 320°) misses by 732 km. The best rows: 122 mm and 304° for the
+main islands (74 km), 88 and 299° for the Hawaiian chain (202 km), 85, 298° and a turn of 78° with the bend (217 km); with
+60° it is 234 km, so the turn is known loosely. In 80 years Mauna Kea goes 5.8 m, Zimmerwald 2.1.
+
+**The page.** "Eine Platte über dem Feuer": the map with rings for the real volcanoes and dots for the reader's, and the
+same plate from the side with the heights exaggerated; below, distance over age with the plate as a line. The row's end is
+a grip. Run, Restart and "Beste Reihe"; three stretches; sliders for speed, direction, the turn (with the bend only) and
+the time before today; seven status lines, four figures. "The trick" sets five speeds side by side. **Nothing is held**.
+**No route**: the defaults carry the start; the port (`simulate/hawaii.ts`) is held to the engine. The page adds six
+equations (four in the mathematical background, two in how it is computed), twelve with the checks'. No sound, no course
+lesson. The preview makes the best row over and over.
+
+**Left out, and said:** that the hot spot itself can move, that the speed changed, and that the volcanoes lie scattered in
+a band 200 to 300 km wide. The side view's heights lie straight between seven of today's summits.
+
+**Checked by** `tests/unit/test_experiment_hawaii.py` (31 tests with their parameters), `hawaii-page.test.tsx` (7 tests)
+and `simulate.test.ts` (13 tests).
+
+**Its checks** (six, `domain/checks/hawaii.py`; read on 2026-12-23): `chain`, 86.2 mm a year against 86; `through`, 91.2
+against 91 with the line held to Kilauea; `whole`, 77.4 against 78, the source's own error allowed; `emperor`, 64.6
+against 65; `midway`, 2443 km on the globe against the table's 2432 along the chain, allowed 1 %; `satellite`, 71.89 from
+the two parts, derived.
+
+## The planet that turns back (`experiments.retrograde`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #77; the topics earth and geometry). Mars wanders
+eastwards among the stars, stops, goes back for some ten weeks and wanders on; the reader lets two planets run round the
+sun and watches the line from the earth through the planet to the stars. No model at the museum: the 514 entries of the
+Explorer list of 2026-12-17 have nothing on planets' roads, so the page names no museum. Title "Der Planet, der
+umkehrt", short "Planetenschleife"; `en` "The planet that turns back". The page's question: "Warum läuft Mars manchmal
+rückwärts?"
+
+**The model** (`domain/experiments/retrograde_loop.py`, the page `retrograde`). **The places** (`place`): Kepler's
+ellipses with the Jet Propulsion Laboratory's approximate elements for 1800 to 2050 (its table 1), Kepler's equation
+solved in eight steps of Newton's. **The sight** (`sight`): the planet's place less the earth's gives longitude,
+latitude, distance, speed among the stars and the angle from the sun. **The loop** (`loop_near`): the overtaking is the
+day both have the same longitude seen from the sun, the turns the days the speed is zero, the nearest day where the
+distance is least; each is found by halving. **The circles** (`circles`): the synodic period 1/S = |1/T_E − 1/T_P|, the
+standstill at cos θ = √a/(a − √a + 1), the way back θ/180° · S long. The days run from 1900 to 2046.
+
+**What checking found** (2026-12-23). The opposition of 19 February 2027 holds: the page finds it at 15:44, the almanac
+says 15:45, which is luck as well: the elements are good for about an hour, and that is what the page claims. "72 days
+and 15° on circles" does not quite: with Kepler's speeds it is 72.7 days and 15.9°, and the encyclopedia's 72 is a
+rounded figure. A real loop is often far from it: 60 to 81 days and 10° to 19.5° between 1900 and 2046, and the one of
+2027 is among the longest. Opposition and least distance do not fall together: in 2027 the latter comes more than eight
+hours later. That Ptolemy's two circles and the sun at rest give one direction is an identity of two sums, and Kepler
+says it at the start of the "Astronomia nova". **Read**: the laboratory's page with table 1; Tatum, "Celestial
+Mechanics", chapter 8 (the formula also in Glasgow's lecture on positional astronomy); Wikipedia "Apparent retrograde
+motion", "Mars", "Deferent and epicycle", "Astronomia nova" and the 16 stars' pages; J. D. Beish's page on the
+apparition of 2027 (ALPO); In-The-Sky.org's pages on Mars 2027; C. Seligman's table of the oppositions. **Skimmed
+only**: arXiv 2208.02137. **Not read**: the "Turn Left at Orion" almanac (403, left alone).
+
+**What it shows.** The loop of 2027: a turn on 10 January, the opposition on 19 February, a turn on 1 April, 81 days and
+19.5°, as near as 0.68 au. In September 2035 Mars comes to 0.38 au and goes back for 61 days. On circles Jupiter goes
+back for 121 days and Venus for 42.
+
+**The page.** "Zwei Bahnen, eine Blicklinie": the orbits to scale with the line of sight and those of the days before,
+and the road among bright stars, once more with the days running down. Run, Restart, the loop before and the loop after;
+Venus, Mars or Jupiter; a slider for the days since the overtaking; nine status lines, eight figures. "The trick" sets
+the same moment side by side with the sun at rest and with the earth at rest, with a day of its own to slide. **Nothing
+is held**. **No route**: the defaults carry the start; the port (`simulate/retrograde.ts`) is held to the engine. The
+page adds six equations (four in the mathematical background, one in how it is computed, one in the trick), twelve with
+the checks'. No sound, no course lesson. The preview runs the loop of 2027 over and over.
+
+**Left out, and said:** the light's way (more than five minutes from Mars), the earth's swing about its common centre
+with the moon, the planets' pull on each other, their brightness, and the sky's turn every night. The stars stand where
+they stood in the year 2000.
+
+**Checked by** `tests/unit/test_experiment_retrograde.py` (32 tests with their parameters), `retrograde-page.test.tsx`
+(8 tests) and `simulate.test.ts` (4 tests).
+
+**Its checks** (six, `domain/checks/retrograde.py`; read on 2026-12-23, all with a source): `synodic`, 779.936 days
+against 779.94; `standstill`, 43.8053° from the point opposite the sun against 43.8051 by a second formula; `ten_weeks`,
+72.73 days against 72, allowed 1.5 %; `opposition`, 49.6557 days into 2027 against 49.65625, allowed 0.1 %; `nearest`,
+0.67784 au against 0.677919, allowed 0.04 %; `way_back`, 19.50° against 19.48 from two of the almanac's places, allowed
+0.5 %.
+
+## Everything flies away from us (`experiments.hubble`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #78; the topic earth). A field of galaxies from above,
+40 Mpc wide: from the one in the ring all the others fly away, the far ones faster, and a tap makes any other one home
+with the same result. No model at the museum (the list of its 514 exhibits has nothing on galaxies, redshift or the
+universe's growth), so the page names none. Title "Alles fliegt von uns weg", short "Galaxien"; `en` "Everything flies
+away from us".
+
+**The model** (`domain/experiments/expanding_universe.py`). One factor for all distances: a flat universe of matter
+(`Ω_m` 0.315, Planck 2018) and a cosmological constant, `a(t) = (Ω_m/(1 − Ω_m))^(1/3) · sinh^(2/3)(1.5·√(1 − Ω_m)·H₀·t)`,
+`H = H₀·√(Ω_m/a³ + 1 − Ω_m)`. The field is made up: 23 × 23 squares of 6.5 Mpc with one galaxy somewhere in each (a
+fixed seed), larger than the picture, so that it fills it 8 thousand million years back too; the 25 galaxies near the
+middle can be home. A galaxy's velocity as home sees it is `H·(r − r_home)` plus the difference of their own motions, a
+bell curve of 0 to 300 km/s in each direction. The slope is the least-squares line through the origin, `Σvd/Σd²`, over
+the galaxies within 30 Mpc. Bounds: `H₀` 50 to 80, 0 to 8 thousand million years back, the reader's line 50 to 700.
+Beside it Hubble's table 1 of 1929, 24 nebulae.
+
+**What checking found.** The row's 1/H₀ of 14.0 thousand million years belongs to 70 km/s/Mpc; at Planck's 67.4 it is
+14.5, and the page says that. "The redshift stretches the light and is no Doppler shift" does not hold as put: Wikipedia
+("Hubble's law") calls the Doppler reading the more natural one nearby, so the page has `z ≈ v/c` for its galaxies and
+`1 + z` as the growth for the very distant ones. The line through Hubble's table as printed is 424 km/s/Mpc, not his
+500: he first took out the sun's motion, found 465 ± 50 (24 nebulae) and 513 ± 60 (nine groups) and rounded. The
+Cepheids' 73.04 ± 1.04 (Riess and others 2022) against Planck's 67.4 ± 0.5 stands as open, "source unknown" as they
+wrote. **Not read**: Hubble's paper at its publisher (403) and at PMC (a browser challenge, left alone): the text was
+read in NASA's transcript, the table in the University of Groningen's; Lemaître's paper of 1927 (by van den Bergh's
+abstract and Wikipedia); of Riess and others the abstract only.
+
+**What it shows.** Without motions of their own the slope is the constant from all 25 homes, and nothing comes nearer.
+At 300 km/s the dots give 63.6 to 68.3 for 67.4 set, and from 16 of the 25 homes one to three galaxies come nearer. Age
+13.8 at 67.4 and 12.7 at 73.0 thousand million years; 8 back all distances were 49.7 % of today's, and `H` was 122.
+Hubble's best line would make the nebulae's common start 2.3 thousand million years old, younger than the earth.
+
+**The page.** "Von hier aus gesehen": the field with an arrow on every galaxy (its way in 2 thousand million years) and
+the speed over the distance below. Run and Restart begin 8 thousand million years back and stop today; "Andere Galaxie",
+"Planck: 67.4", "Cepheiden: 73.0"; sliders for the time, `H₀` and the own motions; a status line and eight figures.
+"Hubbles Messung von 1929" has the 24 nebulae and the reader's line, "Beste Gerade", a status line and two figures.
+"The trick" lays two prints of the field, 3 thousand million years apart, on each other at three different galaxies. The
+sliders' number fields are wider than the kit's: beside "km/s/Mpc" the default cut 67.4 to "6". The lesson on first-order
+equations is linked. **No route**: the defaults carry the start; the port (`simulate/hubble.ts`) is held to the engine.
+The page adds seven equations (four in the mathematical background, three in how it is computed), thirteen with the
+checks'. No sound. The preview lets the field grow, each time from another home.
+
+**Left out, and said:** the galaxies' pull on one another, their own motions' effect on the places and their change with
+time, the third dimension, the early radiation, and the light's travel time, at most 100 million years here.
+
+**Checked by** `tests/unit/test_experiment_hubble.py` (19 tests with their parameters), `hubble-page.test.tsx` (9 tests)
+and `simulate.test.ts` (5 tests).
+
+**Its checks** (six, `domain/checks/hubble.py`; read on 2026-12-23): `far`, 3900 km/s at 7.8 Mpc against the 3910 of
+NGC 7619, allowed 1 %; `table`, 424 from the table against Hubble's 465 ± 50, allowed his own error, 11 %; `time`, 14.42
+thousand million years at 67.8 against 14.4; `age`, 13.796 against Planck's 13.797 ± 0.023; `other`, derived, 1223 km/s
+from another home by the difference of two velocities; `half`, derived, `a` = 0.5 at 7.95 thousand million years back
+against a sum of `da/(a·H)` in 2000 steps.
+
+## A picture made of waves (`experiments.pixels`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #87; the topics information and perception). What a
+JPEG does to the brightness of a picture: a line to drag, before on its left and after on its right, and below it one
+block of 8 by 8 points with its 64 waves. The reader sets the quality or adds the waves one by one. No model at the
+museum: none of the 514 entries of the Explorer list of 2026-12-17 is about compressing pictures or building them from
+waves, so the page names no museum. Title "Ein Bild aus Wellen", short "JPEG"; `en` "A picture made of waves". The
+page's question: "Wie passt ein Foto in ein Zehntel seiner Grösse?"
+
+**The model** (`domain/experiments/image_cosines.py`, the page `pixels`). `forward` and `inverse` are the 8 by 8 cosine
+transform of the standard (T.81, §A.3.3); `steps_at` scales its example table K.1 by the quality as the Independent JPEG
+Group's program does; `rounded` divides and rounds; `block_bits` counts the bits of a block, read in a zigzag, with the
+example code tables K.3 and K.5, the first number as a difference to the block before. The page calls `u = v = 0`
+the mean, or wave 0, and every other wave by its half swings, never "the first". `saved` does it for a picture,
+`first_waves` keeps the first waves without rounding. The cosines come from square roots only, so Python and the browser
+agree to the last bit. **The pictures** (`image_pictures.py`) are arithmetic too: a lake with firs, a face and letters,
+192 by 144 points, with a grain from a whole-number hash; and four single blocks, two of them published examples. No
+photograph is used, none is asked for, and there is no route.
+
+**What checking found** (2026-12-23). "A tenth of the numbers and the eye hardly notices" does not hold as it stands: at
+quality 50 the lake needs a tenth of its *space* (10.6 %), but 15.6 % of its numbers are left; the first six of 64 waves
+(9.4 %) blur it plainly. Wallace's worked block takes 34 bits, not his 31: his figure 10 prints 0 where −7.08/14 =
+−0.506 rounds to −1. With his own printed numbers the engine gives his 31 bits and his very bit stream. Wikipedia prints
+56.12 where 56.13 is nearest. Files put together from the engine's bits were opened by Chromium: 15 of 15 decode, no
+point more than one grey step off, and the lake's file is 3,266 bytes with its header, 23,366 bits without. **Read**:
+ITU-T T.81 (1992), its table K.1 from the picture of the page, since the text layer is damaged; Wallace, "The JPEG Still
+Picture Compression Standard" (1991); JFIF 1.02; `jcparam.c` of libjpeg-turbo; Wikipedia "JPEG", "Discrete cosine
+transform", "Peak signal-to-noise ratio", "Ringing artifacts" and "Gibbs phenomenon". **Not read**: Ahmed, Natarajan and
+Rao (1974), of which no open copy was found; date and names are cited after Wikipedia.
+
+**What it shows.** At quality 50 the lake takes 10.6 % of its space, the face 6.9 and the letters 21.0; 10 of a block's
+64 numbers are left in the lake on average. At quality 75, where the steps are halved, the lake takes 16.5 %. A hard
+edge in a row of eight points has waves of 100, 35, 23 and 20 % (the odd ones), a ramp of 100, 10, 3 and 0.8. The
+standard's steps go from 10 to 121.
+
+**The page.** Lake, face, letters or one block (Wikipedia's, Wallace's, edge, ramp); a tap or the arrow keys choose the
+block shown below, its missing waves pale. "Runden" with the quality, "Schnelle weglassen" with the number of waves, Run
+adds wave by wave. Four figures: numbers left, space, bits, mean error; four status lines. The mean error stands instead
+of the usual decibels, since it can be said in words. The page adds seven equations (five in the mathematical
+background, two in how it is computed), thirteen with the checks'. No lesson, no sound, nothing stored.
+
+**Left out, and said:** colour, which a file writes as two more pictures; the file's header; code tables made to measure
+and the standard's other variants; and what the eye makes of an error.
+
+**Checked by** `tests/unit/test_experiment_pixels.py` (37 tests), `pixels-page.test.tsx` (8 tests) and
+`simulate.test.ts` (29 tests), which holds the port (`simulate/pixels.ts` and `pixels-pictures.ts`) to the engine:
+shares, bits and errors are equal, not close.
+
+**Its checks** (six, `domain/checks/pixels.py`; read on 2026-12-23). Sourced: `mean`, −415.375; `error`, 312/64 = 4.875;
+`step`, 8. Derived: `bits`, 34; `squares`, 200,537 on both sides; `edge`, tan(π/16) = 19.9 %.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## The text nobody wrote (`experiments.babble`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #88; the topics information and chance). A die writes
+letter by letter, each with the odds a real text gives it after the few letters before. The reader sets how many letters
+the die looks back at, none to eight, and reads what comes out. No model at the museum: the Explorer list of 2026-12-17
+has ciphers and reading («Willkommen in der Ausstellung K…?»), nothing on text by chance, so the page names no museum.
+Title "Der Text, den niemand schrieb", short "Zufallstext"; `en` "The text nobody wrote", short "Random text". The
+page's question: "Kann der Zufall einen Satz schreiben?"
+
+**The model** (`domain/experiments/letter_babble.py`, the texts in `letter_babble_german.py` and `_english.py`).
+Shannon's series of approximations of 1948: order 0 draws every sign alike, order 1 as often as the text has it, order
+`n` by the `n − 1` letters before (the page's memory). `followers` counts, `babble` draws among all the places where the
+letters before stand (Mulberry32), which is Shannon's own way with a book. The text is read as a ring, so no place is
+without a next letter. `spread` is his `F_n` of 1951, and `2^F` the sides of a fair die that leaves as much open.
+`known_share` is the share of words the text has, `copied` the passages of twenty signs or more that stand in it just
+so; twenty is the page's choice, and the page says so. `CURVES` holds both for 20,000 letters at each memory, measured
+once and held by the tests, since a phone would take seconds. No route.
+
+**The texts.** "Hänsel und Grethel", "Rothkäppchen", "Dornröschen" and "Der Froschkönig" from the Grimms' edition of
+1857 (German Wikisource) and in Margaret Hunt's translation of 1884 (English Wikisource), in the public domain, some
+36,000 signs each: small letters and spaces, ß as ss, the spelling of 1857 kept. The same tales in both languages rather
+than a text in each of the seven; a reader of German starts with the German, everyone else with the English. The third
+text is the one word "abrakadabra " with its space, short enough to count by hand.
+
+**What checking found.** Markov's 0.128 and 0.663 hold, but Hayes's account (American Scientist, 2013) stands behind a
+challenge for browsers and was not read, nor was the translation of 1913; the two shares follow from the counts IEEE
+Spectrum gives (1,104 pairs of vowels, 3,827 of consonants, 15,069 mixed), and the page says 13 % and 66 %. The row's
+"4.1, 3.3" are Shannon's for 26 letters; with the space, as here, he has 4.03, 3.32 and 3.1. The tales give 4.01, 3.12
+and 2.32: a short text with few words is not the whole of English, so no check goes beyond one letter. Words the text
+does not have are not all invented ("spielt", "spoken"), so the page calls them unknown, not wrong. Read on 2026-12-23:
+Shannon 1948 (Harvard's copy, §§2–3) and 1951 (Princeton's scan); IEEE Spectrum, "Andrey Markov and Claude Shannon built
+the first language generation models"; English Wikipedia's "Large language model", "Word n-gram language model",
+"Dissociated press" and "Andrey Markov"; the eight texts at Wikisource.
+
+**What it shows.** Letters back 0, 3, 4, 6, 8: known words 3, 68, 87, 99, 100 % in German and 6, 75, 93, 100, 100 % in
+English; copied 0, 0, 0.6, 26, 89 % and 0, 0, 1.4, 31, 87 %. The die's sides in German: 29 by the alphabet alone, 16.9
+by frequency, then 8.6, 3.2 with three letters and 1.2 with eight. 29 signs make 707,281 groups of four; the text has
+5,775.
+
+**The page.** The sheet with the last eight lines: the letters looked at framed, the letter drawn on yellow, unknown
+words underlined, copied passages on a ground; under it every sign of the alphabet in its own place with its odds, so
+that one sees them thin out. Run writes five letters a second, "+1" throws once, a shuffle takes other throws, Restart
+empties the sheet; moving the memory writes the same throws anew. A status says what the last throw was drawn from, or
+that the die had no choice; while it runs it says only that, so a screen reader is not flooded. Four figures: the die's
+sides, places without a choice, known words, copied. One chart in the trick. The page adds four equations (three in the
+mathematical background, one in how it is computed), ten with the checks'. Two sentences on today's language models:
+they too continue a text piece by piece by odds, but work these out with a trained network instead of a table. No
+lesson, no sound, nothing stored, nothing held: the slider sets the answer.
+
+**Left out, and said:** punctuation, grammar beyond the few letters, meaning. Words drawn whole are Shannon's sample
+only, quoted, not computed.
+
+**Checked by** `tests/unit/test_experiment_babble.py` (52 tests), `babble-page.test.tsx` (9 tests) and
+`simulate.test.ts` (28 tests), which holds the port (`simulate/babble.ts`, its texts `babble-german.ts` and
+`babble-english.ts` by their SHA-256) to the engine.
+
+**Its checks** (six, `domain/checks/babble.py`; read on 2026-12-23). Sourced: `even`, 4.76 bits; `letters`, 4.03;
+`pairs`, 3.32; `e`, 12 %. Derived: `abra`, 0.80 bits; `fork`, a sixth of a bit.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## There are no half seats (`experiments.seats`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #90; the topic information). The votes of four
+invented lists, named after fruits so that nobody finds their own party, are shared out as the 1 to 60 seats of a
+council by three rules that exist: the largest remainder, D'Hondt and Sainte-Laguë. With one seat more the list
+"Kirsche" loses one. No model at the museum: the 514 entries of the Explorer list of 2026-12-17 have no votes, seats or
+sharing out, so the page names none. Title "Halbe Sitze gibt es nicht", short "Sitzverteilung"; `en` "There are no half
+seats", short "Sharing seats". The page's question: "Wie verteilt man Sitze gerecht, wenn die Anteile nicht aufgehen?"
+
+**The model** (`domain/experiments/seat_apportionment.py`), in whole numbers throughout. `apportion` gives the seats by a
+rule and says whether lots would be drawn for the last one (here the list named first has it); `losers` and `outside`
+are the two things that can go wrong, a list with fewer seats than in a council one smaller, and one beyond its share
+rounded up or down; `sizes` is every council from 1 to 60. Two real tables: `states`, the 38 states of the census of 1880
+with a seat each at least, and `cantons`, article 17 of the federal act on political rights with the population of the
+end of 2020. `bias` draws 2000 elections of 30 seats, every split of the votes as likely as any other, and averages what
+the largest list, the second, … gets beyond its share. No route.
+
+**What checking found.** Alabama's 8 of 299 and 7 of 300 come out of the census figures only with the constitution's
+seat for every state: without it Nevada goes empty and the 300th seat costs nobody one. With the National
+Council's own procedure and figures, a council of 202 gives Basel-Stadt 5 seats and one of 203 only 4: the page's own
+reckoning, and it says so; the number of seats is fixed at 200. The task had the balance of 2023 right (Zurich 36,
+Basel-Stadt 4); the ordinance for 2027 (Lucerne 10, Fribourg 8, Bern 23, Graubünden 4) was read, but the population table
+behind it was not found (the press release refused access and was left at that), so the page keeps to 2023. The commentary on article 17 prints
+St. Gallen's remainder as 25,311; it is 35,311. Balinski and Young's theorem is given with its conditions (four lists, three
+seats more than lists) and with what "population monotone" means in their paper, votes lost *compared with* another list,
+which English Wikipedia simplifies. A method that keeps the rounding and loses no seat to a larger council exists
+(theirs of 1974), so the page does not say the two cannot be had together.
+Read on 2026-12-23: English Wikipedia's "Apportionment paradox", "D'Hondt method", "Sainte-Laguë method", "Largest
+remainder method", "Highest averages method", "Quota rule", "Seat bias" and "1880 United States census" and German
+Wikipedia's "Hagenbach-Bischoff-Verfahren", "Doppeltproportionales Zuteilungsverfahren" and "Nationalrat (Schweiz)", from their
+wikitext; the ordinances of 1 September 2021 and 27 August 2025 and the Chancellery's population table; L. Markić's
+commentary on article 17 (Onlinekommentar, 2023); of Balinski and Young's working paper WP-80-131 (IIASA, 1980) the
+sections on monotonicity and the quota. Not read: their book, Stein's, Pukelsheim's, and the act itself (the official
+page is empty without its scripts).
+
+**What it shows.** With 780, 410, 190 and 120 votes, 20 seats go 10, 5, 3, 2 by the largest remainder and 21 go 11, 6, 2, 2;
+up to 60 seats a list loses one four times (21, 28, 32, 57). D'Hondt and Sainte-Laguë take none back, but D'Hondt gives
+Apfel 12 of 21 where 10.92 would be due, and leaves the rounding in 7 of the 60 councils. In the 2000 elections D'Hondt gives the
+largest list 0.52 seats beyond its share (Pukelsheim's formula: 0.54), the smallest 0.36 fewer (0.38), and leaves the
+rounding 276 times, Sainte-Laguë 3 times, the largest remainder never.
+
+**The page.** The council as a half circle; every council from 1 to 60 seats as four rows of marks, a bar where the last
+seat went to the list, a red triangle where it cost it one, a shaded field outside the rounding: the two weaknesses at
+a glance, and never both under one rule. "Ein Sitz mehr", "Nächster Verlust", start again; the rule, the seats and the
+votes; a table of the three rules side by side; how many councils of the 60 have a loss, how many leave the rounding. The status
+names the loss, a list beyond the rounding, shares that come out whole, and lots. **Nothing is held back**: the buttons
+set the answer. "The trick" draws the remainders of Alabama, Texas and Illinois at 299 and 300 seats; the background whom
+each rule favours, and the remainders that decided the last 13 seats of the National Council of 2023. The page adds five
+equations (four in the background, one in how it is computed), eleven with the checks'. No lesson, no sound, nothing stored.
+The preview lets the council grow from 15 to 34 seats.
+
+**Left out, and said:** thresholds, lists that join, constituencies and Zurich's double proportional rule (one sentence).
+
+**Checked by** `tests/unit/test_experiment_seats.py` (17 tests; the quotient rules against rounding by one divisor and
+against the act's way after Hagenbach-Bischoff, the cantons against the ordinance), `seats-page.test.tsx` (7 tests) and
+`simulate.test.ts` (10 tests), which holds the port (`simulate/seats.ts`) to the engine.
+
+**Its checks** (six, `domain/checks/seats.py`; read on 2026-12-23), all sourced: `paradox`, 1 seat of 11 for the third of
+6 : 6 : 2; `alabama`, 7 of 300; `dhondt`, 4 of 8, and `sainte`, 3 of 8, for the largest of the same four; `zurich`, 36 of 200;
+`bias`, ½ · (½ + ⅓ + ¼) = 0.542 seats, which 2000 random elections meet within 4 % (8 % allowed; their mean scatters by
+1.8 %).
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## Who goes with whom (`experiments.matching`)
+
+**The exhibit** (2026-12-23, the fifteenth series, `docs/plan.md` #89; the topic information). As many apprentices as
+firms, a list of wishes each, and places to give so that no two would rather have each other. The reader gives them, or
+has one side ask: everybody without a place asks the next on the list, whoever is asked keeps the best name on call and
+turns the rest down. No model at the museum: none of the 514 entries of the Explorer list of 2026-12-17 pairs up two
+sides by their wishes, so the page names no museum. Title "Wer passt zu wem?", short "Stabile Paare"; `en` "Who goes with
+whom?", short "Stable pairs". The page's question: "Lassen sich alle so unterbringen, dass keine zwei lieber einander
+hätten?" Apprentices and firms rather than the paper's men and women: its story is a marriage market, its use never was.
+
+**The model** (`domain/experiments/stable_matching.py`). 2 to 6 on each side, whole lists, no ties, one place a firm.
+**Who would rather** (`rather`): an apprentice and a firm, both placed, each higher on the other's list than the one the
+other has; while places are empty, only those placed count. **All placings** (`stable`): the n! tried one by one. **The
+round of asking** (`asks`, `answered`), either side asking, with its rounds and questions counted. **Many of them**
+(`crowd`): five to a hundred on each side with lists drawn by chance (Mulberry32), the mean place of the partner on the
+own list over sixty drawings. No route.
+
+**What checking found.** "At most n² − n + 1 rounds" does not hold: that is the bound for the **questions**; the paper has
+at most n² − 2n + 2 **rounds**, and both are reached (10 rounds and 13 questions for four, 17 and 21 for five). The mean
+place of those who ask is bounded by 1 + 1/2 + … + 1/n (Wilson 1972, after Knoblauch 2007). **"About n/ln n" for those
+who are asked** was found in no source read, so the page gives only what its own drawings give. Read on 2026-12-23: Gale
+and Shapley 1962, whole, in a course's copy (the copies at Harvard and at the Defense Technical Information Center were
+behind a check and were left); the Nobel committee's popular text of 2012, whole, and of its scientific background the
+sections on the algorithm and on doctors; K. Wayne's slides to Kleinberg and Tardos; the introduction of V. Knoblauch's
+"Marriage Matching: A Conjecture of Donald Knuth"; English Wikipedia's "Stable matching problem", "Gale–Shapley
+algorithm", "Stable roommates problem" and "National Resident Matching Program". Not read: Wilson 1972, Roth 1984, and of
+Roth and Peranson 1999 only the abstract, as the slides show it.
+
+**What it shows.** On the page's lists three of 120 ways are stable. If the apprentices ask, they find their firm on
+place 1.6 of their list on average and the firms theirs on 3.4, in four rounds and eight questions; if the firms ask, it
+is 3.6 and 1.4, in two rounds and seven. Whoever asks gets the best of all stable placings, whoever is asked the worst,
+held in the tests against every placing. Of drawings with five on each side about half have only one stable placing. With
+a hundred on each side those who ask end at 5.0, those who are asked at 20.1.
+
+**The page.** The people, apprentices above and firms below, everybody's list beside the name with the partner framed,
+those turned down crossed out and the better ones within reach in red; places as thick lines, questions dashed, two who
+would rather have each other dotted red. A second view has every placing as a dot by how well either side comes off, the
+stable ones large, the present one ringed. Tapping someone and then someone across gives the two each other; someone
+tapped can have the list changed. "Fragen lassen" (with Pause), "Alle Stellen wieder frei", "Neue Wünsche", "Eine
+Runde"; who asks; a slider for how many. The status names the two who would rather, or the round and who is asking.
+**Nothing is held back**: the buttons set the answer. "The trick" says why a no stays right and draws the hundred. The
+page adds six equations (four in the mathematical background, two in how it is computed), twelve with the checks'. No
+lesson, no sound, nothing stored. The preview runs the round on the page's lists.
+
+**Left out, and said:** firms with several places, unequal sides and lists with gaps (the method copes, the page does not
+show it), wages, ties, dishonest lists; that couples who look for two posts, or four people of one group in two rooms, may
+have no stable answer at all (the last asserted in the tests, from the paper's example 3).
+
+**Checked by** `tests/unit/test_experiment_matching.py` (20 tests; the round against every placing, whoever asks),
+`matching-page.test.tsx` (8 tests) and `simulate.test.ts` (7 tests), which holds the port (`simulate/matching.ts`) to the
+engine.
+
+**Its checks** (six, `domain/checks/matching.py`; read on 2026-12-23). Sourced: `three`, 3 stable placings of 6;
+`turned`, the apprentices' last wish when the firms ask, 3; `doctors`, 3 + 2 = 5 questions (the Nobel committee's
+picture); `ten`, 10 rounds; `slowest`, 21 questions (Wayne's slide). Derived: `four`, 3 + 2 + 2 + 2 = 9 questions, from the
+places the paper circles.
+
+**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+
+## The drop that turns it all (`experiments.titration`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #91; the topic chemistry). A glass of 25 mL of acid
+with a little phenolphthalein in it, colourless; lye drips in, 0.05 mL a drop. For five hundred drops nothing shows,
+and drop 501 turns the glass pink. The page's question: "Warum färbt ein einziger Tropfen das ganze Glas um?" Its
+answer: every drop takes the same amount of acid away, but the pH and the dye go by the fraction to which the hydrogen
+ions fall, and at the end one drop is all that is left. No model at the museum: the 514 entries of the Explorer list of
+2026-12-17 have nothing on acids, lyes, pH, indicators or titrations, so the page names no museum. Title "Der Tropfen,
+der alles umfärbt", short "Titration"; `en` "The drop that turns it all".
+
+**The model** (`domain/experiments/acid_titration.py`, the page `titration`). **The acidity** (`hydrogen_mol_l`): the
+solution carries no charge, `[Na⁺] + [H⁺] = [OH⁻] + [A⁻]`, with `Kw` = 10⁻¹⁴ and, for acetic acid, pKa 4.756; one
+equation from the first drop to the last, solved by halving 56 times, no steps. **The dye** (`share`): an indicator is a
+weak acid of two colours; bromothymol blue (pKa 7.0) and methyl orange (3.47) in one step, phenolphthalein in two (9.05
+and 9.50), pink only without both hydrogens. **The end point** (`turning_drop`): the first drop with half the dye
+changed, the page's own line. Lye and acid are always equally strong. No route.
+
+**What checking found** (2026-12-23). The row's "from about 4 to 10 within a drop" is two drops: 4.00, 7.00, 10.00 at
+drops 499, 500 and 501; one drop makes 3.00. Phenolphthalein's range is 8.3 to 10 in the English sources (8.2 in the
+German one), which the page gives as 8.3. **Wikipedia's "the pKa for the color change is 9.50"** would alone leave 14 %
+pink at drop 500 of acetic acid; the sentence before it gives both constants, and with both it is 5 %. **Litmus** was
+dropped, a mixture without one constant, and bromothymol blue taken; **red cabbage** too, as it has many colours and no
+source read gave its constants. OpenStax's words about its figure (methyl orange changing over the first 6 mL in acetic
+acid) are read off a graph and differ from its own table; not used. Read: OpenStax, *Chemistry 2e* (2019), §§4.5, 14.1,
+14.2, 14.7 and appendix H; English Wikipedia's "Acid–base titration", "Henderson–Hasselbalch equation",
+"Phenolphthalein", "Acetic acid", "pH indicator", "Methyl orange", "Bromothymol blue", "Litmus", "Drop (unit)", "pH",
+"Titration", "Titration curve" and "Vinegar"; German Wikipedia's "Phenolphthalein" and "Essig". Not read: Kahlert, Meyer
+and Albrecht, ChemTexts 2 (2016) 7, behind a browser check that was not got round.
+
+**What it shows.** Hydrochloric acid starts at pH 1.00 and the first drop raises it by 0.0017; drop 499 halves what is
+left (0.30), 500 takes the rest (3.00), and 501, thinned a thousandfold, is lye without acid (3.00 more): 74 % of the
+dye pink, next to nothing the drop before. Acetic acid starts at 2.88, 1.3 % of it apart, is flattest near half way (pH
+4.76, 0.0035 a drop, a buffer) and stands at 8.73 at drop 500; phenolphthalein turns it at 501 too. Methyl orange turns
+at drop 497 in hydrochloric acid and at 23 in acetic acid, a tenth of it before the first drop. A hundred times thinner
+the leap is 7.00 to 8.00, and phenolphthalein goes from a tenth to a half between drops 509 and 543. 501 drops count
+2.505 mmol for the 2.500 poured in. Vinegar from a shop, 5 to 6 g in 100 mL, is eight to ten times as strong.
+
+**The page.** "Tropfen für Tropfen": the glass under the burette in the dye's colour, beside it the pH over the drops,
+with a strip of the dye's colours along the axis and a dashed line where lye and acid are equal. Run, Restart, «Kurz
+davor» (two drops short) and «+1 Tropfen»; the tap runs 60 drops a second, 4 from twelve before the turning one, and
+closes on it. Two acids, three dyes, three strengths, sliders for the drops and the acid (10 to 40 mL); a status that
+says what the next drop will do or the turning one did; six figures, the acid read off the colour only once it has
+turned. "The trick": the last ten drops before and the first ten after, what is left over as bars and the pH as dots.
+The page adds seven equations (six in the mathematical background, one in how it is computed), thirteen with the
+checks'. No sound, nothing stored. The preview starts on the turning drop.
+
+**Left out, and said:** the mixing (a real glass flashes pink where the drop falls), carbon dioxide from the air, other
+temperatures than 25 °C, the lye the dye takes itself, and the ions' activities, for which a meter reads a little
+differently.
+
+**Checked by** `tests/unit/test_experiment_titration.py` (23 tests): every figure above; the charges' balance; the 38
+values of OpenStax's table within 0.02; every dye turned by the last drop at every end of the controls; the refusals;
+the six checks held to their words. `titration-page.test.tsx` (6 tests) and `simulate.test.ts` (3 tests) for the page
+and the port.
+
+**Its checks** (six, `domain/checks/titration.py`; read on 2026-12-23): `before` and `after`, two drops to either side of
+the equal amounts, 3.70 and 10.30, by OpenStax's formulas for each stretch; `vinegar`, acetate alone in water, 8.73;
+`half`, the pH equal to pKa; `thin`, derived: the leap a hundred times thinner, 8.00, by the quadratic with water's own
+ions; `pink`, derived: 74 % of the dye pink at drop 501, by its two steps.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Light gives the element away (`experiments.balmer`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #111; the topics atoms and light). A tube of glowing
+gas, looked at through a prism, comes apart into a few lines, and every element has lines of its own. The reader has a
+tube of hydrogen, eight riddle lamps with two or three elements mixed, and the sun, and finds out what is in them by
+laying the lines of five elements beside theirs. Inspired by «Spektren» at the Technorama (OG 2, Licht und Sicht): there,
+too, tubes with one gas each are seen through a grating. That part is the same; hydrogen's formula and its steps, the
+mixed lamps, the sun's dark lines and the blur one can set are ours. The working title "Jedes Element hat seine Farben"
+stood too near the museum's own line and was dropped. Title "Licht verrät das Element", short "Spektrallinien"; `en`
+"Light gives the element away", short "Spectral lines". The page's question: "Woher weiss man, woraus die Sonne
+besteht?"
+
+**The model** (`domain/experiments/hydrogen_lines.py`). **Hydrogen by formula**: the steps −h·c·R_H/n² with the Rydberg
+constant of CODATA 2022 for a nucleus that moves along; a jump's light in vacuum, and in air by the refractive index of
+Peck and Reeder (1972) between 200 and 2000 nm, the NIST database's convention. **The others by measurement**: of the
+neutral atoms' lines in the NIST Atomic Spectra Database between 400 and 700 nm those at least 7.5 % as strong as the
+strongest, and of lines nearer than 0.1 nm the strongest: helium 5, neon 26, sodium 2, mercury 7. **The sun**: 18 dark
+lines of Wikipedia's table with who makes them. **The comparison** (`figures`): two lines are at the same place if they
+are nearer than the blur, 0.05 to 3 nm; lines nearer to each other run into one. No route, no time loop.
+
+**What checking found.** The four wavelengths of the row hold (656.279, 486.135, 434.0472, 410.1734 nm in air). The
+simple formula misses the measured lines by a hundred-thousandth, 0.009 nm at the red one: the lines' fine splitting is
+not in it, and the page says so. Balmer's number, 364.56 nm, lies a ten-thousandth below today's 364.60, because
+Ångström's four values do. Helium's yellow line was not found among the sun's dark lines but as a bright one at its edge
+(1868), and was first taken for sodium; the table's entry for it is left out, as is mercury's, which the article names for
+the lamp. **One line proves little**: one of neon's 26 stands 0.06 nm beside a line of iron's, so at 0.1 nm neon scores 1
+of 26 in the sun. Calcium's strong pair H and K lies below 400 nm and is not in the picture. Flame colours, which the row
+offered as an extra, are left out: no source for them was read. Read on 2026-12-23: the NIST
+database (lines, ionization energies, its help on air and vacuum), CODATA 2022 at NIST, the coefficients of Peck and
+Reeder at refractiveindex.info, Balmer's note of 1885 in the translation of Boorse and Motz (C. Giunta's site), and
+English Wikipedia's "Balmer series", "Rydberg constant", "Fraunhofer lines", "Bohr model", "Helium", "Hydrogen spectral
+series", "Emission spectrum", "Gas-discharge lamp", "Johann Jakob Balmer" and "Sun". Not read: Balmer in the *Annalen*,
+Peck and Reeder's paper, Kirchhoff and Bunsen.
+
+**What it shows.** Four lines for hydrogen, of 1.89, 2.55, 2.86 and 3.02 eV; the next is ultraviolet, as are all jumps to
+the lowest step, and those to the third and fourth are infrared. In the sun all four of hydrogen's and both of sodium's
+have a dark line at the same place, 6 of the 17 to be seen (calcium's and iron's at 430.8 nm run into one); of helium's
+five none has, though helium is a quarter of the sun's mass: its visible lines start more than 20 eV up. Every riddle
+lamp has exactly one answer at 0.1 nm, held in the tests against all 31 choices; at 2.5 nm helium with sodium shows five
+lines instead of seven, and helium alone seems to explain them.
+
+**The page.** The light's strip on top, bright lines on black or the sun's band with dark ones, and under it on the same
+scale the five elements' lines; an element claimed has its row framed, "n of m" beside it and a triangle over each line the
+light has too. Below, hydrogen's steps to scale with the chosen jump and its wave. Which light, five elements to claim,
+the blur, the two ends of the jump (moving one past the other takes it along), and "Rätsellampe" / "Nächste
+Rätsellampe". The status says for each claimed element how many of its lines are there, and how many of the light's are
+left without an owner. **Nothing is held back**: the riddle lamps' answers are not named, and the status says
+when nothing is left over. "The trick" says why there are lines at all, why the sun's are dark, and what a single line
+does not prove, and draws the four measured lines on Balmer's straight line. The page adds four equations (three in the
+mathematical background, one in how it is computed), ten with the checks'. No lesson, no sound, nothing stored. The
+preview finds the elements of the third riddle lamp one by one.
+
+**Left out, and said:** the lines' splitting and widths, the molecules' faint glow between them, all weaker lines. How
+bright a line is drawn compares only lines of one element: the database calls its strengths qualitative. The colours are
+the site's own way to the screen, close to the eye's and not exact.
+
+**Checked by** `tests/unit/test_experiment_balmer.py` (23 tests), `balmer-page.test.tsx` (7 tests) and `simulate.test.ts`
+(3 tests), which holds the port (`simulate/balmer.ts`) to the engine.
+
+**Its checks** (six, `domain/checks/balmer.py`; read on 2026-12-23). Sourced: `red`, 656.279 nm (NIST; the formula 656.288);
+`limit`, 364.56 nm (Balmer; 364.60); `lyman`, 121.567 nm in vacuum (NIST); `let_go`, 13.598 eV (NIST's ionization energy);
+`sun_sodium`, 2 lines, counted in two tables. Derived: `coarse`, 4 + 1 = 5 lines, from the distances of the three yellow
+ones.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## The shot that came back (`experiments.goldfoil`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #113). Alpha particles fly at
+a gold leaf thinner than a thousandth of a millimetre and go through as if nothing were there;
+a very few come back. The reader aims at one nucleus or shoots a hundred thousand times at the
+leaf, and chooses how closely the atom's positive charge sits together: that decides whether
+anything comes back. **No model at the museum**: nothing in the exhibit list shows scattering at a
+nucleus (the nearest, the cloud chamber, is `cloud`'s). Title "Der Schuss, der zurückkam",
+short "Goldblatt"; `en` "The shot that came back".
+
+**The model** (`domain/experiments/rutherford_scattering.py`, the page `goldfoil`). One alpha,
+non-relativistic, and one positive charge `Z·e` spread evenly in a ball of radius `S`, the only
+force Coulomb's. **Straight on** a shot stops at `d = 2Z·k·e²/E`. **The angle**: outside the
+ball `tan(φ/2) = d/(2p)` (Rutherford 1911), through it from the closed swept angles of `1/r`
+and of the repelling spring inside, energy and angular momentum kept. **The hill** at the ball's
+middle is `3/2·d·E/S`, so a shot aimed at the middle comes back when `S < 3d/2` (derived).
+**The path** is stepped by classical Runge–Kutta, half a femtometre of time at a step, from 400 fm
+out, each end joined to infinity by the closed angle. **The leaf**: `n·t` atoms on an area
+(density, atomic weight), the nearest nucleus only, `P(≥φ) = 1 − exp(−π·n·t·p²)`; a burst draws
+each shot's `p` from a seed (Mulberry32) and keeps those turned by 10° and more. **The counts**:
+Geiger and Marsden's eleven angles for silver and gold with `1/sin⁴(φ/2)` fitted to each by the
+geometric mean. **Assumed**: the nucleus' radius `1.25 fm·A^(1/3)`, the atom's the metallic
+radius (gold 144 pm), both Wikipedia's. Bounds: 4 to 9 MeV, an aim up to 200 fm, a ball of 10 to
+200 fm, a leaf of 0.05 to 1 µm, a million shots a burst.
+
+**What checking found.** The plan's row does not hold as written. Its 41 fm belongs to 5.5 MeV;
+Geiger and Marsden worked with radium C's alphas, 7.7 MeV, which stop at 29.5 fm. Its "1 in 8000"
+is their 1909 count for a thick platinum plate, not for a gold leaf; Rutherford's paper of 1911
+has "about 1 in 20,000 ... turned through an average angle of 90 degrees" for 0.4 µm of gold,
+another count again. The model has 1 in 62,000 turned by more than 90° there, so the page gives
+its own figure and Rutherford's beside it and says they are counted differently. The atom's
+radius: 135 pm is an older empirical value, 144 pm the metallic one. A cherry stone gives 198 m
+of atom, so no stadium. The transcription of the 1909 and 1913 papers at chemteam.info has
+misprints ("1/1800"); no figure is taken from such a place.
+
+**What it shows** (gold, 7.7 MeV, 0.4 µm). 29.5 fm straight on; 30 fm beside the middle 52°,
+nearest 48 fm; 90° at 14.8 fm, the atom nearly ten thousand times as wide as that target. The
+nucleus is 7.3 fm in radius with a hill of 47 MeV; the largest ball that throws back 44 fm; at
+60 fm no shot is turned by more than 42°; the whole atom's hill is 2.4 keV, more than three
+thousand times too low, and turns no shot by more than 0.012°. Of a leaf's shots 2.1 in a
+thousand are turned by 10° and more and 1 in 62,000 comes back; the first burst turns 215, 2 of
+them back. The atom is 19,800 times as wide as its nucleus.
+
+**The page.** "Aim and shoot": the scene to scale round the middle (the ball of charge, thin
+lines for fourteen aims, the reader's shot thick, its undisturbed way dashed, 50 fm as a scale),
+and the leaf from the side with the screen round it, a dot for every shot turned by 10° and more
+and a large one for each that came back. Where the charge sits, the metal; sliders for the aim, the ball
+(only when the charge is in one), the energy and the leaf; "Shoot", "100,000 at the leaf" and the
+icon that clears the count. Any change but the aim clears it. A status for the shot and one for
+the leaf, six figures. **Nothing is held**: the three buttons for the charge show the answer.
+For a reader who asked for reduced motion a shot's path stands at once. "The trick" draws the
+hill for the nucleus, the largest ball and 100 fm. Topic atoms and quanta; the lessons
+second order and numerics (the path in "How it is computed"). **No route**: the defaults carry
+the start and the seed; the port (`simulate/goldfoil.ts`) is held to the engine. The page adds
+seven equations (five in the mathematical background, two in how it is computed), thirteen with
+the checks'. No sound. The preview shoots once every 2.6 seconds.
+
+**Left out, and said:** the many small deflections that add up in a real leaf (why the count
+begins at 10°), the energy lost in the leaf, the atom's recoil, the electrons, the nuclear force;
+quantum mechanics gives the same law for a point charge.
+
+**Checked by** `tests/unit/test_experiment_goldfoil.py` (16 tests): every figure above; the path
+stepped against the closed angles; the swept angle and the shares by quadrature; no larger ball
+turning any aim by 90°, searched; eight bursts against the shares; the counts against the law;
+the refusals; the checks' words. `goldfoil-page.test.tsx` (6 tests) and `simulate.test.ts`
+(4 tests).
+
+**Its checks** (six, `domain/checks/goldfoil.py`; read on 2026-12-23: Rutherford 1911 and Geiger
+and Marsden 1913 as transcribed at chemteam.info, English Wikipedia's "Rutherford scattering
+experiments"): `table`, a quarter of `b` beside the middle, 126.87° against Rutherford's 127°;
+`nearest`, 27.43 fm at 2·10⁷ m/s against Wikipedia's 27 fm; `soft`, 0.0187° at the rim of the
+spread-out atom, Wikipedia's 0.02° with its digits; `counts`, 15° over 150°, the law's 2999
+against the 3988 counted, 25 % off, allowed 30 %; `screen`, their small screen at 45°, 3.16·10⁻⁷
+against 3.7·10⁻⁷, 15 % off, allowed 40 % (their 20 % on the charge, squared); `ball` (derived),
+the largest ball that throws back, 44.32 fm, from Rutherford's energy of a charged ball.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Current from lemons (`experiments.voltaic`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #92). A galvanised nail and a copper coin
+in a lemon show about 0.9 V on a meter; a diode stays dark on one lemon and glows faintly on a few in a row.
+The question: "Where in the lemon is the electricity?" No model at the museum: the Explorer list has only
+«Schlammbatterien» (electricity from bacteria in mud), another thing. Title `de-CH` "Strom aus Zitronen",
+short "Zitronenbatterie"; `en` "Current from lemons", short "Lemon battery". Topics chemistry and
+electricity.
+
+**The model** (`domain/experiments/voltaic_cell.py`, the page `voltaic`). `Zn → Zn²⁺ + 2e⁻` at one plate,
+`2H⁺ + 2e⁻ → H₂` at the other. **The voltage** of each pair of zinc, iron, nickel and copper is a reading,
+not a formula: J. Goodisman, "Observations on Lemon Cells", *J. Chem. Educ.* 78 (2001) 516–518, Table 1, two
+metals in 4.1 % citric acid at 21 °C (0.914 V for copper and zinc). The difference of the standard potentials,
+1.10 V, stands beside it. **The current** `I = (n·E − U_D)/(n·r + R)`, naught where the row is weaker than the
+diode: a diode is a fixed voltage (red 1.7 V, white 3.4 V), the torch bulb (PR2, 2.38 V, 0.50 A) and the
+1000 Ω are resistances. The inner resistance `r` = 1727 Ω is worked out from one reading of the
+Inter-University Accelerator Centre, New Delhi: nearly 0.9 V open, 0.33 V across 1000 Ω. **The limits**:
+`E/r` for any row, `E²/(4r)` for the power of one lemon. **What is used up**: Faraday's law, two electrons an
+atom, the same in every lemon. **The trick's drawing**: Nernst's equation for zinc and hydrogen, −29 mV for a
+tenfold of dissolved zinc, beside Goodisman's slope −0.0130 ± 0.0008 V for each unit of `ln[Zn²⁺]`. Closed
+forms, no time steps. Bounds: 1 to 100 lemons, 100 to 10 000 Ω, 0 to 24 h; on the page 1 to 12 lemons, 200 to
+5000 Ω.
+
+**What checking found.** The row's "lights a small lamp" holds for a diode only: this lemon gives at most
+0.53 mA in any row and 0.12 mW, so a torch bulb would take 9841 of them, in many rows side by side; the page
+lets the reader hang it on and says so. The Daniell cell's 1.10 V is not the lemon's: hardly any copper is
+dissolved in the juice, and Goodisman finds his readings "correlate very poorly" with the table (zinc and
+nickel read 0.93 V where the table has 0.50 V). That the copper is not used up he shows twice: the zinc loses
+mass and the copper does not, and dissolved copper leaves the voltage alone. His text gives zinc −0.86 V where
+his own table needs −0.76 V: a slip, not used. Below about pH 3.8 his voltages leave Nernst's line, for the
+zinc then dissolves without a current too. The paper was read in full in a public copy of the author's open
+deposit; the repository itself answered an automated request with an empty page. Swartling and Morgan
+(*J. Chem. Educ.* 75 (1998) 181) was not read. No sourced value for the pH of lemon juice was found, so the
+page gives none. Goodisman's fifth metal, lead, is left out on purpose: nobody should be led to put lead into
+a lemon.
+
+**What it shows.** One lemon: 0.91 V, the red diode dark. Two: 0.04 mA; three: 0.20 mA, faint, for common
+diodes are built for 1 mA to over 20 mA; the white one takes four. One lemon across 1000 Ω: 0.34 V, 0.34 mA.
+Three lemons on the red diode dissolve 0.25 mg of zinc each in an hour, 5.9 mg in a day, with 2.2 mL of
+hydrogen.
+
+**The page.** "Zitronen zusammenschalten": the lemons cut open in a row (two rows from seven on), their
+plates, the electrons on the wire, ions and gas in the juice, the lamp; beside it the current for one to
+twelve lemons with the limit dashed. Two rows of plates, one of lamps, sliders for the lemons and the inner
+resistance (mark 1727 Ω), Run/Pause, Restart and "Bis sie leuchtet", which takes the fewest lemons the diode
+needs. The clock runs a quarter of an hour a second while a current flows, a day at most; any change starts it
+again. The diode in the drawing is turned round when the plus plate is on the left. Five statuses (two plates
+alike, dark, lit, the bulb, the resistor) and eight figures. **Nothing is held**: the play shows how much, the
+question is answered in the trick. **No route**: the defaults carry the row; the port
+(`simulate/voltaic.ts`) is held to the engine over the constants, the batteries and the shifts. The page adds
+seven equations (six in the mathematical background, one in how it is computed), thirteen with the checks'. No
+sound. The preview shows three lemons on the red diode.
+
+**Left out, and said:** the zinc that dissolves without a current; the hydrogen on the copper and the juice
+used up, both of which weaken a real lemon with time; the bend of a diode's curve; that the voltages were read
+in citric acid, not in fruit; that one lemon's resistance serves for all metals. Two electrons an atom for
+iron and nickel are assumed.
+
+**Checked by** `tests/unit/test_experiment_voltaic.py` (18 tests) and six check cases: the table's 1.1018 V;
+one lemon across 1000 Ω against the 0.33 V read (within 2 %, and not independent: `r` comes from that
+reading); the slope with dissolved zinc within the measurement's error; three lemons' 0.2011 mA (derived);
+5.887 mg of zinc in a day; the bulb's 9841 lemons (derived).
+
+## Light knocks electrons out (`experiments.photoeffect`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #112; the topics atoms and electricity). A metal plate
+and a collector in an airless tube, light on the plate, a voltage that brakes what comes out. A red lamp of a hundred
+milliwatts frees nothing from zinc, an ultraviolet one a hundred thousand times weaker does it at once. The page's
+question: "Warum schafft helles rotes Licht nicht, was schwaches ultraviolettes kann?" Its answer: light hands its
+energy over in portions; the single portion counts, not the sum, and an electron does not save them up. No model at the
+museum: the Explorer list of 2026-12-17 has nothing on the effect (its "Solarmobile" are solar cells that drive motors),
+so the page names no museum. Title "Licht schlägt Elektronen heraus", short "Photoeffekt"; `en` "Light knocks electrons
+out".
+
+**The model** (`domain/experiments/photoelectric.py`, the page `photoeffect`). **Einstein's equation**: a quantum has
+`h·f`, leaving the metal costs `W`, the fastest keep `K = h·f − W`; the edge is at `h·c/W`, the voltage that stops them
+all `U₀ = K/e`. **How many**: `P/(h·f)` quanta a second, of which `y·(h·f − W)²` free an electron, the square after Rao
+and Dowell's guide, `y` = a thousandth per eV² **assumed**; a braking voltage is taken as a step higher by `e·U`, so the
+curve's end is Einstein's and its shape ours, and the page says so. **The wait of an even wave**: `W/(S·a²)` with an
+atom 0.1 nm wide, an estimate after an NPTEL lecture's. **The picture's electrons** fly like a stone thrown up, their
+energies spread as the braking rule asks; how many are drawn is the picture's. No route: the page asks the port.
+
+**What checking found** (2026-12-23). **Millikan did not only confirm Einstein**: the paper that finds the equation
+borne out "in every case" calls the theory behind it "wholly untenable"; the page has both. **His h** (6.56 to
+6.57·10⁻²⁷ erg s) rests on his own charge of the electron; what he measured is the slope, so the page and the check use
+the slope. His six voltages stand in curves, not in a table, and were read off his Fig. 5 to about 0.02 V; with his
+contact voltage of 2.51 V none lies 0.05 V off the line from his own edge. **Work functions are a surface's**: sodium
+2.28 eV (HyperPhysics, the page's), 2.75 (Wikipedia's table), 1.82 (Millikan's fresh cut). **The effect alone does not
+prove photons**: Wikipedia's "Photon" has the evidence as not absolutely definitive until the correlation experiments
+of the 1970s and 1980s, and the page says it. The row's potassium was dropped, copper taken. Read: R. A. Millikan, "A
+Direct Photoelectric Determination of Planck's h", Phys. Rev. 7, 355 (1916), Caltech's scan, whole; HyperPhysics, "Work
+Functions for Photoelectric Effect"; English Wikipedia's "Photoelectric effect", "Work function", "Photon", "Planck
+constant", "Quantum efficiency", "Robert Andrews Millikan" and "Solar cell"; NIST's CODATA pages for h; T. Rao and D. H.
+Dowell (eds.), "An Engineering Guide to Photoinjectors" (arXiv 1403.7539), chapters 5 and 6; NPTEL, Module 5, lecture
+24, example 8; the Nobel Prize's page for 1921. Not used: OpenStax' University Physics 3, §6.2, whose pages ask not to
+be taken into AI offerings.
+
+**What it shows.** Edges: caesium 590, sodium 544, zinc 288, copper 264 nm. A quantum of 650 nm has 1.91 eV, one of
+253.7 nm 4.89. The red lamp sends 3.3·10¹⁷ quanta a second, the ultraviolet one 1.3·10¹², 260 000 times fewer; with the
+assumed yield one in 2900 frees an electron, 440 million a second, 70.5 pA, and 0.59 V stops them all. As a wave, zinc
+would have to wait 1.9 hours under the weak lamp and 0.07 s under the red one; measured is less than a thousand-millionth
+of a second.
+
+**The page.** "Eine Platte, ein Licht und eine Bremse": the tube in slow motion, quanta as small waves in the light's
+colour (ultraviolet in the page's ink), electrons as dots, the meter and the brake under it; the energy of one quantum
+beside the step and the slope; the current over the braking voltage, for the light set and for half of it. Run, «Helles
+Rot» and «Schwaches UV»; four metals; sliders for wavelength (with the metal's edge marked), power, braking voltage and
+work function; a status of four sentences and one for the edge itself; six figures. "The trick": Millikan's six dots, his
+line and zinc's beside it. The page adds eight equations (five in the mathematical background, three in how it is
+computed), fourteen with the checks'. No sound, nothing stored. The preview shows the ultraviolet lamp at work.
+
+**Left out, and said:** the contact voltage, the electrons' warmth, the light thrown back, two quanta on one electron
+(very strong lasers), and how much the yield differs between surfaces. Solar cells and cameras get a sentence: there the
+electrons stay inside.
+
+**Checked by** `tests/unit/test_experiment_photoeffect.py` (22 tests): every figure above, Millikan's readings on his
+line, the drawn electrons, the refusals. `photoeffect-page.test.tsx` (6 tests) and `simulate.test.ts` (4 tests) for the
+page and the port.
+
+**Its checks** (six, `domain/checks/photoeffect.py`; read on 2026-12-23): `zinc_edge`, 288.34 nm; `green`, a quantum of
+555 nm, 3.58·10⁻¹⁹ J; `slope`, Millikan's 4.124·10⁻¹⁵ V/Hz, 0.28 % off within his own 0.5 %; `line_2535`, his shortest
+line, 3.03 V, 1.5 % off within 2 % for values read off his curves; `current`, derived: the weak lamp's 70.5 pA with the
+assumed yield; `wave_wait`, derived: 6889 s by the lecture's way.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Through the wall (`experiments.tunnel`)
+
+**The exhibit** (sixteenth series, 2026-12-23, topic `atoms`): an electron's wave runs at a wall it has too little
+energy for, and a small part of it comes out behind; under it a ball with the same energy, which always rolls back.
+No model at the museum: none of its 514 entries is on tunnelling. Title "Durch die Wand", short "Tunneln".
+
+**The model** (`domain/experiments/quantum_tunnel.py`, the page `tunnel`). One dimension and a wall that rises at
+once, `V` high and `a` thick. **One energy** (`through`): `T = 1/(1 + V² sinh²(κa)/(4E(V − E)))` with
+`κ = √(2m(V − E))/ħ` below the top, the sine with `E − V` above it, `1/(1 + ma²V/2ħ²)` at it. **The packet**
+(`packet_share`): a bell curve 1.5 nm wide, so its wave numbers are one 1/(2 · 1.5 nm) wide, and `T` averaged over
+it; which part of that had more energy than the wall is high. **The picture** (`grid`, `step`): Schrödinger's
+equation by Crank and Nicolson on 1360 cells of 0.025 nm, every 0.02 fs. **The electrons** (`look`): each found in
+one cell, drawn from `|ψ|²` at the end of the run by a seeded chance number; every new start takes the next numbers.
+
+**What checking found.** *The row's numbers were from memory*: "about 10⁻² to 10⁻³" for 1 eV missing at half a
+nanometre is 1.5 % for one energy (one in 66) and 1.7 % for the packet; "a factor of ten for every 0.1 nm" holds
+where some 5 eV are missing, as between metals (9.9; 7.8 for 4 eV, 12.3 for 6), and is 2.8 for 1 eV. *OpenStax's
+worked example prints a wrong power of ten*, 5.1 · 10⁻⁷ for e^(−17.75), which is 1.96 · 10⁻⁸; the case takes its
+formula. *A plain grid is not good enough*: on the same cells the second-order step lost 5 to 18 % of the share,
+because its waves run too slowly and die away wrongly in the wall. The hop and the wall's height on the grid are now
+set so that a wave of the mean energy is exact, which leaves at most 5 % for walls up to half a nanometre. *A thick
+wall little higher than the energy* (9 against 10 eV, 1 nm) still holds a part of the wave when the run ends, so the
+picture shows two thirds of the average; the page says so and takes its figures from the average.
+
+**What it shows.** The start: 4 eV against 5 eV and 0.5 nm, 17 of 1000 behind the wall, of which about one in a
+thousand had energy enough to go over it. The microscope's setting, 5 eV short: one in 22,000. 6.5 eV against 5 eV:
+one energy gets through to a hundred-thousandth, the packet to 93 %. Near the top the packet's fast part does most
+of it (9 against 10 eV, 1 nm: 75 % of those behind), and the status line says so from 10 % on. The tennis ball of
+58 g, a centimetre too low for a wall a centimetre thick: a nought, a point and some 2 · 10³⁰ noughts.
+
+**The page.** The wave as high as the chance of finding the electron, behind the wall drawn a power of ten higher as
+written, up to 10⁷; the ball; the electrons found; the share over the thickness in powers of ten; three settings;
+"+1" and "+100", which take the wave to its end first. The trick draws a hundred parts of the wave after every
+tenth of a nanometre. The microscope is told as Binnig and Rohrer's lecture has it, the night of 16 March 1981.
+The port (`simulate/tunnel.ts`) is held to the engine.
+
+**Left out**: how long tunnelling takes, which is disputed; what the wave "is", of which the page says that it is
+read in different ways; the alpha decay (one idea to a page); the microscope's current itself, sloping walls and the
+two other directions.
+
+**Checked by** `tests/unit/test_experiment_tunnel.py` (16 tests): every figure above; the stepped wave within 5 % of
+the average at six walls; the chances' sum; where the electrons are found; the refusals. `tunnel-page.test.tsx`
+(5 tests) and `simulate.test.ts` (4 tests) for the port. Goldberg, Schey and Schwartz's paper of 1967, the first of
+these pictures, was not read.
+
+**Its checks** (six, `domain/checks/tunnel.py`; read on 2026-12-23). Sourced: `wires`, 7 against 10 eV and 1 nm,
+3.36 e^(−17.75) = 6.57 · 10⁻⁸ (OpenStax, University Physics 3, §7.6); `page`, 1.52 %, `level`, 10.9 % at `E = V`, and
+`nothing_back`, where half a wavelength fits the wall (Wikipedia, "Rectangular potential barrier"); `angstrom`,
+"about a factor 10 for every Å" (Binnig and Rohrer's Nobel lecture; 10 % allowed). Derived: `packet`, the formula
+averaged over the packet by hand, 1.73 %, against the stepped wave's 1.71 %.
+
+## One electron after another (`experiments.electrons`)
+
+**The exhibit** (sixteenth series, 2026-12-23, `docs/plan.md` #116, topics `atoms` and `chance`): electrons sent one by
+one through two slits onto a film. Each makes one dot, seemingly anywhere; after some thousands stripes stand there.
+The reader sends them, shuts a slit, or sets a detector that tells the way in part or for certain. At the museum: in
+part, "Doppelspalt-Experiment I" (with light, second floor) and "II" (with water waves); here with electrons, singly.
+Title "Ein Elektron nach dem anderen", short "Einzelne Elektronen".
+
+**The model** (`domain/experiments/electron_interference.py`, the page `electrons`). **The wave**: `λ = h/p`, with
+relativity's bracket (`wavelength_pm`). **The chance** (`density`, `chances`): `sinc²` of a slit 62 nm wide times
+`1 + V cos(2πx/s)` with `s = λL/d`, for a film 1 m behind the slits, 2 mm wide, in 2000 cells whose chances add up to 1.
+**The way** (`contrast`): `V = √(1 − D²)`, the best that `D² + V² ≤ 1` allows; one slit alone has `V = 0`. **The dots**
+(`land`): a seeded chance number picks the cell, a second the height; dot `n` depends on `n` and the seed alone, so no
+electron knows of another. Bounds: 100 V to 50 kV, 150 to 400 nm, `D` from 0 to 1. No route.
+
+**What checking found.** *"700 nm stripes on the film"* is the spacing before Tonomura's instrument enlarged it 2000
+times. *His pictures* hold 10, 100, 3000, 20,000 and 70,000 electrons (read off page images of the paper), and Hitachi's
+own web page gives 10 electrons a second where the paper gives about 1000. *His "150 km" between two electrons* takes
+half the speed of light; at 50 kV it is 124 km, which the page says. *Bach's 2.3 million metres* between two electrons
+do not follow from one a second at 600 eV (14.5 million), so the page leaves the figure out. *Bach's preprint* has slits
+of 50 and 280 nm; the published paper's 62 and 272 are taken. *The angle of 1989*, 8 · 10⁻⁶ rad, has one digit, so its
+700 nm are matched to 4.4 %.
+
+**What it shows.** 600 V: 14,500 km/s, 50 pm, stripes every 0.18 mm. 50 kV: 5.4 pm, 41 % of the speed of light, stripes
+of 0.02 mm, too fine for the picture, and the status line says so. 82 of 100 electrons land nearer to a bright stripe's
+middle than to a dark one's, 50 with one slit. **The trick**: 1000 electrons through each slit put 1020 of 2000 in the
+dark halves; 2000 with both open put 364 there (about 1000 and 360 are expected). The way told to 60 %: a guess is right
+80 times in 100, the contrast 80 %; to 90 %: 44 %.
+
+**The page.** The film as a canvas, the setup from above with the wave's arcs, and the dots counted against the theory.
+The run sends 2.5 electrons a second at first and grows by half in a second, up to 70,000; "+1" and "+100"; the five
+pictures of 1989; every change exposes a new film with as many. What is measured (dots, stripes, their vanishing once
+the way is told) is kept apart from what is argued over: three readings are named and none is preferred. How stripes
+depend on colour and slits is the page `slits`'. The port (`simulate/electrons.ts`) is held to the engine.
+
+**Left out**: the plate's thickness, the spread of speed and direction, the electric lens of 2013; the detector is the
+theory's, neither experiment had one, and the page says so. At 600 V 91 % of the electrons land on the 2 mm shown; the
+others are not counted.
+
+**Checked by** `tests/unit/test_experiment_electrons.py` (14 tests): every figure above. `electrons-page.test.tsx`
+(5 tests) and `simulate.test.ts` (4 tests) for the port. Not read: Englert 1996, Greenberger and Yasin 1988 and the
+paper of Merli, Missiroli and Pozzi themselves, only what others say of them (Wikipedia; Rosa 2012).
+
+**Its checks** (six, `domain/checks/electrons.py`, all sourced; read on 2026-12-23). `wave`, 50 pm at 600 eV, `stripe`,
+`w = zλ/d` = 0.184 mm, and `mask`, the 50th order at the mask's edge (Bach, Pope, Liou and Batelaan 2013, New J. Phys.
+15: 033018); `fast`, 0.054 Å at 50 kV, and `biprism`, 7000 Å (Tonomura and others 1989, Am. J. Phys. 57: 117); `known`,
+`D² + V² ≤ 1` at `D = 0.6` (Wikipedia, "Wave–particle duality relation").
+
+## The last water boils along (`experiments.still`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #101; the topics chemistry and heat). A pot of water and
+alcohol, 10 per cent by weight, about a light wine (12.4 per cent by volume), boils; the vapour over it is half alcohol.
+Caught, cooled and boiled again it is stronger, again and again, a plate over the pot each time, until just under 96 per
+cent, where it stops. The page's question: "Kann man durch Kochen reinen Alkohol gewinnen?" Its answer: not by boiling
+alone, at ordinary air pressure; at the end the water leaves as easily as the alcohol. No model at the museum: the 514
+entries of the Explorer list of 2026-12-17 have nothing on distilling, alcohol or mixtures that boil, so the page names no
+museum. Title "Das letzte Wasser kocht mit", short "Destillieren"; `en` "The last water boils along", short "Distilling".
+
+**The model** (`domain/experiments/distillation.py`, the page `still`). **When it boils** (`boiling_c`): each liquid
+presses with its share of the molecules, times its vapour pressure alone (Antoine), times its activity coefficient; the
+mixture boils where the two make one atmosphere, by halving. **The coefficients** (`eagerness`): van Laar's equation with
+1.6798 and 0.9227 for ethanol and water; 1 for benzene and toluene. **How easily** (`ease`): the relative volatility `α`,
+by which the ratio of the two changes from liquid to vapour. **Again and again** (`figures`): the vapour is the next
+liquid, McCabe and Thiele's staircase for a column that lets all its liquid run back. **The stop** (`stop_pct`): `α` = 1,
+the azeotrope. Shares by weight. No route.
+
+**What checking found** (2026-12-23). The row's 95.6 per cent and 78.2 °C hold (95.63 at NIST, through Wikipedia's
+"Azeotrope"); 95.5 in the measured table. **Margules' equation** with the parameters Wikipedia prints (1.6022 and 0.7947) and
+the same vapour pressures has no azeotrope at all, van Laar's has one at 96.5 per cent and 78.22 °C, so the page takes van
+Laar's: the curve runs so near the diagonal there that a tenth of a point in the vapour shifts the crossing by a whole one.
+**The Dortmund Data Bank's** free page for ethanol and water is gone (404). **The table on Wikipedia's "Ethanol (data page)"**,
+in whole per cent, has up to 8 points more alcohol in the vapour than Cornell and Montonna's; theirs is taken. Read:
+Cornell and Montonna's 46 pairs (Ind. Eng. Chem. 25, 1331, 1933) as scipython.com prints them, not the paper; English
+Wikipedia's "Azeotrope", "Raoult's law", "Van Laar equation", "Margules activity model", "McCabe–Thiele method", "Fenske
+equation", "Relative volatility", "Antoine equation", "Distillation", "Fractionating column", "Ethanol (data page)",
+"Rectified spirit", "Alcohol by volume" and "Molecular sieve"; the NIST WebBook's Antoine parameters for benzene and
+toluene; the Federal Office for Customs and Border Security's page on spirits for private persons (bazg.admin.ch), for
+the sentence that they may not own, buy or use a still. **Why each leaves more easily among strangers** is not
+said: weaker attraction alone would be too simple, since the two give off heat when mixed at room temperature; the page
+states what the measurements show.
+
+**What it shows.** From 10 per cent: 51.4, 77.9, 85.2, 88.6, 90.5 after five boilings, 94.2 after ten, 95.9 after twenty.
+Water alone boils at 100.0 °C, alcohol at 78.3, the 10 per cent at 91.6, the stop at 78.2. Among nothing but water alcohol
+leaves 5.4 times as easily as from itself, among nothing but alcohol water 2.5 times: at 78.3 °C, where water alone has 0.44
+times alcohol's vapour pressure, that makes 1.1, and the last water leaves more easily than the alcohol. At 10 per cent the
+alcohol leaves 9.5 times as easily. Above the stop, from 99 per cent, boiling makes it weaker. Benzene leaves 2.3 to 2.6
+times as easily as toluene everywhere, and eight boilings make 99.4 of 10 per cent.
+
+**The page.** "Kochen, kühlen, wieder kochen": the pot over its flames with a plate a boiling, each split into its two
+liquids; beside it the vapour's strength over the liquid's, the 46 measured pairs as circles, the diagonal dashed, the
+staircase growing. Run (1.2 s a boiling), Restart and «Noch einmal»; the pair, the diagram whole or from 88 per cent up,
+sliders for the boilings (0 to 20) and the pot (1 to 99 per cent); a status that says what the next boiling adds, and
+where the model and the measurement stop; six figures. "The trick": how many times as easily the one leaves as the other,
+for both pairs, over the liquid's strength; one line falls through 1, the other does not. The page adds five equations
+(four in the mathematical background, one in how it is computed), eleven with the checks'. No sound, nothing stored.
+
+**Left out, and said:** that a pot runs down, so that only the first vapour over a full one is as strong; that real plates
+do less, and that drawing off a product takes more of them; any other pressure; all that is in wine beside water and
+alcohol; and that ethanol's vapour pressure is used up to 100 °C (its source: 80), benzene's up to 111 °C (81).
+
+**Checked by** `tests/unit/test_experiment_still.py` (19 tests): every figure above; both liquids together at one
+atmosphere; the 46 pairs within 2.2 points, 0.6 on average; the staircase the same by molecules; the refusals; the six
+checks held to their words. `still-page.test.tsx` (6 tests) and `simulate.test.ts` (3 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/still.py`; read on 2026-12-23): `vapour`, 53.10 per cent over 10.08, measured, the
+model 51.5; `thrice`, derived: the table read three times in a row, 84.95; `stop`, 95.63, the model 96.5; `coldest`,
+78.2 °C; `above`, a vapour of 97.90 over 98.07; `alike`, derived: benzene and toluene boiled six times by Fenske's
+equation, 96.34.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## The pattern behind the crystal (`experiments.bragg`)
+
+**The exhibit** (sixteenth series, 2026-12-23, `docs/plan.md` #129, topics `atoms`, `light` and `geometry`): X-rays
+through a small grain of salt leave dots on a film; from where they lie the reader reads how far apart the rows of
+atoms are. He turns the grain, goes from dot to dot, and takes graphite, a pattern that never repeats, or glass
+instead; with green light no dot is left. At the museum: none. Its exhibit on quasicrystals is a puzzle of rhombohedra
+that only mentions X-rays. Title "Das Muster hinter dem Kristall", short "Kristallmuster".
+
+**The model** (`domain/experiments/crystal_diffraction.py`, the page `bragg`), in the plane, the rays in it. **The rule**
+(`deflection_deg`): `2d sin θ = λ`, the ray `2θ` off the straight way. **The grain** (`atoms`), round, 1 to 5 nm:
+`salt`, the columns seen along a cube's edge (cell 5.6402 Å; every column alike, so only lines with `l = 0`);
+`graphite`, one honeycomb layer; `quasi`, the corners of a Penrose tiling from de Bruijn's five grids; `glass`, as many
+atoms as salt has columns there, none nearer than 220 pm. **The pattern** (`intensity`, `pattern`): `|Σ exp(2πi s·r)|²/N²`
+on 600 directions by 240 steps. **The turn** (`turn_deg`, `ray`, `detector`): a grain that stands still meets a circle
+only (Ewald). **A dot's width** (`dot_deg`): `1.029 λ/(D cos θ)`, a round grain's. Bounds: 70 to 600 pm or 550,000 pm.
+No route.
+
+**What checking found.** *Photo 51's* 3.4 and 0.34 nm were in no source that could be read, so the page tells only its
+history and offers no helix. *Swanson and Fuyat* measured 5.6402 Å; their line (400) gives 5.640 too. *The pattern
+without repetition* has no innermost dot: at 382 pm lies a fainter one than the first the page goes to (323 pm), so no
+"longest wave with a dot" is named for it. *The Scherrer constant* is 0.88 for a stack of planes and 1.03 for a round
+grain; the check takes the stack.
+
+**What it shows.** Copper's 154 pm: salt's dots at 31.7°, 45.4°, 66.2° and 75.3°, rows 282, 199, 141 and 126 pm apart,
+as in the table of 1953; the first is 9.4° wide at 1 nm and 2.4° at 4 nm. No wave above 564 pm makes a dot in salt;
+green light is almost a thousand times longer. Graphite's inner six dots are a quarter as bright as the next six.
+Without repetition: rings of ten dots in golden steps. **The trick**: 2, 5 and 20 rows, 20 give a dot 1.4° wide.
+
+**The page.** A canvas: the grain in the beam with a detector around it, to scale, and the film, which turns with the
+crystal and fills in one turn of twelve seconds. "Next dot", or a press on the film, turns the grain to a dot. Under it
+the film's mean all round, as a powder would give it. The port (`simulate/bragg.ts`) is held to the engine.
+
+**Left out**: the atoms' clouds and their trembling (outer dots are weaker in reality), the third dimension, rays thrown
+twice or swallowed; the film is drawn without a flat film's distortion, and the page says so.
+
+**Checked by** `tests/unit/test_experiment_bragg.py` (19 tests): every figure above. `bragg-page.test.tsx` (6 tests) and
+`simulate.test.ts` (4 tests) for the port. Not read: the Braggs' papers of 1913, Friedrich, Knipping and Laue 1912,
+Shechtman 1984 and Franklin and Gosling 1953 themselves (paywalls or no text), only what Bragg's Nobel lecture of 1922,
+the Nobel committee's release of 2011 and Wikipedia say of them.
+
+**Its checks** (six, `domain/checks/bragg.py`; read on 2026-12-23). Sourced: `first`, `second`, `fourth`, the lines
+(200), (220) and (420) of NBS Circular 539, vol. II (1953), p. 41–43, at 1.5405 Å; `width`, 20 rows (Wikipedia,
+"Scherrer equation"). Derived: `honey`, 1/4 (Wikipedia, "Structure factor" and "Graphite"); `golden`, `φ²` (Nobel
+release 2011, Wikipedia, "Penrose tiling"), within 1 %.
+
+## Bread from the air (`experiments.ammonia`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #94; the topics chemistry and equilibrium). Nitrogen
+and hydrogen flow over hot iron and become ammonia, and ammonia falls apart again. The reader sets the temperature, the
+pressure and the time over the iron and looks for the temperature that leaves the most: too cold, the time is not
+enough; too hot, little is possible. More pressure helps at every temperature. No model at the museum: the 514 entries
+of the Explorer list of 2026-12-17 have nothing on ammonia, fertiliser, nitrogen or catalysts, so the page names no
+museum. Title "Brot aus Luft", short "Ammoniak"; `en` "Bread from the air", short "Ammonia"; the title takes up Haber's
+Nobel lecture, where the farmer "changes stones into bread". The page's question: "Warum presst und erhitzt man ein Gas,
+um Dünger zu machen?"
+
+**The model** (`domain/experiments/haber_equilibrium.py`, the page `ammonia`). **The most there can be**
+(`equilibrium_share`): Gillespie and Beattie's equation of 1930 for the equilibrium constant, with its part for gases
+that are not ideal, solved for one part of nitrogen to three of hydrogen. **The way to it** (`passage`,
+`conversion_after`): Temkin and Pyzhev's rate over iron (1939, exponent 0.75) with the first of Nielsen's three sets of
+constants, summed over the way to equilibrium (Simpson, 60 parts in `v`, `X = X_eq(1 − e^(−v²))`) and read backwards,
+since gas at 700 °C settles over a million times as fast as at 300 °C. **The best temperature** (`best_celsius`) by
+halving to a whole degree; **the rounds** until 98 % is turned; **the heat** by van 't Hoff. Time is iron's volume over
+the gas's a second at 0 °C and 1 atm. Bounds: 300 to 700 °C, 1 to 1000 atm, 0.01 to 100 s. No route.
+
+**What checking found** (2026-12-23). **The 47 % at 300 atm and 400 °C** of the task is in no table that was read; the
+equation gives 48.2 %, and neither is on the page. **Haber's table of 1920** follows one constant for all pressures at
+each temperature, as for ideal gases: at 200 atm it lies under the page (17.6 against 18.8 % at 500 °C). **The A's of
+Beattie and Bridgeman** are printed in J·m³/mol² by Månsson and Andresen, but their equation wants atm·L²/mol²: only so
+does it give the measured shares (derived). **The rate's constants** belong to activities; the page uses partial
+pressures and the constant at the pressure (assumed). The three sets put the best temperature at 200 atm and 0.2 s at
+493, 476 and 459 °C; the page takes the first, which comes nearest to a book of 1928, and says so. "15 to 25 % a pass"
+became Clark's "about 15 %". "Half of humanity" is quoted from Our World in Data, which calls such figures uncertain.
+Read: Haber, "The synthesis of ammonia from its elements", Nobel lecture 1920; Månsson and Andresen, "Optimal
+Temperature Profile for an Ammonia Reactor", Ind. Eng. Chem. Process Des. Dev. 25 (1986) 59–65; Glasstone, "Physical
+Chemistry" (1948), table 135; Prutton and Maron (1944); Hilditch, "Catalytic Processes in Applied Chemistry" (1929);
+Ernst, "Fixation of Atmospheric Nitrogen" (1928); NIST-JANAF, ammonia; Clark, "The Haber Process" (chemguide.co.uk);
+Our World in Data, "How many people does synthetic fertilizer feed?"; English Wikipedia's "Haber–Bosch process" and
+"Fritz Haber". Not read, and given after these: Larson and Dodge 1923, Larson 1924, Gillespie and Beattie 1930, Temkin
+and Pyzhev 1939, Nielsen, and Erisman and others 2008.
+
+**What it shows.** At 200 atm and 0.2 s: at 350 °C, the page's start, 6.3 % of a possible 52.5; at 493 °C the most,
+17.1 of 19.8; at 600 °C all of the possible 8.8. Five times the time, or the iron, brings 23.5 % at 454 °C. A pass at
+the best turns 29 % of the gas, twelve rounds to 98 %; Clark's 15 % would take 25 by the same formula. At 450 °C there
+can be 2.1, 16.4 and 69.7 % at 10, 100 and 1000 atm; at 200 atm 66.7, 18.8 and 4.4 % at 300, 500 and 700 °C. The twenty
+measured shares lie 0.2 percentage points off the curves (root mean square), 0.5 at most.
+
+**The page.** "Heiss, gepresst und über Eisen": 32 portions of gas, each one N₂ and three H₂ or two NH₃, as many joined
+as the model says (which ones, and how often they change, the picture chooses); above them how far the gas has come,
+below them two bars, what is made and what falls apart meanwhile. A pass takes eight seconds in the picture. Beside it
+the ammonia over the temperature, the most possible and after the pass. Run, Restart, «Beste Temperatur», three sliders,
+a status (too cold, hardly to be bettered within 5 °C of the best, too hot) and four figures. The button sets the
+answer, so nothing is held. "The trick": the hills after 1, 0.2 and 0.05 s; the world's food, the energy, and in one
+sentence Haber's chlorine. "How it is computed": the measurements and the curves. Lesson `first_order`. The page adds
+seven equations (five in the mathematical background, two in how it is computed), thirteen with the checks'. No sound,
+nothing stored. The preview runs at the best temperature.
+
+**Left out, and said:** the heat set free, argon and methane, ammonia that stays in the gas as it goes round, the
+iron's ageing, and the reaction without iron. The rate was tested from 100 to 1000 atm; below that the page carries it
+on untested, and says so. At ten times the flow of 1928 it is 30 % too high (13 against 10 %).
+
+**Checked by** `tests/unit/test_experiment_ammonia.py` (18 tests): the page's figures; the best temperature, for other
+constants and pressures too; the measured shares and Haber's; the heat as the equation's slope; the plant of 1928; the
+way to equilibrium against its equation stepped (Runge–Kutta); the status line over the sliders; the refusals; the six
+checks. `ammonia-page.test.tsx` (5 tests): the views and thirteen legends; too hot, and the best; two "Set it up"; the
+gas's way; the preview. `simulate.test.ts` (4 tests) holds the port to the engine.
+
+**Its checks** (six, `domain/checks/ammonia.py`; read on 2026-12-23): `haber`, his 17.6 % at 500 °C and 200 atm, within
+8 %; `hundred`, 16.36 % measured at 450 °C and 100 atm, and `thousand`, 69.4 % at 1000 atm, within 2 %; `tables`, 0.306 %
+at 700 K and 1 atm from NIST-JANAF, within 8 %; `heat`, 52.6 kJ a mole from the same table, within 2 %; `flow`, about
+25 % after 0.36 s at 475 °C and 300 atm (Ernst), within 10 %.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Water taken apart into two gases (`experiments.electrolysis`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #93; the topics chemistry and electricity). Two small
+tubes stand upside down in water over two wires; a battery drives a current through, and gas pushes the water out of
+the tubes, twice as much over the minus wire. The reader sets the current, the voltage and the room's temperature and
+finds that none of them moves the ratio. No model at the museum: the 514 entries of the Explorer list of 2026-12-17
+have nothing on electrolysis, hydrogen, oxygen or Hofmann's apparatus, so the page names no museum. Title "Wasser in
+zwei Gase zerlegt", short "Elektrolyse"; `en` "Water taken apart into two gases", short "Electrolysis". The page's
+question: "Warum gibt die eine Seite doppelt so viel Gas?"
+
+**The model** (`domain/experiments/water_electrolysis.py`, the page `electrolysis`). One charge `Q`, the same through
+both wires, `dQ/dt = I`; hydrogen `Q/(2F)` moles, oxygen `Q/(4F)`, each a volume by the ideal gas law at one atmosphere
+and the room's temperature (`advance`, stepped exactly, up to the tube's 50 mL). **The energy** (`kwh_per_kg`):
+`2FU/M` a kilogram of hydrogen; no gas under `ΔG/(2F)` = 1.2294 V, no heat over at `ΔH/(2F)` = 1.4812 V, both at 25 °C.
+Current and voltage are set apart from each other: what voltage a cell needs for a current depends on wires, distance
+and salt, and the page says so instead of inventing it. Bounds: 0.001 to 10 A, 0 to 20 V, 0 to 50 °C. No route.
+
+**What checking found** (2026-12-23). **"Always exactly twice"**, the task's, holds for the model; a real apparatus
+starts above it, since oxygen dissolves better, and the reading of 1800 is 1.97. The page says both. **"At least 33 to
+39 kWh, electrolysers about 50"** became 32.7 as the least, 39.4 held by the hydrogen, 50.5 at 1.9 V, beside the
+Department of Energy's 51 for the stack and 55 for the plant. **The 142 grains** were read in the scan by eye: its
+machine-read text has 143. The "whole volume 1.17 cubic inches" beside them does not fit its own 214 grains (0.85), so
+the page uses the grains alone. That 1.6 mA flowed on average is reckoned back from them, if all gas was caught, at
+20 °C (assumed). Nicholson and Carlisle are not called the first: water was taken apart with sparks in 1789.
+Read: English Wikipedia's "Electrolysis of water", "Faraday's laws of electrolysis", "Hofmann voltameter", "Molar
+volume", "Avogadro's law", "Overpotential" and "Vapour pressure of water"; German Wikipedia's "Wasserelektrolyse",
+"Zersetzungsspannung" and "Hofmannscher Wasserzersetzungsapparat"; OpenStax, "Chemistry 2e", §17.7; the US Department
+of Energy's "Technical Targets for Liquid Alkaline Electrolysis" and "Safe Use of Hydrogen"; "Experiments in Galvanic
+Electricity", The Philosophical Magazine 7 (1800) 337–347; a school apparatus's manual (Rapid 52-3343). Not found open:
+Nicholson's own Journal, vol. 4.
+
+**What it shows.** Half an ampere fills the hydrogen's tube, 50 mL, in 13.4 min beside 25 mL of oxygen: 401 C,
+2.5 · 10²¹ electrons, 37 mg of water, some 2000 times its room as gas. A mole takes 24.06 L at 20 °C, 15 % more at
+40 than at 0 °C. Under 1.23 V nothing; at 1.48 V all the work stays in the hydrogen, at 1.9 V 78 %, at 12 V 12 %.
+
+**The page.** "Zwei Röhrchen füllen": the two tubes with a line every 10 mL, a bubble for each millilitre, dots for the
+electrons on the wires (two pass for a bubble of hydrogen, four for one of oxygen); where a bubble rises the picture
+chooses. Below them a bar: a kilogram's energy, what the hydrogen holds and what warms the water, under 1.48 V what comes
+as heat from around the cell. Run, Restart, «Bis 50 mL», three speeds, three sliders, a status line and eight figures.
+Another current goes on with the gas already there; a colder room shrinks it. "The trick": four electrons at each wire,
+two boxes of gas against one. The page adds seven equations (six in the mathematical background, one in how it is
+computed), thirteen with the checks'. No sound, nothing stored. It explains and does not instruct: the text says that
+hydrogen ignites easily and that table salt would give chlorine. The preview fills the tubes again and again.
+
+**Left out, and said:** dissolved gas, side reactions, the water vapour (2 % on both sides at 20 °C), the water
+column's pressure, and that the two voltages hold for 25 °C.
+
+**Checked by** `tests/unit/test_experiment_electrolysis.py` (15 tests): the page's figures; the gases' mass against the
+water's; two to one at any current, voltage and room; twice the current; the least voltage; the reading of 1800; the
+run through a change of current against its law; the refusals; the six checks. `electrolysis-page.test.tsx` (6 tests):
+the views and thirteen legends; the full tube; 1.22, 1.3, 1.48 and 3 V; another room and current; a "Set it up"; the
+preview. `simulate.test.ts` (3 tests) holds the port to the engine.
+
+**Its checks** (six, `domain/checks/electrolysis.py`; read on 2026-12-23): `faraday`, 38.03 mL from 300 C at 25 °C,
+to rounding; `grains`, 142 to 72 in 1800, within 2.1 % (a grain on each reading); `least`, the electrode table's
+1.229 V, within 0.05 %; `whole`, 39.4 kWh/kg at 1.48 V, within 0.5 %; `industry`, 51 kWh/kg at 1.9 V, within 2.5 %;
+`share`, 77.9 % at 1.9 V, within 0.1 %.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## The colour comes from the size (`experiments.quantumdot`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #115; the topics atoms and light). Six vials of one
+substance, cadmium selenide, in grains of 2 to 7 nm: under an ultraviolet lamp the smallest glow blue, the largest red.
+The reader lets a grain grow, picks a vial or sets the size, and sees beside it what a box with an electron in it says.
+The page's question: "Wie kann ein einziger Stoff in so vielen Farben leuchten?" Its answer: the electron in the grain
+is a wave between walls; the narrower the room, the shorter the wave, the more energy, the bluer the light. No model at
+the museum: the Explorer list of 2026-12-17 has nothing on quantum dots, so the page names no museum. Title "Die Farbe
+kommt von der Grösse", short "Quantenpunkte"; `en` "The colour comes from the size".
+
+**The model** (`domain/experiments/quantum_dots.py`, the page `quantumdot`). **The colour is measured**: the curve of
+Yu, Qu, Guo and Peng (2003), diameter from wavelength as a polynomial of the fourth degree, turned round by halving
+between 400 and 680 nm. **The box beside it** is Brus' formula: the large crystal's gap of 1.74 eV, plus
+`h²/(8R²)·(1/m_e + 1/m_h)` for shutting in electron and hole (0.13 and 0.45 electron masses), less
+`1.8·e²/(4πε₀εR)` for their attraction (`ε` = 10.6). **The waves drawn** are the round ones, `sin(nπr/R)/(nπr/R)`, whose
+energies are those of a straight box as long as the radius. **The atoms** are the ball's volume times the density over
+the mass of a pair. **The colours' names** end where Wikipedia's table "Spectral color" has the CRC Handbook's limits;
+the article itself calls such limits very subjective. No route: the page asks the port; no time loop, how fast the grain
+grows is the picture's.
+
+**What checking found** (2026-12-23). **The grains are not ground**, as the row had it: they grow in hot liquid, and
+samples taken out one after another are the row of sizes (the Nobel committee's background). **"A few thousand atoms"
+holds for the larger ones only**: 153 at 2 nm, 517 at 3, 2393 at 5, 8077 at 7.5. **The box gets the numbers wrong**, not
+just at the smallest grains: 0.04 eV too high at 7 nm, 0.20 at 5, 0.97 at 3, 2.5 at 2; Ferreira and others name the
+infinitely high walls as the main reason. So the page takes its colours from the measured curve and shows the box beside
+it. **The curve holds for the light swallowed**, not for the light sent out: in three samples of 2007 that is 10, 16 and
+35 nm redder, and the page says so and does not draw it. **The catalogue is no independent witness**: a maker's six
+vials lie within 4 nm of the curve, probably because he sized them with it; the three samples of 2007, sized by another
+group under its own microscope, lie on it within their ± 0.2 nm. Wisconsin's page writes the confinement term with `r`
+where it must be `r²`; Wikipedia's "Brus equation" has the square, and so has the engine.
+
+Read: English Wikipedia's "Quantum dot", "Brus equation", "Particle in a box", "Finite potential well", "Cadmium
+selenide" and "Spectral color"; MRSEC Education Group, University of Wisconsin–Madison, "Synthesis of Cadmium Selenide
+Quantum Dot Nanoparticles", and the University of Connecticut's laboratory manual, which give the same curve digit by
+digit; US patent 10,831,066 B2 (Sharp), table 1, for the vials; A. S. Masadeh and others, Phys. Rev. B 76, 115413 (2007,
+arXiv 0704.1288), table I, and its fig. 2 read off to about 5 nm; D. L. Ferreira and others, arXiv 1710.01376; the Nobel
+Prize in Chemistry 2023, scientific background, popular information and press release. **Not read**: Yu and others' paper
+itself, the maker's own pages (no answer).
+
+**What it shows.** 2 nm 457 nm, 2.2 nm 483, 2.5 nm 515, 3.25 nm 560, 5 nm 609, 6.95 nm 640, 7.5 nm 647. A quantum of
+light has 2.57 eV at 2.2 nm and 1.94 at 6.95; the box says 4.60 and 1.98. The large crystal's gap would be 713 nm. At
+2.5 nm the box asks for 3.93 eV, ultraviolet, where 2.41 are measured and green glows.
+
+**The page.** "Ein Korn, das wächst": the vial over its lamp, one grain with a bar of 1 nm to the same scale, a ruler of
+sizes with the maker's six vials; the grain as a box with both waves, the next level dashed, and two arrows from naught,
+the box's quantum and the measured one. Run, six vials, one slider; a status of two sentences (the colour; the box nearly
+right up to 0.1 eV, too high beyond); four figures. "The trick": energy over size, the measured curve in its colours, the
+box, the vials as brackets, the samples as dots. The atoms' honeycomb is a hint, and the caption says so; it also says
+that a screen shows the last two vials in the same red. The page adds five equations (three in the mathematical
+background, two in how it is computed), eleven with the checks'. No sound, nothing stored. The preview lets the grain
+grow over and over.
+
+**Left out, and said:** the walls' finite height, the grains' shape, the layer on their surface, warmth, and that the
+grains in a vial are never all alike. The Nobel Prize of 2023 (Yekimov, Brus, Bawendi), QLED screens and that cadmium
+selenide is carcinogenic each get a sentence or two.
+
+**Checked by** `tests/unit/test_experiment_quantumdot.py` (20 tests): every figure above, the vials and the samples on
+the curve, the round wave's energy, the refusals. `quantumdot-page.test.tsx` (6 tests) and `simulate.test.ts` (4 tests)
+for the page and the port.
+
+**Its checks** (six, `domain/checks/quantumdot.py`; read on 2026-12-23): `vial_blue`, 2.2 nm for the maker's 480 ± 10 nm,
+0.7 % off; `vial_red`, 6.95 nm for 640 ± 10, on the spot; `sample_2007`, 3.5 nm for 563 nm, 1.1 % off within 2 % for the
+microscope and the reading; `electron_level`, derived: 2.39 eV for the electron alone at 2.2 nm; `box_sum`, derived: the
+whole box at 5 nm, 2.24 eV, where 2.04 are measured; `atoms`, derived: 2393 in a grain of 5 nm.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Two coins that made no agreement (`experiments.entangled`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #118). Two partners in two
+booths may not talk. Each round deals each a card, circle or star; each lays a coin, heads or
+tails. They win if the coins are the same, except at two stars, where they have to differ. The
+reader sets a plan and finds that none wins more than three rounds in four; then gives the two
+an entangled pair of photons and turns the filters: 85.4 in a hundred. **No model at the museum**:
+none of the exhibit list's 514 entries is about entanglement or a game of this kind. Title "Zwei
+Münzen, die sich nicht absprechen", short "Verschränkt"; `en` "Two coins that made no agreement".
+
+**The model** (`domain/experiments/bell_inequality.py`, the page `entangled`). The
+Clauser–Horne–Shimony–Holt inequality as a game (Cleve, Høyer, Toner and Watrous 2004): `a ⊕ b =
+x ∧ y`. **Plans**: all sixteen pairs, each lost at an odd number of the four pairs of cards
+(derived). **The pair**: `(|00⟩ + |11⟩)/√2` behind a filter each; the four outcomes come from the
+state's amplitudes, not from the closed `cos²(α − β)`, so that each partner's coin stays fair is
+a result. **Noise**: a Werner state of weight `V`; it beats the plans from `1/√2` on. **The
+laboratories' sum** `S = 8(w − 1/2)`, at most 2 for a plan and `2√2` for a pair. **Luck**: the
+binomial tail with 3/4. **A note in each pocket** (the trick): one direction drawn by chance,
+heads within 45° of it, gives the straight line `1 − θ/90°` (derived). A round is three draws
+from a seed (Mulberry32). To draw it the program looks at both cards, which the partners may not;
+the page says so and why it cannot do otherwise. Bounds: angles −90° to 90°, 10,000 rounds.
+
+**What checking found.** Wikipedia's "CHSH inequality" counts "at most 8" pairs of plans in the
+sentence that gives four plans to each player; there are sixteen. The article "CHSH game" is a
+redirect to it. Aspect's 2.697 ± 0.015 of 1982 was dropped (its abstract was not read), as were
+the Nobel prize and Tsirelson's paper itself, which the page only names. Delft's 196 wins in 245
+trials are in the caption of its figure 4: 80.0 %, `S` = 2.40 by the count and 2.42 from the four
+separate averages. The binomial tail gives 0.03908, the paper's own "complete analysis" 0.039.
+Zurich's win share, 75.9 %, is converted from its `S`, not counted there. Bell's paper of 1964 at
+CERN stands behind a bot check and was not read; the straight line is derived and tested by
+counting directions.
+
+**What it shows.** Eight pairs of plans win three pairs of cards of four, eight win one. The
+pair: 85.4 % at every pair of cards, `S` = 2.83, 158 rounds until it lies three standard errors
+above the best plan on average; ten wins in a row the best plan has in one attempt in 18. At one
+step of 22.5° the pair loses 14.6 % of the agreement, a note 25 %; at three steps 85.4 % against
+75 %. The first thousand rounds: 748 won with a plan, 865 with the pair. Turning all four filters
+together changes nothing.
+
+**The page.** "Win without a word": the two booths with card, slip or filter, coin and verdict;
+the wins at each pair of cards beside their chances; the share won over the rounds, in powers of
+ten, with 75 and 85.4 % as lines. A plan or a pair; four coins to choose, or four angles, the
+entangled share and "Best filters". Run starts at two rounds a second and speeds up; +1, +100;
+restart deals new cards. The scene holds each round 0.45 s, so nothing flickers. A status line,
+seven figures. **Nothing is held**: a button gives the pair, and it starts at the best filters.
+"The trick" draws the sixteen pairs of plans and the curve against the straight line. The
+mathematical background shows the two laboratories between 75 and 85.4 %, and says what the
+experiments speak against and that the interpretations part there. Topics atoms and quanta,
+chance, information; no lesson. **No route**: the defaults carry the start and the seed; the
+port (`simulate/entangled.ts`) is held to the engine. The page adds eight equations, fourteen
+with the checks'. No sound.
+
+**Left out, and said:** lost particles and missed ones, the time a signal would need, how a pair
+is made.
+
+**Checked by** `tests/unit/test_experiment_entangled.py` (16 tests): every figure above; the
+mixtures of plans; a search over the filters; the notes' line by counting; the fair coins at any
+angle; ten thousand rounds against the chances; the tail against exact binomials; the refusals;
+the checks' words. The case of Delft runs a seed chosen to come out at 196 of 245, and says so.
+`entangled-page.test.tsx` (6 tests) and `simulate.test.ts` (4 tests).
+
+## Where does the wax go? (`experiments.candle`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #96; the topics chemistry and heat). A candle burns on
+a balance. In the open the balance falls; with a catcher over the flame that keeps the fumes it rises; under a closed
+glass it does not move, and the flame is soon out. The page's question: "Was bleibt von einer Kerze, wenn sie
+abgebrannt ist?" Its answer: all of it, as carbon dioxide and water vapour, and these weigh more than the wax, by the
+oxygen its atoms joined up with. No model at the museum: none of the 514 entries of the Explorer list of 2026-12-17 has
+a candle's burning (the one that names candles, the grease-spot photometer, compares lights). Title "Wohin geht das
+Wachs?", short "Kerze"; `en` "Where does the wax go?".
+
+**The model** (`domain/experiments/candle_flame.py`, the page `candle`). **The burning** (`per_gram`): one molecule for
+each wax, C₂₅H₅₂ for paraffin, C₁₈H₃₆O₂ (stearic acid) for stearin, C₄₆H₉₂O₂ for beeswax, burnt altogether to carbon
+dioxide and water, `x + y/4 − z/2` molecules of oxygen for each. **The balance** (`figures`): minus the wax, plus the
+oxygen, or nought. **The heat** goes by the oxygen, 12.7 kJ a gram. **The closed glass** (`air_out_s`): dry air at 20 °C
+and one atmosphere, mixed throughout, the flame at the same rate until oxygen is down to a set share, 14 % to begin
+with; the share is that of the gas without its water, which counts as dew. Closed formulas, no steps. No route.
+
+**What checking found** (2026-12-23). The row's 3.1 g of carbon dioxide and 1.3 g of water a gram hold (3.12 and 1.33),
+as do 60 to 80 W for 5 to 6 g an hour. **"Goes out at 16 to 17 % of oxygen" did not**: Kempa (1967), as the Royal
+Society of Chemistry reports him, has about 14, the University of Bayreuth 10 to 14; a teacher's blog at the NSTA found
+that a lighter would not light again below 17, which is another question. So the share is a slider from 10 to 17 %.
+**The water that climbs in the glass** is told by the model's own count (25 molecules for 38, the gas 2.5 % smaller, not a
+fifth) and by Birk and Lawson (1999); how high it climbs is not computed. **The light** was left out: little of it is
+sourced in the same place as the heat. **The catcher is a real school experiment**, with caustic soda or soda lime;
+its measured gain is not printed, only that the weight grows steadily. Read: Faraday, *The Chemical History of a
+Candle* (Project Gutenberg 14474); Hamins, Bundy and Dillon, *J. Fire Prot. Eng.* 15, 265 (2005), NIST's copy; G. Lange,
+*Feuer und Flamme* (Universität Rostock 2008), experiment 18; W. Wagner, Universität Bayreuth, the candle in a closed
+space (Internet Archive); the RSC's "The candle in the bell-jar"; CIAAW's abridged atomic weights 2024; English
+Wikipedia's "Candle", "Paraffin wax", "Alkane", "Stearic acid", "Beeswax", "Atmosphere of Earth", "Limiting oxygen
+concentration" and "Conservation of mass"; German Wikipedia's "Kerze", "Teelicht" and "Paraffin". Not read: Kempa 1967
+(a book); Birk and Lawson, *J. Chem. Educ.* 76, 914, and Krnel and Glažar, 78, 914, behind a paywall, the first known by
+the closing passage pslc.ws quotes.
+
+**What it shows.** A gram of paraffin takes 3.45 g of oxygen and becomes 3.12 g of carbon dioxide and 1.33 g of water,
+4.45 g before and after; its carbon dioxide fills 1.7 L, some 1500 times the wax's space. Stearin takes 2.92 g,
+beeswax 3.21. A candle of 50 g leaves 156 g of carbon dioxide and 66 g of water, takes 172 g of oxygen out of some 620 L
+of air and gives 77 W for 7.9 h. In 3 L of air the flame is out after 48 s, with 0.084 g burnt and two thirds of the
+oxygen left. Under 150, 250 and 400 mL a tealight of 35 W lasts 5.3, 8.8 and 14.1 s at 14 %, 8.2, 13.7 and 21.9 s at 10 %;
+the experiment has about 6, 9 and 13. Both values are assumed, and the page says that the closeness proves little.
+
+**The page.** "Eine Kerze auf der Waage": the candle as tall as what is left of it, its reading since it was lit, the
+fumes rising as molecules, the catcher filling or the glass over it; beside it the balance over the hours, both ways, or
+the oxygen in the glass over the seconds with the share that is left over in grey. Run, Restart and "Bis sie aus ist"; ten
+minutes a second, five seconds a second under the glass. Three ways, three waxes, sliders for the time, the rate, the
+candle or the glass and its last oxygen; a status that says what the balance shows and why; seven figures. "The trick": a
+gram of wax with its oxygen over what it becomes, two bars of equal length in the colours of their atoms. The page
+adds five equations (four in the mathematical background, one in how it is computed), eleven with the checks'. No
+sound, nothing stored. The preview runs with the fumes caught.
+
+**Left out, and said:** soot and carbon monoxide, the wick, the first minutes until the flame is steady, the stale air
+right at the flame and its growing smaller, and the pull of the rising warm air on the balance. No word on how to do any
+of it at home.
+
+**Checked by** `tests/unit/test_experiment_candle.py` (22 tests): every figure above; the atoms on both sides; that no
+glass of the page outlasts a candle; the refusals; the six checks held to their words. `candle-page.test.tsx` (6 tests)
+and `simulate.test.ts` (3 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/candle.py`; read on 2026-12-23): `co2`, 19.65 g in an hour, by the alkanes' general
+equation; `faraday`, his 6 parts of carbon to 22 of carbonic acid; `gain`, derived: the balance 21.72 g up with the fumes
+caught; `heat`, Hamins' 77 ± 9 W; `stearin`, derived: its heat from the oxygen against its measured heat of combustion
+less the vapour's; `beaker`, the tealight's 13 s under 400 mL against 14.1, 20 % allowed.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## The black pen is many-coloured (`experiments.chromatography`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #100; the topics chemistry and chance). A stroke of a
+black pen near the foot of a paper strip, the foot in water: the water climbs, takes the colour along, and the black
+comes apart into blue, red and yellow. A second black pen, mixed of other dyes, looks the same dry; a green one has two
+dyes, a red one one, and stays one spot. The page's question: "Woraus besteht schwarze Tinte?" Its answer: it can be a
+mixture of coloured dyes, which between them swallow nearly all the light, and which they are differs from pen to pen.
+No model at the museum: none of the 514 entries of the Explorer list of 2026-12-17 separates an ink. Title "Der schwarze
+Stift ist bunt", short "Schwarzer Stift"; `en` "The black pen is many-coloured".
+
+**The model** (`domain/experiments/paper_chromatography.py`, the page `chromatography`). **The water** (`front_mm`): 130
+mm in 30 minutes for Whatman's paper no. 1, and the square root of the time (Lucas and Washburn). **The dyes**
+(`retardation`): a dye with `k` times as long on the paper as in the water gets `Rf = 1/(1 + k)` of the water's way past
+the stroke; the reader's hold multiplies every `k`. **The lots** (`spot`): the way in pieces of 0.5 mm, at each of which
+a molecule rides along with the chance Rf or stays, so the variance grows by `step·way·Rf(1 − Rf)` on top of the
+stroke's own; a width is four standard deviations. **Apart** (`resolution`, `astray`): twice the distance over the sum
+of the widths, from 1.5 on, when 0.13 % of each still lies past the border. Closed formulas, no steps; 150 molecules a
+dye are drawn by lot beside them (`drawn`, Mulberry32). No route.
+
+**What checking found** (2026-12-23). **The dyes are invented**, and the page says so: no readable table of Rf values
+for real pens' dyes on paper in water was found, so the row's "real dyes" went. **So is the half millimetre**, on which
+the widths hang; the reader has it on a slider. **"The spots widen as the root of the way"** holds with equal pieces of
+way. With a constant rate of clinging and letting go in each second the slowing water would make the pieces unequal; the
+page says that this is left out. **Why a dye clings to paper in water at all** has no simple account: Chemguide, which
+explains the other solvents by partition, writes that it found none for water, and the page passes that on instead of
+the usual "some like the paper better". **Tsvet's dates disagree**: English Wikipedia has the method invented in 1900,
+the German one published in 1903; both have the word in print in 1906, which is the year the page gives, with "around
+1900" for the rest. **The dot became a stroke** across the strip, since the model has one direction. Read: English
+Wikipedia's "Paper chromatography", "Retardation factor", "Washburn's equation", "Resolution (chromatography)",
+"Binomial distribution", "Thin-layer chromatography", "Chromatography", "Mikhail Tsvet" and "68–95–99.7 rule"; German
+Wikipedia's "Papierchromatographie" and "Michail Semjonowitsch Zwet"; D. Harvey, *Instrumental Analysis* (LibreTexts)
+26.3 and 26.4; Espinosa et al., *Talanta Open* 6, 100142 (2022); Kalish, Tan and Tsutsui, *Micromachines* 11, 773
+(2020); Fu et al. (PMC3228841); Sánchez, arXiv:2511.15088, which sums up Giddings and Eyring; Chemguide on paper
+chromatography; the Royal Society of Chemistry's leaf and ink practicals. Not read: Giddings and Eyring 1955 itself
+(paywall); two paper makers' product pages, one behind a bot check, one timed out.
+
+**What it shows.** The water is at the stroke after 24 s, 65 mm up after 7.5 minutes, 130 after 30. With the water 100
+mm past the stroke the dyes are 70, 50 and 30 mm along, blue 13.1 mm wide, red 14.3. Blue and red are 5 mm apart and 7.1
+mm wide at 25 mm of way, 20 and 13.7 at 100. The black pen is apart after 25.8 minutes and 105 mm, the second one after
+20.2, the green one after 3. A hold four times as firm, or a quarter as firm, leaves the black pen's dyes together after
+all 40 minutes: too firm is as bad as too loose.
+
+**The page.** "Ein Strich im steigenden Wasser": the strip in its glass, wet up to the water's front, the dyes as bands
+as dark as their bell curves are high and laid over one another by multiplying, so that the black is made by the drawing
+and not painted; beside it, at the same height, each dye's molecules under its curve with its Rf. Run, Restart, a new
+draw and "Bis sie getrennt sind"; two minutes a second. Four pens, sliders for the time, the paper's hold, the stroke's
+width and the way per lot; a status that says where the water is and whether the closest two are apart, and when these
+settings never part them; up to eight figures. "The trick": the distance of blue and red, a straight line, over their
+width, a curve that bends over, with the stretch where they are apart in grey. The page adds six equations (four in the
+mathematical background, two in how it is computed), twelve with the checks'. No sound, nothing stored. The preview runs
+with the stroke coming apart.
+
+**Left out, and said:** the slowing water's effect on the pieces, gravity, evaporation, colour running sideways, the
+tails of real spots, and why a dye clings.
+
+**Checked by** `tests/unit/test_experiment_chromatography.py` (24 tests): every figure above; the molecules' mean and
+spread against the formula; that a longer way continues the shorter one; the refusals; the six checks held to their
+words. `chromatography-page.test.tsx` (7 tests) and `simulate.test.ts` (4 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/chromatography.py`; read on 2026-12-23): `water`, 65 mm in a quarter of the time;
+`held`, 25 mm with `k` = 3; `tosses`, derived: 100 lots at ½ make 10 mm of width, 3000 drawn molecules 10.2, 4 %
+allowed; `neighbours`, a resolution of 1.48; `four_times`, twice the resolution at four times the way; `overlap`,
+LibreTexts' 0.13 % at 1.5 against 0.135, 5 % allowed.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Up or down, never between (`experiments.spin`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #117). Silver atoms fly out of
+an oven through a slit, along a magnet's edge and onto a plate: two lines, and next to nothing in
+the middle. The reader turns the magnet (still two), sends little arrows that may point anywhere
+instead (one band, fullest in the middle), and puts two or three magnets in a row: up, sideways,
+up again, and half come out down. **No model at the museum**: nothing among the exhibit list's
+514 entries shows it. Title "Oben oder unten, nie dazwischen", short "Spin"; `en` "Up or down,
+never between".
+
+**The model** (`domain/experiments/stern_gerlach.py`, the page `spin`). **The push** `F = ±μ_B·G`,
+one gradient everywhere. **The way** `z = ½·(F/m)·(L/v)²`, the plate at the magnet's end as in
+1922. **The speeds** of a beam out of a small hole: with `x = mv²/2kT` the share `x·e^(−x)`, two
+draws an atom; the figures are the middle atom's, which half the beam outruns. **The arrows**:
+`cos α` even between −1 and 1, kept while the arrow goes round the field. **The middle**: of the
+atoms `e^(−a)`, of the arrows `(1 − e^(−a))/a` land in the strip where all land without a
+gradient, 0.06 mm wide (derived). **The chain**: `cos²(θ/2)` from one magnet to the next; the
+beam against the arrow is stopped, and the sorting is taken as perfect. Bounds: 0 to 20 T/cm, 970
+to 1300 °C (silver melts at 962), angles 0 to 180°, 100,000 atoms. A seed (Mulberry32).
+
+**What checking found.** The middle atom's lines stand 0.193 mm apart, Gerlach and Stern read
+0.20; with the beam's root-mean-square speed it is 0.16. So the agreement is not to be sold as
+exact, and the page says so. The middle is not empty in the model: 7 atoms of 100, the fastest,
+against 35 arrows; Gerlach and Stern "found no evidence for non-deflected atoms". The slit's
+image was 0.06 mm at its narrowest; Schmidt-Böcking et al. misprint the slit's 0.03 to 0.04 mm as
+0.3 to 0.4. Magnets in a row were not in the experiment of 1922: the first came around 1930 in
+Stern's institute, and Frisch and Segrè (1933) saw a quarter of the atoms flip at most; the
+page calls its chain a textbook's. The Feynman Lectures (III, 5 and 6) stand behind a bot check
+and were not read.
+
+**What it shows.** 9.3·10⁻²¹ N, 5300 times the weight; 574 m/s, 61 µs, 0.10 mm aside. In the
+middle 6.8 % of the atoms and 34.6 % of the arrows. From one magnet to the next 3/4 at 60°, 1/2 at
+90°, none at 180°. The first 500 atoms: 265 with the arrow, 235 against, 46 in the middle; of 500
+arrows 180.
+
+**The page.** "Send the atoms": the beam from the side, with a dial over each magnet that shows
+its arrow seen along the beam; the plate to scale, a dot for every atom, turned with the last
+magnet. Run sends fourteen a second, 500 at once, at most 3000. With two or three magnets the
+gradient, the oven and the arrows step aside: it is about the answers there. A status line; six
+figures, three with more magnets. **Nothing is held.** "The trick" draws both densities, the
+mathematical background the share over the angle. Topics atoms and quanta, chance; no lesson. **No route**: the defaults carry the start and the
+seed; the port (`simulate/spin.ts`) is held to the engine. The page adds five equations, eleven
+with the checks'. No sound.
+
+**Left out, and said:** the steeper gradient at the edge, the slit's ends where the lines meet,
+the slowest atoms that would hit a pole, and how measuring comes to one answer; the
+interpretations part there, and the page names none.
+
+**Checked by** `tests/unit/test_experiment_spin.py` (19 tests): every figure above; the path
+stepped; the closed shares and densities against the atoms drawn; the refusals; the checks'
+words. `spin-page.test.tsx` (7 tests) and `simulate.test.ts` (3 tests).
+
+## Why salt melts ice (`experiments.saltice`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #98; the topics chemistry and heat). A hundred grams of
+ice at 0 °C in a glass; salt is sprinkled on it, the ice melts, and the thermometer falls to −21.1 °C and no further. The
+page's question: "Macht Salz das Eis warm?" Its answer: no; salt lowers the temperature at which ice can last beside
+water, and as melting takes heat that nobody else gives, ice and brine give it and grow colder. No model at the museum:
+the 514 entries of the Explorer list of 2026-12-17 have ice that forms («Eisblumen») and dry ice («Icy Bodies»), nothing
+that salt melts, so the page names no museum. Title "Warum Salz das Eis schmilzt", short "Salz auf Eis"; `en` "Why salt
+melts ice".
+
+**The model** (`domain/experiments/freezing_point.py`, the page `saltice`). **The freezing curve** (`freezing_c`): the CRC
+Handbook's 19 rows with straight lines between them, down to the eutectic point, 23.3 % and −21.1 °C; the textbook's
+`ΔT = i·K_f·b` (`line_c`) is drawn beside it. **The glass** (`figures`) lets no heat through and is at rest at every
+moment: its heat content is what it was plus the heat let in from the room. With ice and salt both left it is at −21.1 °C
+and the balance gives the ice melted; with the salt all dissolved, the temperature is found by halving, 60 times. Heats of
+solution and the brine's heat capacity are Clarke and Glew's at 0 °C, carried down with fixed heat capacities. **The road**
+(`ice_per_salt`): where the ground holds the temperature, a gram of salt melts `(100 − p)/p` grams. No route, no time.
+
+**What checking found** (2026-12-23). The row's −21.1 °C, 23.3 % and 1.86 K·kg/mol hold. **Fahrenheit's zero** as the cold
+of salt and ice was dropped: his brine was *sal ammoniac*, not table salt. Sugar was left out. The straight line is up to
+10 % too much below about 18 % of salt and then too little, 19.3 instead of 21.1 at the end. The two evaluated curves, CRC
+and Clarke and Glew, differ by 0.21 K at most (at 23 %). The University of Illinois's "roughly 1/6 of the ice" for −18 °C
+is an eighth in this model, and the page says so. The winter services' chart lies within 5.4 % of the curve but for 30 °F,
+where it is 13 % lower. Oró et al.'s 233 kJ/kg is quoted there from I. Martínez's course pages, which did not answer; the
+same table has 222 for 22.4 %. Read: Clarke and Glew, *J. Phys. Chem. Ref. Data* 14, 489 (1985), tables 16 B, 25 B, 26 B;
+Archer, the same journal 21, 793 (1992); Oró et al., *Applied Energy* 99, 513 (2012), table 1; University of
+Wisconsin–Green Bay, *Materials*, figure 4; the Minnesota Stormwater Manual's "Lowest practical melting temperature";
+Tiefbauamt Graubünden, *TBA-Info* 67 (2006); Eawag's fact sheet on road salt (2011); Illinois's "Ask the Van" 1580;
+English Wikipedia's "Sodium chloride" and its data page (the CRC's rows), "Freezing-point depression", "Cryoscopic
+constant", "Enthalpy of fusion", "Table of specific heat capacities", "Eutectic system", "Road salt", "Calcium chloride"
+and "Fahrenheit". Not read: the CRC Handbook itself; FHWA 95202 (no answer); a page of Minnesota's LTAP (refused, not got
+round); Bodnar 1993 (behind a paywall).
+
+**What it shows.** Five grams of salt: −21.1 °C at once, 14.4 g of ice melted, 4.4 g of salt dissolved, for 4.8 and 0.2 kJ,
+which is what the contents give as they cool. Ten or forty grams take it no further; one gram stops at −9.8 °C, three at
+−17.3. Ice colder than −21.1 °C does not melt at all. Ice alone takes 33.4 kJ from the room to be gone. On the road a gram
+melts 11.7 g at −5 °C, 6.1 at −10 and 3.3 at −21.1; 15 g on a square metre at −5 °C melt a layer of 0.19 mm. The chart
+gives five minutes at −1 °C and an hour at −9 °C.
+
+**The page.** "Salz ins Glas": the glass with its cubes, brine and the salt that lies there, the thermometer, and on the
+thermometer's scale the diagram with the brine as a dot on the freezing curve and, dashed, how strong it would be with
+everything melted and dissolved. Run lets the room's heat in until the ice is gone; Restart; «+5 g Salz»; sliders for the
+salt (0 to 40 g), the ice at the start (−25 to 0 °C) and the heat; seven status lines; six figures. The trick's chart has
+the ice a gram of salt melts over the ground's temperature with the winter services' dots, grey where salt is no longer
+called effective. The page adds four equations (three in the mathematical background, one in how it is computed), ten with
+the checks'. No sound, nothing stored. The preview sprinkles 30 g and lets the ice melt.
+
+**Left out, and said:** how long it takes, the stirring, that solid salt builds water into its crystals in the cold
+(hydrohalite), and the glass's own warmth.
+
+**Checked by** `tests/unit/test_experiment_saltice.py` (13 tests): every figure above; the balance of heat written out
+again in every state; 23 of Clarke and Glew's values; that heat never cools the glass; the winter services' chart; the
+refusals; the six checks held to their words. `saltice-page.test.tsx` (7 tests) and `simulate.test.ts` (4 tests) for
+the page and the port.
+
+**Its checks** (six, `domain/checks/saltice.py`; read on 2026-12-23): `coldest`, −21.12 °C (Ullmann, by Wikipedia);
+`twenty`, brine of 20 % at −16.611 °C (Clarke and Glew); `line`, a gram's straight line, −0.637 °C, a tenth off by its
+nature; `gram`, 3.2 g of ice to a gram at −6 °F (the winter services' chart); `store`, 233 J/g for all the ice at −21.1 °C
+(Oró et al.); `closed`, derived: 14.45 g melted in the closed glass, by the balance of heat.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Cold slows the glow (`experiments.glowstick`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #95; the topics chemistry and heat). Two glow sticks
+are snapped at the same moment, one in ice water, one in hot water: the hot one is bright and soon dark, the cold one
+faint for hours. The reader sets both temperatures, the time and the energy the reaction needs. No model at the museum:
+the Explorer list has nothing on glow sticks or on how fast a reaction goes, so the page names no museum. Title "Kälte
+bremst das Leuchten", short "Knicklicht"; `en` "Cold slows the glow", short "Glow stick". The page's question: "Warum
+hält Milch im Kühlschrank länger?"
+
+**The model** (`domain/experiments/arrhenius_rate.py`, the page `glowstick`). Arrhenius' `k = A·e^(−E/RT)`, always as a
+ratio to the same stick at 22 °C, so `A` drops out (`pace`); the store fades at first order (`half_min`, `brightness`,
+`given`) and the light is as strong as the reaction is fast, so every stick gives the same light in all. `E` is 56.4
+kJ/mol (Shakhashiri), the halving time at 22 °C 100 minutes (from Task's sticks); `level_min` is the minute both are
+equally bright, `faint_min` the one at which a stick falls under 1 % of a fresh one at 22 °C. Bounds: 0 to 70 °C, 20 to
+120 kJ/mol. No route.
+
+**What checking found** (2026-12-23). **"For days"** in ice water became "almost two days" and **"minutes"** in hot
+water a halving in 7 minutes and near darkness after a good hour. **The rule "two to three times for ten degrees"**
+needs 53 to 84 kJ/mol from 25 to 35 °C, not 50 to 80. **Measured energies differ**: 49 to 66 (Bindel), 53.0 to 74.0 (a
+class), 56.4, and 105 (Roser and McCluskey), which would make 88 times 4100. **Real sticks are not first order**: Task's
+14 are 41 % above the line after 3 minutes and within 9 % of it from 30 to 210; his room's temperature he does not
+give, 22 °C is assumed. **Nor do they follow one Arrhenius line**: after an hour at 10 °C they gave a fifth of the light
+at 21 °C where the model says half, and at 27 °C no more than at 21. The page says all of this. **Milk** is not one
+reaction: Xu and Sun's 66.7 kJ/mol (one sample a temperature) gives 4 times as long at 5 as at 19 °C, Ziyaina and others
+found 30 times. Task's figures were read by eye. Read: J. Clark, "Rate constants and the Arrhenius equation"
+(chemguide); University of Oregon, "Lightstick Reaction Rates versus Temperature", and UC San Diego, Demo 16 (both in
+the Internet Archive); Smith and Kraft, AACT lesson plan and Chemistry Solutions, September 2018; Tactical Night Vision
+Company on Cyalume sticks; H. L. Task, 1998, DTIC ADA430634; Xu and Sun, Journal of Emerging Investigators 2022;
+Ziyaina and others 2018 (abstract only); the Swiss food safety office's sichergeniessen.ch; English Wikipedia's
+"Arrhenius equation", "Glow stick" and "Q10". Not read, and given after these: Shakhashiri 1983, Bindel 1996, Roser and
+McCluskey 1999.
+
+**What it shows.** At 0 and 60 °C the hot stick starts 88 times as bright, though the absolute temperature is only 22 %
+higher; both are level after 47 minutes; the hot one is nearly dark after 76 minutes, the cold one after 42 hours. One
+molecule in 61 billion has the energy at 0 °C, one in 0.7 billion at 60 °C.
+
+**The page.** "Zwei Stäbe, zwei Temperaturen": the sticks in their beakers in a dark room, how strongly they shine
+drawn by the logarithm of the brightness; below each its temperature, brightness, halving time and a bar of the light
+given. A hundred hours pass in twenty seconds, each as many times later as the one before. Then the brightness over the
+time. Run, Restart, «Gleich hell», four sliders, a status (alike, the warmer brighter, level, the cooler brighter, the
+warmer burnt out, both dark) and four figures. "The trick": the share of molecules over the energy at 0 and 60 °C, the
+same light in all, and milk; whether a food is safe the page does not say. "How it is computed": the measured sticks
+and the line. Lesson `first_order`. The page adds six equations (four in the mathematical background, two in how it is
+computed), twelve with the checks'. No sound, nothing stored.
+
+**Left out, and said:** the dye, whose own glow may change with the temperature, the liquid that thickens in the cold,
+and the time a stick takes to be as warm as the water. Above 50 °C the 56.4 are carried on untested.
+
+**Checked by** `tests/unit/test_experiment_glowstick.py` (13 tests): the page's figures; the level minute; the same
+light in all, summed; the fading against its equation stepped (Runge–Kutta); the rule of thumb's bounds; the measured
+sticks; the milk; the sliders' ends; the refusals; the six checks. `glowstick-page.test.tsx` (6 tests): the views and
+twelve legends; level, the cold one ahead, burnt out, dark; two alike; two "Set it up"; the time running; the preview.
+`simulate.test.ts` (3 tests) holds the port to the engine.
+
+**Its checks** (six, `domain/checks/glowstick.py`; read on 2026-12-23): `share`, Clark's 1.21 in a billion at 20 °C and
+50 kJ/mol, within 3 %; `double`, his 2.38 to 1.21 for ten degrees, within 1 %; `cooler` and `warmer`, a seller's twice
+as long at 14 and twice as bright at 34 as at 24 °C, within 12 %; `milk`, 404 hours at 4 °C for 53 at 25 °C, within 2 %;
+`school`, a class's mean of 58.6 kJ/mol, within 5 %.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Balls that order themselves (`experiments.packing`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #97; the topics chemistry and geometry). A single layer
+of 195 equal balls between two panes is shaken and comes to rest, each ball with six neighbours at best. The reader sets
+how strong the shaking is and how long it fades, stops it at once, lays the balls by hand in squares or in rows, and
+takes balls out. After a stop at once there are small patches with cracks between them, after a long fade one large
+grain, as in metals. Title "Kugeln, die sich von selbst ordnen", short "Kugelpackung"; `en` "Balls that order
+themselves". Inspired by the museum's exhibit on crystals (Explorer id 3219, by Ward Fleming): small balls are shaken and
+settle into regular patterns, never quite perfect. The page shows the same thing and adds the fade, the metals and Kepler.
+
+**The model** (`domain/experiments/sphere_packing.py`, the page `packing`). **The tray** (`Tray`): hard discs 20 ball
+widths across and 14 high under weight, moved by Metropolis' rule from a seeded draw (Mulberry32): a step to a free place
+is taken always if it goes down and with `e^(−h/A)` if it goes up; the strength `A`, in ball widths, is the mean height
+of a lone ball. 3000 rounds make a second of the picture. **An attempt** (`attempt`, `plan`, `strength_at`): a second at
+full strength, a straight fade of 0 to 10 s, half a second without shaking. **The reading** (`look`): neighbours are
+nearer than 1.35 ball widths; the rows' direction is the angle of the sum of `e^(6iθ)`; a grain is balls with six
+neighbours whose directions differ by less than 10° from ball to ball; the covered share is measured in a window inside
+the tray along 50 lines a ball width. `ATTEMPTS` keeps a hundred attempts at strength 2, drawn on the page. No route: the
+browser reckons with the port (`simulate/packing.ts`), which gives the engine's places ball by ball.
+
+**What checking found** (2026-12-23). **"Random packing in the plane covers 82 to 84 %"** was dropped: no readable source
+gives it. **Salt's cube** was left to another page. **Copper's density from the atom's radius** became the density from
+the cube's side; the 8.935 g/cm³ in Wikipedia comes from the same cube, so NIST's 8.96 is what it is compared with.
+**Hales' proof** was announced in 1998, the one checked by computer was finished in 2014 and accepted in 2017. The first
+note on the lone ball, "about 1 %" off, was wrong; with 200,000 rounds it is up to 3 %. The rule gives no speeds: how
+long the fade takes in seconds is the picture's, not a real tray's. Read: English Wikipedia's "Circle packing", "Sphere
+packing", "Close-packing of equal spheres", "Random close pack", "Kepler conjecture", "Atomic packing factor", "Copper",
+"Gold", "Lattice constant", "Vacancy defect", "Grain boundary", "Crystallite", "Bubble raft", "Annealing", "Hexatic
+phase" and "Equation of State Calculations by Fast Computing Machines"; NIST's X-ray table 1; Reis, Ingale and Shattuck,
+"Crystallization of a quasi-two-dimensional granular fluid", 2006 (arXiv cond-mat/0603408); Engel and others, 2013
+(arXiv 1211.1645); the abstract of Bernard and Krauth, 2011. Not read: Feynman's Lectures II, chapter 30 (the site asked
+for a proof of being human, not got round); Bragg and Nye 1947; Metropolis and others 1953; Hales and others 2017.
+
+**What it shows.** Rows cover 90.7 % of the plane, squares 78.5 %; 48 balls stand 7.06 ball widths high in rows and 8 in
+squares. In space the same rows fill 74.05 %. Of the balls inside, 38, 61, 72, 78 and 84 % have six neighbours after a
+fade of 0, 1, 2, 4 and 8 s, means of twenty attempts; single ones scatter, 54 to 87 % at 4 s. The page begins after a
+stop at once: 65 of 148, 44 %, the largest grain 30 balls. Squares laid by hand break up under weak shaking; a gap in the
+rows is filled from above and is then missing further up. Copper comes out at 8.93 g/cm³ for 8.96, gold at 19.28 for
+19.32.
+
+**The page.** "Schütteln und zur Ruhe kommen lassen": the tray, each ball with six neighbours coloured by its rows'
+direction, the others inside grey, those at the edge pale; Restart, «Schütteln» (while it shakes «Sofort stoppen») and
+«Kugel heraus»; a press on a ball takes it out too; «Übereinander» and «Auf Lücke» lay them by hand. The hundred attempts
+over the fade with the reader's own as rings; two sliders; a status and four figures. "The trick": the two stacks side by
+side. The page adds five equations (four in the mathematical background, one in how it is computed), eleven with the
+checks'. No sound, nothing stored. For a reader who asked for reduced motion a shake shows its end alone.
+
+**Left out, and said:** friction, rolling and bouncing, and so the seconds of a real tray; that atoms attract each other;
+metals packed less densely, such as iron.
+
+**Checked by** `tests/unit/test_experiment_packing.py` (16 tests): every figure above, one attempt shaken again, no two
+balls in one place, the squares, the gap, the lone ball, the refusals, the checks' words. `packing-page.test.tsx` (5
+tests): the views and eleven legends, a shake stopped, the balls laid and taken out, three "Set it up", the preview.
+`simulate.test.ts` (6 tests) holds the port to the engine and shakes seven of the hundred attempts again.
+
+**Its checks** (six, `domain/checks/packing.py`; read on 2026-12-23): `rows`, π/(2√3) of the plane, within 0.5 %;
+`squares`, derived, π/4, within 0.2 %; `gap`, derived, six balls that miss one; `space`, π/(3√2); `copper`, NIST's 8.96
+g/cm³ from the cube's side, within 0.5 %; `alone`, derived, a lone ball at strength 0.5 as high on average, within 5 %.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## The eavesdropper who gives herself away (`experiments.photonkey`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #119). Anna sends Ben a key in single photons, each
+bit in the direction it vibrates, with one of two filter crosses, `+` or `×`; Ben picks his at random, and they keep
+the bits for which both had the same. The reader sits in between: reads a photon with either cross or lets it pass, or
+lets the listener work by the settings, and sees at the comparison what that has spoiled. **No model at the museum**:
+nothing among the exhibit list's 514 entries shows a key in single photons; its polarizers and its Caesar wheel are
+other exhibits' ideas. Title "Die Lauscherin, die sich verrät", short "Quantenschlüssel"; `en` "The eavesdropper who
+gives herself away". The names are those of `keys`, the way round without photons; the literature's Alice, Bob and
+Eve are named once.
+
+**The model** (`domain/experiments/quantum_key.py`, the page `photonkey`). Bennett and Brassard's protocol of 1984.
+**A filter**: `cos²(α − β)`, and the photon leaves it the way it answered. **The listener** measures and sends on what
+she read. Turned by `φ` against `+` she spoils `½·sin²2φ` of the kept `+` bits and `½·cos²2φ` of the `×` bits: a
+quarter in all at every angle, and with a coin between the crosses (derived). **Unseen** in `n` bits compared:
+`(1 − e)ⁿ`. **What she learns**: the bit's entropy taken away once the crosses are called out, half a bit at most.
+**The line's own faults** `f` join hers, `q(1 − f) + f(1 − q)`. **The key left** `1 − 2h(e)` (Shor and Preskill 2000).
+Eight draws a photon (Mulberry32, whose state only counts, so every photon stands alone). Bounds: 0 to 100 % read, 0
+to 45°, 0 to 15 % faults, 5 to 80 bits compared.
+
+**What checking found.** The quarter, the half bit and `cos²` stand in the paper of 1984 itself, read in its scan
+(arXiv:2003.06557); the 72 bits for 0.999999999 in Wikipedia's "Quantum key distribution"; the 11 % in Shor and
+Preskill's preprint. The task's 100 bits at 3·10⁻¹³ is right but no source has it; the page takes the 72. The record of
+421 km (Boaron et al. 2018, arXiv:1807.03222) used three states in time, not the four polarizations, on spools in a
+laboratory: 71.9 dB, 0.25 bits a second; the page says "a related method". Longer ones exist (1002 km, arXiv:2303.15795,
+another scheme), so it is not called the record. Geneva 2007: the line for counting votes in the October national
+elections, after phys.org's report of 29 November 2007; the university's own page refused the request and was not read.
+Fibre of 0.2 dB/km and the satellites are left out.
+
+**What it shows.** Half the photons kept, a quarter of those wrong. All of 20 bits agree in 3 of 1000 cases, of 72 in
+one of a thousand million. Between the crosses, at 22.5°, she reads 85 of 100 bits right instead of 75, and learns
+less: 0.40 against 0.50 bits. Reading a tenth spoils one bit in forty, unnoticed in six cases of ten with 20 bits. The
+key keeps 43 % at 5 % of errors, nothing from 11 % on. The page's first forty photons: 20 kept, 5 of them wrong (the
+seed, 182, was chosen so).
+
+**The page.** "Listen in on the line": the photon from Anna's filter through hers to Ben's, with each reading, and a box
+for every bit compared; the last eight photons as a table, after the paper's. Three buttons read the next photon with
+`+`, with `×` or let it pass; Run sends seven in ten seconds, a button fifty at once, at most 600. Her filter by a
+coin or fixed, the share read, the bits compared, the line's faults; four figures by the theory. The status line gives
+the listener away only on a perfect line; with faults it says nobody can tell, and shortens or discards the key.
+**Nothing is held.** "The trick" draws the errors over her angle, the mathematical background the key left. Topics atoms
+and quanta, information; no lesson. **No route**: the defaults carry the start and the seed; the port
+(`simulate/photonkey.ts`) is held to the engine. The page adds five equations, eleven with the checks'. No sound.
+
+**Left out, and said:** pulses with two photons; the photons lost in the glass, but for one paragraph; that the
+compared bits are drawn at random once all have arrived (here the first ones, the same by chance); how rough an estimate
+twenty bits give; a listener with better means, whom the proof covers for a perfect source; that the talk must not be
+forged; what happens in a measurement.
+
+**Checked by** `tests/unit/test_experiment_photonkey.py` (30 tests): every figure above; the quarter counted through
+every case and over photons drawn; the refusals; the checks' words. `photonkey-page.test.tsx` (8 tests) and
+`simulate.test.ts` (3 tests). Six cases: `half` and `quarter` (counted on 40,000 photons), `learned`, `seventytwo`,
+`limit`, and `between`, the quarter at 22.5° (derived).
+
+## Light that makes light (`experiments.laser`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #120; the topics atoms and light). 120 atoms between
+a mirror that throws everything back and one that lets a part out. Pumped weakly they glimmer to all sides; pumped hard,
+flashes call flashes and a beam leaves on the right; with plain glass for the right mirror no pump makes a laser of it.
+The page's question: "Was ist an Laserlicht anders als an Lampenlicht?" Its answer: in a lamp every atom flashes for
+itself, in a laser nearly every photon was called by one that was there already. No model at the museum: in the Explorer
+list of 2026-12-17 several exhibits use a laser (diffraction, refraction, cone sections), none shows how one works, so
+the page names no museum. Title "Licht, das Licht macht", short "Laser"; `en` "Light that makes light".
+
+**The model** (`domain/experiments/laser_threshold.py`, the page `laser`). **The accounts**: excited atoms `N` and
+photons in the beam `n`, per lifetime of an atom, `dN/dt = p(M − N) − N − bNn`, `dn/dt = bN(n + 1) − kn`, after
+Saldutti, Yu and Mørk's equation 5 with the lower level empty (a four-level laser). At rest `n` is the positive root of
+a quadratic. **The threshold**: there and back the light must grow by what the mirror takes, `N* = ln(1/R)/2q`, and the
+pump that holds so many atoms is `p* = N*/(M − N*)`; where `N*` is over 120 there is none. **The box**: every step each
+photon moves on by one of 24 columns, each excited atom rolls dice for a call by each photon beside it and for a flash
+of its own, each photon at the right mirror for going out; seeded, so a run repeats. **Beside them** a lamp's photons in
+one mode (Planck) and a helium-neon laser's between its mirrors (power times the time a photon stays). No route: the
+page asks the port.
+
+**What checking found** (2026-12-23). **The threshold is not a point**: the row's "certain point" is sharp only where a
+tiny share of the flashes falls into the beam by itself. Ordinary lasers have 10⁻⁵ to 10⁻⁸ of them (Nyman and Walker),
+the box 0.06; from half to twice the threshold an ordinary one leaps from 1 to 10 million photons, the box from 0.9 to
+18.5. The page draws both and says that the box only bends. **Near the threshold the dice leave the equations**: called
+photons fly beside the one that called them, so the light runs in bundles; at p = 0.6 one run gave a fifth less than the
+equations, at p = 1 53 against 55. Both are on the page. **Dropped from the row**: the ringing when switched on (the box
+does not show it; one sentence), the beam's width and the comparison with the sun, and a Wikipedia page on a laser's
+relaxation oscillations, which does not exist. Einstein's prediction is dated 1916, as Wikipedia has it. Read: English
+Wikipedia's "Laser", "Stimulated emission", "Lasing threshold", "Population inversion", "Einstein coefficients",
+"Planck's law", "Helium–neon laser", "Ruby laser", "Theodore Maiman" and "Laser diode rate equations"; RP Photonics on
+threshold, gain clamping, relaxation oscillations, output couplers and three- and four-level media; M. Saldutti, Y. Yu
+and J. Mørk, "The threshold of semiconductor nanolasers" (arXiv 2305.15888); R. A. Nyman and B. T. Walker (arXiv
+1706.09645), for the share; the Federal Office of Public Health's page and fact sheet on laser pointers.
+
+**What it shows.** The half mirror asks for 34.7 excited atoms and a pump of 0.41, the 80 % one for 11.2, plain glass
+(4 %) for 161. From p = 0.5 to 1.5 the excited atoms go from 31 to 34, the beam from 16 to 97 photons a lifetime. At
+p = 0.1 31 % of the beam's light is called, at p = 1 96 %. A filament of 2800 K holds 0.0003 photons of one kind at
+632.8 nm, one in some 3400 called; a helium-neon laser of 1 mW a good 600 million.
+
+**The page.** "Atome zwischen zwei Spiegeln": the box in slow motion (a round trip a second, a lifetime three), atoms
+full or empty, photons as red dashes, the pump's arrows; under it the beam and the excited atoms over the pumping, with
+the threshold, the set point and what the box counted over five lifetimes. Run, «Schwach pumpen», «Stark pumpen»; three
+mirrors; sliders for the pump (threshold marked) and the mirror; a status of four sentences; six figures. "The trick":
+the leap at the threshold in steps of ten, an ordinary laser beside the box and a lamp. The page adds seven equations
+(four in the mathematical background, three in how it is computed), thirteen with the checks'. No sound, nothing stored.
+The page opens five lifetimes in, so that it does not start on a dark box; the preview shows it pumped hard.
+
+**Assumed, and said:** the box's numbers: a photon calls one in a hundred of the excited atoms it passes, a lifetime is
+three round trips, so 6 of 100 flashes go into the beam by themselves.
+
+**Left out, and said:** losses inside the box, light swallowed by resting atoms, several kinds of light at once, the
+wave and its beat, how the beam widens, the flicker of solid-state lasers when switched on, and that Maiman's ruby is a
+three-level laser. The page links nothing to buy or build; it says what the Federal Office says of laser pointers.
+
+**Checked by** `tests/unit/test_experiment_laser.py` (35 tests): every figure above; the steady state against the
+equations stepped through time; what is lifted against what goes out; the box's photons counted step by step; the
+refusals. `laser-page.test.tsx` (7 tests) and `simulate.test.ts` (4 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/laser.py`; read on 2026-12-23): `mirror`, 34.7 atoms (derived); `balance`, 26.5
+photons, by halving (derived); `clamped`, 11.11 atoms against the threshold's 11.16, 0.44 % off within 1 %; `dice`, the
+box's 52.8 photons a lifetime against 55.2, 4.3 % off within 10 % (derived); `lamp`, 0.000298 photons; `tube`, 634
+million against 638, 0.5 % off within 1 % (derived).
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## The egg that grows in water (`experiments.osmosis`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #99; the topics chemistry and life). An egg without its
+shell, a red blood cell or a cell from a leaf in water, salt water or sugar water: it swells, shrinks, bursts or goes
+limp, though its skin has no holes one could see. The page's question: "Warum wird Salat im Dressing schlapp?" Its
+answer: if more is dissolved outside than in the cells, water flows out, the push on the cell walls goes, and the leaf
+hangs. No model at the museum: the 514 entries of the Explorer list of 2026-12-17 have nothing on osmosis, membranes or
+cells in salt water, so the page names no museum. Title "Das Ei, das in Wasser wächst", short "Osmose"; `en` "The egg
+that grows in water".
+
+**The model** (`domain/experiments/osmotic_pressure.py`, the page `osmosis`). **The pressure** (`osmotic_bar`): van 't
+Hoff's `c·R·T` with `c` the particles, so table salt counts twice. **The cell** (`speed`, `run`): water flows by the
+difference of the pressures, less the push of a wall, 4000 steps by Runge and Kutta's rule; the balance and the half-time
+near it in closed form. **Three cells**: the red blood cell by measured figures (137 µm² of skin round 104 µm³, 46 % of
+it not water, its measured permeability), bursting once it is a ball; the leaf cell with a wall of 30 bar and the
+measured half-time of 20 s, its 0.2 mol/L assumed; the egg with the particles its white's freezing point gives, its pace
+fitted to one egg of a school experiment. No route.
+
+**What checking found** (2026-12-23). The row's 0.3 mol/L and 7.6 atm at 37 °C hold. The energy to press fresh water out
+of the sea is left out; one sentence says that pressing harder runs the water backwards. **Syrup is not computed**: the
+law is one of thin solutions, 7 % too high for sea water already. **The egg's pace checks nothing**, since it is fitted;
+another experiment's eggs drank about three times as fast, and the page says both. **"From more water to less"** is not
+enough of an explanation (Manning and Kay 2023), and the page says why. **The salad**: a leaf's wax keeps vinegar off and
+lets oil through, so in a kitchen test the greens given oil first wilted most; the page says so below its answer. No
+turgor of lettuce was found, so the page speaks of a leaf's cell with red goosefoot's range. Read: OpenStax, *Chemistry
+2e* (2019), §11.4; van 't Hoff's Nobel lecture (1901); Mlekoday, Moore and Levitt (1983); Siqueira et al. (2019);
+Manning and Kay (2023); the school experiment of Carolina Biological Supply; a student report of the University of
+British Columbia; America's Test Kitchen, "Preventing Soggy Salad"; English Wikipedia's "Osmotic pressure", "Osmosis",
+"Tonicity", "Turgor pressure", "Saline (medicine)", "Seawater". Only the abstracts: Büchner, Zimmermann and Bentrup
+(1981), Zimmermann, Hüsken and Schulze (1980), Smith (1934). Not read: Parpart et al. (1947) and a paper on lettuce's
+turgor, behind browser checks that were not got round.
+
+**What it shows.** The egg of 75.5 g weighs 110 g after a day in water and has 178 % of its volume after two, and in the
+model never rests. Its white has 0.24 mol/L, 5.9 bar, as much as 7 g of salt, 44 g of glucose or 83 g of sugar in a litre.
+The blood cell keeps 97 % of its volume in 9 g of salt, with a half-time of 0.24 s, and in water is a ball at 1.45 times
+its volume after 0.5 s; its limit is 4.6 g, measured 4.2 to 4.7. The leaf cell pushes with 4.3 bar in water and no more
+from 5.8 g of salt on.
+
+**The page.** "Wasser geht durch, Gelöstes nicht": the cell in its glass over its dashed outline at the start, the leaf
+cell with a leaf that hangs as the push goes; beside it a piece of the skin much enlarged, water crossing by the push,
+the dissolved particles held on their sides; below, the volume over the time. Run, Restart, «Wasser» and «Meerwasser»;
+three cells, three dissolved things, sliders for the grams and the temperature; every change starts a fresh cell, and a
+run takes twelve seconds. "The trick": the pressure over the grams for the three. The page adds five equations (four in
+the mathematical background, one in how it is computed), eleven with the checks'. No sound, nothing stored.
+
+**Left out, and said:** strong solutions, the egg's skin giving small particles through after a while and tearing, what
+the vinegar did to it, the part of the leaf cell that is not water, the still water at the skin, and what a living cell
+does by itself.
+
+**Checked by** `tests/unit/test_experiment_osmosis.py` (14 tests): every figure above; the steps against the square root
+that solves the egg; pressures even at every rest; the bursting limit from both sides; the refusals; the six checks held
+to their words. `osmosis-page.test.tsx` (6 tests) and `simulate.test.ts` (3 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/osmosis.py`; read on 2026-12-23): `glucose`, OpenStax's 7.6 atm; `pfeffer`, a one per
+cent sugar solution's 2/3 atm, 3.6 % off; `saline`, 308 mmol of particles; `burst`, the salt at which blood cells burst,
+3.9 % off; `sea`, 27 atm, 6.7 % off, to show where the law ends; `halfday`, derived: the egg after twelve hours, 94.7 g,
+the square of its water half way.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Paper, sheet metal or lead? (`experiments.shielding`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #122). Alphas, betas and gammas
+fly side by side at one plate, a counter behind each. The reader chooses what the plate is of (air,
+paper, water, aluminium, concrete, lead) and how thick it is, from a hundredth of a millimetre to a
+metre. The first two kinds can be brought to zero, the third only halved again and again. **No
+model at the museum**: the exhibit list has the cloud chamber and the decay of dice, nothing that
+stops radiation. Title "Papier, Blech oder Blei?", short "Abschirmung"; `en` "Paper, sheet metal or
+lead?"; question "What stops radiation?".
+
+**The model** (`domain/experiments/radiation_shield.py`, the page `shielding`). Thickness counts as
+mass, `σ = ρx`. **Alphas** (americium-241, 5.486 MeV) all stop at NIST's projected range (ASTAR),
+read between two energies on logarithmic scales; paper is cellulose put together from hydrogen,
+carbon and oxygen (`1/R = Σ wᵢ/Rᵢ`), concrete is silicon dioxide. **Betas** (yttrium-90, up to
+2.2814 MeV) thin out as `exp(−kσ)` with Thümmel's `k = 15.2·Z^(4/3)/(A·E^1.485)` cm²/g and end at
+Katz and Penfold's range for aluminium, `0.412·E^(1.265 − 0.0954·ln E)` g/cm², used for all six
+materials. **Gammas** (caesium-137, 0.6617 MeV) follow `exp(−μx)` with NIST's coefficients. The
+counts draw one depth for each ray from a seed (Mulberry32). **Distance** is `(r₀/r)²`, stated on
+the page and not set there. Bounds: 0.01 mm to 1 m, 20,000 rays of a kind.
+
+**What checking found.** The rule of thumb `0.31·E^1.5` for the betas' range was found in no source
+and is not used. Lead halves caesium's gammas after 0.55 cm (measured 0.558), not up to 0.65 as is
+sometimes said. Two sources are second-hand. Katz and
+Penfold's own page stood behind a browser check, so their equation is from a search result's
+quotation of the abstract; NASA's formula of 1972 puts the range in aluminium 1.5 % beside it.
+Thümmel's formula is written out in no source read; it reproduces the twelve values that Ameen et
+al. (2014) calculated from it. The one range as a mass for all materials does not hold well in heavy
+metals: NASA's formula gives 0.64 g/cm² for lead, not 1.10, and the page says so. Per mass lead is
+only about a third better than the light materials at this energy, so the page does not call lead
+special but dense. Flying and altitude were left out: another question.
+
+**What it shows.** Alphas end after 41 mm of air, 0.055 mm of paper (a little over half a sheet),
+0.043 mm of water, 0.024 mm of aluminium. In aluminium the betas are halved every 0.51 mm and end
+at 4.1 mm, where four in a thousand are left. Caesium's gammas are halved by 5.5 mm of lead, 3.8 cm
+of concrete, 8.1 cm of water; as a mass 6.2 g/cm² of lead, 8.1 to 9.3 of the others. From 10 cm to
+1 m a hundredth is left, as behind 3.7 cm of lead. Behind 5 mm of lead 532 of 1000 are expected; the
+first thousand give 554.
+
+**The page.** "Put a plate in the way": the scene with three lanes, the plate always drawn equally
+wide with its thickness under it, a dot where a ray was stopped, a count on the right; the shares
+over the thickness with the reader's plate and the counted shares. Six materials, a logarithmic
+slider, Run/Pause, "1,000 more", the icon that clears the count, a click for what gets through
+(off at first), three status lines, six figures. Another plate begins another count. **Nothing is
+held**: the slider shows the answer. For a reader who asked for reduced motion nothing is sent but
+by the button. "The trick" draws all six materials' ends and halves. Topics atoms and chance, no
+lesson. **No route**: the defaults carry the start and the seed; the port
+(`simulate/shielding.ts`) is held to the engine. The page adds five equations (four in the
+mathematical background, one in how it is computed), eleven with the checks'. The preview shows
+four plates, three seconds each.
+
+**Left out, and said:** the air on the way (which alone ends alphas after 4 cm), the small spread
+of the alphas' range, gammas that are only turned aside and still counted (build-up), the X-rays of
+braked betas, the sources' other radiation, the natural background. The page gives no advice on
+handling a source; the three rules (time, distance, shielding) and the sentence on smoke detectors
+are the EPA's.
+
+**Checked by** `tests/unit/test_experiment_shielding.py` (13 tests): every figure above, paper's
+additivity against ASTAR's mylar and water, Thümmel's twelve values, the counts against the shares,
+the refusals, the checks' words. `shielding-page.test.tsx` (5 tests) and `simulate.test.ts`
+(4 tests).
+
+**Its checks** (six, `domain/checks/shielding.py`; read on 2026-12-23): `lead`, 5.50 mm against
+5.581 mm measured (Adedoyin and Ayodeji 2016), 3 % allowed; `air`, 41.42 mm against a Wisconsin
+laboratory's 4.051 cm at 15 °C, brought to 20 °C, 41.18 mm; `foil` (derived), aluminium by Bragg and
+Kleeman's rule from the same figure, 24.4 against 24.8 µm; `metal`, the betas' range in aluminium by
+NASA's formula, 4.06 against 4.12 mm; `thin`, the betas' half against the mean of four measurements,
+0.51 against 0.53 mm, 28 % allowed because the four differ by as much; `ten`, ten half thicknesses
+against 1/1024.
+
+## The gas in the cellar (`experiments.radon`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #121; the topics atoms and earth). A house in section:
+uranium in the ground turns step by step into lead, one station on the way is a gas, and it creeps through a crack into
+the cellar. The page's question: "Warum ist die Luft im Keller radioaktiv?" Its answer: because one station of the
+chain is a gas that lasts long enough to get out of the ground. No model at the museum: the 514 entries of the Explorer
+list of 2026-12-17 have nothing on radon or a chain of decays (the cloud chamber and the dice are `cloud`'s and
+`decay`'s). Title "Das Gas im Keller", short "Radon"; `en` "The gas in the cellar".
+
+**The model** (`domain/experiments/decay_chain.py`, the page `radon`). **The cellar** (`steady`): one well mixed box,
+`dC/dt = S + v·C_out − (v + λ)·C`. **The children** (`after`): polonium-218, lead-214 and bismuth-214, each made by the
+one before it, falling apart and aired out; polonium-214 counts as the bismuth. Bateman's system with an inflow, solved
+exactly, no steps. The start is UNSCEAR's model house, 46 Bq/(m³·h) from ground and walls, with a leak of 0.1 air
+changes an hour, which is the page's own choice, as are the ten changes of the open window; the page says both. No
+route.
+
+**What checking found** (2026-12-23). The row's half-lives of 3.10, 27.1 and 19.9 minutes are older values; the page uses
+LNHB's (3.071, 26.916, 19.8 min; lead-210 22.23 years). **Airing beats the decay early**: as much goes out as falls apart
+at one air change in five and a half days. **An hour's airing does not last**: it is made up for after some ten hours.
+**The children** come out at 0.53 of their balance at one air change an hour, where UNSCEAR gives 0.4 as typical: they
+stick to walls and furniture, and the page says so. **On health** the page computes nothing: it quotes the Federal
+Office of Public Health in its own words (`de`, `fr`, `it`, `en`; the others translated, and said to be) and links its
+page. The reference value of 300 Bq/m³ is an average over a year; the page says that no single value of the model speaks
+to it. Read: UNSCEAR 2000, annex B (§99–127, tables 21–23); Spotar et al. (2018), doi:10.3390/ijerph15122826; LNHB's
+tables; English Wikipedia's "Bateman equation", "Secular equilibrium", "Decay chain", "Radon", "Air changes per hour",
+"Radon mitigation"; the Federal Office's radon pages; the WHO's fact sheet. Thorium-230's own table was not to be had;
+its half-life is the one in uranium-234's. Not read: Bateman's paper of 1910, the WHO handbook, the Radiological
+Protection Ordinance itself (its page needs a browser).
+
+**What it shows.** The cellar ends at 437 Bq/m³, at 100 with half an air change an hour, at 56 with one, at 6089 sealed,
+and there has 99.6 % after 30 days. Of a hundred radon atoms 7 decay in the house. An hour's airing brings 437 down to
+14.6. In a sealed cellar bismuth stands at 93 after three hours, radon at 146. 300 Bq/m³ are 143 million atoms.
+
+**The page.** "Ein Keller im Schnitt": in the ground the six stations from uranium to radium with their half-lives, the
+gas rising through the crack, a dot for every 10 Bq/m³, the window it leaves by; at the left, how often each station
+decays in the cellar's air; below, the last ten days. Run, Restart, "+30 Tage" and "1 h lüften"; sliders for the inflow
+and the air changes, which go on from the air there is. "The trick": the end level over the air changes, both in steps
+of ten. The page adds six equations (five in the mathematical background, one in how it is computed), twelve with the
+checks'. No sound, nothing stored.
+
+**Left out, and said:** weather, heating and a fan's draught changing the inflow, the children sticking to surfaces,
+the thorium chain's radon, side branches under 0.03 %, the way through the ground.
+
+**Checked by** `tests/unit/test_experiment_radon.py` (19 tests): every figure above; the exact solution against Runge
+and Kutta's steps; the refusals; the six checks held to their words. `radon-page.test.tsx` (6 tests) and
+`simulate.test.ts` (3 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/radon.py`; read on 2026-12-23): `house`, UNSCEAR's 56 Bq/m³, 0.7 % off, the decay it
+leaves out; `finland`, 180 Bq/m³; `basement`, a cellar in Kazakhstan with a fan, 330 read off a figure by eye, 16 % off,
+its inflow estimated by the authors from the same readings; `half_life`, LNHB's 3.8232 days; `month` and `chain`,
+derived with Bateman's formula, radium-226 standing in for the inflow.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## How soap carries grease into water (`experiments.soap`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #102; the topic chemistry). A piece of water forty
+nanometres wide, a drop of grease at its edge; the reader lets soap in. Up to a limit every molecule swims alone; from
+there on nearly all that is added goes into balls, tails inside, and a little grease with them. The page's question:
+"Warum wäscht Wasser allein kein Fett ab?" Its answer: water holds on to water and pushes grease out; soap's tail fares
+like the grease, its charged head is held, and dozens of tails together make a place without water. No model at the
+museum: the Explorer list's entries of 2026-12-17 with soap in them are about films, bubbles and a swirling disc, and
+the grease-spot photometer is about light, so the page names no museum. Title "Wie Seife Fett ins Wasser trägt", short
+"Seife"; `en` "How soap carries grease into water".
+
+**The model** (`domain/experiments/soap_micelles.py`). **The soap** is sodium alkyl sulfate, SDS with twelve carbons,
+since it is measured well; the page says that soap proper has another head and three times the limit. **The limit**: a
+straight line of its logarithm over the carbons, `log₁₀ c = 4.521 − 0.3007·N`, laid through three values at 25 °C by one
+method (32.7, 8.16, 2.05 mmol/L for 10, 12, 14). **The balance**: mass action, `C = s + n·K·sⁿ`, with K from the limit by
+Phillips's definition; one equation, solved by halving in logarithms, no steps. **The ball**: as many tails as fill a
+ball whose middle a stretched tail just reaches, `4πl³/3v`. **The grease**: two molecules of hexadecane a ball. No route.
+
+**What checking found** (2026-12-23). **The surface-tension curve** the row asked for (72 falling to 38 mN/m, after
+Szyszkowski) was dropped: no table of it was found open, and the one measurement read has 35.2 ± 0.3 above the limit,
+not 38. **"About 62 molecules" is the figure usually given** (Wikipedia, after a measurement not read), not what a full ball
+gives: that is 56, and the page shows both. **The balls carry little**: 36 g of SDS for a gram of oil. In laundering most dirt leaves as particles and droplets
+(Hubbe, Szlek and Vera 2022), so the page says, in the trick already, that the balls are not how most grease goes, and
+that the soap on the drop is. **Two molecules a ball is a rough average**: worked out for balls of 56, the four measured mixtures come to 0.7,
+1.5, 1.7 and 2.1. "Klevens's rule" is not named, as no source with the name was read; the line is fitted here. The
+packing parameter is a sentence (two tails, a double layer), not a control. Read: Mukerjee and Mysels, NSRDS-NBS 36
+(1971); Nagarajan, *Langmuir* 18 (2002) 31; Danov et al., arXiv:1905.01940; Rahn-Chique et al., arXiv:1710.09503; Lee and
+Kim, arXiv:2610.00532; Al-Soufi et al., *Molecules* 2021; Hubbe et al., *BioResources* 17(4); English Wikipedia's
+"Thermodynamics of micellization", "Critical micelle concentration", "Micelle", "Sodium dodecyl sulfate", "Surfactant",
+"Soap", "Soap scum", "Micellar solubilization" and others. Not read, only as quoted: Turro and Yekta 1978 (the 62),
+Ariyaprakai and Dungan 2007 (the oil); Kissa's IUPAC list and a Sofia thesis stood behind a browser check that was not
+got round.
+
+**What it shows.** SDS's limit is 8.2 mmol/L, 2.4 g in a litre. There 0.9 % of it is in balls; at 50 mmol/L 9.1 swim
+alone and 40.9 are in balls, at 100 it is 9.2 and 90.8. A tenth more single molecules would make some 200 times the
+balls (1.1⁵⁶ = 208), which is why there is a limit at all. Each carbon more halves it; from 10 to 14 it falls to a
+sixteenth. The three values the line was not laid through (130 for 8 at 30 °C, 64.58 and 16.0 for 9 and 11 at 21 °C) lie
+within 3 %. A litre with 50 mmol/L, 14.4 g, holds 0.33 g of oil.
+
+**The page.** "Seife ins Wasser": the piece of water (40 by 24 by 8 nm) true to scale, 4.6 molecules to the mmol/L, with
+the single ones and the balls cut open; how much soap sits on the drop of grease is only hinted at, and said so. Under it
+the soap single and in balls over all of it. Run (8 mmol/L a second), Restart, «Bis zur Grenze»; two sliders, the soap
+(0 to 110 mmol/L) and the tail (10 to 14); five status lines and a sixth sentence where there are balls on average but
+fewer than half a one in the picture; six figures. "The trick": the limit over the tail, with the six measured values.
+The page adds six equations (five in the mathematical background, one in how it is computed), twelve with the checks'.
+No sound, nothing stored. The preview lets soap in until 72 mmol/L and begins again.
+
+**Left out, and said:** the heads' charge, and with it salt, which lowers the limit; balls of several sizes, rods, the
+swelling of a ball with oil in it, the temperature, and how long it takes (the oil was given 700 hours). No advice on
+washing.
+
+**Checked by** `tests/unit/test_experiment_soap.py` (23 tests): every figure above; nothing lost between single and
+balls; the status lines for every tail; the refusals; the checks held to their words. `soap-page.test.tsx` (5 tests) and
+`simulate.test.ts` (3 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/soap.py`; read on 2026-12-23): `eleven`, the limit of eleven carbons, which the line
+was not laid through, 16.3 against 16.0 (13 % allowed: the list's other method has 14.2); `sds`, 8.18 against 8.2;
+`singles`, the mass action by hand at 50 mmol/L, 9.08; `ball`, 56 against about 62 (12 %); `grease`, 0.77 g/L of oil in
+3 % of SDS against 0.67 (25 %); `price`, derived: 35.7 g of SDS a gram of oil.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## The chain reaction on a leash (`experiments.reactor`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #123; the topics atoms and equilibrium). A reactor's
+core cut open: fuel rods in water, control rods from above, free neutrons, nuclei that wait, and a lamp for the power.
+Pull the rods a little out, so that 1001 neutrons follow on 1000, and the lamp brightens slowly; do the same without the
+late neutrons and it is away in under a second. The page's question: "Was hält eine Kettenreaktion im Zaum?" Its answer:
+the 6.5 neutrons of a thousand that come late, by 13 seconds on average. The chain has to wait for them. The page calls
+them «Nachzügler» and names the technical term, delayed neutrons, once. No model at the museum: nothing in the Explorer
+list of 2026-12-17 is about nuclear fission or a chain reaction (a decay played with dice, «Würfel-Zerfall», is), so the
+page names no museum. Title "Die Kettenreaktion an der Leine", short "Kettenreaktion"; `en` "The chain reaction on a
+leash". **Sober, and power reactors only**: no weapon, no critical mass, no enrichment, nothing for or against.
+
+**The model** (`domain/experiments/chain_reaction.py`, the page `reactor`). **Point kinetics**: the power `n` and six
+groups of waiting nuclei `c_i`, all in multiples of the start, `dn/dt = ((ρ − β)n + Σβ_i c_i)/Λ`, `dc_i/dt = λ_i(n −
+c_i)`, with uranium-235's six groups and `ρ = (k − 1)/k`; Runge and Kutta in steps of 2 ms. **Three ways to run**: with
+the latecomers, without them (`dn/dt = ρn/Λ`, a thought experiment), and with them and one brake of warmth, `ρ = ρ₀ −
+a(w − 1)`, `dw/dt = (n − w)/τ`. **In the long run**: the largest root of the inhour equation, by halving. The model stops
+at a thousand times and at a thousandth of the start. No route: the page asks the port.
+
+**What checking found** (2026-12-23). **The row's "mean 12–13 s"** is 13.0 s from the table. **"Prompt alone the power
+e-folds in hundredths of a second"** holds only further out: at 1001 it is a tenth of a second, a doubling in 0.07 s; the
+page gives the doubling. **The decay heat "6–7 %"** is 5 to 6 % in the handbook, about 1 % an hour later (Wikipedia: 6.5 %
+and 1.5 %); the page quotes the handbook by name. **Oklo's "two thousand million years"** is about 1.7 on Wikipedia, and
+2 in the abstract of Meshik and others; the page says some 1.7. **The leash does not snap at a stroke**: at 1005 the
+doubling is already down to 0.9 s, which the trick says. **Dropped from the row**: chance and branching (few neutrons),
+so the topic chance went too; the Way and Wigner formula. Read: English Wikipedia's "Delayed neutron", "Inhour equation",
+"Nuclear chain reaction", "Prompt neutron", "Nuclear reactor physics", "Decay heat" and "Natural nuclear fission
+reactor"; the U.S. Department of Energy's Fundamentals Handbook, Nuclear Physics and Reactor Theory, volume 2
+(DOE-HDBK-1019/2-93), from a copy at steamtablesonline.com, as the department's own link gave no file; of A. P. Meshik,
+C. M. Hohenberg and O. V. Pravdivtseva, Phys. Rev. Lett. 93, 182302 (2004), only the abstract, for Oklo's half hour on
+and two and a half off.
+
+**What it shows.** At 1001 994.5 come at once and 6.5 late; the power jumps to 1.18 times and doubles every 38 s, without
+the latecomers every 0.069 s. At 1005 0.9 s; a little over 1006.5 those that come at once are enough. At 980 it drops to
+a little under a quarter at once and then halves every 57 s; it can never do so faster than every 56 s. Some 850 nuclei
+wait for each free neutron. With the brake, 1001 comes to rest at 1.2 times the start.
+
+**The page.** "Stäbe, Neutronen, Leistung": the core with a lamp, under it the last two minutes of the power and the
+waiting nuclei, upwards in steps of ten. Run, Restart, the speed; «Ganz hinein», «Etwas heraus»; three ways the chain
+runs; a slider for the neutrons that follow on 1000 (980 to 1010; the balance and the edge marked); a status of eleven
+sentences; six figures. "The trick": the time to double with and without the latecomers over the rods. The page adds six
+equations (four in the mathematical background, two in how it is computed), twelve with the checks'. No sound, nothing
+stored.
+
+**Assumed, and said:** a generation of a ten-thousandth of a second; the brake's `a` = 0.005 and `τ` = 5 s; dots, rods and
+paths are a picture, not to scale.
+
+**Left out, and said:** where in the core something happens, chance, neutron sources, plutonium, xenon, the decay heat;
+and that not every reactor brakes itself when it warms.
+
+**Checked by** `tests/unit/test_experiment_reactor.py` (22 tests): every figure above; the run through time against the
+sum over the inhour equation's seven roots; the refusals. `reactor-page.test.tsx` (7 tests) and `simulate.test.ts` (3
+tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/reactor.py`; read on 2026-12-23): `generations`, 148.04 times against 147.67, 0.25 %
+off within 0.5 %; `period`, 14 s against 15.2, 8.7 % off within 10 %, since the source does not name its groups; `jump`,
+1.444 times; `delay`, 12.96 s from the handbook's table against 13.04, 0.6 % off within 1 %; `shutdown`, 80 s against
+81.6, 1.9 % off within 3 %; `brake`, 1.200 against 1.182 after 40 s, 1.5 % off within 2 % (derived).
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## A thread out of a beaker (`experiments.polymer`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #103; the topics chemistry and chance). A beaker of
+1200 molecules, red and blue, each with a hand at both ends; a red hand takes only a blue one. Above it hangs a glass
+rod: a drop falls from it, or a thread follows it, or a lump. Move the first slider and hardly anything happens up to
+90 %; in the last per cents the chains become long. The page's question: "Wann wird aus einer Suppe von Molekülen ein
+Faden?" Its answer: when nearly every hand is taken, since the mean length is one over the share still free. No model at
+the museum: a search of the 514 entries of the Explorer list of 2026-12-17 for polymers, plastics, slime and nylon found
+none, so the page names no museum. Title "Ein Faden aus einem Becher", short "Polymer"; `en` "A thread out of a beaker".
+
+**The model** (`domain/experiments/chain_growth.py`, the page `polymer`). **The beaker is counted** (`run`): red and blue
+hands each in a random order, the first red takes the first blue, and so on; of the red hands `p` are taken, `r` are
+there for each blue one, `ρ` sit on molecules with three hands. Two-handed chains do not close into rings, as Flory
+assumed: a red hand that would do so takes the next blue one. **The mean** (`mean_length`): Carothers' equation, with an
+uneven mixture. **The spread** (`chains`): Flory's distribution. **The net** (`gel_progress`, `gel_share`): from
+`1/√(r(1 + ρ))` on, by Flory and Stockmayer. **The thread**: the mean by the formula reaches 10,000 g/mol, the mark of
+Carothers' patent, taken as nylon 6,6 (113.16 g/mol a link): 88.4 links. No route: the page asks the port.
+
+**What checking found** (2026-12-23). **"All at once one molecule spans the beaker"** (the row) does not hold: past the
+point the net starts from nothing and grows, though fast; at 80 % it holds 81 %. **The mark for a thread is no measured
+limit**: it is the least mass claim 4 of US 2,071,250 asks for, and the page says so. **An excess of 5 % still spun** in
+two examples of US 2,130,523, though the equation allows 39 links: part of the excess evaporates, and the page says so.
+**The ester that was a wax at about 3000** was already 97.6 % done by Carothers' equation. **Left out**: how far a coiled
+chain can be stretched, the year of nylon's making, Carothers' own estimate of the net by mean functionality. Read:
+English Wikipedia's "Carothers equation", "Step-growth polymerization", "Flory–Schulz distribution", "Gelation",
+"Flory–Stockmayer theory", "Nylon 66" and "Wallace Carothers"; W. H. Carothers, US 2,071,250 (1937) and US 2,130,523
+(1938); F. J. Martinelli and J. H. Hodgkin, NASA-CR-129505 (1971), for the measured gel points; P. W. Sherwood, Chimia 20
+(1966) 208, for commercial nylon's 15,000 to 18,000. **Not read**: Flory 1936 and 1941, and Carothers and Hill 1932, the
+originals, behind a paywall.
+
+**What it shows.** 2 links at 50 %, 10 at 90, 100 at 99, 200 at 99.5; at 90 % a tenth of the molecules are alone (10 of
+120 in the page's draw) and hold a hundredth of the small ones. One red hand in a hundred missing: at most 199 links;
+five: 39, and never a thread. The thread at 98.9 %. All red molecules with three hands: a net from 70.7 %, where the
+mean is only 6.6; one red hand in ten on such a molecule: from 95.3 %. Commercial nylon: 133 to 159 links, 99.2 to
+99.4 %. From the net on the status says that the melt no longer flows: at the gel point the mixture "loses fluidity"
+(Wikipedia, "Gelation"), and above it its viscosity is infinite (the NASA report's definition).
+
+**The page.** "Hand in Hand": the beaker with every molecule a stroke, the largest drawn bold, under it the share of the
+small molecules by the length they sit in, counted and by Flory. Run, Restart, "Neu mischen"; three mixtures; sliders for
+the red hands taken, the red hands per 100 blue ones and those on molecules with three hands; a status of six sentences;
+seven figures. "The trick": the mean length over the last ten per cent for three mixtures. The page adds five equations
+(four in the mathematical background, one in how it is computed), eleven with the checks'. No sound, nothing stored.
+
+**Assumed, and said:** every hand is as likely taken as any other, however long its chain; the film takes a tenth of the
+free red hands every four seconds and is no clock; where a chain lies in the drawing says nothing of its real shape.
+
+**Left out, and said:** rings, the water that opens links again, and how chains tangle, which holds a real thread.
+
+**Checked by** `tests/unit/test_experiment_polymer.py` (19 tests): every figure above; the counted beakers against
+Flory's and Stockmayer's formulas over many draws; the refusals. `polymer-page.test.tsx` (8 tests) and `simulate.test.ts`
+(4 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/polymer.py`; read on 2026-12-23): `hundred`, 100 links at 99 %; `excess`, at most
+199; `alone`, a tenth of the chains; `ten_thousand`, 98.87 % (derived); `net`, 1/√2; `edge`, the NASA report's measured
+border, where only the last red hand brings the net.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Caesar's last breath (`experiments.breath`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #105; the topics chemistry and chance). A breath
+of half a litre is mixed evenly into the atmosphere, and one takes breath after breath: how many of its molecules come
+back? About one, or more exactly 1.47 on average. The page's question: "Wie klein ist ein Molekül?" Its answer, in the
+trick: a molecule is to a breath roughly what a breath is to all the air of the earth, and 27 million of nitrogen's fit
+side by side into a centimetre. Instead of the atmosphere, Lake Constance or the sea, instead of the breath a drop or a
+glass. Title "Caesars letzter Atemzug", short "Caesars Atemzug"; `en` "Caesar's last breath".
+
+**The museum: none.** The entry nearest is the case with seven pieces of barium, about a gram, which prints the number
+of its atoms and asks what ten of them weigh. It counts atoms too, but nothing is mixed or taken there, and the page
+shows no metal and no such question, so it names no model.
+
+**The model** (`domain/experiments/caesars_breath.py`, the page `breath`). Counting: `N_A·p·V/(R·T)` for air at 20 °C,
+the mass over the molar mass for the atmosphere (5.1352·10¹⁸ kg of dry air) and for water. What comes back
+(`expected`): `λ = N₁·V₂/V`. How many one portion really holds is drawn by Poisson's law from a seed (`tally`,
+Mulberry32, the same in the browser), above 25 on average by the bell curve; `bars` gives the chart's chances, which
+the portions taken fill bar by bar. No route: the page asks the port (`simulate/breath.ts`).
+
+**What checking found** (2026-12-23). **Jeans' passage holds**, word for word (1940, p. 32), with a breath of 400 cm³,
+round powers of ten and one molecule; with today's figures his breath gives 0.94, the usual half litre 1.47.
+**Kelvin's "about a hundred" does not**: as Schrödinger tells it, a glass from the sea holds about a hundred of the
+marked molecules; with 1.335·10⁹ km³ and 0.2 L it is a thousand, and a hundred takes a glass of 63 mL. The page says
+both. **"The same molecules" holds for the nitrogen**: 413 million tonnes bound a year (Fowler et al. 2013, half of
+it people's doing) would be 0.02 % since Caesar, while oxygen stays some 4500 years, so over a third would be
+replaced; the tile "Davon Stickstoff" counts the nitrogen alone, 1.15 a breath. Water molecules swap hydrogen atoms, so
+the mark is imagined on the oxygen. Left out of the row: the sugar cube and the homeopathic dilution (the page has one
+idea, and the drop in the lake shows the same sum), and a figure for a lifetime's breaths.
+
+**The checks** (`domain/checks/breath.py`): Jeans' one molecule (0.94, 6 % off his rounding); a litre of air at 20 °C,
+2.5035·10²² molecules, from the molar volume; the atmosphere weighed by the mean pressure at the ground, 1.063·10⁴⁴
+against 1.068 (derived); 63.2 % with at least one where one is expected; 5·10²¹ atoms in a drop, so 1.67·10²¹
+molecules; Kelvin's glass by hand, 1002 against 1000 (derived).
+
+Read: J. Jeans, *An Introduction to the Kinetic Theory of Gases* (archive.org); E. Schrödinger, *What is Life?*,
+chapter 1 (inist.org); the abstracts of Trenberth and Smith 2005 (doi 10.1175/JCLI-3299.1) and Fowler et al. 2013 (doi
+10.1098/rstb.2013.0164); Sam Kean's interview with National Geographic (about two years for the air to spread); English
+Wikipedia's "Avogadro constant", "Atmosphere of Earth", "Molar volume", "Poisson distribution", "Spirometry" (500 mL a
+breath), "Ocean", "Lake Constance", "Drop (unit)", "Orders of magnitude (numbers)", "Oxygen cycle", "Kinetic diameter",
+"Heavy water" and "Thermohaline circulation". Kean's book itself was not read.
+
+## Why the sun shines (`experiments.binding`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #124; the topics atoms and energy). A pair of scales
+no one could build: on the left pan nuclei as heaps of protons and neutrons, on the right weights that hold them level.
+Four hydrogen nuclei become helium and the pan rises; two iron nuclei become cadmium and it sinks; uranium splits and it
+rises again. The page's question: "Woher kommt das Licht der Sonne?" Its answer: it was mass before. No model at the
+museum: the list has no exhibit on nuclei, fusion or fission, so the page names no museum. Title "Warum die Sonne
+scheint", short "Bindungsenergie"; `en` "Why the sun shines".
+
+**The model** (`domain/experiments/binding_energy.py`, the page `binding`). **Masses, looked up and subtracted**:
+`nuclide_masses.py` holds AME2020's mass excess of the lightest atom for every number of nucleons from 1 to 238, so
+every beta decay is over. The energy is the missing mass times `c²`, the binding energy that of the atom against its
+hydrogen atoms and neutrons. **The drop**: Weizsäcker's five terms with Wikipedia's first fit (15.8, 18.3, 0.714, 23.2
+and 12 MeV), to say why the curve has a summit. **The sun**: its nominal luminosity (IAU 2015, resolution B3) over `c²`,
+and a life from a tenth of its mass at 0.7 per cent. No route: the page asks the port (`simulate/binding.ts`).
+
+**What checking found** (2026-12-23). **The turn is not at iron.** For two equal halves joining gives energy up to 92
+nucleons and splitting from 93 on, with beryllium-8 the one exception; iron is only where the curve is highest, and
+there Ni-62 leads (8.795 MeV a nucleon) before Fe-58 and Fe-56. **Energy to gain does not mean that it happens**: Sn-118
+would give over 30 MeV split and lasts. **"Uphill gives energy" is nearly a rule**: it holds in 700 of the page's 705
+cases, since a neutron and a hydrogen atom do not weigh the same. **Which drop**: Wikipedia's second fit and Rohlf's
+numbers meet the masses only with `Z²` in the repulsion, the first with `Z(Z − 1)`; its table does not say so. **The
+sun's loss**: Wikipedia's "Sun" sets 4.26 billion kg a second beside 3.846·10²⁶ W, but it fits 3.828·10²⁶. **Uranium in
+equal halves** gives 226 MeV, a real fission about 200: the pieces are unequal and neutrons stay free. **Changed from
+the row**: "a gram against a tonne of coal" is 21.8 tonnes. The compost heap is kept as the source's comparison
+(Wikipedia, "Sun", after Kruszelnicki); the 276.5 W/m³ are from solar models. Read: AME2020's data file `mass_1.mas20`
+(Wang et al. 2021; the file, not the article); English Wikipedia's "Nuclear binding energy", "Semi-empirical mass
+formula", "Proton–proton chain", "Triple-alpha process", "Nickel-62", "Iron-56", "Nuclear fission", "Uranium-235",
+"Solar core", "Solar luminosity", "Sun", "Main sequence", "Arthur Eddington" and "Francis William Aston"; German
+Wikipedia's "Steinkohleeinheit"; IAU 2015 resolution B3 (arXiv 1510.07674); Ohio State's Astronomy 1144, lecture 14.
+
+**What it shows.** 4 × ¹H → ⁴He: 4.03130 to 4.00260 u, 0.712 % lighter, 26.73 MeV. 3 × ⁴He → ¹²C: 7.27 MeV.
+2 × ⁵⁶Fe → ¹¹²Cd: 0.029 % heavier, −30.64 MeV. ²³⁶U → 2 × ¹¹⁸Sn: 225.75 MeV. The sun loses 4.26 million tonnes a second
+as light, burns 598 million tonnes of hydrogen for it, and lasts some 10 billion years. The drop meets the measured curve
+within 1 % from 30 nucleons on and misses helium (5.5 instead of 7.1 MeV).
+
+**The page.** "Eine Waage für Atomkerne": the scales, under them the curve with the way taken as an arrow. One button
+that joins or splits and one back; four examples; join or split; two to four pieces; a slider for the big nucleus, 4 to
+238 nucleons, iron-56 and uranium-236 marked; a status of three sentences; six figures, those of the outcome only once
+it has happened. The key to protons and neutrons is in the drawing, not in words: the reader's palette chooses the
+colours. "The trick": the drop's terms over the size, against the measured dots. The page adds five equations (four in
+the mathematical background, one in how it is computed), eleven with the checks'. The compost heap is linked
+where the text compares it. No sound, nothing stored.
+
+**Assumed, and said:** equal halves on the scales; for every size the lightest atom; a tenth of the sun burns, all of it
+hydrogen, always equally bright.
+
+**Left out, and said:** whether and how fast anything happens, the chain's steps, that nuclei of 5 and 8 nucleons fall
+apart at once, and the neutrinos' two per cent in the sun's account. The tilt is greatly exaggerated; the page says so.
+
+**Checked by** `tests/unit/test_experiment_binding.py` (21 tests): every figure above; the table against AME2020's own
+binding energies; the drop against the curve; the refusals. `binding-page.test.tsx` (6 tests) and `simulate.test.ts`
+(4 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/binding.py`; read on 2026-12-23), none derived: `helium`, 26.731 MeV against 26.732;
+`carbon`, 7.2747 against 7.274; `nickel`, 8.79456 against 8.7945; `drop`, 8.76085 for iron-56 by the formula; `uranium`,
+201.24 against the mean of 202.79, 0.77 % off within 5 %; `sun`, 4.2592 against 4.26 billion kg a second.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Why the bottle fizzes (`experiments.soda`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #106; the topic chemistry). A litre of fizzy drink
+under its cap: no bubble, though it holds 3.8 litres of gas. One turn, and it hisses. The page's question: "Wo war das ganze Gas, bevor
+die Flasche offen war?" Its answer: in the drink itself, its molecules one by one among the water's, held there by the
+pressure of the little gas in the neck; opened, a bubble holds only a quarter of it back, and it can leave only where a
+hollow already has gas in it. No model at the museum: the 514 entries of the Explorer list have nothing on a dissolved
+gas, so the page names no museum. Title "Warum die Flasche zischt", short "Sprudel"; `en` "Why the bottle fizzes".
+
+**The model** (`domain/experiments/henry_soda.py`, the page `soda`). **The shut bottle** (`sealed_bar`): Henry's law in
+the drink and the gas law in the space above it share the gas; one shut again has an atmosphere of air besides. **The
+bubble** (`critical_um`, `stops_g_l`): it grows if the gas outdoes the air and the bubble's skin, `2γ/r`; turned round,
+the grams at which hollows of a size fall silent. **The course** (`dissolved_g_l`): bubbles above that limit and the
+surface always, both first order, in closed form. Three walls: scratches of 5 µm, a mint's hollows of 1.8 µm, none.
+**Measured**: the constant and its temperature, the mint's hollows and pace. **Fitted**: the scratches' pace, to
+champagne in a flute. **Assumed**: the scratches' size and the surface's half in four hours. No route.
+
+**What checking found** (2026-12-23). The row's 0.034 mol per litre and bar holds, and so does "twice near 0 °C" (2.1
+times). Its cold bottle at 2 to 2.5 bar is 2.6 at 5 °C with 7 g in a litre, its hot car's 5 to 6 bar is 6.8 at 45 °C.
+**"An hour" for an opened bottle was not found measured**: the scratches stop after 36 minutes at a pace fitted to a
+flute, and the quiet bottle's hours are assumed; the page says both. **The flute checks nothing**, since the pace is
+fitted to it. **The mint's limit is not independent of its hollows**: the authors reckoned the one from the other, so the
+check tests that the formula and the constants agree, and its text says so. **The half hour is the model's**, and the
+page says so; that a mint has hundreds of thousands of hollows is the source's ("at least hundreds of thousands to
+millions" that could, 50,000 to 300,000 that do). **Shut again, the bottle is in balance at once** only here; the status
+says that a real one needs its pressure to build up first. Read: Kuntzleman and Kuntzleman, *Molecules*
+26 (2021) 1691; Liger-Belair and Cilindre, *ACS Omega* 6 (2021) 9672; Liger-Belair et al., *PLoS ONE* 7 (2012) e30628;
+Kuntzleman, "What is the pressure inside a bottle of soda?", ChemEd X (2020); the University of Florida's FSHN20-34;
+Sander's compilation at henrys-law.org; English Wikipedia's "Henry's law", "Carbonation", "Carbonated water",
+"Nucleation", "Soft drink", "Soda geyser", "Lake Nyos". Not read, only met as references: Coffey (2008) and
+Liger-Belair (2019) on carbonated water.
+
+**What it shows.** 7 g in a litre press with 2.6, 4.0 and 6.8 bar at 5, 20 and 45 °C; bottles were measured at 2.7 to
+4.7. Only 4 % of the gas is in the neck. Under one atmosphere of the gas water keeps 2.7, 1.7 and 1.1 g at 5, 20 and
+40 °C. Just opened, hollows above 0.5 µm give bubbles; the scratches leave 2.2 g, the mint is through in 4 minutes and
+leaves 3.0 g. Half drunk and shut at once, 54 % of the rest sits above the drink, 3.1 g stay dissolved instead of 6.4 in
+a full bottle, and inside are 2.9 bar. Without hollows the bottle is flat after ten hours.
+
+**The page.** "Eine Drehung am Deckel": the bottle with its gauge, the gas as dots by their density in the drink and
+above it; beside it the wall much enlarged, the caught gas, and dashed the smallest bubble that can grow; below, the
+grams over the time, with the lines at which bubbles stop and the drink is flat. One button opens and closes, Run and
+Restart; three walls, sliders for warmth, gas and drink; drinking from a new bottle opens and shuts it. A run takes
+twelve seconds. "The trick": what water holds over the pressure at 5, 20 and 40 °C. The page adds five equations (three
+in the mathematical background, two in how it is computed), eleven with the checks'. No sound, nothing stored.
+
+**Left out, and said:** sugar, acid and alcohol, the foam, bubbles that grow as they rise, how warmth changes the pace,
+the long wait for balance in a bottle at rest, the gas lost through plastic, and the carbonic acid. Left out and not
+said: why a shaken bottle gushes.
+
+**Checked by** `tests/unit/test_experiment_soda.py` (14 tests): every figure above; the closed form against small steps;
+the status lines' cases over the sliders; the gas conserved in the shut bottle; the refusals; the six checks held to
+their words. `soda-page.test.tsx` (7 tests) and `simulate.test.ts` (3 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/soda.py`; read on 2026-12-23): `held`, 5.9 g at 4 bar; `cold`, Sander's constant at
+5 °C, 1.5 % off; `table`, the bottlers' 3.72 atm, 1.4 % off; `germ`, the smallest hollow, 0.5 µm; `candy`, the mint's
+limit of 3.2 g/L, 4.7 % off; `half`, derived: the half-empty bottle's 2.86 bar.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## An atom afloat (`experiments.iontrap`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #125). A single charged atom floats
+in a vacuum between four rods. A still electric field cannot hold it; one that flips millions of
+times a second can. The reader stops the field or lets it flip, picks the ion, the voltage and the
+frequency, and lets go. **The museum's model, in part**: "Atome sehen" (28427) shows single barium
+ions in a trap, made to glow by a laser; ours shows how the field holds them, not the glow seen by
+eye. Title "Ein Atom in der Schwebe", short "Ionenfalle"; `en` "An atom afloat". "In mid-air" was
+dropped: it is a vacuum.
+
+**The model** (`domain/experiments/paul_trap.py`, the page `iontrap`). The linear Paul trap across
+its rods: `W = eV₀/(2r₀²)·cos(Ωt)·(x² − y²)`, so in flips `τ` of the field
+`x'' = −(2π)²·(q/2)·cos(2πτ)·x` and the opposite sign for `y`, with one number left,
+`q = 2eV₀/(m·r₀²·Ω²)`. **Whether it holds**: the trace of one flip's matrix, 400 Runge–Kutta steps
+from (1, 0) and (0, 1), below 2 in absolute value; the edge by halving, `q = 0.908046`. **The slow
+swing** from the same trace, `cos(πβ)`, at `β·f/2`; beside it the bowl's `qΩ/(2√2)` and its height
+`qV₀/8` at the rods. **The path**: 100 steps a flip for 24 flips or to a rod, let go at rest at
+0.25 and 0.12 of the way. **Two ions** rest `(e²/(2πε₀·m·ω_z²))^(1/3)` apart. **The trap** is
+Innsbruck's (Schmidt-Kaler and others 2003): 0.8 mm, 23.5 MHz, calcium-40, 1.2 MHz along the rods.
+**Assumed**: the 1600 V (the source has "a few kV" peak to peak) and the wide start, which makes the
+path visible; the page says both. Bounds: magnesium-24, calcium-40, barium-138, 100 to 3000 V, 12 to
+40 MHz.
+
+**What checking found.** The bounds: a lighter ion at 10 MHz reached `q = 7.5`, where Mathieu's
+equation holds again in a narrow stretch and "above the edge it is lost" was false; hence magnesium
+instead of beryllium and 12 MHz at least, `q` at most 6.63, with nothing in between that holds
+(scanned). Paul's lecture reads the edge off his diagram as 0.92, the page computes 0.908. Paul's
+rotating saddle is not the trap's equation (Hasegawa and Bollinger: "not an accurate mechanical
+analog"), so the page says related, not the same. Just inside the edge an ion let go this far out
+swings wider than the trap: a status of its own instead of "it stays". Leibfried and others 2003
+could not be read and is not cited.
+
+**What it shows** (calcium, 1600 V, 23.5 MHz). `q = 0.554`, held; lost from 2624 V, magnesium from
+1575 V, barium from 9055 V. The slow swing 4.94 MHz, Innsbruck's 5.0; the simple formula 4.60. A
+bowl of 111 eV against 0.04 eV of a warm atom. In a still field at a rod after 36 ns. Two calcium
+ions 5.0 µm apart. The trick: at its strongest the push inwards is 1.28 times that on an ion that
+does not shiver, the push outwards 0.72, in the first approximation in `q`.
+
+**The page.** "Let an ion go": the ion as a ball on the saddle of its energy, which tips over with
+the field, above the four rods with their signs and the ion's way; its way over time in both
+directions; the three ions on the scale of `q` with the part that holds tinted. The field, the ion,
+sliders for voltage and frequency (off in a still field), "Let go" and Run. Four status lines, five
+figures. One flip a second, 23.5 million times slowed down at the start. For a reader who asked for
+reduced motion the ion waits until let go; status and chart stand at once. "The trick" draws the
+shiver over the push. Topics atoms and quanta, oscillation; the lessons second order, eigenvalues and
+numerics. **No route**: the port (`simulate/iontrap.ts`) is held to the engine. Six equations (five in
+the mathematical background, one in how it is computed), twelve with the checks'. No sound.
+
+**Left out, and said:** the end tips' push outwards, the rods' real shape, stray fields, the cooling
+laser, quantum mechanics.
+
+**Checked by** `tests/unit/test_experiment_iontrap.py` (13 tests): every figure above; the still
+path against `cosh`; one flip's determinant; the edge and the scan beyond it; every lost setting's
+hit within the flips watched; the refusals; the checks' words. `iontrap-page.test.tsx` (7 tests) and
+`simulate.test.ts` (3 tests).
+
+**Its checks** (six, `domain/checks/iontrap.py`; read on 2026-12-23): `edge` (derived), 2623.9 V from
+DLMF's series for `b₁(q)`; `swing`, 4.9366 MHz from DLMF's continued fraction; `simple`, barium's
+1.3331 MHz (Wineland and others 1998) against 1.3399, half a percent off, allowed 1 %; `depth`
+(derived), 110.74 eV; `pair`, 5 µm in Innsbruck's string (Häffner and others 2008) against 4.96,
+allowed 10 %; `still` (derived), 36.17 ns.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Where is the electron? (`experiments.orbitals`)
+
+**The exhibit** (sixteenth series, 2026-12-23, `docs/plan.md` #126, topics `atoms` and `chance`): hydrogen's electron
+looked for again and again, each look a dot. Ten dots lie anywhere; after some hundreds a cloud stands there, a ball, a
+dumb-bell or a ring, by the state the reader chose. At the museum: none; "Atome sehen" (an ion trap) shows where an atom
+is, not where its electron is. Title "Wo ist das Elektron?", short "Elektronenwolke".
+
+**The model** (`domain/experiments/hydrogen_orbitals.py`, the page `orbitals`). **The wave** (`density`):
+`ψ = R(r) Θ(θ) e^(imφ)/√(2π)`, `R` from Laguerre's and `Θ` from Legendre's polynomials by their recursions, each scaled
+so that its square adds up to 1. **The distance** (`distance_chance`): `r²R²`; `within` adds it up by Simpson's rule.
+**The figures** (`figures`): the likeliest distance where `rR` stops rising, the mean `(3n² − l(l + 1))/2 · a₀`, the
+distance nine looks in ten stay within, Bohr's circle `n² a₀`, the energy `−13.6 eV/n²` and the empty shells, the
+zeros of the polynomial. **The looks** (`look`): three seeded chance numbers each, for distance, angle and turn, the first
+two in 2000 cells; look `i` depends on `i` and the seed alone. Bounds: `n` 1 to 4, so 20 states with `m` from naught
+(`−m` has the same cloud). No route.
+
+**What checking found.** *Wikipedia's "2s or 2p … second Bohr orbit"* does not hold for 2s, whose likeliest distance is
+`3 + √5` radii (277 pm), not 4: it holds only for the largest `l` of a step. *"Photographed a hydrogen atom's nodes"*
+(Stodolna and others 2013): step 30 in a field of 808 V/cm, electrons freed by lasers and caught on a detector, 0 to 3
+dark rings; not a cloud like the page's, and the page says what was seen. *The mean distance's formula* stood in no
+source read; the test holds it to the integral. *The likeliest distance* was first searched by its height, which is flat
+to the eighth decimal: the browser and the engine found places of their own, so both now seek the slope's zero.
+
+**What it shows.** `n = 1`: likeliest 52.9 pm, mean 79.4 pm, 9 looks in 10 nearer than 141 pm, 32 in 100 nearer than
+Bohr's circle. `n = 2, l = 1`: 212 pm; `n = 3, l = 2`: 476 pm, both Bohr's radii. Empty shells at 106 pm (2s) and at 101
+and 376 pm (3s). Energies 13.61, 3.40, 1.51 and 0.85 eV. **The trick**: a small box at the nucleus holds the electron
+7.4 times as often as one at 52.9 pm, and yet a shell at 52.9 pm holds it 17 times as often as one as thin at a tenth
+of that: far out there is more room.
+
+**The page.** The cloud as a canvas with Bohr's circle dashed over it, the distances counted against the theory. The run
+adds 2.5 looks a second at first and grows by half in a second, up to 10,000; "+1", "+100" and four counts; another
+state shows as many looks. The view tilts from the side to from above, or cuts a slice 12 hundredths of half the
+picture thick, always from the side. The cloud never turns by itself: dots that move would look like an electron on its
+way. The status line names the shape, what a view from above or the slice does to it, and the empty shells. Whether
+the electron was there before the look is left open and handed to the page `electrons`. The port
+(`simulate/orbitals.ts`) is held to the engine in all 20 states.
+
+**Left out**: that the nucleus moves too (0.05 %), relativity and spin (with them the shells are not quite empty), atoms
+with more electrons. The clover leaves of chemistry books, mixtures of `m` and `−m`, are named and not drawn. At most
+one look in 80 lies further from the nucleus than the picture's upper edge.
+
+**Checked by** `tests/unit/test_experiment_orbitals.py` (13 tests): every figure above. `orbitals-page.test.tsx`
+(6 tests) and `simulate.test.ts` (2 tests) for the port. Read: Stodolna's paper in a co-author's copy. Not read: the
+viewpoint in APS Physics and the publisher's page, both behind a bot check.
+
+**Its checks** (six, `domain/checks/orbitals.py`; read on 2026-12-23). Sourced: `peak`, 52.9177 pm (NIST, CODATA;
+Wikipedia, "Hydrogen atom"); `mean`, 79.4 pm, against the page's first 10,000 looks, 79.2 (HyperPhysics, "The Hydrogen
+Atom"); `shell`, 2s empty at `2a₀` = 105.8 pm; `energy`, 1.51 eV at `n = 3`. Derived: `inside`, `1 − 5e⁻²` = 0.323;
+`dumbbell`, `1 − cos³ 45°` = 0.646, against 0.641 of 10,000 looks.
+
+## Scale in the kettle, stone in the cave (`experiments.limescale`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #107; the topics chemistry and earth). A drop falls on
+a hill, takes carbon dioxide from the soil's air, dissolves limestone in the rock, and parts: one way leads into a cave,
+the other through a tap into a kettle. In both it loses carbon dioxide and lays stone down, a stalagmite and a crust.
+The page's question: "Wie kommt Stein ins Leitungswasser?" Its one idea: water holds as much stone as its carbon dioxide
+allows. No model at the museum: the 514 entries of the Explorer list of 2026-12-17 name calcite twice, for its double
+refraction and for a puzzle, and nothing on hard water, scale or dripstone, so the page names no museum. Title "Kalk im
+Kessel, Stein in der Höhle", short "Kalk"; `en` "Scale in the kettle, stone in the cave".
+
+**The model** (`domain/experiments/carbonate_water.py`, the page `limescale`). **The water** (`saturated`): pure water in
+equilibrium with calcite and with air of a given carbon dioxide, the constants of Plummer and Busenberg (1982) at the
+water's temperature as the USGS's `wateq4f.dat` prints them, the ions' activities after Debye and Hückel in the
+WATEQ form, the pairs CaHCO₃⁺ and CaCO₃⁰; one unknown, the pH, found by halving 50 times on the charge balance, the
+activities renewed 14 times. **The two ends** (`figures`): the cave and the kettle lay down the difference between what
+the rock's water carries and what it holds there, the kettle under the air outside (0.042 %). **The growth**
+(`growth_mm_year`): Dreybrodt and Romanov's W = 1.168·10⁹·α·(c − c_eq). **The hardness** in °fH, 10 mg of calcium
+carbonate a litre, in the six Swiss classes. No time in it: the water always reaches its equilibrium, which the page says
+before the first control. No route.
+
+**What checking found** (2026-12-23). The row's "outside … about 50 mg/L" is 69 mg at 10 °C and 54 at 25 °C; Wikipedia's
+47 stands for 0.035 % at 25 °C, with other constants and no activities, and is no check. Soil air of 1 to 3 % gives 212
+to 317 mg/L at 10 °C, as the row had it, 200 to 300. **A real kettle keeps less** than the page's figure, since it boils
+for minutes and part of the scale stays in the tea: every amount is given as "at most". The kettle's slider ends at
+90 °C, as the measurements do. Vinegar is one sentence, and no link to the titration. PHREEQC's present `phreeqc.dat` has
+another constant for calcite (−8.45), so the comparison uses `wateq4f.dat` (−8.48). Read: the abstract of L. N. Plummer
+and E. Busenberg, Geochim. Cosmochim. Acta 46 (1982) 1011; the USGS's `wateq4f.dat` and the PHREEQC 3 manual, example 3;
+W. Dreybrodt and D. Romanov, Acta Carsologica 37 (2008) 175; W. Dreybrodt, Physik Journal 8 (2009) Nr. 2, S. 25; S. Rowan
+et al., Biogeosciences 22 (2025) 6173, on the cave of Milandre; the leaflet TWI 13 (2008), "Wasserhärte"; C. G. Malmberg
+and A. A. Maryott, J. Res. NBS 56 (1956) 1; English Wikipedia's "Calcium carbonate", "Hard water", "Limescale",
+"Stalactite", "Speleothem", "Soil gas", "Karst", "Davies equation" and "Debye–Hückel theory"; German Wikipedia's
+"Wasserhärte" and "Tropfstein". Not read: Plummer and Busenberg's paper itself.
+
+**What it shows.** Under soil air of 2 % at 10 °C a litre carries 273 mg of stone, 27 °fH, "ziemlich hart". A cave of
+0.1 % lets it hold 94: 180 mg fall out, and the stalagmite grows 0.28 mm a year, a metre in some 3600 years. A kettle at
+90 °C holds 22: at most 251 mg from a litre, 92 g from a litre a day in a year. Either cause alone, the lost carbon
+dioxide or the heat, would leave some 70. Eight times the carbon dioxide carries some twice the stone (129 mg under
+0.25 %). Without soil the water carries 69 mg, and no stalagmite grows; nor does one in a cave as rich as the soil.
+
+**The page.** "Der Weg eines Tropfens": the hill cut open, the soil as thick as its air is rich, the cave with its two
+cones, the tap and the kettle with its crust, and three bars with a litre's stone; Run lets a drop go, eight seconds.
+"Ohne Boden", sliders for the carbon dioxide in the soil and the cave and for both temperatures; a status with three
+cases; six figures. "The trick": the stone over the carbon dioxide, at 10 and at 90 °C, with the drop's three places. The
+page adds six equations (four in the mathematical background, two in how it is computed), eleven with the checks'. No
+sound, nothing stored.
+
+**Left out, and said:** the time a kettle and a drop have, water shut off from the soil's air, magnesium, gypsum and
+everything else in real water, and that a kitchen's air has more carbon dioxide than the air outside.
+
+**Checked by** `tests/unit/test_experiment_limescale.py` (29 tests): every figure above; the water at fifteen
+temperatures and airs against PHREEQC, run by hand on 2026-12-23 with `wateq4f.dat`, within 0.11 % to 50 °C and 0.7 % to
+90 °C, the pH within 0.0015; the constants against the abstract; the turns settled; the classes; the status's cases; the
+refusals; the five checks held to their words. `limescale-page.test.tsx` (6 tests) and `simulate.test.ts` (2 tests) for
+the page and the port.
+
+**Its checks** (five, `domain/checks/limescale.py`; read on 2026-12-23): `manual` and `acidity`, the PHREEQC manual's
+water at 25 °C under 1 %, 166 mg and pH 7.29; `cube`, derived: 268 mg by the cube root and Davies' activities, no charge
+balance; `growth`, derived: 0.27 mm a year by Dreybrodt and Romanov's formula from two amounts by hand; `year`, derived:
+91 g from a litre a day.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## The thin shield (`experiments.ozone`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #110; the topics chemistry and earth). The air up to
+60 km with its ozone as a veil, three rays of ultraviolet that pale on their way down (255, 300 and 340 nm), and the
+same ozone pressed together at a ruler: two and a half millimetres. The clock begins without any and the sun builds it
+in some twenty days. The page's question: "Wie hält so wenig Gas die Sonne ab, und wie greift eine Spur Chlor es an?"
+Its answer, in the trick: both come back. An ozone molecule split by light is whole again within a second, and the
+chlorine atom is free again after each round. No model at the museum: its list has nothing on ozone, ultraviolet or
+the air's chemistry. Title "Der dünne Schild", short "Dünner Schild"; `en` "The thin shield".
+
+**The model** (`domain/experiments/ozone_cycle.py`, the page `ozone`). Sixty layers of a kilometre under a sun overhead
+for half the day. Chapman's four reactions (1930), and what he left out: nitrogen dioxide and chlorine monoxide as
+catchers of free atoms, and the tropics' rising air as a damping of one in three months (Match and others 2024). For
+the ozone of a layer that is one equation, `a − b·x − c·x²`, solved exactly within a time step while the light is held
+(`step`), and at rest from the top down, since every layer stands in the others' shadow (`balance`). The light: sixty
+bands between 204 and 342.5 nm. What reaches the ground: Beer and Lambert, weighted by the CIE's reddening curve. «Nur
+Sauerstoff» sets the chlorine to 0 and brings the reader's back with the other air. No route: the page asks the port
+(`simulate/ozone.ts`).
+
+**What checking found** (2026-12-23). **Oxygen alone gives too much**: 656 Dobson units against 255 with nitrogen oxides
+and the rising air, 2.6 times; Jacob's textbook has "a factor of 2 or more". **"One per cent less ozone, two per cent
+more burning ultraviolet" does not hold here**: 1.3 per cent, and 2.3 times for half the ozone; UNEP's report measures a
+factor of two for half (twice as sensitive is the damage to DNA). **"One chlorine atom destroys a hundred thousand"** is
+the EPA's figure ("over 100,000"); UNEP writes "many thousands"; the model has 4400 a year for an average atom. The page
+gives all three. **Chlorine bites high up**: 29 per cent of the ozone at 40 km, 0.6 per cent of the whole column. **That is
+not the damage done**: measured against 1964 to 1980 about 1 per cent is missing in the tropics and 2 to 3 between 60°
+south and 60° north (Twenty Questions, Q12); the model leaves out bromine and the air from the poles, and the trick says
+both. The ozone hole is made by polar clouds that free nearly all the chlorine; the model leaves them out and the page
+says so.
+JPL's evaluation 19-5 could not be fetched, so the rates are those of its predecessor, 15-10.
+
+**The checks** (`domain/checks/ozone.py`): 5.9 % of 300 nm through 300 Dobson units, by hand; a free oxygen atom's
+0.055 s at 32 km, by hand; ClO against ozone as a catcher, 4625 from the table, 4679 here; and three against the
+sources' round figures, with wide tolerances: Chapman's factor of 2 or more (2.58), 12 % new a day (16 %), twice the UV
+index under half the ozone (2.32). The last three say that the size is right, not the digits.
+
+Assumed: the ClO's share of the chlorine is read by eye off a figure; the nitrogen dioxide is held at 5 ppb above 35 km;
+the damping is a round number. Left out: hydrogen and bromine, the oxygen split below 204 nm, scattered light, clouds,
+seasons, the winds to the poles, smog. No advice on sunburn.
+
+Read: D. J. Jacob, *Introduction to Atmospheric Chemistry*, chapter 10 (a copy at the University at Albany); JPL
+Publication 15-10 (ntrs.nasa.gov); Match, Gerber and Fueglistaler, *Atmos. Chem. Phys.* 24, 10305 (2024); *Twenty
+Questions and Answers About the Ozone Layer: 2022 Update* and the executive summary of the WMO's assessment of 2022
+(csl.noaa.gov); the Whole Heliosphere Interval's solar spectrum (LISIRD); the EPA's "Basic Ozone Layer Science"; the
+abstract of Kerr, McElroy and Evans 1982 (doi 10.1139/p82-024); English Wikipedia's "Dobson unit", "Ozone–oxygen cycle",
+"Ozone depletion", "Montreal Protocol" and "U.S. Standard Atmosphere".
+
+## Why the table has such gaps (`experiments.periodic`)
+
+**The exhibit** (sixteenth series, 2026-12-23, `docs/plan.md` #130, topics `atoms` and `chemistry`): electrons put in
+one by one, each into a seat, while the table of the elements lights up box by box. Two fill the first row, eight the
+second; neon is full, sodium's eleventh sits alone in a new one. The table's holes are seats that do not exist. At the
+museum: none. Title "Warum die Tabelle solche Lücken hat", short "Periodensystem".
+
+**The model** (`domain/experiments/shell_filling.py`, the page `periodic`). **The seats**: a room `(n, l)` has
+`2(2l + 1)`, a level `2n²`. **The order** (`rooms`), three to compare: `rule`, the smaller `n + l` first, of two alike the
+smaller `n` (Madelung); `measured`, NIST's ground states of the elements 1 to 108; `levels`, a thought experiment, one
+level after another. **The rows** (`closings`): a row ends where the next electron opens a new level. **The energies**
+(`ENERGIES_EV`): NIST's first ionisation energies, data and not a result; ten of the 108 stand in brackets there,
+worked out or estimated, and the page says so at each. **The charge felt** (`felt_charge`) by Slater's rules of 1930,
+and his estimate of the energy (`estimate_ev`), shown beside NIST's value. Bounds: 1 to 118 electrons by the rule, 1
+to 108 in the other two. No route.
+
+**What checking found.** *"Some eighteen more" exceptions besides chromium and copper* was wrong: twenty in all, those
+two included, eleven in the d-block and nine in the f-block; counted from NIST's table and the same in Wikipedia.
+*None of the twenty moves the beginning of a row*: in NIST's table the levels open at 3, 11, 19, 37, 55 and 87 as by
+the rule, though palladium has no 5s electron. *Eka-silicon's 72 and 5.5 against 72.6 and 5.35*: 5.35 is Winkler's own
+density of 1886, today's is 5.323. *Slater's rules as a check of the energies* hold roughly only: a tenth off on
+average for the first ten elements, neon 16.0 for 21.6 eV, sodium 7.3 for 5.1, gallium almost three times too much. So
+the energies are NIST's, and the neon check says 26 % off with 30 % allowed.
+
+**What it shows.** Rows of 2, 8, 8, 18, 18, 32 and 32 seats, full at 2, 10, 18, 36, 54, 86 and 118; 16 empty boxes in
+the first row of the usual table, ten in the second and third. Neon 21.56 eV and 5.85 charges felt, sodium 5.14 eV and
+2.2; in each of the first six rows the noble gas has the highest energy and the first element the lowest. **The
+trick**: argon ends a row with ten seats of its level still free, because 4s comes before 3d. Filled level by level
+the third row would end at nickel, a metal.
+
+**The page.** The seats row upon row, the table (a tap on an element fills up to it) and NIST's energies with a dashed
+line where a row ends. The run puts in an electron every 0.7 s; "−1", "+1" and "Fill the row" do it by hand. The
+status line says how full the row is, what the first electron costs, and at the twenty exceptions how the other order
+seats them; level by level it says which full level makes no noble gas. The table follows the rule and puts lutetium
+below yttrium; that lanthanum is claimed for the place too is said. The port (`simulate/periodic.ts`) is held to the
+engine.
+
+**Left out**: why `n + l` decides (the rule sums up what was found), how electrons push one another, which makes the
+exceptions, molecules and crystals. How violently sodium reacts depends on more than its first electron, and the page
+says so. The elements 109 to 118 sit by the rule alone, NIST lists no ground state for them.
+
+**Checked by** `tests/unit/test_experiment_periodic.py` (14 tests): every figure above. `periodic-page.test.tsx` (9
+tests) and `simulate.test.ts` (3 tests) for the port. Read: NIST's Atomic Spectra Database, ground states and
+ionisation energies, with its help page on the brackets; J. C. Slater, Phys. Rev. 36 (1930), pp. 58 and 59, as a scan
+in the Internet Archive; IUPAC's page on the table; English Wikipedia's "Aufbau principle", "Periodic table",
+"Slater's rules", "Mendeleev's predicted elements", "Germanium", "Gallium" and "Noble gas". The elements' names come
+from the titles of Wikipedia's articles in the seven languages.
+
+**Its checks** (six, `domain/checks/periodic.py`; read on 2026-12-23). Sourced: `level`, 18 seats in level 3
+(Wikipedia, "Aufbau principle"); `radon`, six rows full at 86 ("Periodic table"); `exceptions`, 20 ("Aufbau
+principle", counted in NIST's table); `iron`, 3.75 charges, Slater's own example; `neon`, NIST's 21.56 eV against
+Slater's estimate, 30 % allowed. Derived: `sodium`, `R (2.2/3)²` = 7.32 eV, the estimate by hand.
+
 ## The link previews
 
 A link to the site or to an exhibit, shared in WhatsApp, Signal, Mastodon or
@@ -28235,7 +32076,9 @@ and run no script, so each exhibit's route has its own copy of the page:
   WhatsApp shows them large. Each is a card (`preview-card.tsx`) with the
   exhibit's own preview, the overview's still, beside its title, its question,
   its summary and its address; the overview's card has the site's line beside
-  four previews. Since 2026-11-20 (Marcel: "eine feste Grösse für die
+  nine previews drawn close, three by three, each stopped at its own moment
+  (Marcel, 2026-12-23: "Dann 3x3"; four of the first series, pale and with air
+  round them, until then; four by four was the limit at a chat's size). Since 2026-11-20 (Marcel: "eine feste Grösse für die
   Vorschaubilder … annähernd gleich viel Text pro Exponat … Besser aufgeteilt
   ist besser") the picture is one box of 600 × 534 on every card, the drawing
   fitted into it with its own frames and grounds taken off: before, each
@@ -28930,3 +32773,306 @@ below 1 cm/s.
    trick's own "four blocks for one length".
 4. **Seven languages**, the pages since, and the move to this site on
    2026-11-13 (`docs/plan.md`).
+
+## Why water is bent (`experiments.molecules`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #104; the topics chemistry and geometry). Two to six pairs
+of electrons round an atom push one another away until nothing moves; what the atoms on them then look like is the
+molecule's shape. The reader sets how many pairs hold an atom and how many none (lone pairs), how hard a lone one pushes,
+throws them anew and turns the molecule. It begins with water, 104.4°; without its two lone pairs it is straight. Title
+"Warum Wasser geknickt ist", short "Molekülform"; `en` "Why water is bent". No model at the museum: its list has nothing on
+the shape of molecules (the drum of water that shows how water clings, id 3827, is about something else).
+
+**The model** (`domain/experiments/electron_repulsion.py`, the page `molecules`). **The pairs** (`Shell`): points on a ball
+of radius 1 with the energy `U = Σ w_i·w_j/r_ij`, a bond weighing 1, a lone pair the push, 1 to 2.5. All alike, that is
+Thomson's problem of 1904; with a push over 1, lone pairs push each other hardest, then a lone one and a bond, then two
+bonds, the order of the chemists' rule VSEPR. **The fall** (`step`, `settle`): steepest descent, a tenth of the push along
+the ball a step. **The deepest valley** (`deepest`): from every way of putting the lone pairs on the corners of equal pairs'
+shape that differs in energy. **The reading** (`look`): the bonds' angles, one of thirteen shapes by name, the length of the
+bonds' sum, and whether a deeper valley exists. `MEASURED` has fifteen real molecules by their pairs. No route: the browser
+reckons with the port (`simulate/molecules.ts`).
+
+**What checking found** (2026-12-23). "From that alone follows" the shape does not hold: with 1.25 for a lone pair, the
+number set by water, ammonia comes out as measured (106.7°), but hydrogen sulphide (92.1°) would need 2.3 and nitrogen
+trifluoride (102.4°) 1.7, sulphur tetrafluoride's wide angle comes out at 123.6° for 101.6°, and **xenon tetrafluoride's
+shape is wrong**: the model's deepest valley has the two lone pairs side by side, the real molecule is a flat square. That
+stays so with 1/r², 1/r³, 1/r⁶ and 1/r¹² (tried; only 1/r⁶ is on the page and tested). The page says all of it: a rule, no
+law. What keeps the pairs apart is, after Gillespie, less the electric push than Pauli's principle. The task's figures held:
+the table's energies, 104.5° and 107°, 1.85 D. Read: English Wikipedia's "VSEPR theory", "Thomson problem", "Properties of
+water", "Molecular geometry", "Chemical polarity", "Lone pair", "Bond dipole moment", "Chlorine trifluoride", "Xenon
+difluoride", "Xenon tetrafluoride", "T-shaped molecular geometry"; NIST's CCCBDB for CO₂, SO₂, H₂O, H₂S, BF₃, NH₃, NF₃, CH₄,
+SF₄, XeF₄, PF₅, BrF₅, SF₆. It gives no angle for ClF₃, and XeF₂ was not found there; 87.5° for ClF₃ was dropped. Not read:
+Gillespie and Nyholm 1957, Gillespie 2008, Sidgwick and Powell 1940, Tsuchida 1939, Thomson 1904 (as Wikipedia reports
+them); textbooks on the rule.
+
+**What it shows.** Two to six equal pairs: a line, a triangle, a tetrahedron (109.5°), a double pyramid, an octahedron.
+Water 104.4° for 104.48°, ammonia 106.7° for 106.67°, sulphur tetrafluoride's smallest angle 87.3° for 87.8°. With 1/r⁶
+water would need 1.46, and ammonia would come to 106.8°. Water's 1.86 D make 1.52 D a bond if all is put down to the bonds;
+straight, they would cancel.
+
+**The page.** "Paare setzen und fallen lassen": the molecule in space, the smallest angle written in, the bonds' sum as an
+arrow in the corner; Restart and «Neu werfen»; six molecules by their formula; four sliders (bonds, lone pairs, push, turn;
+a drag turns, too); what shape is at rest, whether a deeper one exists, what the real molecules measure and "Hier irrt das
+Modell" where it does; four figures. "The trick": the angle over the push for one lone pair and for two, with NH₃, NF₃, H₂O
+and H₂S where their angle lies. How the molecule is looked at is the page's own (`molecules-camera.ts`): the smallest angle
+lies in the picture's plane until it is turned. The page adds four equations (three in the mathematical background, one in
+how it is computed), ten with the checks'. No sound, nothing stored. For a reader who asked for reduced motion a fall shows
+its end alone.
+
+**Left out, and said:** that electrons are clouds; the atoms' sizes, the bonds' lengths, the elements; double bonds count as
+one pair; the steps are no time.
+
+**Checked by** `tests/unit/test_experiment_molecules.py` (14 tests): every figure above, ten throws for every set of pairs
+against the deepest valley, the shapes by name, the refusals, the checks' words. `molecules-page.test.tsx` (7 tests): the
+views and ten legends, the lone pairs taken away, a formula, where the model is wrong, a drag, six "Set it up", the preview.
+`simulate.test.ts` (4 tests) holds the port to the engine, throw by throw.
+
+**Its checks** (six, `domain/checks/molecules.py`; read on 2026-12-23): `tetra`, 109.471°; `five`, the energy 6.474691495;
+`water`, 104.48°, which the push is chosen for, within 0.2 %; `ammonia`, 106.67°, within 0.5 %; `seesaw`, 87.81° in SF₄,
+within 1 %; `arrows`, derived, the bonds' sum 2·cos(θ/2), within 0.2 %.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Oil, one molecule thin (`experiments.oilfilm`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #127; the topics atoms and chemistry). A patch of oil
+on water seen from above, a ruler the reader pulls to its edge, and beside it the same film from the side with a scale in
+nanometres; in a dish, in Rayleigh's tub and on Franklin's pond. The page's question: "Wie misst man ein Molekül mit
+einem Löffel?" Its answer: the spoon measures the volume, the pond the area, and the oil makes itself one molecule thin.
+No model at the museum: "Barium" is an ampoule with its number of atoms, nothing about a molecule's size or a film of
+oil, so the page names no museum. Title "Öl, ein Molekül dünn", short "Ölfilm"; `en` "Oil, one molecule thin".
+
+**The model** (`domain/experiments/oil_monolayer.py`). **The patch** (`patch_m`): a flat cylinder as high as Langmuir's
+film, 1.12 nm for oleic acid (the dish, 30 cm) and 1.30 nm for triolein (the tub, 84 cm, and the pond, 90 m), never wider
+than the water. **The reading** (`height_nm`): the volume over the area of the width *read*; it uses none of Langmuir's
+values. **The mole** (`molecules_in_a_mole`): `N = k²·V/h³`, a molecule k times as high as wide. **The range**: both
+again at the width plus and minus the reading error. Closed forms, no steps, no route. How the edge frays and how fast
+the oil runs is drawn, and the page says so.
+
+**What checking found** (2026-12-23). **Franklin's spoon is not one number**: on half an acre 2 mL make 0.99 nm and 5 mL
+2.5; a teaspoon of his day is thought to have held 2, and the page shows both. **The school's 2 nm is not what is
+measured**: oleic acid's film is 1.12 nm, since its double bond goes to the water and it half lies down; the length of
+the chain is shown by the saturated acids. **That the film is one molecule** rests on Langmuir's room for a molecule,
+alike for 16, 18 and 26 carbons, not on the spreading alone. **The well-known 7·10²³ is partly luck**: a teaching sheet
+gets 7.4·10²³ with cubes from a patch of 13 cm, where Langmuir's height gives 10.7; the cube by itself gives 2.2·10²³.
+**Langmuir's shape is no independent proof**: he used Avogadro's number to get the width, and page and check say so.
+**Rayleigh's tub was covered whole**: his 1.6 nm is above one molecule of triolein, so his case shows the status "full".
+Of the row, Agnes Pockels was left out, her letter not being open, and the link to the soap film's colours too.
+
+Read: Langmuir, *J. Am. Chem. Soc.* 39 (1917) 1848 (Table I off the page's image); Rayleigh, *Proc. R. Soc.* 47 (1890)
+364, in *Scientific Papers* III; the Royal Society of Chemistry's "Franklin's teaspoon of oil", which prints Franklin's
+words; the school sheets of Ulm, Bayreuth and Lernhelfer; German Wikipedia's "Ölfleckversuch"; English Wikipedia's "Oil
+spill" (the first colour), "Oleic acid", "Triolein", "Teaspoon" and "Acre". Not read: Franklin's letter in the founders'
+archive (an empty page), the Royal Society's own scans and Pockels's letter of 1891 (closed).
+
+**What it shows.** 10 nL of oleic acid cover 10.7 cm; a drop of 0.02 mL thinned 1 to 2000 brings that much. Four schools'
+patches come to 0.75 to 1.9 nm, Rayleigh's tub to 1.6. A width read a tenth too large gives 1.77 times the molecules
+(1.1⁶). With Langmuir's shape, 1.65 times as high as wide, oleic acid comes to 6.1·10²³. The spoon's 2 mL cover 44 m in the
+model, against the 50.8 m of half an acre. A litre one molecule high covers 0.77 km²; first colours need 150 nm, more than
+a hundred times that.
+
+**The page.** "Fleck und Lineal": the water from above with powder, camphor or small waves, the ruler with its round
+handle, the film from the side with Langmuir's height dashed; «Öl hinein», «Lineal anlegen»; the place and four sliders
+(oil, width read, reading error 0 to 20 %, the molecule's shape 1 to 6); six status lines (spreading, short, past, full,
+read, read exactly); three figures. "The trick": seven published patches from 10 nL to 5 mL on one line, areas over oil,
+both in powers of ten. Five equations (four in the mathematical background, one in how it is computed), eleven with the
+checks'. No sound, nothing stored. The preview lets three drops of 10, 40 and 20 nL spread.
+
+**Left out, and said:** that a film can be pushed together until its molecules stand up, and the lenses after that; wind,
+currents and dirt; how long the oil takes.
+
+**Checked by** `tests/unit/test_experiment_oilfilm.py` (22 tests): every figure above; the refusals; the checks held to
+their words. `oilfilm-page.test.tsx` (8 tests) and `simulate.test.ts` (3 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/oilfilm.py`; read on 2026-12-23): `rayleigh`, 1.62 nm against his 1.63; `franklin`,
+2 mL on half an acre, 0.98 against 0.99; `room`, the patch by Langmuir's room for a molecule, 10.7 cm against 10.6;
+`cubes`, Bayreuth's 7.4·10²³; `shape`, derived: back to Avogadro's constant within 1.2 % (1.5 % allowed; not independent);
+`sixth`, derived: 1.77 for a tenth, exact.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## First red, then white, never green (`experiments.glow`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #128; the topics atoms, light and heat). A body in a
+dark room that shines because it is hot, and its light behind a prism: dark red, orange, white, bluish white, by the
+temperature. The page's question: "Warum gibt es Rotglut und Weissglut, aber keine Grünglut?" Its answer: a glow is a
+broad hill of light that comes in from the red end; by the time its top stands in the green, red and blue are almost as
+strong, and the sum is white. That red comes first is the quanta's doing: a blue portion costs more than a red one. No
+model at the museum: the Explorer list of 2026-12-17 has nothing on the colours of a glow (its "Spektren" are elements'
+lines), so the page names no museum. Title "Erst rot, dann weiss, nie grün", short "Glühfarben"; `en` "First red, then
+white, never green".
+
+**The model** (`domain/experiments/blackbody_glow.py`, the page `glow`). **A black body** at a temperature from 250 to
+20 000 K (the page's slider: 300 to 12 000). **The old account**: `B₀ = 2ckT/λ⁴`. **Planck's**: `B₀·x/(e^x − 1)` with
+`x = hc/(λkT)`, the price of a portion in heat energies. **The peak** by Wien's law, **the whole** by `σT⁴`, the visible
+part (380 to 750 nm) by `thermal`'s percentiles, **the colour** by the site's CIE table of 1931 (`colour.py`, every
+5 nm), made as bright as the screen allows. The old account has no peak, no sum and no lumens a watt: the engine answers
+`None`. Red, green and blue are 650, 550 and 450 nm, a choice. No route: the page asks the port.
+
+**What checking found** (2026-12-23). **Planck was not out to mend the endless account**: he fitted a formula to new
+measurements in the infrared and then looked for its reason; "ultraviolet catastrophe" is Ehrenfest's name of 1911, and
+the portions were of energy, not yet light itself. The row's "by the old physics everything should have shone blue
+without end" holds as a colour: that account gives every body the same light blue. The row's "act of despair" was
+dropped, its source not read. **The smiths' colours differ from ours**: the row's 600 °C dull red and 1000 °C orange gave
+way to Chapman's workshop table (dark red from 705 °C, orange from 982, white from 1315), and the picture is still orange
+at the smiths' white, since it compares with daylight and no eye gets used to it. Betelgeuse has 3779 ± 38 K, not 3600,
+Sirius A 9845 ± 64, not 9900. **One source is off by two**: English Wikipedia's "Black-body radiation" has a visible
+photon from a square metre at 300 K every 41 seconds; two sums of ours, one in closed form, give 82, which the page
+states as its own figure and no check leans on. Read: M. Planck, "On the Law of Distribution of Energy in the Normal
+Spectrum", Ann. Phys. 4, 553 (1901), in an English typescript, whole; NIST's CODATA pages for Wien's and Stefan's
+constants; English Wikipedia's "Planck's law", "Rayleigh–Jeans law", "Ultraviolet catastrophe", "Draper point", "Red
+heat", "Luminous efficacy", "Planckian locus", "Standard illuminant", "Color temperature", "Wien's displacement law",
+"Stefan–Boltzmann law", "Black-body radiation", "Incandescent light bulb", "Betelgeuse" and "Sirius". Not needed: Wyman,
+Sloan and Shirley's fits, since the site has the table itself.
+
+**What it shows.** Steel at 1100 K: red some 1200 times as strong as blue, a red portion 20.1 kT, a blue one 29.1, the
+peak at 2.6 µm. A bulb of 2700 K: 7 % visible, 12.4 lm/W, some 500 000 times brighter than the steel. The sun: the peak
+at 502 nm, 44 % visible, 92 lm/W; the best black body has some 95, at about 6600 K. Green leads from 4860 to 5830 K only,
+red and blue then with at least 82 % of it. Skin of 34 °C: 9.4 µm. By the old account a body at 300 K sends 1.5 times the
+sun's surface's visible light. Planck's h of 1901, 6.55·10⁻³⁴ J·s, is a good one per cent under today's.
+
+**The page.** "Ein Körper wird heiss": the ball in its colour and its light behind a prism, on a dark ground in both
+appearances; under it all the light over the wavelength, one account thick, the other dashed. Run and «Aufheizen» (from
+700 K, times e every five seconds); five bodies (you, steel, a bulb, the sun, Sirius); with or without quanta; one
+slider, the temperature; a status of seven sentences; five figures. Under Draper's point (798 K) the picture stays dark;
+from there it grows bright within some four powers of ten and then evens the brightness out, which the caption says.
+"The trick": red, green and blue over the temperature, with the strip of colours. The page adds seven equations (five in
+the mathematical background, two in how it is computed), thirteen with the checks', and a link to the heat picture
+(`thermal`). No sound, nothing stored. The preview shows a body heating up from 1500 K.
+
+**Left out, and said:** a real metal's weaker glow, the lines missing in a star's light, the eye that sees the faintest
+glow grey and gets used to warm light, reds a screen cannot show, and that the peak's place depends on counting per
+wavelength.
+
+**Checked by** `tests/unit/test_experiment_glow.py` (20 tests): every figure above, the stages' borders, Planck's h from
+his two measurements, no green on the screen at any temperature, the refusals. `glow-page.test.tsx` (6 tests) and
+`simulate.test.ts` (3 tests) for the page and the port.
+
+**Its checks** (six, `domain/checks/glow.py`; read on 2026-12-23): `sun_peak`, 502.04 nm; `measured_1900`, Lummer and
+Pringsheim's 2940 µm·K, 1.4 % off within 2 %; `lamp_colour`, illuminant A's x = 0.44758; `old_colour`, the old account's
+x = 0.2399; `efficacy`, 54.7 lm/W at 4000 K; `red_over_blue`, derived: 1217.8 at 1100 K.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Same formula, another shape (`experiments.isomers`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #108; the topics chemistry and information). Six carbon atoms
+without a ring always make C₆H₁₄, but five different molecules. On squared paper the reader puts carbon atoms in the place of
+hydrogen atoms; once the last is there, the page says which molecule it is and whether it was found before, however it is
+drawn. It begins with a chain of five, one atom short. Title "Gleiche Formel, andere Gestalt", short "Isomere"; `en` "Same
+formula, another shape". No model at the museum: its list has nothing on isomers or building molecules.
+
+**The model** (`domain/experiments/alkane_isomers.py`, the page `isomers`). **The skeleton**: for every carbon atom the one it
+was joined to, at most four neighbours each, no ring. **The name** (`code`): the ends are taken off round by round down to one
+or two atoms, the centre, and from there every branch is a sorted pair of brackets; two drawings are the same molecule exactly
+when their names are. **Counted twice**: `grown` hangs one more atom on every free arm and strikes out what has the same name
+(to twelve carbon atoms); `count` builds nothing: the branches by Pólya's recursion, then molecules with one atom marked, less
+those with one bond marked, plus those whose marked bond has the same on both sides, which is the generating function OEIS
+gives for A000602. **The boiling points** (`KNOWN`, `estimate_c`): Wiener's table of 1947 for the 37 alkanes of four to eight
+carbon atoms, and his formula with the sum of the paths and the pairs three bonds apart. No route: the browser reckons with
+the port (`simulate/isomers.ts`).
+
+**What checking found** (2026-12-23). The task's counts and boiling points hold. **History**: Cayley's table of 1875 is wrong
+at twelve and thirteen (357 for 355, 799 for 802), and Henze and Blair's of 1931 at nineteen (147,284 for 148,284), both after
+Rains and Sloane 1999; the scan of Henze and Blair also has 62,491,178,805,831 for forty, where OEIS has
+62,481,801,147,341 (seen here, not on the page). They wrote down all the molecules of eleven to fourteen carbon atoms to check
+their formulas. Wiener's formula is **fitted to the same 37 molecules**, so its agreement (0.5 °C on average, 1.9 °C at most)
+confirms nothing, and the page says so. NIST's mean values agree with his table for the ten molecules compared. Read: OEIS
+A000602 and its b-file, A000628; English Wikipedia's "Alkane", "Wiener index", "Pólya enumeration theorem", "Pentane",
+"Octane rating", "Isomer"; Rains and Sloane, J. Integer Sequences 2 (1999), 99.1.1; Henze and Blair 1931 (the scan at OEIS,
+its first page, tables and summary); Wiener 1947 (pages 17 and 18); NIST's WebBook for ten alkanes; of de Silva and
+Goodman 2005 (doi 10.1021/ci0497657) the abstract alone, for "some would not hold". Not read: Cayley 1875, Pólya 1937, Otter
+1948, Harary and Norman 1960.
+
+**What it shows.** Molecules of four to eight carbon atoms: 2, 3, 5, 9, 18; ten make 75, twenty 366,319, thirty 4,111,846,763,
+130 years at one a second. The three pentanes have 14 atoms with a free arm, and a sixth atom there gives five molecules.
+C₅H₁₂ boils at 36.1 °C straight and at 9.5 °C most branched. Research octane number: 100 for 2,2,4-trimethylpentane by
+definition, −20 for straight octane (Wikipedia's table).
+
+**The page.** "Kohlenstoffatome verbinden": the structural formula, always in the paper's middle; a press on a ringed H puts a
+carbon atom there, one on a C at an end takes it off (both reached by the keyboard, too); Restart, an eraser, «Eines zeigen»,
+which lays the next one missing, so nothing is held back; five formulas to choose; what the drawing is and whether there are
+more; the molecules found, with their boiling points; four figures. "The trick": three drawings that are two molecules, and
+the number of molecules up to thirty carbon atoms. What a press does is `isomers-paper.ts`. The page adds five equations
+(three in the mathematical background, two in how it is computed), eleven with the checks'. No sound, nothing stored.
+
+**Left out, and said:** mirror images (seven carbon atoms would make 11, not 9), rings and double bonds, lengths and angles in
+space, whether a crowded molecule can exist.
+
+**Checked by** `tests/unit/test_experiment_isomers.py` (18 tests): every figure above but the scan's number for forty, the
+known forty as all there are, Wiener's two numbers for all 32 branched molecules, twenty redrawings of each, the rule of the
+marked atoms on every skeleton, the refusals, the checks' words. `isomers-page.test.tsx` (8 tests) and `simulate.test.ts`
+(4 tests).
+
+**Its checks** (six, `domain/checks/isomers.py`; read on 2026-12-23): `octanes`, 18; `thirty`, 4,111,846,763, which one cannot
+build on the page; `isobutane`, the sum of the paths 9; `pairs`, six in 2,3-dimethylpentane; `neopentane`, NIST's 9.45 °C,
+within 5 %; `dimethylbutane`, NIST's 58.05 °C, within 1 %.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+
+## Sugar turns the light (`experiments.sugarlight`)
+
+**The exhibit** (2026-12-23, the sixteenth series, `docs/plan.md` #109; the topics chemistry and light). A tube of sugar
+water lies in the dark; a lamp shines into it through a polarising filter. From the side the tube glows in leaning
+coloured stripes, which move when the filter is turned; a second filter behind it shows one colour. The reader chooses
+the sugar (table, grape, fruit, invert) and the light (white or one of four lines), and sets the amount, the length, the
+share of mirror molecules and both filters. Title "Zucker dreht das Licht", short "Zuckerwasser"; `en` "Sugar turns the
+light", short "Sugar water". The page's question: "Warum dreht Zuckerwasser das Licht, und immer zur gleichen Seite?"
+Inspired by the museum's "Lichtspirale" (Explorer id 3969), a standing cylinder of sugar water lit with polarised white
+light, with a spiral of colours in it. The page shows the same thing lying and adds the single colours, the second
+filter, the other sugars and the mirror molecules.
+
+**The model** (`domain/experiments/optical_rotation.py`, the page `sugarlight`). Biot's `α = [α]·l·c` (`turn_deg`),
+positive to the right, clockwise for one who looks towards the lamp; `[α]` in sodium's yellow 66.517 (table sugar, NIST),
+52.7 (grape), −92 (fruit) and their mean −19.65 (invert); a share of mirror molecules counts the other way (`excess`).
+By colour Drude's law with one resonance at 146 nm (`specific`). From the side (`side`) light is scattered as `sin²` of
+the angle between its swing and the way to the eye, so a colour's stripes stand `180°/([α]·c)` apart; they lean because a
+ray that leaves the round tube off its middle is bent there (`tilt_deg`, derived). Behind the second filter Malus's law
+(`end`, `through`). White light is a lamp of 3000 K shown as white, summed over 81 wavelengths. Bounds: 0 to 85 g in
+100 ml (45 of grape sugar), 10 to 100 cm. No route.
+
+**What checking found** (2026-12-23). **The stripes are no spiral painted on the tube**: from any one place each colour
+gives cross bands, and what looks like a spiral is their lean. **To the right or to the left**: the museum's text says
+the light turns left and does not say from where one looks; along the light that would be right. Chemists look towards
+the lamp and call table sugar right-turning. The page gives both views. **Invert sugar's −20** is −19.65 as the mean; the analysts' reading of −32.66 (with acid in it) asks for
+5 % more. **Pasteur's year** is 1848 in one Wikipedia article and 1849 in another; the page has 1848. **Grape sugar's
+`[α]` grows with the amount**, by 3 % at 45 g; the page leaves it out and says so. **Fruit sugar's dispersion** is
+assumed. Table sugar's one resonance follows the sugar makers' own formula to 0.21 % from 380 to 780 nm, though that is
+given for 540 to 633 only. Read: OIML R 14 (1995), annex A; NIST's certificate of SRM 17f; Mahurin, Compton and Zare,
+*J. Chem. Educ.* 76, 1234 (1999); Bureau of Standards Circular 44 (1918), pp. 61 and 171–172, on the page images;
+Wilhelmy 1850 in Leicester and Klickstein's excerpt; the demonstrations of the University of Texas ("Karo Syrup"),
+Oberlin ("Barber Pole"), Rutgers and the University of Iowa; English Wikipedia's "Optical rotation", "Specific rotation",
+"Glucose", "L-Glucose", "Enantiomeric excess", "Inverted sugar syrup", "Louis Pasteur", "List of refractive indices",
+"Sucrose". Not read: Circular C440 (1942, came down damaged), Nixon and Hughes 2017 and Harvard's "Syrup tube" (closed);
+Lowry and Richards 1924 and Pasteur's own papers only as others give them.
+
+**What it shows.** 50 g of table sugar in 100 ml over a metre turn red (633 nm) by 286° and blue (457 nm) by 579°, twice
+as far; red's stripes are 63 cm apart, blue's 31. At the tube's upper rim the light is seen as if from almost 45° further
+round. The two circular waves' indices differ by 0.0000006 at 26 g. Half and half turns nothing.
+
+**The page.** "Das Rohr im Dunkeln": the lamp, both filters, the tube in 13 rows of colour; above it, face on, the
+filters' axes and how red and blue swing after every 20 cm. The first filter turns 20° a second, to the left, so
+that the stripes leave the lamp. Then the turn along the tube, a line a colour. Run, Restart, «Spiegelbild», two choices,
+five sliders, a status (water, half and half, right or left, white or one colour) and three to five figures. "The trick":
+the same tube with one hand of the molecule, half and half, and the other hand, the molecules drawn as screws, which keep
+their hand when turned end for end; Pasteur's crystals; why split sugar is called invert sugar. "How it is computed": the
+dispersion against the sugar scale and the experiment of 1999. The page adds seven equations (four in the mathematical
+background, three in how it is computed), thirteen with the checks'. No course lesson, no sound, nothing stored.
+
+**Left out, and said:** the amount's and the temperature's effect on `[α]`; that fine particles scatter blue better than
+red; light scattered twice; light the syrup swallows. The wall's glass and imperfect filters are left out in the engine's
+docstring only.
+
+**Checked by** `tests/unit/test_experiment_sugarlight.py` (20 tests): the page's figures; the scale and its dispersion
+formula; the light from the side against a ray traced through the round wall; the turn against two circular waves put
+together; half and half and the mirror image; the refractive index; Malus; Wilhelmy's readings; the refusals; the six
+checks. `sugarlight-page.test.tsx` (6 tests): the views and thirteen legends; the mirror, half and half, water; one
+colour, grape sugar's 45 g; two "Set it up"; the filter turning; the preview. `simulate.test.ts` (3 tests) holds the port
+to the engine.
+
+**Its checks** (six, `domain/checks/sugarlight.py`; read on 2026-12-23): `green` and `red`, the sugar scale's 40.777° at
+546 nm and 29.751° at 633 nm, within 0.2 %; `stripes`, 19.6 cm between blue stripes from the fit of 1999, within 3 %;
+`grape`, 12.49° in green from Circular 44, within 1 %; `split`, −32.66 for 100 by the analysts' formula, within 6 %;
+`mixed`, 40 % of the turn at 70 to 30, exact.
+
+**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.

@@ -268,9 +268,79 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "dose",
         "adder",
         "turing",
+        "enzyme",
+        "copies",
+        "peas",
+        "moth",
+        "raindrop",
+        "geyser",
+        "cellar",
+        "avalanche",
+        "lows",
+        "thunder",
+        "fourcolours",
+        "primes",
+        "queue",
+        "jam",
+        "queens",
+        "halving",
+        "bridges",
+        "barcode",
+        "pixels",
+        "babble",
+        "flock",
+        "core",
+        "waggle",
+        "bat",
+        "tree",
         "sleep",
         "transit",
         "eye",
+        "hawaii",
+        "retrograde",
+        "hubble",
+        "matching",
+        "seats",
+        "tunnel",
+        "electrons",
+        "bragg",
+        "entangled",
+        "voltaic",
+        "electrolysis",
+        "balmer",
+        "photoeffect",
+        "goldfoil",
+        "ammonia",
+        "titration",
+        "glowstick",
+        "candle",
+        "chromatography",
+        "quantumdot",
+        "spin",
+        "saltice",
+        "packing",
+        "laser",
+        "photonkey",
+        "osmosis",
+        "radon",
+        "still",
+        "shielding",
+        "soap",
+        "reactor",
+        "binding",
+        "iontrap",
+        "breath",
+        "ozone",
+        "polymer",
+        "molecules",
+        "orbitals",
+        "soda",
+        "limescale",
+        "oilfilm",
+        "glow",
+        "sugarlight",
+        "isomers",
+        "periodic",
         "meter_range_a",
         "settle_s",
     }
@@ -913,8 +983,166 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "zones": 6.0,
     }
     assert body["turing"] == {"code": "1RB1LB_1LA1RH", "ones": []}
+    assert body["enzyme"] == {"sugar_mm": 2.0, "helpers": 12, "fructose_mm": 0.0, "seed": 1913}
+    assert body["copies"] == {"start": 1.0, "efficiency": 1.0, "rounds": 0}
+    assert body["peas"] == {"mother": 0, "father": 2, "child": 1, "partner": "self", "seeds": 8, "seed": 1866}
+    assert body["moth"] == {"start": 0.01, "sooty": 1.5, "clean": 0.85, "newcomers": 0.03, "clears": 1974}
+    assert body["raindrop"] == {"diameter_m": 0.002, "height_m": 2000.0}
+    assert body["geyser"] == {"depth_m": 15.0, "power_w": 470_000.0, "inflow_m3_s": 0.005, "eruption": "long"}
+    assert body["cellar"] == {"diffusivity_m2_s": 7.83e-7, "mean_c": 9.5, "swing_k": 9.4, "depth_m": 2.5}
+    assert body["avalanche"] == {"slope_deg": 38.0, "slab_m": 0.5, "friction": 0.57, "size": "small"}
+    assert body["lows"] == {"low_hpa": 20.0, "latitude_deg": 47.5, "drag_per_h": 0.1, "start_km": 600.0}
+    assert body["thunder"] == {"distance_m": 3000.0, "cloud_m": 0.0, "seed": 1763}
+    assert body["fourcolours"] == {"name": "swiss", "countries": 20, "seed": 1, "colours": 4}
+    assert body["primes"] == {"highest": 100, "columns": 10, "primes": [2, 3, 5]}
+    assert body["queue"] == {"arrivals_h": 54.0, "tills": 1, "lines": "one", "chance": True, "seed": 1909}
+    assert body["jam"] == {"cars": 20, "dawdle": 0.3, "top": 5, "seed": 1992}
+    assert body["queens"] == {"n": 8}
+    assert body["halving"] == {"numbers": 1_000_000, "share": 50}
+    assert body["bridges"] == {"net": "old"}
+    assert body["barcode"] == {"number": "pen"}
+    assert body["pixels"] == {"picture": "lake", "way": "quality", "quality": 50, "waves": 6}
+    assert body["babble"] == {"text": "german", "order": 4, "seed": 1}
+    assert body["tree"] == {
+        "height_m": 110.0,
+        "evaporation": 1.0,
+        "soil_bar": 3.0,
+        "tip_um": 5.62,
+        "pore_nm": 10.0,
+    }
+    assert body["bat"] == {
+        "distance_m": 4.0,
+        "speed_ms": 5.0,
+        "pitch_khz": 45.0,
+        "prey_mm": 10.0,
+        "level_db": 120.0,
+    }
+    assert body["waggle"] == {"distance_m": 1000.0, "bearing_deg": 165.0, "day": 172, "clock_h": 11.0}
+    assert body["flock"] == {"error_deg": 20.0, "spacing": 1.0, "sight": "seven", "seed": 2008}
     assert body["adder"] == {"a": 6, "b": 7, "one": 0, "width": 40, "seed": 1946}
     assert body["transit"] == {"world": "osiris", "noise_ppm": pytest.approx(564.0158567)}
+    assert body["core"] == {"earth": "liquid", "wave": "p", "station_deg": 120.0}
+    assert body["hawaii"] == {"speed_mm_yr": 50.0, "azimuth_deg": 320.0, "turn_deg": 0.0, "reach": "hawaiian"}
+    assert body["retrograde"] == {"planet": "mars", "day": 9781.0}
+    assert body["hubble"] == {"home": 264, "h0": 67.4, "own_km_s": 0.0, "ago_gyr": 0.0, "line": 200.0}
+    assert body["matching"] == {"n": 5, "seed": 349, "ask": "apprentices"}
+    assert body["balmer"] == {"light": "hydrogen", "riddle": 0, "sharp_nm": 0.1, "upper": 3, "lower": 2}
+    assert body["tunnel"] == {"energy_ev": 4.0, "height_ev": 5.0, "width_nm": 0.5, "seed": 1981}
+    assert body["electrons"] == {"volts": 600.0, "spacing_nm": 272.0, "known": 0.0, "slits": "both", "seed": 1989}
+    assert body["bragg"] == {"arrangement": "salt", "wavelength_pm": 154.05929, "width_nm": 4.0}
+    assert body["photonkey"] == {
+        "read_pct": 100.0,
+        "filter": "coin",
+        "filter_deg": 22.5,
+        "noise_pct": 0.0,
+        "compared": 20,
+        "seed": 182,
+    }
+    assert body["packing"] == {"strength": 2.0, "fade_s": 0.0, "seed": 15}
+    assert body["laser"] == {"pump": 0.1, "mirror": 0.5, "seed": 1960}
+    assert body["sugarlight"] == {
+        "sugar": "cane",
+        "g_per_100ml": 50.0,
+        "mirror_percent": 0.0,
+        "cm": 100.0,
+        "filter_deg": 0.0,
+        "eyepiece_deg": 90.0,
+        "light": "white",
+    }
+    assert body["glowstick"] == {"left_c": 0.0, "right_c": 60.0, "energy_kj": 56.4}
+    assert body["ammonia"] == {"celsius": 350.0, "atm": 200.0, "contact_s": 0.2}
+    assert body["entangled"] == {
+        "partners": "plan",
+        "plan": "HHHH",
+        "left_circle_deg": 0.0,
+        "left_star_deg": 45.0,
+        "right_circle_deg": 22.5,
+        "right_star_deg": -22.5,
+        "purity": 1.0,
+        "seed": 1964,
+    }
+    assert body["quantumdot"] == {"size_nm": 2.2}
+    assert body["photoeffect"] == {"work_ev": 4.3, "wavelength_nm": 650.0, "power_mw": 100.0, "brake_v": 0.0}
+    assert body["goldfoil"] == {
+        "element": "gold",
+        "energy_mev": 7.7,
+        "aim_fm": 30.0,
+        "charge": "nucleus",
+        "ball_fm": 60.0,
+        "leaf_um": 0.4,
+        "seed": 1909,
+    }
+    assert body["spin"] == {
+        "magnets": 1,
+        "first_deg": 0.0,
+        "second_deg": 90.0,
+        "third_deg": 0.0,
+        "kind": "atoms",
+        "gradient_t_cm": 10.0,
+        "oven_c": 1000.0,
+        "seed": 1922,
+    }
+    assert body["seats"] == {"votes": [780, 410, 190, 120], "seats": 20, "method": "remainder"}
+    assert body["electrolysis"] == {"current_a": 0.5, "volts": 1.9, "room_c": 20.0}
+    assert body["chromatography"] == {
+        "pen": "black",
+        "time_min": 0.0,
+        "hold": 1.0,
+        "step_mm": 0.5,
+        "stroke_mm": 2.0,
+        "seed": 1906,
+    }
+    assert body["shielding"] == {"material": "paper", "thickness_mm": 0.1, "seed": 1899}
+    assert body["candle"] == {
+        "wax": "paraffin",
+        "way": "open",
+        "rate_g_h": 6.3,
+        "candle_g": 50.0,
+        "glass_l": 3.0,
+        "limit_pct": 14.0,
+        "time_s": 0.0,
+    }
+    assert body["limescale"] == {"soil_percent": 2.0, "ground_c": 10.0, "cave_percent": 0.1, "kettle_c": 90.0}
+    assert body["soda"] == {
+        "celsius": 20.0,
+        "grams_l": 7.0,
+        "litres": 1.0,
+        "germs": "scratch",
+        "cap": "new",
+        "time_s": 0.0,
+    }
+    assert body["osmosis"] == {"cell": "egg", "solute": "salt", "grams_l": 0.0, "celsius": 20.0, "time_s": 0.0}
+    assert body["reactor"] == {"next_per_1000": 1000.0, "mode": "late"}
+    assert body["isomers"] == {"carbons": 6, "isomer": "n5"}
+    assert body["periodic"] == {"electrons": 10, "order": "rule"}
+    assert body["orbitals"] == {"n": 1, "l": 0, "m": 0, "seed": 1926}
+    assert body["molecules"] == {"bonds": 2, "lone": 2, "push": 1.25}
+    assert body["breath"] == {"into": "atmosphere", "poured_l": 0.5, "taken_l": 0.5, "seed": 18}
+    assert body["ozone"] == {"air": "real", "chlorine_ppb": 3.24, "sun_deg": 60.0}
+    assert body["binding"] == {"nucleons": 4, "pieces": 4, "way": "join"}
+    assert body["iontrap"] == {"ion": "calcium", "volts": 1600.0, "mhz": 23.5, "field": "flip"}
+    assert body["polymer"] == {"progress": 0.9, "balance": 1.0, "branched": 0.0, "seed": 1}
+    assert body["radon"] == {"inflow_bq_m3_h": 46.0, "air_per_h": 0.1, "days": 0.0}
+    assert body["saltice"] == {"ice_c": 0.0, "salt_g": 0.0, "heat_kj": 0.0}
+    assert body["oilfilm"] == {"place": "dish", "oil_nl": 10.0, "read_m": 0.08, "error": 0.05, "slender": 1.0}
+    assert body["glow"] == {"temperature_k": 1100.0, "law": "planck"}
+    assert body["soap"] == {"tail": 12, "total_mmol": 0.0}
+    assert body["still"] == {"pair": "spirit", "start_pct": 10.0, "times": 0}
+    assert body["titration"] == {
+        "acid": "hydrochloric",
+        "indicator": "phenolphthalein",
+        "strength_mol_l": 0.1,
+        "flask_ml": 25.0,
+        "drops": 0,
+    }
+    assert body["voltaic"] == {
+        "left": "zinc",
+        "right": "copper",
+        "lemons": 1,
+        "resistance_ohm": 1727.0,
+        "lamp": "red",
+        "hours": 0.0,
+    }
     assert body["eye"] == {
         "extra_mm": 1.5,
         "age": 30.0,

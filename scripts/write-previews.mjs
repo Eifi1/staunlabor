@@ -43,7 +43,13 @@ const SETTLE_DEFAULT = 3000;
  *  aluminium ring near the top of its 1.4 m; the dice snake two seconds, its
  *  six paths met on the twentieth die and on together most of the way down. */
 const SETTLE = {
-  smoke: 6000,
+  // The overview's nine stop one by one, each at its own moment (`preview-card.tsx`), the last
+  // after 10.5 s.
+  overview: 11500,
+  // The ring half-way up; at 6 s, as until 2026-12-23, it was gone from the picture.
+  smoke: 5200,
+  // The two forks sounding together; at 3 s they cancelled and the sound's line lay flat.
+  beats: 1000,
   galton: 12000,
   unstir: 10000,
   // The convection cells seven seconds into the preview's heating, 30 % past
@@ -86,6 +92,10 @@ const SETTLE = {
   // The water bell 3 s into its eight-second swing of the flow, at 6 l/min:
   // the bell a third of a metre wide, closed on the pipe near the basin.
   bell: 3000,
+  // The tube 3.8 s into its twelve-second cycle, already cloudy: earlier the light at the end is
+  // still yellow, while the card's text says orange (seen in a shared link, 2026-12-23); later the
+  // two marks under the tube run into each other.
+  sky: 3800,
   // The window to the sky 4.5 s into its twelve-second dive, the eye 3 m deep:
   // the window on the surface some 7 m across, the mirror's rays beyond it.
   window: 4500,
@@ -540,6 +550,9 @@ const SETTLE = {
   // The shadow of another world 5.6 s into the preview, a transit in eight seconds: the
   // planet on its way off the disc, the dip measured, the light coming back.
   transit: 5600,
+  // Light gives the element away 3.2 s into the preview, an element of a mixed lamp every
+  // 1.5 s: hydrogen and sodium found, mercury's lines still without an owner.
+  balmer: 3200,
   // Growth that levels off 2.2 s into the preview, four hours a second: hour 8.8, the
   // flask nearly two thirds full, still growing fast.
   yeast: 2200,
@@ -568,6 +581,177 @@ const SETTLE = {
   // The machine of four rules 9 s into the preview, four steps a second: the champion of
   // four cards after some 36 steps, a row of ones on the tape, the head among them.
   turing: 9000,
+  // A helper with only two hands 5 s into the preview, half its helpers busy on average:
+  // some with a piece of sugar in hand, two halves just flying off, the others empty.
+  enzyme: 5000,
+  // From one to billions 5 s into the preview, a round every 4 s from the end of the first:
+  // round three, the starters just settling on eight parted strands.
+  copies: 5000,
+  // Mendel's peas 4.5 s into the preview, six peas a second after the first pod: four pods full.
+  peas: 4500,
+  // The moth 1 s into the preview, fourteen years a second from 1848: some half of the moths dark.
+  moth: 1000,
+  // How fast rain falls 3 s into the preview, half of the drop's way in six seconds: the
+  // one without air long down, the larger drop ahead, the drizzle behind.
+  raindrop: 3000,
+  // Why a geyser takes breaks 5 s into the preview, which starts just before the eruption:
+  // the shaft emptying, the jet at its full height.
+  geyser: 5000,
+  // Summer comes to the cellar in winter 7 s into the preview, which starts on the coldest day
+  // and takes 18 s a year: June, the winter's cold still in the ground at three to eight metres.
+  cellar: 7000,
+  // When a slope lets go 4 s into the preview, two fifths of the run: the slab broken up,
+  // half-way down the slope at its full speed.
+  avalanche: 4000,
+  // The wind that goes round 9 s into the preview, four hours a second: a day and a half,
+  // the parcels well on their way round the low, their trails wound against the clock.
+  lows: 9000,
+  // Four colours 8 s into the preview, a canton every quarter of a second: all 26 painted.
+  fourcolours: 8000,
+  // Why thunder rolls half a second into the preview, which starts two seconds into the
+  // thunder and runs three times as fast: the ring in mid-channel, its lower half coloured.
+  thunder: 500,
+  // The shadow of the earth's core 7 s into the preview, two minutes a second from the fourth:
+  // the clock in minute 18, the rays past the core all up, those through it nearly there.
+  core: 7000,
+  // The sieve of primes 5 s into the preview, a round every 1.5 s: up to 100 the multiples
+  // of 2, 3 and 5 struck out, 7 not yet.
+  primes: 5000,
+  // Why one always waits 6 s into the preview, which starts a third into the day: people in line.
+  queue: 6000,
+  // The jam out of nothing 4 s into the preview, four seconds a second: a jam on the ring.
+  jam: 4000,
+  // Eight queens 5 s into the preview, a step every 0.16 s: the first solution stands.
+  queens: 5000,
+  // The council of four lists 5 s into the preview, a seat every 0.8 s: the 21st, which costs one a seat.
+  seats: 5000,
+  // Through the wall 5.4 s into the preview, 3 fs a second: the wave parted, most of it thrown
+  // back, a little of it past the wall and drawn a hundred times as high, the ball far back.
+  tunnel: 5400,
+  // One electron after another 5 s into the preview, which starts with 600 dots and grows by
+  // half in a second: some 9000 dots, the stripes there.
+  electrons: 5000,
+  // The crystal's pattern 13 s in: once round in twelve seconds, the film full, before the next one begins.
+  bragg: 13000,
+  // Current from a lemon 4 s into the preview: three lemons in a row, the red diode lit, an hour gone.
+  voltaic: 4000,
+  // The silver atoms 9 s into the preview: a hundred of them on the plate behind one magnet.
+  spin: 9000,
+  // The drop that turns it all 1.5 s into the preview, which starts with the turning drop: the glass pink.
+  titration: 1500,
+  // Two liquids boiled apart 5 s into the preview, a boiling every 1.2 s: the fifth on its way, 88 per cent.
+  still: 5200,
+  // The gas in the cellar 2 s into the preview, eight hours a second from the second day on:
+  // the cellar nearly full, the chain's bars long, just before the window opens.
+  radon: 2000,
+  // The thread out of a beaker 9 s into the preview, the free hands fewer by ten every four
+  // seconds: past the mark, the rod draws a thread.
+  polymer: 9000,
+  // Why the sun shines 4 s into the preview: the helium on the pan, the balance tipped, the energy
+  // going out in waves.
+  binding: 4000,
+  // The oil 2.6 s into the preview: a drop has spread, the ruler stands at its edge.
+  oilfilm: 2600,
+  // First red, then white 3 s into the preview, which heats up from 1500 K: some 2700 K, a
+  // bulb's filament, orange, its light behind the prism still weak in the blue.
+  glow: 3000,
+  // The soap past the limit, a few balls in the water.
+  soap: 6000,
+  // The bottle 5 s into the preview: open for a while, bubbles on their way.
+  soda: 5000,
+  // The drop 4 s into the preview: out of the rock, on its way into the cave and the kettle.
+  limescale: 4000,
+  // The thin shield 5 s into the preview, five days a second: grown from nothing for 25 days,
+  // nine tenths of its two and a half millimetres.
+  ozone: 5000,
+  // Caesar's last breath 3 s into the preview, a breath every 2.6 s: the second has arrived, with
+  // two of Caesar's molecules in it.
+  breath: 3000,
+  // The egg that grows in water 6 s into the preview, four hours a second: a day in the glass, half as
+  // big again.
+  osmosis: 6000,
+  // Why salt melts ice 7 s into the preview: the salt in, the glass at -21.1 °C, half the ice melted.
+  saltice: 7000,
+  // Where the wax goes 10 s into the preview, ten minutes a second with the fumes caught: a
+  // fifth of the candle gone, the balance 36 g up.
+  candle: 10000,
+  // The black pen drawn apart 11 s into the preview, two minutes a second: the three dyes stand apart.
+  chromatography: 11000,
+  // Two coins that made no agreement 4.6 s into the preview, a round every 0.8 s: the seventh,
+  // two stars dealt and the coins different, as they have to be.
+  entangled: 4600,
+  // Water taken apart 8 s into the preview, a minute a second at half an ampere: the hydrogen's
+  // tube more than half full, the oxygen's a quarter.
+  electrolysis: 8000,
+  // Light knocks electrons out 2.5 s into the preview, ultraviolet on zinc: quanta on their
+  // way to the plate, electrons across the tube.
+  photoeffect: 2500,
+  // Bread from the air 5 s into the preview, eight seconds a pass: the gas well along the
+  // iron at the best temperature, a sixth of its molecules ammonia.
+  ammonia: 5000,
+  // The eavesdropper 9.2 s into the preview, a photon every 1.4 s: the seventh has just arrived,
+  // read with the wrong cross, and the two have found their first differing bit.
+  photonkey: 9200,
+  // Balls that order themselves 7.5 s into the preview, shaken for a second and faded over
+  // three: at rest in one large grain, or a few, with grey cracks between.
+  packing: 7500,
+  // Light that makes light 2.5 s into the preview, pumped hard: the beam stands between the
+  // mirrors and leaves on the right.
+  laser: 2500,
+  // Cold slows the glow 5 s into the preview: some minutes after the snap, the warm stick
+  // still bright, the cold one faint.
+  glowstick: 5000,
+  // Sugar turns the light 3 s into the preview, the filter turning by 20° a second: the stripes
+  // have moved a third of the way to the next.
+  sugarlight: 3000,
+  // The chain reaction on a leash 3 s into the preview, the rods out for half a minute of the
+  // model: the lamp bright, the core full of neutrons.
+  reactor: 3000,
+  // An atom afloat 5.1 s into the preview, a flip a second: the ion on the saddle with
+  // the track of its first swing behind it.
+  iontrap: 5100,
+  // Why water is bent 2.4 s into the preview: the pairs have pushed each other into place, the
+  // molecule turned a little out of the plane.
+  molecules: 2400,
+  // The isomers 16 s into the preview: the fourth of the five, all its atoms in place.
+  isomers: 16000,
+  // Why the table has such gaps 6 s into the preview, an electron every half second from the
+  // first: the first two rows full, the third begun.
+  periodic: 6000,
+  // Where is the electron? 5 s into the preview, which starts with 600 looks and grows by half in
+  // a second: some thousands of dots, two lobes and the ring between them.
+  orbitals: 5000,
+  // The colour comes from the size 2.5 s into the preview, the grain growing from 2 nm: green.
+  quantumdot: 2500,
+  // A million in twenty questions 4 s into the preview, a question every 0.7 s: five are
+  // answered, the last four of them in sight.
+  halving: 4000,
+  // The shot that came back 4.4 s into the preview, a shot every 2.6 s: the second one, aimed
+  // 8 fm beside the gold nucleus, on its way back.
+  goldfoil: 4400,
+  // Paper, sheet metal or lead 4.5 s into the preview, a plate every 3 s: half a millimetre of
+  // aluminium, the alphas stopped at its face, the betas inside, the gammas through.
+  shielding: 4500,
+  // Seven bridges 5 s into the preview, a bridge every 0.7 s: six crossed, one left over.
+  bridges: 5000,
+  // The bar code 2.4 s into the preview, a slip every other 1.6 s: one digit wrong, and noticed.
+  barcode: 2400,
+  // The die with three letters in mind, a dozen lines on.
+  babble: 3000,
+  // The lake, its right half made of the first three of 64 waves, for the first 1.2 s.
+  pixels: 600,
+  // The flock without a leader 3 s into the preview, which starts in the middle of the
+  // agreement: most birds on one heading, the marked one and its seven neighbours in it.
+  flock: 3000,
+  // The dance that shows the way 1 s into the preview: the bee in the middle of her waggle
+  // run, the flowers to the right of the sun.
+  waggle: 1000,
+  // How the water gets up the tree 2 s into the preview, a drop's whole way in twelve: the
+  // redwood at noon, its drops spread along the trunk.
+  tree: 2000,
+  // Seeing with the ears 1.2 s into the preview: a call's ring at the insect and its echo on
+  // the way back.
+  bat: 1200,
   // Why one gets tired 5 s into the preview, six hours a second from midnight: hour 54, six in
   // the morning of the night without sleep, the pressure far above the sleep threshold.
   sleep: 5000,
@@ -583,6 +767,17 @@ const SETTLE = {
   // When an eye sees sharply, 1.5 s into the preview: the eye looks at the book, its lens bulged,
   // the mountain's light meeting before the retina.
   eye: 1500,
+  // The island drifts away 6 s into the preview, four million years a second: most of the row made.
+  hawaii: 6000,
+  // The planet that turns back 13 s into the preview, ten days a second: Mars on its way back,
+  // the lines of sight fanned out behind it.
+  retrograde: 13000,
+  // The galaxies 5 s into the preview, three thousand million years before today, on their
+  // way apart from the one with the ring.
+  hubble: 5000,
+  // Who goes with whom 5.8 s into the preview, half a round every 1.3 s: four of five have a
+  // place, the questions of round 3 are on the table.
+  matching: 5800,
   // The Game of Life 8 s into the preview, thirty generations a second: the R-pentomino in
   // generation 240, grown from five cells to a seething cloud, its first gliders leaving.
   conway: 8000,

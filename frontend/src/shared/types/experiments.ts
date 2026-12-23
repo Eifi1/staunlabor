@@ -3590,6 +3590,301 @@ export interface TuringRequest {
   ones: number[];
 }
 
+// ── the sieve of primes ─────────────────────────────────────────────────────
+
+/** The page's start (`prime_sieve.py`): the table's last number, its numbers a
+ *  row, and the list of primes that lacks one. No route: the page asks the port
+ *  (`simulate/primes.ts`). */
+export interface PrimesRequest {
+  highest: number;
+  columns: number;
+  primes: number[];
+}
+
+// ── why a geyser takes breaks ───────────────────────────────────────────────
+
+/** The engine's `Shaft` (`geyser_boiling.py`) and the page's start: how deep the
+ *  water stands when the shaft is full, the heat from below, the inflow and
+ *  whether its eruptions empty the shaft or stop early. No route: the page asks
+ *  the port (`simulate/geyser.ts`). */
+export interface GeyserRequest {
+  depth_m: number;
+  power_w: number;
+  inflow_m3_s: number;
+  eruption: "long" | "short";
+}
+
+// ── summer comes to the cellar in winter ────────────────────────────────────
+
+/** The engine's `Ground` (`ground_temperature.py`) and the page's start: how fast
+ *  warmth spreads through the ground, the surface's yearly mean and its swing to
+ *  either side, and how deep the thermometer hangs. No route: the page asks the
+ *  port (`simulate/cellar.ts`). */
+export interface CellarRequest {
+  diffusivity_m2_s: number;
+  mean_c: number;
+  swing_k: number;
+  depth_m: number;
+}
+
+// ── how fast rain falls ─────────────────────────────────────────────────────
+
+/** The engine's `Drop` (`raindrop_fall.py`) and the page's start: the drop's
+ *  diameter as a ball of the same water, and how high it is let go. No route:
+ *  the page asks the port (`simulate/raindrop.ts`). */
+export interface RaindropRequest {
+  diameter_m: number;
+  height_m: number;
+}
+
+// ── when a slope lets go ────────────────────────────────────────────────────
+
+/** The engine's `Snowpack` (`snow_avalanche.py`) and the page's start: the slope,
+ *  the slab's thickness square to it, the friction on the cracked layer, and which
+ *  avalanche's friction the flowing snow has. No route: the page asks the port
+ *  (`simulate/avalanche.ts`). */
+export interface AvalancheRequest {
+  slope_deg: number;
+  slab_m: number;
+  friction: number;
+  size: "small" | "large";
+}
+
+// ── the wind that goes round ────────────────────────────────────────────────
+
+/** The engine's `Weather` (`geostrophic_wind.py`) and the page's start: how deep
+ *  the low is, where on the earth, how much of its speed the ground takes from the
+ *  wind in an hour, and how far out the reader's parcel starts. No route: the page
+ *  asks the port (`simulate/lows.ts`). */
+export interface LowsRequest {
+  low_hpa: number;
+  latitude_deg: number;
+  drag_per_h: number;
+  start_km: number;
+}
+
+// ── a helper with only two hands ────────────────────────────────────────────
+
+/** The page's start (`enzyme_kinetics.py`): the sugar and the fructose, mM, the
+ *  enzyme's places in the picture and the seed of their chance. No route: the
+ *  page asks the port (`simulate/enzyme.ts`). */
+export interface EnzymeRequest {
+  sugar_mm: number;
+  helpers: number;
+  fructose_mm: number;
+  seed: number;
+}
+
+// ── Mendel's peas ───────────────────────────────────────────────────────────
+
+/** The engine's `Bed` (`mendel_peas.py`) and the page's start: the grandparents by
+ *  their copies of `r`, the child sown, whose pollen dusts it, the peas harvested and
+ *  the seed of the dice. No route: the page asks the port (`simulate/peas.ts`). */
+export interface PeasRequest {
+  mother: number;
+  father: number;
+  child: number;
+  partner: "self" | "wrinkled";
+  seeds: number;
+  seed: number;
+}
+
+// ── the moth that turned black ──────────────────────────────────────────────
+
+/** The engine's `Place` (`peppered_moth.py`) and the page's start: the share of dark
+ *  moths in 1848, their young for a pale one's one in sooty and in clean air, the pale
+ *  newcomers a year and the first year of clean air. No route: the page asks the port
+ *  (`simulate/moth.ts`). */
+export interface MothRequest {
+  start: number;
+  sooty: number;
+  clean: number;
+  newcomers: number;
+  clears: number;
+}
+
+// ── four colours are enough ─────────────────────────────────────────────────
+
+/** The engine's `Task` (`map_colouring.py`) and the page's start: which map, the
+ *  countries and the seed of a drawn one, the colours in the pot. No route: the
+ *  page asks the port (`simulate/fourcolours.ts`). */
+export interface FourColoursRequest {
+  name: "swiss" | "ring" | "twelve" | "drawn";
+  countries: number;
+  seed: number;
+  colours: number;
+}
+
+// ── why thunder rolls ───────────────────────────────────────────────────────
+
+/** The engine's `Flash` (`thunder_roll.py`) and the page's start: how far away
+ *  the flash strikes, how far it runs on through the cloud (towards the listener
+ *  if negative) and the seed of its jags. No route: the page asks the port
+ *  (`simulate/thunder.ts`). */
+export interface ThunderRequest {
+  distance_m: number;
+  cloud_m: number;
+  seed: number;
+}
+
+// ── the shadow of the earth's core ──────────────────────────────────────────
+
+/** The engine's `Listening` (`seismic_shadow.py`) and the page's start: which earth
+ *  (without a core, with a liquid one, with the inner one in it, Lehmann's sketch),
+ *  which wave, and how far round the earth the station lies, degrees. No route: the
+ *  page asks the port (`simulate/core.ts`). */
+export interface CoreRequest {
+  earth: "none" | "liquid" | "inner" | "sketch";
+  wave: "p" | "s";
+  station_deg: number;
+}
+
+// ── from one to billions ────────────────────────────────────────────────────
+
+/** The page's start (`dna_copies.py`): the pieces of DNA before the first round,
+ *  the share copied in a round, and the rounds already run. No route: the page
+ *  asks the port (`simulate/copies.ts`). */
+export interface CopiesRequest {
+  start: number;
+  efficiency: number;
+  rounds: number;
+}
+
+// ── why one always waits ────────────────────────────────────────────────────
+
+/** The page's start (`waiting_queue.py`): the customers an hour, the tills and
+ *  their lines, chance or the clock, and the day's seed. No route: the page asks
+ *  the port (`simulate/queue.ts`). */
+export interface QueueRequest {
+  arrivals_h: number;
+  tills: number;
+  lines: "one" | "each";
+  chance: boolean;
+  seed: number;
+}
+
+// ── seeing with the ears ───────────────────────────────────────────────────
+
+/** The engine's `Hunt` (`bat_echolocation.py`) and the page's start: how far the insect
+ *  is, how fast the two near each other, the call's pitch, the insect's size and the
+ *  call's level. No route: the page asks the port (`simulate/bat.ts`). */
+export interface BatRequest {
+  distance_m: number;
+  speed_ms: number;
+  pitch_khz: number;
+  prey_mm: number;
+  level_db: number;
+}
+
+// ── how the water gets up the tree ──────────────────────────────────────────
+
+/** The engine's `Tree` (`sap_ascent.py`) and the page's start: its height, its
+ *  leaves' share of a redwood's noon, the soil's pull, the narrowest tubes at the top
+ *  and the pores in the leaves' walls. No route: the page asks the port
+ *  (`simulate/tree.ts`). */
+export interface TreeRequest {
+  height_m: number;
+  evaporation: number;
+  soil_bar: number;
+  tip_um: number;
+  pore_nm: number;
+}
+
+// ── the dance that shows the way ────────────────────────────────────────────
+
+/** The engine's `Flowers` (`waggle_dance.py`) and the page's start: how far from the
+ *  hive the flowers are and in which direction, the day of the year and the clock in
+ *  Winterthur. No route: the page asks the port (`simulate/waggle.ts`). */
+export interface WaggleRequest {
+  distance_m: number;
+  bearing_deg: number;
+  day: number;
+  clock_h: number;
+}
+
+// ── the flock without a leader ──────────────────────────────────────────────
+
+/** The page's start (`bird_flock.py`): how far a bird errs, the birds' spacing in
+ *  ranges of sight, whom a bird watches, and the run's seed. No route: the page
+ *  asks the port (`simulate/flock.ts`). */
+export interface FlockRequest {
+  error_deg: number;
+  spacing: number;
+  sight: "seven" | "distance";
+  seed: number;
+}
+
+// ── eight queens at peace ───────────────────────────────────────────────────
+
+/** The engine's `Task` (`eight_queens.py`) and the page's start: the rows of the
+ *  board, for as many queens. No route: the page asks the port
+ *  (`simulate/queens.ts`). */
+export interface QueensRequest {
+  n: number;
+}
+
+// ── a million in twenty questions ───────────────────────────────────────────
+
+/** The engine's `Task` (`binary_search.py`) and the page's start: a number from 1 to
+ *  `numbers`, and the per cent of what is left that the lower part gets. No route: the
+ *  page asks the port (`simulate/halving.ts`). */
+export interface HalvingRequest {
+  numbers: number;
+  share: number;
+}
+
+// ── a picture made of waves ─────────────────────────────────────────────────
+
+/** The engine's `Task` (`image_cosines.py`) and the page's start: the picture, whether
+ *  its waves are rounded or only the first ones kept, and how far. No route: the page
+ *  asks the port (`simulate/pixels.ts`). */
+export interface PixelsRequest {
+  picture: "lake" | "face" | "letters" | "wikipedia" | "wallace" | "edge" | "ramp";
+  way: "quality" | "waves";
+  quality: number;
+  waves: number;
+}
+
+// ── the text nobody wrote ───────────────────────────────────────────────────
+
+/** The engine's `Task` (`letter_babble.py`) and the page's start: the text the
+ *  letters are counted from, Shannon's order (one more than the letters the die
+ *  looks back at) and its seed. No route: the page asks the port
+ *  (`simulate/babble.ts`). */
+export interface BabbleRequest {
+  text: "german" | "english" | "abra";
+  order: number;
+  seed: number;
+}
+
+// ── the last digit keeps watch ──────────────────────────────────────────────
+
+/** The engine's `Task` (`check_digit.py`) and the page's start: whose number the
+ *  bar code carries. No route: the page asks the port (`simulate/barcode.ts`). */
+export interface BarcodeRequest {
+  number: "pen" | "book" | "ahv";
+}
+
+// ── seven bridges, one walk ─────────────────────────────────────────────────
+
+/** The engine's `Task` (`euler_bridges.py`) and the page's start: which net lies
+ *  on the sheet. No route: the page asks the port (`simulate/bridges.ts`). */
+export interface BridgesRequest {
+  net: "old" | "today" | "house" | "star" | "euler" | "own";
+}
+
+// ── the jam out of nothing ──────────────────────────────────────────────────
+
+/** The page's start (`phantom_jam.py`): the cars on the ring, the chance that one
+ *  dawdles, the top speed in cells a second, and the run's seed. No route: the
+ *  page asks the port (`simulate/jam.ts`). */
+export interface JamRequest {
+  cars: number;
+  dawdle: number;
+  top: number;
+  seed: number;
+}
+
 // ── the shadow of another world ─────────────────────────────────────────────
 
 /** The page's start (`exoplanet_transit.py`): one of the engine's planets and the
@@ -3615,7 +3910,530 @@ export interface EyeRequest {
   looks_at: "book" | "mountain";
 }
 
+// ── the island drifts away ──────────────────────────────────────────────────
+
+/** The engine's `Slide` (`hotspot_track.py`) and the page's start: the plate's speed,
+ *  mm a year, where it goes, degrees from north, how far it turned at the bend, and the
+ *  stretch of the chain looked at. No route: the page asks the port (`simulate/hawaii.ts`). */
+export interface HawaiiRequest {
+  speed_mm_yr: number;
+  azimuth_deg: number;
+  turn_deg: number;
+  reach: "islands" | "hawaiian" | "whole";
+}
+
+// ── everything flies away from us ───────────────────────────────────────────
+
+/** The engine's `Look` (`expanding_universe.py`) and the page's start: which
+ *  galaxy is home, the Hubble constant and the galaxies' own motions, how long
+ *  ago, and the reader's line through Hubble's nebulae. No route: the page asks
+ *  the port (`simulate/hubble.ts`). */
+export interface HubbleRequest {
+  home: number;
+  h0: number;
+  own_km_s: number;
+  ago_gyr: number;
+  line: number;
+}
+
+// ── the planet that turns back ──────────────────────────────────────────────
+
+/** The engine's `Look` (`retrograde_loop.py`) and the page's start: whose loop, and the
+ *  day, counted from noon of 1 January 2000. No route: the page asks the port
+ *  (`simulate/retrograde.ts`). */
+export interface RetrogradeRequest {
+  planet: "venus" | "mars" | "jupiter";
+  day: number;
+}
+
+// ── who goes with whom ──────────────────────────────────────────────────────
+
+/** The engine's `Task` (`stable_matching.py`) and the page's start: so many
+ *  apprentices and as many firms, the seed of their lists, and who asks. No
+ *  route: the page asks the port (`simulate/matching.ts`). */
+export interface MatchingRequest {
+  n: number;
+  seed: number;
+  ask: "apprentices" | "firms";
+}
+
+// ── the pattern behind the crystal ───────────────────────────────────────────
+
+/** The engine's `Setup` (`crystal_diffraction.py`). No route: the page asks the
+ *  port (`simulate/bragg.ts`). */
+export interface BraggRequest {
+  arrangement: "salt" | "graphite" | "quasi" | "glass";
+  wavelength_pm: number;
+  width_nm: number;
+}
+
+// ── one electron after another ───────────────────────────────────────────────
+
+/** The engine's `Setup` (`electron_interference.py`) and the seed of where the
+ *  electrons land. No route: the page asks the port (`simulate/electrons.ts`). */
+export interface ElectronsRequest {
+  volts: number;
+  spacing_nm: number;
+  known: number;
+  slits: "both" | "one";
+  seed: number;
+}
+
+// ── through the wall ─────────────────────────────────────────────────────────
+
+/** The engine's `Wall` (`quantum_tunnel.py`) and the seed of where the electrons
+ *  are found. No route: the page asks the port (`simulate/tunnel.ts`). */
+export interface TunnelRequest {
+  energy_ev: number;
+  height_ev: number;
+  width_nm: number;
+  seed: number;
+}
+
+// ── there are no half seats ─────────────────────────────────────────────────
+
+/** The engine's `Task` (`seat_apportionment.py`) and the page's start: the votes
+ *  of four lists, the seats of the council and the rule. No route: the page asks
+ *  the port (`simulate/seats.ts`). */
+export interface SeatsRequest {
+  votes: number[];
+  seats: number;
+  method: "remainder" | "dhondt" | "sainte";
+}
+
+// ── water taken apart into two gases ─────────────────────────────────────────
+
+/** The engine's `Cell` (`water_electrolysis.py`) and the page's start: the current
+ *  through both wires, the voltage between them, and the room. No route: the page asks
+ *  the port (`simulate/electrolysis.ts`). */
+export interface ElectrolysisRequest {
+  current_a: number;
+  volts: number;
+  room_c: number;
+}
+
+// ── current from a lemon ─────────────────────────────────────────────────────
+
+/** The engine's `Battery` (`voltaic_cell.py`) and the page's start: the two plates, the
+ *  lemons in a row and one's inner resistance, the lamp, and how long the current has
+ *  flowed. No route: the page asks the port (`simulate/voltaic.ts`). */
+export interface VoltaicRequest {
+  left: "zinc" | "iron" | "nickel" | "copper";
+  right: "zinc" | "iron" | "nickel" | "copper";
+  lemons: number;
+  resistance_ohm: number;
+  lamp: "red" | "white" | "bulb" | "resistor";
+  hours: number;
+}
+
+// ── the black pen drawn apart ────────────────────────────────────────────────
+
+/** The engine's `Strip` (`paper_chromatography.py`) and the page's start: the pen, the minutes
+ *  in the water, how hard the paper holds (1 as the page's), a piece of way and the stroke's
+ *  width in mm, and the seed its molecules are drawn from. No route: the page asks the port
+ *  (`simulate/chromatography.ts`). */
+export interface ChromatographyRequest {
+  pen: "black" | "other" | "green" | "red";
+  time_min: number;
+  hold: number;
+  step_mm: number;
+  stroke_mm: number;
+  seed: number;
+}
+
+// ── where the wax goes ───────────────────────────────────────────────────────
+
+/** The engine's `Candle` (`candle_flame.py`) and the page's start: the wax, how the candle
+ *  stands on the balance, wax an hour in g, its weight in g, the glass in L, the oxygen in %
+ *  at which the flame goes out, the time alight in s. No route: the page asks the port
+ *  (`simulate/candle.ts`). */
+export interface CandleRequest {
+  wax: "paraffin" | "stearin" | "beeswax";
+  way: "open" | "caught" | "closed";
+  rate_g_h: number;
+  candle_g: number;
+  glass_l: number;
+  limit_pct: number;
+  time_s: number;
+}
+
+// ── the drop that turns it all ───────────────────────────────────────────────
+
+/** Paper, sheet metal or lead: what the plate is of, how thick, mm (the engine's `Plate`,
+ *  `radiation_shield.py`), and the first ray's seed. No route: the page asks the port
+ *  (`simulate/shielding.ts`). */
+export interface ShieldingRequest {
+  material: "air" | "paper" | "water" | "aluminium" | "concrete" | "lead";
+  thickness_mm: number;
+  seed: number;
+}
+
+/** Two liquids boiled apart: the pair, how strong the liquid in the pot is, per cent by weight,
+ *  how often it is boiled. No route: the page asks the port (`simulate/still.ts`). */
+export interface StillRequest {
+  pair: "spirit" | "alike";
+  start_pct: number;
+  times: number;
+}
+
+/** The engine's `Flask` (`acid_titration.py`) and the page's start: the acid, the dye, how
+ *  strong acid and lye are, how much acid, the drops of lye so far. No route: the page asks
+ *  the port (`simulate/titration.ts`). */
+export interface TitrationRequest {
+  acid: "hydrochloric" | "acetic";
+  indicator: "phenolphthalein" | "bromothymol" | "methyl_orange";
+  strength_mol_l: number;
+  flask_ml: number;
+  drops: number;
+}
+
+// ── the gas in the cellar ────────────────────────────────────────────────────
+
+/** The engine's `Cellar` (`decay_chain.py`) and the page's start: what comes in from the
+ *  ground, Bq/(m³·h), how often the air changes, the days since it was outdoor air. No
+ *  route: the page asks the port (`simulate/radon.ts`). */
+export interface RadonRequest {
+  inflow_bq_m3_h: number;
+  air_per_h: number;
+  days: number;
+}
+
+// ── how soap carries grease into water ──────────────────────────────────────
+
+/** The engine's `Bath` (`soap_micelles.py`) and the page's start: the carbons of the soap's
+ *  tail, how much soap there is, mmol/L. No route: the page asks the port (`simulate/soap.ts`). */
+export interface SoapRequest {
+  tail: number;
+  total_mmol: number;
+}
+
+// ── how thin is thin ────────────────────────────────────────────────────────
+
+/** The engine's `Reading` (`oil_monolayer.py`) and the page's start: the place, the oil in nL, the
+ *  diameter as read in m, its error, a molecule's height over its width. No route: the page asks
+ *  the port (`simulate/oilfilm.ts`). */
+export interface OilfilmRequest {
+  place: "dish" | "tub" | "pond";
+  oil_nl: number;
+  read_m: number;
+  error: number;
+  slender: number;
+}
+
+// ── first red, then white, never green ──────────────────────────────────────
+
+/** The engine's `Glow` (`blackbody_glow.py`) and the page's start: the body's temperature, K, and
+ *  Planck's account of its light or the old one. No route: the page asks the port
+ *  (`simulate/glow.ts`). */
+export interface GlowRequest {
+  temperature_k: number;
+  law: "planck" | "old";
+}
+
+// ── why the bottle fizzes ───────────────────────────────────────────────────
+
+/** The engine's `Bottle` (`henry_soda.py`) and the page's start: °C, the gas for each
+ *  litre at the cap's last turn, the drink, what bubbles grow from, the cap and the
+ *  seconds since. No route: the page asks the port (`simulate/soda.ts`). */
+export interface SodaRequest {
+  celsius: number;
+  grams_l: number;
+  litres: number;
+  germs: "scratch" | "mint" | "still";
+  cap: "new" | "open" | "again";
+  time_s: number;
+}
+
+// ── the egg that grows in water ─────────────────────────────────────────────
+
+/** The engine's `Bath` (`osmotic_pressure.py`) and the page's start: the cell, what is
+ *  dissolved in the water round it, g in a litre, °C, and the seconds gone. No route: the
+ *  page asks the port (`simulate/osmosis.ts`). */
+export interface OsmosisRequest {
+  cell: "egg" | "red" | "leaf";
+  solute: "salt" | "sugar" | "glucose";
+  grams_l: number;
+  celsius: number;
+  time_s: number;
+}
+
+// ── why salt melts ice ──────────────────────────────────────────────────────
+
+/** The engine's `Mix` (`freezing_point.py`) and the page's start: how cold ice and salt
+ *  go in, °C, the salt, g, and the heat the room has let in, kJ. No route: the page asks
+ *  the port (`simulate/saltice.ts`). */
+export interface SalticeRequest {
+  ice_c: number;
+  salt_g: number;
+  heat_kj: number;
+}
+
+// ── the thin shield ──────────────────────────────────────────────────────────
+
+/** The engine's `Sky` (`ozone_cycle.py`) and the page's start: oxygen alone or the real air,
+ *  all the chlorine in parts per billion, the sun's height. No route: the page asks the port
+ *  (`simulate/ozone.ts`). */
+export interface OzoneRequest {
+  air: "oxygen" | "real";
+  chlorine_ppb: number;
+  sun_deg: number;
+}
+
+// ── Caesar's last breath ────────────────────────────────────────────────────
+
+/** The engine's `Mix` (`caesars_breath.py`) and the page's start: what is mixed into, the
+ *  litres poured in and taken out, and the row of draws. No route: the page asks the port
+ *  (`simulate/breath.ts`). */
+export interface BreathRequest {
+  into: "atmosphere" | "lake" | "sea";
+  poured_l: number;
+  taken_l: number;
+  seed: number;
+}
+
+// ── scale in the kettle, stone in the cave ──────────────────────────────────
+
+/** The engine's `Way` (`carbonate_water.py`) and the page's start: the soil's carbon
+ *  dioxide, %, the ground's temperature, the cave's carbon dioxide, the kettle's
+ *  temperature. No route: the page asks the port (`simulate/limescale.ts`). */
+export interface LimescaleRequest {
+  soil_percent: number;
+  ground_c: number;
+  cave_percent: number;
+  kettle_c: number;
+}
+
 // ── the pages' starting point ────────────────────────────────────────────────
+
+// ── light gives the element away ────────────────────────────────────────────
+
+/** The page's start, the engine's `Look` (`hydrogen_lines.py`): the light, which riddle
+ *  lamp, how near two lines may stand and be told apart, hydrogen's jump. No route: the
+ *  page asks the port (`simulate/balmer.ts`). */
+export interface BalmerRequest {
+  light: "hydrogen" | "riddle" | "sun";
+  riddle: number;
+  sharp_nm: number;
+  upper: number;
+  lower: number;
+}
+
+// ── light knocks electrons out ──────────────────────────────────────────────
+
+/** The engine's `Tube` (`photoelectric.py`) and the page's start: what an electron needs
+ *  to leave the plate, eV, the light's wavelength and power, the braking voltage. No
+ *  route: the page asks the port (`simulate/photoeffect.ts`). */
+export interface PhotoeffectRequest {
+  work_ev: number;
+  wavelength_nm: number;
+  power_mw: number;
+  brake_v: number;
+}
+
+// ── bread from the air ──────────────────────────────────────────────────────
+
+/** The engine's `Plant` (`haber_equilibrium.py`) and the page's start: the iron's
+ *  temperature, °C, the gas's pressure, atm, and how long it is over the iron, s. No
+ *  route: the page asks the port (`simulate/ammonia.ts`). */
+export interface AmmoniaRequest {
+  celsius: number;
+  atm: number;
+  contact_s: number;
+}
+
+// ── balls that order themselves ─────────────────────────────────────────────
+
+/** Light that makes light: how often a resting atom is lifted in a lifetime, the share of the
+ *  light the right-hand mirror throws back, the dice's seed. Bounded by `LaserIn`; the page asks
+ *  the port (`simulate/laser.ts`). */
+export interface LaserRequest {
+  pump: number;
+  mirror: number;
+  seed: number;
+}
+
+/** The engine's `Shake` (`sphere_packing.py`) and the page's start: the shaking's strength
+ *  in ball widths, how long it fades, s of the picture, and the draw's seed. No route: the
+ *  page asks the port (`simulate/packing.ts`). */
+export interface PackingRequest {
+  strength: number;
+  fade_s: number;
+  seed: number;
+}
+
+// ── cold slows the glow ─────────────────────────────────────────────────────
+
+/** The engine's `Sticks` (`arrhenius_rate.py`) and the page's start: the two glow
+ *  sticks' temperatures, °C, and the energy their reaction needs, kJ/mol. No route:
+ *  the page asks the port (`simulate/glowstick.ts`). */
+export interface GlowstickRequest {
+  left_c: number;
+  right_c: number;
+  energy_kj: number;
+}
+
+// ── sugar turns the light ───────────────────────────────────────────────────
+
+/** The engine's `Tube` (`optical_rotation.py`) and the page's start: the sugar and how much of
+ *  it is in 100 ml, g, the share of mirror molecules, %, the tube's length, cm, both filters'
+ *  angle, °, and the light. No route: the page asks the port (`simulate/sugarlight.ts`). */
+export interface SugarlightRequest {
+  sugar: "cane" | "grape" | "fruit" | "invert";
+  g_per_100ml: number;
+  mirror_percent: number;
+  cm: number;
+  filter_deg: number;
+  eyepiece_deg: number;
+  light: "white" | "red" | "yellow" | "green" | "blue";
+}
+
+// ── the shot that came back ─────────────────────────────────────────────────
+
+/** The engine's `Shot` (`rutherford_scattering.py`) and the page's start: the leaf's metal and
+ *  thickness, µm, the alphas' energy, MeV, the aim beside the middle, fm, where the positive
+ *  charge sits, the radius of a ball of one's own, fm, and the first burst's seed. No route:
+ *  the page asks the port (`simulate/goldfoil.ts`). */
+export interface GoldfoilRequest {
+  element: "gold" | "silver" | "copper";
+  energy_mev: number;
+  aim_fm: number;
+  charge: "nucleus" | "ball" | "atom";
+  ball_fm: number;
+  leaf_um: number;
+  seed: number;
+}
+
+// ── two coins that made no agreement ────────────────────────────────────────
+
+/** The engine's `Game` (`bell_inequality.py`) and the page's start: a plan or a pair, the
+ *  plan's four coins (left circle, left star, right circle, right star), the four filters'
+ *  angles, degrees, the entangled share of the pairs, and the first round's seed. No route:
+ *  the page asks the port (`simulate/entangled.ts`). */
+export interface EntangledRequest {
+  partners: "plan" | "pair";
+  plan: string;
+  left_circle_deg: number;
+  left_star_deg: number;
+  right_circle_deg: number;
+  right_star_deg: number;
+  purity: number;
+  seed: number;
+}
+
+// ── the colour comes from the size ──────────────────────────────────────────
+
+/** The engine's `Grain` (`quantum_dots.py`) and the page's start: how wide a grain of
+ *  cadmium selenide is. No route: the page asks the port (`simulate/quantumdot.ts`). */
+export interface QuantumdotRequest {
+  size_nm: number;
+}
+
+// ── up or down, never between ───────────────────────────────────────────────
+
+/** The engine's `Setup` (`stern_gerlach.py`) and the page's start: how many magnets, the angle
+ *  of each, °, atoms or little arrows, the gradient, T/cm, the oven, °C, and the first run's
+ *  seed. No route: the page asks the port (`simulate/spin.ts`). */
+export interface SpinRequest {
+  magnets: number;
+  first_deg: number;
+  second_deg: number;
+  third_deg: number;
+  kind: "atoms" | "arrows";
+  gradient_t_cm: number;
+  oven_c: number;
+  seed: number;
+}
+
+// ── the eavesdropper who gives herself away ─────────────────────────────────
+
+/** The engine's `Setup` (`quantum_key.py`) and the page's start: the share of the photons the
+ *  listener reads, %, her filter by a coin or at a fixed angle, °, the bits the line itself
+ *  spoils, %, how many are compared, and the first run's seed. No route: the page asks the
+ *  port (`simulate/photonkey.ts`). */
+export interface PhotonkeyRequest {
+  read_pct: number;
+  filter: "coin" | "fixed";
+  filter_deg: number;
+  noise_pct: number;
+  compared: number;
+  seed: number;
+}
+
+// ── an atom afloat ────────────────────────────────────────────────────────
+
+/** The engine's `Trap` (`paul_trap.py`) and the page's start: the ion, the voltage's peak, V,
+ *  the field's flips a second, MHz, and whether it flips at all. No route: the page asks the
+ *  port (`simulate/iontrap.ts`). */
+export interface IontrapRequest {
+  ion: "magnesium" | "calcium" | "barium";
+  volts: number;
+  mhz: number;
+  field: "flip" | "still";
+}
+
+// ── the chain reaction on a leash ───────────────────────────────────────────
+
+/** Why the sun shines: the nucleons of the big nucleus, how many pieces it is made of or falls
+ *  into, and which of the two. Bounded by `BindingIn`; the page asks the port
+ *  (`simulate/binding.ts`). */
+export interface BindingRequest {
+  nucleons: number;
+  pieces: number;
+  way: "join" | "split";
+}
+
+/** The engine's `Chain` (`chain_reaction.py`) and the page's start: the neutrons that
+ *  follow on a thousand, and whether the chain runs with its latecomers, without them,
+ *  or with them and the brake of warmth. No route: the page asks the port
+ *  (`simulate/reactor.ts`). */
+export interface ReactorRequest {
+  next_per_1000: number;
+  mode: "late" | "none" | "warm";
+}
+
+/** The engine's `Batch` (`chain_growth.py`) and the page's start: the share of the red
+ *  arms joined, the red arms for each blue one, the share of them on three-armed
+ *  molecules, and the draw. No route: the page asks the port (`simulate/polymer.ts`). */
+export interface PolymerRequest {
+  progress: number;
+  balance: number;
+  branched: number;
+  seed: number;
+}
+
+/** The engine's `State` (`hydrogen_orbitals.py`) and the page's start: the step, the shape and
+ *  the turning of hydrogen's electron, and the seed of its looks. No route: the page asks the
+ *  port (`simulate/orbitals.ts`). */
+export interface OrbitalsRequest {
+  n: number;
+  l: number;
+  m: number;
+  seed: number;
+}
+
+/** The engine's `Shell` (`electron_repulsion.py`) and the page's start: the pairs that hold an
+ *  atom, the pairs that hold none, and how hard one of these pushes against a bond's 1. No
+ *  route: the page asks the port (`simulate/molecules.ts`). */
+export interface MoleculesRequest {
+  bonds: number;
+  lone: number;
+  push: number;
+}
+
+/** The engine's `Sheet` (`alkane_isomers.py`), the page's start: the carbon atoms the molecule
+ *  shall have, and by its short name the one that lies on the paper. No route: the page asks
+ *  the port (`simulate/isomers.ts`). */
+export interface IsomersRequest {
+  carbons: number;
+  isomer: string;
+}
+
+/** The engine's `State` (`shell_filling.py`), the page's start: how many electrons are in, and in
+ *  which order the rooms fill. No route: the page asks the port (`simulate/periodic.ts`). */
+export interface PeriodicRequest {
+  electrons: number;
+  order: "rule" | "levels" | "measured";
+}
 
 export interface ExperimentsDefaults {
   sphere: SphereRequest;
@@ -3864,9 +4682,79 @@ export interface ExperimentsDefaults {
   oxygen: OxygenRequest;
   adder: AdderRequest;
   turing: TuringRequest;
+  enzyme: EnzymeRequest;
+  copies: CopiesRequest;
+  peas: PeasRequest;
+  moth: MothRequest;
+  raindrop: RaindropRequest;
+  geyser: GeyserRequest;
+  cellar: CellarRequest;
+  avalanche: AvalancheRequest;
+  lows: LowsRequest;
+  thunder: ThunderRequest;
+  core: CoreRequest;
+  fourcolours: FourColoursRequest;
+  primes: PrimesRequest;
+  queue: QueueRequest;
+  jam: JamRequest;
+  queens: QueensRequest;
+  halving: HalvingRequest;
+  bridges: BridgesRequest;
+  barcode: BarcodeRequest;
+  pixels: PixelsRequest;
+  babble: BabbleRequest;
+  flock: FlockRequest;
+  waggle: WaggleRequest;
+  tree: TreeRequest;
+  bat: BatRequest;
   sleep: SleepRequest;
   transit: TransitRequest;
   eye: EyeRequest;
+  hawaii: HawaiiRequest;
+  retrograde: RetrogradeRequest;
+  hubble: HubbleRequest;
+  matching: MatchingRequest;
+  seats: SeatsRequest;
+  tunnel: TunnelRequest;
+  electrons: ElectronsRequest;
+  bragg: BraggRequest;
+  entangled: EntangledRequest;
+  voltaic: VoltaicRequest;
+  electrolysis: ElectrolysisRequest;
+  balmer: BalmerRequest;
+  photoeffect: PhotoeffectRequest;
+  ammonia: AmmoniaRequest;
+  titration: TitrationRequest;
+  goldfoil: GoldfoilRequest;
+  sugarlight: SugarlightRequest;
+  glowstick: GlowstickRequest;
+  candle: CandleRequest;
+  quantumdot: QuantumdotRequest;
+  spin: SpinRequest;
+  radon: RadonRequest;
+  saltice: SalticeRequest;
+  packing: PackingRequest;
+  laser: LaserRequest;
+  photonkey: PhotonkeyRequest;
+  osmosis: OsmosisRequest;
+  still: StillRequest;
+  chromatography: ChromatographyRequest;
+  shielding: ShieldingRequest;
+  soap: SoapRequest;
+  reactor: ReactorRequest;
+  binding: BindingRequest;
+  iontrap: IontrapRequest;
+  polymer: PolymerRequest;
+  molecules: MoleculesRequest;
+  orbitals: OrbitalsRequest;
+  breath: BreathRequest;
+  ozone: OzoneRequest;
+  soda: SodaRequest;
+  limescale: LimescaleRequest;
+  oilfilm: OilfilmRequest;
+  glow: GlowRequest;
+  isomers: IsomersRequest;
+  periodic: PeriodicRequest;
   meter_range_a: number;
   settle_s: number;
 }

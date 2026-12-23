@@ -16,6 +16,8 @@
 import {
   Activity,
   ArrowRightLeft,
+  Atom,
+  Beaker,
   Cpu,
   Dice5,
   Earth,
@@ -62,6 +64,8 @@ export const TOPIC_ENTRIES: Readonly<Record<Topic, TopicEntry>> = {
   life: { icon: Leaf, picture: "zebra", examples: ["predator", "ants", "zebra"] },
   earth: { icon: Earth, picture: "tides", examples: ["seasons", "tides", "quake"] },
   information: { icon: Cpu, picture: "conway", examples: ["sorting", "conway", "hamming"] },
+  chemistry: { icon: Beaker, picture: "reaction", examples: ["reaction", "heatpack", "enzyme"] },
+  atoms: { icon: Atom, picture: "decay", examples: ["decay", "cloud", "carbon"] },
 };
 
 /** The page of every exhibit, filtered by the topic (`exhibits-page.tsx`). */

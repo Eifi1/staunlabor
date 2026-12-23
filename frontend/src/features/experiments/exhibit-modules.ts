@@ -4,7 +4,8 @@
  * `Exhibit`: the routes (`app/routes.tsx`), the previews
  * (`exhibit-preview.tsx`), the cards (`exhibit-cards.tsx`) and the header's
  * search (`site-search.tsx`) all read it, where each kept a list of its own and
- * a new exhibit was three edits.
+ * a new exhibit was three edits. The sixteenth series and those after it stand in
+ * `exhibit-modules-latest.ts`: this list is at the size limit.
  *
  * Not in `exhibits.ts`, which the build reads (`vite.config.ts`) and which so
  * stays free of React and of the pages. Each module is imported lazily, by a
@@ -14,10 +15,10 @@
  * wave, carries none of the simulations.
  */
 
-import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 import {
   Activity,
   AirVent,
+  AlarmClock,
   Album,
   AlignCenter,
   AlignVerticalDistributeCenter,
@@ -35,8 +36,10 @@ import {
   AudioWaveform,
   Axe,
   Bandage,
+  Barcode,
   Bath,
   BatteryCharging,
+  Bean,
   Bed,
   BedDouble,
   Bell,
@@ -50,6 +53,7 @@ import {
   BottleWine,
   Box,
   Boxes,
+  BriefcaseBusiness,
   Bubbles,
   BrickWall,
   Blend,
@@ -57,6 +61,7 @@ import {
   Cake,
   Candy,
   Car,
+  CarFront,
   CassetteTape,
   Cat,
   ChartColumnDecreasing,
@@ -64,6 +69,7 @@ import {
   ChartNoAxesColumnDecreasing,
   ChartScatter,
   ChevronsDown,
+  ChessQueen,
   ChevronsUp,
   CircleArrowUp,
   CircleDot,
@@ -71,6 +77,7 @@ import {
   CircleFadingArrowUp,
   CircuitBoard,
   Clock,
+  CloudDrizzle,
   CloudFog,
   CloudLightning,
   CloudRainWind,
@@ -95,6 +102,7 @@ import {
   Disc2,
   Disc3,
   Dna,
+  Donut,
   DoorClosed,
   DoorOpen,
   Droplet,
@@ -106,8 +114,11 @@ import {
   Egg,
   Ellipsis,
   EllipsisVertical,
+  Expand,
   Eye,
   EyeOff,
+  Factory,
+  Feather,
   Fence,
   FerrisWheel,
   FingerprintPattern,
@@ -124,6 +135,7 @@ import {
   FlipVertical2,
   FoldHorizontal,
   FoldVertical,
+  Funnel,
   Gem,
   GlassWater,
   Glasses,
@@ -136,6 +148,7 @@ import {
   Hammer,
   Hand,
   HandCoins,
+  HandGrab,
   HandHeart,
   HandPlatter,
   Handshake,
@@ -144,6 +157,7 @@ import {
   Heater,
   Hexagon,
   Hourglass,
+  ImageIcon,
   InfinityIcon,
   IterationCcw,
   Joystick,
@@ -168,6 +182,7 @@ import {
   MessageSquareLock,
   Metronome,
   Microscope,
+  Milestone,
   Milk,
   Moon,
   Motorbike,
@@ -177,6 +192,7 @@ import {
   Music,
   Navigation2,
   Orbit,
+  PaintBucket,
   Palette,
   PartyPopper,
   PawPrint,
@@ -187,10 +203,12 @@ import {
   Pickaxe,
   PiggyBank,
   PlugZap,
+  Podcast,
   Pointer,
   Pyramid,
   Rabbit,
   Radar,
+  Radio,
   Radius,
   Rainbow,
   RectangleHorizontal,
@@ -215,10 +233,12 @@ import {
   ShieldCheck,
   Ship,
   ShipWheel,
+  ShoppingBasket,
   Shovel,
   Shrub,
   Shuffle,
   Signal,
+  Signpost,
   Snowflake,
   SolarPanel,
   Sparkles,
@@ -229,6 +249,7 @@ import {
   Split,
   Spool,
   SquaresIntersect,
+  SquareSplitHorizontal,
   StretchHorizontal,
   SunDim,
   SunMedium,
@@ -238,6 +259,7 @@ import {
   Target,
   Telescope,
   TestTube,
+  TestTubes,
   Thermometer,
   ThermometerSnowflake,
   ThermometerSun,
@@ -245,11 +267,15 @@ import {
   ToggleRight,
   Tornado,
   Torus,
+  TreePalm,
+  TreePine,
   Trees,
   Triangle,
   TriangleDashed,
+  TriangleRight,
   Umbrella,
   Undo2,
+  UndoDot,
   UnfoldVertical,
   UserRoundCheck,
   Utensils,
@@ -257,43 +283,23 @@ import {
   Vibrate,
   Volleyball,
   Volume2,
+  Vote,
+  Warehouse,
   Waves,
   WavesArrowUp,
   Waypoints,
   Weight,
   Wheat,
+  WholeWord,
   Wind,
+  WindArrowDown,
   Wine,
   Worm,
   Zap,
-  type LucideIcon,
 } from "lucide-react";
+import { exhibitModule, type ExhibitModule } from "./exhibit-module";
+import { LATEST_MODULES } from "./exhibit-modules-latest";
 import type { Exhibit } from "./exhibits";
-import type { PreviewProps } from "./preview-mode";
-
-export interface ExhibitModule {
-  Page: LazyExoticComponent<ComponentType>;
-  Preview: LazyExoticComponent<ComponentType<PreviewProps>>;
-  icon: LucideIcon;
-}
-
-/** A page module's `<Name>Page` and `<Name>Preview`, each loaded as it is
- *  needed, and the icon. The names are checked against the module's exports. */
-function exhibitModule<Name extends string>(
-  load: () => Promise<Record<`${Name}Page`, ComponentType> & Record<`${Name}Preview`, ComponentType<PreviewProps>>>,
-  name: Name,
-  icon: LucideIcon,
-): ExhibitModule {
-  const page = `${name}Page` as const;
-  const preview = `${name}Preview` as const;
-  return {
-    Page: lazy(() => load().then((m: Record<`${Name}Page`, ComponentType>) => ({ default: m[page] }))),
-    Preview: lazy(() =>
-      load().then((m: Record<`${Name}Preview`, ComponentType<PreviewProps>>) => ({ default: m[preview] })),
-    ),
-    icon,
-  };
-}
 
 export const EXHIBIT_MODULES: Record<Exhibit, ExhibitModule> = {
   chair: exhibitModule(() => import("./chair-page"), "Chair", Armchair),
@@ -529,6 +535,31 @@ export const EXHIBIT_MODULES: Record<Exhibit, ExhibitModule> = {
   keys: exhibitModule(() => import("./keys-page"), "Keys", MessageSquareLock),
   adder: exhibitModule(() => import("./adder-page"), "Adder", ToggleRight),
   turing: exhibitModule(() => import("./turing-page"), "Turing", CassetteTape),
+  enzyme: exhibitModule(() => import("./enzyme-page"), "Enzyme", HandGrab),
+  copies: exhibitModule(() => import("./copies-page"), "Copies", TestTubes),
+  peas: exhibitModule(() => import("./peas-page"), "Peas", Bean),
+  moth: exhibitModule(() => import("./moth-page"), "Moth", Factory),
+  raindrop: exhibitModule(() => import("./raindrop-page"), "Raindrop", CloudDrizzle),
+  geyser: exhibitModule(() => import("./geyser-page"), "Geyser", AlarmClock),
+  cellar: exhibitModule(() => import("./cellar-page"), "Cellar", Warehouse),
+  avalanche: exhibitModule(() => import("./avalanche-page"), "Avalanche", TriangleRight),
+  lows: exhibitModule(() => import("./lows-page"), "Lows", WindArrowDown),
+  thunder: exhibitModule(() => import("./thunder-page"), "Thunder", Podcast),
+  core: exhibitModule(() => import("./core-page"), "Core", Donut),
+  fourcolours: exhibitModule(() => import("./fourcolours-page"), "FourColours", PaintBucket),
+  primes: exhibitModule(() => import("./primes-page"), "Primes", Funnel),
+  queue: exhibitModule(() => import("./queue-page"), "Queue", ShoppingBasket),
+  jam: exhibitModule(() => import("./jam-page"), "Jam", CarFront),
+  queens: exhibitModule(() => import("./queens-page"), "Queens", ChessQueen),
+  halving: exhibitModule(() => import("./halving-page"), "Halving", SquareSplitHorizontal),
+  bridges: exhibitModule(() => import("./bridges-page"), "Bridges", Milestone),
+  barcode: exhibitModule(() => import("./barcode-page"), "Barcode", Barcode),
+  babble: exhibitModule(() => import("./babble-page"), "Babble", WholeWord),
+  pixels: exhibitModule(() => import("./pixels-page"), "Pixels", ImageIcon),
+  flock: exhibitModule(() => import("./flock-page"), "Flock", Feather),
+  waggle: exhibitModule(() => import("./waggle-page"), "Waggle", Signpost),
+  tree: exhibitModule(() => import("./tree-page"), "Tree", TreePine),
+  bat: exhibitModule(() => import("./bat-page"), "Bat", Radio),
   surfer: exhibitModule(() => import("./surfer-page"), "Surfer", Waypoints),
   salesman: exhibitModule(() => import("./salesman-page"), "Salesman", MapPinned),
   perceptron: exhibitModule(() => import("./perceptron-page"), "Perceptron", ChartScatter),
@@ -546,4 +577,10 @@ export const EXHIBIT_MODULES: Record<Exhibit, ExhibitModule> = {
   dose: exhibitModule(() => import("./dose-page"), "Dose", CupSoda),
   transit: exhibitModule(() => import("./transit-page"), "Transit", SunMedium),
   eye: exhibitModule(() => import("./eye-page"), "Eye", Eye),
+  hawaii: exhibitModule(() => import("./hawaii-page"), "Hawaii", TreePalm),
+  retrograde: exhibitModule(() => import("./retrograde-page"), "Retrograde", UndoDot),
+  hubble: exhibitModule(() => import("./hubble-page"), "Hubble", Expand),
+  matching: exhibitModule(() => import("./matching-page"), "Matching", BriefcaseBusiness),
+  seats: exhibitModule(() => import("./seats-page"), "Seats", Vote),
+  ...LATEST_MODULES,
 };

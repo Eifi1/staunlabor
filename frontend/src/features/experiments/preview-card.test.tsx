@@ -25,11 +25,11 @@ describe("the link-preview card", () => {
     expect(screen.getByTestId("preview-sky")).toHaveAttribute("data-held", "false");
   });
 
-  it("shows the overview as the site's line beside four previews, all held once it is told to hold them", () => {
+  it("shows the overview as the site's line beside nine previews, all held once it is told to hold them", () => {
     renderWithProviders(<PreviewCard card="overview" held />);
     expect(screen.getByText(en.app.tagline)).toBeInTheDocument();
     const previews = screen.getAllByTestId(/^preview-/);
-    expect(previews).toHaveLength(4);
+    expect(previews).toHaveLength(9);
     for (const preview of previews) expect(preview).toHaveAttribute("data-held", "true");
   });
 
