@@ -14,10 +14,15 @@
  * 2. of those, one whose **least shown topic** has been shown least often: a
  *    topic's count is the weeks whose exhibit was about it, from the epoch on,
  *    so the topics the weeks have touched least come next;
- * 3. of those, one whose **most shown topic** has been shown least often, so
+ * 3. of those, one whose topics were **shown longest ago**, by the one of them
+ *    shown last (Marcel, 2026-12-23: "nach Unterrepräsentierung sortiert (Themen
+ *    und zuletzt gezeigt)"): the counts alone brought a topic back within four
+ *    weeks 23 times in three years, this never, worked out that day with the
+ *    live site's 190 exhibits;
+ * 4. of those, one whose **most shown topic** has been shown least often, so
  *    an exhibit only about a rare topic comes before one also about a common
  *    one;
- * 4. a tie, and early there are many, goes by a hash of the week and the
+ * 5. a tie, and early there are many, goes by a hash of the week and the
  *    exhibit: the same for everybody, and not the order the exhibits were
  *    made in.
  *
@@ -139,14 +144,17 @@ function ranks(
   member: WeeklyMember,
   shown: ReadonlyMap<Exhibit, number>,
   about: ReadonlyMap<Topic, number>,
+  last: ReadonlyMap<Topic, number>,
   key: string,
   previous: Exhibit | undefined,
 ): number[] {
-  const counts = (member.topics?.length ? member.topics : []).map((topic) => about.get(topic) ?? 0);
+  const topics = member.topics ?? [];
+  const counts = topics.map((topic) => about.get(topic) ?? 0);
   return [
     shown.get(member.exhibit) ?? 0,
     member.exhibit === previous ? 1 : 0,
     counts.length ? Math.min(...counts) : 0,
+    Math.max(-1, ...topics.map((topic) => last.get(topic) ?? -1)),
     counts.length ? Math.max(...counts) : 0,
     hash(`${key}:${member.exhibit}`),
   ];
@@ -155,7 +163,8 @@ function ranks(
 /**
  * The next exhibit by the rule, of `members`: shown the fewest times
  * (`shown`, by exhibit), not `previous` if another has as few, then from the
- * least shown topic (`about`, by topic), then the least shown most common
+ * least shown topic (`about`, by topic), then of topics shown longest ago
+ * (`last`, the number of each one's latest week), then the least shown most common
  * topic, then the hash of `key` and the exhibit. The weeks use it with a
  * week's Monday as `key`; anything else that presents the exhibits one after
  * another can use it with its own counts.
@@ -164,13 +173,14 @@ export function nextExhibit(
   members: readonly WeeklyMember[],
   shown: ReadonlyMap<Exhibit, number>,
   about: ReadonlyMap<Topic, number>,
+  last: ReadonlyMap<Topic, number>,
   key: string,
   previous?: Exhibit,
 ): Exhibit {
   let best = members[0];
-  let bestRanks = ranks(best, shown, about, key, previous);
+  let bestRanks = ranks(best, shown, about, last, key, previous);
   for (const member of members.slice(1)) {
-    const r = ranks(member, shown, about, key, previous);
+    const r = ranks(member, shown, about, last, key, previous);
     const i = r.findIndex((value, j) => value !== bestRanks[j]);
     if (i !== -1 && r[i] < bestRanks[i]) {
       best = member;
@@ -186,6 +196,7 @@ function picks(last: number, pool: readonly WeeklyMember[]): Exhibit[] {
   const topicsOf = new Map(pool.map((m) => [m.exhibit, m.topics ?? []]));
   const shown = new Map<Exhibit, number>();
   const about = new Map<Topic, number>();
+  const latest = new Map<Topic, number>();
   const out: Exhibit[] = [];
   const epoch = dayNumber(WEEKLY_EPOCH);
   const byTopics = weekNumber(WEEKLY_BY_TOPICS);
@@ -196,12 +207,15 @@ function picks(last: number, pool: readonly WeeklyMember[]): Exhibit[] {
       week < byTopics
         ? SHOWN[week]
         : members.length
-          ? nextExhibit(members, shown, about, monday, out.at(-1))
+          ? nextExhibit(members, shown, about, latest, monday, out.at(-1))
           : undefined;
     if (exhibit === undefined) break;
     out.push(exhibit);
     shown.set(exhibit, (shown.get(exhibit) ?? 0) + 1);
-    for (const topic of topicsOf.get(exhibit) ?? []) about.set(topic, (about.get(topic) ?? 0) + 1);
+    for (const topic of topicsOf.get(exhibit) ?? []) {
+      about.set(topic, (about.get(topic) ?? 0) + 1);
+      latest.set(topic, week);
+    }
   }
   return out;
 }

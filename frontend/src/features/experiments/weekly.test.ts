@@ -60,10 +60,11 @@ describe("the experiment of the week", () => {
     expect(weeks.slice(0, shipped)).toContain(weeks[shipped]);
   });
 
-  it("takes next an exhibit shown least, from the topics shown least", () => {
+  it("takes next an exhibit shown least, from the topics shown least, and of those the ones shown longest ago", () => {
     const weeks = weeksFrom(WEEKLY_EPOCH, shownBefore + 120);
     const shown = new Map<Exhibit, number>();
     const about = new Map<Topic, number>();
+    const latest = new Map<Topic, number>();
     weeks.forEach((exhibit, week) => {
       if (week >= shownBefore) {
         const monday = after(WEEKLY_EPOCH, 7 * week);
@@ -74,9 +75,26 @@ describe("the experiment of the week", () => {
         const picked = least.find((entry) => entry.exhibit === exhibit);
         expect(picked, `${monday}: ${exhibit} was shown more than others`).toBeDefined();
         expect(rarest(picked!), `${monday}: ${exhibit}`).toBe(Math.min(...least.map(rarest)));
+        const lately = (entry: (typeof EXHIBITS)[number]) => Math.max(...entry.topics.map((t) => latest.get(t) ?? -1));
+        const rare = least.filter((entry) => rarest(entry) === rarest(picked!));
+        expect(lately(picked!), `${monday}: ${exhibit}`).toBe(Math.min(...rare.map(lately)));
       }
       shown.set(exhibit, (shown.get(exhibit) ?? 0) + 1);
-      for (const topic of topicsOf.get(exhibit) ?? []) about.set(topic, (about.get(topic) ?? 0) + 1);
+      for (const topic of topicsOf.get(exhibit) ?? []) {
+        about.set(topic, (about.get(topic) ?? 0) + 1);
+        latest.set(topic, week);
+      }
+    });
+  });
+
+  it("does not bring a topic back the week after it was shown", () => {
+    const weeks = weeksFrom(WEEKLY_BY_TOPICS, 150);
+    weeks.slice(1).forEach((exhibit, i) => {
+      const before = topicsOf.get(weeks[i]) ?? [];
+      expect(
+        (topicsOf.get(exhibit) ?? []).filter((topic) => before.includes(topic)),
+        `${weeks[i]}, ${exhibit}`,
+      ).toEqual([]);
     });
   });
 
@@ -128,11 +146,11 @@ describe("the experiment of the week", () => {
   it("breaks a tie the same way whatever the order the exhibits were made in", () => {
     const pool: WeeklyMember[] = EXHIBITS.map(({ exhibit, since, topics }) => ({ exhibit, since, topics }));
     for (const key of ["2027-01-04", "2027-06-07", "2031-02-03"]) {
-      const picked = nextExhibit(pool, new Map(), new Map(), key);
-      expect(nextExhibit([...pool].reverse(), new Map(), new Map(), key)).toBe(picked);
+      const picked = nextExhibit(pool, new Map(), new Map(), new Map(), key);
+      expect(nextExhibit([...pool].reverse(), new Map(), new Map(), new Map(), key)).toBe(picked);
     }
     // Not the first exhibit made: with no counts at all, the hash decides.
-    expect(nextExhibit(pool, new Map(), new Map(), "2027-01-04")).not.toBe(pool[0].exhibit);
+    expect(nextExhibit(pool, new Map(), new Map(), new Map(), "2027-01-04")).not.toBe(pool[0].exhibit);
   });
 
   it("lists the weeks before this one by their Mondays, the most recent first, and nothing before the epoch", () => {

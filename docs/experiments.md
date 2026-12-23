@@ -259,7 +259,11 @@ week's exhibit is, of those shipped by its Monday: one shown the fewest times
 so far (so every exhibit once before any twice), not last week's when all have
 had as many turns; of those, one whose least shown topic has been shown least
 often (a topic's count is the weeks whose exhibit was about it, from the epoch
-on); then one whose most shown topic has been shown least, so an exhibit only
+on); then one whose topics were shown longest ago, by the one of them shown last
+(Marcel, 2026-12-23: "nach Unterrepräsentierung sortiert (Themen und zuletzt
+gezeigt)"; the counts alone brought a topic back within four weeks 23 times in
+three years, this never, worked out that day with the live site's 190 exhibits);
+then one whose most shown topic has been shown least, so an exhibit only
 about a rare topic comes before one also about a common one; a tie, and early
 there are many, goes by a hash of the week and the exhibit, the same for
 everybody and not the order the exhibits were made in. Walked over the first
