@@ -39,7 +39,7 @@ export const KEPT = 0.05;
 export const STEPS = 4000;
 export const POINTS = 200;
 
-/** The engine's `Cell`: particles inside, the part that is not water, the wall, the
+/** The engine's `Cell`: particles inside, the part outside the osmosis, the wall, the
  *  volume at which it bursts, its pace, how long a run lasts. */
 export interface Cell {
   inside_mol_l: number;

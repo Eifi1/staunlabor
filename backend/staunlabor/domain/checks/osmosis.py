@@ -8,7 +8,10 @@ mol/L and 7.6 atm; its "approximately 7.7 atm" for blood is a separate statement
 27 atm is measured on the sea's own mixture of salts, some 7 % under what the page's thin-
 solution law gives for as much table salt: the case shows how far that law is off, and its
 tolerance is wide on purpose. The bursting point is no fit: it follows from the red cell's
-skin, volume and dry part as Mlekoday, Moore and Levitt used them.
+skin, its volume and the part that takes no share in the osmosis (0.46; not water is only
+0.39) as Mlekoday, Moore and Levitt used them. What it is held against is a rough mark: the
+25 women with 4.2 to 4.7 g/L are a group Siqueira et al. picked out of 71 people for a fit
+on their cholesterol, so 4.45 is the middle of a window, not an average.
 
 The page draws the browser port (``simulate/osmosis.ts``), held to this engine by
 ``engine-cases.json``. The expected values are the sources' numbers or their formulas worked
@@ -50,14 +53,17 @@ _RED = Source(
     "J. Gen. Physiol. 81 (1983) 213–220",
     url="https://doi.org/10.1085/jgp.81.2.213",
     quote="The values of the cell surface area (Ac) and the isotonic cell volume (Vc iso) were assumed to be 137 μm2 and 104 "
-    "μm3 (Jay, 1975). … In six experiments of this type we found an average b = 0.46 ± 0.01 (SEM)",
+    "μm3 (Jay, 1975). … In six experiments of this type we found an average b = 0.46 ± 0.01 (SEM) "
+    "and f = 0.39 ± 0.01.",
 )
 _FRAGILITY = Source(
     cite="A. F. Siqueira et al., “Stochastic modeling of hyposmotic lysis and characterization of different osmotic "
     "stability subgroups of human erythrocytes” (2019), arXiv:1910.03491",
     url="https://arxiv.org/abs/1910.03491",
     quote="H50, an osmotic fragility variable that represents the saline concentration capable of promoting 50% lysis … In "
-    "a group of 25 female subjects, with H50 values between 0.42 and 0.47 g/dL NaCl",
+    "a group of 25 female subjects, with H50 values between 0.42 and 0.47 g/dL NaCl … The stratification of the sample by "
+    "gender (45 females and 26 males) … only for the female group with H50 values in a central range (0.42-0.47) of the "
+    "variability spectrum of this variable in the female population of the sample",
 )
 _SEA = Source(
     cite="Wikipedia, “Osmotic pressure”, §Applications",

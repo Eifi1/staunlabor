@@ -87,8 +87,10 @@ def test_a_mole_of_cubes_is_too_few_and_langmuir_s_shape_leads_back() -> None:
     width = oil_monolayer.patch_m("dish", 10)
     assert round(read("dish", 10, width).mole / 1e23, 1) == 2.2
     shape = OLEIC[1] / OLEIC_WIDE
-    assert round(shape, 2) == 1.65 and f"{shape:.1f}" == "1.6"
+    assert f"{shape:.2f}" == "1.65"
     assert round(read("dish", 10, width, slender=shape).mole / 1e23, 1) == 6.1
+    # With the rounded figure the page gives, too.
+    assert round(read("dish", 10, width, slender=1.65).mole / 1e23, 1) == 6.1
     # The slider's marks: 1.6 in the dish, 1.2 for olive oil.
     assert round(TRIOLEIN[1] / TRIOLEIN_WIDE, 1) == 1.2
     assert round(OLEIC_G_MOL) == 282

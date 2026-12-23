@@ -114,6 +114,17 @@ def test_with_the_rods_all_the_way_in_it_drops_to_under_a_quarter_and_then_only_
     assert later.waiting[0] > 0.4 and later.power < 0.03
 
 
+def test_every_move_of_the_rods_makes_a_quick_step_up_too_where_the_chain_still_dies_out():
+    # From 980 out to 995: fewer than a thousand follow, and yet the power first jumps up.
+    deep = _at(980, seconds=10)
+    out = _at(995, seconds=0.05, start=deep)
+    assert out.power / deep.power == pytest.approx(2.33, abs=0.01)
+    assert _at(995, seconds=300, start=deep).power < out.power
+    # Further in, it drops as quickly.
+    shallow = _at(995, seconds=10)
+    assert _at(980, seconds=0.05, start=shallow).power / shallow.power < 0.5
+
+
 @pytest.mark.parametrize("next_per_1000", [980.0, 995.0, 1001.0, 1004.0, 1007.0])
 def test_the_run_through_time_is_the_sum_of_the_seven_roots(next_per_1000: float):
     rho = e.reactivity(next_per_1000 / 1000)

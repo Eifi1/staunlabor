@@ -12,7 +12,9 @@ refusals; and the checks' figures held to their words.
 from __future__ import annotations
 
 import itertools
+import json
 import math
+from pathlib import Path
 
 import pytest
 
@@ -26,6 +28,16 @@ from staunlabor.domain.experiments import (
 )
 
 pytestmark = pytest.mark.unit
+
+#: The page's words, English.
+LOCALE = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/en.json"
+SAID = json.loads(LOCALE.read_text(encoding="utf-8"))["experiments"]["saltice"]["sweet"]
+#: Tiefbauamt Graubünden, TBA-Info 67 (2006): "10 bis 15 Gramm Salz pro Quadratmeter Strasse".
+GRISONS_G_M2 = (10, 15)
+#: Wisconsin–Green Bay's chart: the pavement, °F, and how long the melting takes there.
+SERVICE_TIMES = {30.0: "five minutes", 15.0: "an hour"}
+#: The Minnesota Stormwater Manual's lowest practical melting temperature of calcium chloride, °F.
+CALCIUM_CHLORIDE_F = -20.0
 
 #: Clarke and Glew's table 16 B: % of salt by weight, and where that brine freezes, °C.
 CLARKE_GLEW = (
@@ -159,6 +171,14 @@ def test_the_winter_services_chart_lies_on_the_curve():
     off = {f: saltice_ice_per_salt(max(-21.1, in_celsius[f])) / g - 1 for f, g in freezing_point.SERVICE_CHART}
     assert off.pop(30.0) == pytest.approx(0.13, abs=0.005)
     assert max(abs(share) for share in off.values()) == pytest.approx(0.054, abs=5e-4)
+
+
+def test_the_road_s_figures_are_the_sources_own():
+    assert "{} to {} g".format(*GRISONS_G_M2) in SAID["road"]
+    assert f"{GRISONS_G_M2[1]} g of it melt a layer" in SAID["road"]
+    for fahrenheit, time in SERVICE_TIMES.items():
+        assert f"{time} at −{abs((fahrenheit - 32) / 1.8):.0f} °C" in SAID["practice"]
+    assert f"down to −{abs((CALCIUM_CHLORIDE_F - 32) / 1.8):.0f} °C" in SAID["practice"]
 
 
 def test_the_cold_store_and_the_illinois_sixth():

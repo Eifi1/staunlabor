@@ -12,7 +12,9 @@ refusals; and the checks' figures held to their words.
 
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 
 import pytest
 
@@ -38,6 +40,15 @@ OXYGEN_GRAINS, HYDROGEN_GRAINS, NICHOLSON_H = 72, 142, 13
 GRAIN_G = 0.06479891
 #: The saturation pressure of water at 20 °C (Wikipedia, "Vapour pressure of water"), kPa.
 VAPOUR_KPA = 2.3388
+#: Wikipedia, "Electrical resistivity and conductivity", S/m: sea water (35 g/kg, 20 °C), ultrapure water.
+SEA_S_M, PURE_S_M = 4.8, 5.49e-6
+
+
+def test_pure_water_conducts_about_a_million_times_worse_than_the_sea():
+    assert 0.85e6 < SEA_S_M / PURE_S_M < 1.15e6
+    locale = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/en.json"
+    said = json.loads(locale.read_text(encoding="utf-8"))["experiments"]["electrolysis"]["model"]["salt"]
+    assert "about a million times worse than seawater" in said
 
 
 def test_half_an_ampere_fills_the_hydrogen_s_tube_in_13_4_minutes():

@@ -35,6 +35,9 @@ YEAR_D = 365.2422
 #: share of the radon that gets out of the grains.
 GROUND_BQ_KG = 50.0
 EMANATION = 0.2
+#: The same annex, tables 22 and 23: what enters UNSCEAR's model house and Finland's masonry house, Bq/(m³·h),
+#: without the outdoor air: building and ground, then the water supply, then natural gas.
+ENTRY = {46: ((10, 1, 10, 4, 20), 1, 0.3), 87: ((16, 66, 4), 1, 0)}
 #: The Swiss reference value (the Federal Office of Public Health): Bq/m³, averaged over a year.
 REFERENCE = 300.0
 #: Spotar and others 2018, figure 5, read off by eye: before the fan ran, and from ten hours on.
@@ -68,6 +71,12 @@ def test_the_page_s_cellar_climbs_to_437_becquerels():
     assert f"{start.half_way_h:.1f}" == "6.4"
     # Two thousand decays a second in a cubic metre with the children, 208 million radon atoms.
     assert f"{end.decays:.0f}" == "2056" and f"{end.atoms_m3 / 1e6:.0f}" == "208"
+
+
+def test_the_inflow_of_both_houses_holds_a_little_radon_from_the_water():
+    for total, (solid, water, gas) in ENTRY.items():
+        assert round(sum(solid) + water + gas) == total
+        assert 0 < water / total < 0.03
 
 
 def test_airing_beats_the_decay():

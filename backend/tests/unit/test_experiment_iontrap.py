@@ -96,7 +96,9 @@ def test_calcium_is_lost_from_2624_v_magnesium_from_1575_barium_from_9055():
 
 
 def test_the_slow_swing_is_4_94_mhz_near_innsbruck_s_5_0_and_the_bowl_says_4_60():
+    # Near by choice: the 1600 V were taken for it, so this confirms nothing.
     f = iontrap_figures(PAGE)
+    assert paul_trap.INNSBRUCK_MHZ == 5.0
     assert f"{f.swing_mhz:.2f}" == "4.94" and f"{f.simple_mhz:.2f}" == "4.60"
     assert abs(f.swing_mhz / paul_trap.INNSBRUCK_MHZ - 1) < 0.02
     # The path itself: read once a flip, it goes round in f/swing flips.

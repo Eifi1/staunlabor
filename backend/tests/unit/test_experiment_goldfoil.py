@@ -49,7 +49,8 @@ def test_a_shot_30_fm_beside_the_middle_is_turned_by_52_degrees():
     # Half of d beside the middle: a right angle.
     assert g.deflection_deg(f.head_on_fm / 2, f.head_on_fm, f.radius_fm) == pytest.approx(90, abs=1e-12)
     assert f"{f.head_on_fm / 2:.1f}" == "14.8"
-    # The atom is nearly ten thousand times as wide as that target.
+    # The target is a circle twice as wide, and the atom nearly ten thousand times as wide as that.
+    assert f"{2 * (f.head_on_fm / 2):.1f}" == "29.5"
     assert 9700 < 2 * g.atom_fm("gold") / f.head_on_fm < 9800
     assert goldfoil_figures(replace(PAGE, aim_fm=0.0)).angle_deg == 180.0
 
@@ -85,6 +86,9 @@ def test_the_swept_angle_is_the_integral_it_stands_for():
 def test_only_a_ball_smaller_than_44_fm_sends_a_shot_back():
     f = goldfoil_figures(PAGE)
     assert f"{f.largest_fm:.0f}" == "44"
+    # 44 fm is the ball's radius, and only a shot at the very middle comes back from all smaller ones.
+    assert goldfoil_figures(replace(PAGE, charge="ball", ball_fm=43.0, aim_fm=0.0)).angle_deg == 180.0
+    assert goldfoil_figures(replace(PAGE, charge="ball", ball_fm=45.0, aim_fm=0.0)).angle_deg == 0.0
     # The hill at the middle of just that ball is as high as the alpha's energy.
     assert g.hill_mev(GOLD, f.largest_fm) == pytest.approx(7.7, rel=1e-12)
     assert g.potential_mev(0.0, GOLD, 44.0) == pytest.approx(g.hill_mev(GOLD, 44.0), rel=1e-12)

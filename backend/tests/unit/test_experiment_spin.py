@@ -23,6 +23,11 @@ pytestmark = pytest.mark.unit
 
 PAGE = g.Setup()
 ATOMS = 20_000
+#: The most atoms that Frisch and Segrè (1933) saw flip between two magnets, and the most that
+#: Majorana's calculation allowed (Schmidt-Böcking et al., arXiv:1609.09311, read 2026-12-23:
+#: "Majorana predicted an increase of P up to 100%"; they "observed a maximum of 25%").
+FLIPPED_1933 = 0.25
+FLIPPED_BY_MAJORANA = 1.0
 
 
 def test_the_page_starts_with_the_data_of_1922():
@@ -159,6 +164,12 @@ def test_up_sideways_and_up_again_gives_half_down():
     assert len(reached) > 1400 and all(x.up for x in reached)
     # Against an arrow upside down nothing comes through.
     assert spin_figures(replace(PAGE, magnets=3, second_deg=180.0)).arrive == pytest.approx(0, abs=1e-12)
+
+
+def test_a_quarter_of_the_atoms_flipped_in_1933_and_more_had_been_expected():
+    assert FLIPPED_1933 == 1 / 4 < FLIPPED_BY_MAJORANA
+    # The page's chain is a textbook's: behind an arrow turned right over it has every atom flipped.
+    assert 1 - g.up_share(0, 180) == pytest.approx(FLIPPED_BY_MAJORANA, abs=1e-12)
 
 
 def test_what_is_stopped_before_the_last_magnet_leaves_no_dot():

@@ -9,6 +9,7 @@ import math
 import pytest
 
 from staunlabor.domain.experiments import binding_energy as e
+from staunlabor.domain.experiments.chain_reaction import PER_FISSION
 from staunlabor.domain.experiments.nuclide_masses import LIGHTEST
 
 #: AME2020's own binding energies a nucleon, keV, for a few of the table's nuclides.
@@ -120,6 +121,8 @@ def test_real_fission_gives_some_two_hundred_with_unequal_pieces_and_loose_neutr
     for big, small in ((139, 95), (140, 94), (141, 92), (134, 99)):
         assert 190 < e.fission_mev(236, big, small) < 205
     assert abs(e.fission_mev(236, 139, 95) / FISSION_MEV - 1) < 0.05
+    # The free neutrons of the mean fission: the same figure as on the page ``reactor``.
+    assert PER_FISSION == 2.43
 
 
 def test_the_drop_follows_the_measured_curve_from_30_nucleons_on_within_a_hundredth():

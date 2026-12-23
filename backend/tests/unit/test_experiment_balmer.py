@@ -22,6 +22,9 @@ SUN_K = 5772.0
 BOLTZMANN = 8.617333262e-5
 #: The yellow line of 1868 as English Wikipedia's "Helium" has it, nm.
 YELLOW_1868 = 587.49
+#: Helium's share of the mass of the sun's surface, the photosphere (English Wikipedia's "Sun",
+#: read 2026-12-23: 24.85 % in its table, 23.8 % after Lodders 2003 in its text).
+HELIUM_IN_THE_SURFACE = (0.2485, 0.238)
 
 
 def look(**changes) -> h.LinesFigures:
@@ -159,6 +162,8 @@ def test_helium_s_yellow_line_stands_beside_sodium_s_pair():
 
 
 def test_helium_leaves_no_dark_line_because_hardly_an_atom_stands_on_its_step():
+    # It is not for want of helium: about a quarter of the surface's mass.
+    assert all(abs(share - 0.25) < 0.015 for share in HELIUM_IN_THE_SURFACE)
     assert min(HELIUM_YELLOW_FROM, HELIUM_LOWEST_FROM) > 20.5
     assert math.exp(-HELIUM_LOWEST_FROM / (BOLTZMANN * SUN_K)) < 1e-17
 

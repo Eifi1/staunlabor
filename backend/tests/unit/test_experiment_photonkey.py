@@ -148,9 +148,9 @@ def test_the_lines_own_faults_add_to_hers():
 
 
 def test_a_photon_in_fifteen_million_comes_through_421_km_of_glass():
-    assert f"{q.FIBRE_KM:.0f}" == "421" and f"{q.FIBRE_DB:.0f}" == "72"
+    assert f"{q.FIBRE_KM:.0f}" == "421" and f"{q.FIBRE_DB:.1f}" == "71.9"
     one_in = 10 ** (q.FIBRE_DB / 10)
-    assert 15e6 < one_in < 16e6
+    assert 15e6 < one_in < 15.5e6
     assert f"{q.FIBRE_DB / q.FIBRE_KM:.2f}" == "0.17"
     # A bit every four seconds.
     assert 1 / q.FIBRE_BITS_S == 4

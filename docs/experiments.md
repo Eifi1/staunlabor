@@ -29998,7 +29998,7 @@ solution carries no charge, `[Na⁺] + [H⁺] = [OH⁻] + [A⁻]`, with `Kw` = 1
 equation from the first drop to the last, solved by halving 56 times, no steps. **The dye** (`share`): an indicator is a
 weak acid of two colours; bromothymol blue (pKa 7.0) and methyl orange (3.47) in one step, phenolphthalein in two (9.05
 and 9.50), pink only without both hydrogens. **The end point** (`turning_drop`): the first drop with half the dye
-changed, the page's own line. Lye and acid are always equally strong. No route.
+changed, the page's own line. Lye and acid always have the same concentration. No route.
 
 **What checking found** (2026-12-23). The row's "from about 4 to 10 within a drop" is two drops: 4.00, 7.00, 10.00 at
 drops 499, 500 and 501; one drop makes 3.00. Phenolphthalein's range is 8.3 to 10 in the English sources (8.2 in the
@@ -30082,7 +30082,7 @@ Peck and Reeder's paper, Kirchhoff and Bunsen.
 **What it shows.** Four lines for hydrogen, of 1.89, 2.55, 2.86 and 3.02 eV; the next is ultraviolet, as are all jumps to
 the lowest step, and those to the third and fourth are infrared. In the sun all four of hydrogen's and both of sodium's
 have a dark line at the same place, 6 of the 17 to be seen (calcium's and iron's at 430.8 nm run into one); of helium's
-five none has, though helium is a quarter of the sun's mass: its visible lines start more than 20 eV up. Every riddle
+five none has, though helium is about a quarter of the mass of the sun's surface: its visible lines start more than 20 eV up. Every riddle
 lamp has exactly one answer at 0.1 nm, held in the tests against all 31 choices; at 2.5 nm helium with sodium shows five
 lines instead of seven, and helium alone seems to explain them.
 
@@ -30147,12 +30147,13 @@ of atom, so no stadium. The transcription of the 1909 and 1913 papers at chemtea
 misprints ("1/1800"); no figure is taken from such a place.
 
 **What it shows** (gold, 7.7 MeV, 0.4 µm). 29.5 fm straight on; 30 fm beside the middle 52°,
-nearest 48 fm; 90° at 14.8 fm, the atom nearly ten thousand times as wide as that target. The
-nucleus is 7.3 fm in radius with a hill of 47 MeV; the largest ball that throws back 44 fm; at
-60 fm no shot is turned by more than 42°; the whole atom's hill is 2.4 keV, more than three
-thousand times too low, and turns no shot by more than 0.012°. Of a leaf's shots 2.1 in a
-thousand are turned by 10° and more and 1 in 62,000 comes back; the first burst turns 215, 2 of
-them back. The atom is 19,800 times as wide as its nucleus.
+nearest 48 fm; 90° within 14.8 fm, a circle 29.5 fm across, the atom nearly ten thousand times
+as wide. The nucleus is 7.3 fm in radius with a hill of 47 MeV; the largest ball that throws
+back a shot at its middle 44 fm in radius; at 60 fm no shot is turned by more than 42°; the
+whole atom's hill is 2.4 keV, more than three thousand times too low, and turns no shot by more
+than 0.012°. Of a leaf's shots 2.1 in a thousand are turned by 10° and more and 1 in 62,000
+comes back; the first burst turns 215, 2 of them back. The atom is 19,800 times as wide as its
+nucleus.
 
 **The page.** "Aim and shoot": the scene to scale round the middle (the ball of charge, thin
 lines for fourteen aims, the reader's shot thick, its undisturbed way dashed, 50 fm as a scale),
@@ -30198,32 +30199,31 @@ The question: "Where in the lemon is the electricity?" No model at the museum: t
 short "Zitronenbatterie"; `en` "Current from lemons", short "Lemon battery". Topics chemistry and
 electricity.
 
-**The model** (`domain/experiments/voltaic_cell.py`, the page `voltaic`). `Zn → Zn²⁺ + 2e⁻` at one plate,
-`2H⁺ + 2e⁻ → H₂` at the other. **The voltage** of each pair of zinc, iron, nickel and copper is a reading,
-not a formula: J. Goodisman, "Observations on Lemon Cells", *J. Chem. Educ.* 78 (2001) 516–518, Table 1, two
-metals in 4.1 % citric acid at 21 °C (0.914 V for copper and zinc). The difference of the standard potentials,
-1.10 V, stands beside it. **The current** `I = (n·E − U_D)/(n·r + R)`, naught where the row is weaker than the
-diode: a diode is a fixed voltage (red 1.7 V, white 3.4 V), the torch bulb (PR2, 2.38 V, 0.50 A) and the
-1000 Ω are resistances. The inner resistance `r` = 1727 Ω is worked out from one reading of the
-Inter-University Accelerator Centre, New Delhi: nearly 0.9 V open, 0.33 V across 1000 Ω. **The limits**:
-`E/r` for any row, `E²/(4r)` for the power of one lemon. **What is used up**: Faraday's law, two electrons an
-atom, the same in every lemon. **The trick's drawing**: Nernst's equation for zinc and hydrogen, −29 mV for a
-tenfold of dissolved zinc, beside Goodisman's slope −0.0130 ± 0.0008 V for each unit of `ln[Zn²⁺]`. Closed
-forms, no time steps. Bounds: 1 to 100 lemons, 100 to 10 000 Ω, 0 to 24 h; on the page 1 to 12 lemons, 200 to
-5000 Ω.
+**The model** (`domain/experiments/voltaic_cell.py`, the page `voltaic`). `Zn → Zn²⁺ + 2e⁻` at one plate, `2H⁺ + 2e⁻ →
+H₂` at the other. **The voltage** of each pair of zinc, iron, nickel and copper is a reading, not a formula: J.
+Goodisman, "Observations on Lemon Cells", *J. Chem. Educ.* 78 (2001) 516–518, Table 1, two metals in 4.1 % citric acid
+at 21 °C (0.914 V for copper and zinc). The difference of the standard potentials, 1.10 V, stands beside it. **The
+current** `I = (n·E − U_D)/(n·r + R)`, naught where the row is weaker than the diode: a diode is a fixed voltage (red
+1.7 V, white 3.4 V), the torch bulb (PR2, 2.38 V, 0.50 A) and the 1000 Ω are resistances. The inner resistance `r` =
+1727 Ω is worked out from one reading of the Inter-University Accelerator Centre, New Delhi: nearly 0.9 V open, 0.33 V
+across 1000 Ω. **The limits**: `E/r` for any row, `E²/(4r)` for the power of one lemon. **What is used up**: Faraday's
+law, two electrons an atom, the same in every lemon. **The trick's drawing**: Nernst's equation for zinc and hydrogen,
+−29 mV for a tenfold of dissolved zinc, beside Goodisman's slope −0.0130 ± 0.0008 V for each unit of `ln[Zn²⁺]`,
+measured in dilute hydrochloric acid. Closed forms, no time steps. Bounds: 1 to 100 lemons, 100 to 10 000 Ω, 0 to 24 h;
+on the page 1 to 12 lemons, 200 to 5000 Ω.
 
-**What checking found.** The row's "lights a small lamp" holds for a diode only: this lemon gives at most
-0.53 mA in any row and 0.12 mW, so a torch bulb would take 9841 of them, in many rows side by side; the page
-lets the reader hang it on and says so. The Daniell cell's 1.10 V is not the lemon's: hardly any copper is
-dissolved in the juice, and Goodisman finds his readings "correlate very poorly" with the table (zinc and
-nickel read 0.93 V where the table has 0.50 V). That the copper is not used up he shows twice: the zinc loses
-mass and the copper does not, and dissolved copper leaves the voltage alone. His text gives zinc −0.86 V where
-his own table needs −0.76 V: a slip, not used. Below about pH 3.8 his voltages leave Nernst's line, for the
-zinc then dissolves without a current too. The paper was read in full in a public copy of the author's open
-deposit; the repository itself answered an automated request with an empty page. Swartling and Morgan
-(*J. Chem. Educ.* 75 (1998) 181) was not read. No sourced value for the pH of lemon juice was found, so the
-page gives none. Goodisman's fifth metal, lead, is left out on purpose: nobody should be led to put lead into
-a lemon.
+**What checking found.** The row's "lights a small lamp" holds for a diode only: this lemon gives at most 0.53 mA in any
+row and 0.12 mW, so a torch bulb would take 9841 of them, in many rows side by side; the page lets the reader hang it on
+and says so. The Daniell cell's 1.10 V is not the lemon's: hardly any copper is dissolved in the juice, and Goodisman
+finds his readings "correlate very poorly" with the table (zinc and nickel read 0.93 V where the table has 0.50 V). That
+the copper is not used up he shows twice: the zinc loses mass and the copper does not, and dissolved copper leaves the
+voltage alone. His text gives zinc −0.86 V where his own table needs −0.76 V: a slip, not used. The salt and pH series
+were made in dilute hydrochloric acid, not in the citric acid of his table, and the page says so. Below about pH 3.8 his
+voltages leave Nernst's line; that "may be related to" zinc dissolving without a current, he writes, and the page says
+"probably". The paper was read in full in a public copy of the author's open deposit; the repository itself answered an
+automated request with an empty page. Swartling and Morgan (*J. Chem. Educ.* 75 (1998) 181) was not read. No sourced
+value for the pH of lemon juice was found, so the page gives none. Goodisman's fifth metal, lead, is left out on
+purpose: nobody should be led to put lead into a lemon.
 
 **What it shows.** One lemon: 0.91 V, the red diode dark. Two: 0.04 mA; three: 0.20 mA, faint, for common
 diodes are built for 1 mA to over 20 mA; the white one takes four. One lemon across 1000 Ω: 0.34 V, 0.34 mA.
@@ -30242,10 +30242,10 @@ question is answered in the trick. **No route**: the defaults carry the row; the
 seven equations (six in the mathematical background, one in how it is computed), thirteen with the checks'. No
 sound. The preview shows three lemons on the red diode.
 
-**Left out, and said:** the zinc that dissolves without a current; the hydrogen on the copper and the juice
-used up, both of which weaken a real lemon with time; the bend of a diode's curve; that the voltages were read
-in citric acid, not in fruit; that one lemon's resistance serves for all metals. Two electrons an atom for
-iron and nickel are assumed.
+**Left out, and said:** the zinc that dissolves without a current; the hydrogen on the copper and the juice used up,
+both of which weaken a real lemon with time; the bend of a diode's curve; that the voltages were read in citric acid and
+the salts' effect in dilute hydrochloric acid, not in fruit; that one lemon's resistance serves for all metals. Two
+electrons an atom for iron and nickel are assumed.
 
 **Checked by** `tests/unit/test_experiment_voltaic.py` (18 tests) and six check cases: the table's 1.1018 V;
 one lemon across 1000 Ω against the 0.33 V read (within 2 %, and not independent: `r` comes from that
@@ -30501,7 +30501,8 @@ without repetition* has no innermost dot: at 382 pm lies a fainter one than the 
 grain; the check takes the stack.
 
 **What it shows.** Copper's 154 pm: salt's dots at 31.7°, 45.4°, 66.2° and 75.3°, rows 282, 199, 141 and 126 pm apart,
-as in the table of 1953; the first is 9.4° wide at 1 nm and 2.4° at 4 nm. No wave above 564 pm makes a dot in salt;
+as in the table of 1953; the first is 3.8° wide at 2.5 nm and 1.9° at 5 nm. The width's formula is a smooth round
+grain's: at 1 nm, nine columns, it gives 9.4° where the film has 10.1°, and the page says so. No wave above 564 pm makes a dot in salt;
 green light is almost a thousand times longer. Graphite's inner six dots are a quarter as bright as the next six.
 Without repetition: rings of ten dots in golden steps. **The trick**: 2, 5 and 20 rows, 20 give a dot 1.4° wide.
 
@@ -30512,7 +30513,7 @@ the film's mean all round, as a powder would give it. The port (`simulate/bragg.
 **Left out**: the atoms' clouds and their trembling (outer dots are weaker in reality), the third dimension, rays thrown
 twice or swallowed; the film is drawn without a flat film's distortion, and the page says so.
 
-**Checked by** `tests/unit/test_experiment_bragg.py` (19 tests): every figure above. `bragg-page.test.tsx` (6 tests) and
+**Checked by** `tests/unit/test_experiment_bragg.py` (20 tests): every figure above. `bragg-page.test.tsx` (6 tests) and
 `simulate.test.ts` (4 tests) for the port. Not read: the Braggs' papers of 1913, Friedrich, Knipping and Laue 1912,
 Shechtman 1984 and Franklin and Gosling 1953 themselves (paywalls or no text), only what Bragg's Nobel lecture of 1922,
 the Nobel committee's release of 2011 and Wikipedia say of them.
@@ -30620,7 +30621,8 @@ volume", "Avogadro's law", "Overpotential" and "Vapour pressure of water"; Germa
 "Zersetzungsspannung" and "Hofmannscher Wasserzersetzungsapparat"; OpenStax, "Chemistry 2e", §17.7; the US Department
 of Energy's "Technical Targets for Liquid Alkaline Electrolysis" and "Safe Use of Hydrogen"; "Experiments in Galvanic
 Electricity", The Philosophical Magazine 7 (1800) 337–347; a school apparatus's manual (Rapid 52-3343). Not found open:
-Nicholson's own Journal, vol. 4.
+Nicholson's own Journal, vol. 4. **Pure water conducts about a million times worse than seawater** (0.055 µS/cm against
+4.8 S/m, English Wikipedia's "Electrical resistivity and conductivity"), not a hundred thousand times.
 
 **What it shows.** Half an ampere fills the hydrogen's tube, 50 mL, in 13.4 min beside 25 mL of oxygen: 401 C,
 2.5 · 10²¹ electrons, 37 mg of water, some 2000 times its room as gas. A mole takes 24.06 L at 20 °C, 15 % more at
@@ -30638,7 +30640,7 @@ hydrogen ignites easily and that table salt would give chlorine. The preview fil
 **Left out, and said:** dissolved gas, side reactions, the water vapour (2 % on both sides at 20 °C), the water
 column's pressure, and that the two voltages hold for 25 °C.
 
-**Checked by** `tests/unit/test_experiment_electrolysis.py` (15 tests): the page's figures; the gases' mass against the
+**Checked by** `tests/unit/test_experiment_electrolysis.py` (16 tests): the page's figures; the gases' mass against the
 water's; two to one at any current, voltage and room; twice the current; the least voltage; the reading of 1800; the
 run through a change of current against its law; the refusals; the six checks. `electrolysis-page.test.tsx` (6 tests):
 the views and thirteen legends; the full tube; 1.22, 1.3, 1.48 and 3 V; another room and current; a "Set it up"; the
@@ -30673,14 +30675,15 @@ grows is the picture's.
 
 **What checking found** (2026-12-23). **The grains are not ground**, as the row had it: they grow in hot liquid, and
 samples taken out one after another are the row of sizes (the Nobel committee's background). **"A few thousand atoms"
-holds for the larger ones only**: 153 at 2 nm, 517 at 3, 2393 at 5, 8077 at 7.5. **The box gets the numbers wrong**, not
-just at the smallest grains: 0.04 eV too high at 7 nm, 0.20 at 5, 0.97 at 3, 2.5 at 2; Ferreira and others name the
-infinitely high walls as the main reason. So the page takes its colours from the measured curve and shows the box beside
-it. **The curve holds for the light swallowed**, not for the light sent out: in three samples of 2007 that is 10, 16 and
-35 nm redder, and the page says so and does not draw it. **The catalogue is no independent witness**: a maker's six
-vials lie within 4 nm of the curve, probably because he sized them with it; the three samples of 2007, sized by another
-group under its own microscope, lie on it within their ± 0.2 nm. Wisconsin's page writes the confinement term with `r`
-where it must be `r²`; Wikipedia's "Brus equation" has the square, and so has the engine.
+holds for the larger ones only**: 153 at 2 nm, 517 at 3, 2393 at 5, 8077 at 7.5. **The box gets the numbers wrong**,
+not just at the smallest grains: 0.04 eV too high at 7 nm, 0.20 at 5, 0.97 at 3, 2.5 at 2; Ferreira and others name
+the infinitely high walls as the main reason. So the page takes its colours from the measured curve and shows the box
+beside it. **The curve holds for the light swallowed**, not for the light sent out: in three samples of 2007 that is
+10, 16 and 35 nm redder, and the page says so, in the status line too, and does not draw it. **The catalogue is no
+independent witness**: a maker's six vials lie within 4 nm of the curve, though he gives the light sent out, probably
+because he sized them with it; the three samples of 2007, sized by another group under its own microscope, lie on it
+within their ± 0.2 nm. Wisconsin's page writes the confinement term with `r` where it must be `r²`; Wikipedia's "Brus
+equation" has the square, and so has the engine.
 
 Read: English Wikipedia's "Quantum dot", "Brus equation", "Particle in a box", "Finite potential well", "Cadmium
 selenide" and "Spectral color"; MRSEC Education Group, University of Wisconsin–Madison, "Synthesis of Cadmium Selenide
@@ -30849,7 +30852,8 @@ less the vapour's; `beaker`, the tealight's 13 s under 400 mL against 14.1, 20 %
 black pen near the foot of a paper strip, the foot in water: the water climbs, takes the colour along, and the black
 comes apart into blue, red and yellow. A second black pen, mixed of other dyes, looks the same dry; a green one has two
 dyes, a red one one, and stays one spot. The page's question: "Woraus besteht schwarze Tinte?" Its answer: it can be a
-mixture of coloured dyes, which between them swallow nearly all the light, and which they are differs from pen to pen.
+mixture of coloured dyes, which between them swallow nearly all the light, and which they are differs from pen to pen. It works
+only with ink that dissolves in water, and the page says so.
 No model at the museum: none of the 514 entries of the Explorer list of 2026-12-17 separates an ink. Title "Der schwarze
 Stift ist bunt", short "Schwarzer Stift"; `en` "The black pen is many-coloured".
 
@@ -30998,7 +31002,8 @@ round); Bodnar 1993 (behind a paywall).
 which is what the contents give as they cool. Ten or forty grams take it no further; one gram stops at −9.8 °C, three at
 −17.3. Ice colder than −21.1 °C does not melt at all. Ice alone takes 33.4 kJ from the room to be gone. On the road a gram
 melts 11.7 g at −5 °C, 6.1 at −10 and 3.3 at −21.1; 15 g on a square metre at −5 °C melt a layer of 0.19 mm. The chart
-gives five minutes at −1 °C and an hour at −9 °C.
+gives five minutes at −1 °C and an hour at −9 °C; Graubünden spreads 10 to 15 g on a square metre; the Minnesota manual
+lists calcium chloride down to −20 °F, −29 °C.
 
 **The page.** "Salz ins Glas": the glass with its cubes, brine and the salt that lies there, the thermometer, and on the
 thermometer's scale the diagram with the brine as a dot on the freezing curve and, dashed, how strong it would be with
@@ -31011,7 +31016,7 @@ the checks'. No sound, nothing stored. The preview sprinkles 30 g and lets the i
 **Left out, and said:** how long it takes, the stirring, that solid salt builds water into its crystals in the cold
 (hydrohalite), and the glass's own warmth.
 
-**Checked by** `tests/unit/test_experiment_saltice.py` (13 tests): every figure above; the balance of heat written out
+**Checked by** `tests/unit/test_experiment_saltice.py` (14 tests): every figure above; the balance of heat written out
 again in every state; 23 of Clarke and Glew's values; that heat never cools the glass; the winter services' chart; the
 refusals; the six checks held to their words. `saltice-page.test.tsx` (7 tests) and `simulate.test.ts` (4 tests) for
 the page and the port.
@@ -31137,7 +31142,8 @@ metals packed less densely, such as iron.
 **Checked by** `tests/unit/test_experiment_packing.py` (16 tests): every figure above, one attempt shaken again, no two
 balls in one place, the squares, the gap, the lone ball, the refusals, the checks' words. `packing-page.test.tsx` (5
 tests): the views and eleven legends, a shake stopped, the balls laid and taken out, three "Set it up", the preview.
-`simulate.test.ts` (6 tests) holds the port to the engine and shakes seven of the hundred attempts again.
+`simulate.test.ts` (7 tests) holds the port to the engine, shakes seven of the hundred attempts again and counts the grains
+after five sudden stops and five slow fades.
 
 **Its checks** (six, `domain/checks/packing.py`; read on 2026-12-23): `rows`, π/(2√3) of the plane, within 0.5 %;
 `squares`, derived, π/4, within 0.2 %; `gap`, derived, six balls that miss one; `space`, π/(3√2); `copper`, NIST's 8.96
@@ -31276,18 +31282,21 @@ that grows in water".
 
 **The model** (`domain/experiments/osmotic_pressure.py`, the page `osmosis`). **The pressure** (`osmotic_bar`): van 't
 Hoff's `c·R·T` with `c` the particles, so table salt counts twice. **The cell** (`speed`, `run`): water flows by the
-difference of the pressures, less the push of a wall, 4000 steps by Runge and Kutta's rule; the balance and the half-time
-near it in closed form. **Three cells**: the red blood cell by measured figures (137 µm² of skin round 104 µm³, 46 % of
-it not water, its measured permeability), bursting once it is a ball; the leaf cell with a wall of 30 bar and the
-measured half-time of 20 s, its 0.2 mol/L assumed; the egg with the particles its white's freezing point gives, its pace
-fitted to one egg of a school experiment. No route.
+difference of the pressures, less the push of a wall, 4000 steps by Runge and Kutta's rule; the balance and the
+half-time near it in closed form. **Three cells**: the red blood cell by measured figures (137 µm² of skin round 104
+µm³, 46 % of its volume taking no part in the osmosis, its measured permeability), bursting once it is a ball; the leaf
+cell with a wall of 30 bar and the measured half-time of 20 s, its 0.2 mol/L assumed; the egg with the particles its
+white's freezing point gives, its pace fitted to one egg of a school experiment. No route.
 
 **What checking found** (2026-12-23). The row's 0.3 mol/L and 7.6 atm at 37 °C hold. The energy to press fresh water out
 of the sea is left out; one sentence says that pressing harder runs the water backwards. **Syrup is not computed**: the
 law is one of thin solutions, 7 % too high for sea water already. **The egg's pace checks nothing**, since it is fitted;
 another experiment's eggs drank about three times as fast, and the page says both. **"From more water to less"** is not
-enough of an explanation (Manning and Kay 2023), and the page says why. **The salad**: a leaf's wax keeps vinegar off and
-lets oil through, so in a kitchen test the greens given oil first wilted most; the page says so below its answer. No
+enough of an explanation (Manning and Kay 2023), and the page says why. **The bursting point is compared with a chosen
+group**: Siqueira et al. picked the 25 women with 4.2 to 4.7 g out of 71 people for a fit on their cholesterol, so 4.45
+is the middle of a window, no average, and the check says it is a rough one. **The 46 %** are the fitted part that takes
+no share in the osmosis; the same paper measured 39 % that is not water. **The salad**: a leaf's wax keeps vinegar off
+and lets oil through, so in a kitchen test the greens given oil first wilted most; the page says so below its answer. No
 turgor of lettuce was found, so the page speaks of a leaf's cell with red goosefoot's range. Read: OpenStax, *Chemistry
 2e* (2019), §11.4; van 't Hoff's Nobel lecture (1901); Mlekoday, Moore and Levitt (1983); Siqueira et al. (2019);
 Manning and Kay (2023); the school experiment of Carolina Biological Supply; a student report of the University of
@@ -31297,10 +31306,11 @@ British Columbia; America's Test Kitchen, "Preventing Soggy Salad"; English Wiki
 turgor, behind browser checks that were not got round.
 
 **What it shows.** The egg of 75.5 g weighs 110 g after a day in water and has 178 % of its volume after two, and in the
-model never rests. Its white has 0.24 mol/L, 5.9 bar, as much as 7 g of salt, 44 g of glucose or 83 g of sugar in a litre.
-The blood cell keeps 97 % of its volume in 9 g of salt, with a half-time of 0.24 s, and in water is a ball at 1.45 times
-its volume after 0.5 s; its limit is 4.6 g, measured 4.2 to 4.7. The leaf cell pushes with 4.3 bar in water and no more
-from 5.8 g of salt on.
+model never rests. Its white has 0.24 mol/L, 5.9 bar, as much as 7 g of salt, 44 g of glucose or 83 g of sugar in a
+litre. The blood cell keeps 97 % of its volume in 9 g of salt, with a half-time of 0.24 s, and in water is a ball at
+1.45 times its volume after 0.5 s; its limit is 4.6 g. In a study of 71 people half of the cells burst at 4.2 to 4.7 g
+in a group of 25 of the 45 women, the central range; in others lower or higher. The leaf cell pushes with 4.3 bar in
+water and no more from 5.8 g of salt on.
 
 **The page.** "Wasser geht durch, Gelöstes nicht": the cell in its glass over its dashed outline at the start, the leaf
 cell with a leaf that hangs as the push goes; beside it a piece of the skin much enlarged, water crossing by the push,
@@ -31313,14 +31323,14 @@ the mathematical background, one in how it is computed), eleven with the checks'
 the vinegar did to it, the part of the leaf cell that is not water, the still water at the skin, and what a living cell
 does by itself.
 
-**Checked by** `tests/unit/test_experiment_osmosis.py` (14 tests): every figure above; the steps against the square root
+**Checked by** `tests/unit/test_experiment_osmosis.py` (15 tests): every figure above; the steps against the square root
 that solves the egg; pressures even at every rest; the bursting limit from both sides; the refusals; the six checks held
 to their words. `osmosis-page.test.tsx` (6 tests) and `simulate.test.ts` (3 tests) for the page and the port.
 
-**Its checks** (six, `domain/checks/osmosis.py`; read on 2026-12-23): `glucose`, OpenStax's 7.6 atm; `pfeffer`, a one per
-cent sugar solution's 2/3 atm, 3.6 % off; `saline`, 308 mmol of particles; `burst`, the salt at which blood cells burst,
-3.9 % off; `sea`, 27 atm, 6.7 % off, to show where the law ends; `halfday`, derived: the egg after twelve hours, 94.7 g,
-the square of its water half way.
+**Its checks** (six, `domain/checks/osmosis.py`; read on 2026-12-23): `glucose`, OpenStax's 7.6 atm; `pfeffer`, a one
+per cent sugar solution's 2/3 atm, 3.6 % off; `saline`, 308 mmol of particles; `burst`, the salt at which blood cells
+burst, 3.9 % above the middle of that group; `sea`, 27 atm, 6.7 % off, to show where the law ends; `halfday`, derived:
+the egg after twelve hours, 94.7 g, the square of its water half way.
 
 **Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
@@ -31405,7 +31415,7 @@ list of 2026-12-17 have nothing on radon or a chain of decays (the cloud chamber
 **The model** (`domain/experiments/decay_chain.py`, the page `radon`). **The cellar** (`steady`): one well mixed box,
 `dC/dt = S + v·C_out − (v + λ)·C`. **The children** (`after`): polonium-218, lead-214 and bismuth-214, each made by the
 one before it, falling apart and aired out; polonium-214 counts as the bismuth. Bateman's system with an inflow, solved
-exactly, no steps. The start is UNSCEAR's model house, 46 Bq/(m³·h) from ground and walls, with a leak of 0.1 air
+exactly, no steps. The start is UNSCEAR's model house, 46 Bq/(m³·h) from ground and walls (1 of it from tap water, as the slider's hint says), with a leak of 0.1 air
 changes an hour, which is the page's own choice, as are the ten changes of the open window; the page says both. No
 route.
 
@@ -31436,7 +31446,7 @@ checks'. No sound, nothing stored.
 **Left out, and said:** weather, heating and a fan's draught changing the inflow, the children sticking to surfaces,
 the thorium chain's radon, side branches under 0.03 %, the way through the ground.
 
-**Checked by** `tests/unit/test_experiment_radon.py` (19 tests): every figure above; the exact solution against Runge
+**Checked by** `tests/unit/test_experiment_radon.py` (20 tests): every figure above; the exact solution against Runge
 and Kutta's steps; the refusals; the six checks held to their words. `radon-page.test.tsx` (6 tests) and
 `simulate.test.ts` (3 tests) for the page and the port.
 
@@ -31542,8 +31552,9 @@ C. M. Hohenberg and O. V. Pravdivtseva, Phys. Rev. Lett. 93, 182302 (2004), only
 and two and a half off.
 
 **What it shows.** At 1001 994.5 come at once and 6.5 late; the power jumps to 1.18 times and doubles every 38 s, without
-the latecomers every 0.069 s. At 1005 0.9 s; a little over 1006.5 those that come at once are enough. At 980 it drops to
-a little under a quarter at once and then halves every 57 s; it can never do so faster than every 56 s. Some 850 nuclei
+the latecomers every 0.069 s. At 1005 0.9 s; a little over 1006.5 those that come at once are enough. Pulled out from
+980 to 995 the power first jumps up 2.3 times, though the chain dies out: the status names a step, not a drop. At 980 it
+drops to a little under a quarter at once and then halves every 57 s; it can never do so faster than every 56 s. Some 850 nuclei
 wait for each free neutron. With the brake, 1001 comes to rest at 1.2 times the start.
 
 **The page.** "Stäbe, Neutronen, Leistung": the core with a lamp, under it the last two minutes of the power and the
@@ -31559,7 +31570,7 @@ paths are a picture, not to scale.
 **Left out, and said:** where in the core something happens, chance, neutron sources, plutonium, xenon, the decay heat;
 and that not every reactor brakes itself when it warms.
 
-**Checked by** `tests/unit/test_experiment_reactor.py` (22 tests): every figure above; the run through time against the
+**Checked by** `tests/unit/test_experiment_reactor.py` (23 tests): every figure above; the run through time against the
 sum over the inhour equation's seven roots; the refusals. `reactor-page.test.tsx` (7 tests) and `simulate.test.ts` (3
 tests) for the page and the port.
 
@@ -31692,7 +31703,8 @@ would give over 30 MeV split and lasts. **"Uphill gives energy" is nearly a rule
 cases, since a neutron and a hydrogen atom do not weigh the same. **Which drop**: Wikipedia's second fit and Rohlf's
 numbers meet the masses only with `Z²` in the repulsion, the first with `Z(Z − 1)`; its table does not say so. **The
 sun's loss**: Wikipedia's "Sun" sets 4.26 billion kg a second beside 3.846·10²⁶ W, but it fits 3.828·10²⁶. **Uranium in
-equal halves** gives 226 MeV, a real fission about 200: the pieces are unequal and neutrons stay free. **Changed from
+equal halves** gives 226 MeV, a real fission about 200: the pieces are unequal and 2.43 neutrons stay free on average (as on the page
+`reactor`). **Changed from
 the row**: "a gram against a tonne of coal" is 21.8 tonnes. The compost heap is kept as the source's comparison
 (Wikipedia, "Sun", after Kruszelnicki); the 276.5 W/m³ are from solar models. Read: AME2020's data file `mass_1.mas20`
 (Wang et al. 2021; the file, not the article); English Wikipedia's "Nuclear binding energy", "Semi-empirical mass
@@ -31807,8 +31819,9 @@ swing** from the same trace, `cos(πβ)`, at `β·f/2`; beside it the bowl's `q�
 `qV₀/8` at the rods. **The path**: 100 steps a flip for 24 flips or to a rod, let go at rest at
 0.25 and 0.12 of the way. **Two ions** rest `(e²/(2πε₀·m·ω_z²))^(1/3)` apart. **The trap** is
 Innsbruck's (Schmidt-Kaler and others 2003): 0.8 mm, 23.5 MHz, calcium-40, 1.2 MHz along the rods.
-**Assumed**: the 1600 V (the source has "a few kV" peak to peak) and the wide start, which makes the
-path visible; the page says both. Bounds: magnesium-24, calcium-40, barium-138, 100 to 3000 V, 12 to
+**Assumed**: the 1600 V (the source has "a few kV" peak to peak), chosen so that the swing comes out near
+Innsbruck's 5.0 MHz, which therefore confirms nothing, and the wide start, which makes the path visible; the page
+says both. Bounds: magnesium-24, calcium-40, barium-138, 100 to 3000 V, 12 to
 40 MHz.
 
 **What checking found.** The bounds: a lighter ion at 10 MHz reached `q = 7.5`, where Mathieu's

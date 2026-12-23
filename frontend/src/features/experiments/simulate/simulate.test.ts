@@ -16035,6 +16035,14 @@ describe("the port of balls that order themselves (packing)", () => {
     expect(slow.grains).toEqual([slow.with_six]);
   });
 
+  it("leaves mostly one grain after a slow fade and always several after a sudden stop", () => {
+    const grains = (fade_s: number, seed: number) =>
+      packing.look(packing.attempt({ strength: c.attempts_strength, fade_s, seed })).grains.length;
+    const seeds = [1, 2, 3, 4, 5];
+    for (const seed of seeds) expect(grains(0, seed), `seed ${seed}`).toBeGreaterThan(1);
+    expect(seeds.filter((seed) => grains(8, seed) === 1).length).toBeGreaterThan(2);
+  });
+
   it("refuses what the engine refuses", () => {
     const page = { strength: 2, fade_s: 0, seed: 15 };
     for (const strength of [0.05, 4.1, NaN]) expect(() => packing.plan({ ...page, strength })).toThrow(/strength/);

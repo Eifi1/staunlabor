@@ -7,20 +7,22 @@ parts into two ions, counts twice (:func:`particles_mol_l`). OpenStax, *Chemistr
 (2019), §11.4: 0.30 mol/L of glucose at 37 °C, 7.6 atm; van 't Hoff's Nobel lecture
 (1901): "with a 1% sugar solution they are equal to no less than 2/3 atm".
 
-**The cell** (:func:`speed`, :func:`run`). Water flows by the difference of the
-pressures: ``dv/dt = κ·(n/(v − b) − c − P/(R·T))``, with ``v`` the volume as a share of
-the cell's own, ``b`` the part of it that is not water, ``n = c₀·(1 − b)`` the particles
-held inside and ``P`` the push of a wall, ``ε·(v − 1)`` beyond the cell's own size and
-naught below it. The balance (:func:`balance`) in closed form: without a wall
+**The cell** (:func:`speed`, :func:`run`). Water flows by the difference of the pressures:
+``dv/dt = κ·(n/(v − b) − c − P/(R·T))``, with ``v`` the volume as a share of the cell's
+own, ``b`` the part of it that takes no share in the osmosis, ``n = c₀·(1 − b)`` the
+particles held inside and ``P`` the push of a wall, ``ε·(v − 1)`` beyond the cell's own
+size and naught below it. The balance (:func:`balance`) in closed form: without a wall
 ``v = b + n/c``, and in pure water none at all. Stepped by Runge and Kutta's rule.
 
 **Three cells** (:data:`CELLS`).
 
-* The red blood cell: Mlekoday, Moore and Levitt (J. Gen. Physiol. 81, 1983, 213):
-  137 µm² of skin round 104 µm³, ``b`` = 0.46, 290 mosmol, water permeability 0.02 cm/s
-  at 23 °C. It keeps its skin's area (assumed), so it can swell until it is a ball, 1.45
-  times its volume, and then bursts: at 4.6 g of salt in a litre, where a sample of 25
-  women had half of their cells burst at 4.2 to 4.7 (Siqueira et al. 2019, arXiv:1910.03491).
+* The red blood cell: Mlekoday, Moore and Levitt (J. Gen. Physiol. 81, 1983, 213): 137 µm²
+  of skin round 104 µm³, 290 mosmol, water permeability 0.02 cm/s at 23 °C. ``b`` = 0.46
+  is their fitted part; what is not water they measured apart, 0.39. It keeps its skin's
+  area (assumed), so it can swell until it is a ball, 1.45 times its volume, and then
+  bursts: at 4.6 g of salt in a litre. Siqueira et al. (2019, arXiv:1910.03491) studied 71
+  people; in a group of 25 of the 45 women, picked in the central range, half of the cells
+  burst at 4.2 to 4.7 g, in others lower or higher.
 * The leaf cell: Büchner, Zimmermann and Bentrup (Planta 151, 1981, 95) on *Chenopodium
   rubrum*, a goosefoot: 3 to 5 bar of turgor, a wall of 20 to 50 bar, half-time 20 ± 10 s.
   Its 0.2 mol/L are chosen here so that its turgor in water, 4.3 bar with a wall of 30,
@@ -50,7 +52,7 @@ ZERO_C = 273.15
 #: What is dissolved: grams a mole, and the particles one molecule becomes in water.
 SOLUTES: dict[str, tuple[float, int]] = {"salt": (58.44, 2), "sugar": (342.30, 1), "glucose": (180.16, 1)}
 
-#: Mlekoday, Moore and Levitt 1983: the red cell's skin, volume, dry part, water permeability.
+#: Mlekoday, Moore and Levitt 1983: the red cell's skin, volume, water permeability.
 RED_AREA_UM2 = 137.0
 RED_VOLUME_UM3 = 104.0
 RED_PF_CM_S = 0.02
@@ -77,8 +79,9 @@ POINTS = 200
 
 @dataclass(frozen=True)
 class Cell:
-    """A bag: particles inside, mol/L, the part that is not water, the wall, bar (naught:
-    none), the volume at which it bursts, its pace, L/(mol·s), and how long a run lasts."""
+    """A bag: particles inside, mol/L, the part that takes no share in the osmosis, the
+    wall, bar (naught: none), the volume at which it bursts, its pace, L/(mol·s), and
+    how long a run lasts."""
 
     inside_mol_l: float
     dry: float

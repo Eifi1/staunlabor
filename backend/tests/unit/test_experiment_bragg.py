@@ -78,15 +78,30 @@ def test_in_green_light_the_film_is_equally_bright_all_over(arrangement):
 def test_the_wider_the_grain_the_narrower_the_dot():
     widths = [round(crystal_figures(c.Setup(width_nm=w)).dot_deg, 1) for w in (1.0, 2.0, 4.0)]
     assert widths == [9.4, 4.7, 2.4]
-    # Read off the sum over the atoms, along the first dot's direction: half height at half the width's angle.
-    grain = c.atoms(PAGE)
-    s = 1 / 282.01
-    low, high = s, s + 1 / 4000
-    for _ in range(50):
-        middle = (low + high) / 2
-        low, high = (middle, high) if c.intensity(grain, middle, 0.0) > 0.5 else (low, middle)
-    half = math.degrees(2 * math.asin(low * c.COPPER_PM / 2)) - 31.703
-    assert 2 * half == pytest.approx(crystal_figures(PAGE).dot_deg, rel=0.05)
+    assert [round(crystal_figures(c.Setup(width_nm=w)).dot_deg, 1) for w in (2.5, 5.0)] == [3.8, 1.9]
+
+
+def _dot_on_the_film(width_nm: float) -> float:
+    """The first dot's width at half its height, read off the sum over the atoms, in degrees."""
+    grain = c.atoms(c.Setup(width_nm=width_nm))
+    edges = []
+    for side in (-1, 1):
+        bright = 1 / 282.01
+        dark = bright + side * 0.8 / (1000 * width_nm)
+        for _ in range(50):
+            middle = (bright + dark) / 2
+            bright, dark = (middle, dark) if c.intensity(grain, middle, 0.0) > 0.5 else (bright, middle)
+        edges.append(math.degrees(2 * math.asin(bright * c.COPPER_PM / 2)))
+    return edges[1] - edges[0]
+
+
+def test_the_width_s_formula_fits_the_film_from_2_5_nm_on_and_falls_short_at_1_nm():
+    for width in (2.5, 3.0, 4.0, 5.0):
+        assert _dot_on_the_film(width) == pytest.approx(crystal_figures(c.Setup(width_nm=width)).dot_deg, rel=0.02)
+    assert round(_dot_on_the_film(2.5), 1) == 3.8 and round(_dot_on_the_film(5.0), 1) == 1.9
+    # The smallest grain has nine columns and is no smooth disc: 10.1° instead of 9.4°.
+    assert len(c.atoms(c.Setup(width_nm=1.0))) == 9
+    assert round(_dot_on_the_film(1.0), 1) == 10.1
 
 
 def test_twenty_rows_make_a_dot_one_and_a_half_degrees_wide_and_two_only_a_hump():

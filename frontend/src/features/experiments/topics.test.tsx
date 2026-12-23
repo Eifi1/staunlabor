@@ -55,15 +55,14 @@ describe("the topics' page", () => {
     await renderTopics();
     for (const topic of TOPICS_SHOWN) {
       const { picture, examples } = TOPIC_ENTRIES[topic];
+      // A plain string: the names of 320 exhibits twice in one template are a union too large for tsc.
+      const still: string = `[data-still="${picture}"]`;
       const title = screen.getByRole("heading", { level: 2, name: E.topics[topic] });
       let card = title.parentElement;
-      while (card && !card.querySelector(`[data-still="${picture}"]`)) card = card.parentElement;
+      while (card && !card.querySelector(still)) card = card.parentElement;
       expect(card, topic).not.toBeNull();
       const inCard = within(card as HTMLElement);
-      expect(
-        card?.querySelector(`[data-still="${picture}"] svg, [data-still="${picture}"] canvas`),
-        topic,
-      ).not.toBeNull();
+      expect(card?.querySelector(`${still} svg, ${still} canvas`), topic).not.toBeNull();
       const count = exhibitsAbout(topic).length;
       expect(inCard.getByText(count === 1 ? `${count} exhibit` : `${count} exhibits`)).toBeInTheDocument();
       expect(inCard.getByText(E.topic_page.about[topic])).toBeInTheDocument();

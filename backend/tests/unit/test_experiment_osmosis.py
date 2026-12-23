@@ -12,8 +12,10 @@ the status lines' cases; the refusals; and the checks' figures held to their wor
 from __future__ import annotations
 
 import itertools
+import json
 import math
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -30,6 +32,13 @@ HOUR = 3600.0
 #: The sources' ranges: the goosefoot's turgor and wall, bar; its half-time, s.
 GOOSEFOOT_TURGOR = (3.0, 5.0)
 GOOSEFOOT_WALL = (20.0, 50.0)
+#: Siqueira et al. 2019: women, men, and the women picked with half their cells burst in g/L.
+SIQUEIRA_WOMEN, SIQUEIRA_MEN, SIQUEIRA_GROUP, SIQUEIRA_G_L = 45, 26, 25, (4.2, 4.7)
+#: Mlekoday, Moore and Levitt 1983: the red cell's part outside the osmosis, and that which is not water.
+MLEKODAY_B, MLEKODAY_F = 0.46, 0.39
+#: The page's words, English.
+LOCALE = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/en.json"
+SAID = json.loads(LOCALE.read_text(encoding="utf-8"))["experiments"]
 
 
 def test_the_egg_weighs_110_g_after_a_day_and_swells_on():
@@ -84,6 +93,18 @@ def test_saline_keeps_the_red_blood_cell_and_water_bursts_it():
     # A ball of the cell's skin: 137 µm² hold so much.
     radius = math.sqrt(137 / (4 * math.pi))
     assert CELLS["red"].burst == pytest.approx(4 / 3 * math.pi * radius**3 / 104, rel=1e-12)
+
+
+def test_the_bursting_limit_s_sources_are_told_as_they_are():
+    low, high = SIQUEIRA_G_L
+    told = SAID["osmosis"]["model"]["red_numbers"], SAID["checks"]["cases"]["osmosis"]["burst"]["reads"]
+    for text in told:
+        assert f"{SIQUEIRA_WOMEN + SIQUEIRA_MEN} people" in text and f"{low} and {high} g" in text
+        assert f"{SIQUEIRA_GROUP} of the {SIQUEIRA_WOMEN} women" in text and "lower or higher" in text
+    assert f"{(low + high) / 2:.2f}" in told[1]
+    why = SAID["checks"]["cases"]["osmosis"]["burst"]["why"]
+    assert CELLS["red"].dry == MLEKODAY_B
+    assert f"{100 * MLEKODAY_B:.0f} % of the volume" in why and f"only {100 * MLEKODAY_F:.0f} % are not water" in why
 
 
 def test_the_limit_parts_the_cells_that_burst_from_those_that_rest():
