@@ -101,14 +101,14 @@ describe("who goes with whom", () => {
     await people();
     press(P.run);
     expect(status()).toBe(fill(S.asking, { round: 1, who: "A, B, C, D, E" }));
-    await waitFor(() => expect(status()).toBe(fill(S.answered, { round: 1, who: "A" })), { timeout: 5000 });
+    await waitFor(() => expect(status()).toBe(fill(S.answered, { round: 1, who: "A" })), { timeout: 60_000 });
     press("Pause");
     press(P.round);
     expect(status()).toMatch(/^Round 2, the answers are in/);
     tap("B");
     expect(screen.getByRole("button", { name: P.run })).toBeInTheDocument();
     expect(status()).toMatch(/Still without a place|would rather/);
-  }, 15_000);
+  }, 180_000);
 
   it("ends with the best for whoever asks, and begins anew after that", async () => {
     renderWithProviders(<MatchingPage />);

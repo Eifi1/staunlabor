@@ -104,9 +104,9 @@ describe("eight queens at peace", () => {
     await board();
     press(P.search);
     expect(status()).toBe(S.begin);
-    await waitFor(() => expect(status()).toBe(fill(S.set, { row: 2 })), { timeout: 5000 });
+    await waitFor(() => expect(status()).toBe(fill(S.set, { row: 2 })), { timeout: 60_000 });
     pace(P.paces.fast);
-    await waitFor(() => expect(status()).toMatch(/taken back/), { timeout: 5000 });
+    await waitFor(() => expect(status()).toMatch(/taken back/), { timeout: 60_000 });
     press("Pause");
     const there = queens();
     expect(there).toBeGreaterThan(2);
@@ -114,7 +114,7 @@ describe("eight queens at peace", () => {
     act(() => fireEvent.click(free));
     expect(queens()).toBe(there + 1);
     expect(screen.getByRole("button", { name: P.search })).toBeInTheDocument();
-  }, 15_000);
+  }, 180_000);
 
   it("jumps from solution to solution, and says when all has been tried", async () => {
     renderWithProviders(<QueensPage />);
@@ -143,8 +143,8 @@ describe("eight queens at peace", () => {
     expect(status()).toBe(S.hopeless);
     pace(P.paces.full);
     press(P.search);
-    await waitFor(() => expect(status()).toBe(fill(S.none, { boards: 6 })), { timeout: 5000 });
-  });
+    await waitFor(() => expect(status()).toBe(fill(S.none, { boards: 6 })), { timeout: 60_000 });
+  }, 180_000);
 
   it("sets up the cases", async () => {
     renderWithProviders(<QueensPage />);

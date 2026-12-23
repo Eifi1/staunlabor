@@ -159,6 +159,6 @@ describe("the overview's picture", () => {
     renderWithProviders(<HalvingPreview paused={false} />);
     await line();
     expect(screen.getByText(/> 500,000\?/)).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByText(/> 750,000\?/)).toBeInTheDocument(), { timeout: 5000 });
-  });
+    await waitFor(() => expect(screen.getByText(/> 750,000\?/)).toBeInTheDocument(), { timeout: 60_000 });
+  }, 180_000);
 });

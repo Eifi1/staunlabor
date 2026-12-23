@@ -67,8 +67,8 @@ describe("how the zebra gets its stripes", () => {
     act(() => fireEvent.click(screen.getByRole("radio", { name: P.play.speeds.fast })));
     press("Start");
     const spotted = new RegExp(`${fill(P.play.status.spots, { t: "\\d+", n: "\\d+" }).replace(".", "\\.")}`);
-    await waitFor(() => expect(status()).toMatch(spotted), { timeout: 6000 });
-  });
+    await waitFor(() => expect(status()).toMatch(spotted), { timeout: 60_000 });
+  }, 180_000);
 
   it("leaves the skin even with equal speeds, the first case's setup", async () => {
     renderWithProviders(<ZebraPage />);

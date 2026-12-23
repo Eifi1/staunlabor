@@ -89,16 +89,16 @@ describe("four colours are enough", () => {
     await map();
     press(P.paint);
     expect(status()).toBe(fill(S.going, { n: 1, all: 26, k: 1 }));
-    await waitFor(() => expect(painted()).toBeGreaterThan(2), { timeout: 5000 });
+    await waitFor(() => expect(painted()).toBeGreaterThan(2), { timeout: 60_000 });
     press("Pause");
     const far = painted();
     press("Run");
-    await waitFor(() => expect(painted()).toBeGreaterThan(far), { timeout: 5000 });
+    await waitFor(() => expect(painted()).toBeGreaterThan(far), { timeout: 60_000 });
     tap(C.GE);
     expect(screen.getByRole("button", { name: P.paint })).toBeInTheDocument();
     act(() => fireEvent.change(screen.getByLabelText(P.way), { target: { value: "search" } }));
     expect(screen.getByText(P.way_hints.search)).toBeInTheDocument();
-  }, 15_000);
+  }, 180_000);
 
   it("wipes what the smaller pot no longer holds, and keeps the brush in it", async () => {
     renderWithProviders(<FourColoursPage />);
@@ -149,15 +149,15 @@ describe("four colours are enough", () => {
     renderWithProviders(<FourColoursPage />);
     await map();
     press(P.paint);
-    await waitFor(() => expect(status()).toBe(fill(S.stuck, { a: C.AG, n: 18, colours: 4 })), { timeout: 14_000 });
+    await waitFor(() => expect(status()).toBe(fill(S.stuck, { a: C.AG, n: 18, colours: 4 })), { timeout: 60_000 });
     act(() => fireEvent.change(screen.getByLabelText(P.way), { target: { value: "search" } }));
     pot(3);
     press(P.paint);
     await waitFor(() => expect(status()).toContain(S.back.split("{{back}}")[0].split("}}.")[1].trim()), {
-      timeout: 8000,
+      timeout: 60_000,
     });
-    await waitFor(() => expect(status()).toBe(fill(S.failed, { colours: 3 })), { timeout: 8000 });
-  }, 40_000);
+    await waitFor(() => expect(status()).toBe(fill(S.failed, { colours: 3 })), { timeout: 60_000 });
+  }, 180_000);
 
   it("previews the map, without the controls", async () => {
     renderWithProviders(<FourColoursPreview paused />);

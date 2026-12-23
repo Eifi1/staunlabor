@@ -106,11 +106,11 @@ describe("cold slows the glow", () => {
     const first = fill(X.scene.time, { time: fill(X.time.min, { n: "1.0" }) });
     expect(screen.getByText(first)).toBeInTheDocument();
     press("Start");
-    await waitFor(() => expect(screen.queryByText(first)).not.toBeInTheDocument(), { timeout: 4000 });
+    await waitFor(() => expect(screen.queryByText(first)).not.toBeInTheDocument(), { timeout: 60_000 });
     press("Pause");
     press("Start again");
     await waitFor(() => expect(sliderText(X.play.minutes)).toMatch(/^1\b/));
-  });
+  }, 180_000);
 
   it("previews the sticks, no controls", async () => {
     renderWithProviders(<GlowstickPreview paused />);

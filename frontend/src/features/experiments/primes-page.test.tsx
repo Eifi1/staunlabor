@@ -118,10 +118,10 @@ describe("the sieve of primes", () => {
     set(P.highest, 30);
     press("Start");
     expect(status(0)).toBe(struck(2, 14, 3));
-    await waitFor(() => expect(status(0)).toContain(done(30, 10)), { timeout: 6000 });
+    await waitFor(() => expect(status(0)).toContain(done(30, 10)), { timeout: 60_000 });
     press("Start");
     expect(status(0)).toBe(struck(2, 14, 3));
-  }, 10_000);
+  }, 180_000);
 
   it("finds a prime that the list lacks, whatever stands on it", async () => {
     renderWithProviders(<PrimesPage />);

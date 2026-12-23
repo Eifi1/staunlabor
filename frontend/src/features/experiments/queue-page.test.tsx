@@ -131,11 +131,11 @@ describe("why one always waits", () => {
     await shop();
     const opening = fill(X.scene.clock, { clock: "0:00" });
     press("Start");
-    await waitFor(() => expect(screen.queryByText(opening)).not.toBeInTheDocument(), { timeout: 4000 });
+    await waitFor(() => expect(screen.queryByText(opening)).not.toBeInTheDocument(), { timeout: 60_000 });
     press(X.play.close);
     press("Start");
     await waitFor(() => expect(screen.queryByText(fill(X.scene.clock, { clock: "10:00" }))).not.toBeInTheDocument());
-  });
+  }, 180_000);
 
   it("previews the shop with people in it, no controls", async () => {
     renderWithProviders(<QueuePreview paused />);

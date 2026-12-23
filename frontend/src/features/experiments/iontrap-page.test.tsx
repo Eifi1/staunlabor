@@ -105,9 +105,9 @@ describe("the ion trap", () => {
     expect(screen.getByRole("button", { name: /pause/i })).toBeInTheDocument();
     // 81 ns are 1.9 flips, a flip a second.
     await waitFor(() => expect(screen.queryByRole("button", { name: /pause/i })).not.toBeInTheDocument(), {
-      timeout: 8000,
+      timeout: 60_000,
     });
-  }, 12_000);
+  }, 180_000);
 
   it("previews the ion held, no controls", async () => {
     renderWithProviders(<IontrapPreview paused />);

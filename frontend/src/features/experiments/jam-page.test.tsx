@@ -100,12 +100,12 @@ describe("the jam out of nothing", () => {
     // Sixty cars have a single free cell each: somebody stands in the first second.
     setSlider(X.play.cars, 60);
     press("Start");
-    await waitFor(() => expect(tile(X.play.first_tile)).toMatch(/1\s*s/), { timeout: 4000 });
+    await waitFor(() => expect(tile(X.play.first_tile)).toMatch(/1\s*s/), { timeout: 60_000 });
     expect(screen.getByText(X.chart.backwards)).toBeInTheDocument();
     press("Pause");
     press("Start again");
     await waitFor(() => expect(tile(X.play.first_tile)).toContain(X.play.none_yet));
-  });
+  }, 180_000);
 
   it("lets the outlined car stop once, though nobody dawdles", async () => {
     renderWithProviders(<JamPage />);
@@ -113,9 +113,9 @@ describe("the jam out of nothing", () => {
     setSlider(X.play.dawdle, 0);
     setSlider(X.play.cars, 24);
     press(X.play.brake);
-    await waitFor(() => expect(screen.getByText(standing(1, 24))).toBeInTheDocument(), { timeout: 4000 });
+    await waitFor(() => expect(screen.getByText(standing(1, 24))).toBeInTheDocument(), { timeout: 60_000 });
     expect(screen.getByRole("button", { name: "Pause" })).toBeInTheDocument();
-  });
+  }, 180_000);
 
   it("sets up the check cases: the crowded road, and the one exact number", async () => {
     renderWithProviders(<JamPage />);

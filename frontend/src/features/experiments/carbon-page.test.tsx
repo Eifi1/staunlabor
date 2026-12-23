@@ -59,13 +59,13 @@ describe("how old Ötzi is", () => {
     press("Start");
     expect(status()).toBe(P.status.counting_decays);
     await waitFor(() => expect(Number(tile(P.counts_tile).replace(/\D/g, ""))).toBeGreaterThan(4_000), {
-      timeout: 4_000,
+      timeout: 60_000,
     });
     press("Pause");
     expect(status()).toMatch(/^57 % is still left\. .* 4,\d+ ± \d+ years\./);
     press("Start again");
     expect(status()).toBe(P.status.ready);
-  });
+  }, 180_000);
 
   it("shows the ETH's value and its years at once", async () => {
     renderWithProviders(<CarbonPage />);

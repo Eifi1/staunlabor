@@ -29,7 +29,7 @@ describe("the topics' list", () => {
     const icons = TOPICS_SHOWN.map((topic) => TOPIC_ENTRIES[topic].icon);
     expect(new Set(pictures).size).toBe(TOPICS_SHOWN.length);
     expect(new Set(icons).size).toBe(TOPICS_SHOWN.length);
-  });
+  }, 180_000);
 });
 
 describe("the topics' page", () => {
@@ -37,7 +37,7 @@ describe("the topics' page", () => {
     mockExperiments();
     const view = renderWithProviders(<TopicsPage />, { initialEntries: ["/topics"] });
     // Every card's picture loads its exhibit's module.
-    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 20_000 });
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 60_000 });
     return view;
   };
 

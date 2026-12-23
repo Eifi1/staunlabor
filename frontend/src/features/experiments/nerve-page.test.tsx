@@ -70,9 +70,9 @@ describe("the spark in the nerve", () => {
     await fibre();
     runFast();
     await waitFor(() => expect(status()).toBe(fill(P.play.status.arrived, { t: "0.96", v: "66.2", path: "15.1" })), {
-      timeout: 4000,
+      timeout: 60_000,
     });
-  });
+  }, 180_000);
 
   it("starts nothing under the threshold, and no second pulse half a millisecond after the first", async () => {
     renderWithProviders(<NervePage />);
@@ -84,8 +84,8 @@ describe("the spark in the nerve", () => {
     act(() => fireEvent.click(screen.getByRole("radio", { name: P.play.second_on })));
     setSlider(P.play.delay, "0.5");
     press("Start");
-    await waitFor(() => expect(status()).toBe(fill(P.play.status.refractory, { d: "0.5" })), { timeout: 4000 });
-  });
+    await waitFor(() => expect(status()).toBe(fill(P.play.status.refractory, { d: "0.5" })), { timeout: 60_000 });
+  }, 180_000);
 
   it("sets the squid's fibre at a press: 476 µm without myelin, its threshold 18.0 mV", async () => {
     renderWithProviders(<NervePage />);

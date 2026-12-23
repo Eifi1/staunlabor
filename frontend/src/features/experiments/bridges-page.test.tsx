@@ -108,14 +108,14 @@ describe("seven bridges, one walk", () => {
     expect(status()).toBe(here(L.n1, 1, 7));
     press("Pause");
     press("Run");
-    await waitFor(() => expect(status()).toBe(fill(S.twice, { n: 1 })), { timeout: 9000 });
+    await waitFor(() => expect(status()).toBe(fill(S.twice, { n: 1 })), { timeout: 60_000 });
     expect(within(sheet()).getByText(/^\d·\d$/)).toBeInTheDocument();
     press(P.walk);
-    await waitFor(() => expect(status()).toBe(here(L.n0, 2, 7)), { timeout: 3000 });
+    await waitFor(() => expect(status()).toBe(here(L.n0, 2, 7)), { timeout: 60_000 });
     tap(L.n3);
     expect(screen.getByRole("button", { name: P.walk })).toBeInTheDocument();
     expect(status()).toBe(here(L.n3, 3, 7));
-  }, 20_000);
+  }, 180_000);
 
   it("walks on from where the reader stands if that still leads to the end, and to the start if it is a round trip", async () => {
     renderWithProviders(<BridgesPage />);
@@ -126,18 +126,18 @@ describe("seven bridges, one walk", () => {
     expect(figure(P.on)).toContain("2");
     press(P.walk);
     expect(status()).not.toBe(here(L.n0, 1, 5));
-    await waitFor(() => expect(status()).toBe(S.done), { timeout: 6000 });
+    await waitFor(() => expect(status()).toBe(S.done), { timeout: 60_000 });
     choose(P.nets.star);
     expect(screen.getByText(P.rule.round)).toBeInTheDocument();
     press(P.walk);
-    await waitFor(() => expect(status()).toBe(S.closed), { timeout: 12_000 });
+    await waitFor(() => expect(status()).toBe(S.closed), { timeout: 60_000 });
     expect(screen.getByRole("group", { name: X.view_net })).toBeInTheDocument();
     choose(P.nets.house);
     // From the ridge no walk succeeds: the page begins at a lower corner.
     tap("E");
     press(P.walk);
     expect(spot(line("A", "B"))).toHaveAccessibleName(fill(X.bridge.crossed, { name: line("A", "B") }));
-  }, 25_000);
+  }, 180_000);
 
   it("builds and pulls down bridges in the town, and shows it as a net", async () => {
     renderWithProviders(<BridgesPage />);

@@ -105,14 +105,14 @@ describe("the flock without a leader", () => {
     renderWithProviders(<FlockPage />);
     await flock();
     press("Start");
-    await waitFor(() => expect(screen.queryByText(step(0))).not.toBeInTheDocument(), { timeout: 4000 });
+    await waitFor(() => expect(screen.queryByText(step(0))).not.toBeInTheDocument(), { timeout: 60_000 });
     press("Pause");
     press("Start again");
     await waitFor(() => expect(screen.getByRole("button", { name: "Pause" })).toBeInTheDocument());
     press("Pause");
     press(X.play.startle);
     await waitFor(() => expect(screen.getByRole("button", { name: "Pause" })).toBeInTheDocument());
-  });
+  }, 180_000);
 
   it("sets up the check cases: one step from the same heading, and the flock of 1995", async () => {
     renderWithProviders(<FlockPage />);

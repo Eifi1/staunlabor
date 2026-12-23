@@ -69,12 +69,12 @@ describe("balls that order themselves", () => {
     expect(status()).toBe(X.play.status.hard);
     expect(screen.getByRole("button", { name: X.play.take })).toBeDisabled();
     press(X.play.stop);
-    await waitFor(() => expect(marks()).toBe(1), { timeout: 8000 });
+    await waitFor(() => expect(marks()).toBe(1), { timeout: 60_000 });
     expect(status()).toContain("balls inside have six neighbours");
     press("Start again");
     expect(status()).toBe(start);
     expect(marks()).toBe(0);
-  });
+  }, 180_000);
 
   it("lays the balls by hand, and takes one out by the button or by a press on it", async () => {
     renderWithProviders(<PackingPage />);

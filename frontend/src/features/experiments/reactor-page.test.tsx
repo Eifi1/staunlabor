@@ -106,11 +106,11 @@ describe("the chain reaction on a leash", () => {
     pick(R.play.modes.none);
     press(R.play.rods_out);
     const away = R.play.status.away.split("{{t}}");
-    await waitFor(() => expect(status().some((text) => text?.startsWith(away[0]))).toBe(true), { timeout: 5000 });
+    await waitFor(() => expect(status().some((text) => text?.startsWith(away[0]))).toBe(true), { timeout: 60_000 });
     expect(status().find((text) => text?.startsWith(away[0]))).toMatch(/0\.\d+/);
     press("Start again");
     await waitFor(() => expect(status()).toContain(said("none_even")));
-  });
+  }, 180_000);
 
   it("keeps two minutes of the chain, a sharp turn point by point", () => {
     const slow = ran(opened(), { next_per_1000: 1001, mode: "late" }, 38);

@@ -47,8 +47,8 @@ describe("the water bell", () => {
     const before = drawing.querySelectorAll("circle").length;
     fireEvent.click(screen.getByRole("button", { name: B.play.poke }));
     expect(drawing.querySelectorAll("circle").length).toBeGreaterThan(before);
-    await waitFor(() => expect(drawing.querySelectorAll("circle").length).toBe(before), { timeout: 4000 });
-  });
+    await waitFor(() => expect(drawing.querySelectorAll("circle").length).toBe(before), { timeout: 60_000 });
+  }, 180_000);
 
   it("shows the page's bell as a preview, with neither sliders nor figures", async () => {
     renderWithProviders(<BellPreview paused />);

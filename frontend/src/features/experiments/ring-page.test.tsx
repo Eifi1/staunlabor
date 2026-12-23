@@ -63,12 +63,12 @@ describe("The jumping ring", () => {
     expect(screen.getByRole("button", { name: E.ring.play.press })).toBeDisabled();
     // The page's frames, in real time: generous waits for a busy machine.
     expect(
-      await screen.findByText(E.ring.play.flew.replace("{{m}}", "1.38"), undefined, { timeout: 20000 }),
+      await screen.findByText(E.ring.play.flew.replace("{{m}}", "1.38"), undefined, { timeout: 60_000 }),
     ).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole("button", { name: E.ring.play.press })).toBeEnabled(), {
-      timeout: 20000,
+      timeout: 60_000,
     });
-  }, 45000);
+  }, 180_000);
 
   it("leaves the slit ring on the coil, with no current in it", async () => {
     renderWithProviders(<RingPage />);

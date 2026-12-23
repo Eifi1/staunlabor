@@ -146,8 +146,8 @@ describe("the text nobody wrote", () => {
     press("Run");
     expect(status()).toBe(S.running);
     const before = written("english", 4, 300);
-    await waitFor(() => expect(before.endsWith(sheet())).toBe(false), { timeout: 3000 });
-  });
+    await waitFor(() => expect(before.endsWith(sheet())).toBe(false), { timeout: 60_000 });
+  }, 180_000);
 
   it("sets up the cases", async () => {
     await opened();

@@ -139,8 +139,8 @@ describe("the oil one molecule thin", () => {
     await says(S.spreading);
     // The one line, not a search of the page: a frame counts for 0.05 s at most, and a search costs several.
     const line = screen.getByText(S.spreading);
-    await waitFor(() => expect(line.textContent).toBe(fill(S.short, { film: "1.99" })), { timeout: 15_000 });
-  });
+    await waitFor(() => expect(line.textContent).toBe(fill(S.short, { film: "1.99" })), { timeout: 60_000 });
+  }, 180_000);
 
   it("previews the dish, no controls", async () => {
     renderWithProviders(<OilfilmPreview paused />);

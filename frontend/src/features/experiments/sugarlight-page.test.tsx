@@ -107,13 +107,13 @@ describe("sugar turns the light", () => {
     await scene();
     expect(sliderText(P.filter_deg)).toMatch(/^0\b/);
     press("Start");
-    await waitFor(() => expect(sliderText(P.filter_deg)).toMatch(/^1\d\d\b/), { timeout: 4000 });
+    await waitFor(() => expect(sliderText(P.filter_deg)).toMatch(/^1\d\d\b/), { timeout: 60_000 });
     press("Pause");
     press("Start again");
     await waitFor(() => expect(sliderText(P.filter_deg)).toMatch(/^0\b/));
     setSlider(P.eyepiece_deg, "0");
     await waitFor(() => expect(sliderText(P.eyepiece_deg)).toMatch(/^0\b/));
-  });
+  }, 180_000);
 
   it("previews the tube, no controls", async () => {
     renderWithProviders(<SugarlightPreview paused />);

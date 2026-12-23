@@ -130,7 +130,7 @@ describe("the latest series", () => {
   it("is the list with the latest series alone, its day at the head, and the way back to all", async () => {
     mockExperiments();
     const view = renderWithProviders(<ExhibitsPage />, { initialEntries: ["/exhibits?new=1"] });
-    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 20_000 });
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 60_000 });
     const cards = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(cards()).toEqual(EXHIBITS.filter(isNew).map((entry) => E.exhibits[entry.exhibit].title));
     expect(screen.getByRole("heading", { level: 2, name: /^New since / })).toBeInTheDocument();

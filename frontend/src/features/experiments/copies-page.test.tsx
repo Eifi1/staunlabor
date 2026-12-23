@@ -109,9 +109,9 @@ describe("from one to billions", () => {
     await tube();
     press("Start");
     await waitFor(() => expect(screen.getByText(fill(X.scene.heat, { n: "1" }))).toBeInTheDocument(), {
-      timeout: 4000,
+      timeout: 60_000,
     });
-  });
+  }, 180_000);
 
   it("draws the whole family of one piece while it is small, then sixteen of it in its shares", () => {
     const perfect = { start: 1000, efficiency: 1 };

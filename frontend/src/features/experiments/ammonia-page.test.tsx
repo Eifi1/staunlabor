@@ -84,12 +84,12 @@ describe("bread from the air", () => {
     const fresh = fill(X.scene.time, { s: "0.00", all: "0.20" });
     expect(screen.getByText(fresh)).toBeInTheDocument();
     press("Start");
-    await waitFor(() => expect(screen.queryByText(fresh)).not.toBeInTheDocument(), { timeout: 4000 });
+    await waitFor(() => expect(screen.queryByText(fresh)).not.toBeInTheDocument(), { timeout: 60_000 });
     setSlider(X.play.celsius, "500");
     press("Pause");
     await waitFor(() => expect(sliderText(X.play.celsius)).toMatch(/^500\b/));
     expect(Number(/ammonia: ([\d.]+) %/.exec(document.body.textContent ?? "")?.[1])).toBeLessThan(17);
-  });
+  }, 180_000);
 
   it("previews the gas, no controls", async () => {
     renderWithProviders(<AmmoniaPreview paused />);

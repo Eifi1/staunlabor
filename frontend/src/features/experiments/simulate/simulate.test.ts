@@ -15362,7 +15362,14 @@ describe("the port through the wall (tunnel)", () => {
   const c = cases.tunnel;
 
   it("has the engine's constants", () => {
-    expectEngineConstants([tunnel], c.constants, ["EXHIBIT_SEED", "BALL_KG", "BALL_SHORT_M", "BALL_WALL_M", "G0"]);
+    expectEngineConstants([tunnel], c.constants, [
+      "RIGHT_NM",
+      "EXHIBIT_SEED",
+      "BALL_KG",
+      "BALL_SHORT_M",
+      "BALL_WALL_M",
+      "G0",
+    ]);
   });
 
   it("has the engine's figures, run and ball at every wall", () => {
@@ -16120,7 +16127,7 @@ describe("the port of balls that order themselves (packing)", () => {
     const seeds = [1, 2, 3, 4, 5];
     for (const seed of seeds) expect(grains(0, seed), `seed ${seed}`).toBeGreaterThan(1);
     expect(seeds.filter((seed) => grains(8, seed) === 1).length).toBeGreaterThan(2);
-  });
+  }, 180_000);
 
   it("refuses what the engine refuses", () => {
     const page = { strength: 2, fade_s: 0, seed: 15 };

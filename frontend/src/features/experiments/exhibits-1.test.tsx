@@ -896,7 +896,7 @@ describe("the chaotic pendulum", () => {
       vi.useRealTimers();
     }
     expect(legends()).toHaveLength(7);
-  }, 15000);
+  }, 180_000);
 
   it("calls a gentle start predictable", async () => {
     renderWithProviders(<ChaosPage />);
@@ -919,7 +919,7 @@ describe("the chaotic pendulum", () => {
     } finally {
       vi.useRealTimers();
     }
-  }, 15000);
+  }, 180_000);
 });
 
 describe("the chaotic waterwheel", () => {

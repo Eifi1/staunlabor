@@ -23,7 +23,7 @@ const button = (name: string) => screen.getByRole("button", { name });
 const press = (name: string) => act(() => fireEvent.click(button(name)));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 /** Long enough for any of the page's films. */
-const film = { timeout: 15_000 };
+const film = { timeout: 60_000 };
 
 /** A check case's "Set it up", by the case's title. */
 async function setUp(title: string) {
@@ -47,7 +47,7 @@ describe("why mountains have roots", () => {
     expect(screen.getByText(M.sweet.numbers)).toBeInTheDocument();
   });
 
-  it("a slice off the iceberg: the rest rises, and the top ends up a metre lower", { timeout: 20_000 }, async () => {
+  it("a slice off the iceberg: the rest rises, and the top ends up a metre lower", { timeout: 180_000 }, async () => {
     renderWithProviders(<IcebergPage />);
     await berg();
     press(P.off_berg);

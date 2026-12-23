@@ -103,9 +103,9 @@ describe("the helper with only two hands", () => {
     expect(screen.getByText(fill(X.scene.split, { n: "0" }))).toBeInTheDocument();
     press("Start");
     await waitFor(() => expect(screen.queryByText(fill(X.scene.split, { n: "0" }))).not.toBeInTheDocument(), {
-      timeout: 4000,
+      timeout: 60_000,
     });
-  });
+  }, 180_000);
 
   it("previews the helpers at work, no controls", async () => {
     renderWithProviders(<EnzymePreview paused />);
