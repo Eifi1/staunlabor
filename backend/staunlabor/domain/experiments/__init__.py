@@ -1879,6 +1879,7 @@ from staunlabor.domain.experiments.diamagnetic_levitation import window as graph
 from staunlabor.domain.experiments.dice import average as dice_average
 from staunlabor.domain.experiments.dice import standard_error as dice_standard_error
 from staunlabor.domain.experiments.dilemma import figures as dilemma_figures
+from staunlabor.domain.experiments.distillation import figures as still_figures
 from staunlabor.domain.experiments.diver import Bottle, Diver
 from staunlabor.domain.experiments.diver import bubble_m3 as diver_bubble_m3
 from staunlabor.domain.experiments.diver import figures as diver_figures
@@ -1886,7 +1887,6 @@ from staunlabor.domain.experiments.diver import hover_depth_m as diver_hover_dep
 from staunlabor.domain.experiments.diver import lift_n as diver_lift_n
 from staunlabor.domain.experiments.diver import run as diver_run
 from staunlabor.domain.experiments.diver import step as diver_step
-from staunlabor.domain.experiments.distillation import figures as still_figures
 from staunlabor.domain.experiments.dna_copies import dilution_round as copies_dilution_round
 from staunlabor.domain.experiments.dna_copies import figures as copies_figures
 from staunlabor.domain.experiments.dna_copies import light_round as copies_light_round
@@ -1922,6 +1922,7 @@ from staunlabor.domain.experiments.eight_queens import step as queens_step
 from staunlabor.domain.experiments.eight_queens import to_the_end as queens_to_the_end
 from staunlabor.domain.experiments.electron_interference import figures as electron_figures
 from staunlabor.domain.experiments.electron_repulsion import look as molecules_look
+from staunlabor.domain.experiments.electron_repulsion import push_for as molecules_push_for
 from staunlabor.domain.experiments.electrostatic_dance import run as dance_run
 from staunlabor.domain.experiments.elephant import Elephant, ElephantRun, FloatingBall, Jet
 from staunlabor.domain.experiments.elephant import Move as ElephantMove
@@ -1954,6 +1955,7 @@ from staunlabor.domain.experiments.exoplanet_transit import figures as transit_f
 from staunlabor.domain.experiments.exoplanet_transit import piece_error as transit_piece_error
 from staunlabor.domain.experiments.exoplanet_transit import world as transit_world
 from staunlabor.domain.experiments.expanding_universe import figures as hubble_figures
+from staunlabor.domain.experiments.expanding_universe import redshift as hubble_redshift
 from staunlabor.domain.experiments.expanding_universe import seen as hubble_seen
 from staunlabor.domain.experiments.eye_accommodation import figures as eye_figures
 from staunlabor.domain.experiments.falling_cat import figures as cat_figures
@@ -2156,6 +2158,7 @@ from staunlabor.domain.experiments.oloid import edges as oloid_edges
 from staunlabor.domain.experiments.oloid import placed as oloid_placed
 from staunlabor.domain.experiments.oloid import segment as oloid_segment
 from staunlabor.domain.experiments.optical_rotation import figures as sugarlight_figures
+from staunlabor.domain.experiments.optical_rotation import sugar_g_per_100ml as sugarlight_sugar_g_per_100ml
 from staunlabor.domain.experiments.organ_pipes import cents as pipes_cents
 from staunlabor.domain.experiments.organ_pipes import motion_share as pipes_motion_share
 from staunlabor.domain.experiments.organ_pipes import normal_diameter_m as pipes_normal_diameter_m
@@ -2186,6 +2189,7 @@ from staunlabor.domain.experiments.parrondo import figures as parrondo_figures
 from staunlabor.domain.experiments.paschen import figures as spark_figures
 from staunlabor.domain.experiments.paschen import paschen_1889 as spark_paschen_1889
 from staunlabor.domain.experiments.paschen import pumped_pa as spark_pumped_pa
+from staunlabor.domain.experiments.paul_trap import edge_q as iontrap_edge_q
 from staunlabor.domain.experiments.paul_trap import figures as iontrap_figures
 from staunlabor.domain.experiments.pedal_generator import figures as pedal_figures
 from staunlabor.domain.experiments.peg import (
@@ -2257,6 +2261,8 @@ from staunlabor.domain.experiments.phantom_jam import long_run as jam_long_run
 from staunlabor.domain.experiments.phantom_jam import start as jam_start
 from staunlabor.domain.experiments.phantom_jam import step as jam_step
 from staunlabor.domain.experiments.photoelectric import figures as photoeffect_figures
+from staunlabor.domain.experiments.photoelectric import leaves_with_ev as photoeffect_leaves_with_ev
+from staunlabor.domain.experiments.photoelectric import millikan_v as photoeffect_millikan_v
 from staunlabor.domain.experiments.phyllotaxis import apart as sunflower_apart
 from staunlabor.domain.experiments.phyllotaxis import figures as sunflower_figures
 from staunlabor.domain.experiments.phyllotaxis import nearest as sunflower_nearest
@@ -2342,6 +2348,8 @@ from staunlabor.domain.experiments.rubber_band import figures as rubber_figures
 from staunlabor.domain.experiments.rupert import cube_map as rupert_cube_map
 from staunlabor.domain.experiments.rupert import figures as rupert_figures
 from staunlabor.domain.experiments.rutherford_scattering import figures as goldfoil_figures
+from staunlabor.domain.experiments.rutherford_scattering import measured_scale as goldfoil_measured_scale
+from staunlabor.domain.experiments.rutherford_scattering import potential_mev as goldfoil_potential_mev
 from staunlabor.domain.experiments.sap_ascent import figures as tree_figures
 from staunlabor.domain.experiments.sap_ascent import pull_bar as tree_pull_bar
 from staunlabor.domain.experiments.sap_ascent import rise_m as tree_rise_m
@@ -2422,10 +2430,10 @@ from staunlabor.domain.experiments.stable_matching import to_the_end as matching
 from staunlabor.domain.experiments.staircase_echo import figures as stairs_figures
 from staunlabor.domain.experiments.stellar_parallax import figures as parallax_figures
 from staunlabor.domain.experiments.stellar_parallax import star as parallax_star
+from staunlabor.domain.experiments.stern_gerlach import figures as spin_figures
 from staunlabor.domain.experiments.sticker_album import collect as album_collect
 from staunlabor.domain.experiments.sticker_album import contents as album_contents
 from staunlabor.domain.experiments.sticker_album import each as album_each
-from staunlabor.domain.experiments.stern_gerlach import figures as spin_figures
 from staunlabor.domain.experiments.stirling import ideal_loop as stirling_ideal_loop
 from staunlabor.domain.experiments.stirling import loop as stirling_loop
 from staunlabor.domain.experiments.string import Cord as StringCord
@@ -2499,10 +2507,10 @@ from staunlabor.domain.experiments.waiting_queue import so_far as queue_so_far
 from staunlabor.domain.experiments.waiting_queue import steps as queue_steps
 from staunlabor.domain.experiments.warm_front import parcel_c as front_parcel_c
 from staunlabor.domain.experiments.water_arcs import figures as arcs_figures
-from staunlabor.domain.experiments.water_film_stone import figures as stone_figures
-from staunlabor.domain.experiments.water_hose import LENGTH_MAX_M as HOSE_LENGTH_MAX_M
 from staunlabor.domain.experiments.water_electrolysis import advance as electrolysis_advance
 from staunlabor.domain.experiments.water_electrolysis import figures as electrolysis_figures
+from staunlabor.domain.experiments.water_film_stone import figures as stone_figures
+from staunlabor.domain.experiments.water_hose import LENGTH_MAX_M as HOSE_LENGTH_MAX_M
 from staunlabor.domain.experiments.water_hose import LENGTH_MIN_M as HOSE_LENGTH_MIN_M
 from staunlabor.domain.experiments.water_hose import figures as hose_figures
 from staunlabor.domain.experiments.water_hose import loci as hose_loci
@@ -2926,6 +2934,8 @@ __all__ = [
     "glowstick_figures",
     "goggles_figures",
     "goldfoil_figures",
+    "goldfoil_measured_scale",
+    "goldfoil_potential_mev",
     "graphite_figures",
     "graphite_hump_m",
     "graphite_window",
@@ -2965,6 +2975,7 @@ __all__ = [
     "hotspot_hottest_m",
     "hover_figures",
     "hubble_figures",
+    "hubble_redshift",
     "hubble_seen",
     "image",
     "inductor_flux_wb",
@@ -2974,6 +2985,7 @@ __all__ = [
     "ink_newest_places",
     "ink_radius",
     "ink_words",
+    "iontrap_edge_q",
     "iontrap_figures",
     "jacobi",
     "jam_backwards_kmh",
@@ -3043,6 +3055,7 @@ __all__ = [
     "mode_rates",
     "moire_dark_bands_m",
     "molecules_look",
+    "molecules_push_for",
     "moon_energies_j_kg",
     "moon_leg_push",
     "moon_stride",
@@ -3117,6 +3130,8 @@ __all__ = [
     "periodic_figures",
     "phases_figures",
     "photoeffect_figures",
+    "photoeffect_leaves_with_ev",
+    "photoeffect_millikan_v",
     "photometer_figures",
     "photonkey_figures",
     "pi_dates_found",
@@ -3343,14 +3358,15 @@ __all__ = [
     "start_height_m",
     "state_at",
     "steady_x",
+    "still_figures",
     "stirling_ideal_loop",
     "stirling_loop",
-    "still_figures",
     "stone_figures",
     "string_figures",
     "string_half_waves",
     "string_strobe_m",
     "sugarlight_figures",
+    "sugarlight_sugar_g_per_100ml",
     "sundial_hour_point",
     "sundial_least_hand_m",
     "sundial_year_curve",

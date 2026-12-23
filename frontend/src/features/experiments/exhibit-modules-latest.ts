@@ -48,7 +48,7 @@ import {
 } from "lucide-react";
 import { exhibitModule, type ExhibitModule } from "./exhibit-module";
 
-export const LATEST_MODULES = {
+const LATEST_MODULES = {
   // The sixteenth series.
   voltaic: exhibitModule(() => import("./voltaic-page"), "Voltaic", Citrus),
   electrolysis: exhibitModule(() => import("./electrolysis-page"), "Electrolysis", ArrowsUpFromLine),
@@ -91,3 +91,5 @@ export const LATEST_MODULES = {
   ozone: exhibitModule(() => import("./ozone-page"), "Ozone", ShieldHalf),
   periodic: exhibitModule(() => import("./periodic-page"), "Periodic", Table2),
 } satisfies Record<string, ExhibitModule>;
+// Exported apart: ts-prune reads `export const … satisfies` as exports of its words.
+export { LATEST_MODULES };

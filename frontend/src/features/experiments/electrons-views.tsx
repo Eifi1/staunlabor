@@ -178,7 +178,7 @@ export function SetupView({ setup, found }: { setup: Setup; found: Float64Array 
       <polyline points={curve.join(" ")} fill="none" stroke={hue(WAVE_HUE)} strokeWidth={1.8} />
       {watched && (
         <g stroke={hue(OTHER_HUE)} strokeWidth={2} fill="none">
-          <path d={`M${plate - 30},${middle} q11,-12 22,0 q-11,12 -22,0 Z`} className="fill-surface-2" />
+          <path d={`M${plate - 30},${middle} q11,-12 22,0 q-11,12 -22,0 Z`} fill="var(--bg-surface-2)" />
           <circle cx={plate - 19} cy={middle} r={3} fill={hue(OTHER_HUE)} />
         </g>
       )}

@@ -56,7 +56,13 @@ have no model there: 123 of the 230 clearly, 149 with those in part (counted
 2026-12-22). Of the fourteenth series' twenty, all for the three youngest
 topics, one shows what an exhibit there shows (the eye that focuses,
 «Augenmodell») and nineteen have no model there: 124 of the 250 clearly, 150
-with those in part (counted 2026-12-23). The first eight,
+with those in part (counted 2026-12-23). None of the fifteenth series' thirty
+has a model there. Of the sixteenth series' forty, which open chemistry, and
+atoms and quanta, three show what an exhibit there shows (the shaken balls,
+the sugar water in polarised light, the lamps taken apart into lines), the
+electrons at two slits and the ion trap only in part, and thirty-five have no
+model there: 127 of the 320 clearly, 155 with those in part (counted
+2026-12-23). The first eight,
 which Marcel played with there, were first built from 2026-11-07 as the
 "Experiments" area of an engineering app, Kurvenschmiede, and moved here on
 2026-11-13 (`docs/plan.md`). The overview credits the museum in one line
@@ -92,7 +98,7 @@ the theme (`features/site/site-layout.tsx`). Since 2026-12-05 the ways in are a 
 beside the page from 1024 px, the kit's `SideNav` (`docs/plan.md`, "The
 sidebar and the topics"): Start, **Exponate** `/exhibits` with its count,
 **Neu** (the list with the latest series alone, `?new=1`, `LATEST_SERIES`),
-**Themen** `/topics` with the sixteen topics under it, each filtering the
+**Themen** `/topics` with the eighteen topics under it, each filtering the
 list, **Fragen** `/questions`, **Für den Unterricht** `/teaching`, **Grundlagen** `/basics` and **Über**
 `/about`, and a random exhibit at its foot; below 1024 px the same entries
 are a drawer behind the header's menu button, with the language and the

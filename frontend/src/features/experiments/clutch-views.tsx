@@ -65,7 +65,7 @@ function Pendulum({ rig, s, x0, k, hue }: { rig: Rig; s: State; x0: number; k: n
         cx={centre[0]}
         cy={centre[1]}
         r={6}
-        className={s.clamped ? "fill-current" : "fill-surface-2"}
+        fill={s.clamped ? "currentColor" : "var(--bg-surface-2)"}
         stroke="currentColor"
         strokeWidth={2}
       />

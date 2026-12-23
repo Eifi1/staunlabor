@@ -13620,11 +13620,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
     },
     no_air: {
       tex: String.raw`v = \sqrt{2\,g\,h}, \qquad h = 2000\ \text{m}`,
-      symbols: [
-        { tex: "v", key: "raindrop_v", unit: "m/s" },
-        { tex: "h", key: "raindrop_h", unit: "m" },
-        G,
-      ],
+      symbols: [{ tex: "v", key: "raindrop_v", unit: "m/s" }, { tex: "h", key: "raindrop_h", unit: "m" }, G],
     },
   },
   peas: {

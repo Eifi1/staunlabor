@@ -14472,7 +14472,7 @@ BRIDGES_NETS = (
     ("own", (0, 2, 4, 6, 8)),
     ("own", (0, 2, 4, 6, 8, 10, 18, 24, 28)),
     ("house", (0, 1, 5, 9, 11, 17, 19)),
-    ("own", tuple(range(0, 30, 2)) + (29,)),
+    ("own", (*range(0, 30, 2), 29)),
 )
 
 
@@ -14500,9 +14500,7 @@ def _bridges_cases(out: dict[str, Any]) -> None:
             }
         )
     out["bridges"] = {
-        "constants": {
-            name: getattr(e, name) for name in ("MOST_BRIDGES", "NETS", "PLACES", "SITES", "START")
-        },
+        "constants": {name: getattr(e, name) for name in ("MOST_BRIDGES", "NETS", "PLACES", "SITES", "START")},
         "nets": nets,
     }
 
@@ -15547,7 +15545,12 @@ def _tunnel_cases(out: dict[str, Any]) -> None:
                 psi = q.step(lines, psi)
             done = stop
             found = q.chances(psi)
-            row = {"wall": asdict(wall), "steps": stop, "chances": _string_curve(found[::16]), "behind": q.behind(wall, found)}
+            row = {
+                "wall": asdict(wall),
+                "steps": stop,
+                "chances": _string_curve(found[::16]),
+                "behind": q.behind(wall, found),
+            }
             runs.append({**row, "cells": q.look(found, 1981, 3, 200)})
     out["tunnel"] = {
         "constants": {name: getattr(q, name) for name in names},
@@ -15560,7 +15563,9 @@ def _tunnel_cases(out: dict[str, Any]) -> None:
             }
             for w in TUNNEL_WALLS
         ],
-        "through": [[*at, q.through(*at)] for at in ((3.0, 4.2, 0.0), (0.5, 4.0, 0.33), (8.0, 0.0, 1.0), (4.0, 5.0, 1.1))],
+        "through": [
+            [*at, q.through(*at)] for at in ((3.0, 4.2, 0.0), (0.5, 4.0, 0.33), (8.0, 0.0, 1.0), (4.0, 5.0, 1.1))
+        ],
         "layers": [[missing, q.layer_share(missing)] for missing in (0.5, 1.0, 5.0)],
         "runs": runs,
     }
@@ -18722,8 +18727,7 @@ def _shielding_cases(out: dict[str, Any]) -> None:
             for p in SHIELDING_PLATES
         ],
         "depths": [
-            [m.depth_mm(ray, "lead", seed, k) for ray in m.RAYS]
-            for seed, k in ((0, 0), (1899, 1), (2**32 - 1, 19_999))
+            [m.depth_mm(ray, "lead", seed, k) for ray in m.RAYS] for seed, k in ((0, 0), (1899, 1), (2**32 - 1, 19_999))
         ],
     }
 
@@ -18811,8 +18815,7 @@ def _reactor_cases(out: dict[str, Any]) -> None:
     out["reactor"] = {
         "constants": {name: getattr(e, name) for name in names},
         "figures": [
-            {"next_per_1000": following, "figures": asdict(e.figures(e.Chain(following)))}
-            for following in REACTOR_NEXT
+            {"next_per_1000": following, "figures": asdict(e.figures(e.Chain(following)))} for following in REACTOR_NEXT
         ],
         "runs": runs,
     }
@@ -18997,7 +19000,10 @@ SPIN_SETUPS = (
     stern_gerlach.Setup(gradient_t_cm=20.0, oven_c=1300.0),
     *(stern_gerlach.Setup(kind="arrows", gradient_t_cm=gradient) for gradient in (0.0, 10.0)),
     *(stern_gerlach.Setup(magnets=2, second_deg=angle) for angle in (0.0, 60.0, 180.0)),
-    *(stern_gerlach.Setup(magnets=3, first_deg=30.0, second_deg=angle, third_deg=30.0) for angle in (30.0, 75.0, 120.0)),
+    *(
+        stern_gerlach.Setup(magnets=3, first_deg=30.0, second_deg=angle, third_deg=30.0)
+        for angle in (30.0, 75.0, 120.0)
+    ),
 )
 
 
@@ -19284,7 +19290,14 @@ def _molecules_cases(out: dict[str, Any]) -> None:
             now, hardest = e.step(now, weighed)
         end, steps = e.settle(start, weighed)
         asked = {"shell": asdict(shell), "seed": seed, "start": start}
-        return {**asked, "after": now, "hardest": hardest, "end": end, "steps": steps, "look": asdict(e.look(shell, end))}
+        return {
+            **asked,
+            "after": now,
+            "hardest": hardest,
+            "end": end,
+            "steps": steps,
+            "look": asdict(e.look(shell, end)),
+        }
 
     out["molecules"] = {
         "constants": {name: getattr(e, name) for name in names},
@@ -19437,7 +19450,9 @@ def _oilfilm_cases(out: dict[str, Any]) -> None:
         "constants": {name: getattr(e, name) for name in names},
         "places": {name: asdict(place) for name, place in e.PLACES.items()},
         "readings": [{"reading": asdict(one), "figures": asdict(e.figures(one))} for one in readings],
-        "patches": [[place, oil, e.patch_m(place, oil)] for place, oil in (("dish", 33.0), ("tub", 950.0), ("pond", 3e6))],
+        "patches": [
+            [place, oil, e.patch_m(place, oil)] for place, oil in (("dish", 33.0), ("tub", 950.0), ("pond", 3e6))
+        ],
         "heights": [[oil, width, e.height_nm(oil, width)] for _, oil, width in e.MEASURED],
     }
 

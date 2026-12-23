@@ -20,7 +20,6 @@ export const SIGMA_NM = 1.5;
 export const START_NM = -9.0;
 export const END_NM = 9.0;
 export const LEFT_NM = -18.0;
-export const RIGHT_NM = 16.0;
 export const CELL_NM = 0.025;
 export const CELLS = 1360;
 export const FIRST = 720;

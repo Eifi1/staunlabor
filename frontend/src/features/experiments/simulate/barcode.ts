@@ -106,13 +106,15 @@ const power = (exponent: number) => range(exponent).reduce((rest) => (rest * 10)
 
 /** The IBAN's are the digits of a Swiss one as they are printed, two check digits and then seventeen;
  *  in the division the country's letters and the check digits go last. */
-export const RULES = {
+const RULES = {
   plain: { modulus: 10, weights: range(DIGITS).map(() => 1) },
   ean: { modulus: 10, weights: range(DIGITS).map((k) => 1 + 2 * (k % 2)) },
   luhn: { modulus: 10, weights: range(16).map((k) => 2 - (k % 2)) },
   isbn: { modulus: 11, weights: range(10).map((k) => 10 - k) },
   iban: { modulus: 97, weights: [10, 1, ...range(17).map((k) => power(22 - k))] },
 } satisfies Record<string, Rule>;
+// Exported apart: ts-prune reads `export const … satisfies` as exports of its words.
+export { RULES };
 export type RuleName = keyof typeof RULES;
 
 /** Published numbers, one a rule: Wikipedia's for the pen, for Luhn's rule, the ISBN-10 and the IBAN. */

@@ -14078,7 +14078,9 @@ describe("why one always waits' port (queue)", () => {
       };
       expect(differences(at, shown)).toEqual([]);
     }
-    expect(() => queue.course({ arrivals_h: 54, tills: 1, lines: "one", chance: false })).toThrow(/every day is the same/);
+    expect(() => queue.course({ arrivals_h: 54, tills: 1, lines: "one", chance: false })).toThrow(
+      /every day is the same/,
+    );
   });
 
   it("has the engine's people at one till, by chance and with every service alike", () => {
@@ -14187,9 +14189,11 @@ describe("the port of the dance that shows the way (waggle)", () => {
 
   it("refuses what the engine refuses", () => {
     const at = c.dances[0].flowers;
-    for (const distance_m of [99, 4501, NaN]) expect(() => waggle.figures({ ...at, distance_m })).toThrow(/100 to 4500 m/);
+    for (const distance_m of [99, 4501, NaN])
+      expect(() => waggle.figures({ ...at, distance_m })).toThrow(/100 to 4500 m/);
     for (const bearing_deg of [-1, 361]) expect(() => waggle.figures({ ...at, bearing_deg })).toThrow(/0 to 360/);
-    for (const day of [59, 305, 100.5]) expect(() => waggle.figures({ ...at, day })).toThrow(/whole one from 60 to 304/);
+    for (const day of [59, 305, 100.5])
+      expect(() => waggle.figures({ ...at, day })).toThrow(/whole one from 60 to 304/);
     for (const clock_h of [4.9, 22.1]) expect(() => waggle.figures({ ...at, clock_h })).toThrow(/5 to 22 h/);
     expect(() => waggle.miss(at, 50, 0)).toThrow(/100 to 4500 m/);
     expect(() => waggle.course(1)).toThrow(/whole one from 60 to 304/);
@@ -14233,8 +14237,18 @@ describe("the flock without a leader's port (flock)", () => {
   }, 30_000);
 
   it("has the engine's ceiling and floor of the order, and its birds within sight", () => {
-    expect(differences(c.ceilings, c.ceilings.map(([a]) => [a, flock.ceiling(a)]))).toEqual([]);
-    expect(differences(c.seen, c.seen.map(([spacing]) => [spacing, flock.seenWithin(spacing)]))).toEqual([]);
+    expect(
+      differences(
+        c.ceilings,
+        c.ceilings.map(([a]) => [a, flock.ceiling(a)]),
+      ),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.seen,
+        c.seen.map(([spacing]) => [spacing, flock.seenWithin(spacing)]),
+      ),
+    ).toEqual([]);
     expect(flock.chanceOrder()).toBeCloseTo(c.chance_order, 14);
   });
 
@@ -14415,7 +14429,8 @@ describe("the last digit keeps watch's port (barcode)", () => {
     expect(() => barcode.checkDigit(pen)).toThrow(/has 12 digits/);
     for (const place of [-1, 12]) expect(() => barcode.swapped(pen, place)).toThrow(/no right neighbour/);
     for (const place of [0, 13]) expect(() => barcode.moduleOf(place)).toThrow(/digits 1 to 12/);
-    for (const number of ["", "12345678901"]) expect(() => barcode.weighed("isbn", number)).toThrow(/too long or empty/);
+    for (const number of ["", "12345678901"])
+      expect(() => barcode.weighed("isbn", number)).toThrow(/too long or empty/);
     for (const iban of ["CH93", "CH93-0076"]) expect(() => barcode.ibanRemainder(iban)).toThrow(/letters and digits/);
   });
 });
@@ -14448,7 +14463,12 @@ describe("seven bridges, one walk's port (bridges)", () => {
   it("refuses what the engine refuses", () => {
     expect(() => bridges.netOf("ring" as bridges.NetName)).toThrow(/the nets are old, today/);
     for (const built of [[10], [-1], [3, 3]]) expect(() => bridges.netOf("old", built)).toThrow(/a site of its own/);
-    expect(() => bridges.netOf("own", Array.from({ length: 17 }, (_, k) => k))).toThrow(/at most 16 bridges/);
+    expect(() =>
+      bridges.netOf(
+        "own",
+        Array.from({ length: 17 }, (_, k) => k),
+      ),
+    ).toThrow(/at most 16 bridges/);
     expect(() => bridges.route(bridges.netOf("old"), 0)).toThrow(/no walk over every bridge begins here/);
   });
 });
@@ -14874,7 +14894,12 @@ describe("the port of the moth that turned black (moth)", () => {
     for (const { place, run, years } of c.places) {
       const genes = moth.run(place);
       expect(genes).toHaveLength(201);
-      expect(differences(run, genes.filter((_, i) => i % 25 === 0))).toEqual([]);
+      expect(
+        differences(
+          run,
+          genes.filter((_, i) => i % 25 === 0),
+        ),
+      ).toEqual([]);
       for (const { year, figures } of years) expect(differences(figures, moth.figures(place, year))).toEqual([]);
     }
   });
@@ -14882,7 +14907,12 @@ describe("the port of the moth that turned black (moth)", () => {
   it("races a dominant gene against a recessive one as the engine does", () => {
     for (const { recessive, shares } of c.race) {
       const run = moth.race(recessive);
-      expect(differences(shares, [0, 1, 16, 100, 2020, 3000].map((year) => run[year]))).toEqual([]);
+      expect(
+        differences(
+          shares,
+          [0, 1, 16, 100, 2020, 3000].map((year) => run[year]),
+        ),
+      ).toEqual([]);
     }
   });
 
@@ -15044,20 +15074,45 @@ describe("the port of everything that flies away from us (hubble)", () => {
 
   it("draws the engine's field from its seed, and has the same galaxies for home", () => {
     expect(hubble.FIELD).toHaveLength(c.count);
-    expect(differences(c.field, c.field.map(([i]) => [i, hubble.FIELD[i as number]]))).toEqual([]);
+    expect(
+      differences(
+        c.field,
+        c.field.map(([i]) => [i, hubble.FIELD[i as number]]),
+      ),
+    ).toEqual([]);
     expect(hubble.HOMES).toEqual(c.homes);
   });
 
   it("grows as the engine's universe grows, as old and as fast", () => {
-    expect(differences(c.scales, c.scales.map(([h, t]) => [h, t, hubble.scale(h, t)]))).toEqual([]);
-    expect(differences(c.rates, c.rates.map(([h, a]) => [h, a, hubble.rate(h, a)]))).toEqual([]);
-    expect(differences(c.ages, c.ages.map(([h]) => [h, hubble.ageGyr(h), hubble.hubbleGyr(h)]))).toEqual([]);
+    expect(
+      differences(
+        c.scales,
+        c.scales.map(([h, t]) => [h, t, hubble.scale(h, t)]),
+      ),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.rates,
+        c.rates.map(([h, a]) => [h, a, hubble.rate(h, a)]),
+      ),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.ages,
+        c.ages.map(([h]) => [h, hubble.ageGyr(h), hubble.hubbleGyr(h)]),
+      ),
+    ).toEqual([]);
   });
 
   it("sees from every look what the engine sees", () => {
     for (const one of c.looks) {
       const sky = hubble.seen(one.look);
-      expect(differences(one.seen, sky.filter((_, i) => i % 9 === 0))).toEqual([]);
+      expect(
+        differences(
+          one.seen,
+          sky.filter((_, i) => i % 9 === 0),
+        ),
+      ).toEqual([]);
       expect(differences(one.figures, hubble.figures(one.look))).toEqual([]);
     }
   });
@@ -15196,7 +15251,11 @@ describe("who goes with whom's port (matching)", () => {
     for (const n of [1, 7, 2.5]) expect(() => matching.drawn(n, 1)).toThrow(/2 to 6 apprentices/);
     for (const seed of [-1, 2 ** 32, 0.5]) expect(() => matching.drawn(5, seed)).toThrow(/32 bits/);
     const five = matching.drawn(5, 349);
-    for (const placing of [[0, 0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3, 5]])
+    for (const placing of [
+      [0, 0, 1, 2, 3],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3, 5],
+    ])
       expect(() => matching.rather(five, placing)).toThrow(/a firm of their own or none/);
   });
 });
@@ -15314,8 +15373,18 @@ describe("the port through the wall (tunnel)", () => {
       balls: balls.map(([t]) => [t, tunnel.ballNm(wall, t)]),
     }));
     expect(differences(c.walls, walls)).toEqual([]);
-    expect(differences(c.through, c.through.map(([e, v, a]) => [e, v, a, tunnel.through(e, v, a)]))).toEqual([]);
-    expect(differences(c.layers, c.layers.map(([missing]) => [missing, tunnel.layerShare(missing)]))).toEqual([]);
+    expect(
+      differences(
+        c.through,
+        c.through.map(([e, v, a]) => [e, v, a, tunnel.through(e, v, a)]),
+      ),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.layers,
+        c.layers.map(([missing]) => [missing, tunnel.layerShare(missing)]),
+      ),
+    ).toEqual([]);
   });
 
   it("steps the wave as the engine, and finds the electrons in the same cells", () => {
@@ -15683,7 +15752,12 @@ describe("the port of the egg that grows in water (osmosis)", () => {
     for (const one of c.baths) {
       const bath = one.bath as osmosis.Bath;
       expect(differences(one.figures, osmosis.figures(bath)), JSON.stringify(bath)).toEqual([]);
-      expect(differences(one.points, osmosis.run(bath).points.filter((_, i) => i % 25 === 0))).toEqual([]);
+      expect(
+        differences(
+          one.points,
+          osmosis.run(bath).points.filter((_, i) => i % 25 === 0),
+        ),
+      ).toEqual([]);
     }
   });
 
@@ -16016,7 +16090,12 @@ describe("the port of balls that order themselves (packing)", () => {
   it("lets the strength fall as the engine does", () => {
     for (const { shake, plan, strengths } of c.shakes) {
       expect(packing.plan(shake)).toBe(plan);
-      expect(differences(strengths, strengths.map(([sweep]) => [sweep, packing.strengthAt(shake, sweep)]))).toEqual([]);
+      expect(
+        differences(
+          strengths,
+          strengths.map(([sweep]) => [sweep, packing.strengthAt(shake, sweep)]),
+        ),
+      ).toEqual([]);
     }
   });
 
@@ -16106,8 +16185,18 @@ describe("light that makes light's port (laser)", () => {
   });
 
   it("counts a mode's photons as the engine does", () => {
-    expect(differences(c.over, c.over.map(([r, b]) => [r, b, laser.photonsOver(r, b)]))).toEqual([]);
-    expect(differences(c.lamps, c.lamps.map(([k, nm]) => [k, nm, laser.lampPhotons(k, nm)]))).toEqual([]);
+    expect(
+      differences(
+        c.over,
+        c.over.map(([r, b]) => [r, b, laser.photonsOver(r, b)]),
+      ),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.lamps,
+        c.lamps.map(([k, nm]) => [k, nm, laser.lampPhotons(k, nm)]),
+      ),
+    ).toEqual([]);
   });
 
   it("plays the engine's box, photon by photon", () => {
@@ -16385,7 +16474,12 @@ describe("why the sun shines's port (binding)", () => {
 
   it("has the engine's constants and its table of measured masses", () => {
     expectEngineConstants([binding, nuclideMasses], c.constants);
-    expect(differences(c.bound, c.bound.map(([a]) => [a, binding.protons(a), binding.boundMev(a)]))).toEqual([]);
+    expect(
+      differences(
+        c.bound,
+        c.bound.map(([a]) => [a, binding.protons(a), binding.boundMev(a)]),
+      ),
+    ).toEqual([]);
   });
 
   it("joins and splits nuclei as the engine does", () => {
@@ -16540,7 +16634,8 @@ describe("scale in the kettle, stone in the cave's port (limescale)", () => {
     for (const [percent, celsius, water] of c.waters as [number, number, object][]) {
       expect(differences(water, limescale.saturated(percent, celsius)), `${percent} %, ${celsius} °C`).toEqual([]);
     }
-    for (const one of c.ways) expect(differences(one.figures, limescale.figures(one.way)), JSON.stringify(one.way)).toEqual([]);
+    for (const one of c.ways)
+      expect(differences(one.figures, limescale.figures(one.way)), JSON.stringify(one.way)).toEqual([]);
   });
 
   it("refuses what the engine refuses", () => {

@@ -265,71 +265,71 @@ export type Exhibit =
   | "copies"
   | "peas"
   | "moth"
-  | "primes"
-  | "raindrop"
-  | "avalanche"
-  | "lows"
-  | "thunder"
-  | "core"
-  | "fourcolours"
-  | "queue"
-  | "jam"
-  | "queens"
-  | "bridges"
-  | "barcode"
-  | "babble"
-  | "pixels"
   | "flock"
   | "waggle"
   | "tree"
   | "bat"
+  | "raindrop"
+  | "thunder"
+  | "lows"
+  | "avalanche"
   | "geyser"
+  | "core"
   | "cellar"
-  | "halving"
   | "hawaii"
   | "retrograde"
   | "hubble"
+  | "primes"
+  | "fourcolours"
+  | "queue"
+  | "jam"
+  | "queens"
+  | "halving"
+  | "bridges"
+  | "barcode"
+  | "pixels"
+  | "babble"
   | "matching"
   | "seats"
+  | "titration"
   | "voltaic"
   | "electrolysis"
-  | "balmer"
-  | "photoeffect"
-  | "tunnel"
-  | "electrons"
-  | "bragg"
   | "ammonia"
-  | "titration"
-  | "goldfoil"
   | "glowstick"
   | "candle"
-  | "entangled"
-  | "quantumdot"
-  | "spin"
-  | "saltice"
   | "packing"
-  | "photonkey"
+  | "saltice"
   | "osmosis"
-  | "laser"
-  | "still"
   | "chromatography"
-  | "shielding"
-  | "radon"
+  | "still"
   | "soap"
-  | "reactor"
-  | "binding"
   | "polymer"
-  | "breath"
   | "molecules"
-  | "orbitals"
-  | "iontrap"
+  | "breath"
   | "soda"
   | "limescale"
+  | "isomers"
+  | "sugarlight"
+  | "ozone"
+  | "balmer"
+  | "photoeffect"
+  | "goldfoil"
+  | "tunnel"
+  | "quantumdot"
+  | "electrons"
+  | "spin"
+  | "entangled"
+  | "photonkey"
+  | "laser"
+  | "radon"
+  | "shielding"
+  | "reactor"
+  | "binding"
+  | "iontrap"
+  | "orbitals"
   | "oilfilm"
   | "glow"
-  | "sugarlight"
-  | "isomers"
-  | "ozone"
+  | "bragg"
   | "periodic";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
@@ -1032,7 +1032,13 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "solar", path: "/solar", topics: ["energy", "light"], lessons: ["numerics"], since: NINTH_SERIES },
   { exhibit: "hover", path: "/hover", topics: ["momentum", "flow"], lessons: ["first_order"], since: NINTH_SERIES },
   { exhibit: "tablecloth", path: "/tablecloth", topics: ["momentum"], lessons: [], since: NINTH_SERIES },
-  { exhibit: "cloud", path: "/cloud", topics: ["chance", "heat", "atoms"], lessons: ["first_order"], since: NINTH_SERIES },
+  {
+    exhibit: "cloud",
+    path: "/cloud",
+    topics: ["chance", "heat", "atoms"],
+    lessons: ["first_order"],
+    since: NINTH_SERIES,
+  },
   { exhibit: "caesar", path: "/caesar", topics: ["chance"], lessons: [], since: NINTH_SERIES },
   { exhibit: "birthday", path: "/birthday", topics: ["chance"], lessons: [], since: NINTH_SERIES },
   {
@@ -1154,7 +1160,13 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "girder", path: "/girder", topics: ["equilibrium"], lessons: ["second_order"], since: ELEVENTH_SERIES },
   { exhibit: "runs", path: "/runs", topics: ["chance"], lessons: [], since: ELEVENTH_SERIES },
   { exhibit: "parrondo", path: "/parrondo", topics: ["chance"], lessons: ["eigenvalues"], since: ELEVENTH_SERIES },
-  { exhibit: "heatpack", path: "/heatpack", topics: ["heat", "chemistry"], lessons: ["first_order"], since: ELEVENTH_SERIES },
+  {
+    exhibit: "heatpack",
+    path: "/heatpack",
+    topics: ["heat", "chemistry"],
+    lessons: ["first_order"],
+    since: ELEVENTH_SERIES,
+  },
   { exhibit: "bimetal", path: "/bimetal", topics: ["heat"], lessons: [], since: ELEVENTH_SERIES },
   { exhibit: "vacuum", path: "/vacuum", topics: ["sound"], lessons: [], since: ELEVENTH_SERIES },
   { exhibit: "acoustic", path: "/acoustic", topics: ["sound"], lessons: ["second_order"], since: ELEVENTH_SERIES },
@@ -1379,59 +1391,28 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "adder", path: "/adder", topics: ["information"], lessons: [], since: FOURTEENTH_SERIES },
   { exhibit: "turing", path: "/turing", topics: ["information"], lessons: [], since: FOURTEENTH_SERIES },
   // The fifteenth series: from FIFTEENTH_SERIES on.
-  { exhibit: "seats", path: "/seats", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "babble", path: "/babble", topics: ["information", "chance"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "matching", path: "/matching", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "hubble", path: "/hubble", topics: ["earth"], lessons: ["first_order"], since: FIFTEENTH_SERIES },
-  { exhibit: "pixels", path: "/pixels", topics: ["information", "perception"], lessons: [], since: FIFTEENTH_SERIES },
   {
-    exhibit: "retrograde",
-    path: "/retrograde",
-    topics: ["earth", "geometry"],
-    lessons: [],
-    since: FIFTEENTH_SERIES,
-  },
-  { exhibit: "barcode", path: "/barcode", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "hawaii", path: "/hawaii", topics: ["earth"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "bat", path: "/bat", topics: ["life", "sound"], lessons: [], since: FIFTEENTH_SERIES },
-  {
-    exhibit: "cellar",
-    path: "/cellar",
-    topics: ["earth", "heat"],
-    lessons: [],
-    since: FIFTEENTH_SERIES,
-  },
-  { exhibit: "tree", path: "/tree", topics: ["life", "flow"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "bridges", path: "/bridges", topics: ["information", "geometry"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "core", path: "/core", topics: ["earth"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "halving", path: "/halving", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "waggle", path: "/waggle", topics: ["life", "geometry"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "queens", path: "/queens", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "flock", path: "/flock", topics: ["life"], lessons: [], since: FIFTEENTH_SERIES },
-  {
-    exhibit: "geyser",
-    path: "/geyser",
-    topics: ["earth", "heat"],
-    lessons: ["first_order", "numerics"],
-    since: FIFTEENTH_SERIES,
-  },
-  { exhibit: "jam", path: "/jam", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
-  {
-    exhibit: "avalanche",
-    path: "/avalanche",
-    topics: ["earth"],
-    lessons: ["first_order", "numerics"],
-    since: FIFTEENTH_SERIES,
-  },
-  { exhibit: "moth", path: "/moth", topics: ["life"], lessons: ["first_order"], since: FIFTEENTH_SERIES },
-  { exhibit: "peas", path: "/peas", topics: ["life", "chance"], lessons: [], since: FIFTEENTH_SERIES },
-  {
-    exhibit: "queue",
-    path: "/queue",
-    topics: ["information", "chance"],
+    exhibit: "enzyme",
+    path: "/enzyme",
+    topics: ["life", "chemistry"],
     lessons: ["first_order"],
     since: FIFTEENTH_SERIES,
   },
+  { exhibit: "copies", path: "/copies", topics: ["life"], lessons: ["first_order"], since: FIFTEENTH_SERIES },
+  { exhibit: "peas", path: "/peas", topics: ["life", "chance"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "moth", path: "/moth", topics: ["life"], lessons: ["first_order"], since: FIFTEENTH_SERIES },
+  { exhibit: "flock", path: "/flock", topics: ["life"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "waggle", path: "/waggle", topics: ["life", "geometry"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "tree", path: "/tree", topics: ["life", "flow"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "bat", path: "/bat", topics: ["life", "sound"], lessons: [], since: FIFTEENTH_SERIES },
+  {
+    exhibit: "raindrop",
+    path: "/raindrop",
+    topics: ["earth", "flow"],
+    lessons: ["first_order", "numerics"],
+    since: FIFTEENTH_SERIES,
+  },
+  { exhibit: "thunder", path: "/thunder", topics: ["earth", "sound"], lessons: [], since: FIFTEENTH_SERIES },
   {
     exhibit: "lows",
     path: "/lows",
@@ -1440,30 +1421,124 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     since: FIFTEENTH_SERIES,
   },
   {
+    exhibit: "avalanche",
+    path: "/avalanche",
+    topics: ["earth"],
+    lessons: ["first_order", "numerics"],
+    since: FIFTEENTH_SERIES,
+  },
+  {
+    exhibit: "geyser",
+    path: "/geyser",
+    topics: ["earth", "heat"],
+    lessons: ["first_order", "numerics"],
+    since: FIFTEENTH_SERIES,
+  },
+  { exhibit: "core", path: "/core", topics: ["earth"], lessons: [], since: FIFTEENTH_SERIES },
+  {
+    exhibit: "cellar",
+    path: "/cellar",
+    topics: ["earth", "heat"],
+    lessons: [],
+    since: FIFTEENTH_SERIES,
+  },
+  { exhibit: "hawaii", path: "/hawaii", topics: ["earth"], lessons: [], since: FIFTEENTH_SERIES },
+  {
+    exhibit: "retrograde",
+    path: "/retrograde",
+    topics: ["earth", "geometry"],
+    lessons: [],
+    since: FIFTEENTH_SERIES,
+  },
+  { exhibit: "hubble", path: "/hubble", topics: ["earth"], lessons: ["first_order"], since: FIFTEENTH_SERIES },
+  { exhibit: "primes", path: "/primes", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
+  {
     exhibit: "fourcolours",
     path: "/fourcolours",
     topics: ["information", "geometry"],
     lessons: [],
     since: FIFTEENTH_SERIES,
   },
-  { exhibit: "copies", path: "/copies", topics: ["life"], lessons: ["first_order"], since: FIFTEENTH_SERIES },
-  { exhibit: "thunder", path: "/thunder", topics: ["earth", "sound"], lessons: [], since: FIFTEENTH_SERIES },
-  { exhibit: "enzyme", path: "/enzyme", topics: ["life", "chemistry"], lessons: ["first_order"], since: FIFTEENTH_SERIES },
   {
-    exhibit: "raindrop",
-    path: "/raindrop",
-    topics: ["earth", "flow"],
-    lessons: ["first_order", "numerics"],
+    exhibit: "queue",
+    path: "/queue",
+    topics: ["information", "chance"],
+    lessons: ["first_order"],
     since: FIFTEENTH_SERIES,
   },
-  { exhibit: "primes", path: "/primes", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "jam", path: "/jam", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "queens", path: "/queens", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "halving", path: "/halving", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "bridges", path: "/bridges", topics: ["information", "geometry"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "barcode", path: "/barcode", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "pixels", path: "/pixels", topics: ["information", "perception"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "babble", path: "/babble", topics: ["information", "chance"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "matching", path: "/matching", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
+  { exhibit: "seats", path: "/seats", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
   // The sixteenth series: from SIXTEENTH_SERIES on.
-  { exhibit: "periodic", path: "/periodic", topics: ["atoms", "chemistry"], lessons: [], since: SIXTEENTH_SERIES },
+  { exhibit: "titration", path: "/titration", topics: ["chemistry"], lessons: [], since: SIXTEENTH_SERIES },
+  { exhibit: "voltaic", path: "/voltaic", topics: ["chemistry", "electricity"], lessons: [], since: SIXTEENTH_SERIES },
   {
-    exhibit: "ozone",
-    path: "/ozone",
-    topics: ["chemistry", "earth"],
+    exhibit: "electrolysis",
+    path: "/electrolysis",
+    topics: ["chemistry", "electricity"],
+    lessons: [],
+    since: SIXTEENTH_SERIES,
+  },
+  {
+    exhibit: "ammonia",
+    path: "/ammonia",
+    topics: ["chemistry", "equilibrium"],
+    lessons: ["first_order"],
+    since: SIXTEENTH_SERIES,
+  },
+  {
+    exhibit: "glowstick",
+    path: "/glowstick",
+    topics: ["chemistry", "heat"],
+    lessons: ["first_order"],
+    since: SIXTEENTH_SERIES,
+  },
+  { exhibit: "candle", path: "/candle", topics: ["chemistry", "heat"], lessons: [], since: SIXTEENTH_SERIES },
+  { exhibit: "packing", path: "/packing", topics: ["chemistry", "geometry"], lessons: [], since: SIXTEENTH_SERIES },
+  { exhibit: "saltice", path: "/saltice", topics: ["chemistry", "heat"], lessons: [], since: SIXTEENTH_SERIES },
+  {
+    exhibit: "osmosis",
+    path: "/osmosis",
+    topics: ["chemistry", "life"],
     lessons: ["first_order", "numerics"],
+    since: SIXTEENTH_SERIES,
+  },
+  {
+    exhibit: "chromatography",
+    path: "/chromatography",
+    topics: ["chemistry", "chance"],
+    lessons: [],
+    since: SIXTEENTH_SERIES,
+  },
+  { exhibit: "still", path: "/still", topics: ["chemistry", "heat"], lessons: [], since: SIXTEENTH_SERIES },
+  { exhibit: "soap", path: "/soap", topics: ["chemistry"], lessons: [], since: SIXTEENTH_SERIES },
+  { exhibit: "polymer", path: "/polymer", topics: ["chemistry", "chance"], lessons: [], since: SIXTEENTH_SERIES },
+  {
+    exhibit: "molecules",
+    path: "/molecules",
+    topics: ["chemistry", "geometry"],
+    lessons: ["numerics"],
+    since: SIXTEENTH_SERIES,
+  },
+  { exhibit: "breath", path: "/breath", topics: ["chemistry", "chance"], lessons: [], since: SIXTEENTH_SERIES },
+  {
+    exhibit: "soda",
+    path: "/soda",
+    topics: ["chemistry"],
+    lessons: ["first_order"],
+    since: SIXTEENTH_SERIES,
+  },
+  {
+    exhibit: "limescale",
+    path: "/limescale",
+    topics: ["chemistry", "earth"],
+    lessons: [],
     since: SIXTEENTH_SERIES,
   },
   {
@@ -1475,115 +1550,18 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   },
   { exhibit: "sugarlight", path: "/sugarlight", topics: ["chemistry", "light"], lessons: [], since: SIXTEENTH_SERIES },
   {
-    exhibit: "bragg",
-    path: "/bragg",
-    topics: ["atoms", "light", "geometry"],
-    lessons: [],
-    since: SIXTEENTH_SERIES,
-  },
-  { exhibit: "glow", path: "/glow", topics: ["atoms", "light", "heat"], lessons: [], since: SIXTEENTH_SERIES },
-  { exhibit: "oilfilm", path: "/oilfilm", topics: ["atoms", "chemistry"], lessons: [], since: SIXTEENTH_SERIES },
-  {
-    exhibit: "limescale",
-    path: "/limescale",
+    exhibit: "ozone",
+    path: "/ozone",
     topics: ["chemistry", "earth"],
-    lessons: [],
-    since: SIXTEENTH_SERIES,
-  },
-  { exhibit: "orbitals", path: "/orbitals", topics: ["atoms", "chance"], lessons: [], since: SIXTEENTH_SERIES },
-  {
-    exhibit: "soda",
-    path: "/soda",
-    topics: ["chemistry"],
-    lessons: ["first_order"],
-    since: SIXTEENTH_SERIES,
-  },
-  { exhibit: "breath", path: "/breath", topics: ["chemistry", "chance"], lessons: [], since: SIXTEENTH_SERIES },
-  {
-    exhibit: "iontrap",
-    path: "/iontrap",
-    topics: ["atoms", "oscillation"],
-    lessons: ["second_order", "eigenvalues", "numerics"],
-    since: SIXTEENTH_SERIES,
-  },
-  {
-    exhibit: "molecules",
-    path: "/molecules",
-    topics: ["chemistry", "geometry"],
-    lessons: ["numerics"],
-    since: SIXTEENTH_SERIES,
-  },
-  { exhibit: "polymer", path: "/polymer", topics: ["chemistry", "chance"], lessons: [], since: SIXTEENTH_SERIES },
-  {
-    exhibit: "binding",
-    path: "/binding",
-    topics: ["atoms", "energy"],
-    lessons: [],
-    since: SIXTEENTH_SERIES,
-  },
-  {
-    exhibit: "reactor",
-    path: "/reactor",
-    topics: ["atoms", "equilibrium"],
-    lessons: ["first_order", "eigenvalues", "numerics"],
-    since: SIXTEENTH_SERIES,
-  },
-  { exhibit: "soap", path: "/soap", topics: ["chemistry"], lessons: [], since: SIXTEENTH_SERIES },
-  {
-    exhibit: "radon",
-    path: "/radon",
-    topics: ["atoms", "earth"],
-    lessons: ["first_order", "eigenvalues"],
-    since: SIXTEENTH_SERIES,
-  },
-  { exhibit: "shielding", path: "/shielding", topics: ["atoms", "chance"], lessons: [], since: SIXTEENTH_SERIES },
-  {
-    exhibit: "chromatography",
-    path: "/chromatography",
-    topics: ["chemistry", "chance"],
-    lessons: [],
-    since: SIXTEENTH_SERIES,
-  },
-  { exhibit: "still", path: "/still", topics: ["chemistry", "heat"], lessons: [], since: SIXTEENTH_SERIES },
-  {
-    exhibit: "laser",
-    path: "/laser",
-    topics: ["atoms", "light"],
     lessons: ["first_order", "numerics"],
     since: SIXTEENTH_SERIES,
   },
+  { exhibit: "balmer", path: "/balmer", topics: ["atoms", "light"], lessons: [], since: SIXTEENTH_SERIES },
   {
-    exhibit: "osmosis",
-    path: "/osmosis",
-    topics: ["chemistry", "life"],
-    lessons: ["first_order", "numerics"],
-    since: SIXTEENTH_SERIES,
-  },
-  {
-    exhibit: "photonkey",
-    path: "/photonkey",
-    topics: ["atoms", "information"],
+    exhibit: "photoeffect",
+    path: "/photoeffect",
+    topics: ["atoms", "electricity"],
     lessons: [],
-    since: SIXTEENTH_SERIES,
-  },
-  { exhibit: "packing", path: "/packing", topics: ["chemistry", "geometry"], lessons: [], since: SIXTEENTH_SERIES },
-  { exhibit: "electrons", path: "/electrons", topics: ["atoms", "chance"], lessons: [], since: SIXTEENTH_SERIES },
-  { exhibit: "saltice", path: "/saltice", topics: ["chemistry", "heat"], lessons: [], since: SIXTEENTH_SERIES },
-  { exhibit: "spin", path: "/spin", topics: ["atoms", "chance"], lessons: [], since: SIXTEENTH_SERIES },
-  { exhibit: "quantumdot", path: "/quantumdot", topics: ["atoms", "light"], lessons: [], since: SIXTEENTH_SERIES },
-  {
-    exhibit: "entangled",
-    path: "/entangled",
-    topics: ["atoms", "chance", "information"],
-    lessons: [],
-    since: SIXTEENTH_SERIES,
-  },
-  { exhibit: "candle", path: "/candle", topics: ["chemistry", "heat"], lessons: [], since: SIXTEENTH_SERIES },
-  {
-    exhibit: "glowstick",
-    path: "/glowstick",
-    topics: ["chemistry", "heat"],
-    lessons: ["first_order"],
     since: SIXTEENTH_SERIES,
   },
   {
@@ -1593,31 +1571,71 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["second_order", "numerics"],
     since: SIXTEENTH_SERIES,
   },
-  { exhibit: "titration", path: "/titration", topics: ["chemistry"], lessons: [], since: SIXTEENTH_SERIES },
-  {
-    exhibit: "ammonia",
-    path: "/ammonia",
-    topics: ["chemistry", "equilibrium"],
-    lessons: ["first_order"],
-    since: SIXTEENTH_SERIES,
-  },
-  {
-    exhibit: "electrolysis",
-    path: "/electrolysis",
-    topics: ["chemistry", "electricity"],
-    lessons: [],
-    since: SIXTEENTH_SERIES,
-  },
   { exhibit: "tunnel", path: "/tunnel", topics: ["atoms"], lessons: ["numerics"], since: SIXTEENTH_SERIES },
+  { exhibit: "quantumdot", path: "/quantumdot", topics: ["atoms", "light"], lessons: [], since: SIXTEENTH_SERIES },
+  { exhibit: "electrons", path: "/electrons", topics: ["atoms", "chance"], lessons: [], since: SIXTEENTH_SERIES },
+  { exhibit: "spin", path: "/spin", topics: ["atoms", "chance"], lessons: [], since: SIXTEENTH_SERIES },
   {
-    exhibit: "photoeffect",
-    path: "/photoeffect",
-    topics: ["atoms", "electricity"],
+    exhibit: "entangled",
+    path: "/entangled",
+    topics: ["atoms", "chance", "information"],
     lessons: [],
     since: SIXTEENTH_SERIES,
   },
-  { exhibit: "balmer", path: "/balmer", topics: ["atoms", "light"], lessons: [], since: SIXTEENTH_SERIES },
-  { exhibit: "voltaic", path: "/voltaic", topics: ["chemistry", "electricity"], lessons: [], since: SIXTEENTH_SERIES },
+  {
+    exhibit: "photonkey",
+    path: "/photonkey",
+    topics: ["atoms", "information"],
+    lessons: [],
+    since: SIXTEENTH_SERIES,
+  },
+  {
+    exhibit: "laser",
+    path: "/laser",
+    topics: ["atoms", "light"],
+    lessons: ["first_order", "numerics"],
+    since: SIXTEENTH_SERIES,
+  },
+  {
+    exhibit: "radon",
+    path: "/radon",
+    topics: ["atoms", "earth"],
+    lessons: ["first_order", "eigenvalues"],
+    since: SIXTEENTH_SERIES,
+  },
+  { exhibit: "shielding", path: "/shielding", topics: ["atoms", "chance"], lessons: [], since: SIXTEENTH_SERIES },
+  {
+    exhibit: "reactor",
+    path: "/reactor",
+    topics: ["atoms", "equilibrium"],
+    lessons: ["first_order", "eigenvalues", "numerics"],
+    since: SIXTEENTH_SERIES,
+  },
+  {
+    exhibit: "binding",
+    path: "/binding",
+    topics: ["atoms", "energy"],
+    lessons: [],
+    since: SIXTEENTH_SERIES,
+  },
+  {
+    exhibit: "iontrap",
+    path: "/iontrap",
+    topics: ["atoms", "oscillation"],
+    lessons: ["second_order", "eigenvalues", "numerics"],
+    since: SIXTEENTH_SERIES,
+  },
+  { exhibit: "orbitals", path: "/orbitals", topics: ["atoms", "chance"], lessons: [], since: SIXTEENTH_SERIES },
+  { exhibit: "oilfilm", path: "/oilfilm", topics: ["atoms", "chemistry"], lessons: [], since: SIXTEENTH_SERIES },
+  { exhibit: "glow", path: "/glow", topics: ["atoms", "light", "heat"], lessons: [], since: SIXTEENTH_SERIES },
+  {
+    exhibit: "bragg",
+    path: "/bragg",
+    topics: ["atoms", "light", "geometry"],
+    lessons: [],
+    since: SIXTEENTH_SERIES,
+  },
+  { exhibit: "periodic", path: "/periodic", topics: ["atoms", "chemistry"], lessons: [], since: SIXTEENTH_SERIES },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {
