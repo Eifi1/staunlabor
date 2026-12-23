@@ -278,6 +278,7 @@ export function PowerChart({ run, mode }: { run: Run; mode: Mode }) {
       role="img"
       aria-label={t("experiments.reactor.view_chart")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
+      data-no-dock
     >
       {[1 / AWAY, 1, AWAY].map((value) => (
         <g key={value}>

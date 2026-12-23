@@ -140,7 +140,7 @@ describe("why one always waits", () => {
   it("previews the shop with people in it, no controls", async () => {
     renderWithProviders(<QueuePreview paused />);
     expect(await shop()).toBeInTheDocument();
-    expect(screen.getByText(fill(X.scene.clock, { clock: "3:20" }))).toBeInTheDocument();
+    expect(screen.getByText(fill(X.scene.clock, { clock: "8:00" }))).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
     expect(screen.queryByRole("slider")).not.toBeInTheDocument();
   });

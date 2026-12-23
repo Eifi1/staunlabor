@@ -617,7 +617,7 @@ const SETTLE = {
   // The sieve of primes 5 s into the preview, a round every 1.5 s: up to 100 the multiples
   // of 2, 3 and 5 struck out, 7 not yet.
   primes: 5000,
-  // Why one always waits 6 s into the preview, which starts a third into the day: people in line.
+  // Why one always waits 6 s into the preview, which starts eight hours into the day: some twenty people.
   queue: 6000,
   // The jam out of nothing 4 s into the preview, four seconds a second: a jam on the ring.
   jam: 4000,

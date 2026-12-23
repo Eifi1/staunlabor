@@ -35,8 +35,8 @@ import { useExperimentsDefaults } from "./use-experiments";
 /** How many of the shop's minutes pass in a second. */
 const SPEEDS = [2, 10] as const;
 type Speed = (typeof SPEEDS)[number];
-/** The preview starts here, where the first people have gathered. */
-const PREVIEW_FROM_MIN = 200;
+/** The preview starts here, in the day's last fifth: some twenty people stand in line. */
+const PREVIEW_FROM_MIN = 480;
 /** A till busy nine tenths of its time: the slider's mark, customers a till and hour. */
 const NINE_TENTHS_H = 54;
 
