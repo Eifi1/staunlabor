@@ -3,7 +3,11 @@ faster the farther it is from the bed and from the valley's sides.
 
 **The flow law** (:func:`rate_factor`). Ice under a steady shear stress ``τ`` gives way at
 ``ε̇ = A·τⁿ`` with ``n = 3`` (Glen 1952; Wikipedia, "Glen–Nye flow law"): twice the stress,
-eight times the rate. ``A`` hangs on the temperature. The values are those "recommended by
+eight times the rate. How a solid can: ice is made of crystals whose layers, the basal
+planes, slip over one another; "single crystals of ice plastically deformed like a pack of
+cards", and there are "strong arguments for considering basal slip as the main deformation
+process" in glaciers, though it cannot do it alone (Duval and others, J. Glaciol. 56: 1059,
+2010, doi 10.3189/002214311796406185). ``A`` hangs on the temperature. The values are those "recommended by
 Cuffey and Paterson (2010)" as the ETH's lecture notes *Physics of Glaciers* (Lüthi, Walter
 and Werder, HS 2020, table B.1) print them: 2.4·10⁻²⁴ s⁻¹Pa⁻³ at 0 °C, 9.3·10⁻²⁵ at −5 °C,
 3.5·10⁻²⁵ at −10 °C, 1.2·10⁻²⁵ at −20 °C. Between them the engine takes Arrhenius's

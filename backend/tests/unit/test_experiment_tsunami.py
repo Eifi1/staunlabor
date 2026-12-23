@@ -161,6 +161,9 @@ def test_a_wind_wave_gets_lower_first_while_the_tsunami_grows():
     assert m.shoaling(1200, 4000, 20) == pytest.approx(m.green(4000, 20), rel=0.005)
     assert m.shoaling(m.WIND_S, 4000, 5) == pytest.approx(1, abs=0.03)
     assert m.shoaling(m.WIND_S, 4000, 200) == pytest.approx(1, abs=1e-6)
+    # It feels the floor from half its length on, some 50 m: 1 % lower there, never above by more than 3 % to 5 m.
+    assert f"{math.pi / m.wavenumber(m.WIND_S, 4000):.0f}" == "50"
+    assert f"{m.shoaling(m.WIND_S, 4000, 50):.2f}" == "0.99"
 
 
 def test_the_place_and_the_depth_belong_together():

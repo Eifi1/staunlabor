@@ -580,7 +580,7 @@ const SETTLE = {
   // Chance in heredity 9 s into the preview, two generations a second: generation 18,
   // about a quarter of the bottles decided, the others at every height.
   drift: 9000,
-  // Seeing sharply 1.5 s into the preview: the eye looks at the book, its lens bulged,
+  // When an eye sees sharply, 1.5 s into the preview: the eye looks at the book, its lens bulged,
   // the mountain's light meeting before the retina.
   eye: 1500,
   // The Game of Life 8 s into the preview, thirty generations a second: the R-pentomino in

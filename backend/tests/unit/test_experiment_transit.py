@@ -4,7 +4,8 @@ Every figure in the page's catalogue sentences is asserted here: the lamp a metr
 and the planets before it; HD 209458 b's 1.6 % for 3.05 hours every 3.52 days, its size,
 distance and tilt; the earth's 84 and 104 millionths, its 13 hours and one direction in
 213; Jupiter's and TRAPPIST-1 e's dips; the star's 55 m/s, 12.5 m/s and 9 cm/s; the
-three transits Kepler needs for an earth and the 150 years of 1999's camera; the noise
+three transits an earth needs by the page's sum and the seven at Kepler's own 2.7; the
+150 years of 1999's camera; the noise
 that shrinks to a half and a quarter; the disc's edge at 30 %; the closed form of an
 even disc; the refusals; and the checks' figures held to their words.
 """
@@ -130,10 +131,12 @@ def test_the_star_comes_towards_us_right_after_the_transit_and_goes_away_before_
     assert m.velocity_m_s(OSIRIS, 0.0) == 0
 
 
-def test_kepler_needs_three_transits_of_an_earth_and_the_camera_of_1999_150_years():
+def test_by_the_page_s_sum_kepler_needs_three_transits_of_an_earth_and_the_camera_of_1999_150_years():
     once = transit_figures(EARTH, 1)
     assert f"{once.signal:.1f}" == "4.4" and once.needed == 3 and f"{once.wait_years:.0f}" == "3"
     assert transit_figures(EARTH, 3).signal > m.THRESHOLD > transit_figures(EARTH, 2).signal
+    # Wikipedia's 2.7 a transit, with the noise as it was, asks for seven.
+    assert math.ceil((m.THRESHOLD / 2.7) ** 2) == 7
     # Four transits double the signal of one.
     assert transit_figures(EARTH, 4).signal == pytest.approx(2 * once.signal)
     camera = transit_figures(transit_world("earth"), 1)

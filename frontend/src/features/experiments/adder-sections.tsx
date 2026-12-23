@@ -99,7 +99,7 @@ function RowEquations() {
       />
       <p>{m("signed_numbers")}</p>
       <Equation
-        tex={String.raw`\begin{gathered} a_n = \sum_{v=1}^{n} p_n(v) \le \log_2 n \\ p_n(v) = p_{n-1}(v) + \frac{1 - p_{n-v}(v)}{2^{v+1}} \end{gathered}`}
+        tex={String.raw`\begin{gathered} a_n = \sum_{v=1}^{n} p_n(v) \le \log_2 n \quad (n \ge 2) \\ p_n(v) = p_{n-1}(v) + \frac{1 - p_{n-v}(v)}{2^{v+1}} \end{gathered}`}
         reads={m("mean")}
         symbols={[
           { tex: "a_n", meaning: s("an") },

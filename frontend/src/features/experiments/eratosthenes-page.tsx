@@ -130,18 +130,18 @@ export function EratosthenesPreview({ paused }: PreviewProps) {
  *  disc the sun it needs and whether the third stick gives it away. */
 function statusOf(
   t: (key: string, o?: Record<string, string>) => string,
-  { trial, world }: Setup,
+  world: World,
   shown: EratosthenesFigures,
   locale: string,
 ) {
   const s = (key: string, o?: Record<string, string>) => t(`experiments.eratosthenes.play.status.${key}`, o);
   const n = (v: number, digits: number) => formatNumber(v, digits, locale);
   if (world === "disc") {
-    const seen = Math.abs(shown.disc_third_m - shown.third_shadow_m) * 1000 > trial.error_mm;
-    return s(seen ? "disc_fails" : "disc_holds", {
+    return s(shown.disc_fails ? "disc_fails" : "disc_holds", {
       height: n(shown.disc_sun_m / 1000, 0),
       disc: n(100 * shown.disc_third_m, 1),
       ball: n(100 * shown.third_shadow_m, 1),
+      slack: n(100 * shown.disc_slack_m, 1),
     });
   }
   const sum = s("sum", {
@@ -259,7 +259,7 @@ function EratosthenesSliders({ trial, onTrial }: { trial: Trial; onTrial: (next:
     <>
       {stick("south_deg", "south", [24.0889, 46.005])}
       {stick("north_deg", "north", [31.1975, 53.55])}
-      {stick("third_deg", "third", [24.0889, 53.55])}
+      {stick("third_deg", "third", [24.0889, 53.55, 59.9375])}
       {field("sun_deg", "sun", SUN, { unit: "°", step: 0.01, digits: 2, marks: [-23.44, 0, 23.44] })}
       {field("east_deg", "east", EAST, { unit: "°", step: 0.1, digits: 1, marks: [0] })}
       {field("error_mm", "error", ERROR_MM, { unit: "mm", step: 1, digits: 0, marks: [5] })}
@@ -357,7 +357,7 @@ function EratosthenesPlay({
         <div className={SIDE.column}>
           <EratosthenesSliders trial={trial} onTrial={onTrial} />
           <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(t, setup, shown, locale)}
+            {statusOf(t, world, shown, locale)}
           </p>
           <EratosthenesFigureTiles shown={shown} />
         </div>

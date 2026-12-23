@@ -32,7 +32,7 @@ beforeEach(() => {
   mockExperiments();
 });
 
-describe("seeing sharply, near and far", () => {
+describe("when an eye sees sharply", () => {
   it("draws the eye, what it sees and its charts, every equation explained", async () => {
     renderWithProviders(<EyePage />);
     await section();

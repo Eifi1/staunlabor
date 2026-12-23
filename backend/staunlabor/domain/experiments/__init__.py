@@ -1328,7 +1328,7 @@ with SciPy before it was written (``docs/experiments.md``).
 
 What it is not: a physics engine for games. Each model is the exhibit's, with
 the assumptions its module states.
-* :mod:`eye_accommodation` — seeing sharply, near and far (the page ``eye``): Emsley's
+* :mod:`eye_accommodation` — when an eye sees sharply (the page ``eye``): Emsley's
   reduced eye of 60 dioptres, 22.22 mm long, or longer or shorter by some
   millimetres; what its lens adds at an age, a glass 12 mm in front, and the disc a
   point becomes where the light does not meet on the retina. 1.5 mm too long: −3.79
@@ -1554,6 +1554,7 @@ from staunlabor.domain.experiments.eratosthenes import figures as eratosthenes_f
 from staunlabor.domain.experiments.escapement import figures as escapement_figures
 from staunlabor.domain.experiments.escapement import swing_at as escapement_swing_at
 from staunlabor.domain.experiments.exoplanet_transit import figures as transit_figures
+from staunlabor.domain.experiments.exoplanet_transit import piece_error as transit_piece_error
 from staunlabor.domain.experiments.exoplanet_transit import world as transit_world
 from staunlabor.domain.experiments.eye_accommodation import figures as eye_figures
 from staunlabor.domain.experiments.falling_cat import figures as cat_figures
@@ -1593,6 +1594,7 @@ from staunlabor.domain.experiments.game_of_life import figures as conway_figures
 from staunlabor.domain.experiments.genetic_drift import begin as drift_begin
 from staunlabor.domain.experiments.genetic_drift import breed as drift_breed
 from staunlabor.domain.experiments.genetic_drift import figures as drift_figures
+from staunlabor.domain.experiments.genetic_drift import flies as drift_flies
 from staunlabor.domain.experiments.genetic_drift import outlook as drift_outlook
 from staunlabor.domain.experiments.glacier_flow import figures as glacier_figures
 from staunlabor.domain.experiments.glacier_flow import film_years as glacier_film_years
@@ -1663,6 +1665,7 @@ from staunlabor.domain.experiments.lights_out import alone as lights_alone
 from staunlabor.domain.experiments.lights_out import figures as lights_figures
 from staunlabor.domain.experiments.lights_out import solve as lights_solve
 from staunlabor.domain.experiments.logistic_growth import figures as yeast_figures
+from staunlabor.domain.experiments.logistic_growth import per_unit as yeast_per_unit
 from staunlabor.domain.experiments.loop_the_loop import figures as loop_figures
 from staunlabor.domain.experiments.magdeburg import figures as magdeburg_figures
 from staunlabor.domain.experiments.maxwell import (
@@ -2236,6 +2239,7 @@ __all__ = [
     "drift_begin",
     "drift_breed",
     "drift_figures",
+    "drift_flies",
     "drift_outlook",
     "drum_driven",
     "drum_figures",
@@ -2627,6 +2631,7 @@ __all__ = [
     "tolerance",
     "tornado_inflow_turn_rad",
     "transit_figures",
+    "transit_piece_error",
     "transit_world",
     "trapezoid_believed_path_deg",
     "trapezoid_mullions",
@@ -2682,5 +2687,6 @@ __all__ = [
     "xylophone_thickness_share",
     "xylophone_tuned",
     "yeast_figures",
+    "yeast_per_unit",
     "zebra_figures",
 ]

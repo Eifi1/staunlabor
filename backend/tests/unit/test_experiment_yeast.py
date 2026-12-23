@@ -31,6 +31,8 @@ PAGE = yeast.Flask()
 #: "Calculated" in Pearl's Table 4, hour 0 to 18.
 PEARL = (9.9, 16.8, 28.2, 46.7, 76.0, 120.1, 181.9, 260.3, 348.2, 433.9)
 PEARL += (506.9, 562.3, 600.8, 625.8, 641.5, 651.0, 656.7, 660.1, 662.1)
+#: Richards' yeast (1928) with 1.2 % of alcohol added, as a share of the control's (Gause 1934, p. 73).
+RICHARDS_SHARE = 0.65
 
 
 def _harvest(h: float, start: float = 18.0) -> yeast.Flask:
@@ -107,8 +109,7 @@ def test_it_is_half_full_after_7_8_hours_and_grows_fastest_there_89_an_hour():
     assert all(yeast.growth(PAGE, n * PAGE.capacity / 100) < f.most_growth for n in range(101) if n != 50)
     # The room still free: all, half and none of it.
     assert yeast.growth(PAGE, PAGE.capacity) == 0.0
-    # Richards' yeast with 1.2 % of alcohol: 65 % of the control's.
-    assert f"{0.65 * PAGE.capacity:.0f}" == "432"
+    assert f"{RICHARDS_SHARE * PAGE.capacity:.0f}" == "432"
 
 
 def test_a_harvest_of_89_lasts_at_338_one_of_90_empties_the_flask():

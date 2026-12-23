@@ -1,5 +1,5 @@
-"""Why mountains have roots, checked: an iceberg of Lomonosov's ice, nine tenths under
-water; Tibet's crust as a lecture in Edmonton works it out, 82 km, and as thick as the
+"""Why mountains have roots, checked: an iceberg with the densities Wikipedia gives beside
+Lomonosov's explanation, nine tenths under water; Tibet's crust as a lecture in Edmonton works it out, 82 km, and as thick as the
 earthquakes find it; a kilometre off the top, a sixth of a kilometre lost, as Molnar and
 England reckon; the root of a mountain range twice as high as the Alps, against
 Schlunegger and Kissling's 30 km (derived); the time the mantle takes, King's 12,000

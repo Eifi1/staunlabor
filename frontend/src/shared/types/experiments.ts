@@ -3600,7 +3600,7 @@ export interface TransitRequest {
   noise_ppm: number;
 }
 
-// ── seeing sharply, near and far ────────────────────────────────────────────
+// ── when an eye sees sharply ────────────────────────────────────────────────
 
 /** The engine's `Eye` (`eye_accommodation.py`) and the page's start: how much
  *  longer the eyeball is than fits, its age, the glass, the book's distance, the

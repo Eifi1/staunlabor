@@ -6,8 +6,8 @@ florets, 21 and 34 from 92 on, 55 and 89 after that; the narrowest place, 84 % o
 honeycomb's distance on the golden angle, 58 % at 137.3° and 52 % at 137.6° with 21
 and 34 arms, and three arms at 120°; the golden angle the best of all hundredths of
 a degree, the Lucas angle the second; 137.49° to 137.52° for 55 and 89 round 1000
-florets; the 206 and 538 florets and the 88 % of the formula; the elements that find
-137.45° by themselves; the 768 counts on real heads; the search for the narrowest
+florets; the 206 and 538 florets of the formula, 223 and 566 reckoned exactly, and
+the 88 %; the elements that find 137.45° by themselves; the 768 counts on real heads; the search for the narrowest
 place against every pair; the refusals; and the checks' figures held to their words.
 """
 
@@ -109,12 +109,16 @@ def test_55_and_89_round_a_thousand_florets_need_137_49_to_137_52_degrees():
     assert seen == [137.49, 137.5, 137.51, 137.52]
 
 
-def test_a_set_sits_closest_at_206_florets_for_34_and_538_for_55_at_88_percent():
+def test_a_set_sits_closest_at_about_206_florets_for_34_and_538_for_55_at_88_percent():
     def best(m: int) -> float:
         return math.sqrt(5) * m**2 / (4 * math.pi)
 
     assert f"{best(34):.0f}" == "206" and f"{best(55):.0f}" == "538"
     assert f"{0.6**0.25:.2f}" == "0.88" and f"{p.HONEYCOMB:.3f}" == "1.905"
+    # Reckoned exactly it is a little later, where the distance hardly differs.
+    for m, exact in ((34, 223), (55, 566)):
+        assert min(range(m + 1, 1501), key=lambda n: p.apart(n, m, GOLDEN)) == exact
+        assert p.apart(round(best(m)), m, GOLDEN) == pytest.approx(p.apart(exact, m, GOLDEN), rel=0.002)
     for m in (13, 21, 34, 55, 89):
         least = min(p.apart(n, m, GOLDEN) for n in range(m + 1, 1501)) / p.HONEYCOMB
         assert least == pytest.approx(0.6**0.25, rel=0.004), m

@@ -27,7 +27,10 @@ a bit to either side is cut into ``BINS`` pieces; each piece's error is really t
 of ``N`` draws (:func:`scatter`), so more transits smooth the very same points. The
 signal is ``S = δ̄·√(N·T)/σ``, ``δ̄`` the mean loss from first to last touch (derived:
 the mean over the dip against its own error). Kepler's search took ``S ≥ 7.1`` and at
-least three transits (P. Tenenbaum et al., 2012, arXiv:1212.2915).
+least three transits (P. Tenenbaum et al., 2012, arXiv:1212.2915). The sum holds for noise
+that averages away perfectly: it gives Kepler 4.4 for one transit of an earth, where
+Wikipedia ("Kepler space telescope") has "only a 2.7 σ event, instead of the intended 4 σ",
+so seven transits instead of three, and "a mission lasting 7 to 8 years".
 
 **The instruments** (``INSTRUMENTS``). The 286 mm camera of 1999, 1.5 thousandths of a
 magnitude in five-minute means of two transits together, so ``√2`` more for one (D.

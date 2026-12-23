@@ -58,7 +58,7 @@ function setupFrom(current: Eye, setting: CheckSetting): Eye {
 }
 
 /**
- * Seeing sharply, near and far (`experiments.eye`): an eye in section before a
+ * When an eye sees sharply (`experiments.eye`): an eye in section before a
  * book and a mountain; the reader makes the eyeball longer or shorter, ages it,
  * moves the book and sets a glass before it, and sees what it sees. From the
  * browser port (`simulate/eye.ts`, held to the engine by `simulate.test.ts`). No

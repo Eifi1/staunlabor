@@ -96,11 +96,24 @@ def test_the_shorter_way_finds_what_trying_finds_with_a_table_of_the_root() -> N
     assert k.leaps(67_108_187, 2, 5).table == 8192
 
 
-def test_somebody_in_the_middle_shares_a_key_with_each_and_they_none() -> None:
+def test_a_base_is_weak_that_reaches_a_quarter_or_fewer_and_half_are_enough_for_a_large_prime() -> None:
+    # The page's rule: the two the words name are weak, 2 modulo 23 with its half is not.
+    assert k.order(31, 5) <= 30 / 4 and k.order(23, 22) <= 22 / 4
+    assert k.order(23, 2) == 22 / 2 > 22 / 4
+    # RFC 3526's base 2 reaches exactly half: (p − 1)/2 is (as good as surely) prime, so its order is that or 1.
+    half = (GROUP_14 - 1) // 2
+    assert pow(2, half, GROUP_14) == 1
+    assert half % 2 == 1 and all(pow(base, half - 1, half) == 1 for base in (2, 3, 5, 7))
+
+
+def test_somebody_in_the_middle_shares_a_key_with_each_and_they_none_but_by_chance() -> None:
     shown = k.figures(k.Exchange())
     assert shown.call_m == 11 == pow(5, 9, 23)
     assert shown.key_a == pow(shown.call_a, 9, 23) == 9
     assert shown.key_b == pow(shown.call_b, 9, 23) == 10
+    # The same number twice does happen: with m = 22 the forger hands out 1, whose powers are all 1.
+    alike = k.figures(k.Exchange(m=22))
+    assert (alike.call_m, alike.key_a, alike.key_b) == (1, 1, 1)
 
 
 def test_the_contest_s_primes_are_the_largest_safe_ones_with_their_least_primitive_root() -> None:

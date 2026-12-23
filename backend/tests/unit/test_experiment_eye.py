@@ -1,4 +1,4 @@
-"""The engine of seeing sharply against what its page states.
+"""The engine of when an eye sees sharply against what its page states.
 
 Every figure in the page's catalogue sentences is asserted here: the reduced eye's
 22.22 mm; −2.58 and 2.83 dioptres for a millimetre too much and too little, −3.79
@@ -7,6 +7,7 @@ for the start's 1.5 mm; the lens's 15.5, 9.5, 5 and 0.5 dioptres at 10, 30, 45 a
 near and far points; the blur of 52 minutes of arc, 1.7 moons and 0.27 mm, and 13
 through a hole; the glass of −3.97, ground as −4, and the 3.75 for reading at 60;
 the windows of 9.5 and 10.4 dioptres; a dioptre's half acuity; the measured lens;
+what instruments find at 40, by Anderson's two fits;
 the refusals; and the checks' figures held to their words.
 """
 
@@ -27,6 +28,14 @@ PAGE = eye.Eye()
 MOUNTAIN = replace(PAGE, looks_at="mountain")
 FITS = replace(PAGE, extra_mm=0.0)
 LONG = replace(PAGE, extra_mm=-1.0)
+
+#: What instruments find the lens to add at 40, dioptres: the two fits in the abstract of
+#: H. A. Anderson and others, Invest. Ophthalmol. Vis. Sci. 49, 2919 (2008), doi 10.1167/iovs.07-1492,
+#: to their own 140 people of 3 to 40 years and to those with earlier studies' up to 70.
+MEASURED_AT_40_D = (7.33 - 0.0035 * (40 - 3) ** 2, 7.083 / (1 + math.exp(0.2031 * (40 - 36.2) - 0.6109)))
+#: The standard deviation of the front radius at 3 dioptres, mm, and the people measured (Xiang and
+#: others 2021: 23 recruited, one excluded).
+LENS_SPREAD_MM, LENS_PEOPLE = 1.16, 22
 
 
 def _cm(metres: float | None, digits: int = 1) -> str:
@@ -59,6 +68,8 @@ def test_light_from_25_cm_spreads_by_4_dioptres_and_from_a_metre_by_one():
 def test_the_lens_adds_less_with_every_year():
     assert [round(eye.amplitude_d(age), 9) for age in (10, 30, 45, 60)] == [15.5, 9.5, 5.0, 0.5]
     assert eye.amplitude_d(80) == 0
+    # What people still call sharp at 40, and what instruments find.
+    assert f"{eye.amplitude_d(40):.1f}" == "6.5" and [f"{d:.1f}" for d in MEASURED_AT_40_D] == ["2.5", "3.3"]
     # The fitting eye's book at 25 cm: sharp until 48, no longer at 49.
     assert eye.amplitude_d(48) >= 4 > eye.amplitude_d(49)
     at_48, at_49 = (eye_figures(replace(FITS, age=age)).book.missing_d for age in (48.0, 49.0))
@@ -187,5 +198,9 @@ def test_the_checks_find_what_their_words_say():
     assert f"{found['fits']:.2f}" == "22.22" and f"{found['longer']:.2f}" == "0.38"
     assert f"{found['thirty']:.1f}" == "10.5" and f"{found['glasses']:.2f}" == "-8.85"
     assert f"{found['blur']:.1f}" == "5.8" and f"{found['lens']:.2f}" == "9.52"
+    # The lens is allowed the standard error of the people measured.
+    allowed = LENS_SPREAD_MM / math.sqrt(LENS_PEOPLE)
+    lens = next(r for r in results("eye") if r.key == "lens")
+    assert f"{allowed:.2f}" == "0.25" and lens.tolerance * lens.expected == pytest.approx(allowed, abs=0.001)
     # The blur reckoned by hand, without the glass's 12 mm.
     assert f"{60 * math.degrees(0.00334 * 0.5):.1f}" == "5.7"

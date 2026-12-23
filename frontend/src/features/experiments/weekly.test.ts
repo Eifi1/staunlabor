@@ -92,8 +92,8 @@ describe("the experiment of the week", () => {
     weeks.forEach((exhibit, week) => {
       seen.add(exhibit);
       for (const topic of topicsOf.get(exhibit) ?? []) about.set(topic, (about.get(topic) ?? 0) + 1);
-      // By then the rule has had a turn at every topic. A small topic (six or
-      // eight exhibits) runs out before the others and waits for the next turn.
+      // By then the rule has had a turn at every topic. A small topic (twelve
+      // to fifteen exhibits) runs out before the others and waits for the next turn.
       if (week >= shownBefore + TOPICS.length) {
         const waiting = TOPICS.filter((topic) =>
           EXHIBITS.some((entry) => !seen.has(entry.exhibit) && entry.topics.includes(topic)),

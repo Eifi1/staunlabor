@@ -29,6 +29,13 @@ pytestmark = pytest.mark.unit
 PAGE = sleep.Sleeper()
 USUAL = replace(PAGE, what="usual")
 
+#: Six men's sleepiness in a night without sleep, by the hour, "extremely alert" = 1 to "extremely
+#: sleepy" = 13: read off the broken curve of Åkerstedt and Gillberg 1981, Fig. 7, by this site.
+RATED_FROM, RATED_TO = 1, 13
+RATED = {"early morning": 10.8, "towards noon": 6.5}
+#: Randy Gardner in January 1964: hours awake, and hours slept then, by his own words "just over 14".
+GARDNER_AWAKE_H, GARDNER_SLEPT_H = 264, 14
+
 
 def _clock(hour: float) -> str:
     """The hour as the page writes it, to the nearest minute."""
@@ -97,6 +104,9 @@ def test_one_is_more_awake_at_noon_than_at_five_after_a_night_without_sleep():
     least = min(range(most, len(minutes)), key=over.__getitem__)
     assert (_clock(minutes[most]), f"{100 * over[most]:.0f}") == ("5:41", "18")
     assert (_clock(minutes[least]), f"{100 * over[least]:.0f}") == ("11:46", "3")
+    # The men in Stockholm felt it the same way round: almost 11 of 13, then about 6½.
+    assert RATED_FROM < RATED["towards noon"] < RATED["early morning"] < RATED_TO
+    assert f"{RATED['early morning']:.0f}" == "11" and RATED["towards noon"] == 6.5
     # The pressure itself never falls in all these hours.
     pressures = [sleep.pressure(PAGE, stretches, t) for t in minutes]
     assert pressures == sorted(pressures)
@@ -175,10 +185,11 @@ def test_what_the_model_gets_wrong_is_as_the_page_says():
     hours = [48 + 13 + i / 10 for i in range(99)]
     over = [sleep.sleepiness(USUAL, stretches, t) for t in hours]
     assert over == sorted(over)
-    # Randy Gardner's 14 hours after 264 awake, with the pressure at its very limit.
+    # Randy Gardner, with the pressure at its very limit: he slept far longer than the model lets him.
+    assert 1 - math.exp(-GARDNER_AWAKE_H / PAGE.rise_h) > 0.999999
     for bed in (5.0, 6.0, 7.0):
         woken = sleep._meets(USUAL, 240 + bed, 1.0, True, 400.0)
-        assert 5 < woken - 240 - bed < 5.7
+        assert 5 < woken - 240 - bed < 5.7 < GARDNER_SLEPT_H
 
 
 def test_the_third_harmonic_as_printed_by_skeldon_wakes_one_five_minutes_earlier(monkeypatch):

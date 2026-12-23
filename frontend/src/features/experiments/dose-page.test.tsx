@@ -97,9 +97,9 @@ describe("how long the coffee lasts", () => {
       // Three hours a second from 06:00: four and a half seconds are 19:30, just past the third cup.
       act(() => fireEvent.click(screen.getByRole("button", { name: "Start" })));
       await act(async () => void vi.advanceTimersByTime(4500));
-      expect(status()).toMatch(/more than the 100 mg/);
+      expect(status()).toMatch(/more than a cup of 100 mg/);
       await act(async () => void vi.advanceTimersByTime(1000));
-      expect(status()).toMatch(/less than the 100 mg/);
+      expect(status()).toMatch(/less than a cup of 100 mg/);
     } finally {
       vi.useRealTimers();
     }

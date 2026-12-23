@@ -18,10 +18,11 @@ the same place from nine NAND gates and nothing else (Wikipedia, ibid. and
 place's carry the next one's third wire: a ripple-carry adder. Every gate takes
 one step of time: after a step its output is what its inputs were before it.
 From any state the row comes to rest, since no wire leads back; on the way the
-lamps show numbers that are no sum of anything. Along the longest path from a
-switch to a lamp stand ``2·n + 1`` gates (Wikipedia: ``(2n + 1)·D``, 65 for 32
-places), so no change of the switches takes longer; :func:`longest_way` is a
-change that does take that long.
+lamps show numbers that are no sum of anything. With five gates a place, along
+the longest path from a switch to a lamp stand ``2·n + 1`` gates (Wikipedia:
+``(2n + 1)·D``, 65 for 32 places), so no change of the switches takes longer;
+:func:`longest_way` is a change that does take that long. Nine NAND a place take
+more, 12 steps for four places against 9.
 
 **What four lamps can say** (:func:`figures`). Without the last carry the row
 counts modulo ``2ⁿ``: ``A + B + c₀ = 2ⁿ·cₙ + S``. Read as two's complement
@@ -34,7 +35,8 @@ is under ``−2ⁿ⁻¹`` or over ``2ⁿ⁻¹ − 1``.
 begins at a place where both digits are 1 and runs on through every place
 where just one is. Over all pairs of ``n``-place numbers the longest such run
 is on average ``aₙ = Σ pₙ(v)`` places long, with ``pₙ(v) = pₙ₋₁(v) +
-(1 − pₙ₋ᵥ(v))/2ᵛ⁺¹`` and no more than ``log₂ n`` (A. W. Burks, H. H. Goldstine,
+(1 − pₙ₋ᵥ(v))/2ᵛ⁺¹`` (nought where ``v > n``) and, from two places on, no more
+than ``log₂ n`` (A. W. Burks, H. H. Goldstine,
 J. von Neumann, *Preliminary discussion of the logical design of an electronic
 computing instrument*, 1946, §5.6; for the 40 places of their machine they give
 4.62). Two numbers are drawn with Mulberry32 (written again here, as in the

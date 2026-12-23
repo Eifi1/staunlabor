@@ -41,16 +41,17 @@ export function clockOf(hour: number): string {
 }
 
 /** The body's own drawing in its units: the cup, the stomach, the body. */
-const BODY = { width: 320, height: 240, cup: 54, stomach: 150, body: 206, left: 28, right: 292 };
+const BODY = { width: 320, height: 256, cup: 48, stomach: 134, body: 194, left: 28, right: 292 };
 
-/** A bar as full as `share` of it, drawn from the left. */
-function Bar({ y, share, hue, label }: { y: number; share: number; hue: string; label: string }) {
+/** A bar as full as `share` of it, drawn from the left, its words above it (on the
+ *  filled part they would hardly be read), from `from` on. */
+function Bar({ y, share, hue, label, from }: { y: number; share: number; hue: string; label: string; from: number }) {
   const full = BODY.right - BODY.left;
   return (
     <g>
       <rect x={BODY.left} y={y} width={full} height={26} rx={6} fill="none" stroke="currentColor" strokeWidth={1.5} />
       <rect x={BODY.left} y={y} width={Math.max(0, Math.min(1, share)) * full} height={26} rx={6} fill={hue} />
-      <text x={BODY.left + 6} y={y + 18} fontSize={12} className="fill-current">
+      <text x={from} y={y - 7} fontSize={12} className="fill-current">
         {label}
       </text>
     </g>
@@ -94,7 +95,7 @@ export function BodyView({ d, shown, hour }: { d: Day; shown: DoseFigures; hour:
           strokeWidth={1.5}
         />
         <path
-          d={`M${BODY.left + 48},${BODY.cup + 10} q12,0 12,12 v${BODY.stomach - BODY.cup - 34}`}
+          d={`M${BODY.left + 48},${BODY.cup + 10} q12,0 12,12 v${BODY.stomach - BODY.cup - 22}`}
           fill="none"
           stroke="currentColor"
           strokeWidth={1.5}
@@ -104,12 +105,24 @@ export function BodyView({ d, shown, hour }: { d: Day; shown: DoseFigures; hour:
       <text x={BODY.left + 62} y={BODY.cup + 20} fontSize={12} className="fill-current">
         {v("cup", { mg: n(0.99 * d.mg, 0) })}
       </text>
-      <Bar y={BODY.stomach} share={waiting / most} hue={hue(AGAIN_HUE)} label={v("stomach", { mg: n(waiting, 0) })} />
-      <Bar y={BODY.body} share={inside / most} hue={hue(DRINK_HUE)} label={v("body", { mg: n(inside, 0) })} />
-      <text x={BODY.left} y={BODY.stomach - 10} fontSize={12} fontWeight={600} fill={hue(DRINK_HUE)}>
+      <Bar
+        y={BODY.stomach}
+        share={waiting / most}
+        hue={hue(AGAIN_HUE)}
+        label={v("stomach", { mg: n(waiting, 0) })}
+        from={BODY.left + 70}
+      />
+      <Bar
+        y={BODY.body}
+        share={inside / most}
+        hue={hue(DRINK_HUE)}
+        label={v("body", { mg: n(inside, 0) })}
+        from={BODY.left}
+      />
+      <text x={BODY.left} y={BODY.body + 43} fontSize={12} fontWeight={600} fill={hue(DRINK_HUE)}>
         {v("level", { level: n(level, 2) })}
       </text>
-      <text x={BODY.right} y={BODY.stomach - 10} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={BODY.right} y={BODY.body + 43} fontSize={11} textAnchor="end" className="fill-current">
         {inside >= WAKEFUL_MG ? v("over") : v("under")}
       </text>
     </svg>

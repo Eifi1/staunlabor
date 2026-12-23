@@ -3,8 +3,8 @@
  * engine's (`src/test/experiments.ts`), the sums the port's (held to the engine
  * by `simulate.test.ts`): the room, the clock, the paint and the jumps, every
  * equation explained; the listener's tries, wrong and right; the reader as the
- * listener, the secrets hidden until found; somebody who swaps the numbers; a
- * weak base; the larger primes, real and estimated; the check cases' "Set it
+ * listener, the secrets hidden until found; somebody who swaps the numbers, both
+ * keys alike by chance too; a base that reaches half the numbers and a weak one; the larger primes, real and estimated; the check cases' "Set it
  * up"; and the preview.
  */
 import { beforeEach, describe, expect, it } from "vitest";
@@ -95,6 +95,31 @@ describe("a secret agreed in public", () => {
     expect(tile(K.figures.key)).toContain(K.figures.no_key);
     setSlider(P.m, 1);
     await waitFor(() => expect(screen.getAllByText("M = 5")).toHaveLength(2));
+  });
+
+  it("does not deny a common number where the forger's two keys happen to be the same", async () => {
+    renderWithProviders(<KeysPage />);
+    await ready();
+    choose(P.middles.forges);
+    await screen.findByRole("img", { name: K.view_room.forges });
+    // m = 22, the slider's end: M = 1, and every power of 1 is 1.
+    setSlider(P.m, 22);
+    await waitFor(() => expect(status(0)).toBe(fill(P.status.forged_same, { a: 1 })));
+    expect(tile(K.figures.key)).toContain(K.figures.same_key);
+    expect(tile(K.figures.key)).toMatch(/\d/);
+    expect(tile(K.figures.key)).not.toContain(K.figures.no_key);
+    setSlider(P.m, 9);
+    await waitFor(() => expect(status(0)).toBe(fill(P.status.forged, { a: 9, b: 10 })));
+  });
+
+  it("calls a base weak that reaches a quarter of the numbers or fewer, not one that reaches half", async () => {
+    renderWithProviders(<KeysPage />);
+    await ready();
+    setSlider(P.g, 2);
+    await waitFor(() => expect(tile(K.figures.order)).toContain(fill(K.figures.order_some, { most: 22 })));
+    expect(tile(K.figures.order)).toContain("11");
+    setSlider(P.g, 22);
+    await waitFor(() => expect(tile(K.figures.order)).toContain(fill(K.figures.order_weak, { most: 22 })));
   });
 
   it("moves from prime to prime, and names a base that reaches few numbers", async () => {

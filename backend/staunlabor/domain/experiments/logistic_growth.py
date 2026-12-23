@@ -34,8 +34,9 @@ for ``w虏 > 0``, ``r路s/K`` for ``w虏 = 0`` and ``tan(r路v路s/K)/v``, ``v虏 = 鈭
 upper draws the stock to it, below the lower it runs out; above ``r路K/4`` it
 always does. :func:`empty_after` is when.
 
-**What it leaves out.** Why the growth stops: Gause and Richards found the
-yeast's own alcohol, which kills the young buds while there is still sugar left;
+**What it leaves out.** Why the growth stops: Richards (1928) and Gause put it down
+to the yeast's own alcohol, which kills the young buds while there is still sugar
+left, and Klem (1933), as Gause reports, saw no effect of so little alcohol;
 here that is only the number ``K``, fixed for good. So the model lets a harvested
 flask grow back at once, where a real one keeps its alcohol: the harvest is the
 model of a fish stock or a forest, for which it is used, not of a brewer's

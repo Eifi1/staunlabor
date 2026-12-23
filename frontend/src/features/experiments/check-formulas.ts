@@ -12745,7 +12745,8 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
         { tex: "r", key: "yeast_r", unit: "1/h" },
       ],
     },
-  },  parallax: {
+  },
+  parallax: {
     bessel: {
       tex: String.raw`d = \frac{1\ \text{au}}{\tan p} = \frac{1\ \text{au}}{\tan 0.3136''}`,
       symbols: [
@@ -12843,9 +12844,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   drift: {
     four: {
       tex: String.raw`b_1 = 1 - \frac{2}{16} = \frac{14}{16}`,
-      symbols: [
-        { tex: "b_1", key: "drift_b1", unit: "%" },
-      ],
+      symbols: [{ tex: "b_1", key: "drift_b1", unit: "%" }],
     },
     spread: {
       tex: String.raw`\sigma^2 = x_0\,(1 - x_0)\left[1 - \left(1 - \frac{1}{2N}\right)^{g}\right]`,

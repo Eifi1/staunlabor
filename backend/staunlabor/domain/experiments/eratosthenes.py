@@ -53,6 +53,13 @@ on the disc its shadow is ``tan z₁ + D₁₃/H``, along a straight line, on th
 European eTwinning project "Eratosthenes 2024", and in Wikipedia's "Flat Earth"
 (the Huainanzi reckoned the sun's height so, in the 2nd century BC).
 
+**What the reading can explain** (:func:`disc_slack_m`). The disc's third shadow is
+drawn out from two shadows that are read no better than the third: ``s₃ = (1 − a)·s₁ +
+a·s₂`` with ``a = D₁₃/D``. So a disc fits all three as long as the two third shadows
+differ by no more than ``e·(1 + |a| + |1 − a|)``, and only beyond that is it refuted
+(derived). In Hamburg 49 mm stand against 42 at 5 mm of error, in St Petersburg 95
+against 51: the page starts with the third stick there.
+
 **The rays are not quite parallel** (:func:`ray_spread_deg`). Seen from the
 ground the sun, one astronomical unit off, stands further from straight up than
 from the earth's centre, by ``atan(R·sin z/(au − R·cos z))``, 8.8″ at most;
@@ -63,7 +70,8 @@ page's shadows leave it out.
 further west), Wikipedia's coordinates, on the summer solstice of 240 BC: the
 axis's tilt, 23.44° now and shrinking by 46.8″ a century ("Axial tilt"), was
 23.73° then, so the sun stood straight over 23.73° N and a metre's stick in
-Syene did throw a shadow, of 6 mm.
+Syene did throw a shadow, of 6 mm. The third stick stands as far north as St Petersburg
+(59°56′15″ N), whose 30.3° E are nearly Alexandria's.
 
 **What it leaves out.** The air, which bends the light and lifts a low sun; the
 hills; sticks that lean; an error in the ground's length; the difference between
@@ -105,6 +113,8 @@ LEAST_APART_DEG = 1.0
 MOST_EAST_DEG = 60.0
 #: The worst reading, mm.
 MOST_ERROR_MM = 50.0
+#: Two shadows closer than this are the same one, rounded, m.
+SAME_M = 1e-9
 
 
 @dataclass(frozen=True)
@@ -117,7 +127,7 @@ class Trial:
     #: How far the northern stick stands east of the southern one, degrees.
     east_deg: float = -3.0
     #: φ₃: the third stick, on the southern one's meridian.
-    third_deg: float = 53.55
+    third_deg: float = 59.9375
     #: δ: where the sun stands straight overhead at noon.
     sun_deg: float = 23.73
     #: e: how well a shadow is read, mm either way.
@@ -232,6 +242,13 @@ def disc_shadow_m(t: Trial, lat_deg: float) -> float:
     return s1 + STICK_M * meridian_m(t.south_deg, lat_deg) / disc_sun_m(t)
 
 
+def disc_slack_m(t: Trial) -> float:
+    """``e·(1 + |a| + |1 − a|)``, ``a = D₁₃/D``: how far apart the third shadow and the
+    disc's can lie by wrong readings alone, all three wrong the worst way."""
+    a = meridian_m(t.south_deg, t.third_deg) / meridian_m(t.south_deg, t.north_deg)
+    return t.error_mm / 1000 * (1 + abs(a) + abs(1 - a))
+
+
 def ray_spread_deg(t: Trial) -> float:
     """How much the angle between the two shadows grows because the sun is not
     endlessly far: the difference of ``atan(R·sin z/(au − R·cos z))``."""
@@ -272,6 +289,9 @@ class EratosthenesFigures:
     #: The disc: its sun's height, and the third shadow it expects.
     disc_sun_m: float
     disc_third_m: float
+    #: How much of the difference wrong readings explain, and whether it is more than that.
+    disc_slack_m: float
+    disc_fails: bool
     #: How much further apart the shadows' angles are for the sun's real distance.
     ray_spread_deg: float
 
@@ -284,6 +304,7 @@ def figures(t: Trial) -> EratosthenesFigures:
     ground = ground_m(t)
     girth = girth_m(ground, apart)
     low, high = girth_range_m(t)
+    disc_third, slack = disc_shadow_m(t, t.third_deg), disc_slack_m(t)
     return EratosthenesFigures(
         south_shadow_m=shadow_m(south),
         north_shadow_m=shadow_m(north),
@@ -305,6 +326,8 @@ def figures(t: Trial) -> EratosthenesFigures:
         noon_later_min=0.0 - NOON_MIN_DEG * t.east_deg,
         blur_m=blur_m(north),
         disc_sun_m=disc_sun_m(t),
-        disc_third_m=disc_shadow_m(t, t.third_deg),
+        disc_third_m=disc_third,
+        disc_slack_m=slack,
+        disc_fails=abs(shadow_m(third) - disc_third) > slack + SAME_M,
         ray_spread_deg=ray_spread_deg(t),
     )

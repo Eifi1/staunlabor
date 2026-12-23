@@ -92,6 +92,23 @@ def test_no_change_of_the_switches_takes_longer_than_two_steps_a_place_and_one()
     assert len(e.way("five", S(14, 0, 1), S(15, 0, 1))) == 9
 
 
+def test_nine_nand_a_place_take_three_steps_more_twelve_for_four_places() -> None:
+    def longest_path(width: int) -> int:
+        """The gates on the longest path of the row: no change can take more steps."""
+        made, carry, longest = e.BUILDS["nand"], 0, 0
+        for _ in range(width):
+            depth = {"a": 0, "b": 0, "c": carry}
+            for name, gate in made.gates.items():
+                depth[name] = 1 + max(depth[gate.first], depth[gate.second])
+            longest = max(longest, *depth.values())
+            carry = depth[made.carry]
+        return longest
+
+    assert longest_path(4) == 12 == e.worst_steps(4) + 3
+    # And one change does take them: 1 + 15 and one more, the first number's last switch thrown off.
+    assert len(e.way("nand", S(1, 15, 1), S(0, 15, 1))) == 12
+
+
 def test_a_row_disturbed_on_its_way_still_comes_to_the_right_rest() -> None:
     a, b = e.digits(15, 4), e.digits(1, 4)
     midway = e.run("five", e.settled("five", a, e.digits(0, 4), 0), a, b, 0)[3]
@@ -128,8 +145,10 @@ def test_the_average_of_the_longest_carry_is_that_of_all_pairs_and_under_the_log
         all_pairs = itertools.product(itertools.product((0, 1), repeat=width), repeat=2)
         longest = [max((r.length for r in e.carry_runs(a, b)), default=0) for a, b in all_pairs]
         assert e.mean_longest(width) == pytest.approx(sum(longest) / len(longest), abs=1e-12)
-    for width in range(1, e.MOST_WIDTH + 1):
-        assert e.mean_longest(width) <= max(0.25, math.log2(width))
+    # The report's bound holds from two places on; a single one averages 1/4, over log₂ 1 = 0.
+    assert e.mean_longest(1) == 0.25
+    for width in range(2, e.MOST_WIDTH + 1):
+        assert e.mean_longest(width) <= math.log2(width)
     assert [round(e.mean_longest(n), 1) for n in (4, 32, 40, 64)] == [1.2, 4.3, 4.6, 5.3]
     assert e.mean_longest(40) == pytest.approx(4.62, abs=0.005)
     # Twice as many places: about one more.

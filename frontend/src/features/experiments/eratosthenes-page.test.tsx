@@ -4,7 +4,7 @@
  * trick's chart, every equation explained; Syene and Alexandria's 39,893 km at
  * the start; the day dropping out; 5000 stadia bringing the sticks back to
  * Egypt and leaving when one is moved; the disc refuted by the third stick, and
- * not where it stands too near; the check cases' "Set it up"; and the preview.
+ * not where it stands too near or the shadows are read too badly; the check cases' "Set it up"; and the preview.
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
@@ -79,9 +79,14 @@ describe("how big is the earth", () => {
     await globe();
     pick(P.world_disc);
     await screen.findByRole("img", { name: M.view_disc });
-    expect(status()).toBe(fill(P.status.disc_fails, { height: "6,311", disc: "52.4", ball: "57.3" }));
-    expect(screen.getByText(fill(M.scene.expected, { length: "52.4 cm" }))).toBeInTheDocument();
+    expect(status()).toBe(fill(P.status.disc_fails, { height: "6,311", disc: "63.7", ball: "73.2", slack: "5.1" }));
+    expect(screen.getByText(fill(M.scene.expected, { length: "63.7 cm" }))).toBeInTheDocument();
     setSlider(P.third, "32");
+    await waitFor(() => expect(status()).toMatch(/cannot be told apart/));
+    // In Hamburg 5 mm of error leave the verdict standing, 6 mm no longer.
+    setSlider(P.third, "53.6");
+    await waitFor(() => expect(status()).toMatch(/refuted/));
+    setSlider(P.error, "6");
     await waitFor(() => expect(status()).toMatch(/cannot be told apart/));
   });
 

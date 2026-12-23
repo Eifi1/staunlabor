@@ -238,7 +238,7 @@ function DoseControls({
   const p = (key: string) => t(`experiments.dose.play.${key}`);
   const piles = shown.bed_mg_per_l > 0 ? 100 * (shown.settled_bed_mg_per_l / shown.bed_mg_per_l - 1) : null;
   const cups = cupHours(day);
-  // How long the body stays over the dose that costs sleep, after the last cup.
+  // How long the body stays over a cup of 100 mg, after the last cup.
   const awake = shown.quiet_h === null || cups.length === 0 ? null : shown.quiet_h - cups[cups.length - 1];
   return (
     <>

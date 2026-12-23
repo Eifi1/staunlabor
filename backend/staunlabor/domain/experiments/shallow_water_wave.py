@@ -28,8 +28,8 @@ ends let waves out.
 
 **The sea wave beside it** (:func:`shoaling`). A wave of the wind, 8 s from crest to
 crest, keeps its energy's flow ``c_g·H²`` as well, but in deep water its speed does
-not hang on the depth, so it first gets a little lower and rises only in the last
-metres.
+not hang on the depth. It feels the floor from some 50 m on, half its length, gets a
+little lower first and rises only just before the beach.
 
 **What it leaves out.** The wave must stay low against the depth: ``SMALL``, a tenth
 of it, is this page's own line, and :func:`least_depth` says where it is crossed.

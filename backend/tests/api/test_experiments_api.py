@@ -841,7 +841,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "south_deg": 24.0889,
         "north_deg": 31.1975,
         "east_deg": -3.0,
-        "third_deg": 53.55,
+        "third_deg": 59.9375,
         "sun_deg": 23.73,
         "error_mm": 5.0,
         "measure": "north",

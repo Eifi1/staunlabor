@@ -465,7 +465,7 @@ oxygen_binding = importlib.import_module("staunlabor.domain.experiments.oxygen_b
 caffeine_kinetics = importlib.import_module("staunlabor.domain.experiments.caffeine_kinetics")
 # Why one gets tired: the page's name is ``sleep``, the engine's module ``sleep_two_process``.
 sleep_two_process = importlib.import_module("staunlabor.domain.experiments.sleep_two_process")
-# Seeing sharply, near and far: the page's name is ``eye``, the engine's module ``eye_accommodation``.
+# When an eye sees sharply: the page's name is ``eye``, the engine's module ``eye_accommodation``.
 eye_accommodation = importlib.import_module("staunlabor.domain.experiments.eye_accommodation")
 
 TARGET = ROOT / "frontend/src/features/experiments/simulate/engine-cases.json"
@@ -16764,7 +16764,20 @@ def _transit_cases(out: dict[str, Any]) -> None:
     }
 
 
+def only(exhibit: str) -> str:
+    """The file as it stands with one exhibit's part worked out anew: seconds
+    against the five minutes of the whole, which several builders queued for. The
+    exhibit's cases are ``_<exhibit>_cases(out)``; the whole run still decides the
+    order, and the test compares the content."""
+    part: dict[str, Any] = {"constants": {}}
+    globals()[f"_{exhibit}_cases"](part)
+    whole = json.loads(TARGET.read_text(encoding="utf-8"))
+    whole["constants"].update(part.pop("constants"))
+    whole.update(part)
+    return json.dumps(whole, indent=1, ensure_ascii=False) + "\n"
+
+
 if __name__ == "__main__":
     TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(serialised(), encoding="utf-8")
+    TARGET.write_text(only(sys.argv[2]) if sys.argv[1:2] == ["--only"] else serialised(), encoding="utf-8")
     sys.stdout.write(f"wrote {TARGET}\n")

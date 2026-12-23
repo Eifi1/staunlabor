@@ -1,8 +1,8 @@
-"""Seeing sharply, near and far, checked: where parallel light meets in Emsley's
+"""When an eye sees sharply, checked: where parallel light meets in Emsley's
 eye; how much longer a short-sighted eye is a dioptre, against 88 eyes measured in
 a scanner; the near point at thirty, against Duane's; the glass that stands in for
 a contact lens; the disc a point becomes with half a dioptre missing; and the
-front of the lens at three dioptres, against 23 people's.
+front of the lens at three dioptres, against 22 people's.
 
 The task's references were written from memory. Emsley's *Visual Optics* (1955)
 and Atchison and Smith's *Optics of the Human Eye* are books and were not read:
@@ -154,8 +154,8 @@ CASES: tuple[Case, ...] = (
         expected=lambda: 9.75,
         # The curvature halfway between 1/11.02 and 1/8.38: 9.52 mm.
         measured=lambda: _figures(_THIRD).front_mm,
-        # The standard error of 23 people's mean, 1.16/√23 = 0.24 mm.
-        tolerance=0.025,
+        # The standard error of 22 people's mean (23 were recruited, one left out), 1.16/√22 = 0.25 mm.
+        tolerance=0.0253,
         sources=(_LENS,),
         setting=_THIRD,
     ),

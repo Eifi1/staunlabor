@@ -58,6 +58,9 @@ def test_most_of_the_way_down_the_ice_rides_along() -> None:
     assert m.creep_m_a(START, 400.0) / m.creep_m_a(START, 0.0) == pytest.approx(m.shape(m.GLEN, 0.5))
     assert round(100 * (1 - m.shape(m.GLEN, 50 / 137)), 1) == 1.8
     assert round(100 * (1 - m.shape(m.HONEY, 50 / 137))) == 13
+    # Perutz's tube came 38 m along from August 1948 to October 1949, some ten times the slab's 3.3 m a year.
+    firn = surface(m.Glacier(137.0, 4.0, 0.0, 0.0, False))
+    assert f"{firn:.1f}" == "3.3" and round(38 / (14 / 12) / firn) == 10
     assert (800 / 50) ** 2 == 256, "a sixteenth of the stress is 256 times the viscosity"
 
 

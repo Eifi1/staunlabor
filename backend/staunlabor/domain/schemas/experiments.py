@@ -4341,7 +4341,7 @@ class EratosthenesIn(_In):
     south_deg: float = Field(ge=-65, le=65, default=24.0889)
     north_deg: float = Field(ge=-65, le=65, default=31.1975)
     east_deg: float = Field(ge=-60, le=60, default=-3.0)
-    third_deg: float = Field(ge=-65, le=65, default=53.55)
+    third_deg: float = Field(ge=-65, le=65, default=59.9375)
     sun_deg: float = Field(ge=-24, le=24, default=23.73)
     error_mm: float = Field(ge=0, le=50, default=5.0)
     measure: Literal["north", "direct", "stadia"] = "north"
@@ -4364,7 +4364,7 @@ class YeastIn(_In):
     harvest_from_h: float = Field(ge=0, le=1_000, default=18.0)
 
 
-# ── seeing sharply, near and far ─────────────────────────────────────────────
+# ── when an eye sees sharply ─────────────────────────────────────────────────
 # No route: the page asks the port (``simulate/eye.ts``).
 
 
@@ -4639,7 +4639,7 @@ class TransitIn(_In):
     the error of an hour's mean brightness, millionths, as the camera of 1999 had it."""
 
     world: Literal["osiris", "pegasi", "trappist", "earth", "jupiter"] = "osiris"
-    noise_ppm: float = Field(ge=1, le=10_000, default=564.0)
+    noise_ppm: float = Field(ge=1, le=10_000, default=564.0158567174366)
 
 
 # ── the pages' starting point ────────────────────────────────────────────────

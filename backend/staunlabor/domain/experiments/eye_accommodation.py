@@ -1,4 +1,4 @@
-"""Seeing sharply, near and far (the page ``eye``): where the light of a book
+"""When an eye sees sharply (the page ``eye``): where the light of a book
 and of a mountain comes together in an eye, and how wide a blur it leaves on the
 retina where it does not meet there.
 
@@ -23,7 +23,7 @@ on the retina ``p·L·ΔD/n`` (derived, similar triangles). The acuity left is
 Blendowske's ``1/(1 + ΔD²)``, fitted to eyes with pupils of 2 to 5 mm; outside
 that it is not given.
 
-**The lens** (:func:`lens_shape`). Its radii and thickness are measurements on 23
+**The lens** (:func:`lens_shape`). Its radii and thickness are measurements on 22
 people of 30 to 40 (Xiang and others 2021) at 0 and 6 dioptres, the curvatures
 ``1/R`` taken as straight lines between and beyond, since a surface's power
 goes as its curvature. They are for the drawing: the focus above is reckoned
@@ -33,7 +33,8 @@ without them.
 point is a point here; astigmatism; a cornea or a lens too strong or too weak,
 the other way to be short- or long-sighted; that the pupil narrows for a near
 thing; the depth of focus in Hofstetter's average, which was measured by what
-people called sharp: instruments find much less (Anderson and others 2008).
+people called sharp: instruments find much less, 2.5 to 3.3 dioptres
+at 40 (Anderson and others 2008, by which of their two fits).
 Distances are counted from the cornea, where the model's surface stands 1.67 mm
 behind it. No advice for anybody's eyes.
 """

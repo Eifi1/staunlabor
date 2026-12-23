@@ -6,7 +6,7 @@ fiftieth and 250,000 stadia; Syene's 6 mm of shadow in 240 BC and Alexandria's
 843 km from place to place and their 42,706 km; the stadion from 150 to 210 m;
 Lugano and Hamburg on any day of the year; the reading's 5 mm; the wider the
 sticks stand apart, the better; the disc's sun, 6311 km up and at another height
-every season, and the third stick that gives it away; the rays' 1.1″; the
+every season, and the third stick that gives it away, as far as the reading lets it; the rays' 1.1″; the
 meridian against Wikipedia's series and its own quarter; the refusals; and the
 checks' figures held to their words.
 """
@@ -121,19 +121,44 @@ def test_a_near_sun_over_a_disc_throws_the_same_two_shadows_and_the_third_stick_
     # The disc fits both sticks, by construction.
     assert eratosthenes.disc_shadow_m(PAGE, PAGE.south_deg) == pytest.approx(f.south_shadow_m, rel=1e-12)
     assert eratosthenes.disc_shadow_m(PAGE, PAGE.north_deg) == pytest.approx(f.north_shadow_m, rel=1e-12)
-    # In Hamburg the ball throws 57.3 cm, the disc 52.4.
-    assert f"{100 * f.third_shadow_m:.1f}" == "57.3" and f"{100 * f.disc_third_m:.1f}" == "52.4"
-    # 49 mm between them, almost ten times a reading's 5 mm.
-    assert round(1000 * (f.third_shadow_m - f.disc_third_m)) == 49
-    # At 65° north 87.8 against 72.7 cm.
-    assert f"{100 * eratosthenes.shadow_m(65 - 23.73):.1f}" == "87.8"
-    assert f"{100 * eratosthenes.disc_shadow_m(PAGE, 65.0):.1f}" == "72.7"
+    # In St Petersburg the ball throws 73.2 cm, the disc 63.7, 95 mm between them.
+    assert f"{59 + 56 / 60 + 15 / 3600:.4f}" == "59.9375" == f"{PAGE.third_deg}"
+    assert f"{100 * f.third_shadow_m:.1f}" == "73.2" and f"{100 * f.disc_third_m:.1f}" == "63.7"
+    assert round(1000 * (f.third_shadow_m - f.disc_third_m)) == 95
+    # Wrong readings of 5 mm explain at most 51 mm of them.
+    assert round(1000 * f.disc_slack_m) == 51 and f.disc_fails
+    # In Hamburg it is a close call: 57.3 against 52.4 cm, 49 mm, of which they explain 42.
+    h = eratosthenes_figures(replace(PAGE, third_deg=53.55))
+    assert f"{100 * h.third_shadow_m:.1f}" == "57.3" and f"{100 * h.disc_third_m:.1f}" == "52.4"
+    assert round(1000 * (h.third_shadow_m - h.disc_third_m)) == 49 and round(1000 * h.disc_slack_m) == 42
     # Close by, the two cannot be told apart.
     close = eratosthenes_figures(replace(PAGE, third_deg=32.0))
-    assert abs(close.third_shadow_m - close.disc_third_m) < 0.001
+    assert abs(close.third_shadow_m - close.disc_third_m) < 0.001 and not close.disc_fails
     # From Lugano and Hamburg at an equinox, Aswan: 44.7 against 11.4 cm.
     g = eratosthenes_figures(SWISS)
     assert f"{100 * g.third_shadow_m:.1f}" == "44.7" and f"{100 * g.disc_third_m:.1f}" == "11.4"
+
+
+@pytest.mark.parametrize(
+    ("third", "most_mm"), [(53.55, 5.86), (59.9375, 9.39), (24.0889, 0.0), (31.1975, 0.0), (0.0, 1.57)]
+)
+def test_the_disc_is_refuted_only_beyond_what_wrong_readings_explain(third: float, most_mm: float):
+    # The largest error at which one straight line still runs through all three shadows, each
+    # read wrong by that much: tried at every corner, without the engine's formula.
+    t = replace(PAGE, third_deg=third, error_mm=0.0)
+    s1, s2, s3 = (eratosthenes.shadow_m(lat - t.sun_deg) for lat in (t.south_deg, t.north_deg, third))
+    a = eratosthenes.meridian_m(t.south_deg, third) / eratosthenes.meridian_m(t.south_deg, t.north_deg)
+
+    def fits(e: float) -> bool:
+        corners = [
+            (1 - a) * (s1 + i * e) + a * (s2 + j * e) - (s3 + k * e) for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)
+        ]
+        return min(corners) <= 1e-12 and max(corners) >= -1e-12
+
+    for error_mm in (0.0, 1.0, 5.0, 5.8, 5.9, 9.3, 9.5, 20.0):
+        f = eratosthenes_figures(replace(t, error_mm=error_mm))
+        assert f.disc_fails is not fits(error_mm / 1000), error_mm
+        assert f.disc_fails is (error_mm < most_mm), error_mm
 
 
 def test_the_disc_s_sun_would_stand_at_another_height_every_season():

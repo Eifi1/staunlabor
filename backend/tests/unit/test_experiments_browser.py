@@ -1024,6 +1024,7 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     trials = stored["eratosthenes"]["trials"]
     assert {k["figures"]["girth_high_m"] is None for k in trials} == {True, False}, "a most girth, and none"
     assert {k["trial"]["measure"] for k in trials} == {"north", "direct", "stadia"}, "every way to measure the ground"
+    assert {k["figures"]["disc_fails"] for k in trials} == {True, False}, "a disc refuted, and one that holds"
     flasks = [k["figures"] for k in stored["yeast"]["sets"]]
     assert {f["settles"] is None for f in flasks} == {True, False}, "a harvest beyond the most, and one below"
     assert {f["empty_h"] is None for f in flasks if f["settles"] is not None} == {True, False}, "begun too early too"

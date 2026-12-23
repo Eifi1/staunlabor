@@ -3,8 +3,8 @@
  * `backend/staunlabor/domain/experiments/eratosthenes.py` — the noon sun's
  * angle, a stick's shadow, the ground due north on the WGS 84 ellipsoid by
  * Simpson's rule, the way from place to place, the girth and its range by the
- * reading, the near sun of a flat earth and the shadow it expects of a third
- * stick, and the page's figures — held to it by `simulate.test.ts`.
+ * reading, the near sun of a flat earth, the shadow it expects of a third stick
+ * and how much wrong readings explain, and the page's figures — held to it by `simulate.test.ts`.
  *
  * Why here: the reader drags the sticks along the globe and the shadows and the
  * girth follow at once. No time loop. Not ported: the page's start, which comes
@@ -28,6 +28,7 @@ const MOST_SUN_DEG = 24.0;
 export const LEAST_APART_DEG = 1.0;
 const MOST_EAST_DEG = 60.0;
 const MOST_ERROR_MM = 50.0;
+const SAME_M = 1e-9;
 
 /** How the ground between the sticks is measured. */
 export type Measure = "north" | "direct" | "stadia";
@@ -67,6 +68,8 @@ export interface EratosthenesFigures {
   blur_m: number;
   disc_sun_m: number;
   disc_third_m: number;
+  disc_slack_m: number;
+  disc_fails: boolean;
   ray_spread_deg: number;
 }
 
@@ -166,6 +169,11 @@ export function discShadowM(t: Trial, latDeg: number): number {
   return s1 + (STICK_M * meridianM(t.south_deg, latDeg)) / discSunM(t);
 }
 
+function discSlackM(t: Trial): number {
+  const a = meridianM(t.south_deg, t.third_deg) / meridianM(t.south_deg, t.north_deg);
+  return (t.error_mm / 1000) * (1 + Math.abs(a) + Math.abs(1 - a));
+}
+
 function raySpreadDeg(t: Trial): number {
   const lift = (lat: number) => {
     const z = radians(zenithDeg(lat, t.sun_deg));
@@ -183,6 +191,7 @@ export function figures(t: Trial): EratosthenesFigures {
   const ground = groundM(t);
   const girth = girthM(ground, apart);
   const [low, high] = girthRangeM(t);
+  const [discThird, slack] = [discShadowM(t, t.third_deg), discSlackM(t)];
   return {
     south_shadow_m: shadowM(south),
     north_shadow_m: shadowM(north),
@@ -203,7 +212,9 @@ export function figures(t: Trial): EratosthenesFigures {
     noon_later_min: 0 - NOON_MIN_DEG * t.east_deg,
     blur_m: blurM(north),
     disc_sun_m: discSunM(t),
-    disc_third_m: discShadowM(t, t.third_deg),
+    disc_third_m: discThird,
+    disc_slack_m: slack,
+    disc_fails: Math.abs(shadowM(third) - discThird) > slack + SAME_M,
     ray_spread_deg: raySpreadDeg(t),
   };
 }

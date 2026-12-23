@@ -4,7 +4,7 @@ Every figure in the page's catalogue sentences is asserted here: a cup of 90 mg
 in 46.97 litres of body water, its peak after 45 minutes at 1.67 mg/L with 81 of
 its 89 milligrams in the body; the day's three cups from 07:00 every six hours,
 highest at 19:45 with 2.49 mg/L, at bedtime 1.46 mg/L and 68 mg, half of the last
-cup, under the 100 mg that costs sleep only at 20:49; the shares left after one to
+cup, under a cup of 100 mg only at 20:49; the shares left after one to
 six half-lives; the smoker's 23 mg against the non-smoker's 41; the end of a
 pregnancy, 155 mg at bedtime, and 31 % more where that day repeats, against 1.6 %
 with four hours; a light drinker's 2.33 mg/L; eight cups of 400 mg; the two
@@ -29,6 +29,11 @@ pytestmark = pytest.mark.unit
 PAGE = dose.Day()
 ONE_CUP = dose.Day(cups=1)
 AFTERNOON = dose.Day(cups=1, first_h=16.0)
+#: The caffeine of drinks, mg a litre: the first column of the table in EFSA's draft opinion of 2015
+#: (§3.1; https://www.efsa.europa.eu/sites/default/files/consultation/150115.pdf); and the cups the
+#: page takes for them, ml (its own choice: the table has no cups).
+EFSA_MG_PER_L = {"coffee": 445, "espresso": 1340, "black tea": 220}
+CUP_ML = {"coffee": 200, "espresso": 30, "black tea": 200}
 #: The half-lives of a smoker and a non-smoker, and at the end of a pregnancy.
 SMOKER_H, NON_SMOKER_H, PREGNANT_H = 3.5, 6.0, 11.5
 
@@ -57,6 +62,12 @@ def _stepped(d: dose.Day, hour: float, steps: int = 20_000) -> tuple[float, floa
         if drunk < hour:
             gut += dose.REACHES * d.mg
     return gut, blood
+
+
+def test_the_cups_hold_what_efsas_table_gives():
+    cups = {drink: EFSA_MG_PER_L[drink] * CUP_ML[drink] / 1000 for drink in EFSA_MG_PER_L}
+    assert f"{cups['espresso']:.0f}" == "40" and f"{cups['black tea']:.0f}" == "44"
+    assert cups["coffee"] == pytest.approx(PAGE.mg, abs=1.1)
 
 
 def test_a_cup_of_90_mg_peaks_after_45_minutes_at_1_67_mg_a_litre():

@@ -48,7 +48,8 @@ REACHES = 0.99
 #: EFSA's mean half-life, hours, and the rate of uptake fitted to its peak at 45 min.
 HALF_LIFE_H = 4.0
 ABSORB_PER_H = 4.52
-#: The dose EFSA reports as lengthening the way into sleep, milligrams.
+#: The single dose that may, close to bedtime, lengthen the way into sleep in some
+#: adults (EFSA), milligrams: a cup to measure the body's content by, no threshold of it.
 WAKEFUL_MG = 100.0
 #: A day repeats after this many hours, and the hours the day is followed over.
 DAY_H = 24.0

@@ -62,7 +62,7 @@ def test_the_table_takes_so_many_additions_and_no_more() -> None:
         assert t.shortest(t.board("ring", n).km).steps == t.steps(n)
     assert t.steps(10) == 9216
     assert t.steps(12) == 56_320
-    # Twenty: 45 million, 45 s where trying takes centuries; rather more than double with every town.
+    # Twenty: 45 million, 45 s at a million a second where trying takes 1900 years; rather more than double with every town.
     assert round(t.steps(20) / 1e6) == 45
     assert all(2 < t.steps(n + 1) / t.steps(n) < 2.6 for n in range(10, 30))
 

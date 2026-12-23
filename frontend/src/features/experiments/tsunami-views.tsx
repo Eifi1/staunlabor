@@ -168,6 +168,10 @@ export function SeaView({ trial, run, step }: { trial: Tsunami; run: Crossing; s
     trial.height_m * green(trial.sea_m, depth),
     ...level.slice(Math.max(0, crest - 4), Math.max(0, crest + 5)),
   );
+  // The words end at the crest and are some 75 wide; while they pass over the ship they stand clear of its funnel.
+  const words = Math.max(SCENE.left + 80, crestX);
+  const ship = across(trial, SHIP_KM);
+  const clear = words > ship - 18 && words - 75 < ship + 18 ? 25 : 9;
   const minutes = formatNumber((step * run.step_s) / 60, 0, locale);
   return (
     <svg
@@ -218,16 +222,9 @@ export function SeaView({ trial, run, step }: { trial: Tsunami; run: Crossing; s
         fillOpacity={0.35}
       />
       <Houses x={SCENE.shore + 1} y={SURFACE.y} />
-      <Boat x={across(trial, SHIP_KM)} y={up(level[run.ship])} />
+      <Boat x={ship} y={up(level[run.ship])} />
       {seen && (
-        <text
-          x={Math.max(SCENE.left + 80, crestX)}
-          y={up(label) - 9}
-          fontSize={15}
-          fontWeight={600}
-          textAnchor="end"
-          fill={hue(WATER_HUE)}
-        >
+        <text x={words} y={up(label) - clear} fontSize={15} fontWeight={600} textAnchor="end" fill={hue(WATER_HUE)}>
           {`${kmh(here, locale)} km/h`}
         </text>
       )}

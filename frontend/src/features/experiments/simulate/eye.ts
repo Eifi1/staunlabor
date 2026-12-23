@@ -1,5 +1,5 @@
 /**
- * Seeing sharply, near and far, for the page `eye`: the port of
+ * When an eye sees sharply, for the page `eye`: the port of
  * `backend/staunlabor/domain/experiments/eye_accommodation.py`, held to it by
  * `simulate.test.ts` against `engine-cases.json`. Emsley's reduced eye, the
  * vergence of the light from a book and from a mountain, what the lens adds and

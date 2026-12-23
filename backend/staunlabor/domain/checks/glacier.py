@@ -2,8 +2,9 @@
 formula in Greve's lecture notes with Cuffey and Paterson's ``A``; Nye's half-round
 valley, an eighth as fast as a wide field; a tenth less of thickness, a third less of
 speed, as Nishimura and others reckon for the Rhone Glacier; how much stiffer ice is at
-−5 °C, by the recommended table; how straight the top 50 m of Perutz's steel tube in the
-Jungfraufirn stayed (derived); and the Great Aletsch Glacier below the Konkordiaplatz,
+−5 °C, by the recommended table; how little the top 50 m of 137 lag by the slab's formula,
+worked by hand, which fits Perutz's steel tube in the Jungfraufirn, straight that far
+(derived, no measured figure); and the Great Aletsch Glacier below the Konkordiaplatz,
 199 m a year (derived, with a slope from swisstopo's heights).
 
 The task's references were written from memory. Of its numbers ``A`` = 2.4·10⁻²⁴ at 0 °C,
@@ -152,7 +153,8 @@ CASES: tuple[Case, ...] = (
         # (50/137)⁴ = 1.77 %.
         expected=lambda: 100 * (50 / 137) ** 4,
         measured=lambda: 100 * (1 - engine.speed_m_a(_JUNGFRAUFIRN, 50.0) / engine.speed_m_a(_JUNGFRAUFIRN, 0.0)),
-        # The same power law, worked by hand.
+        # The same power law, worked by hand: Perutz gives the word "rigid", no figure. Only the shape
+        # is compared: at the assumed 4° the slab does 3.3 m a year, his tube came 38 m in 14 months.
         tolerance=1e-9,
         sources=(_TUBE, _ROCK, _SLAB),
         derived=True,

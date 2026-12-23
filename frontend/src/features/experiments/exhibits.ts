@@ -241,26 +241,26 @@ export type Exhibit =
   | "lights"
   | "hamming"
   | "entropy"
-  | "keys"
-  | "eratosthenes"
   | "yeast"
+  | "drift"
+  | "sunflower"
+  | "oxygen"
+  | "dose"
+  | "sleep"
+  | "eye"
+  | "eratosthenes"
   | "parallax"
   | "tsunami"
   | "glacier"
   | "iceberg"
   | "carbon"
-  | "surfer"
-  | "drift"
-  | "salesman"
-  | "sunflower"
-  | "perceptron"
-  | "oxygen"
-  | "dose"
-  | "adder"
-  | "turing"
   | "transit"
-  | "sleep"
-  | "eye";
+  | "keys"
+  | "surfer"
+  | "salesman"
+  | "perceptron"
+  | "adder"
+  | "turing";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -1226,7 +1226,11 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "hamming", path: "/hamming", topics: ["information"], lessons: [], since: THIRTEENTH_SERIES },
   { exhibit: "entropy", path: "/entropy", topics: ["information"], lessons: [], since: THIRTEENTH_SERIES },
   // The fourteenth series: from FOURTEENTH_SERIES on.
-  { exhibit: "eye", path: "/eye", topics: ["life", "light"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "yeast", path: "/yeast", topics: ["life"], lessons: ["first_order"], since: FOURTEENTH_SERIES },
+  { exhibit: "drift", path: "/drift", topics: ["life", "chance"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "sunflower", path: "/sunflower", topics: ["life", "geometry"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "oxygen", path: "/oxygen", topics: ["life"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "dose", path: "/dose", topics: ["life"], lessons: ["first_order"], since: FOURTEENTH_SERIES },
   {
     exhibit: "sleep",
     path: "/sleep",
@@ -1234,33 +1238,9 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["first_order"],
     since: FOURTEENTH_SERIES,
   },
-  { exhibit: "transit", path: "/transit", topics: ["earth", "light"], lessons: [], since: FOURTEENTH_SERIES },
-  {
-    exhibit: "carbon",
-    path: "/carbon",
-    topics: ["earth", "chance"],
-    lessons: ["first_order"],
-    since: FOURTEENTH_SERIES,
-  },
-  { exhibit: "turing", path: "/turing", topics: ["information"], lessons: [], since: FOURTEENTH_SERIES },
-  { exhibit: "dose", path: "/dose", topics: ["life"], lessons: ["first_order"], since: FOURTEENTH_SERIES },
-  {
-    exhibit: "iceberg",
-    path: "/iceberg",
-    topics: ["earth", "equilibrium"],
-    lessons: ["first_order"],
-    since: FOURTEENTH_SERIES,
-  },
-  { exhibit: "adder", path: "/adder", topics: ["information"], lessons: [], since: FOURTEENTH_SERIES },
-  {
-    exhibit: "glacier",
-    path: "/glacier",
-    topics: ["earth", "flow"],
-    lessons: [],
-    since: FOURTEENTH_SERIES,
-  },
-  { exhibit: "oxygen", path: "/oxygen", topics: ["life"], lessons: [], since: FOURTEENTH_SERIES },
-  { exhibit: "perceptron", path: "/perceptron", topics: ["information"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "eye", path: "/eye", topics: ["life", "light"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "eratosthenes", path: "/eratosthenes", topics: ["earth"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "parallax", path: "/parallax", topics: ["earth"], lessons: [], since: FOURTEENTH_SERIES },
   {
     exhibit: "tsunami",
     path: "/tsunami",
@@ -1268,15 +1248,29 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["numerics"],
     since: FOURTEENTH_SERIES,
   },
-  { exhibit: "sunflower", path: "/sunflower", topics: ["life", "geometry"], lessons: [], since: FOURTEENTH_SERIES },
   {
-    exhibit: "salesman",
-    path: "/salesman",
-    topics: ["information", "geometry"],
+    exhibit: "glacier",
+    path: "/glacier",
+    topics: ["earth", "flow"],
     lessons: [],
     since: FOURTEENTH_SERIES,
   },
-  { exhibit: "drift", path: "/drift", topics: ["life", "chance"], lessons: [], since: FOURTEENTH_SERIES },
+  {
+    exhibit: "iceberg",
+    path: "/iceberg",
+    topics: ["earth", "equilibrium"],
+    lessons: ["first_order"],
+    since: FOURTEENTH_SERIES,
+  },
+  {
+    exhibit: "carbon",
+    path: "/carbon",
+    topics: ["earth", "chance"],
+    lessons: ["first_order"],
+    since: FOURTEENTH_SERIES,
+  },
+  { exhibit: "transit", path: "/transit", topics: ["earth", "light"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "keys", path: "/keys", topics: ["information"], lessons: [], since: FOURTEENTH_SERIES },
   {
     exhibit: "surfer",
     path: "/surfer",
@@ -1284,10 +1278,16 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["eigenvalues"],
     since: FOURTEENTH_SERIES,
   },
-  { exhibit: "parallax", path: "/parallax", topics: ["earth"], lessons: [], since: FOURTEENTH_SERIES },
-  { exhibit: "yeast", path: "/yeast", topics: ["life"], lessons: ["first_order"], since: FOURTEENTH_SERIES },
-  { exhibit: "eratosthenes", path: "/eratosthenes", topics: ["earth"], lessons: [], since: FOURTEENTH_SERIES },
-  { exhibit: "keys", path: "/keys", topics: ["information"], lessons: [], since: FOURTEENTH_SERIES },
+  {
+    exhibit: "salesman",
+    path: "/salesman",
+    topics: ["information", "geometry"],
+    lessons: [],
+    since: FOURTEENTH_SERIES,
+  },
+  { exhibit: "perceptron", path: "/perceptron", topics: ["information"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "adder", path: "/adder", topics: ["information"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "turing", path: "/turing", topics: ["information"], lessons: [], since: FOURTEENTH_SERIES },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

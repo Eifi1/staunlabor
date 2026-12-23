@@ -35,6 +35,8 @@ const TRY_S = 0.45;
 /** The preview holds the end this long before it starts over, s. */
 const PREVIEW_HOLD_S = 3;
 const SEEDS = 2 ** 32;
+/** A base that reaches at most this part of the numbers is called weak, as the text says (`model.order`). */
+const WEAK_PART = 1 / 4;
 
 function startOf(start: KeysRequest): Setup {
   const { bits, seed, ...exchange } = start;
@@ -272,7 +274,7 @@ function KeysPlay({
 
 type Say = (key: string, values?: Record<string, string>) => string;
 
-/** What the reader is told once the exchange is over: tried, found, or two keys. */
+/** What the reader is told once the exchange is over: tried, found, or two keys, which may be alike by chance. */
 function statusOf(s: Say, setup: Setup, shown: KeyFigures, found: boolean): string {
   const { p, g } = setup.exchange;
   const values = {
@@ -285,7 +287,7 @@ function statusOf(s: Say, setup: Setup, shown: KeyFigures, found: boolean): stri
     b: String(shown.key_b),
     sum: `${shown.call_b}${raised(setup.tried)} mod ${p}`,
   };
-  if (setup.middle === "forges") return s("forged", values);
+  if (setup.middle === "forges") return s(shown.key_a === shown.key_b ? "forged_same" : "forged", values);
   if (setup.middle === "you") return s(found ? "you_found" : "you_not", values);
   return s(found ? "found" : "not", values);
 }
@@ -381,8 +383,13 @@ function KeysFigures({ setup, shown, hidden }: { setup: Setup; shown: KeyFigures
   const { t } = useTranslation();
   const f: Say = (key, values) => t(`experiments.keys.figures.${key}`, values);
   const most = setup.exchange.p - 1;
-  const weak = shown.order < most;
+  const weak = shown.order <= most * WEAK_PART;
+  const reach = weak ? "order_weak" : shown.order < most ? "order_some" : "order_full";
   const { table, leaps } = shown.leaps;
+  // With a forger there is a common key only where hers with both happen to be the same number.
+  const forges = setup.middle === "forges";
+  const alike = shown.key_a === shown.key_b;
+  const key = forges ? (alike ? shown.key_a : null) : shown.key;
   return (
     <Figures
       tiles={[
@@ -391,16 +398,16 @@ function KeysFigures({ setup, shown, hidden }: { setup: Setup; shown: KeyFigures
         {
           key: "key",
           label: f("key"),
-          value: hidden || setup.middle === "forges" ? null : shown.key,
+          value: hidden ? null : key,
           digits: 0,
-          note: setup.middle === "forges" ? f("no_key") : undefined,
+          note: forges ? f(alike ? "same_key" : "no_key") : undefined,
         },
         {
           key: "order",
           label: f("order"),
           value: shown.order,
           digits: 0,
-          note: f(weak ? "order_weak" : "order_full", { most: String(most), roots: String(shown.roots) }),
+          note: f(reach, { most: String(most), roots: String(shown.roots) }),
           tone: weak ? "warning" : "neutral",
         },
         { key: "steps", label: f("steps"), value: hidden ? null : shown.steps, digits: 0, note: f("steps_note") },
