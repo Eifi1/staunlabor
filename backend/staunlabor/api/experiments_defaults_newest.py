@@ -1,9 +1,10 @@
-"""The newest series' entries of ``/experiments/defaults``: from the seventeenth on.
+"""The newest series' entries of ``/experiments/defaults``: the seventeenth and the
+eighteenth.
 
 Begun on 2026-12-24, when ``experiments_defaults_latest`` (the fourteenth to the
 sixteenth) passed the size limit of 600 code lines: the same catalogue, one entry per
 exhibit, built once at import, merged into ``DEFAULTS`` in ``experiments_defaults``.
-A new exhibit adds its entry here, not there.
+A new exhibit adds its entry to ``experiments_defaults_nineteenth``, not here.
 """
 
 from __future__ import annotations
