@@ -19,7 +19,7 @@ const PAINT_HUE = 0;
 const PIECE_HUES = [0, 1] as const;
 const CUT_HUE = 3;
 /** How much of its hue a face keeps, the rest the page's surface: a two-sided piece's faces differ. */
-const SHARE = { front: 92, back: 48, paper: 24 } as const;
+const SHARE = { front: 92, back: 48, paper: 36 } as const;
 /** Of a turn of the view, degrees for each pixel dragged. */
 const DRAG_DEG = 0.6;
 /** The strip laid flat: its left end, its top, pixels a centimetre. */

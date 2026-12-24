@@ -116,8 +116,12 @@ def test_without_a_cone_there_is_no_bang():
 
 
 def test_the_carpet_has_an_edge_because_the_air_is_cold_above():
-    beside, behind = footprint(PAGE, boom.MOST_SHARE)
-    assert 2 * beside == pytest.approx(figures(PAGE).carpet_m, rel=0.005)
+    beside, behind = footprint(PAGE, 1)
+    # The last sound that comes down, over thin layers: it has turned level just at the ground.
+    level = 1 / sound_m_s("standard", 0) ** 2
+    q = math.sqrt(level - 1 / figures(PAGE).speed_m_s ** 2)
+    assert 2 * beside == figures(PAGE).carpet_m
+    assert q * layers(PAGE, 0, lambda a: 1 / math.sqrt(a - level)) == pytest.approx(beside, rel=0.005)
     # At the edge the bang comes some 130 s after the aeroplane passed.
     assert f"{behind / figures(PAGE).speed_m_s:.0f}" == "130"
     assert footprint(PAGE, 0) == (0, pytest.approx(figures(PAGE).trail_m))
@@ -161,9 +165,10 @@ def test_the_engine_refuses_flights_it_does_not_reckon():
     for z in (-1.0, 18_001.0, math.nan):
         with pytest.raises(ValueError, match="between the ground"):
             trail_m(PAGE, z)
-    for share in (-0.1, 1.0, math.nan):
+    # The edge itself is there to ask for, except in even air, which has none.
+    for flight, share in ((PAGE, -0.1), (PAGE, 1.1), (PAGE, math.nan), (Flight(air="even"), 1.0)):
         with pytest.raises(ValueError, match="share of the way"):
-            footprint(PAGE, share)
+            footprint(flight, share)
     with pytest.raises(ValueError, match="no bang"):
         footprint(Flight(1.1), 0.5)
 

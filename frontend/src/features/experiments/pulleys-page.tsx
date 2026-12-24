@@ -14,7 +14,7 @@ import { RestartButton, RunPauseButton } from "./play-controls";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
 import { PulleysComputed, PulleysModel, PulleysTrick } from "./pulleys-sections";
 import { PullChart, SceneView } from "./pulleys-views";
-import { figures, heightAfter, moves, TOP_M, type PulleysFigures, type Tackle } from "./simulate/pulleys";
+import { figures, moves, type PulleysFigures, type Tackle } from "./simulate/pulleys";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 
@@ -24,6 +24,8 @@ const LOAD_KG = { lowest: 10, highest: 500 } as const;
 const HAND_N = { lowest: 10, highest: 1000 } as const;
 const FRICTION = { lowest: 0, highest: 15 } as const;
 const SHEAVE_KG = { lowest: 0, highest: 5 } as const;
+/** How high the page lifts the load, m. */
+const TOP_M = 1;
 /** The preview's strands, enough for the page's hand, and its loop: ten seconds up, two at the top. */
 const PREVIEW = { parts: 6, loop: 12 } as const;
 
@@ -65,6 +67,10 @@ export function PulleysPage() {
   );
 }
 
+/** Where the load is `seconds` later at the engine's steady climb: it stops at the floor and at the top. */
+const carried = (height: number, climb: number, seconds: number) =>
+  Math.min(TOP_M, Math.max(0, height + climb * seconds));
+
 /** The page's hand lifting the load on six strands, again and again, for the overview. */
 export function PulleysPreview({ paused }: PreviewProps) {
   const defaults = useExperimentsDefaults();
@@ -73,7 +79,7 @@ export function PulleysPreview({ paused }: PreviewProps) {
   useFrameLoop(!paused, (dt) => setClock((c) => (c + dt) % PREVIEW.loop));
   if (!start) return <PreviewPending />;
   const tackle = { ...start, parts: PREVIEW.parts };
-  return <SceneView tackle={tackle} height={heightAfter(tackle, 0, clock)} />;
+  return <SceneView tackle={tackle} height={carried(0, figures(tackle).climb_m_s, clock)} />;
 }
 
 /** What the reader is told: whether the hand's pull lifts, holds or loses the load. */
@@ -201,7 +207,7 @@ function PulleysPlay({ tackle, onTackle }: { tackle: Tackle; onTackle: (next: Ta
   const shown = figures(tackle);
   const needed = shown.needed_parts;
 
-  useFrameLoop(running && moves(tackle) !== 0, (dt) => setHeight((h) => heightAfter(tackle, h, dt)));
+  useFrameLoop(running && shown.climb_m_s !== 0, (dt) => setHeight((h) => carried(h, shown.climb_m_s, dt)));
 
   /** A rope reeved anew starts with the load on the floor; any other change leaves it hanging. */
   const change = (next: Tackle) => {

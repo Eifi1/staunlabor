@@ -110,8 +110,7 @@ def cos_at(omega: float) -> float:
     return 1.0 if omega * omega * ARM_M <= G else G / (ARM_M * omega * omega)
 
 
-#: The slowest turning that lifts the balls, and the arms' angle at the rated speed.
-LIFT_RPM = rpm(math.sqrt(G / ARM_M))
+#: The arms' angle at the rated speed.
 COS_RATED = cos_at(RATED)
 
 

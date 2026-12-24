@@ -42,6 +42,11 @@ const PIPE: readonly (readonly [number, number])[] = [
 ];
 const LEGS = PIPE.slice(1).map(([x, y], k) => Math.abs(x - PIPE[k][0]) + Math.abs(y - PIPE[k][1]));
 const LENGTH = LEGS.reduce((sum, leg) => sum + leg, 0);
+/** Where the water's pieces meet, as shares of the way: evenly, and at every corner, which a piece would cut. */
+const JOINTS = [
+  ...Array.from({ length: SCENE.parts + 1 }, (_, k) => k / SCENE.parts),
+  ...LEGS.slice(1).map((_, k) => LEGS.slice(0, k + 1).reduce((sum, leg) => sum + leg, 0) / LENGTH),
+].sort((a, b) => a - b);
 
 /** The point of the pipe a share of the way from the tap to the head. */
 function along(share: number): readonly [number, number] {
@@ -62,10 +67,11 @@ function Pipe({ taps, delay }: { taps: readonly number[]; delay: number }) {
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
       <polyline points={outline} stroke="currentColor" strokeWidth={17} />
-      {Array.from({ length: SCENE.parts }, (_, k) => {
-        const [x1, y1] = along(k / SCENE.parts);
-        const [x2, y2] = along((k + 1) / SCENE.parts);
-        const c = mixedAt(taps, ((k + 0.5) / SCENE.parts) * delay);
+      {JOINTS.slice(1).map((to, k) => {
+        const from = JOINTS[k];
+        const [x1, y1] = along(from);
+        const [x2, y2] = along(to);
+        const c = mixedAt(taps, ((from + to) / 2) * delay);
         return <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} stroke={waterColour(c)} strokeWidth={13} />;
       })}
     </g>

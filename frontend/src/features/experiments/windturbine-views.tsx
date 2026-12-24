@@ -232,7 +232,8 @@ export function PowerChart({ wheel }: { wheel: Wheel }) {
     >
       <line x1={CHART.left} y1={CHART.base} x2={CHART.right} y2={CHART.base} stroke="currentColor" />
       <line x1={CHART.left} y1={CHART.top} x2={CHART.left} y2={CHART.base} stroke="currentColor" />
-      <line x1={here} y1={CHART.top} x2={here} y2={CHART.base} stroke="currentColor" strokeDasharray="2 3" />
+      {/* From below the two curves' words, which it would otherwise run through. */}
+      <line x1={here} y1={CHART.top + 16} x2={here} y2={CHART.base} stroke="currentColor" strokeDasharray="2 3" />
       <polyline points={cube(1)} fill="none" stroke="currentColor" strokeWidth={1.5} />
       <polyline points={cube(BETZ)} fill="none" stroke={hue(CAUGHT_HUE)} strokeWidth={1.5} strokeDasharray="5 3" />
       <polyline points={machine} fill="none" stroke={hue(MACHINE_HUE)} strokeWidth={2} />
@@ -266,7 +267,7 @@ export function PowerChart({ wheel }: { wheel: Wheel }) {
 }
 
 /** The trick's frame, in its own units. */
-const TRICK = { width: 320, height: 238, left: 40, right: 306, base: 150, top: 16 } as const;
+const TRICK = { width: 320, height: 238, left: 40, right: 300, base: 150, top: 16 } as const;
 
 /** Why there is a best braking: the air that comes through grows with what is left of the wind behind,
  *  what it gives up shrinks, and the wheel catches the two multiplied, most with a third left. */
@@ -331,11 +332,11 @@ export function TrickView() {
         </text>
       ))}
       {[0, 0.25, 0.5, 0.75, 1].map((rest) => (
-        <text key={rest} x={x(rest)} y={TRICK.base + 14} textAnchor="middle" {...label}>
+        <text key={rest} x={x(rest)} y={TRICK.base + 17} textAnchor="middle" {...label}>
           {percent(rest)}
         </text>
       ))}
-      <text x={TRICK.right + 8} y={TRICK.base + 29} textAnchor="end" {...label}>
+      <text x={TRICK.right + 14} y={TRICK.base + 31} textAnchor="end" {...label}>
         {word("axis")}
       </text>
     </svg>

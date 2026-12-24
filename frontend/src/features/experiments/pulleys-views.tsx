@@ -92,6 +92,8 @@ function Strands({ rope, tensions }: { rope: Rope; tensions: number[] }) {
   const { parts, gap, r, low, x } = rope;
   const most = Math.max(...tensions);
   const thick = (strand: number) => 1.2 + (2.6 * tensions[strand]) / most;
+  // In two rows where the figures would touch: many strands, or thousands of newtons in one of them.
+  const rows = gap < 30 || tensions.slice(1).some((n) => n >= 999.5);
   const last = (strand: number, side: number) => strand === parts && parts % 2 === side;
   return (
     <g fill="none" stroke={hue(ROPE_HUE)}>
@@ -113,7 +115,7 @@ function Strands({ rope, tensions }: { rope: Rope; tensions: number[] }) {
         <text
           key={k}
           x={x(k + 1)}
-          y={(SCENE.up + low) / 2 + 4 + (gap < 30 ? (k % 2 === 0 ? -8 : 8) : 0)}
+          y={(SCENE.up + low) / 2 + 4 + (rows ? (k % 2 === 0 ? -8 : 8) : 0)}
           textAnchor="middle"
           fontSize={13}
           {...ON_LINE}

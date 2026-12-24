@@ -148,6 +148,8 @@ export function gait(path: readonly Point[], legs: number): Gait {
     walk.advance += then[stands][0] - now[stands][0];
     now = then;
   }
+  // A single foot is back where it was: naught, not what rounding leaves of 720 sums.
+  if (legs === 1) walk.advance = 0;
   return walk;
 }
 

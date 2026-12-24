@@ -40,6 +40,17 @@ def at_height(s: engine.Setup, height: float) -> float:
     return low
 
 
+def fifth_cm(s: engine.Setup, height_cm: float) -> float:
+    """``x ≈ y⁵/(4·c·R³)``: Watt's deviation near the middle, as the page states it.
+
+    Derived: with both ends about ``y`` up, each arc has gone ``y²/(2R)`` sideways, one to the left and
+    one to the right, so the short rod leans by ``y²/R`` in all and stands shorter by
+    ``(y²/R)²/(2c)``. By that much the two ends' heights differ, and so, by ``y/R`` of it, their ways
+    sideways; the pen has half of that.
+    """
+    return height_cm**5 / (4 * s.coupler_cm * s.beam_cm**3)
+
+
 def test_every_rod_keeps_its_length_all_round_and_the_pen_never_jumps():
     for s in BEAMS:
         way = [engine.joints(s, turn) for turn in range(361)]
@@ -83,14 +94,14 @@ def test_watt_s_pen_is_a_tenth_of_a_millimetre_off_at_5_cm_and_4_6_mm_at_10_cm()
 
 def test_the_fifth_power_is_what_the_pen_does_near_the_middle():
     # Twice as high, 32 times as far off.
-    assert engine.fifth_cm(WATT, 2.0) / engine.fifth_cm(WATT, 1.0) == 32.0
+    assert fifth_cm(WATT, 2.0) / fifth_cm(WATT, 1.0) == 32.0
     for s in BEAMS:
         height = 0.05 * s.beam_cm
         turn = at_height(s, height)
-        assert engine.off_mm(s, turn) / 10 == pytest.approx(engine.fifth_cm(s, height), rel=0.02, abs=1e-12)
+        assert engine.off_mm(s, turn) / 10 == pytest.approx(fifth_cm(s, height), rel=0.02, abs=1e-12)
     # The formula's own figures: 0.1 mm at 5 cm, 1.0 mm at 8 cm, where the engine has 1.3.
-    assert f"{engine.fifth_cm(WATT, 5.0) * 10:.1f}" == "0.1"
-    assert f"{engine.fifth_cm(WATT, 8.0) * 10:.1f}" == "1.0"
+    assert f"{fifth_cm(WATT, 5.0) * 10:.1f}" == "0.1"
+    assert f"{fifth_cm(WATT, 8.0) * 10:.1f}" == "1.0"
 
 
 def test_watt_s_whole_way_is_a_figure_of_eight_that_crosses_in_the_middle():

@@ -111,8 +111,8 @@ describe("two lights, one movement", () => {
       before = now;
       // A drag with a step in every frame, then a pause in which a pass shows, then stop and start.
       if (frame < 150) setSlider(T.play.delay, 10 * (1 + (frame % 40)));
-      else if (frame > 280 && frame % 2 === 0) press(T.play.stop);
-      else if (frame > 280) press(T.play.start);
+      else if (frame > 281 && frame % 2 === 0) press(T.play.stop);
+      else if (frame > 281) press(T.play.start);
       if (shining() === "") before = "";
     }
     // Frames are 10 ms apart: a second is a hundred of them.

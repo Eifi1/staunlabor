@@ -13253,6 +13253,9 @@ def _second_series(out: dict[str, Any]) -> None:
     _regression_cases(out)
     _thermos_cases(out)
     _mobius_cases(out)
+    _heatpump_cases(out)
+    _muscle_cases(out)
+    _sewing_cases(out)
 
 
 #: Who sorts faster?: the page's twenty cards from 1945, sorted and reversed;
@@ -20107,10 +20110,10 @@ PULLEYS_TACKLES = (
 
 
 def _pulleys_cases(out: dict[str, Any]) -> None:
-    """Every tackle's figures, its strands both ways, the pulls on up to twenty strands, and the load a while later."""
+    """Every tackle's figures, its strands both ways, and the pulls on up to twenty strands."""
     b = block_and_tackle
     out["pulleys"] = {
-        "constants": {name: getattr(b, name) for name in ("G0", "MOST_PARTS", "TOP_M", "ROPE_M_S")},
+        "constants": {name: getattr(b, name) for name in ("G0", "MOST_PARTS", "ROPE_M_S")},
         "tackles": [
             {
                 "tackle": asdict(t),
@@ -20119,7 +20122,6 @@ def _pulleys_cases(out: dict[str, Any]) -> None:
                 "lowered": b.strands_n(t, True)[:25],
                 "pulls": b.pulls_n(t)[:20],
                 "moves": b.moves(t),
-                "heights": [[h, s, b.height_after(t, h, s)] for h, s in ((0.0, 1.0), (0.5, 0.25), (0.9, 60.0))],
             }
             for t in PULLEYS_TACKLES
         ],
@@ -20282,12 +20284,14 @@ def _resistance_cases(out: dict[str, Any]) -> None:
         grown = [[g, e.present(tray, g)] for g in (0.0, c.doublings / 2, c.doublings - 1)]
         stories = []
         for before in (True, False):
-            p, left = e.distribution(c, before), e.survivors(c, tray, before)
+            # Made by the drug, every mutation leaves one.
+            left = e.present(tray, c.doublings) if before else tuple(len(dish) for dish in tray)
+            p = e.distribution(c, before)
             stories.append(
                 {
                     "before": before,
                     "left": left,
-                    "tally": asdict(e.tally(c, left)),
+                    "tally": asdict(e.tally(c, tray, before)),
                     "figures": asdict(e.figures(c, before)),
                     "chances": p[:12],
                     "bins": e.expected_bins(p),
@@ -20634,7 +20638,7 @@ def _windturbine_cases(out: dict[str, Any]) -> None:
         "wheels": [{"wheel": asdict(w), "figures": asdict(e.figures(w))} for w in wheels],
         "machine": [[v, e.wind_w_m2(v), e.machine_w_m2(v)] for v in (0.0, 2.9, 3.0, 8.0, 11.2, 11.3, 25.0, 25.1)],
         "tubes": [
-            [r, x, e.speed_share(r, x), e.radius_share(r, x)] for r in (0.1, 1 / 3, 1.0) for x in (-5.6, 0.0, 1.0, 5.6)
+            [r, x, e.speed_share(r, x)] for r in (0.1, 1 / 3, 1.0) for x in (-5.6, 0.0, 1.0, 5.6)
         ],
         "marks": [[r, shift, e.marks(r, shift)] for r, shift in ((0.1, 0.0), (0.7, 0.4), (1.0, 0.95))],
     }
@@ -20764,7 +20768,7 @@ def _eclipse_cases(out: dict[str, Any]) -> None:
     names = ("TILT_DEG", "MOST_TILT_DEG", "FIRST_MOON", "LAST_MOON", "START_MOON", "MOONS_A_CENTURY", "SYNODIC_D")
     names += ("NODE_STEP_DEG", "ANOMALY_STEP_DEG", "EARTH_RADIUS_KM", "PENUMBRA_OVER", "CENTRAL", "TOUCH", "NARROWS")
     names += ("SAROS_MOONS", "MOON_KM", "MOON_NEAR_KM", "MOON_FAR_KM", "AU_KM", "SUN_RADIUS_KM", "MOON_RADIUS_KM")
-    names += ("KINDS", "BIN", "SIDE_BINS")
+    names += ("KINDS", "BIN", "SIDE_BINS", "OFFSET_RADII", "UMBRA_KM")
     out["eclipse"] = {
         "constants": {name: getattr(e, name) for name in names},
         "passings": [asdict(e.passing(k)) for k in range(e.FIRST_MOON, e.LAST_MOON + 1, 9)],
@@ -20773,7 +20777,6 @@ def _eclipse_cases(out: dict[str, Any]) -> None:
             {"setup": asdict(s), "figures": asdict(e.figures(s))} for s in (e.Setup(*x) for x in ECLIPSE_SETUPS)
         ],
         "bars": [[tilt, e.bars(tilt)] for tilt in (0.0, 1.0, 5.145, 6.0)],
-        "umbra": [[moon, e.umbra_km(e.AU_KM, moon)] for moon in (e.MOON_NEAR_KM, e.MOON_KM, e.MOON_FAR_KM)],
     }
 
 
@@ -21115,7 +21118,7 @@ def _governor_cases(out: dict[str, Any]) -> None:
                 "freed": list(e.step(replace(s, regulated=False), start, 45.0)),
             }
         )
-    names += ("MOST_RUN_S", "HALVINGS", "LIFT_RPM", "COS_RATED")
+    names += ("MOST_RUN_S", "HALVINGS", "COS_RATED")
     out["governor"] = {"constants": {name: getattr(e, name) for name in names}, "setups": rows}
 
 
@@ -21172,8 +21175,8 @@ POWERLINE_LINES = (
     high_voltage.Line(voltage_v=380e3, power_w=300e6, length_km=100.0),
     high_voltage.Line(voltage_v=110e3, power_w=300e6, length_km=100.0),
     high_voltage.Line(voltage_v=110e3, power_w=200e6),
-    high_voltage.Line(voltage_v=400.0, power_w=1e9, length_km=500.0, ohm_per_km=high_voltage.ohm_per_km_of(10)),
-    high_voltage.Line(voltage_v=800e3, power_w=10e3, length_km=1.0, ohm_per_km=high_voltage.ohm_per_km_of(2000)),
+    high_voltage.Line(voltage_v=400.0, power_w=1e9, length_km=500.0, ohm_per_km=2.887434),
+    high_voltage.Line(voltage_v=800e3, power_w=10e3, length_km=1.0, ohm_per_km=0.01443717),
 )
 
 
@@ -21182,7 +21185,6 @@ def _powerline_cases(out: dict[str, Any]) -> None:
     names = ("WIRE_MM2", "WIRE_OHM_KM", "WIRE_A", "HOT_W_M", "FAIR_SHARE", "FEET_M")
     out["powerline"] = {
         "constants": {name: getattr(h, name) for name in names},
-        "areas": [[a, h.ohm_per_km_of(a)] for a in (10.0, 243.05, 2000.0)],
         "lines": [{"line": asdict(line), "figures": asdict(h.figures(line))} for line in POWERLINE_LINES],
     }
 
@@ -21382,13 +21384,11 @@ def _reverb_cases(out: dict[str, Any]) -> None:
                 "hits": sum(len(way) for way in ways),
                 "ways": [[list(asdict(h).values()) for h in ways[k][:12]] for k in (0, len(ways) // 2, len(ways) - 1)],
                 "levels": [[t, e.level_db(ways, t)] for t in (end * k / 8 for k in range(9))],
-                "dots_s": e.dots_s(ways),
             }
         )
     out["reverb"] = {
         "constants": {name: getattr(e, name) for name in names},
         "rooms": rooms,
-        "fogg": [[m, e.fogg_s(m)] for m in (0.0, 60.0, 146.0, 250.0)],
     }
 
 
@@ -21487,7 +21487,6 @@ def _stroop_cases(out: dict[str, Any]) -> None:
         )
     out["stroop"] = {
         "constants": {name: getattr(e, name) for name in names},
-        "increase_pct": e.increase_pct(),
         "sessions": [
             {"seed": seed, "count": count, "cards": [asdict(card) for card in e.session(seed, count)]}
             for seed, count in ((1935, 24), (1936, 48), (2**32 - 1, 24))
@@ -21534,11 +21533,6 @@ def _choice_cases(out: dict[str, Any]) -> None:
         "sessions": [
             {"seed": seed, "repeats": repeats, "trials": [asdict(t) for t in e.session(seed, repeats)]}
             for seed, repeats in ((1952, 8), (1953, 16), (2**32 - 1, 8))
-        ],
-        "keys": [
-            [lamp, n, opposite, e.key_for(lamp, n, opposite)]
-            for lamp, n in ((0, 1), (1, 2), (5, 8))
-            for opposite in (False, True)
         ],
         "lines": [asdict(e.fit(e.MEASURED_LAMPS, row)) for row in (e.YOUNG_MS, e.OLDER_MS)],
         "questions": [[n, e.halvings(n), e.one_by_one(n)] for n in (1, 2, 5, 8, 16)],
@@ -21614,7 +21608,6 @@ def _trebuchet_cases(out: dict[str, Any]) -> None:
                     for at in (0, 1, 200, len(thrown) // 2, len(thrown) - 1)
                 ],
                 "flown": [len(path), path[len(path) // 2], path[-1]],
-                "without_sling_m": e.without_sling_m(b, s),
                 "swung": [[seconds, e.swing(b, s, last, seconds)] for seconds in (0.0, 0.0104, 1.7)],
             }
         )
@@ -21698,7 +21691,7 @@ STARES = (
 
 
 def _afterimage_cases(out: dict[str, Any]) -> None:
-    """Every stare's figures, the model's hues beside the measured ones, how closely they agree, the fading."""
+    """Every stare's figures, the model's hues beside the measured ones, the fading."""
     e = colour_afterimage
     names = ("TO_CONES", "WHITE", "LIGHTNESS", "CHROMA", "MATCHED_CHROMA", "MOST", "TAU_S", "READING_M", "NAMES")
     names += ("MEASURED_STEP_DEG", "MEASURED_DEG", "HALVINGS")
@@ -21706,7 +21699,6 @@ def _afterimage_cases(out: dict[str, Any]) -> None:
         "constants": {name: getattr(e, name) for name in names},
         "stares": [{"stare": asdict(s), "figures": asdict(e.figures(s))} for s in STARES],
         "modelled": [[h, e.modelled_deg(h)] for h in range(0, 360, 15)],
-        "agreement": asdict(e.agreement()),
         "strengths": [[on, off, e.strength(on, off)] for on, off in ((0, 0), (20, 0), (20, 5), (60, 30))],
     }
 
@@ -21739,16 +21731,19 @@ def _hulahoop_cases(out: dict[str, Any]) -> None:
     names += ("MOST_LAUNCH", "STEP_S", "MOST_RUN_S", "HALVINGS", "CHOSEN")
     rows = []
     for s in HULAHOOPS:
-        y, stepped = e.launched(s), []
+        # Let go as the page does: straight outwards, at the launch's share of the beat.
+        y, stepped = (0.0, s.launch * e.omega(s), e.START_M, 0.0, 0.0), []
+        launched = list(y)
         for seconds in (0.004, 0.3, 1.7, 17.996):
             y = e.step(s, y, seconds)
-            stepped.append({"seconds": seconds, "state": list(y), "wobble": e.wobble(s, y), "ended": e.ended(s, y)})
+            stepped.append({"seconds": seconds, "state": list(y), "ended": e.ended(s, y)})
         rows.append(
             {
                 "setup": asdict(s),
                 "figures": asdict(e.figures(s)),
                 "settled": list(e.settled(s)),
                 "shares": [[z, e.share(s, z)] for z in (-0.25, -0.12, -0.01, 0.0, 0.15)],
+                "launched": launched,
                 "stepped": stepped,
             }
         )
@@ -21960,7 +21955,6 @@ def _masking_cases(out: dict[str, Any]) -> None:
 
 #: A tap for the current: shut, at the threshold, partly open, open, at every end of supply and lamp.
 TRANSISTOR_GATES = (0.0, 1.9, 2.1, 2.2, 2.6, 2.9, 3.0, 4.5, 5.0)
-TRANSISTOR_OVERS = ((0.5, 3.4), (0.9, 0.5), (2.9, 0.13), (1.4, 1.4), (1.0, 0.0))
 
 
 def _transistor_cases(out: dict[str, Any]) -> None:
@@ -21970,20 +21964,10 @@ def _transistor_cases(out: dict[str, Any]) -> None:
         "TYPICAL_SWING_V LOW_THRESHOLD_V FIRST_CHIP PHONE_CHIP THRESHOLD_LEAST_V THRESHOLD_MOST_V SHEET_AT_5V_A "
         "GATE_LEAK_AT_V"
     )
-    places = (0.0, 0.3, 0.8, 1.0)
     setups = [e.Setup("one", g, u, r) for g in TRANSISTOR_GATES for u in (1.0, 5.0, 8.0) for r in (50.0, 500.0)]
     out["transistor"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "setups": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
-        "channels": [
-            {
-                "over": over,
-                "drain": drain,
-                "deep": [[p, e.channel_v(over, drain, p)] for p in places],
-                "at": [[p, e.carrier_place(over, drain, p)] for p in places],
-            }
-            for over, drain in TRANSISTOR_OVERS
-        ],
         "pairs": [[v, asdict(e.pair(v))] for v in (0.0, 2.1, 2.3, 2.49, 2.5, 2.51, 2.7, 2.9, 5.0)],
         "swings": [[k, e.swing_v(k)] for k in (250.0, 300.0, 400.0)],
         "shares": [[v, s, e.left_share(v, s)] for v in (0.0, 0.2, 2.1) for s in (0.06, 0.07)],
@@ -22082,7 +22066,6 @@ def _phi_cases(out: dict[str, Any]) -> None:
             {
                 "flashes": asdict(f),
                 "figures": asdict(e.figures(f)),
-                "pass_ms": e.pass_ms(f),
                 "signals": [[s, e.signal_ms(f, s)] for s in (-90.0, 0.0, 25.0, 83.0, 400.0, 2000.0)],
                 "moments": [
                     {"at_ms": t, "halves": e.halves(f, t), "lit": e.lit(f, t)}
@@ -22125,7 +22108,6 @@ def _worldmap_cases(out: dict[str, Any]) -> None:
             {
                 "piece": piece,
                 "place": [lon, lat],
-                "reach": e.reach_deg(piece, lat),
                 "points": [ring[0] for ring in e.moved(piece, lon, lat)],
             }
             for piece, lon, lat in pieces
@@ -22421,7 +22403,7 @@ def _boom_cases(out: dict[str, Any]) -> None:
     rows = []
     for flight in BOOM_FLIGHTS:
         f = e.Flight(*flight)
-        shares = (0.0, 0.3, 0.8, e.MOST_SHARE) if e.reaches(f) else ()
+        shares = (0.0, 0.3, 0.8, e.MOST_SHARE if f.air == "even" else 1.0) if e.reaches(f) else ()
         rows.append(
             {
                 "flight": asdict(f),
@@ -22462,10 +22444,7 @@ def _samegrey_cases(out: dict[str, Any]) -> None:
         "greys": [[level, e.light_of(level), e.lightness(level)] for level in (0, 1, 10, 11, 21, 22, 128, 254, 255)],
         "nearest": [[target, e.level_near(target)] for target in (-1.0, 0.0, 0.3, 50.0, 53.4, 99.9, 100.0, 101.0)],
         "stripes": [[spread, e.own_stripes(spread)] for spread in (0.1, 0.5, 1.0, 3.0, 5.0)],
-        "scenes": [
-            {"scene": asdict(s), "figures": asdict(e.figures(s)), "path": e.spread_path(s)[::13]}
-            for s in SAMEGREY_SCENES
-        ],
+        "scenes": [{"scene": asdict(s), "figures": asdict(e.figures(s))} for s in SAMEGREY_SCENES],
     }
 
 
@@ -22527,7 +22506,6 @@ def _areas_cases(out: dict[str, Any]) -> None:
             }
             for o in AREAS_ORBITS
         ],
-        "kicked": e.kicked((3.0, -1.0), (2.5, 0.8), 0.36),
     }
 
 
@@ -22642,7 +22620,7 @@ def _pulsar_cases(out: dict[str, Any]) -> None:
     """The limit over the radius, and the page's figures."""
     e = collapsing_star
     names = ("GM_SUN", "MASS_SUNS", "CORE_KM", "STAR_KM", "CORE_S", "MOST_AGE_A", "YEAR_S", "CRAB_PER_S")
-    names += ("CRAB_SLOWER", "CRAB_AGE_A", "CRAB_INDEX", "BRAKE_S", "CRAB_CORE_S")
+    names += ("CRAB_SLOWER", "CRAB_AGE_A", "BRAKE_S", "CRAB_CORE_S")
     out["pulsar"] = {
         "constants": {name: getattr(e, name) for name in names},
         "limits": [[km, e.breakup_per_s(km)] for km in (12.0, 28.0, 300.0, 1350.0)],
@@ -22736,7 +22714,7 @@ def _precession_cases(out: dict[str, Any]) -> None:
     """The two shares of the rate, the nine stars' places and passages, and the page's figures."""
     e = axial_precession
     names = ("GM_SUN", "GM_MOON", "SUN_M", "MOON_M", "SUN_E", "MOON_E", "MOON_TILT_DEG", "TILT_DEG", "ELLIPTICITY")
-    names += ("SPIN", "YEAR_S", "TROPICAL_D", "CIRCLE_ARCSEC", "BULGE_KM", "START_YEAR", "FIRST_YEAR", "LAST_YEAR")
+    names += ("SPIN", "YEAR_S", "TROPICAL_D", "CIRCLE_ARCSEC", "START_YEAR", "FIRST_YEAR", "LAST_YEAR")
     names += ("MOST_BULGE", "PULLS", "MARKS_DEG", "NEAR_DEG", "STARS")
     out["precession"] = {
         "constants": {name: getattr(e, name) for name in names},
@@ -22986,11 +22964,10 @@ def _fusion_cases(out: dict[str, Any]) -> None:
     out["fusion"] = {
         "constants": {name: getattr(e, name) for name in names},
         "cores": [{"core": asdict(c), "figures": asdict(e.figures(c))} for c in FUSION_CORES],
-        "hill": [[fm, e.hill_kev(fm), e.turn_fm(fm)] for fm in (0.5, 1.0, 6.1, 700.0)],
+        "hill": [[fm, e.hill_kev(fm)] for fm in (0.5, 1.0, 6.1, 700.0)],
         "energies": [
             [kev, e.through(kev), e.fast(kev, warm), e.window(kev, warm)] for kev in (0.0, 0.3, 2.0, 6.1, 20.0)
         ],
-        "pairs": [[mk, k, e.pair_kev(e.thermal_kev(mk), k)] for mk in (5.0, 15.7) for k in (0, 1, 7, 250)],
     }
 
 
@@ -23012,7 +22989,7 @@ MUSCLE_SETUPS = (
 def _muscle_cases(out: dict[str, Any]) -> None:
     e = muscle_force
     names = ("HILL_A_G", "HILL_B_CM_S", "HILL_PRODUCT", "HOLD_G", "RATIO", "FASTEST_CM_S", "LENGTH_CM", "SHORTENS_CM")
-    names += ("READINGS", "MW_PER_G_CM_S", "GEARS")
+    names += ("READINGS", "MW_PER_G_CM_S", "GEARS", "GOOD_SHARE")
     out["muscle"] = {
         "constants": {name: getattr(e, name) for name in names},
         "curves": [
@@ -23375,7 +23352,7 @@ def _quartz_cases(out: dict[str, Any]) -> None:
     out["quartz"] = {
         "constants": {name: getattr(e, name) for name in names},
         "trimmed": [[a, e.trimmed_length_m(a)] for a in (0.2e-3, 0.25e-3, 0.402e-3, 0.5e-3, 0.6e-3)],
-        "curves": [[t, e.shift_ppm(t), e.steel_ppm(t)] for t in (-40.0, -10.0, 5.0, 25.0, 26.0, 35.0, 60.0, 85.0)],
+        "curves": [[t, e.shift_ppm(t)] for t in (-40.0, -10.0, 5.0, 25.0, 26.0, 35.0, 60.0, 85.0)],
         "watches": rows,
     }
 
@@ -23484,7 +23461,6 @@ def _siphon_cases(out: dict[str, Any]) -> None:
                 "drop": drop,
                 "figures": asdict(s.figures(hose, drop)),
                 "profile": s.profile(hose, drop),
-                "halves": s.halves_pa(hose),
                 "later": s.later(hose, drop, 200),
             }
             for hose, drop in ((s.Hose(*values), drop) for values, drop in SIPHON_HOSES)
@@ -23637,7 +23613,6 @@ def _regression_cases(out: dict[str, Any]) -> None:
         ],
         "tenth_back": e.foreseen(100.0, 0.9, 80.0),
         "galton": asdict(e.galton()),
-        "rows": e.galton_rows(),
     }
 
 

@@ -49,6 +49,8 @@ export interface SiphonFigures {
   air_pa: number;
   crest_pa: number;
   pool_m: number;
+  wall_tank_pa: number;
+  wall_outlet_pa: number;
 }
 
 const within = (v: number, [low, high]: readonly [number, number]) => Number.isFinite(v) && low <= v && v <= high;
@@ -110,6 +112,8 @@ export function figures(hose: Hose, dropM: number): SiphonFigures {
     air_pa: air,
     crest_pa: crest,
     pool_m: pool,
+    wall_tank_pa: air - RHO_KG_M3 * G0 * rise,
+    wall_outlet_pa: air - RHO_KG_M3 * G0 * down,
   });
   if (dropM >= INLET_M) return told("dry", 0, air, 0);
   if (rise >= limit) return told("parts", 0, VAPOUR_PA, Math.min(limit, down));
@@ -135,11 +139,6 @@ export function profile(hose: Hose, dropM: number): [number, number][] {
   if (now.regime === "parts" || now.regime === "boils") corners.push([whole - now.pool_m, VAPOUR_PA]);
   corners.push([whole, now.air_pa]);
   return corners;
-}
-
-export function halvesPa(hose: Hose): [number, number] {
-  const air = airPa(hose.altitude_m);
-  return [air - RHO_KG_M3 * G0 * hose.crest_m, air - RHO_KG_M3 * G0 * (hose.crest_m + hose.fall_m)];
 }
 
 export function later(hose: Hose, dropM: number, steps: number): number {

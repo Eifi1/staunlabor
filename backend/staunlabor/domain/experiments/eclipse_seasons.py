@@ -72,6 +72,10 @@ MOON_FAR_KM = 405_696.0
 AU_KM = 149_597_870.7
 SUN_RADIUS_KM = 695_700.0
 MOON_RADIUS_KM = 1737.15
+#: ``a·sin i``: how far the moon can stand above the earth's plane, earth radii.
+OFFSET_RADII = MOON_KM / EARTH_RADIUS_KM * math.sin(math.radians(TILT_DEG))
+#: ``r_m·d/(R_s − r_m)``: how long the moon's umbra is at both mean distances, km; ``d`` from the sun to the moon.
+UMBRA_KM = MOON_RADIUS_KM * (AU_KM - MOON_KM) / (SUN_RADIUS_KM - MOON_RADIUS_KM)
 #: The kinds of an eclipse of the sun.
 KINDS = ("partial", "annular", "hybrid", "total")
 #: The trick's bars: how wide, earth radii, and how many from the middle to either side.
@@ -228,21 +232,6 @@ def ground_km(p: Passing) -> float | None:
 def season_d() -> float:
     """The sun from node to node, days: a new moon moves on by ``NODE_STEP_DEG − 360°`` against the node."""
     return SYNODIC_D * 180 / (NODE_STEP_DEG - 360)
-
-
-def saros_shift_deg() -> float:
-    """How far a new moon has moved against the node after a saros, degrees: 242 rounds less so much."""
-    return 242 * 360 - SAROS_MOONS * NODE_STEP_DEG
-
-
-def offset_radii(tilt_deg: float = TILT_DEG) -> float:
-    """``a·sin i``: how far the moon can stand above the earth's plane, earth radii."""
-    return MOON_KM / EARTH_RADIUS_KM * math.sin(math.radians(tilt_deg))
-
-
-def umbra_km(sun_km: float, moon_km: float) -> float:
-    """``r_m·d/(R_s − r_m)``: how long the moon's umbra is, ``d`` from the sun to the moon, km."""
-    return MOON_RADIUS_KM * (sun_km - moon_km) / (SUN_RADIUS_KM - MOON_RADIUS_KM)
 
 
 def bars(tilt_deg: float = TILT_DEG) -> list[list[int]]:

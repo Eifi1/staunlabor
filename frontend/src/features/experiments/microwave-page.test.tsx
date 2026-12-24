@@ -36,10 +36,9 @@ describe("hot and cold on one plate", () => {
   it("draws the oven, the chart, the trick and the depths, every equation explained, cold at first", async () => {
     renderWithProviders(<MicrowavePage />);
     await plate();
-    for (const name of [M.view_chart, M.view_trick, M.view_depth]) {
-      // The depths stand in the background, folded at first.
-      expect(screen.getByRole("img", { name, hidden: true })).toBeInTheDocument();
-    }
+    for (const name of [M.view_chart, M.view_trick]) expect(screen.getByRole("img", { name })).toBeInTheDocument();
+    // The depths stand in the background, folded at first: what is folded away has no role's name.
+    expect(screen.getByLabelText(M.view_depth)).toBeInTheDocument();
     // Five in the model, one in how it is computed, six check cases.
     expect(legends()).toHaveLength(12);
     expect(status()).toBe(S.cold);

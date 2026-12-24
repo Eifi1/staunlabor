@@ -10,6 +10,7 @@ taken from the engine.
 from __future__ import annotations
 
 import math
+import statistics
 
 from staunlabor.domain.checks import Case, Source
 from staunlabor.domain.experiments import atomic_clock as engine
@@ -55,6 +56,14 @@ def _setting(**values: float) -> dict[str, float | str]:
     out: dict[str, float | str] = {"flashes": 2, "height_cm": 36.5, "atoms": 10_000, "offset_hz": 0.0}
     out.update(values)
     return out
+
+
+def _scatter_at_one_second() -> float:
+    """Paris's cloud, the clock left to itself: how far its readings scatter, as a share of the
+    caesium's pitch. A reading takes a pair of tosses, and the scatter falls with the root of the time."""
+    track = engine.regulate(engine.Setup(atoms=5_000_000), engine.MOST_PAIRS, engine.EXHIBIT_SEED)
+    scatter = statistics.pstdev(track[engine.SETTLING + 1 :]) / engine.CAESIUM_HZ
+    return scatter * math.sqrt(2 * engine.CYCLE_S)
 
 
 def _one_by_hand() -> float:
@@ -107,7 +116,7 @@ CASES: tuple[Case, ...] = (
         key="chance",
         unit="",
         expected=lambda: 1.6e-14,
-        measured=lambda: engine.error_after(engine.Setup(atoms=5_000_000), 1.0),
+        measured=_scatter_at_one_second,
         # Paris does not give its height there; Braunschweig's stands in for it.
         tolerance=0.2,
         sources=(_PARIS,),

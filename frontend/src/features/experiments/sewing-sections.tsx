@@ -38,7 +38,7 @@ function ThreadEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`\frac{\ell_N + \ell_S}{s} = 2\left(1 + \frac{h}{s}\right) = 2\left(1 + \frac{1}{2.5}\right) = 2.8`}
+        tex={String.raw`\begin{aligned} \frac{\ell_N + \ell_S}{s} &= 2\left(1 + \frac{h}{s}\right) \\[4pt] &= 2\left(1 + \frac{1}{2.5}\right) = 2.8 \end{aligned}`}
         reads={m("ratio")}
         symbols={[
           { tex: String.raw`\ell_N + \ell_S`, meaning: s("sum"), unit: "mm" },
@@ -97,7 +97,7 @@ export function SewingComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\alpha = 2\,(\varphi - 200^\circ), \qquad \lambda = \sqrt{1 + H^2 - 2H\cos\alpha}`}
+        tex={String.raw`\begin{gathered} \alpha = 2\,(\varphi - 200^\circ), \\[4pt] \lambda = \sqrt{1 + H^2 - 2H\cos\alpha} \end{gathered}`}
         reads={c("loop")}
         symbols={[
           { tex: String.raw`\varphi`, meaning: s("phi"), unit: "°" },
@@ -107,7 +107,7 @@ export function SewingComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`\tan\frac{\beta}{2} = \frac{H - 1}{H + 1} \cdot \frac{1}{\tan(\alpha/2)}, \qquad A = \frac{\alpha - \beta - \sin(\alpha - \beta)}{2\pi}`}
+        tex={String.raw`\begin{gathered} \tan\frac{\beta}{2} = \frac{H - 1}{H + 1} \cdot \frac{1}{\tan(\alpha/2)}, \\[4pt] A = \frac{\alpha - \beta - \sin(\alpha - \beta)}{2\pi} \end{gathered}`}
         reads={c("through")}
         symbols={[
           { tex: "A", meaning: s("A") },

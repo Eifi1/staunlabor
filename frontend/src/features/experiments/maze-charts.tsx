@@ -11,7 +11,7 @@ import { useChartHue } from "@/shared/state/palette-store";
 import { ISLAND_HUE } from "./maze-views";
 import { STAGE, VIEW_FRAME } from "./stage";
 
-const CHART = { width: 320, height: 160, left: 40, right: 308, base: 126, top: 26 };
+const CHART = { width: 320, height: 166, left: 40, right: 308, base: 132, top: 32 };
 
 /** For every number of islands the share of mazes in which the hand gets there; the chosen one full. */
 export function ShareChart({ shares, islands }: { shares: readonly number[]; islands: number }) {

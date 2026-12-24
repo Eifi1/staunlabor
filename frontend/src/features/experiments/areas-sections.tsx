@@ -61,7 +61,7 @@ function PathEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`r_1 = a\,(1 - e)\,, \qquad r_2 = a\,(1 + e)\,, \qquad \frac{v_1}{v_2} = \frac{1 + e}{1 - e}`}
+        tex={String.raw`\begin{gathered} r_1 = a\,(1 - e)\,, \quad r_2 = a\,(1 + e) \\[4pt] \frac{v_1}{v_2} = \frac{1 + e}{1 - e} \end{gathered}`}
         reads={m("ellipse")}
         symbols={[
           { tex: "a", meaning: s("a"), unit: "m" },
@@ -71,7 +71,7 @@ function PathEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`v = \sqrt{GM\left(\frac{2}{r} - \frac{1}{a}\right)}\,, \qquad T = 2\pi\sqrt{\frac{a^3}{GM}}`}
+        tex={String.raw`\begin{gathered} v = \sqrt{GM\left(\frac{2}{r} - \frac{1}{a}\right)} \\[4pt] T = 2\pi\sqrt{\frac{a^3}{GM}} \end{gathered}`}
         reads={m("speed")}
         symbols={[
           { tex: "v", meaning: s("v"), unit: "m/s" },
@@ -126,7 +126,7 @@ export function AreasComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`\frac{2\pi\,t}{T} = E - e\,\sin E\,, \qquad r = a\,(1 - e\cos E)`}
+        tex={String.raw`\begin{gathered} \frac{2\pi\,t}{T} = E - e\,\sin E \\[4pt] r = a\,(1 - e\cos E) \end{gathered}`}
         reads={c("kepler")}
         symbols={[
           { tex: "t", meaning: s("since"), unit: "s" },

@@ -237,7 +237,7 @@ export function LiftChart({ wing, shown }: { wing: Wing; shown: WingFigures }) {
             stroke="currentColor"
             strokeOpacity={cl === 0 ? 0.8 : 0.18}
           />
-          <text x={CHART.left - 6} y={clY(cl) + 3.5} fontSize={10} textAnchor="end" className="fill-current">
+          <text x={CHART.left - 9} y={clY(cl) + 3.5} fontSize={10} textAnchor="end" className="fill-current">
             {formatNumber(cl, 0, locale)}
           </text>
         </g>

@@ -41,7 +41,7 @@ const SKY = { width: 360, height: 320, cx: 180, cy: 160, k: 26 } as const;
 /** How much too large the shifts are drawn from the earth. */
 const ENLARGED = 500;
 /** Points round the faraway thing's edge. */
-const EDGE = 96;
+const EDGE = 240;
 
 const skyX = (x: number) => SKY.cx + SKY.k * x;
 const skyY = (y: number) => SKY.cy - SKY.k * y;
@@ -96,7 +96,8 @@ function EclipseSky({ setup, shown }: { setup: Setup; shown: LensingFigures }) {
       {stars().map((star) => {
         const by = inRadii(shown.rim_arcsec / star.r);
         const out = 1 + by / star.r;
-        const left = star.number === 3;
+        // No. 2 moves to the left: on its right the number would stand on its own line.
+        const left = star.number === 2 || star.number === 3;
         return (
           <g key={star.number}>
             <Shifted x={star.x} y={star.y} by={by} color={NIGHT.ink} size={2.6} />
@@ -130,11 +131,19 @@ function EclipseSky({ setup, shown }: { setup: Setup; shown: LensingFigures }) {
   );
 }
 
-/** The two pictures of a disc round `(x, y)`, as one path: where it covers the sun's middle, a ring. */
+/**
+ * The two pictures of a disc round `(x, y)`, as one path: where it covers the sun's middle, a ring. The
+ * points stand closest where the edge comes nearest to the middle: there a hair's breadth of edge is
+ * drawn out to half a ring, and even steps would jump across it and fill the arc. For the same reason an
+ * edge that runs exactly through the middle is drawn just beside it.
+ */
 function picturePath(x: number, y: number, pull: number): string {
+  const r = Math.hypot(x, y);
+  const beside = Math.abs(r - SOURCE) < 0.002 ? (SOURCE + 0.002) / r : 1;
+  const inwards = Math.atan2(-y, -x);
   const edge = Array.from({ length: EDGE }, (_, i) => {
-    const a = (2 * Math.PI * (i + 0.5)) / EDGE;
-    return images(x + SOURCE * Math.cos(a), y + SOURCE * Math.sin(a), pull);
+    const a = inwards + Math.PI * ((2 * i + 1) / EDGE - 1) ** 3;
+    return images(x * beside + SOURCE * Math.cos(a), y * beside + SOURCE * Math.sin(a), pull);
   });
   const loop = (points: [number, number][]) =>
     `M${points.map(([px, py]) => `${skyX(px).toFixed(2)},${skyY(py).toFixed(2)}`).join(" L")} Z`;

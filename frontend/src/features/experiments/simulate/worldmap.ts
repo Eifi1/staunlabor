@@ -184,7 +184,7 @@ export function moved(piece: Piece, lonDeg: number, latDeg: number): Point[][] {
 }
 
 /** How far east or west the piece's centre may go at a latitude before a part leaves the map's side. */
-export function reachDeg(piece: Piece, latDeg: number): number {
+function reachDeg(piece: Piece, latDeg: number): number {
   return 180 - Math.max(...moved(piece, 0, latDeg).flatMap((ring) => ring.map(([lon]) => Math.abs(lon))));
 }
 

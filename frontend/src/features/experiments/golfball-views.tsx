@@ -334,7 +334,7 @@ export function DragChart({ pair, now }: { pair: Pair; now: number }) {
         <text x={x(250)} y={y(0.5) - 9} textAnchor="middle" fill={hue(HUE.smooth)}>
           {c("smooth")}
         </text>
-        <text x={x(250)} y={y(0.17)} textAnchor="middle" fill={hue(HUE.dimpled)}>
+        <text x={x(250)} y={y(0.22)} textAnchor="middle" fill={hue(HUE.dimpled)}>
           {c("dimpled")}
         </text>
       </g>

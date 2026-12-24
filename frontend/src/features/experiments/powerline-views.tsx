@@ -106,14 +106,14 @@ function Town({ lit }: { lit: boolean }) {
             d={`M${x},${ground} V${ground - high} l${wide / 2},-11 l${wide / 2},11 V${ground} Z`}
             strokeLinejoin="round"
           />
-          {Array.from({ length: Math.floor((high - 8) / 14) + 1 }, (_, row) =>
+          {Array.from({ length: Math.floor((high - 10) / 11) + 1 }, (_, row) =>
             [0.3, 0.7].map((at) => (
               <rect
                 key={`${row}-${at}`}
                 x={x + at * wide - 3.5}
-                y={ground - high + 4 + row * 14}
+                y={ground - high + 3 + row * 11}
                 width={7}
-                height={8}
+                height={7}
                 fill={pane}
                 strokeWidth={1}
               />
@@ -162,7 +162,7 @@ function Band({ shown }: { shown: LineFigures }) {
         </text>
         {share !== null && (
           <text x={right} y={top + height + 17} textAnchor="end">
-            {p("band_heat", { share: formatSig(100 * share, locale, 2) })}
+            {p("band_heat", { share: formatSig(100 * share, locale, 3) })}
           </text>
         )}
       </g>
@@ -339,7 +339,7 @@ export function TrickView({ line }: { line: Line }) {
       <line x1={8} y1={floor} x2={312} y2={floor} stroke="currentColor" />
       {LEVELS_V.map((voltage_v, i) => {
         const mm = figures({ ...line, voltage_v }).needed_mm;
-        const r = Math.max(0.6, (mm / 2000) * metre);
+        const r = Math.max(1.1, (mm / 2000) * metre);
         const x = TRICK.at[i];
         return (
           <g key={voltage_v}>
@@ -348,7 +348,7 @@ export function TrickView({ line }: { line: Line }) {
               cy={floor - r}
               r={r}
               fill={hue(TOWN_HUE)}
-              fillOpacity={0.7}
+              fillOpacity={r > 5 ? 0.7 : 1}
               stroke="currentColor"
               strokeWidth={r > 5 ? 1 : 0}
             />

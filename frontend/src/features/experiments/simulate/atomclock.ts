@@ -40,6 +40,7 @@ export interface ClockFigures {
   share: number;
   toss_error: number;
   day_error: number;
+  counted_s: number;
 }
 
 /** The engine's `Setup.__post_init__`: the same bounds, the same refusals. */
@@ -170,5 +171,6 @@ export function figures(s: Setup): ClockFigures {
     share: share(s, s.offset_hz),
     toss_error: tossError(s),
     day_error: errorAfter(s, DAY_S),
+    counted_s: passesS(s.height_cm)[2],
   };
 }

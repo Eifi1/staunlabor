@@ -20,14 +20,14 @@ import {
   LAST_MOON,
   MOON_KM,
   MOON_RADIUS_KM,
+  OFFSET_RADII,
   PENUMBRA_OVER,
   SIDE_BINS,
   TOUCH,
+  UMBRA_KM,
   bars,
   calendar,
-  offsetRadii,
   passing,
-  umbraKm,
   type EclipseFigures,
   type Passing,
 } from "./simulate/eclipse";
@@ -45,9 +45,10 @@ export function dateText(jde: number, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(at);
 }
 
-/** The scene in its own units: the earth's middle, units per earth radius, how far the shadow's way is drawn
- *  to either side, earth radii: past the frame, so that the shadow enters and leaves it. */
-const SCENE = { width: 360, height: 320, cx: 180, cy: 168, k: 20, reach: 9.7 };
+/** The scene in its own units: the earth's middle, units per earth radius, how far the shadow goes to either
+ *  side, earth radii: past the frame, so that it enters and leaves; and how far its way is drawn, for a frame
+ *  wider than the drawing (the preview card's). */
+const SCENE = { width: 360, height: 320, cx: 180, cy: 168, k: 20, reach: 9.7, drawn: 20 };
 /** How many past new moons leave their way in the drawing. */
 const TRAIL = 12;
 
@@ -59,8 +60,8 @@ function onWay({ gamma, slope }: Passing, along: number): [number, number] {
 }
 
 function Way({ p, stroke, opacity, width }: { p: Passing; stroke: string; opacity: number; width: number }) {
-  const [x1, y1] = onWay(p, -SCENE.reach);
-  const [x2, y2] = onWay(p, SCENE.reach);
+  const [x1, y1] = onWay(p, -SCENE.drawn);
+  const [x2, y2] = onWay(p, SCENE.drawn);
   return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeOpacity={opacity} strokeWidth={width} />;
 }
 
@@ -243,7 +244,7 @@ function MoonShadow({ x, y }: { x: number; y: number }) {
   const atEarth = PENUMBRA_OVER * k;
   const widens = (atEarth - r) / (ex - x);
   const end = r + widens * (width - x);
-  const tip = x + (umbraKm() / EARTH_RADIUS_KM) * k;
+  const tip = x + (UMBRA_KM / EARTH_RADIUS_KM) * k;
   return (
     <g>
       <path
@@ -271,7 +272,7 @@ export function SideView() {
   const { ex, ey, k: unit } = SIDE_ON;
   const away = MOON_KM / EARTH_RADIUS_KM;
   const mx = ex - away * unit;
-  const up = ey - offsetRadii() * unit;
+  const up = ey - OFFSET_RADII * unit;
   const text = { fontSize: 10, className: "fill-current" };
   return (
     <svg
@@ -290,7 +291,7 @@ export function SideView() {
         {k("far")}
       </text>
       <text x={mx + 2} y={ey - 6} {...text}>
-        {k("radii", { n: formatNumber(offsetRadii(), 1, locale) })}
+        {k("radii", { n: formatNumber(OFFSET_RADII, 1, locale) })}
       </text>
       <text x={mx} y={ey + 14} {...text}>
         {k("near")}

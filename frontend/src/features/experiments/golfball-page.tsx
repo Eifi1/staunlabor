@@ -142,6 +142,7 @@ function GolfballSliders({ shot, onChange }: { shot: Shot; onChange: (next: Part
         step={50}
         digits={0}
         hint={p("spin_hint")}
+        readoutClassName="w-36"
         onChange={(v) => onChange({ spin_rpm: clamp(v, SPIN_RPM) })}
       />
       <SliderField

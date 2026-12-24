@@ -30,7 +30,8 @@ def test_the_year_2000():
     assert round(NOW.nearest_deg, 1) == round(NOW.polaris_deg, 1) == 0.7
     assert NOW.turned_deg == 0
     assert NOW.pole_deg == 90
-    assert round(e.BULGE_KM) == 43
+    # The earth is 43 km wider across the equator than from pole to pole (WGS 84's two radii, km).
+    assert round(2 * (6_378.137 - 6_356.752)) == 43
     assert round(e.TILT_DEG, 1) == 23.4
 
 

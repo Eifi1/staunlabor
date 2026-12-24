@@ -311,11 +311,6 @@ def cobalt_g() -> float:
     return CAPACITY_AH * 1000 / (capacity_mah_g(LCO_G_MOL) * (COBALT_EMPTY - COBALT_FULL))
 
 
-def graphite_g() -> float:
-    """The graphite the cell needs."""
-    return CAPACITY_AH * 1000 / (capacity_mah_g(C6_G_MOL) * (GRAPHITE_FULL - GRAPHITE_EMPTY))
-
-
 def left_after(share: float, rounds: int) -> float:
     """``(1 - e)^N``: what is left of the lithium that goes to and fro."""
     if not _within(share, (0.0, 1.0)):
@@ -323,13 +318,6 @@ def left_after(share: float, rounds: int) -> float:
     if rounds < 0:
         raise ValueError("the rounds are naught or more")
     return (1 - share) ** rounds
-
-
-def share_lost(left: float, rounds: int) -> float:
-    """``1 - c^(1/N)``: the share lost each round, if ``left`` remains after ``rounds``."""
-    if not (_within(left, (0.0, 1.0)) and rounds > 0):
-        raise ValueError("a share is naught to one, and the rounds are more than naught")
-    return 1 - left ** (1 / rounds)
 
 
 @dataclass(frozen=True)

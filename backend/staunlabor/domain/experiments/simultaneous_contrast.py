@@ -52,7 +52,7 @@ average where both patches were lighter than both grounds
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from staunlabor.domain.experiments.hermann_grid import erf
 
@@ -254,16 +254,3 @@ def figures(s: Scene) -> SamegreyFigures:
         reads_right=reading(s, "right"),
         weight_for=weight_for(s, right - left),
     )
-
-
-def spread_path(s: Scene) -> list[tuple[float, float, float]]:
-    """The spread, and what the filter asks for on the grounds and in the stripes,
-    over :data:`SPREADS`."""
-    return [
-        (
-            spread,
-            shift(replace(s, scene="grounds", spread=spread)),
-            shift(replace(s, scene="stripes", spread=spread)),
-        )
-        for spread in SPREADS
-    ]

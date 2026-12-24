@@ -128,7 +128,7 @@ export function MicrowaveComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`E \propto \sum_{m,n,l} \frac{g_{mnl}\,\cos(k_x x)\,\sin(k_y y)\,\sin(k_z z)}{k^2 - k_0^2\left(1 - \tfrac{i}{Q}\right)}, \qquad w \propto |E|^2`}
+        tex={String.raw`\begin{gathered} E \propto \sum_{m,n,l} \frac{g_{mnl}\cos(k_x x)\sin(k_y y)\sin(k_z z)}{k^2 - k_0^2\left(1 - \tfrac{i}{Q}\right)}, \\[4pt] w \propto |E|^2 \end{gathered}`}
         reads={c("field")}
         symbols={[
           { tex: "E", meaning: s("E"), unit: "V/m" },

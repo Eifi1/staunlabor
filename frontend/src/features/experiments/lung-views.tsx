@@ -30,7 +30,7 @@ import { STAGE, VIEW_FRAME } from "./stage";
 
 /** The scene in its own units, and the room the tree has in it. */
 const SCENE = { width: 560, height: 300 };
-const TREE = { left: 12, right: 338, top: 0, foot: 276 };
+const TREE = { left: 12, right: 328, top: 0, foot: 276 };
 /** The court, its length upright: its left edge, its foot and the scene's units a metre. */
 const COURT = { x: 422, foot: 264, perM: 10 };
 /** The court's own lines, m: the singles' alley, the service line from the net. */
@@ -164,14 +164,14 @@ function CourtPicture({ surface }: { surface: number }) {
         stroke="currentColor"
         strokeWidth={3}
       />
-      <g fontSize={13} className="fill-current">
+      <g fontSize={15} className="fill-current">
         <text x={COURT.x - 12} y={net - 3} textAnchor="end">
           {t("experiments.lung.scene.measured")}
         </text>
-        <text x={COURT.x - 12} y={net + 13} textAnchor="end">
+        <text x={COURT.x - 12} y={net + 15} textAnchor="end">
           {`${formatNumber(MEASURED_M2, 0, locale)} m²`}
         </text>
-        <text x={middleX} y={COURT.foot + 22} textAnchor="middle" fontSize={17} fontWeight={600}>
+        <text x={middleX} y={COURT.foot + 23} textAnchor="middle" fontSize={19} fontWeight={600}>
           {`${formatNumber(surface, surface < 1 ? 2 : 1, locale)} m²`}
         </text>
       </g>
@@ -196,7 +196,7 @@ export function SceneView({ lung, shown }: { lung: Lung; shown: LungFigures }) {
     >
       <TreePicture lung={lung} />
       <CourtPicture surface={shown.surface_m2} />
-      <text x={TREE.left} y={SCENE.height - 8} fontSize={13} className="fill-current">
+      <text x={TREE.left} y={SCENE.height - 8} fontSize={16} className="fill-current">
         {lung.depth > DRAWN
           ? t("experiments.lung.scene.drawn", { drawn: String(DRAWN), depth: String(lung.depth) })
           : t("experiments.lung.scene.divisions", { depth: String(lung.depth) })}

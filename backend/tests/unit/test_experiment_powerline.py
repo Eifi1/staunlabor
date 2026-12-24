@@ -72,16 +72,21 @@ def test_at_the_limit_half_is_lost_and_below_it_nothing_steady_is_left() -> None
     assert at(edge).limit_w == pytest.approx(PAGE.power_w)
 
 
+def _ohm_per_km(area_mm2: float) -> float:
+    """The page's wire with another cross-section, as its slider sets it: in inverse proportion."""
+    return engine.WIRE_OHM_KM * engine.WIRE_MM2 / area_mm2
+
+
 def test_the_aluminium_a_small_loss_would_need() -> None:
     thick = [at(v).needed_mm for v in (400.0, 16e3, 110e3, 380e3)]
     assert thick[0] / 1000 == pytest.approx(1.56, abs=0.005)
     assert thick[1:] == [pytest.approx(39, abs=0.5), pytest.approx(5.7, abs=0.05), pytest.approx(1.6, abs=0.05)]
     assert at(160e3).needed_mm == pytest.approx(thick[1] / 10)
-    wire = engine.ohm_per_km_of(at(400.0).needed_mm2)
+    wire = _ohm_per_km(at(400.0).needed_mm2)
     # The wire so found does lose the 5 %; the engine's own bounds stop short of it at 400 V.
     share = 1 - (1 + math.sqrt(1 - 4 * 10e6 * wire * 50 / 400**2)) / 2
     assert share == pytest.approx(engine.FAIR_SHARE)
-    assert engine.lost_share(replace(PAGE, ohm_per_km=engine.ohm_per_km_of(at(16e3).needed_mm2))) == pytest.approx(0.05)
+    assert engine.lost_share(replace(PAGE, ohm_per_km=_ohm_per_km(at(16e3).needed_mm2))) == pytest.approx(0.05)
     assert pytest.approx(28.9, abs=0.05) == engine.WIRE_OHM_KM * engine.WIRE_MM2
 
 
@@ -141,12 +146,6 @@ def test_switzerlands_losses_and_mean_power() -> None:
 def test_the_engine_refuses_what_it_does_not_model(change: dict[str, float], words: str) -> None:
     with pytest.raises(ValueError, match=words):
         replace(PAGE, **change)
-
-
-@pytest.mark.parametrize("area", [0.0, -1.0, math.inf])
-def test_a_wire_without_aluminium_is_refused(area: float) -> None:
-    with pytest.raises(ValueError, match="some aluminium"):
-        engine.ohm_per_km_of(area)
 
 
 def test_the_checks_hold_and_say_what_the_page_says() -> None:

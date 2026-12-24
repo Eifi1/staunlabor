@@ -166,6 +166,10 @@ class SiphonFigures:
     crest_pa: float
     #: How high the water stands in the leg down, above the outlet.
     pool_m: float
+    #: Were the crest closed by a wall and the outlet open: the resting water's pressure on it from the
+    #: tank's side and from the outlet's. The air is in both; their difference is ``ρ·g·h``.
+    wall_tank_pa: float
+    wall_outlet_pa: float
 
 
 def figures(hose: Hose, drop_m: float) -> SiphonFigures:
@@ -180,7 +184,8 @@ def figures(hose: Hose, drop_m: float) -> SiphonFigures:
 
     def told(regime: str, speed: float, crest: float, pool: float) -> SiphonFigures:
         flow = speed * math.pi * BORE_M**2 / 4 * 60_000
-        return SiphonFigures(regime, rise, head, limit, ideal, speed, flow, air, crest, pool)
+        wall = air - RHO_KG_M3 * G0 * rise, air - RHO_KG_M3 * G0 * down
+        return SiphonFigures(regime, rise, head, limit, ideal, speed, flow, air, crest, pool, *wall)
 
     if drop_m >= INLET_M:
         return told(DRY, 0.0, air, 0.0)
@@ -217,16 +222,6 @@ def profile(hose: Hose, drop_m: float) -> list[tuple[float, float]]:
         corners.append((whole - now.pool_m, VAPOUR_PA))
     corners.append((whole, now.air_pa))
     return corners
-
-
-def halves_pa(hose: Hose) -> tuple[float, float]:
-    """A wall across the crest, the outlet open, the tank full: the resting water's pressure on it from
-    the tank's side and from the outlet's. The air is in both; their difference is ``ρ·g·h``."""
-    air = air_pa(hose.altitude_m)
-    return (
-        air - RHO_KG_M3 * G0 * hose.crest_m,
-        air - RHO_KG_M3 * G0 * (hose.crest_m + hose.fall_m),
-    )
 
 
 def later(hose: Hose, drop_m: float, steps: int) -> float:

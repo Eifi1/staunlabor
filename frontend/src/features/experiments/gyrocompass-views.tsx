@@ -334,7 +334,7 @@ export function HeadingChart({
           strokeDasharray="6 4"
         />
       )}
-      <path d={curve(SAMPLES + 1)} fill="none" stroke={hue(AXLE_HUE)} strokeOpacity={0.4} strokeWidth={1.4} />
+      <path d={curve(SAMPLES + 1)} fill="none" stroke={hue(AXLE_HUE)} strokeOpacity={0.65} strokeWidth={1.4} />
       <path d={curve(done)} fill="none" stroke={hue(AXLE_HUE)} strokeWidth={2.6} />
       <circle
         data-testid="now"

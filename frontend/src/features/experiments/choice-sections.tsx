@@ -57,7 +57,7 @@ export function ChoiceComputed() {
   return (
     <>
       <Equation
-        tex={String.raw`b = \frac{\sum_k (x_k - \bar x)(y_k - \bar y)}{\sum_k (x_k - \bar x)^2}, \qquad a = \bar y - b\,\bar x`}
+        tex={String.raw`\begin{gathered} b = \frac{\sum_k (x_k - \bar x)(y_k - \bar y)}{\sum_k (x_k - \bar x)^2}, \\[0.4em] a = \bar y - b\,\bar x \end{gathered}`}
         reads={c("fit")}
         symbols={[
           { tex: "k", meaning: s("k") },

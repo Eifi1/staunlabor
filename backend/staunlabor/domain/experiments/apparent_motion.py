@@ -154,11 +154,6 @@ def halves(f: Flashes, at_ms: float) -> tuple[float, float]:
     return z1 * y2, z2 * y1
 
 
-def pass_ms(f: Flashes) -> float:
-    """``s + d`` and the dark second."""
-    return f.delay_ms + f.flash_ms + REST_MS
-
-
 def lit(f: Flashes, into_ms: float) -> tuple[bool, bool]:
     """Whether the first and the second light shine ``into_ms`` into a pass."""
     if not (math.isfinite(into_ms) and into_ms >= 0):
@@ -180,6 +175,8 @@ class FlashFigures:
     best_ms: float
     #: Pictures a second, were each shown for one delay; None for two lights at once.
     per_second: float | None
+    #: From one pass's start to the next's: ``s + d`` and the dark second.
+    pass_ms: float
 
 
 def figures(f: Flashes) -> FlashFigures:
@@ -195,4 +192,5 @@ def figures(f: Flashes) -> FlashFigures:
         until_ms=longest,
         best_ms=best,
         per_second=1000 / f.delay_ms if f.delay_ms > 0 else None,
+        pass_ms=f.delay_ms + f.flash_ms + REST_MS,
     )

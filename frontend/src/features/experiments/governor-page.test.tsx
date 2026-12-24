@@ -77,7 +77,7 @@ describe("the balls that throttle the steam", () => {
   it("runs away without the governor, and stands still under too much load", async () => {
     renderWithProviders(<GovernorPage />);
     await scene();
-    click(G.play.governor_off);
+    act(() => fireEvent.click(screen.getByRole("radio", { name: G.play.governor_off })));
     await says(STATUS.free_even);
     click(G.play.less);
     await says(fill(STATUS.free_up, { valve: "50", load: "30" }));

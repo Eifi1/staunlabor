@@ -53,7 +53,7 @@ function WallEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`\frac{\partial L}{\partial r} = -1 + \frac{2r}{\sqrt{w^2/4 + r^2}} = 0 \ \Rightarrow\ r = \frac{w}{2\sqrt3}`}
+        tex={String.raw`\begin{gathered} \frac{\partial L}{\partial r} = -1 + \frac{2r}{\sqrt{w^2/4 + r^2}} = 0 \\[4pt] \Rightarrow\ r = \frac{w}{2\sqrt3} \end{gathered}`}
         reads={m("corner")}
         symbols={[
           { tex: "L", meaning: s("L"), unit: "mm" },

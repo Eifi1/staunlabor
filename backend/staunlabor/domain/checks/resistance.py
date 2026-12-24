@@ -72,6 +72,8 @@ _CULTURES, _EMPTY, _CELLS, _FROM = 87, 29, 2.4e8, 135
 _ZHENG_RATE = 4.58e-9
 #: Experiment 23's cultures with 6–20, 21–100 and 101–500 survivors, off Holmes et al.'s figure 5.
 _ABOVE_FIVE = (5 + 6) + (7 + 5) + (2 + 4)
+#: The first of the engine's bins above five survivors: 6–20.
+_SIX_AND_MORE = engine.BINS.index(6)
 _PAGE = engine.Culture()
 #: Fifteen mutations a culture, for the median.
 _FIFTEEN_RATE = 15 / (_CELLS - _FROM)
@@ -167,7 +169,7 @@ CASES: tuple[Case, ...] = (
         # 29 of 87 cultures; the model has 18.3. Twice the scatter of its own count is 7.6, 26 % of 29:
         # the experiment lies beyond it, as the source says.
         expected=lambda: float(_ABOVE_FIVE),
-        measured=lambda: _CULTURES * (1 - sum(engine.distribution(_PAGE, True)[:6])),
+        measured=lambda: _CULTURES * sum(engine.expected_bins(engine.distribution(_PAGE, True))[_SIX_AND_MORE:]),
         tolerance=0.4,
         sources=(_TAIL, _RATE),
         setting=_setting(),

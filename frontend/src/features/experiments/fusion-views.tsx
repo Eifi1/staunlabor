@@ -37,7 +37,7 @@ const HALO = { stroke: "var(--bg-surface-2)", strokeWidth: 4, paintOrder: "strok
 const round = (v: number) => v.toFixed(1);
 
 /** The hill's drawing in units: distances from 1 to 100 000 fm, energies from 0.01 to 3000 keV, as powers of ten. */
-const HILL = { width: 560, height: 330, left: 76, right: 544, top: 34, bottom: 270, far: 5, low: -2, high: 3.5 };
+const HILL = { width: 560, height: 330, left: 82, right: 544, top: 34, bottom: 270, far: 5, low: -2, high: 3.5 };
 const BALL = 9;
 
 const hillX = (logFm: number) => HILL.left + (logFm / HILL.far) * (HILL.right - HILL.left);
@@ -78,8 +78,8 @@ function HillScales() {
           />
           <text
             x={hillX(power)}
-            y={HILL.bottom + 18}
-            fontSize={13}
+            y={HILL.bottom + 19}
+            fontSize={14}
             textAnchor={power === HILL.far ? "end" : "middle"}
             className="fill-current"
           >
@@ -97,7 +97,7 @@ function HillScales() {
             stroke="currentColor"
             strokeOpacity={0.2}
           />
-          <text x={HILL.left - 7} y={hillY(10 ** power) + 5} fontSize={13} textAnchor="end" className="fill-current">
+          <text x={HILL.left - 7} y={hillY(10 ** power) + 5} fontSize={14} textAnchor="end" className="fill-current">
             {`${formatNumber(10 ** power, Math.max(0, -power), locale)} keV`}
           </text>
         </g>
@@ -105,7 +105,7 @@ function HillScales() {
       <text
         x={(HILL.left + HILL.right) / 2}
         y={HILL.height - 10}
-        fontSize={14}
+        fontSize={16}
         textAnchor="middle"
         className="fill-current"
       >
@@ -136,7 +136,7 @@ export function HillView({ energy, count, phase }: { energy: number; count: numb
       aria-label={t("experiments.fusion.view_hill")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <text x={HILL.width / 2} y={22} fontSize={15} fontWeight={600} textAnchor="middle" className="fill-current">
+      <text x={HILL.width / 2} y={22} fontSize={17} fontWeight={600} textAnchor="middle" className="fill-current">
         {s("pair", { kev: formatSig(energy, locale, 2), fm: formatSig(turnFm(energy), locale, 2) })}
       </text>
       <polygon
@@ -158,13 +158,13 @@ export function HillView({ energy, count, phase }: { energy: number; count: numb
         strokeLinecap="round"
       />
       <circle cx={HILL.left} cy={top} r={5} fill={hue(HILL_HUE)} />
-      <text x={HILL.left + 22} y={top + 2} fontSize={14} className="fill-current" {...HALO}>
+      <text x={HILL.left + 22} y={top + 2} fontSize={16} className="fill-current" {...HALO}>
         {s("top")}
       </text>
-      <text x={HILL.right - 8} y={86} fontSize={14} textAnchor="end" className="fill-current" {...HALO}>
+      <text x={HILL.right - 8} y={86} fontSize={16} textAnchor="end" className="fill-current" {...HALO}>
         {s("count", { n: formatNumber(count, 0, locale) })}
       </text>
-      <text x={HILL.right - 8} y={106} fontSize={14} textAnchor="end" className="fill-current" {...HALO}>
+      <text x={HILL.right - 8} y={106} fontSize={16} textAnchor="end" className="fill-current" {...HALO}>
         {s("fused")}
       </text>
       <Proton x={hillX(at) + BALL} y={y} hue={hue(PROTON_HUE)} />

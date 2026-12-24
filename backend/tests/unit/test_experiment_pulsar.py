@@ -25,6 +25,16 @@ pytestmark = pytest.mark.unit
 #: The Crab pulsar's period at birth as published, ms: Lyne et al. 2015 (58 turns a second), and Kaspi and
 #: Helfand 2002, quoted by Ott et al.; and Lyne et al.'s mean braking index, glitches included.
 LYNE_BIRTH_MS, KASPI_BIRTH_MS, CRAB_MEAN_INDEX = 17, 19, 2.342
+#: The same paper's index between two glitches.
+CRAB_INDEX = 2.5
+
+
+def birth_period_s(index: float) -> float:
+    """The period the Crab pulsar was born with, if its brake went by ``ν̇ ∝ −ν^index`` ever since:
+    ``P·(1 − (index − 1)·(Ṗ/P)·t)^(1/(index − 1))``. The page's brake is the index 3's alone, so this
+    stands here, not in the engine."""
+    gone = (index - 1) * star.CRAB_SLOWER / star.CRAB_PER_S * star.CRAB_AGE_A * star.YEAR_S
+    return (1 - gone) ** (1 / (index - 1)) / star.CRAB_PER_S
 
 
 def at(core_s: float, radius_km: float = star.STAR_KM, age_a: float = 0.0) -> star.Figures:
@@ -120,14 +130,14 @@ def test_the_brake_is_the_crab_s_measured_one():
 
 
 def test_with_the_measured_index_the_crab_was_born_at_19_ms():
-    assert f"{star.birth_period_s(3) * 1000:.1f}" == "16.8"
-    assert star.CRAB_INDEX == 2.5 and f"{star.birth_period_s(star.CRAB_INDEX) * 1000:.0f}" == "19"
-    assert f"{star.birth_period_s(CRAB_MEAN_INDEX) * 1000:.1f}" == "19.9"
+    assert f"{birth_period_s(3) * 1000:.1f}" == "16.8"
+    assert f"{birth_period_s(CRAB_INDEX) * 1000:.0f}" == "19"
+    assert f"{birth_period_s(CRAB_MEAN_INDEX) * 1000:.1f}" == "19.9"
     # Published: 17 to 19 ms; the page's 16.8 lies under both.
     assert f"{1000 / 58:.0f}" == str(LYNE_BIRTH_MS)
-    assert star.birth_period_s(3) * 1000 < LYNE_BIRTH_MS < KASPI_BIRTH_MS
+    assert birth_period_s(3) * 1000 < LYNE_BIRTH_MS < KASPI_BIRTH_MS
     # The page's core is the one that gives this birth period.
-    assert f"{star.birth_period_s(3) * 112.5**2:.1f}" == "213.2"
+    assert f"{birth_period_s(3) * 112.5**2:.1f}" == "213.2"
 
 
 def test_the_engine_refuses_what_the_page_cannot_be():
@@ -142,9 +152,6 @@ def test_the_engine_refuses_what_the_page_cannot_be():
             star.Setup(radius_km=12.0, age_a=bad)
     with pytest.raises(ValueError, match="once it has formed"):
         star.Setup(radius_km=13.0, age_a=1.0)
-    for bad in (1.0, 3.5, math.nan):
-        with pytest.raises(ValueError, match="braking index"):
-            star.birth_period_s(bad)
 
 
 def test_the_six_checks_hold():

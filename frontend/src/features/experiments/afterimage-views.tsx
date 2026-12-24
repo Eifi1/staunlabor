@@ -256,7 +256,14 @@ export function HueChart({ hueDeg }: { hueDeg: number }) {
         </g>
       ))}
       {[0, 90, 180, 270, 360].map((h) => (
-        <text key={h} x={x(h)} y={226} fontSize={10} textAnchor="middle" className="fill-current">
+        <text
+          key={h}
+          x={Math.min(x(h), HUES.width - 14)}
+          y={226}
+          fontSize={10}
+          textAnchor="middle"
+          className="fill-current"
+        >
           {`${h}°`}
         </text>
       ))}

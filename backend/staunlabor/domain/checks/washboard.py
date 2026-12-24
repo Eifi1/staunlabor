@@ -130,6 +130,15 @@ def _figures(speed_ms: float, mass_kg: float) -> engine.WashboardFigures:
     return engine.figures(engine.Blade(speed_ms=speed_ms, mass_kg=mass_kg))
 
 
+def _driven() -> float:
+    """The same blade driven once over the page's road, fresh from the grader: the logarithm of what it
+    leaves of the road's twelve ripples."""
+    road = engine.graded(engine.EXHIBIT_SEED)
+    after = engine.drive(road, engine.Blade(speed_ms=_SPEED, mass_kg=_MASS)).road
+    was, left = (heap[12 - engine.FEWEST] for heap in (road, after))
+    return math.log(math.hypot(left.re, left.im) / math.hypot(was.re, was.im))
+
+
 def _setting(speed_ms: float, mass_kg: float) -> dict[str, float | str]:
     """What the page's "Set it up" sets: the speed and the mass, on a road fresh from the grader."""
     return {"speed_ms": speed_ms, "mass_kg": mass_kg}
@@ -170,7 +179,7 @@ CASES: tuple[Case, ...] = (
         key="stepped",
         unit="",
         expected=_stepped,
-        measured=lambda: _figures(_SPEED, _MASS).growth,
+        measured=_driven,
         # The crest is read at 400 places to a ripple: (π/400)²/2 = 3e-5 of 1, on a rate of 0.058.
         tolerance=1e-3,
         sources=(_MOTION, _CONSTANTS),

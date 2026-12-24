@@ -104,10 +104,9 @@ export const criticalSpeedMS = (skin: Skin) =>
 const spinFactor = (speed: number, spin: number) => ((BALL_M / 2) * spin) / speed;
 
 export function dragCoefficient(skin: Skin, speed: number, spin: number): number {
-  const re = reynolds(speed);
-  if (skin === "smooth") return re < SMOOTH_CRITICAL ? BEFORE : SMOOTH_AFTER;
-  if (re < DIMPLED_CRITICAL) return BEFORE;
-  const held = Math.min(Math.max(re, FIT_FROM), FIT_TO);
+  if (speed < criticalSpeedMS(skin)) return BEFORE;
+  if (skin === "smooth") return SMOOTH_AFTER;
+  const held = Math.min(Math.max(reynolds(speed), FIT_FROM), FIT_TO);
   const wave = DRAG_WAVE * Math.sin((Math.PI * (held - WAVE_FROM)) / WAVE_LONG);
   return DRAG_BASE + DRAG_SPIN * spinFactor(speed, spin) + wave;
 }
@@ -157,7 +156,9 @@ export function fly(shot: Shot, skin: Skin): Flight {
         if (step(y, mid)[1] < 0) h = mid;
         else low = mid;
       }
+      // On the ground, not a rounding's width under it.
       after = step(y, h);
+      after[1] = 0;
     }
     y = after;
     moments.push({ t_s: i * STEP_S + h, x_m: y[0], z_m: y[1], speed_m_s: Math.hypot(y[2], y[3]), spin_rad_s: y[4] });

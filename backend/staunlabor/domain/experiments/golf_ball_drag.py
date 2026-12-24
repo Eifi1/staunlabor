@@ -143,12 +143,11 @@ def spin_factor(speed_m_s: float, spin_rad_s: float) -> float:
 
 
 def drag_coefficient(skin: Skin, speed_m_s: float, spin_rad_s: float) -> float:
-    re = reynolds(speed_m_s)
-    if skin == "smooth":
-        return BEFORE if re < SMOOTH_CRITICAL else SMOOTH_AFTER
-    if re < DIMPLED_CRITICAL:
+    if speed_m_s < critical_speed_m_s(skin):
         return BEFORE
-    held = min(max(re, FIT_FROM), FIT_TO)
+    if skin == "smooth":
+        return SMOOTH_AFTER
+    held = min(max(reynolds(speed_m_s), FIT_FROM), FIT_TO)
     wave = DRAG_WAVE * math.sin(math.pi * (held - WAVE_FROM) / WAVE_LONG)
     return DRAG_BASE + DRAG_SPIN * spin_factor(speed_m_s, spin_rad_s) + wave
 
@@ -225,7 +224,9 @@ def fly(shot: Shot, skin: Skin) -> Flight:
                     h = mid
                 else:
                     low = mid
-            after = step(y, h)
+            x, _, *going = step(y, h)
+            # On the ground, not a rounding's width under it.
+            after = (x, 0.0, *going)
         y = after
         moments.append(Moment(i * STEP_S + h, y[0], y[1], math.hypot(y[2], y[3]), y[4]))
         if down:

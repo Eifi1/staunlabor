@@ -244,7 +244,7 @@ export function CourseChart({ phone, way, clock }: { phone: Phone; way: Course; 
   const eighty = useMemo(() => figures(phone, way).eighty_s, [phone, way]);
   const here = xOf(Math.min(clock, way.end_s));
   const n = (v: number, digits: number) => formatNumber(v, digits, locale);
-  const label = { fontSize: 11, className: "fill-current" };
+  const label = { fontSize: 13, className: "fill-current" };
   return (
     <svg
       viewBox={`0 0 ${CHART.width} ${CHART.height}`}
@@ -351,16 +351,16 @@ export function TrickView() {
     >
       <polyline points={`${left},${top} ${left},${foot} ${right},${foot}`} fill="none" stroke="currentColor" />
       {[0, 0.5, 1].map((part) => (
-        <text key={part} x={left - 5} y={yOf(part) + 4} fontSize={11} textAnchor="end" className="fill-current">
+        <text key={part} x={left - 5} y={yOf(part) + 4} fontSize={13} textAnchor="end" className="fill-current">
           {`${n(100 * part)} %`}
         </text>
       ))}
       {[0, 250, 500, 750, 1000].map((rounds) => (
-        <text key={rounds} x={xOf(rounds)} y={foot + 16} fontSize={11} textAnchor="middle" className="fill-current">
+        <text key={rounds} x={xOf(rounds)} y={foot + 16} fontSize={13} textAnchor="middle" className="fill-current">
           {n(rounds)}
         </text>
       ))}
-      <text x={right} y={TRICK.height - 8} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={right} y={TRICK.height - 8} fontSize={13} textAnchor="end" className="fill-current">
         {t("experiments.lithium.trick.rounds")}
       </text>
       {SHARES.map(({ share, x, y }, i) => (
@@ -374,10 +374,10 @@ export function TrickView() {
             stroke={hue(i)}
             strokeWidth={2.4}
           />
-          <text x={x} y={y} fontSize={12} fill={hue(i)}>
+          <text x={x} y={y} fontSize={13} className="fill-current">
             {t("experiments.lithium.trick.lost", { n: n(10_000 * share), all: n(10_000) })}
           </text>
-          <text x={right + 5} y={yOf(leftAfter(share, ROUNDS)) + 4} fontSize={12} fill={hue(i)}>
+          <text x={right + 5} y={yOf(leftAfter(share, ROUNDS)) + 4} fontSize={13} className="fill-current">
             {`${n(100 * leftAfter(share, ROUNDS))} %`}
           </text>
         </g>

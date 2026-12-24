@@ -42,6 +42,8 @@ const ASIDE = { turn_deg: 60, tilt_deg: 12, distance_m: 60, scale: 92, down: 20,
 const DRAG = { degrees: 0.5, step: 0.5 } as const;
 /** The two ends are marked once their pictures are so far apart, px: at the spot the marks would only hide the corner. */
 const MARKED_PX = 5;
+/** The least length on the picture, px, of a line of sight that carries the words beside it. */
+const LABELLED_PX = 45;
 /** How much of the hue each of the three ways a face can look keeps; the rest is the page's surface. */
 const SHARE: Record<Exclude<Tone, "cut">, number> = { x: 62, y: 30, z: 92 };
 const HALO = { stroke: "var(--bg-surface-2)", strokeWidth: 3, paintOrder: "stroke" } as const;
@@ -170,7 +172,14 @@ export function AsideView({ view }: { view: View }) {
     from: at(project(here, end)),
     to: at(project(here, towardsEye(view, end, ray))),
   }));
-  const label = lines[1].to;
+  // Beside the near end's line where it leads left, off the beams, or is long; else, where it points
+  // at the viewer or away and is hardly a stroke, at the far end's.
+  const [far, near] = lines;
+  const left = near.to[0] < near.from[0] - 5;
+  const long = Math.hypot(near.to[0] - near.from[0], near.to[1] - near.from[1]) >= LABELLED_PX;
+  const named = left || long ? near : far;
+  const down = named.to[1] > named.from[1] && (left || !long);
+  const label = [left ? Math.min(named.to[0], 60) : named.to[0], named.to[1] + (down ? 16 : -8)];
   return (
     <svg
       viewBox={`0 0 ${BOX.width} ${BOX.height}`}
@@ -189,7 +198,7 @@ export function AsideView({ view }: { view: View }) {
       </g>
       <text
         x={clamp(label[0], 45, BOX.width - 45)}
-        y={clamp(label[1] - 8, 14, BOX.height - 8)}
+        y={clamp(label[1], 14, BOX.height - 8)}
         fontSize={11}
         textAnchor="middle"
         className="fill-current"

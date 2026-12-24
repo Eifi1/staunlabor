@@ -18,7 +18,7 @@ import {
   level,
   MONTH_DAYS,
   shiftPpm,
-  steelPpm,
+  STEEL_PPM_K,
   steps,
   swings,
   TURNOVER_C,
@@ -40,9 +40,7 @@ const FACE = { cx: 404, cy: 118, r: 62 } as const;
 /** Faster than this many times a second, as shown, a lamp or a tine is drawn as a steady
  *  blur: the eye could not follow it, and nothing on the page may flicker. */
 const SEEN_HZ = 2.5;
-const SUPERSCRIPTS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 
-const superscript = (n: number) => [...String(n)].map((d) => SUPERSCRIPTS[Number(d)]).join("");
 const cellAt = (k: number) => ({
   x: CELL.x + CELL.across * (k % CELL.row),
   y: CELL.y + CELL.down * Math.floor(k / CELL.row),
@@ -181,7 +179,6 @@ export function SceneView({
   const shown = figures(watch);
   const { cx, cy, r } = FACE;
   const tooFast = (hz: number) => running && hz / slow > SEEN_HZ;
-  const left = `${formatNumber(shown.hz, 0, locale)} Hz ÷ 2${superscript(watch.stages)}`;
   return (
     <svg
       viewBox={`0 0 ${SCENE.width} ${SCENE.height}`}
@@ -213,7 +210,12 @@ export function SceneView({
       <Hand at={steps(watch, timeS)} long={44} stroke={hue(HAND_HUE)} wide={3} />
       <circle cx={cx} cy={cy} r={4} fill={hue(HAND_HUE)} />
       <text x={SCENE.width / 2} y={258} fontSize={15} textAnchor="middle" className="fill-current">
-        {`${left} = ${formatNumber(shown.steps_hz, 3, locale)} Hz`}
+        {`${formatNumber(shown.hz, 0, locale)} Hz ÷ 2`}
+        {/* Raised by hand: the font draws the signs ¹²³ heavier than ⁴ to ⁹. */}
+        <tspan dy={-6} fontSize={11}>
+          {watch.stages}
+        </tspan>
+        <tspan dy={6}>{` = ${formatNumber(shown.steps_hz, 3, locale)} Hz`}</tspan>
       </text>
     </svg>
   );
@@ -240,7 +242,7 @@ function Axes({ y, values, title }: { y: (v: number) => number; values: readonly
         </text>
       ))}
       {TICKS.map((c) => (
-        <text key={c} x={atC(c)} y={CHART.base + 15} fontSize={11} textAnchor="middle" className="fill-current">
+        <text key={c} x={atC(c)} y={CHART.base + 17} fontSize={11} textAnchor="middle" className="fill-current">
           {formatNumber(c, 0, locale)}
         </text>
       ))}
@@ -297,7 +299,7 @@ export function SteelView() {
   const hue = useChartHue();
   const mid = (CHART.top + CHART.base) / 2;
   const y = (s: number) => mid - (s / MOST_DAY_S) * (mid - CHART.top);
-  const steel = (c: number) => steelPpm(c) * 1e-6 * DAY_S;
+  const steel = (c: number) => STEEL_PPM_K * (c - TURNOVER_C) * 1e-6 * DAY_S;
   return (
     <svg
       viewBox={`0 0 ${CHART.width} ${CHART.height}`}

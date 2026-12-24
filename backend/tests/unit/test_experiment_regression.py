@@ -211,7 +211,11 @@ def test_where_the_open_ends_are_put_hardly_moves_the_slopes(monkeypatch):
 
 
 def test_the_tall_parents_children_are_less_tall_and_the_short_parents_less_short():
-    rows = {p: (k, n) for p, k, n in e.galton_rows()}
+    # The rows with both their ends closed, as the page draws them: the children's mean and their number.
+    rows = {
+        p: (sum(k * m for k, m in zip(e.CHILD_IN, row, strict=True)) / sum(row), sum(row))
+        for p, row in list(zip(e.PARENT_IN, e.CHILDREN, strict=True))[1:-1]
+    }
     assert len(rows) == 9
     assert (round(71.5 * CM, 1), round(rows[71.5][0] * CM, 1), rows[71.5][1]) == (181.6, 178.1, 43)
     assert (round(64.5 * CM, 1), round(rows[64.5][0] * CM, 1), rows[64.5][1]) == (163.8, 166.0, 23)

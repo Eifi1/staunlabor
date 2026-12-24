@@ -162,8 +162,11 @@ function Glass({ vessel, shown, part }: { vessel: Vessel; shown: BufferFigures; 
   );
 }
 
-/** Where the curves are computed: every drop at first, where water falls, then every fifth. */
-const STOPS = [0, 1, 2, 3, 4, ...Array.from({ length: MOST_DROPS / 5 }, (_, i) => 5 * (i + 1))];
+/** Where the curves are computed: every drop at first, where water falls, and round the 480 that use up the
+ *  bicarbonate, where the buffers do; else every fifth. */
+const STOPS = Array.from({ length: MOST_DROPS + 1 }, (_, drops) => drops).filter(
+  (drops) => drops < 5 || drops % 5 === 0 || Math.abs(drops - 480) < 20,
+);
 
 /** The pH of the three over the drops, water's neutral point dashed, the drops so far as three dots. */
 function Chart({ drip, shown }: { drip: Drip; shown: BufferFigures }) {
@@ -323,10 +326,10 @@ export function TrickView() {
           stroke="currentColor"
         />
       ))}
-      <text x={xOf(5.95)} y={yOf(capacity("lid", 5.95)) - 9} fontSize={11} textAnchor="end" fill={hue(HUES.lid)}>
+      <text x={xOf(5.95)} y={yOf(capacity("lid", 5.95)) - 9} fontSize={11} textAnchor="end" className="fill-current">
         {tr("lid")}
       </text>
-      <text x={xOf(7.08)} y={yOf(capacity("lungs", 7.12)) - 9} fontSize={11} textAnchor="end" fill={hue(HUES.lungs)}>
+      <text x={xOf(7.08)} y={yOf(capacity("lungs", 7.12)) - 9} fontSize={11} textAnchor="end" className="fill-current">
         {tr("lungs")}
       </text>
     </svg>

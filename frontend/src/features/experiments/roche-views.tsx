@@ -119,7 +119,7 @@ function MapDrawn({ setup, shown, rounds }: { setup: Setup; shown: RocheFigures;
       <Limit planet={setup.planet} km={shown.loose_km} loose />
       <Limit planet={setup.planet} km={shown.locked_km} loose={false} />
       <circle cx={cx} cy={cy} r={r} className="fill-current" fillOpacity={0.12} stroke="currentColor" />
-      <text x={cx} y={cy + 4} fontSize={11} textAnchor="middle" className="fill-current">
+      <text x={cx} y={cy + 4} fontSize={12.5} textAnchor="middle" className="fill-current">
         {t(`experiments.roche.play.planets.${setup.planet}`)}
       </text>
       {flying ? (
@@ -184,9 +184,23 @@ function CloseDrawn({ setup, shown, rounds }: { setup: Setup; shown: RocheFigure
           <path d="M0,0 L8,4 L0,8 Z" fill="currentColor" />
         </marker>
       </defs>
-      <text x={x} y={20} fontSize={12} className="fill-current">
+      <text x={x} y={21} fontSize={15} className="fill-current">
         {s("close")}
       </text>
+      {setup.body === "loose" && shown.state === "torn" && rounds > 0 && (
+        // Where the moon was: its pieces soon leave the frame, and an empty one would look broken.
+        <ellipse
+          data-testid="gone"
+          cx={cx}
+          cy={cy}
+          rx={r * LAST_AXES[0]}
+          ry={r * LAST_AXES[1]}
+          fill="none"
+          stroke={hue(MOON_HUE)}
+          strokeOpacity={0.7}
+          strokeDasharray="4 4"
+        />
+      )}
       <g clipPath="url(#roche-close)">
         {setup.body === "firm" ? (
           <>
@@ -209,7 +223,7 @@ function CloseDrawn({ setup, shown, rounds }: { setup: Setup; shown: RocheFigure
         strokeWidth={1.6}
         markerEnd="url(#roche-head)"
       />
-      <text x={x + 40} y={y + height - 8} fontSize={11} className="fill-current">
+      <text x={x + 40} y={y + height - 7} fontSize={14} className="fill-current">
         {s("planet")}
       </text>
     </g>
@@ -227,11 +241,11 @@ function Bars({ setup, shown }: { setup: Setup; shown: RocheFigures }) {
   const enough = setup.body === "loose" ? (LOCKED / LOOSE) ** 3 : 1;
   return (
     <g>
-      <text x={x} y={first - 5} fontSize={12} className="fill-current">
+      <text x={x} y={first - 6} fontSize={15} className="fill-current">
         {s("own", 1)}
       </text>
       <rect x={x} y={first} width={own} height={height} fill={hue(MOON_HUE)} />
-      <text x={x} y={second - 5} fontSize={12} className="fill-current">
+      <text x={x} y={second - 6} fontSize={15} className="fill-current">
         {s("tide", shown.tide)}
       </text>
       <rect x={x} y={second} width={Math.min(width, own * shown.tide)} height={height} fill={hue(TIDE_HUE)} />

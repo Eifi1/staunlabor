@@ -114,8 +114,36 @@ def test_the_ball_slides_for_four_tenths_of_a_second_level_on_the_ground() -> No
         assert height == pytest.approx(0.0, abs=1e-9) if k.sliding else height > -1e-9
 
 
+def _without_sling_m(b: e.Machine, s: e.Setup) -> float:
+    """The farthest the same machine throws with the ball lying at the beam's
+    end instead of in a sling, let go at the best moment, m."""
+    l1, l2, l3, m, big = b.long_m, b.short_m, b.hanger_m, s.ball_kg, s.weight_kg
+    farthest = -math.inf
+
+    def rates(_t: float, z: tuple[float, ...]) -> tuple[float, ...]:
+        theta, psi, w, u = z
+        cd, sd = math.cos(theta - psi), math.sin(theta - psi)
+        pa = l2 * cd / l3
+        pb = (-l2 * sd * w * w - e.G * math.sin(psi)) / l3
+        turning = (big * l2 - b.beam_kg * b.balance - m * l1) * e.G * math.sin(theta)
+        turning += big * l2 * l3 * (sd * u * u + cd * pb)
+        a = turning / (b.beam_inertia + m * l1 * l1 + big * l2 * (l2 - l3 * cd * pa))
+        return (w, u, a, pa * a + pb)
+
+    z: tuple[float, ...] = (math.radians(b.start_deg), 0.0, 0.0, 0.0)
+    for _ in range(round(e.MOST_THROW_S / e.STEP_S)):
+        z = e.rk4(rates, 0.0, z, e.STEP_S)
+        theta, _, w, _ = z
+        if theta >= math.pi or w <= 0:
+            break
+        height = b.height_m - l1 * math.cos(theta)
+        reach = -l1 * math.sin(theta) - l1 * math.cos(theta) * w * e.flight_s(height, l1 * math.sin(theta) * w)
+        farthest = max(farthest, reach)
+    return farthest
+
+
 def test_without_a_sling_the_same_machine_throws_87_metres() -> None:
-    assert round(e.without_sling_m(M, PAGE)) == 87
+    assert round(_without_sling_m(M, PAGE)) == 87
 
 
 def test_a_lighter_ball_flies_farther_but_takes_less_of_the_energy() -> None:

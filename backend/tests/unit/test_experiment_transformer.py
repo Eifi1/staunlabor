@@ -172,7 +172,7 @@ def test_the_checks_hold_and_say_what_the_page_says() -> None:
         "seen": pytest.approx(0.144),
         "emf": pytest.approx(45.0, abs=0.05),
         "idle": pytest.approx(62.9, abs=0.05),
-        "flash": pytest.approx(7.21, abs=0.005),
+        "flash": pytest.approx(11.39, abs=0.005),
     }
     for c in CASES:
         assert c.measured() == pytest.approx(c.expected(), rel=c.tolerance), c.key

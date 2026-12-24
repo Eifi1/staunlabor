@@ -23,7 +23,6 @@ import {
   PRACTICE,
   REPEATS,
   compare,
-  keyFor,
   session,
   take,
   waitMs,
@@ -71,6 +70,9 @@ const IDLE: Run = {
   last: null,
 };
 
+/** The key that answers a trial's lamp: its own, or the one opposite, through the middle of them all. */
+const answering = ({ lamp, lamps }: Trial, rule: Rule) => (rule === "opposite" ? lamps - 1 - lamp : lamp);
+
 /** The run after `key` was pressed, `ms` after its lamp was on the screen (`null`: it was not yet). */
 function pressed(run: Run, key: number, ms: number | null, rule: Rule): Run {
   if (run.phase !== "wait" && run.phase !== "lit") return run;
@@ -78,7 +80,7 @@ function pressed(run: Run, key: number, ms: number | null, rule: Rule): Run {
     return { ...run, phase: "wait", early: run.early + 1, last: "early" };
   }
   const trial = run.trials[run.at];
-  const right = key === keyFor(trial.lamp, trial.lamps, rule === "opposite");
+  const right = key === answering(trial, rule);
   const at = run.at + 1;
   const next = run.trials[at];
   return {

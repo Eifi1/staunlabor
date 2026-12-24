@@ -35,7 +35,7 @@ export function WindturbineModel() {
       />
       <p>{p("model.wind_numbers")}</p>
       <Equation
-        tex={String.raw`F\,v = \rho A v\,(v_1 - v_2)\,v = \tfrac12\,\rho A v\,(v_1^2 - v_2^2) \;\Rightarrow\; v = \frac{v_1 + v_2}{2}`}
+        tex={String.raw`\begin{gathered} \begin{aligned} F\,v &= \rho A v\,(v_1 - v_2)\,v \\ &= \tfrac12\,\rho A v\,(v_1^2 - v_2^2) \end{aligned} \\[4pt] \Rightarrow\; v = \frac{v_1 + v_2}{2} \end{gathered}`}
         reads={p("model.middle")}
         symbols={[
           symbol("F", "F", "N"),
@@ -52,7 +52,7 @@ export function WindturbineModel() {
         symbols={[symbol("c_P", "cP"), symbol("r", "r")]}
       />
       <Equation
-        tex={String.raw`\frac{\mathrm{d}c_P}{\mathrm{d}r} = \frac{(1 + r)(1 - 3r)}{2} = 0 \;\Rightarrow\; r = \tfrac13, \quad c_P = \tfrac23 \cdot \tfrac89 = \tfrac{16}{27}`}
+        tex={String.raw`\begin{gathered} \frac{\mathrm{d}c_P}{\mathrm{d}r} = \frac{(1 + r)(1 - 3r)}{2} = 0 \\[4pt] \Rightarrow\; r = \tfrac13, \quad c_P = \tfrac23 \cdot \tfrac89 = \tfrac{16}{27} \end{gathered}`}
         reads={p("model.best")}
         symbols={[symbol("c_P", "cP"), symbol("r", "r")]}
       />
@@ -68,7 +68,7 @@ export function WindturbineComputed() {
     <>
       <p>{p("computed.machine_intro")}</p>
       <Equation
-        tex={String.raw`P(v_1) = \min\!\left(P_N,\; c_M\,\eta\,\tfrac12\,\rho\,A\,v_1^3\right), \qquad 3 \le v_1 \le 25\ \text{m/s}`}
+        tex={String.raw`\begin{gathered} P(v_1) = \min\!\left(P_N,\; c_M\,\eta\,\tfrac12\,\rho\,A\,v_1^3\right) \\[4pt] 3\ \text{m/s} \le v_1 \le 25\ \text{m/s} \end{gathered}`}
         reads={p("computed.machine")}
         symbols={[
           symbol("P", "P", "W"),
@@ -87,7 +87,7 @@ export function WindturbineComputed() {
         symbols={[symbol("f", "f", "s/m"), symbol("v_1", "v1", "m/s"), symbol(String.raw`\bar v`, "mean", "m/s")]}
       />
       <Equation
-        tex={String.raw`E = T \int P(v_1)\,f(v_1)\,\mathrm{d}v_1, \qquad k = \frac{E}{T\,P_N}`}
+        tex={String.raw`\begin{gathered} E = T \int P(v_1)\,f(v_1)\,\mathrm{d}v_1 \\[4pt] k = \frac{E}{T\,P_N} \end{gathered}`}
         reads={p("computed.year")}
         symbols={[
           symbol("E", "E", "J"),

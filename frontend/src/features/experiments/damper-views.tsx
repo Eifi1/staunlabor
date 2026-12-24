@@ -68,15 +68,19 @@ function Piston({ wall, ball, y, damping }: { wall: number; ball: number; y: num
   );
 }
 
-/** The wind's push now: an arrow above the tower's top, as long as it is strong. */
+/** The wind's push now: an arrow above the tower's top, as long as it is strong; none in the moment it turns. */
 function Wind({ push }: { push: number }) {
   const { cx } = SCENE;
   const tip = cx + 46 * push;
-  const side = Math.sign(push);
+  const long = Math.abs(tip - cx);
+  if (long < 2) return null;
+  const head = Math.min(8, long) * Math.sign(push);
   return (
     <g stroke="currentColor" strokeWidth={3} fill="none">
       <line x1={cx} y1={18} x2={tip} y2={18} />
-      {Math.abs(push) > 0.2 && <path d={`M${tip - 8 * side},12 L${tip},18 L${tip - 8 * side},24`} />}
+      <path
+        d={`M${tip - head},${18 - 0.75 * Math.abs(head)} L${tip},18 L${tip - head},${18 + 0.75 * Math.abs(head)}`}
+      />
     </g>
   );
 }
@@ -458,8 +462,15 @@ export function PointsView({ setup }: { setup: Setup }) {
       <Words x={6} y={12}>
         cm
       </Words>
-      {curves.map(({ key, stroke }, i) => (
-        <Words key={key} x={CHART.right} y={12 + 12 * i} anchor="end" fill={stroke}>
+      {/* All above the frame: the weak pistons' cut peak stands where a third line would. */}
+      {curves.map(({ key, stroke }) => (
+        <Words
+          key={key}
+          x={key === "weak" ? CHART.left + 10 : CHART.right}
+          y={key === "right" ? 22 : 11}
+          anchor={key === "weak" ? "start" : "end"}
+          fill={stroke}
+        >
           {c(key)}
         </Words>
       ))}

@@ -256,7 +256,7 @@ export function SceneView(props: SceneProps) {
             />
           )),
       )}
-      <g fontSize={13} textAnchor="middle" className="fill-current">
+      <g fontSize={18} textAnchor="middle" className="fill-current">
         <text x={SCENE.ring} y={338}>
           {t("experiments.positron.scene.ring")}
         </text>
@@ -391,7 +391,7 @@ export function TrickView() {
       </defs>
       {rows.map((y, i) => (
         <g key={y}>
-          <text x={12} y={y - r - 9} fontSize={12} className="fill-current">
+          <text x={12} y={y - r - 9} fontSize={14} className="fill-current">
             {t(`experiments.positron.trick.${i === 0 ? "smeared" : "sharpened"}`)}
           </text>
           {xs.map((x, k) => (
@@ -411,7 +411,7 @@ export function TrickView() {
         </g>
       ))}
       {xs.map((x, k) => (
-        <text key={x} x={x} y={foot} fontSize={12} fontWeight={600} textAnchor="middle" className="fill-current">
+        <text key={x} x={x} y={foot} fontSize={14} fontWeight={600} textAnchor="middle" className="fill-current">
           {ANGLES[k]}
         </text>
       ))}

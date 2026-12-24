@@ -105,7 +105,10 @@ def test_on_two_grounds_the_filter_always_agrees_with_the_eye():
 
 
 def test_the_chart_keeps_its_two_lines_apart():
-    path = e.spread_path(START)
+    path = [
+        (spread, *(e.shift(replace(START, scene=scene, spread=spread)) for scene in ("grounds", "stripes")))
+        for spread in e.SPREADS
+    ]
     assert len(path) == 40
     assert [row[0] for row in (path[0], path[-1])] == [0.1, 4.0]
     assert all(grounds >= stripes for _, grounds, stripes in path)

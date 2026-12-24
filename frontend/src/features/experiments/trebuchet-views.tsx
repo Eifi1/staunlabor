@@ -158,7 +158,15 @@ export function SceneView({ shot, t, y }: { shot: Shot; t: number; y: State }) {
       aria-label={translate("experiments.trebuchet.view_scene")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <line x1={0} y1={SCENE.ground} x2={SCENE.width} y2={SCENE.ground} stroke="currentColor" strokeWidth={2} />
+      {/* Past the drawing on both sides: the frame is wider than it on a large screen. */}
+      <line
+        x1={-SCENE.width}
+        y1={SCENE.ground}
+        x2={2 * SCENE.width}
+        y2={SCENE.ground}
+        stroke="currentColor"
+        strokeWidth={2}
+      />
       <Engine setup={shot.setup} y={y} />
       <Ball shot={shot} t={t} y={y} />
       {words(12, 1, "start", s("weight", { n: formatNumber(shot.setup.weight_kg / 1000, 2, locale) }))}
@@ -209,8 +217,9 @@ function Words({
   );
 }
 
-/** A round step that leaves at most six of them over `span` metres. */
-const roundStep = (span: number) => [10, 20, 50, 100, 200, 500].find((step) => span / step <= 6) ?? 1000;
+/** A round step whose numbers stand clear of one another at `scale` units a metre: a steep throw is drawn
+ *  small, and there tens would run together. */
+const roundStep = (scale: number) => [10, 20, 50, 100, 200, 500].find((step) => step * scale >= 46) ?? 1000;
 
 /** The flight, as high as it is long: without air (solid) and through it (dashed), the ball where it is now. */
 export function FlightChart({ shot, t }: { shot: Shot; t: number }) {
@@ -228,7 +237,7 @@ export function FlightChart({ shot, t }: { shot: Shot; t: number }) {
   const top = Math.max(...free.map(([, y]) => y));
   const scale = Math.min((CHART.right - CHART.left) / (high - low), (CHART.base - CHART.top) / top);
   const place = ([x, y]: Point): Point => [CHART.left + (x - low) * scale, CHART.base - y * scale];
-  const step = roundStep(high - low);
+  const step = roundStep(scale);
   const ticks: number[] = [];
   for (let x = Math.ceil(low / step) * step; x <= high; x += step) ticks.push(x);
   const [ballX, ballY] = place(firstTwo(ballThen(shot, Math.max(t, shown.release_s), released)));

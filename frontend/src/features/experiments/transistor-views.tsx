@@ -343,7 +343,7 @@ export function LoadChart({ setup, shown }: { setup: Setup; shown: TransistorFig
       />
       {FAMILY_V.map((gate) => (
         <g key={gate}>
-          <polyline points={curve(gate)} fill="none" stroke={hue(ELECTRON_HUE)} strokeOpacity={0.3} />
+          <polyline points={curve(gate)} fill="none" stroke={hue(ELECTRON_HUE)} strokeOpacity={0.55} />
           <text
             x={right}
             y={y((K_A_V2 / 2) * (gate - THRESHOLD_V) ** 2) - 3}

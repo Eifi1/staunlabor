@@ -16,7 +16,6 @@ const S = T.play.status;
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
 const right = (deg: string) => fill(T.play.place.right, { deg });
-const left = (deg: string) => fill(T.play.place.left, { deg });
 /** The line under the sliders: which ear was first, and the places that leaves. */
 const says = (...lines: string[]) =>
   waitFor(() => expect(screen.getAllByRole("status").map((element) => element.textContent)).toContain(lines.join(" ")));
@@ -105,15 +104,16 @@ describe("where the sound comes from", () => {
   });
 
   it("hides a new bird until a turn of the head tells its place", async () => {
+    // Naught draws the bird nearest the middle line, ahead and on the right.
     vi.spyOn(Math, "random").mockReturnValue(0);
     renderWithProviders(<LocatePage />);
     await scene();
     press(T.play.hide);
-    await says(fill(S.left_first, { late: "133" }), fill(S.two, { one: left("15"), other: left("165") }));
+    await says(fill(S.right_first, { late: "133" }), fill(S.two, { one: right("15"), other: right("165") }));
     expect(screen.queryByRole("slider", { name: T.play.source })).not.toBeInTheDocument();
     press(T.play.turn_button);
-    await says(fill(S.left_first, { late: "302" }), fill(S.told, { place: left("15"), mirror: left("165") }));
-    expect(sliderText(T.play.source)).toMatch(/^[-−]15\b/);
+    await says(fill(S.left_first, { late: "44" }), fill(S.told, { place: right("15"), mirror: right("165") }));
+    expect(sliderText(T.play.source)).toMatch(/^15\b/);
   });
 
   it("previews the wave without controls", async () => {

@@ -5,7 +5,8 @@
  * the live run — held to it by `simulate.test.ts`.
  *
  * Why here: the hoop turns while the reader moves the beat and the swing, and answers at once. A
- * change to the model is made in Python first.
+ * change to the model is made in Python first. Only here: `launched` and `wobble`, the start and
+ * the steadiness of the live run.
  */
 
 import { G } from "./constants";

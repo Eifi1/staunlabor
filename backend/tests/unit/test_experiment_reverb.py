@@ -37,6 +37,24 @@ def with_people(people: int) -> engine.Room:
     return engine.Room(people=people)
 
 
+def dots_s(ways: tuple[tuple[engine.Hit, ...], ...]) -> float:
+    """When the dots have fallen by 60 dB together, by halving; they are followed until then."""
+    low, high = 0.0, min(way[-1].t for way in ways)
+    assert engine.level_db(ways, high) <= -engine.FALL_DB
+    for _ in range(40):
+        middle = (low + high) / 2
+        if engine.level_db(ways, middle) <= -engine.FALL_DB:
+            high = middle
+        else:
+            low = middle
+    return high
+
+
+def fogg_s(cushions_m: float) -> float:
+    """``T = 0.161·V/(A₀·(1 + x/146 m))``: the page's line for Sabine's lecture-room with ``x`` metres of cushion."""
+    return engine.SABINE * engine.FOGG_M3 / (engine.FOGG_OPEN_M2 * (1 + cushions_m / engine.FOGG_BARE_M))
+
+
 def test_the_empty_church_rings_for_12_2_s_and_395_hits():
     f = reverb_figures(CHURCH)
     assert (CHURCH.length_m, CHURCH.width_m, CHURCH.height_m) == (30.0, 14.0, 12.0) and CHURCH.people == 0
@@ -113,18 +131,18 @@ def test_the_dots_fly_4v_over_s_between_two_hits(room: engine.Room):
 def test_in_the_empty_church_the_dots_are_gone_after_12_1_s_in_the_full_hall_after_1_7(
     monkeypatch: pytest.MonkeyPatch,
 ):
-    church, hall = engine.dots_s(engine.flights(CHURCH)), engine.dots_s(engine.flights(HALL))
-    assert church is not None and f"{church:.1f}" == "12.1"
-    assert hall is not None and f"{hall:.1f}" == "1.7"
-    people = engine.dots_s(engine.flights(with_people(200)))
+    church, hall = dots_s(engine.flights(CHURCH)), dots_s(engine.flights(HALL))
+    assert f"{church:.1f}" == "12.1"
+    assert f"{hall:.1f}" == "1.7"
+    people = dots_s(engine.flights(with_people(200)))
     eyring = reverb_figures(with_people(200)).eyring_s
     assert eyring is not None and people == pytest.approx(eyring, rel=0.02)
     # Other draws move the full hall's time by some tenths, never up to Eyring's.
     full = reverb_figures(HALL).eyring_s
     for seed in (10_000, 20_000, 30_000):
         monkeypatch.setattr(engine, "SEED", seed)
-        other = engine.dots_s(engine.flights(HALL))
-        assert other is not None and full is not None and 1.3 < other < full
+        other = dots_s(engine.flights(HALL))
+        assert full is not None and 1.3 < other < full
 
 
 def test_the_full_hall_s_floor_swallows_nearly_all_that_falls_on_it():
@@ -177,13 +195,13 @@ def test_a_church_of_mirrors_rings_for_25_s():
 def test_sabine_s_lecture_room_the_formula_within_8_percent_of_his_fourteen_readings():
     assert len(engine.FOGG) == 14 and engine.FOGG_M3 == 2740
     assert engine.FOGG[0] == (0.0, 5.61) and engine.FOGG[-1] == (242.0, 2.22)
-    off = [abs(engine.fogg_s(x) / t - 1) for x, t in engine.FOGG]
+    off = [abs(fogg_s(x) / t - 1) for x, t in engine.FOGG]
     assert 0.07 < max(off) < 0.085 and f"{100 * max(off):.0f}" == "8"
     # Sabine timed how long the tone was heard, the page a fall to a millionth: its line lies above 13 of the 14.
-    above = [engine.fogg_s(x) - t for x, t in engine.FOGG]
+    above = [fogg_s(x) - t for x, t in engine.FOGG]
     assert sum(gap > 0 for gap in above) == 13 and f"{max(above):.2f}" == "0.35"
     # The bare room is worth 146 m of cushion: as many more halve the time.
-    assert engine.fogg_s(engine.FOGG_BARE_M) == pytest.approx(engine.fogg_s(0) / 2, rel=1e-12)
+    assert fogg_s(engine.FOGG_BARE_M) == pytest.approx(fogg_s(0) / 2, rel=1e-12)
 
 
 def test_the_materials_are_sabine_s():
@@ -224,8 +242,6 @@ def test_what_the_engine_refuses():
     ways = engine.flights(LIVING)
     with pytest.raises(ValueError):
         engine.level_db(ways, -1.0)
-    with pytest.raises(ValueError):
-        engine.fogg_s(-1.0)
 
 
 def test_the_checks_hold_and_are_the_figures_their_words_give():

@@ -250,7 +250,7 @@ export function SceneView({
         <text x={186} y={44} fontWeight={600}>
           {`${twoFigures(shown.force_n, locale)} N`}
         </text>
-        <text x={318} y={platform + 6} textAnchor="end">
+        <text x={Math.min(318, liftLeft - 8)} y={platform + 6} textAnchor="end">
           {`${formatNumber(press.load_kg, 0, locale)} kg`}
         </text>
         <text x={(178 + liftLeft) / 2} y={PIPE.top - 12} textAnchor="middle">

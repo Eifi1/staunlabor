@@ -20,6 +20,9 @@ const P = E.eclipse;
 const S = P.play.status;
 const fill = (line: string, values: Record<string, string> = {}) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
+/** The page's date in English: the site's locale is `en-GB`, its months spelt out. */
+const day = (year: number, month: number, date: number) =>
+  new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(Date.UTC(year, month - 1, date));
 const said = (line: string, values?: Record<string, string>) =>
   waitFor(() => expect(screen.getByText(fill(line, values))).toBeInTheDocument());
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
@@ -53,7 +56,7 @@ describe("the shadow that mostly misses", () => {
     expect(screen.getByRole("img", { name: P.view_bars })).toBeInTheDocument();
     // Five in the model, two in how it is computed, six check cases.
     expect(legends()).toHaveLength(13);
-    await said(S.south, { date: "7. Januar 2027", radii: "3.19" });
+    await said(S.south, { date: day(2027, 1, 7), radii: "3.19" });
     expect(screen.getByText(P.model.umbra_numbers)).toBeInTheDocument();
     expect(screen.getByText(P.sweet.numbers)).toBeInTheDocument();
   });
@@ -62,9 +65,9 @@ describe("the shadow that mostly misses", () => {
     renderWithProviders(<EclipsePage />);
     await scene();
     press(P.play.eclipse);
-    await said(S.annular, { date: "6. Februar 2027" });
+    await said(S.annular, { date: day(2027, 2, 6) });
     press(P.play.eclipse);
-    await said(S.total, { date: "2. August 2027" });
+    await said(S.total, { date: day(2027, 8, 2) });
   });
 
   it("goes to the year and the new moon chosen", async () => {
@@ -73,14 +76,14 @@ describe("the shadow that mostly misses", () => {
     setSlider(P.play.year, "2081");
     // The first new moon of the year, as in 2027; the ninth is that of 3 September.
     setSlider(P.play.moon, "9");
-    await said(S.total, { date: "3. September 2081" });
+    await said(S.total, { date: day(2081, 9, 3) });
   });
 
   it("brings an eclipse at the new moon that missed once the path is not tilted", async () => {
     renderWithProviders(<EclipsePage />);
     await scene();
     setSlider(P.play.tilt, "0");
-    await said(S.annular, { date: "7. Januar 2027" });
+    await said(S.annular, { date: day(2027, 1, 7) });
     expect(screen.getByText(P.play.middle)).toBeInTheDocument();
   });
 
@@ -90,7 +93,7 @@ describe("the shadow that mostly misses", () => {
     const buttons = await screen.findAllByRole("button", { name: E.checks.set_up });
     expect(buttons).toHaveLength(6);
     act(() => fireEvent.click(buttons[2]));
-    await said(S.total, { date: "12. August 2026" });
+    await said(S.total, { date: day(2026, 8, 12) });
   });
 
   it("previews the shadow going past, no controls", async () => {

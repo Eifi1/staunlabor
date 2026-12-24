@@ -202,8 +202,9 @@ export function SpectrumView({ kind, shown }: { kind: Kind; shown: MaskingFigure
           key={i}
           tone={tone}
           name={names[i]}
-          // The lower of the two has its letter on the left, so the letters never meet.
-          left={i === 0 ? a.hz <= b.hz : b.hz < a.hz}
+          // The lower of the two has its letter on the left, so the letters never meet; at the very
+          // left, on the axis's figures, only while the other is near.
+          left={(i === 0 ? a.hz <= b.hz : b.hz < a.hz) && (tone.hz > 90 || Math.max(a.hz, b.hz) < 3 * tone.hz)}
           radius={kind === "two" ? 6 : 3.6}
         />
       ))}

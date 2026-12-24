@@ -177,13 +177,11 @@ def test_a_bell_shaped_wave_reaches_kennards_bound() -> None:
 
 
 def test_a_football_is_safe_from_it() -> None:
-    speed = e.least_speed_m_s(FOOTBALL_KG, 1e-6)
+    # Kennard's bound for a place spread by a thousandth of a millimetre: the speed's spread is ħ/(2·m·Δx).
+    speed = e.H_J_S / (4 * math.pi * FOOTBALL_KG * 1e-6)
     assert 1.1e-28 < speed < 1.3e-28
     # Since the Big Bang it would have drifted by less than an atom is wide.
     assert speed * UNIVERSE_S < 1e-10
-    for mass, place in ((0.0, 1.0), (1.0, 0.0), (math.nan, 1.0)):
-        with pytest.raises(ValueError, match="above naught"):
-            e.least_speed_m_s(mass, place)
 
 
 @pytest.mark.parametrize(

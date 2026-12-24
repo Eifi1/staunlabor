@@ -166,7 +166,10 @@ export function HandChart({ rod }: { rod: Rod }) {
     };
     const { percussion_m, node_m } = figures(rod);
     // The two places themselves among the points, so that the curves reach the ground there.
-    const hits = Array.from({ length: CHART.points + 1 }, (_, k) => (rod.length_m * k) / CHART.points);
+    // The last point held to the rod: 0.73 · 48 / 48 is a hair over 0.73, and the port refuses a blow beside it.
+    const hits = Array.from({ length: CHART.points + 1 }, (_, k) =>
+      Math.min(rod.length_m, (rod.length_m * k) / CHART.points),
+    );
     hits.push(node_m, percussion_m ?? node_m);
     hits.sort((a, b) => a - b);
     return { rows: hits.map((hit) => [hit, ...at(hit)] as const), here: at(rod.hit_m) };

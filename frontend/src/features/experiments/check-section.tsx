@@ -28,10 +28,10 @@ function scientific(value: number, locale: string): string {
 /** Seven significant digits: enough to see where the two values part. The
  *  site's minus (`formatSig`), since an expected or measured value can be
  *  negative. */
-function checkValue(value: number, locale: string): string {
+function checkValue(value: number, locale: string, digits = 7): string {
   if (value === 0) return "0";
   if (Math.abs(value) < 1e-4) return scientific(value, locale);
-  return formatSig(value, locale, 7);
+  return formatSig(value, locale, digits);
 }
 
 /** A relative deviation as a percentage, or in powers of ten once it is
@@ -74,8 +74,12 @@ function agreement(
   if (!absolute && item.deviation < 0.01) {
     return { words: t("experiments.checks.digits", { count: Math.floor(-Math.log10(item.deviation)) }), alike: true };
   }
+  // Two digits of a deviation say enough: seven made the badge wider than a phone.
   const [value, allowed] = absolute
-    ? [withUnit(checkValue(item.deviation, locale), item.unit), withUnit(checkValue(item.tolerance, locale), item.unit)]
+    ? [
+        withUnit(checkValue(item.deviation, locale, 2), item.unit),
+        withUnit(checkValue(item.tolerance, locale), item.unit),
+      ]
     : [checkShare(item.deviation, locale), checkShare(item.tolerance, locale)];
   return { words: t("experiments.checks.off", { value, allowed }), alike: false };
 }

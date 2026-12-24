@@ -39,7 +39,7 @@ function StepEquations() {
       />
       <p>{p("model.parabola")}</p>
       <Equation
-        tex={String.raw`x_{n+1} = x_n - \eta\lambda x_n = (1 - \eta\lambda)\,x_n, \qquad |1 - \eta\lambda| < 1 \iff 0 < \eta < \frac{2}{\lambda}`}
+        tex={String.raw`\begin{gathered} x_{n+1} = x_n - \eta\lambda x_n = (1 - \eta\lambda)\,x_n, \\[4pt] |1 - \eta\lambda| < 1 \iff 0 < \eta < \frac{2}{\lambda} \end{gathered}`}
         reads={p("model.limit")}
         symbols={[
           { tex: "x_n", meaning: symbol("x") },
@@ -58,7 +58,7 @@ function MomentumEquations() {
     <>
       <p>{p("model.momentum_intro")}</p>
       <Equation
-        tex={String.raw`v_{n+1} = \beta\,v_n + \nabla f(p_n), \qquad p_{n+1} = p_n - \eta\,v_{n+1}, \qquad 0 < \eta < \frac{2 + 2\beta}{\lambda}`}
+        tex={String.raw`\begin{gathered} v_{n+1} = \beta\,v_n + \nabla f(p_n), \\[4pt] p_{n+1} = p_n - \eta\,v_{n+1}, \\[4pt] 0 < \eta < \frac{2 + 2\beta}{\lambda} \end{gathered}`}
         reads={p("model.momentum")}
         symbols={[
           { tex: "v_n", meaning: symbol("v") },
@@ -119,7 +119,7 @@ export function DescentComputed() {
     <>
       <p>{p("computed.system")}</p>
       <Equation
-        tex={String.raw`\frac{\partial E}{\partial a} = \frac{1}{N}\sum_{i=1}^{N} r_i, \qquad \frac{\partial E}{\partial b} = \frac{1}{N}\sum_{i=1}^{N} r_i\,u_i, \qquad r_i = a + b\,u_i - m_i`}
+        tex={String.raw`\begin{gathered} \frac{\partial E}{\partial a} = \frac{1}{N}\sum_{i=1}^{N} r_i, \\[4pt] \frac{\partial E}{\partial b} = \frac{1}{N}\sum_{i=1}^{N} r_i\,u_i, \\[4pt] r_i = a + b\,u_i - m_i \end{gathered}`}
         reads={p("computed.slopes")}
         symbols={[
           { tex: "r_i", meaning: symbol("r"), unit: "kg" },
@@ -130,7 +130,7 @@ export function DescentComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`f(x, y) = \frac{0.1}{2}\left(x^2 + y^2\right) - \sum_{k=1}^{2} t_k\,e^{-\left((x - x_k)^2 + (y - y_k)^2\right)/(2 w_k^2)}`}
+        tex={String.raw`\begin{aligned} f(x, y) &= \frac{0.1}{2}\left(x^2 + y^2\right) \\[4pt] &\quad - \sum_{k=1}^{2} t_k\,e^{-\left((x - x_k)^2 + (y - y_k)^2\right)/(2 w_k^2)} \end{aligned}`}
         reads={p("computed.hills")}
         symbols={[
           { tex: "x, y", meaning: symbol("xy") },

@@ -53,7 +53,8 @@ LEAST_MACH = 0.8
 MOST_MACH = 3.0
 LEAST_HEIGHT_M = 3000.0
 MOST_HEIGHT_M = 20_000.0
-#: The furthest share of the way to the carpet's edge that is asked for: at 1 even air has none.
+#: The furthest share of the way to the side that is asked for in even air: there the carpet has no edge, and 1
+#: would be endlessly far.
 MOST_SHARE = 0.999
 
 
@@ -185,8 +186,8 @@ def footprint(f: Flight, share: float) -> tuple[float, float]:
     check_flight(f)
     if not reaches(f):
         raise ValueError("no bang reaches the ground")
-    if not 0 <= share <= MOST_SHARE:
-        raise ValueError("the share of the way to the edge is 0 to 0.999")
+    if not 0 <= share <= (MOST_SHARE if f.air == "even" else 1):
+        raise ValueError("the share of the way to the edge is 0 to 1, in even air to 0.999")
     q = _side(f) * math.sin(share * math.pi / 2)
     v = speed_m_s(f)
     b = 1 / v**2 + q**2
@@ -206,10 +207,7 @@ def figures(f: Flight) -> BoomFigures:
     heard = reaches(f)
     delay = heard_s(f, 0)
     b = 1 / v**2
-    carpet = None
-    if heard and f.air == "standard":
-        q = _side(f)
-        carpet = 2 * q * _reach(f, b + q**2)
+    carpet = 2 * footprint(f, 1)[0] if heard and f.air == "standard" else None
     return BoomFigures(
         speed_m_s=v,
         sound_m_s=sound_m_s(f.air, f.height_m),

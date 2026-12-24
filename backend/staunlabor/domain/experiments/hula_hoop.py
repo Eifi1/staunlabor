@@ -219,13 +219,6 @@ def lag(s: Setup, z: float) -> float:
     return -math.asin(1 / math.hypot(p, q)) - math.atan2(q, p)
 
 
-def wobble(s: Setup, y: State) -> float:
-    """How far the hoop swings about being in step: the most its turning differs
-    from the beat on that swing, as a share of the beat (resistance aside)."""
-    most = 2 * _tightness(s, y[2]) * math.sin(y[0] / 2)
-    return math.hypot(y[1] / omega(s) - 1, most)
-
-
 @dataclass(frozen=True)
 class HulaFigures:
     #: The height that holds and the cone's height that tips, m from the waist.
@@ -264,11 +257,6 @@ def figures(s: Setup) -> HulaFigures:
         slowest=max(0.0, 1 - reach),
         fastest=1 + reach,
     )
-
-
-def launched(s: Setup) -> State:
-    """The hoop let go: straight outwards, turning at the launch's share of the beat."""
-    return (0.0, s.launch * omega(s), START_M, 0.0, 0.0)
 
 
 def settled(s: Setup) -> State:

@@ -46,8 +46,10 @@ def test_five_in_a_million_more_stand_along_the_field():
 
 
 def test_a_weak_nudge_in_time_tips_the_crowd():
-    assert f"{m.pulse_ut():.1f}" == "5.9"
-    assert round(m.FIELD_T / (m.pulse_ut() * 1e-6), -3) == 255_000
+    # A field turning along turns the arrows by γ/(2π)·B₁·t: a quarter turn in the pulse's time.
+    nudge_ut = 0.25 / (m.GAMMA_MHZ_T * m.PULSE_MS * 1e-3)
+    assert f"{nudge_ut:.1f}" == "5.9"
+    assert round(m.FIELD_T / (nudge_ut * 1e-6), -3) == 255_000
     # In the millisecond the pulse lasts the arrows turn some 64,000 times.
     assert round(m.larmor_mhz(m.FIELD_T) * 1e6 * m.PULSE_MS * 1e-3, -3) == 64_000
 
@@ -158,12 +160,14 @@ def test_an_early_picture_shows_white_matter_brightest_a_late_one_the_fluid():
 
 
 def test_the_gradient_makes_place_a_pitch():
-    assert f"{m.pitch_hz_mm():.0f}" == "426"
+    # MHz a tesla times mT a metre: Hz a millimetre.
+    pitch_hz_mm = m.GAMMA_MHZ_T * m.GRADIENT_MT_M
+    assert f"{pitch_hz_mm:.0f}" == "426"
     # From one end of the row to the other: 85 kHz.
-    assert f"{m.pitch_hz_mm() * m.SPAN_MM / 1000:.0f}" == "85"
+    assert f"{pitch_hz_mm * m.SPAN_MM / 1000:.0f}" == "85"
     assert (m.SAMPLES, m.SPAN_MM, m.GRADIENT_MT_M) == (101, 200.0, 10.0)
     # Two readings lie 1/85 kHz apart, so that all 101 take 1.2 ms.
-    assert f"{m.SAMPLES / (m.pitch_hz_mm() * m.SPAN_MM) * 1000:.1f}" == "1.2"
+    assert f"{m.SAMPLES / (pitch_hz_mm * m.SPAN_MM) * 1000:.1f}" == "1.2"
 
 
 def test_the_picture_gives_the_row_back():

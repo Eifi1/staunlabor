@@ -10,8 +10,8 @@ they run ahead, ``z`` the field. All lengths are shares of the magnetisation at 
 **The crowd** (:func:`excess`). Along the field stand only few more protons than against it: by
 Boltzmann's distribution the share ``tanh(h·f/(2kT))``, 4.9 in a million at 1.5 T and 37 °C.
 
-**The first pulse** (:func:`pulse_ut`) tips all arrows by 90° across the field. It takes a field
-that turns along with them; the pulses are taken as instantaneous.
+**The first pulse** tips all arrows by 90° across the field. It takes a weak field ``B₁`` that turns
+along with them, ``(1/4)/(γ/(2π)·t)`` for a pulse of the length ``t``; the pulses are taken as instantaneous.
 
 **The fan** (:func:`arrow`, :func:`signal`). The field is not everywhere the same, so some arrows
 turn faster than others. The unevenness is taken as a rectangle, as Hahn's own simple case is:
@@ -53,7 +53,7 @@ BOLTZMANN = 1.380649e-23
 #: The field the table of times is for, T, and the body's temperature, K (37 °C).
 FIELD_T = 1.5
 BODY_K = 310.15
-#: The gradient the row is read with, mT/m, and how long the pulse of :func:`pulse_ut` lasts, ms.
+#: The gradient the row is read with, mT/m, and how long the page's first pulse lasts, ms.
 GRADIENT_MT_M = 10.0
 PULSE_MS = 1.0
 
@@ -130,17 +130,6 @@ def excess(field_t: float) -> float:
     return math.tanh(PLANCK * larmor_mhz(field_t) * 1e6 / (2 * BOLTZMANN * BODY_K))
 
 
-def pulse_ut() -> float:
-    """``B₁ = (1/4)/(γ/(2π)·t)``: the turning field that tips the arrows by a quarter turn in
-    :data:`PULSE_MS`, µT."""
-    return 0.25 / (GAMMA_MHZ_T * PULSE_MS * 1e-3)
-
-
-def pitch_hz_mm() -> float:
-    """How much higher the pitch is one mm further along the gradient."""
-    return GAMMA_MHZ_T * GRADIENT_MT_M
-
-
 def width_hz(s: Scan) -> float:
     """``W``: the pitches' spread from the slowest arrow to the fastest."""
     return s.uneven_ppm * larmor_mhz(FIELD_T)
@@ -160,6 +149,14 @@ def _after(s: Scan, t_ms: float) -> tuple[float, float, float]:
     return faded * math.cos(half) ** 2, faded * math.sin(half) ** 2, tipped
 
 
+def ahead_turns(s: Scan, place: float, t_ms: float) -> float:
+    """How many turns an arrow is ahead of the mean one, a second pulse of 180° at ``τ``: what it
+    had gained is then missing, and it gains it again."""
+    _time(t_ms)
+    gained = place * width_hz(s) / 2000
+    return gained * (t_ms if t_ms < s.tau_ms else t_ms - 2 * s.tau_ms)
+
+
 def arrow(s: Scan, place: float, t_ms: float) -> tuple[float, float]:
     """An arrow's ``(x, y)`` seen along the field, ``t_ms`` after the first pulse: ``place`` from
     −1, the slowest, to 1, the fastest."""
@@ -167,21 +164,14 @@ def arrow(s: Scan, place: float, t_ms: float) -> tuple[float, float]:
     if not (math.isfinite(place) and -1 <= place <= 1):
         raise ValueError("an arrow's place is between -1, the slowest, and 1, the fastest")
     turn = math.pi * place * width_hz(s) / 1000
+    ahead = 2 * math.pi * ahead_turns(s, place, t_ms)
     if t_ms < s.tau_ms:
-        z = cmath.rect(math.exp(-t_ms / T2_MS[s.tissue]), turn * t_ms)
+        z = cmath.rect(math.exp(-t_ms / T2_MS[s.tissue]), ahead)
     else:
         on, over, tipped = _after(s, t_ms)
-        z = cmath.rect(on, turn * t_ms) + cmath.rect(over, turn * (t_ms - 2 * s.tau_ms))
+        z = cmath.rect(on, turn * t_ms) + cmath.rect(over, ahead)
         z -= 1j * cmath.rect(tipped, turn * (t_ms - s.tau_ms))
     return z.real, z.imag
-
-
-def ahead_turns(s: Scan, place: float, t_ms: float) -> float:
-    """How many turns an arrow is ahead of the mean one, a second pulse of 180° at ``τ``: what it
-    had gained is then missing, and it gains it again."""
-    _time(t_ms)
-    gained = place * width_hz(s) / 2000
-    return gained * (t_ms if t_ms < s.tau_ms else t_ms - 2 * s.tau_ms)
 
 
 def signal(s: Scan, t_ms: float) -> float:

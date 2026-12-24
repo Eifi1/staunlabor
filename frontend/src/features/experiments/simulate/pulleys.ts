@@ -3,7 +3,7 @@
  * `backend/staunlabor/domain/experiments/block_and_tackle.py`: the tension of
  * every strand while the load rises and while it sinks, the pull on any number
  * of strands, the fewest that do and the best, what the hand does with the load
- * and where it hangs a moment later. Held to the engine by `simulate.test.ts`.
+ * and how fast it climbs. Held to the engine by `simulate.test.ts`.
  *
  * Why here: the load follows the hand's slider and the rope frame by frame. The
  * page's start comes with the defaults. A change to the model is made in Python
@@ -12,7 +12,6 @@
 
 export const G0 = 9.80665;
 export const MOST_PARTS = 2_000;
-export const TOP_M = 1.0;
 export const ROPE_M_S = 0.6;
 
 /** The engine's `Tackle`: the strands, the load, a sheave's friction `K − 1`, its weight, the hand's pull. */
@@ -38,6 +37,7 @@ export interface PulleysFigures {
   efficiency: number;
   needed_parts: number | null;
   best_parts: number | null;
+  climb_m_s: number;
 }
 
 const within = (x: number, least: number, most: number) => Number.isFinite(x) && x >= least && x <= most;
@@ -105,14 +105,6 @@ export function moves(t: Tackle): 1 | 0 | -1 {
   return t.hand_n < strandsN(t, true)[0] ? -1 : 0;
 }
 
-/** Where the load is `seconds` later, `n` metres of rope for each metre, between floor and top. */
-export function heightAfter(t: Tackle, heightM: number, seconds: number): number {
-  if (!within(heightM, 0, TOP_M) || !(Number.isFinite(seconds) && seconds >= 0)) {
-    throw new Error(`the load hangs from naught to ${TOP_M} m up, and time runs on`);
-  }
-  return Math.min(TOP_M, Math.max(0, heightM + (moves(t) * ROPE_M_S * seconds) / t.parts));
-}
-
 export function figures(t: Tackle): PulleysFigures {
   check(t);
   const pulls = pullsN(t);
@@ -132,5 +124,6 @@ export function figures(t: Tackle): PulleysFigures {
     efficiency: load / (pull * t.parts),
     needed_parts: neededParts(t, pulls),
     best_parts: bestParts(t, pulls),
+    climb_m_s: (moves(t) * ROPE_M_S) / t.parts,
   };
 }

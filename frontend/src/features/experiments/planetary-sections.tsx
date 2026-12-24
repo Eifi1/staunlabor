@@ -37,7 +37,7 @@ function SpeedEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`\omega_s = 0: \quad \frac{\omega_c}{\omega_r} = \frac{N_r}{N_s + N_r} = \frac{60}{80} = 0.75, \qquad \frac{\omega_r}{\omega_c} = \frac{80}{60} \approx 1.33`}
+        tex={String.raw`\begin{gathered} \omega_s = 0: \\[0.4em] \frac{\omega_c}{\omega_r} = \frac{N_r}{N_s + N_r} = \frac{60}{80} = 0.75, \\[0.4em] \frac{\omega_r}{\omega_c} = \frac{80}{60} \approx 1.33 \end{gathered}`}
         reads={m("sun_held")}
         symbols={[
           { tex: String.raw`\omega_c/\omega_r`, meaning: s("low") },
@@ -107,7 +107,7 @@ export function PlanetaryComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\begin{gathered} w_s = N_s, \quad w_c = -(N_s + N_r), \quad w_r = N_r \\ i = -\frac{w_\text{in}}{w_\text{out}}, \qquad \varphi_\text{out} = i\,\varphi_\text{in} \end{gathered}`}
+        tex={String.raw`\begin{gathered} w_s = N_s, \quad w_r = N_r, \\ w_c = -(N_s + N_r), \\ i = -\frac{w_\text{in}}{w_\text{out}}, \qquad \varphi_\text{out} = i\,\varphi_\text{in} \end{gathered}`}
         reads={c("weights")}
         symbols={[
           { tex: "w_s, w_c, w_r", meaning: s("w") },

@@ -27,8 +27,9 @@ maximum power transfer theorem, with the line as the source's inner resistance.
 **The wire** (:data:`WIRE_OHM_KM`). Aluminium round a steel core, 240/40 by DIN
 48204: 243.05 mm² of aluminium, 0.1188 Ω/km at 20 °C, 645 A (Alfanar,
 *Overhead Conductors*; the current for a wire of 80 °C in 35 °C of air, a wind of
-0.6 m/s and the sun). Other cross-sections are taken in inverse proportion
-(:func:`ohm_per_km_of`), as if all were aluminium of this wire's make. ``645 A``
+0.6 m/s and the sun). Other cross-sections are taken in inverse proportion, by
+the page's slider and by :func:`needed_mm2`, as if all were aluminium of this
+wire's make. ``645 A``
 in it make 49 W of heat a metre (:data:`HOT_W_M`); the page calls more than this
 too hot.
 
@@ -87,13 +88,6 @@ class Line:
             raise ValueError("the line is 10 m to 2000 km long")
         if not (math.isfinite(self.ohm_per_km) and 0.001 <= self.ohm_per_km <= 100):
             raise ValueError("a wire has 0.001 to 100 ohms a kilometre")
-
-
-def ohm_per_km_of(area_mm2: float) -> float:
-    """The resistance per kilometre of a wire with ``area_mm2`` of aluminium."""
-    if not (math.isfinite(area_mm2) and area_mm2 > 0):
-        raise ValueError("a wire has some aluminium")
-    return WIRE_OHM_KM * WIRE_MM2 / area_mm2
 
 
 def resistance_ohm(line: Line) -> float:

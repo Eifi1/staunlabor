@@ -44,7 +44,7 @@ export function SiphonModel() {
         symbols={[g, h, v, f, symbol("L", "L", "m"), bore]}
       />
       <Equation
-        tex={String.raw`f = \max\!\left(\frac{64}{\mathrm{Re}},\ \frac{0.3164}{\mathrm{Re}^{1/4}}\right), \qquad \mathrm{Re} = \frac{\rho\,v\,D}{\eta}`}
+        tex={String.raw`\begin{gathered} f = \max\!\left(\frac{64}{\mathrm{Re}},\ \frac{0.3164}{\mathrm{Re}^{1/4}}\right), \\[0.4em] \mathrm{Re} = \frac{\rho\,v\,D}{\eta} \end{gathered}`}
         reads={p("model.factor")}
         symbols={[f, symbol(String.raw`\mathrm{Re}`, "Re"), rho, v, bore, symbol(String.raw`\eta`, "eta", "Pa·s")]}
       />

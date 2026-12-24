@@ -119,8 +119,10 @@ function Store({ share }: { share: number }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const hue = useChartHue();
+  // Both to the same digit, so that they add up to a hundred.
+  const digits = Math.min(share, 1 - share) < 0.01 ? 1 : 0;
   const s = (key: string, part: number) =>
-    t(`experiments.moonbrake.scene.${key}`, { share: formatNumber(100 * part, part < 0.01 ? 1 : 0, locale) });
+    t(`experiments.moonbrake.scene.${key}`, { share: formatNumber(100 * part, digits, locale) });
   const earth = BAR.width * share;
   return (
     <g>

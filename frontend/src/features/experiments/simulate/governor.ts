@@ -73,7 +73,6 @@ export const rpm = (omega: number) => (omega * 60) / (2 * Math.PI);
 /** `cos φ = g/(l·ω²)`: where the balls circle at `ω`; one while they hang. */
 const cosAt = (omega: number) => (omega * omega * ARM_M <= G ? 1 : G / (ARM_M * omega * omega));
 
-export const LIFT_RPM = rpm(Math.sqrt(G / ARM_M));
 export const COS_RATED = cosAt(RATED);
 
 /** `u = ½ − k·2l·(cos φ_n − cos φ)`, between shut and open. */

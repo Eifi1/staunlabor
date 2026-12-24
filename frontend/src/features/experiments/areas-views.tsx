@@ -24,6 +24,8 @@ const SPEED_HUE = 0;
 const SCENE = { width: 564, height: 306, cx: 282, cy: 130, long: 256, wide: 118, title: 278, foot: 298 };
 /** The middles of the three feet: farthest on the left, as in the drawing, now, nearest. */
 const FEET = [94, 282, 470] as const;
+/** The body, too large to be seen at all. */
+const BODY_R = 5;
 /** The speed's arrow at its longest, and the shortest that still gets a head. */
 const ARROW = { long: 38, least: 9 };
 /** The earth's path as a scale is drawn while its radius lies between these. */
@@ -54,10 +56,11 @@ function Foot({ x, title, au, speed }: { x: number; title: string; au: number; s
   );
 }
 
-/** The body's speed as an arrow along the path, as long as it is fast; too slow for a head, a stroke. */
-function SpeedArrow({ x, y, dx, dy, hue }: { x: number; y: number; dx: number; dy: number; hue: string }) {
+/** The body's speed as an arrow along the path from the body's rim, as long as it is fast; too slow for a head, a stroke. */
+function SpeedArrow({ at, dx, dy, hue }: { at: Point; dx: number; dy: number; hue: string }) {
   const long = Math.hypot(dx, dy);
   const [ux, uy] = [dx / long, dy / long];
+  const [x, y] = [at[0] + BODY_R * ux, at[1] + BODY_R * uy];
   const headed = long >= ARROW.least;
   const [bx, by] = headed ? [x + dx - 8 * ux, y + dy - 8 * uy] : [x + dx, y + dy];
   return (
@@ -129,8 +132,8 @@ export function OrbitView({ orbit, shown, share }: { orbit: Orbit; shown: OrbitF
       )}
       <line x1={sunX} y1={SCENE.cy} x2={x} y2={y} stroke="currentColor" strokeWidth={1.5} />
       <circle cx={sunX} cy={SCENE.cy} r={5} fill={hue(SUN_HUE)} stroke="var(--bg-surface)" strokeWidth={1} />
-      <SpeedArrow x={x} y={y} dx={pace * now.vx_km_s} dy={-pace * now.vy_km_s} hue={hue(SPEED_HUE)} />
-      <circle cx={x} cy={y} r={5} fill="currentColor" stroke="var(--bg-surface)" strokeWidth={1.5} />
+      <SpeedArrow at={[x, y]} dx={pace * now.vx_km_s} dy={-pace * now.vy_km_s} hue={hue(SPEED_HUE)} />
+      <circle cx={x} cy={y} r={BODY_R} fill="currentColor" stroke="var(--bg-surface)" strokeWidth={1.5} />
       <Foot x={FEET[0]} title={f("far")} au={shown.far_au} speed={shown.far_km_s} />
       <Foot x={FEET[1]} title={f("now")} au={now.r_au} speed={now.speed_km_s} />
       <Foot x={FEET[2]} title={f("near")} au={shown.near_au} speed={shown.near_km_s} />

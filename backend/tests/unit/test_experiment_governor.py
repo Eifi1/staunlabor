@@ -39,9 +39,10 @@ def test_the_page_starts_at_50_turns_a_minute_with_the_arms_at_44_degrees() -> N
     assert f.lift_cm == pytest.approx(0.0, abs=1e-12)
     assert f.settles and f.fade_s is not None and round(f.fade_s, 1) == 2.4
     # Below 42.3 turns a minute the balls hang.
-    assert round(e.LIFT_RPM, 1) == 42.3
-    assert e.cos_at(0.999 * e.LIFT_RPM * math.pi / 30) == 1.0
-    assert e.cos_at(1.001 * e.LIFT_RPM * math.pi / 30) < 1.0
+    lift = math.sqrt(9.80665 / e.ARM_M)
+    assert round(e.rpm(lift), 1) == 42.3
+    assert e.cos_at(0.999 * lift) == 1.0
+    assert e.cos_at(1.001 * lift) < 1.0
 
 
 def test_the_balls_stand_where_gravity_and_the_circling_agree_whatever_they_weigh() -> None:

@@ -98,7 +98,7 @@ export function PressComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`h = \frac{A_1\,s - v}{A_2}\left(1 - \frac{p}{K}\right), \qquad n = \left\lceil \frac{0.2\ \text{m}}{h} \right\rceil`}
+        tex={String.raw`\begin{gathered} h = \frac{A_1\,s - v}{A_2}\left(1 - \frac{p}{K}\right), \\[0.4em] n = \left\lceil \frac{0.2\ \text{m}}{h} \right\rceil \end{gathered}`}
         reads={c("stroke")}
         symbols={[
           { tex: "h", meaning: s("h"), unit: "m" },
@@ -113,7 +113,7 @@ export function PressComputed() {
       />
       <p>{c("push_intro")}</p>
       <Equation
-        tex={String.raw`F(x) = p_0\,A_1\left(\frac{V_a}{V_a - A_1\,x} - 1\right) \quad \text{(} F \le F_1 \text{)}`}
+        tex={String.raw`\begin{gathered} F(x) = p_0\,A_1\left(\frac{V_a}{V_a - A_1\,x} - 1\right) \\[0.4em] \text{(} F \le F_1 \text{)} \end{gathered}`}
         reads={c("push")}
         symbols={[
           { tex: "F", meaning: s("F"), unit: "N" },

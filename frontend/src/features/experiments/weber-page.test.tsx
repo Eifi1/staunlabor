@@ -20,8 +20,8 @@ const statuses = () => [...document.querySelectorAll("p[role=status]")].map((lin
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const lines = () => screen.findByRole("img", { name: W.view_pair });
-/** A weight as the page writes it, the thousands set apart. */
-const grams = (value: number) => formatNumber(value, 0, "de-CH");
+/** A weight as the page writes it in the tests' English, the thousands set apart. */
+const grams = (value: number) => formatNumber(value, 0, "en");
 const noticed = fill(W.play.status.noticed, { more: "5", weight: "100", right: "80", need: "3.9" });
 const missed = fill(W.play.status.missed, { more: "5", weight: grams(1000), right: "54", need: "35.0" });
 const fiveOn = (light: string, heavy: string) => fill(W.play.pair, { light, heavy });

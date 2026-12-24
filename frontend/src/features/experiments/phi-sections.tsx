@@ -73,7 +73,7 @@ export function PhiComputed() {
     <>
       <p>{c("system")}</p>
       <Formula
-        tex={String.raw`\begin{aligned} S &= \tfrac{1}{2}\left[G(s+d) - 2\,G(s) + G(s-d)\right] \\ G(u) &= (u + 2\tau)\,e^{-u/\tau} - 2\tau \quad (u \ge 0), \qquad G(-u) = -G(u) \end{aligned}`}
+        tex={String.raw`\begin{aligned} S &= \tfrac{1}{2}\big[G(s+d) - 2\,G(s) \\ &\qquad + G(s-d)\big] \\ G(u) &= (u + 2\tau)\,e^{-u/\tau} - 2\tau \\ G(-u) &= -G(u) \quad (u \ge 0) \end{aligned}`}
         reads="computed.closed"
         symbols={["S", "s", "d", "G", "u", "tau"]}
       />

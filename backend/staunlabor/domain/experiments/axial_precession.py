@@ -60,8 +60,6 @@ YEAR_S = 3.15576e7
 TROPICAL_D = 365.24219
 #: Arcseconds in a full circle.
 CIRCLE_ARCSEC = 1_296_000.0
-#: How much wider the earth is across the equator than from pole to pole, km.
-BULGE_KM = 2 * (6_378.137 - 6_356.752)
 
 START_YEAR = 2000.0
 FIRST_YEAR = -12_000.0

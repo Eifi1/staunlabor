@@ -196,7 +196,7 @@ export const PictureView = memo(function PictureView({ scan }: { scan: Scan }) {
             {mm === 80 ? `${n(mm)} mm` : n(mm)}
           </text>
           <text x={lineX(mm)} y={LINE.base + 44}>
-            {mm === 80 ? `+${n((mm * pitchHzMm()) / 1000)} kHz` : n((mm * pitchHzMm()) / 1000)}
+            {`${mm > 0 ? "+" : ""}${n((mm * pitchHzMm()) / 1000)}${mm === 80 ? " kHz" : ""}`}
           </text>
         </g>
       ))}

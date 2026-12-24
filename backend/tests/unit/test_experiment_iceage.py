@@ -53,6 +53,11 @@ def test_in_1950_65_north_gets_478_w_m2_at_midsummer_the_earth_nearest_to_the_su
         assert at(0.0, moves) == now, "in 1950 every setting is the same"
 
 
+def year_light(eccentricity: float) -> float:
+    """``1/√(1 − e²)``: the whole earth's light in a year against a circle's of the same mean distance."""
+    return 1 / math.sqrt(1 - eccentricity * eccentricity)
+
+
 def test_the_light_swings_between_434_and_557_and_one_change_alone_makes_39_33_or_43():
     assert f"{min(past('all')):.0f}" == "434" and f"{max(past('all')):.0f}" == "557"
     assert [f"{swing(moves):.0f}" for moves in ("tilt", "turn", "shape")] == ["39", "33", "43"]
@@ -63,7 +68,7 @@ def test_the_tilt_runs_from_22_0_to_24_5_degrees_and_the_path_never_past_0_053()
     assert f"{min(p.tilt_deg for p in paths):.1f}" == "22.0" and f"{max(p.tilt_deg for p in paths):.1f}" == "24.5"
     most = max(p.eccentricity for p in paths)
     assert f"{most:.3f}" == "0.053"
-    assert f"{100 * (engine.year_light(most) - 1):.2f}" == "0.14"
+    assert f"{100 * (year_light(most) - 1):.2f}" == "0.14"
     assert f"{100 * (((1 + most) / (1 - most)) ** 2 - 1):.1f}" == "23.6"
     assert engine.path_at(-595.0).eccentricity == most
 
@@ -76,7 +81,7 @@ def test_the_year_s_light_is_the_mean_of_one_over_the_distance_squared():
         anomaly = 2 * math.pi * (k + 0.5) / steps
         # The eccentric anomaly's step in time is (1 − e·cos E), the distance too.
         total += 1 / (1 - e * math.cos(anomaly))
-    assert total / steps == pytest.approx(engine.year_light(e), rel=1e-9)
+    assert total / steps == pytest.approx(year_light(e), rel=1e-9)
 
 
 def test_the_cold_button_shows_a_dim_summer_and_much_ice_the_warm_one_a_bright_summer_and_little():
@@ -179,9 +184,6 @@ def test_the_engine_refuses_what_the_page_cannot_set():
             engine.Setup(0.0, lat)
     with pytest.raises(ValueError, match="what changes"):
         engine.Setup(0.0, 65.0, "moon")
-    for e in (-0.1, 1.0, math.nan):
-        with pytest.raises(ValueError, match="an eccentricity"):
-            engine.year_light(e)
     for record, step, period in (((1.0, 2.0), 1.0, 5.0), ((1.0, 2.0, 3.0), 0.0, 5.0), ((1.0, 2.0, 3.0), 1.0, 0.0)):
         with pytest.raises(ValueError, match="a beat needs"):
             engine.beat(record, step, period)

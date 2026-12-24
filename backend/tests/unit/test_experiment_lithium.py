@@ -28,6 +28,8 @@ WHOLE_CELLS_WH_KG = (160, 300)
 #: The same encyclopaedia's "Lifespan of lithium-ion batteries": "expected to lose irreversibly around 20% of
 #: their cyclable charge in 3–5 years or 1000–2000 cycles at 25 °C".
 FIFTH_LOST_AFTER = (1000, 2000)
+#: The graphite the cell needs, g: 4 Ah over what a gram holds and the share of its places that fill.
+GRAPHITE_G = cell.CAPACITY_AH * 1000 / (cell.capacity_mah_g(cell.C6_G_MOL) * (cell.GRAPHITE_FULL - cell.GRAPHITE_EMPTY))
 
 
 def _minutes(phone: cell.Phone) -> tuple[float | None, float]:
@@ -62,9 +64,9 @@ def test_one_gram_of_lithium_goes_across_nine_times_ten_to_the_22_ions():
 
 
 def test_the_cell_needs_29_g_of_cobalt_oxide_and_13_g_of_graphite_and_stores_15_wh():
-    assert f"{cell.cobalt_g():.0f}" == "29" and f"{cell.graphite_g():.0f}" == "13"
+    assert f"{cell.cobalt_g():.0f}" == "29" and f"{GRAPHITE_G:.0f}" == "13"
     assert f"{cell.stored_wh(1.0):.1f}" == "15.1"
-    per_kg = 1000 * cell.stored_wh(1.0) / (cell.cobalt_g() + cell.graphite_g())
+    per_kg = 1000 * cell.stored_wh(1.0) / (cell.cobalt_g() + GRAPHITE_G)
     # Above whole cells' 160 to 300 Wh/kg: only the two shelves are weighed.
     assert f"{per_kg:.0f}" == "361" and per_kg > WHOLE_CELLS_WH_KG[1]
     by_hand = sum(cell.open_v((k + 0.5) / 5000) for k in range(5000)) / 5000 * cell.CAPACITY_AH
@@ -74,7 +76,7 @@ def test_the_cell_needs_29_g_of_cobalt_oxide_and_13_g_of_graphite_and_stores_15_
 
 def test_no_lithium_is_made_or_lost_on_the_way_across():
     cobalt = cell.cobalt_g() / cell.LCO_G_MOL
-    graphite = cell.graphite_g() / cell.C6_G_MOL
+    graphite = GRAPHITE_G / cell.C6_G_MOL
     total = [cobalt * cell.cobalt_taken(z / 10) + graphite * cell.graphite_taken(z / 10) for z in range(11)]
     assert total == pytest.approx([total[0]] * 11, rel=1e-12)
 
@@ -165,11 +167,11 @@ def test_a_full_cell_takes_nothing_more():
 
 def test_a_fifth_lost_in_a_thousand_rounds_is_two_in_ten_thousand_a_round():
     first, last = FIFTH_LOST_AFTER
-    share = cell.share_lost(0.8, first)
+    share = 1 - 0.8 ** (1 / first)
     assert f"{10_000 * share:.1f}" == "2.2"
     assert cell.left_after(share, first) == pytest.approx(0.8, rel=1e-12)
     # Over 2000 rounds it is one in ten thousand.
-    assert f"{10_000 * cell.share_lost(0.8, last):.1f}" == "1.1"
+    assert f"{10_000 * (1 - 0.8 ** (1 / last)):.1f}" == "1.1"
     # One in a thousand would leave 37 % after a thousand rounds, one in a hundred nothing.
     assert f"{100 * cell.left_after(0.001, 1000):.0f}" == "37"
     assert f"{100 * cell.left_after(0.01, 1000):.3f}" == "0.004"
@@ -197,8 +199,6 @@ def test_the_engine_refuses_what_no_battery_can_be():
         cell.left_after(1.5, 3)
     with pytest.raises(ValueError, match="rounds are naught"):
         cell.left_after(0.1, -1)
-    with pytest.raises(ValueError, match="more than naught"):
-        cell.share_lost(0.8, 0)
 
 
 def test_the_six_checks_hold():

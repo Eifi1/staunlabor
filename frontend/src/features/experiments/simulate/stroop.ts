@@ -95,10 +95,6 @@ export function checkReader(r: Reader): void {
   if (!within(r.rest_ms, 0, 1000)) throw new Error("seeing and pressing take naught to 1000 ms");
 }
 
-export function increasePct(): number {
-  return (100 * (CLASH_S - SQUARES_S)) / SQUARES_S;
-}
-
 function checkSeed(seed: number): void {
   if (!Number.isInteger(seed) || seed < 0 || seed > MASK) throw new Error("a seed is a whole number of 32 bits");
 }

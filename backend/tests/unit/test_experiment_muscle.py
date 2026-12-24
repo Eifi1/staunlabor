@@ -68,7 +68,8 @@ def test_most_power_at_20_6_g_and_nine_tenths_of_it_from_12_to_32():
     assert f"{best.lift_s:.2f}" == "0.38"
     # No pull on a fine grid does better.
     assert max(muscle.power_mw(k * muscle.HOLD_G / 5000) for k in range(5001)) <= best.power_mw
-    low, high = muscle.span_g(0.9)
+    low, high = best.good_from_g, best.good_to_g
+    assert (low, high) == muscle.span_g(0.9)
     assert f"{low:.0f}" == "12" and f"{high:.0f}" == "32"
     for pull in (low, high):
         assert muscle.power_mw(pull) == pytest.approx(0.9 * best.power_mw, rel=1e-12)

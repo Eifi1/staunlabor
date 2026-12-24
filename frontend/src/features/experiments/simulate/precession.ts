@@ -22,7 +22,6 @@ export const SPIN = 7.292115e-5;
 export const YEAR_S = 3.15576e7;
 export const TROPICAL_D = 365.24219;
 export const CIRCLE_ARCSEC = 1_296_000;
-export const BULGE_KM = 2 * (6378.137 - 6356.752);
 export const START_YEAR = 2000;
 export const FIRST_YEAR = -12_000;
 export const LAST_YEAR = 28_000;

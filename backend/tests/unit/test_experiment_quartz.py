@@ -90,14 +90,15 @@ def test_warm_and_cold_the_watch_loses_alike() -> None:
 
 def test_a_degree_costs_quartz_next_to_nothing_and_steel_seconds() -> None:
     def steel_day_s(temperature_c: float) -> float:
-        return engine.steel_ppm(temperature_c) * 1e-6 * engine.DAY_S
+        return engine.STEEL_PPM_K * (temperature_c - engine.TURNOVER_C) * 1e-6 * engine.DAY_S
 
     assert at(26).gain_day_s == pytest.approx(-0.003, abs=5e-4)
     assert at(35).gain_day_s == pytest.approx(-0.29, abs=0.005)
     assert at(35).shift_ppm / at(26).shift_ppm == pytest.approx(100)
     assert steel_day_s(26) == pytest.approx(-7.4, abs=0.05)
     assert steel_day_s(35) == pytest.approx(-74, abs=0.5)
-    assert engine.steel_ppm(24) == -engine.steel_ppm(26)
+    # The chart's axis reaches 280 s either way: the steel's line stays on it from -10 to 60 °C.
+    assert steel_day_s(-10) == -steel_day_s(60) and 250 < steel_day_s(-10) < 280
 
 
 def test_the_data_sheet_s_twenty_millionths_are_52_seconds_in_30_days() -> None:

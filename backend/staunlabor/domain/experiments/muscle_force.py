@@ -60,6 +60,8 @@ READINGS = ((2.4, 4.05), (8.0, 2.94), (16.1, 1.82), (27.1, 1.14), (40.6, 0.58), 
 MW_PER_G_CM_S = 0.0980665
 #: The gears of the chart in the trick: each half of the one before.
 GEARS = (2.0, 1.0, 0.5, 0.25, 0.125)
+#: The share of the greatest power that the page's chart shades as good.
+GOOD_SHARE = 0.9
 
 
 @dataclass(frozen=True)
@@ -141,6 +143,9 @@ class MuscleFigures:
     best_pull_g: float
     best_weight_g: float
     best_gear: float
+    #: The pulls between which the power is at least :data:`GOOD_SHARE` of the greatest, g.
+    good_from_g: float
+    good_to_g: float
 
 
 def figures(s: Setup) -> MuscleFigures:
@@ -150,6 +155,7 @@ def figures(s: Setup) -> MuscleFigures:
     moves = v > 0
     best = best_g(s.ratio)
     power, top = power_mw(pull, s.ratio), power_mw(best, s.ratio)
+    good_from, good_to = span_g(GOOD_SHARE, s.ratio)
     return MuscleFigures(
         pull_g=pull,
         pull_share=pull / HOLD_G,
@@ -165,4 +171,6 @@ def figures(s: Setup) -> MuscleFigures:
         best_pull_g=best,
         best_weight_g=best / s.gear,
         best_gear=best / s.weight_g,
+        good_from_g=good_from,
+        good_to_g=good_to,
     )

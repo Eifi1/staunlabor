@@ -24,7 +24,7 @@ is taken as trimmed at 25 °C.
 ``s`` swings the hand has made ``⌊s/2ⁿ⌋`` steps, and switch ``k`` stands as bit ``k − 1``
 of ``s``.
 
-**A steel fork beside it** (:func:`steel_ppm`): −86 ppm per kelvin, "typical for a steel
+**A steel fork beside it** (``STEEL_PPM_K``): −86 ppm per kelvin, "typical for a steel
 tuning fork" (Wikipedia, "Tuning fork"), here taken as in tune at 25 °C.
 
 What it leaves out: the circuit that keeps the fork swinging, and its pull on the
@@ -129,11 +129,6 @@ def room_hz(w: Watch) -> float:
 def shift_ppm(temperature_c: float) -> float:
     """What the temperature takes from the quartz's frequency, ppm: never above naught."""
     return 0.0 + BETA_PPM_K2 * (temperature_c - TURNOVER_C) ** 2
-
-
-def steel_ppm(temperature_c: float) -> float:
-    """The same for a steel fork in tune at 25 °C."""
-    return 0.0 + STEEL_PPM_K * (temperature_c - TURNOVER_C)
 
 
 def frequency_hz(w: Watch) -> float:

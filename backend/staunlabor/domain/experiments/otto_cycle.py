@@ -319,6 +319,8 @@ def figures(m: Motor) -> EngineFigures:
     taken = -given_j(m.ratio, 2 * STROKE_DEG - 1e-9)
     turning = [total_torque_nm(m, i * STEP_DEG) for i in range(round(CYCLE_DEG / STEP_DEG))]
     store = _stores_j(m)
+    # Several cylinders empty it several times a round, alike but for rounding: the first counts.
+    low = min(store) + 1e-9 * (max(store) - min(store))
     speeds = speeds_rpm(m)
     return EngineFigures(
         efficiency=share,
@@ -341,7 +343,7 @@ def figures(m: Motor) -> EngineFigures:
         interval_deg=CYCLE_DEG / m.cylinders,
         swing_j=max(store) - min(store),
         stored_j=_inertia(m) * _omega() ** 2 / 2,
-        emptiest_deg=store.index(min(store)) * STEP_DEG,
+        emptiest_deg=next(i for i, held in enumerate(store) if held <= low) * STEP_DEG,
         slowest_rpm=min(speeds) if speeds else None,
         fastest_rpm=max(speeds) if speeds else None,
     )

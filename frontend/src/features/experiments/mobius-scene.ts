@@ -16,8 +16,12 @@ export const BOX = { width: 480, height: 350 } as const;
 const CAMERA = { x: 240, y: 175, scale: 19.5, up: (34 * Math.PI) / 180 } as const;
 /** Facets a round; a round and a half of twist still looks round. */
 const FACETS = 60;
-/** How far before its facet the ant is painted, cm, so the paper it stands on never covers it; or how far behind. */
+/** How far before its facet the ant is painted, cm, so the paper it stands on never covers it. */
 const NEARER_CM = 0.7;
+/** The scissors, longer and on both sides of the paper: so far, or a slope covers a handle. */
+const HANDLES_CM = 1.8;
+/** How far behind it on the far side: more, or a leg shows through where the paper slopes away from the eye. */
+const FURTHER_CM = 1.8;
 
 /** One facet of the paper. */
 export interface Facet {
@@ -110,7 +114,7 @@ function travellerOf(strip: Strip, closed: boolean, turn: number): Traveller | n
   return {
     lines: strip.cut === "none" ? [body, ...legs] : blades,
     spot: seen(base),
-    depth: dot(base, eye) + (behind ? -NEARER_CM : NEARER_CM),
+    depth: dot(base, eye) + (behind ? -FURTHER_CM : strip.cut === "none" ? NEARER_CM : HANDLES_CM),
     behind,
   };
 }

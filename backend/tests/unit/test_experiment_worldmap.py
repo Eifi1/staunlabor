@@ -29,6 +29,11 @@ def home(name: str, piece: str) -> engine.Figures:
     return worldmap_figures(name, piece, *engine.HOME[piece])  # type: ignore[arg-type]
 
 
+def reach_deg(piece: str, lat: float) -> float:
+    """How far east or west the piece's centre may go at a latitude before a part leaves the map's side."""
+    return 180.0 - max(abs(lon) for ring in engine.moved(piece, 0.0, lat) for lon, _ in ring)
+
+
 def between(p: engine.Point, q: engine.Point) -> float:
     """The angle between two places, radians."""
     (a, b), (c, d) = (tuple(map(math.radians, x)) for x in (p, q))
@@ -65,7 +70,7 @@ def test_the_equal_earth_map_keeps_every_area():
         assert engine.ellipse("equal_earth", lon, lat).area == pytest.approx(1.0, abs=1e-12)
     for piece, (south, north) in engine.LAT_LIMITS.items():
         for lat in (south, 0.0, north):
-            reach = engine.reach_deg(piece, lat)
+            reach = reach_deg(piece, lat)
             for lon in (0.0, 0.9 * reach):
                 assert engine.figures("equal_earth", piece, lon, lat).growth == pytest.approx(1.0, abs=0.012)
         assert f"{home('equal_earth', piece).growth:.2f}" == "1.00"
@@ -161,9 +166,9 @@ def test_the_piece_stays_on_the_page_s_map():
     assert (engine.SOUTH_EDGE, engine.NORTH_EDGE) == (-60.0, 84.0)
     for piece, (south, north) in engine.LAT_LIMITS.items():
         assert south <= engine.HOME[piece][1] <= north
-        assert abs(engine.HOME[piece][0]) <= engine.reach_deg(piece, engine.HOME[piece][1])
+        assert abs(engine.HOME[piece][0]) <= reach_deg(piece, engine.HOME[piece][1])
         for lat in (south, north):
-            reach = engine.reach_deg(piece, lat)
+            reach = reach_deg(piece, lat)
             assert reach > 90
             places = [p for ring in engine.moved(piece, reach, lat) for p in ring]
             assert all(engine.SOUTH_EDGE <= y <= engine.NORTH_EDGE and abs(x) <= 180.0 + 1e-9 for x, y in places)

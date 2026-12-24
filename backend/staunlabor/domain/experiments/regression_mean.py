@@ -381,12 +381,3 @@ def galton() -> Slopes:
         mean_child_in=child,
         mean_parent_in=parent,
     )
-
-
-def galton_rows() -> tuple[tuple[float, float, int], ...]:
-    """Every row of the table with both its ends closed: the parents, their children's mean, how many."""
-    rows = []
-    for p, row in list(zip(PARENT_IN, CHILDREN, strict=True))[1:-1]:
-        n = sum(row)
-        rows.append((p, sum(k * m for k, m in zip(CHILD_IN, row, strict=True)) / n, n))
-    return tuple(rows)

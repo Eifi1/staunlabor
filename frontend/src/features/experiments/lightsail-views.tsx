@@ -116,7 +116,7 @@ function Ways({ k }: { k: number }) {
             key={ring.key}
             x={MAP.cx}
             y={ring.y}
-            fontSize={12}
+            fontSize={14}
             textAnchor="middle"
             className="fill-current"
             {...LABEL}
@@ -174,27 +174,17 @@ function CloseUp({ tilt }: { tilt: number }) {
       <Arrow from={[cx, cy]} by={[0, push * ny]} hue="currentColor" width={1.5} />
       <Arrow from={[cx, cy]} by={[push * nx, push * ny]} hue={hue(PUSH_HUE)} width={4} />
       <Arrow from={[CLOSE.x + CLOSE.width - 16, 104]} by={[0, -48]} hue={hue(WAY_HUE)} />
-      <text x={CLOSE.x + CLOSE.width - 28} y={60} fontSize={13} textAnchor="end" className="fill-current" {...LABEL}>
+      <text x={CLOSE.x + CLOSE.width - 28} y={60} fontSize={16} textAnchor="end" className="fill-current" {...LABEL}>
         {s("ahead")}
       </text>
-      <text x={CLOSE.x + 8} y={SCENE.bottom - 10} fontSize={13} className="fill-current" {...LABEL}>
+      <text x={CLOSE.x + 8} y={SCENE.bottom - 10} fontSize={16} className="fill-current" {...LABEL}>
         {s("light")}
       </text>
     </>
   );
 }
 
-function Half({
-  half,
-  title,
-  foot,
-  hue,
-}: {
-  half: { x: number; width: number };
-  title: string;
-  foot: string;
-  hue: string;
-}) {
+function Half({ half, title, foot }: { half: { x: number; width: number }; title: string; foot: string }) {
   const middle = half.x + half.width / 2;
   return (
     <>
@@ -207,10 +197,10 @@ function Half({
         stroke="currentColor"
         strokeOpacity={0.5}
       />
-      <text x={middle} y={SCENE.title} fontSize={15} textAnchor="middle" className="fill-current">
+      <text x={middle} y={SCENE.title} fontSize={17} textAnchor="middle" className="fill-current">
         {title}
       </text>
-      <text x={middle} y={SCENE.foot} fontSize={15} fontWeight={600} textAnchor="middle" fill={hue}>
+      <text x={middle} y={SCENE.foot} fontSize={17} fontWeight={600} textAnchor="middle" className="fill-current">
         {foot}
       </text>
     </>
@@ -259,14 +249,8 @@ export function SailView({
           month: formatNumber(12 * place.t_y, 0, locale),
           au: formatNumber(Math.hypot(place.x_au, place.y_au), 2, locale),
         })}
-        hue={hue(WAY_HUE)}
       />
-      <Half
-        half={CLOSE}
-        title={s("close")}
-        foot={s("push", { push: formatNumber(1000 * shown.push_n, 2, locale) })}
-        hue={hue(PUSH_HUE)}
-      />
+      <Half half={CLOSE} title={s("close")} foot={s("push", { push: formatNumber(1000 * shown.push_n, 2, locale) })} />
       <Ways k={k} />
       <polyline points={way(flight.places)} fill="none" stroke={hue(WAY_HUE)} strokeOpacity={0.4} strokeWidth={1.5} />
       <polyline
@@ -372,7 +356,7 @@ export function DistanceChart({ flight, t: years }: { flight: Flight; t: number 
 }
 
 /** The trick's chart: shares of the full push from −50 to 100 % over the tilt from −90 to 90°. */
-const PARTS = { width: 560, height: 270, left: 62, right: 546, top: 16, bottom: 224, low: -0.5, high: 1 };
+const PARTS = { width: 560, height: 276, left: 62, right: 546, top: 16, bottom: 224, low: -0.5, high: 1 };
 const TILTS = Array.from({ length: 91 }, (_, i) => 2 * i - 90);
 
 /**
@@ -415,7 +399,7 @@ export function PartsChart() {
         <text
           key={deg}
           x={Math.min(x(deg), PARTS.right - 8)}
-          y={PARTS.bottom + 18}
+          y={PARTS.bottom + 24}
           fontSize={14}
           textAnchor="middle"
           className="fill-current"
@@ -443,7 +427,7 @@ export function PartsChart() {
       <text x={x(48)} y={y(0.43)} className="fill-current" {...label}>
         {t("experiments.lightsail.trick.drives")}
       </text>
-      <text x={x(-22)} y={y(-0.42)} className="fill-current" {...label}>
+      <text x={x(-16)} y={y(-0.42)} className="fill-current" {...label}>
         {t("experiments.lightsail.trick.brakes")}
       </text>
     </svg>

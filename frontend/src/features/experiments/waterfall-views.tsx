@@ -103,8 +103,11 @@ export function SceneView({ look, at }: { look: Look; at: number | null }) {
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
       <rect width={SCENE.width} height={SCENE.height} fill={ROCK.ground} />
-      <Stone from={-4} to={SCENE.left} />
-      <Stone from={SCENE.right} to={SCENE.width} />
+      {/* Clipped here too: the link preview's card shows what a drawing has past its edge. */}
+      <svg width={SCENE.width} height={SCENE.height} overflow="hidden">
+        <Stone from={-4} to={SCENE.left} />
+        <Stone from={SCENE.right} to={SCENE.width} />
+      </svg>
       <svg x={SCENE.left} y={0} width={width} height={SCENE.height} overflow="hidden">
         {flows ? (
           <g data-testid="water">

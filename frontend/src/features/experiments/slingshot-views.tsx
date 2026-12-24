@@ -281,7 +281,8 @@ export function TrickView({ flyby, shown }: { flyby: Flyby; shown: FlybyFigures 
       <Arrow from={tip} to={after} hue={hue(FROM_PLANET_HUE)} />
       <Arrow from={start} to={before} hue={hue(FROM_SUN_HUE)} dashed />
       <Arrow from={start} to={after} hue={hue(FROM_SUN_HUE)} />
-      <text x={TRICK.x} y={TRICK.y + 22} className="fill-current" {...label}>
+      {/* Inside the circle, or its line runs through the words. */}
+      <text x={tip[0] - TRICK.k * flyby.speed_km_s + 8} y={TRICK.y + 22} className="fill-current" {...label}>
         {s("planet", PLANET_KM_S)}
       </text>
       <text x={before[0] - 6} y={before[1] - 10} textAnchor="end" className="fill-current" {...label}>

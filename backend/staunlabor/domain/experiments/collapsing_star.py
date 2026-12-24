@@ -59,8 +59,6 @@ YEAR_S = 365.25 * 86400
 CRAB_PER_S = 29.946923
 CRAB_SLOWER = 3.77535e-10
 CRAB_AGE_A = 937.0
-#: The Crab's braking index between its glitches (the same paper).
-CRAB_INDEX = 2.5
 #: ``K = P·Ṗ``, s: the page's brake.
 BRAKE_S = CRAB_SLOWER / CRAB_PER_S**3
 #: The core that gives today's Crab pulsar in this model: once in 213.2 s.
@@ -109,15 +107,6 @@ def period_s(s: Setup) -> float:
     if hung >= STAR_KM or s.age_a == 0:
         return born
     return math.sqrt(born**2 + 2 * BRAKE_S * s.age_a * YEAR_S)
-
-
-def birth_period_s(index: float) -> float:
-    """The period the Crab pulsar was born with, if its brake went by ``ν̇ ∝ −ν^index`` ever since:
-    ``P·(1 − (index − 1)·(Ṗ/P)·t)^(1/(index − 1))``."""
-    if not 1 < index <= 3:
-        raise ValueError("a braking index over 1, up to 3")
-    gone = (index - 1) * CRAB_SLOWER / CRAB_PER_S * CRAB_AGE_A * YEAR_S
-    return (1 - gone) ** (1 / (index - 1)) / CRAB_PER_S
 
 
 def _state(s: Setup) -> str:

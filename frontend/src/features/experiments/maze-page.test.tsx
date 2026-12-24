@@ -55,15 +55,15 @@ describe("a hand on the wall", () => {
   it("walks the hand once round its island, and the counter out", { timeout: 180_000 }, async () => {
     renderWithProviders(<MazePage />);
     await picture();
-    press("Run");
+    press("Start");
     await says(S.walking);
     await says(ROUND);
     choose(M.play.methods.pledge);
     await says(S.ready);
-    press("Run");
+    press("Start");
     await says(fill(S.there, { steps: "72", shortest: "22" }));
     choose(M.play.methods.water);
-    press("Run");
+    press("Start");
     await says(fill(S.water, { shortest: "22" }));
     press("Start again");
     await says(S.ready);

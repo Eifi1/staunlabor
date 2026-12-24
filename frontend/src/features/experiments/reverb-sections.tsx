@@ -62,7 +62,7 @@ function TimeEquations() {
       />
       <p>{m("sabine_numbers")}</p>
       <Equation
-        tex={String.raw`T_E = 0.161\ \frac{\text{s}}{\text{m}}\cdot\frac{V}{-S\,\ln(1 - \bar\alpha)}, \qquad \bar\alpha = \frac{A}{S}`}
+        tex={String.raw`\begin{gathered} T_E = 0.161\ \frac{\text{s}}{\text{m}}\cdot\frac{V}{-S\,\ln(1 - \bar\alpha)} \\[4pt] \bar\alpha = \frac{A}{S} \end{gathered}`}
         reads={m("eyring")}
         symbols={[
           { tex: "T_E", meaning: s("TE"), unit: "s" },
@@ -106,7 +106,7 @@ export function ReverbComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`E(t) = \frac{1}{M}\sum_{k=1}^{M}\ \prod_{j \le n_k(t)} (1 - \alpha_{kj}), \qquad E(T) = 10^{-6}`}
+        tex={String.raw`\begin{gathered} E(t) = \frac{1}{M}\sum_{k=1}^{M}\ \prod_{j \le n_k(t)} (1 - \alpha_{kj}) \\[4pt] E(T) = 10^{-6} \end{gathered}`}
         reads={c("count")}
         symbols={[
           { tex: "E", meaning: s("E") },

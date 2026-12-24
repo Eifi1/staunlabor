@@ -190,7 +190,7 @@ export function SlopeChart({ heap, shown }: { heap: Heap; shown: HeapFigures }) 
         <text x={CHART.right} y={CHART.height - 4} textAnchor="end">
           {c("axis_height")}
         </text>
-        <text x={CHART.right} y={y(heap.repose_deg) + 12} textAnchor="end">
+        <text x={CHART.right - 12} y={y(heap.repose_deg) + 12} textAnchor="end">
           {`${c("dry")} ${formatNumber(heap.repose_deg, 1, locale)}°`}
         </text>
       </g>

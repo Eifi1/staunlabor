@@ -232,7 +232,7 @@ export function figures(m: Motor): EngineFigures {
     interval_deg: CYCLE_DEG / m.cylinders,
     swing_j: Math.max(...store) - low,
     stored_j: (inertia(m) * omega() ** 2) / 2,
-    emptiest_deg: store.indexOf(low) * STEP_DEG,
+    emptiest_deg: store.findIndex((held) => held <= low + 1e-9 * (Math.max(...store) - low)) * STEP_DEG,
     slowest_rpm: speeds.length ? Math.min(...speeds) : null,
     fastest_rpm: speeds.length ? Math.max(...speeds) : null,
   };

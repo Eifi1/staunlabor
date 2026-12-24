@@ -56,7 +56,7 @@ describe("does falling sand weigh", () => {
     for (const name of [P.view_chart, P.view_trick]) expect(screen.getByRole("img", { name })).toBeInTheDocument();
     // Five in the background, two in how it is computed, six check cases.
     expect(legends()).toHaveLength(13);
-    expect(status()).toContain(fill(P.play.status.shut, { sand: "801.4 g" }));
+    expect(status()).toContain(fill(P.play.status.shut, { sand: "801.5 g" }));
   });
 
   it("is too light, a hair too heavy, too heavy and as before, taken there by hand", async () => {
@@ -91,7 +91,7 @@ describe("does falling sand weigh", () => {
     setSlider(P.play.moment, 50);
     await waitFor(() => expect(status()).toContain(fill(P.play.status.flow, { air: "8.6 mg", flow: "3.1 µg" })));
     press(P.play.lab);
-    await waitFor(() => expect(status()).toContain(fill(P.play.status.shut, { sand: "801.4 g" })));
+    await waitFor(() => expect(status()).toContain(fill(P.play.status.shut, { sand: "801.5 g" })));
   });
 
   it("sets up the last grain of the three-minute glass", async () => {

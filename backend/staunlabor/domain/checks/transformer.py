@@ -2,7 +2,7 @@
 times the turns, fifty times the voltage), its rule for the currents and the
 resistance the source sees behind the turns; the transformer's EMF equation for the
 flux; the left coil's current with a gap in the iron, by the magnetic circuit
-(derived); and the lamp a tenth of a second after the battery is switched on, by
+(derived); and the height of the lamp's flash after the battery is switched on, by
 small steps (derived), of which Faraday's ring of 1831 has the sense: a push of the
 needle, then rest.
 
@@ -13,7 +13,7 @@ cent or two.
 
 There is no time loop: the page draws the browser port (``simulate/transformer.ts``),
 held to this engine by ``engine-cases.json``; what is measured here is the engine's
-:func:`mains` and :func:`moment`.
+:func:`mains` and :func:`battery`.
 """
 
 from __future__ import annotations
@@ -97,8 +97,9 @@ def _idle_ma() -> float:
     return 6000 / math.hypot(600 * _TURN_OHM, 2 * math.pi * 50 * 600**2 * one_turn)
 
 
-def _stepped_lamp_v(until: float = 0.1, steps: int = 20_000) -> float:
-    """The page's two circuits by midpoint steps of 5 µs from the moment of switching on."""
+def _stepped_flash_v(until: float = 0.01, steps: int = 2000) -> float:
+    """The lamp's highest voltage, the page's two circuits worked through by midpoint steps of 5 µs from
+    the moment of switching on."""
     shared = _MU_0 * _AREA / _IRON
     l1, l2, m = 600**2 * (shared + _AIR), 1200**2 * (shared + _AIR), 600 * 1200 * shared
     r1, r2 = 600 * _TURN_OHM, 1200 * _TURN_OHM + 1000
@@ -107,13 +108,14 @@ def _stepped_lamp_v(until: float = 0.1, steps: int = 20_000) -> float:
         left, right = 6 - r1 * i1, -r2 * i2
         return (l2 * left + m * right) / (l1 * l2 - m * m), (m * left + l1 * right) / (l1 * l2 - m * m)
 
-    i1 = i2 = 0.0
+    i1 = i2 = most = 0.0
     dt = until / steps
     for _ in range(steps):
         a, b = slope(i1, i2)
         a, b = slope(i1 + a * dt / 2, i2 + b * dt / 2)
         i1, i2 = i1 + a * dt, i2 + b * dt
-    return 1000 * i2
+        most = max(most, i2)
+    return 1000 * most
 
 
 CASES: tuple[Case, ...] = (
@@ -174,8 +176,8 @@ CASES: tuple[Case, ...] = (
     Case(
         key="flash",
         unit="V",
-        expected=_stepped_lamp_v,
-        measured=lambda: engine.moment(engine.Setup(), "battery", 0.1).lamp_v,
+        expected=_stepped_flash_v,
+        measured=lambda: engine.battery(engine.Setup()).flash_v,
         tolerance=1e-4,
         sources=(_FARADAY,),
         derived=True,

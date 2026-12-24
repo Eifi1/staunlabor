@@ -24,7 +24,6 @@ import {
   MOST_HEIGHT_CM,
   MOST_OFFSET_HZ,
   MOST_PAIRS,
-  passesS,
   regulate,
   SETTLING,
   type ClockFigures,
@@ -331,10 +330,9 @@ function AtomclockPlay({ start, preview = false, paused = false }: { start: Atom
     offset_hz: offset,
     share: ask(setup, offset, (seed * 100_003 + toss) % 2 ** 32),
   });
-  const counted = passesS(setup.height_cm)[2];
 
   useFrameLoop(running && !over, (dt) =>
-    setRun(moved(run, Math.min(dt, LONGEST_FRAME_S) / SLOWER, counted, (toss) => answerTo(toss))),
+    setRun(moved(run, Math.min(dt, LONGEST_FRAME_S) / SLOWER, shown.counted_s, (toss) => answerTo(toss))),
   );
 
   /** Another clock or another cloud: nothing thrown yet. The reader's own turn of the
@@ -372,7 +370,7 @@ function AtomclockPlay({ start, preview = false, paused = false }: { start: Atom
 
   const last = run.answers.at(-1) ?? null;
   // Once the toss is counted, the drawing still shows that toss until the next one flies.
-  const flying = run.t >= counted ? run.tosses - 1 : run.tosses;
+  const flying = run.t >= shown.counted_s ? run.tosses - 1 : run.tosses;
   const asked = askedIn(Math.max(0, flying));
   const status = useStatus(setup, hand, last, run.tosses, mean, shown);
   const scene = <SceneView setup={setup} asked={asked} t={run.t} counted={last?.share ?? null} />;

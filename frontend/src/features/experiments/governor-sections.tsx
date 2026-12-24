@@ -114,7 +114,7 @@ export function GovernorComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\ddot\varphi = \omega^2\sin\varphi\cos\varphi - \frac{g}{l}\sin\varphi - c\,\dot\varphi, \qquad \dot\omega = \frac{\omega_n}{S}\,(u - L)`}
+        tex={String.raw`\begin{gathered} \ddot\varphi = \omega^2\sin\varphi\cos\varphi - \frac{g}{l}\sin\varphi - c\,\dot\varphi, \\[4pt] \dot\omega = \frac{\omega_n}{S}\,(u - L) \end{gathered}`}
         reads={c("motion")}
         symbols={[
           { tex: String.raw`\varphi`, meaning: s("phi"), unit: "rad" },
@@ -130,7 +130,7 @@ export function GovernorComputed() {
       />
       <p>{c("small")}</p>
       <Equation
-        tex={String.raw`\lambda^3 + c\,\lambda^2 + p\,\lambda + q = 0, \qquad p = \omega^2\sin^2\varphi, \qquad q = \frac{4\,l\,k\,\omega_n}{S}\,\omega\,\sin^2\varphi\,\cos\varphi`}
+        tex={String.raw`\begin{gathered} \lambda^3 + c\,\lambda^2 + p\,\lambda + q = 0, \\[4pt] p = \omega^2\sin^2\varphi, \\[4pt] q = \frac{4\,l\,k\,\omega_n}{S}\,\omega\,\sin^2\varphi\,\cos\varphi \end{gathered}`}
         reads={c("cubic")}
         symbols={[
           { tex: String.raw`\lambda`, meaning: s("lambda"), unit: "1/s" },

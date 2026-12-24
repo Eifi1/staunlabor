@@ -125,11 +125,12 @@ def test_a_tug_of_any_size_towards_the_sun_keeps_the_triangles_area():
     a, b = (3.0, -1.0), (2.5, 0.8)
     first = _fan([a, b])
     for tug in (0.0, 0.2, 0.36, 1.0, 5.0, -0.7):
-        c, moved = e.kicked(a, b, tug)
+        # On as far again, straight ahead; and from there along the line from b to the sun.
+        c = (2 * b[0] - a[0], 2 * b[1] - a[1])
+        moved = (c[0] - tug * b[0], c[1] - tug * b[1])
         assert _fan([b, c]) == pytest.approx(first)
         assert _fan([b, moved]) == pytest.approx(first)
     # One that does not point at the sun changes it.
-    c, _ = e.kicked(a, b, 0.0)
     assert _fan([b, (c[0] + 0.3, c[1])]) != pytest.approx(first)
 
 

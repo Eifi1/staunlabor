@@ -190,7 +190,10 @@ CASES: tuple[Case, ...] = (
         unit="cm",
         # √(1 + 2/0.01) = 14.177 times the 1 cm, whatever the pistons; here 30 %, five times the best.
         expected=lambda: _LEAN_CM * math.sqrt(1 + 2 / _SHARE),
-        measured=lambda: _figures(own=0.0, damping=0.3, wind_s=_TOWER_S / _upper_point()).house_cm,
+        # At the beat the engine takes for the upper point, which its page marks.
+        measured=lambda: (
+            _figures(own=0.0, damping=0.3, wind_s=_TOWER_S / engine.fixed_points(_SHARE, _BEST)[1]).house_cm
+        ),
         # An exact point of an exact curve: rounding only.
         tolerance=1e-9,
         sources=(_INVARIANT, _RESPONSE, _RATIO),

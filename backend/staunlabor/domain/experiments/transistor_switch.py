@@ -138,32 +138,6 @@ def current_a(gate_v: float, drain_v: float) -> float:
     return K_A_V2 * (over * reach - reach**2 / 2)
 
 
-def channel_v(over_v: float, drain_v: float, place: float) -> float:
-    """``V_GS − V_T − V(y)``: how strongly the gate still draws at ``place`` of the way from
-    source to drain, and so how many electrons are there. From the current being the same
-    at every place: its square falls evenly along the channel."""
-    if not 0 <= place <= 1:
-        raise ValueError("a place in the channel is 0 to 1")
-    if over_v <= 0:
-        return 0.0
-    end = over_v - min(drain_v, over_v)
-    return math.sqrt(over_v**2 - place * (over_v**2 - end**2))
-
-
-def carrier_place(over_v: float, drain_v: float, share: float) -> float:
-    """Where in the channel ``share`` of its electrons lie behind: dots set out evenly in
-    ``share`` stand as dense as the electrons do, and moved evenly in it they drift faster
-    where the channel is thin."""
-    if not (0 <= share <= 1 and over_v > 0):
-        raise ValueError("a share is 0 to 1, in an open channel")
-    end = over_v - min(drain_v, over_v)
-    if over_v - end < 1e-6 * over_v:
-        return share
-    # Rounding may leave the last electron's cube a hair below naught, whose root is no real number.
-    square = max(0.0, over_v**3 - share * (over_v**3 - end**3)) ** (2 / 3)
-    return min(1.0, max(0.0, (over_v**2 - square) / (over_v**2 - end**2)))
-
-
 def swing_v(kelvin: float) -> float:
     """``ln 10·kT/q``: the least voltage at the gate for a tenth of the current."""
     if not (math.isfinite(kelvin) and kelvin > 0):

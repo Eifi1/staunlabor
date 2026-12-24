@@ -71,31 +71,11 @@ def test_around_2_6_volt_the_drain_answers_about_six_times_as_strongly():
         assert transistor_figures(engine.Setup(gate_v=gate)).gain == pytest.approx((high - low) / 2e-6, rel=1e-5)
 
 
-def test_the_law_is_the_channel_summed_and_the_current_the_same_everywhere():
+def test_the_law_is_the_channel_summed():
     over, drain = 1.4, 0.8
     pieces = 20_000
     summed = engine.K_A_V2 * sum(over - (i + 0.5) * drain / pieces for i in range(pieces)) * drain / pieces
     assert engine.current_a(engine.THRESHOLD_V + over, drain) == pytest.approx(summed, rel=1e-12)
-    # Charge times field at any place: −q·dq/dy, the same as the current over K.
-    for place in (0.1, 0.5, 0.9):
-        a, b = (engine.channel_v(over, drain, place + d) for d in (-1e-5, 1e-5))
-        flow = -engine.channel_v(over, drain, place) * (b - a) / 2e-5
-        assert engine.K_A_V2 * flow == pytest.approx(summed, rel=1e-6)
-    assert engine.channel_v(over, 3.0, 1.0) == 0.0 and engine.channel_v(-0.1, 1.0, 0.5) == 0.0
-    assert engine.channel_v(over, 0.0, 1.0) == over
-
-
-def test_the_dots_stand_as_dense_as_the_electrons():
-    for over, drain in ((1.4, 0.8), (0.5, 3.4), (2.9, 0.1)):
-        pieces = 4000
-        charge = [engine.channel_v(over, drain, (i + 0.5) / pieces) for i in range(pieces)]
-        for share in (0.25, 0.5, 0.8):
-            place = engine.carrier_place(over, drain, share)
-            behind = sum(charge[: round(place * pieces)]) / sum(charge)
-            assert behind == pytest.approx(share, abs=1e-3)
-        ends = [engine.carrier_place(over, drain, s) for s in (0.0, 1.0)]
-        assert ends == pytest.approx([0.0, 1.0], abs=1e-9)
-    assert engine.carrier_place(1.0, 0.0, 0.3) == 0.3
 
 
 def test_the_pair_tips_between_2_4_and_2_6_volt_and_rests_without_current():
@@ -183,8 +163,6 @@ def test_it_refuses_what_makes_no_sense():
             engine.Setup(**change)
     for call in (
         lambda: engine.current_a(3.0, -1.0),
-        lambda: engine.channel_v(1.0, 1.0, 1.1),
-        lambda: engine.carrier_place(0.0, 1.0, 0.5),
         lambda: engine.swing_v(0.0),
         lambda: engine.left_share(-0.1, 0.06),
         lambda: engine.pair(5.1),

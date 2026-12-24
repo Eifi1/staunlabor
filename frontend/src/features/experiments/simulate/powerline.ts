@@ -54,7 +54,7 @@ function checkLine(line: Line): void {
   if (!within(line.ohm_per_km, 0.001, 100)) throw new Error("a wire has 0.001 to 100 ohms a kilometre");
 }
 
-/** The engine's `ohm_per_km_of`: the resistance of a wire with `areaMm2` of aluminium. */
+/** Only here, for the trick's drawing: the resistance of a wire with `areaMm2` of aluminium. */
 export function ohmPerKmOf(areaMm2: number): number {
   if (!(Number.isFinite(areaMm2) && areaMm2 > 0)) throw new Error("a wire has some aluminium");
   return (WIRE_OHM_KM * WIRE_MM2) / areaMm2;

@@ -6,8 +6,8 @@
  * dealt out at random — held to it by `simulate.test.ts`.
  *
  * Why here: the chain follows at every press. The page's start comes with the
- * defaults. The mean over all random codes (`expected_cost`) is not ported: the
- * page shows the mean of those it has drawn. A change to the model is made in
+ * defaults. The page shows the mean of the random codes it has drawn; the mean
+ * over all of them is the engine's check `dealt`. A change to the model is made in
  * Python first.
  */
 

@@ -27,6 +27,7 @@ export const READINGS: readonly (readonly [number, number])[] = [
 ];
 export const MW_PER_G_CM_S = 0.0980665;
 export const GEARS: readonly number[] = [2.0, 1.0, 0.5, 0.25, 0.125];
+export const GOOD_SHARE = 0.9;
 
 /** The engine's `Setup`: the weight, g, the weight's way over the muscle's, and `a/F0`. */
 export interface Setup {
@@ -51,6 +52,8 @@ export interface MuscleFigures {
   best_pull_g: number;
   best_weight_g: number;
   best_gear: number;
+  good_from_g: number;
+  good_to_g: number;
 }
 
 /** The engine's `Setup.__post_init__`: the same bounds, the same refusals. */
@@ -96,6 +99,7 @@ export function figures(s: Setup): MuscleFigures {
   const moves = v > 0;
   const best = bestG(s.ratio);
   const [power, top] = [powerMw(pull, s.ratio), powerMw(best, s.ratio)];
+  const [goodFrom, goodTo] = spanG(GOOD_SHARE, s.ratio);
   return {
     pull_g: pull,
     pull_share: pull / HOLD_G,
@@ -111,5 +115,7 @@ export function figures(s: Setup): MuscleFigures {
     best_pull_g: best,
     best_weight_g: best / s.gear,
     best_gear: best / s.weight_g,
+    good_from_g: goodFrom,
+    good_to_g: goodTo,
   };
 }

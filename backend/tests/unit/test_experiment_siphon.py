@@ -89,7 +89,8 @@ def test_the_height_of_the_crest_counts_only_through_friction():
 def test_the_air_drops_out_of_what_drives_the_water():
     assert f"{RHO_G / 1000:.1f}" == "9.8"
     for up in (0.0, 9000.0):
-        tank, outlet = siphon_flow.halves_pa(siphon_flow.Hose(altitude_m=up))
+        closed = siphon_figures(siphon_flow.Hose(altitude_m=up), 0.0)
+        tank, outlet = closed.wall_tank_pa, closed.wall_outlet_pa
         assert f"{(tank - outlet) / 1000:.2f}" == "3.91"
         assert tank - outlet == pytest.approx(RHO_G * PAGE.fall_m, rel=1e-9)
     speeds = {siphon_figures(siphon_flow.Hose(CREST, FALL, up), 0.0).speed_m_s for up in (0.0, 2502.0, 9000.0)}

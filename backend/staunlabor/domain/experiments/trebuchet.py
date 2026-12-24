@@ -389,7 +389,7 @@ def air_range_m(b: Machine, s: Setup, y: State) -> float:
     return air_path(b, s, y)[-1][0]
 
 
-# ── the best hook, and no sling at all ───────────────────────────────────────
+# ── the best hook ────────────────────────────────────────────────────────────
 
 
 def best(b: Machine, s: Setup) -> tuple[float, float]:
@@ -409,34 +409,6 @@ def best(b: Machine, s: Setup) -> tuple[float, float]:
                 farthest, hook = reach, tried * HOOK_STEP_DEG
             tried += 1
     return hook, farthest
-
-
-def without_sling_m(b: Machine, s: Setup) -> float:
-    """The farthest the same machine throws with the ball lying at the beam's
-    end instead of in a sling, let go at the best moment, m."""
-    l1, l2, l3, m, big = b.long_m, b.short_m, b.hanger_m, s.ball_kg, s.weight_kg
-    farthest = -math.inf
-
-    def rates(_t: float, z: tuple[float, ...]) -> tuple[float, ...]:
-        theta, psi, w, u = z
-        cd, sd = math.cos(theta - psi), math.sin(theta - psi)
-        pa = l2 * cd / l3
-        pb = (-l2 * sd * w * w - G * math.sin(psi)) / l3
-        turning = (big * l2 - b.beam_kg * b.balance - m * l1) * G * math.sin(theta)
-        turning += big * l2 * l3 * (sd * u * u + cd * pb)
-        a = turning / (b.beam_inertia + m * l1 * l1 + big * l2 * (l2 - l3 * cd * pa))
-        return (w, u, a, pa * a + pb)
-
-    z: tuple[float, ...] = (math.radians(b.start_deg), 0.0, 0.0, 0.0)
-    for _ in range(round(MOST_THROW_S / STEP_S)):
-        z = rk4(rates, 0.0, z, STEP_S)
-        theta, _, w, _ = z
-        if theta >= math.pi or w <= 0:
-            break
-        height = b.height_m - l1 * math.cos(theta)
-        reach = -l1 * math.sin(theta) - l1 * math.cos(theta) * w * flight_s(height, l1 * math.sin(theta) * w)
-        farthest = max(farthest, reach)
-    return farthest
 
 
 # ── the page's numbers ───────────────────────────────────────────────────────

@@ -195,7 +195,8 @@ export function HallView({
       </text>
       {clock !== null && (
         <text x={SCENE.width - 12} y={22} fontSize={15} textAnchor="end" className="fill-current">
-          {`${n(level, 0)} dB`}
+          {/* Barely quieter is no "−0". */}
+          {`${n(level > -0.5 ? 0 : level, 0)} dB`}
         </text>
       )}
       <text x={SCENE.cx} y={SCENE.floor + 26} fontSize={13} textAnchor="middle" className="fill-current">

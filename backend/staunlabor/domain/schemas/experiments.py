@@ -6428,7 +6428,7 @@ class MuscleIn(_In):
 
     weight_g: float = Field(ge=1, le=150, default=50.0)
     gear: float = Field(ge=0.1, le=2, default=1.0)
-    ratio: float = Field(ge=0.15, le=0.35, default=0.203)
+    ratio: float = Field(ge=0.15, le=0.35, default=0.2029744779900988)
 
 
 # ── work laid by: the bow ────────────────────────────────────────────────────

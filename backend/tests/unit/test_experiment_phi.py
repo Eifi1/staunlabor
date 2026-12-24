@@ -119,7 +119,7 @@ def test_no_second_holds_more_than_two_flashes():
     for s in (0.0, 80.0, 400.0):
         for d in (20.0, 200.0):
             f = m.Flashes(delay_ms=s, flash_ms=d)
-            starts = [k * m.pass_ms(f) + at for k in range(4) for at in (0.0, s)]
+            starts = [k * m.figures(f).pass_ms + at for k in range(4) for at in (0.0, s)]
             assert all(sum(a <= t <= a + 1000 for t in starts) <= 2 for a in starts)
 
 
@@ -134,7 +134,7 @@ def test_the_lights_shine_for_their_flash_and_then_a_dark_second():
         (False, False),
         (False, False),
     ]
-    assert m.lit(m.Flashes(delay_ms=0.0), 10.0) == (True, True) and m.pass_ms(f) == 1120.0
+    assert m.lit(m.Flashes(delay_ms=0.0), 10.0) == (True, True) and m.figures(f).pass_ms == 1120.0
 
 
 def test_the_engine_refuses_what_no_pair_of_lights_can_be():

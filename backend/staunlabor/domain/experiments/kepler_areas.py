@@ -17,7 +17,7 @@ path runs square to the line to the sun, so ``r·v`` is the same at both. The ha
 the path on the sun's side of the middle takes ``1/2 − e/π`` of the lap (derived:
 half the ellipse less the triangle between its two ends and the sun).
 
-**Newton's triangles** (:func:`kicked`). His proof (*Principia*, book I, proposition
+**Newton's triangles**, which the page draws. His proof (*Principia*, book I, proposition
 I): from ``A`` to ``B`` in a tick, on to ``c`` in the next if nothing pulled; one tug
 at ``B`` towards the sun moves ``c`` parallel to that line, to ``C``, and a triangle
 over the same base with the same height keeps its area. The size of the tug does not
@@ -197,10 +197,3 @@ def figures(orbit: Orbit) -> OrbitFigures:
         piece_au2=math.pi * orbit.a_au * half_width_au(orbit) / orbit.parts,
         inside_d=inside_d(orbit, 1.0),
     )
-
-
-def kicked(a: Point, b: Point, tug: float) -> tuple[Point, Point]:
-    """Newton's next tick, the sun at the origin: where the body would be without a pull (``c``),
-    and with one tug at ``b`` towards the sun, ``tug`` times that line long (``C``)."""
-    c = (2 * b[0] - a[0], 2 * b[1] - a[1])
-    return c, (c[0] - tug * b[0], c[1] - tug * b[1])

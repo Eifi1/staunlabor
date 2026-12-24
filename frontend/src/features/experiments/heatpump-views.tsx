@@ -226,7 +226,7 @@ export function SceneView({ machine, shown, round }: { machine: Machine; shown: 
 }
 
 /** The chart's frame in its own units, its cold end and its mild end in °C. */
-const CHART = { width: 360, height: 208, left: 30, right: 308, base: 168, top: 26, cold: -20, mild: 15 } as const;
+const CHART = { width: 360, height: 208, left: 34, right: 308, base: 168, top: 26, cold: -20, mild: 15 } as const;
 const REFERENCES = [35, 55] as const;
 
 /**
@@ -272,7 +272,7 @@ export function ReachChart({ machine }: { machine: Machine }) {
             stroke="currentColor"
             strokeOpacity={tick === 0 ? 1 : 0.15}
           />
-          <text x={CHART.left - 5} y={y(tick) + 4} fontSize={11} textAnchor="end" className="fill-current">
+          <text x={CHART.left - 10} y={y(tick) + 4} fontSize={11} textAnchor="end" className="fill-current">
             {formatNumber(tick, 0, locale)}
           </text>
         </g>

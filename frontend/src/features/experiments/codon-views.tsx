@@ -376,7 +376,7 @@ interface Row {
   parts: readonly { n: number; hue: number }[];
 }
 
-const ROWS = { width: 420, side: 8, top: 4, label: 17, bar: 15, pitch: 42 };
+const ROWS = { width: 420, side: 8, top: 4, label: 19, bar: 15, pitch: 44 };
 
 /** Bars to one scale, a line of words over each; a dashed line across them at `mark`. */
 export function Rows({
@@ -423,7 +423,7 @@ export function Rows({
               <line
                 x1={ROWS.side + long(mark)}
                 x2={ROWS.side + long(mark)}
-                y1={y + ROWS.label - 3}
+                y1={y + ROWS.label}
                 y2={y + ROWS.label + ROWS.bar + 4}
                 stroke="var(--text-primary)"
                 strokeWidth={2}

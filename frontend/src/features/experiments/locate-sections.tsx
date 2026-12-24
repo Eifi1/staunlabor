@@ -108,7 +108,7 @@ export function LocateComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\frac{p}{p_0} = \frac{1}{(ka)^2}\sum_{m=0}^{\infty} \frac{(-i)^{m-1}\,(2m+1)\,P_m(\cos\gamma)}{h_m'(ka)}\,, \qquad k = \frac{2\pi f}{c}`}
+        tex={String.raw`\begin{gathered} \frac{p}{p_0} =\! \sum_{m=0}^{\infty}\! \frac{(-i)^{m-1}(2m+1)P_m(\cos\gamma)}{(ka)^2\,h_m'(ka)}, \\[0.4em] k = \frac{2\pi f}{c} \end{gathered}`}
         reads={c("sum")}
         symbols={[
           { tex: "p", meaning: s("p"), unit: "Pa" },

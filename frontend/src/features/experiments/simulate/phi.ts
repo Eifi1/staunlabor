@@ -36,6 +36,7 @@ export interface FlashFigures {
   until_ms: number;
   best_ms: number;
   per_second: number | null;
+  pass_ms: number;
 }
 
 const between = (x: number, [low, high]: readonly [number, number]) => Number.isFinite(x) && x >= low && x <= high;
@@ -114,10 +115,6 @@ export function halves(f: Flashes, at_ms: number): { there: number; back: number
   return { there: first.kept * second.now, back: second.kept * first.now };
 }
 
-export function passMs(f: Flashes): number {
-  return f.delay_ms + f.flash_ms + REST_MS;
-}
-
 /** Whether the first and the second light shine `into_ms` into a pass. */
 export function lit(f: Flashes, into_ms: number): { first: boolean; second: boolean } {
   if (!between(into_ms, [0, Number.MAX_VALUE])) throw new Error("the time runs from the pass's start");
@@ -141,5 +138,6 @@ export function figures(f: Flashes): FlashFigures {
     until_ms: until,
     best_ms: best,
     per_second: f.delay_ms > 0 ? 1000 / f.delay_ms : null,
+    pass_ms: f.delay_ms + f.flash_ms + REST_MS,
   };
 }

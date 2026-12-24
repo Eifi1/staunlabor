@@ -46,7 +46,7 @@ export function LockModel() {
       <p>{m("rule_numbers")}</p>
       <p>{m("master")}</p>
       <Equation
-        tex={String.raw`K = \underbrace{2 \cdot 2 \cdots 2}_{P} = 2^P, \qquad p = \frac{K}{N} = \frac{32}{10\,483} \approx \frac{1}{328}`}
+        tex={String.raw`\begin{gathered} K = \underbrace{2 \cdot 2 \cdots 2}_{P} = 2^P \\[4pt] p = \frac{K}{N} = \frac{32}{10\,483} \approx \frac{1}{328} \end{gathered}`}
         reads={m("chance")}
         symbols={[
           { tex: "K", meaning: s("K") },
@@ -68,7 +68,7 @@ export function LockComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`w_1(a) = 1, \qquad w_{i+1}(b) = \sum_{|a - b| \le m} w_i(a), \qquad N = \sum_{a=1}^{D} w_P(a)`}
+        tex={String.raw`\begin{gathered} w_1(a) = 1 \\[4pt] w_{i+1}(b) = \sum_{|a - b| \le m} w_i(a) \\[4pt] N = \sum_{a=1}^{D} w_P(a) \end{gathered}`}
         reads={c("recursion")}
         symbols={[
           { tex: "w_i(a)", meaning: s("w") },

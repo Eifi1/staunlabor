@@ -97,13 +97,13 @@ const FIGURE_LINES = [
 const LABELS: Record<StarName, { r: number; dx: number; dy: number; anchor: "start" | "middle" | "end" }> = {
   polaris: { r: 3.2, dx: 0, dy: -10, anchor: "middle" },
   errai: { r: 2.4, dx: -7, dy: -1, anchor: "end" },
-  alderamin: { r: 2.8, dx: 7, dy: 5, anchor: "start" },
+  alderamin: { r: 2.8, dx: -12, dy: 14, anchor: "end" },
   deneb: { r: 3.6, dx: -7, dy: 4, anchor: "end" },
   fawaris: { r: 2.6, dx: 5, dy: -6, anchor: "start" },
   vega: { r: 4.2, dx: 8, dy: 10, anchor: "start" },
   tau_herculis: { r: 2.2, dx: 7, dy: 6, anchor: "start" },
-  thuban: { r: 2.3, dx: -4, dy: 26, anchor: "end" },
-  kochab: { r: 3.1, dx: -15, dy: 22, anchor: "middle" },
+  thuban: { r: 2.3, dx: -3, dy: 16, anchor: "end" },
+  kochab: { r: 3.1, dx: -18, dy: 23, anchor: "end" },
 };
 
 /** The pole's way since 2000, one round of it at most, a point every third degree. */

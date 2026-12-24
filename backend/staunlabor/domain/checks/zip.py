@@ -74,7 +74,11 @@ _SHORT = "xyz"
 
 
 def _file(text: str) -> engine.File:
-    return engine.pack(text.encode("utf-8"), engine.MOST_BACK)
+    """The text packed; a file that does not give the text back is no answer to measure."""
+    file = engine.pack(text.encode("utf-8"), engine.MOST_BACK)
+    if engine.unpack(engine.bytes_of(file.bits)).decode("utf-8") != text:
+        raise ValueError("the file does not unpack to its text")
+    return file
 
 
 def _blah_pointer() -> float:

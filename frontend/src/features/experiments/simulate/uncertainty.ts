@@ -16,13 +16,15 @@ export const AMU_KG = 1.66053906892e-27;
 export const C70_AMU = 840;
 export const C70_M_S = 200;
 
+/** What flies through the slit. */
+export type Traveller = "light" | "electron" | "c70";
+
 /** What flies: its wavelength, m; its mass, kg (light has none); the slit's least and most, µm. */
-export const TRAVELLERS = {
+export const TRAVELLERS: Record<Traveller, readonly [wave: number, mass: number, least: number, most: number]> = {
   light: [LIGHT_M, 0, 100, 5000],
   electron: [wavelengthPm(ELECTRON_V) * 1e-12, ELECTRON_KG, 0.6, 30],
   c70: [H_J_S / (C70_AMU * AMU_KG * C70_M_S), C70_AMU * AMU_KG, 0.07, 12],
-} as const satisfies Record<string, readonly [wave: number, mass: number, least: number, most: number]>;
-export type Traveller = keyof typeof TRAVELLERS;
+};
 
 export const LEAST_SCREEN_M = 0.5;
 export const MOST_SCREEN_M = 3;

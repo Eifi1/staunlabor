@@ -29,7 +29,7 @@ by family (:func:`distribution`), and its mean and variance are closed forms.
 
 **The other story**, that the drug makes the resistant, has every one of the ``N``
 cells turn with the same chance ``μ`` as the drug comes: the same throw, the same
-number of mutations, but each leaves one survivor only (:func:`survivors`), and the
+number of mutations, but each leaves one survivor only, and the
 counts are a Poisson's.
 
 **Two drugs at once** (:func:`both_drugs`): a cell is proof against one with the share
@@ -202,15 +202,6 @@ def present(tray: tuple[tuple[Mutation, ...], ...], doubling: float) -> tuple[in
     return tuple(sum(family(m, doubling) for m in culture) for culture in tray)
 
 
-def survivors(c: Culture, tray: tuple[tuple[Mutation, ...], ...], before: bool) -> tuple[int, ...]:
-    """Who is left in each culture when the drug has come: with ``before`` the
-    families of the mutations that fell as it grew, else one for each mutation,
-    made by the drug."""
-    if not before:
-        return tuple(len(culture) for culture in tray)
-    return present(tray, c.doublings)
-
-
 def rate_from_empty(empty: int, cultures: int, cells: float) -> float | None:
     """Luria and Delbrück's rate from the cultures without a survivor, ``−ln(empty/cultures)/N``."""
     if not 0 <= empty <= cultures or cultures < 1:
@@ -224,8 +215,10 @@ def _bin_of(count: int) -> int:
     return max(i for i, least in enumerate(BINS) if count >= least)
 
 
-def tally(c: Culture, counts: tuple[int, ...]) -> Tally:
-    """A tray's survivors counted."""
+def tally(c: Culture, tray: tuple[tuple[Mutation, ...], ...], before: bool) -> Tally:
+    """A tray counted when the drug has come: with ``before`` the families of the
+    mutations that fell as it grew, else one survivor for each mutation, made by the drug."""
+    counts = present(tray, c.doublings) if before else tuple(len(culture) for culture in tray)
     n = len(counts)
     bins = [0] * len(BINS)
     for k in counts:

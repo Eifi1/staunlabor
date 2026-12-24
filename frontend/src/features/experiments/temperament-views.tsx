@@ -202,7 +202,7 @@ export function KeyBars({ shown, root }: { shown: TuningFigures; root: number })
             stroke="currentColor"
             strokeOpacity={ct === 0 ? 1 : 0.2}
           />
-          <text x={BARS.left - 5} y={y(ct) + 3.5} fontSize={10} textAnchor="end" className="fill-current">
+          <text x={BARS.left - 5} y={y(ct) + 3.5} fontSize={11.5} textAnchor="end" className="fill-current">
             {formatNumber(ct, 0, locale)}
           </text>
         </g>
@@ -210,7 +210,7 @@ export function KeyBars({ shown, root }: { shown: TuningFigures; root: number })
       {kinds.map(({ key, errors, colour, dx, legend }) => (
         <g key={key}>
           <rect x={legend} y={5} width={10} height={10} fill={colour} />
-          <text x={legend + 15} y={14} fontSize={11} className="fill-current">
+          <text x={legend + 15} y={14} fontSize={12.5} className="fill-current">
             {b(key)}
           </text>
           {errors.map((ct, i) => (
@@ -230,7 +230,7 @@ export function KeyBars({ shown, root }: { shown: TuningFigures; root: number })
           key={i}
           x={BARS.left + (i + 0.5) * step}
           y={BARS.height - 9}
-          fontSize={11}
+          fontSize={12.5}
           fontWeight={i === root ? 700 : 400}
           textAnchor="middle"
           className="fill-current"
@@ -275,13 +275,13 @@ export function BeatStrips({ shown }: { shown: TuningFigures }) {
     >
       {rows.map(({ key, beats, colour, label }) => (
         <g key={key}>
-          <text x={STRIPS.left} y={label} fontSize={11.5} className="fill-current">
+          <text x={STRIPS.left} y={label} fontSize={12.5} className="fill-current">
             {t(`experiments.temperament.bars.${key}`, { n: formatNumber(beats, 1, locale) })}
           </text>
           <polygon points={band(beats, label + 26)} fill={colour} fillOpacity={0.75} />
         </g>
       ))}
-      <text x={STRIPS.right} y={STRIPS.height - 5} fontSize={10} textAnchor="end" className="fill-current">
+      <text x={STRIPS.right} y={STRIPS.height - 5} fontSize={11.5} textAnchor="end" className="fill-current">
         {`${STRIPS.seconds} s`}
       </text>
     </svg>
@@ -338,7 +338,7 @@ export function TrickChart() {
             stroke="currentColor"
             strokeOpacity={ct === 0 ? 1 : 0.2}
           />
-          <text x={TRICK.left - 5} y={y(ct) + 3.5} fontSize={10} textAnchor="end" className="fill-current">
+          <text x={TRICK.left - 5} y={y(ct) + 3.5} fontSize={11.5} textAnchor="end" className="fill-current">
             {formatNumber(ct, 0, locale)}
           </text>
         </g>
@@ -354,7 +354,7 @@ export function TrickChart() {
             strokeOpacity={0.6}
             strokeDasharray="2 3"
           />
-          <text x={x(ct)} y={row} fontSize={10.5} textAnchor={anchor} className="fill-current">
+          <text x={x(ct)} y={row} fontSize={12.5} textAnchor={anchor} className="fill-current">
             {k(key)}
           </text>
         </g>
@@ -374,16 +374,16 @@ export function TrickChart() {
         </g>
       ))}
       {names.map(({ key, x: nx, y: ny, anchor }) => (
-        <text key={key} x={nx} y={ny} fontSize={11} textAnchor={anchor} className="fill-current">
+        <text key={key} x={nx} y={ny} fontSize={12.5} textAnchor={anchor} className="fill-current">
           {k(key)}
         </text>
       ))}
       {[0, 2, 4, 6].map((ct) => (
-        <text key={ct} x={x(ct)} y={TRICK.base + 13} fontSize={10} textAnchor="middle" className="fill-current">
+        <text key={ct} x={x(ct)} y={TRICK.base + 13} fontSize={11.5} textAnchor="middle" className="fill-current">
           {formatNumber(ct, 0, locale)}
         </text>
       ))}
-      <text x={TRICK.right} y={TRICK.height - 5} fontSize={10} textAnchor="end" className="fill-current">
+      <text x={TRICK.right} y={TRICK.height - 5} fontSize={11.5} textAnchor="end" className="fill-current">
         {k("axis")}
       </text>
     </svg>

@@ -189,13 +189,6 @@ def faces(r: Room) -> tuple[float, float, float]:
     )
 
 
-def fogg_s(cushions_m: float) -> float:
-    """``T = 0.161·V/(A₀·(1 + x/146 m))``: the formula's time for Sabine's lecture-room with ``x`` metres of cushion."""
-    if not (math.isfinite(cushions_m) and cushions_m >= 0):
-        raise ValueError("the cushions are naught or more")
-    return SABINE * FOGG_M3 / (FOGG_OPEN_M2 * (1 + cushions_m / FOGG_BARE_M))
-
-
 @dataclass(frozen=True)
 class ReverbFigures:
     #: V, S and the seats of floor and galleries.
@@ -319,18 +312,3 @@ def level_db(ways: tuple[tuple[Hit, ...], ...], t: float) -> float:
         raise ValueError("the time is naught or more")
     left = sum(math.exp(way[bisect_right(way, t, key=lambda h: h.t) - 1].ln) for way in ways)
     return 10 * math.log10(left / len(ways))
-
-
-def dots_s(ways: tuple[tuple[Hit, ...], ...]) -> float | None:
-    """When the dots have fallen by 60 dB together; None if they have not as long as they are followed."""
-    end = min(way[-1].t for way in ways)
-    if level_db(ways, end) > -FALL_DB:
-        return None
-    low, high = 0.0, end
-    for _ in range(40):
-        middle = (low + high) / 2
-        if level_db(ways, middle) <= -FALL_DB:
-            high = middle
-        else:
-            low = middle
-    return high

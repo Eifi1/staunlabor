@@ -8,7 +8,7 @@
  * waits as long as the visitor likes, nothing is timed, and Stop ends the run at any moment.
  */
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Cpu } from "lucide-react";
 import { Button, ToggleGroup } from "@eifi1/ui-kit";
@@ -93,7 +93,8 @@ function useRun() {
 
   const answer = useCallback((upper: boolean) => setRun((r) => answered(r, upper)), []);
 
-  useEffect(() => {
+  // Before the pair is painted: a digit pressed the moment the lines stand there would otherwise be lost.
+  useLayoutEffect(() => {
     if (phase !== "pair") return;
     const down = (event: KeyboardEvent) => {
       if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;

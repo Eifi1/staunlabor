@@ -18,7 +18,6 @@ import {
   RATIO,
   READINGS,
   SHORTENS_CM,
-  spanG,
   speedCmS,
   type MuscleFigures,
   type Setup,
@@ -144,7 +143,7 @@ export function SceneView({ setup, shown, t }: { setup: Setup; shown: MuscleFigu
 }
 
 /** The curves' frame: the pull along the foot, the speed above and the power below it. */
-const CURVES = { width: 400, height: 292, left: 34, right: 388 } as const;
+const CURVES = { width: 400, height: 296, left: 34, right: 388 } as const;
 const SPEED = { top: 26, base: 130, most: 5.4, ticks: [0, 2, 4] } as const;
 const POWER = { top: 160, base: 262, most: 4.4, ticks: [0, 2, 4] } as const;
 type Panel = typeof SPEED | typeof POWER;
@@ -182,8 +181,7 @@ export function CurvesChart({ setup, shown }: { setup: Setup; shown: MuscleFigur
   const locale = useLocale();
   const hue = useChartHue();
   const { ratio } = setup;
-  const [low, high] = spanG(0.9, ratio);
-  const best = shown.best_pull_g;
+  const { good_from_g: low, good_to_g: high, best_pull_g: best } = shown;
   const c = (key: string) => t(`experiments.muscle.chart.${key}`);
   const his = Math.abs(ratio - RATIO) < 0.005;
   return (
@@ -234,7 +232,7 @@ export function CurvesChart({ setup, shown }: { setup: Setup; shown: MuscleFigur
         <text x={8} y={151} fontSize={12}>
           {c("axis_power")}
         </text>
-        <text x={CURVES.right} y={CURVES.height - 3} fontSize={12} textAnchor="end">
+        <text x={CURVES.right} y={CURVES.height - 6} fontSize={12} textAnchor="end">
           {c("axis_pull")}
         </text>
       </g>

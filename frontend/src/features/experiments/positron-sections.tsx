@@ -21,7 +21,7 @@ function PairEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`e^+ + e^- \to 2\,\gamma, \qquad E = m\,c^2 = 511\ \text{keV}`}
+        tex={String.raw`\begin{gathered} e^+ + e^- \to 2\,\gamma, \\[0.4em] E = m\,c^2 = 511\ \text{keV} \end{gathered}`}
         reads={m("energy")}
         symbols={[
           { tex: "e^+", meaning: s("positron") },
@@ -73,7 +73,7 @@ function PictureEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`f(\vec x) = \int_0^{\pi} (p_\theta * h)(s)\,\mathrm{d}\theta, \qquad \hat h(k) = |k|`}
+        tex={String.raw`\begin{gathered} f(\vec x) = \int_0^{\pi} (p_\theta * h)(s)\,\mathrm{d}\theta, \\[0.4em] \hat h(k) = |k| \end{gathered}`}
         reads={m("sharpen")}
         symbols={[
           { tex: "f", meaning: s("f"), unit: "1/mm²" },
@@ -112,7 +112,7 @@ export function PositronComputed() {
     <>
       <p>{c("run")}</p>
       <Equation
-        tex={String.raw`q_i = \tau\sum_j h_{i-j}\,p_j, \qquad h_0 = \frac{1}{4\tau^2}, \quad h_{\pm1,\,\pm3,\,\pm5,\dots} = -\frac{1}{n^2\pi^2\tau^2}, \quad h_{\pm2,\,\pm4,\dots} = 0`}
+        tex={String.raw`\begin{gathered} q_i = \tau\sum_j h_{i-j}\,p_j, \qquad h_0 = \frac{1}{4\tau^2}, \\[0.4em] h_{\pm1,\,\pm3,\,\pm5,\dots} = -\frac{1}{n^2\pi^2\tau^2}, \\[0.4em] h_{\pm2,\,\pm4,\dots} = 0 \end{gathered}`}
         reads={c("filter")}
         symbols={[
           { tex: "p_j", meaning: s("pj"), unit: "1/mm" },
@@ -124,7 +124,7 @@ export function PositronComputed() {
       />
       <p>{c("picture")}</p>
       <Equation
-        tex={String.raw`\delta = \frac{D}{4}\,\alpha = \frac{800\ \text{mm}}{4}\cdot 0.5^\circ\cdot\frac{\pi}{180^\circ} = 1.7\ \text{mm}`}
+        tex={String.raw`\begin{gathered} \delta = \frac{D}{4}\,\alpha \\[0.4em] = \frac{800\ \text{mm}}{4}\cdot 0.5^\circ\cdot\frac{\pi}{180^\circ} = 1.7\ \text{mm} \end{gathered}`}
         reads={c("bent")}
         symbols={[
           { tex: String.raw`\delta`, meaning: s("delta"), unit: "mm" },

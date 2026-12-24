@@ -22,15 +22,15 @@ export const PLACES = [
 ] as const;
 
 /** The view from the side, true to scale: 100 km across, from 40 km before the visitor. */
-const SIDE_VIEW = { width: 560, height: 200, from_km: -40, perKm: 5.6, ground: 164 };
+const SIDE_VIEW = { width: 560, height: 210, from_km: -40, perKm: 5.6, ground: 164 };
 /** The view from above, true to scale: 280 km across, from 180 km before the visitor. */
 const CARPET = { width: 560, height: 260, from_km: -180, perKm: 2, way: 120 };
 /** Points the cone's edge is drawn through. */
 const EDGE_POINTS = 40;
 /** So long after it a place's bang is marked as just heard, s. */
 const FRESH_S = 10;
-/** A turning height above this has its words under the line, km. */
-const WORDS_UNDER_KM = 2.5;
+/** A turning height above this has its words under the line, clear of the places on the ground, km. */
+const WORDS_UNDER_KM = 4.5;
 const EDGE_HUE = 4;
 const PLANE_HUE = 0;
 const YOU_HUE = 2;
@@ -47,7 +47,7 @@ function Scale({ x, y, px, words }: { x: number; y: number; px: number; words: s
   return (
     <g>
       <path d={`M${x},${y - 3} V${y + 3} M${x},${y} H${x + px} M${x + px},${y - 3} V${y + 3}`} stroke="currentColor" />
-      <text x={x - 6} y={y + 4} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={x - 6} y={y + 5} fontSize={15} textAnchor="end" className="fill-current">
         {words}
       </text>
     </g>
@@ -70,13 +70,13 @@ function Place({ flight, t, place }: { flight: Flight; t: number; place: (typeof
         ? tr("experiments.boom.scene.bang")
         : tr("experiments.boom.scene.ago", { s: formatNumber(Math.floor(ago), 0, locale) });
   return (
-    <g data-testid={`place-${place.key}`} fontSize={12} textAnchor="middle">
+    <g data-testid={`place-${place.key}`} fontSize={16} textAnchor="middle">
       {fresh && <circle cx={x} cy={SIDE_VIEW.ground} r={11} fill="none" stroke={hue(EDGE_HUE)} strokeWidth={3} />}
       <circle cx={x} cy={SIDE_VIEW.ground} r={5} fill={hue(YOU_HUE)} stroke="currentColor" />
-      <text x={x} y={SIDE_VIEW.ground + 18} fontWeight={700} className="fill-current">
+      <text x={x} y={SIDE_VIEW.ground + 21} fontWeight={700} className="fill-current">
         {tr(`experiments.boom.scene.${place.key}`)}
       </text>
-      <text x={x} y={SIDE_VIEW.ground + 32} fontWeight={fresh ? 700 : 400} className="fill-current">
+      <text x={x} y={SIDE_VIEW.ground + 39} fontWeight={fresh ? 700 : 400} className="fill-current">
         {words}
       </text>
     </g>
@@ -92,8 +92,8 @@ function TurnLine({ turn_m }: { turn_m: number }) {
       <line x1={0} y1={y} x2={SIDE_VIEW.width} y2={y} stroke="currentColor" strokeDasharray="5 4" />
       <text
         x={SIDE_VIEW.width - 8}
-        y={turn_m / 1000 > WORDS_UNDER_KM ? y + 12 : y - 4}
-        fontSize={11}
+        y={turn_m / 1000 > WORDS_UNDER_KM ? y + 16 : Math.min(y - 5, SIDE_VIEW.ground - 12)}
+        fontSize={15}
         textAnchor="end"
         className="fill-current"
       >
@@ -171,12 +171,12 @@ function useCarpetWords(flight: Flight) {
   const { t } = useTranslation();
   const locale = useLocale();
   const shown = figures(flight);
-  if (shown.delay_s === null) return { half: null, words: t("experiments.boom.scene.none"), y: 20 };
-  if (shown.carpet_m === null) return { half: null, words: t("experiments.boom.scene.endless"), y: 20 };
+  if (shown.delay_s === null) return { half: null, words: t("experiments.boom.scene.none"), y: 22 };
+  if (shown.carpet_m === null) return { half: null, words: t("experiments.boom.scene.endless"), y: 22 };
   const half = (shown.carpet_m / 2000) * CARPET.perKm;
   const words = t("experiments.boom.scene.wide", { km: formatNumber(shown.carpet_m / 1000, 0, locale) });
   // Inside the strip while it has the room, else above it.
-  return { half, words, y: half > 40 ? CARPET.way - half + 15 : CARPET.way - half - 6 };
+  return { half, words, y: half > 40 ? CARPET.way - half + 19 : CARPET.way - half - 6 };
 }
 
 /**
@@ -195,7 +195,7 @@ export function CarpetView({ flight, t }: { flight: Flight; t: number }) {
     shown.delay_s === null
       ? []
       : Array.from({ length: EDGE_POINTS + 1 }, (_, k) => {
-          const [beside, behind] = footprint(flight, Math.min(MOST_SHARE, k / EDGE_POINTS));
+          const [beside, behind] = footprint(flight, Math.min(half === null ? MOST_SHARE : 1, k / EDGE_POINTS));
           return [carpetX(plane - behind), beside] as const;
         });
   const line = [
@@ -259,8 +259,8 @@ export function CarpetView({ flight, t }: { flight: Flight; t: number }) {
           <circle cx={carpetX(place.at_m)} cy={CARPET.way} r={4} fill={hue(YOU_HUE)} stroke="currentColor" />
           <text
             x={carpetX(place.at_m)}
-            y={CARPET.way + 21}
-            fontSize={12}
+            y={CARPET.way + 22}
+            fontSize={15}
             fontWeight={700}
             textAnchor="middle"
             className="fill-current"
@@ -269,7 +269,7 @@ export function CarpetView({ flight, t }: { flight: Flight; t: number }) {
           </text>
         </g>
       ))}
-      <text x={CARPET.width - 8} y={y} fontSize={12} textAnchor="end" className="fill-current">
+      <text x={CARPET.width - 8} y={y} fontSize={16} textAnchor="end" className="fill-current">
         {words}
       </text>
       <Scale

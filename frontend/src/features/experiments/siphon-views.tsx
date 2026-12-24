@@ -13,7 +13,6 @@ import { useChartHue } from "@/shared/state/palette-store";
 import {
   airPa,
   figures,
-  halvesPa,
   INLET_M,
   lengthM,
   profile,
@@ -307,7 +306,7 @@ export function WallView({ hose }: { hose: Hose }) {
   const word = (key: string, o?: Record<string, string>) => t(`experiments.siphon.wall.${key}`, o);
   const kpa = (pa: number) => formatNumber(pa / 1000, 2, locale);
   const rows = [0, THIN_AIR_M].map((altitude_m) => {
-    const [tank, out] = halvesPa({ ...hose, altitude_m });
+    const { wall_tank_pa: tank, wall_outlet_pa: out } = figures({ ...hose, altitude_m }, 0);
     return { altitude_m, tank: kpa(tank), out: kpa(out), rest: kpa(tank - out) };
   });
   return (

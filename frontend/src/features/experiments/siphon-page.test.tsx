@@ -24,6 +24,12 @@ const like = (line: string) =>
 const said = (line: string) => screen.getAllByRole("status").some((e) => like(line).test(e.textContent ?? ""));
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const scene = () => screen.findByRole("img", { name: P.view_scene });
+/** Types the crest's height into its number box: its track is logarithmic, and its own input holds a position. */
+const crestTo = (metres: string) => {
+  const box = screen.getByRole("textbox", { name: `${P.play.crest} (m)` });
+  fireEvent.change(box, { target: { value: metres } });
+  fireEvent.blur(box);
+};
 const LONG = { timeout: 60_000 };
 
 beforeEach(() => {
@@ -58,7 +64,7 @@ describe("uphill first, then down", () => {
     renderWithProviders(<SiphonPage />);
     await scene();
     // The lowest crest and the deepest outlet empty the tank the soonest.
-    setSlider(P.play.crest, 0.2);
+    crestTo("0.2");
     setSlider(P.play.fall, 2);
     press(P.play.fill);
     await waitFor(() => expect(said(S.dry)).toBe(true), LONG);
@@ -68,9 +74,9 @@ describe("uphill first, then down", () => {
     renderWithProviders(<SiphonPage />);
     await scene();
     press(P.play.fill);
-    setSlider(P.play.crest, 12);
+    crestTo("12");
     await waitFor(() => expect(said(S.parts)).toBe(true));
-    setSlider(P.play.crest, 5);
+    crestTo("5");
     await waitFor(() => expect(said(S.runs)).toBe(true));
   });
 

@@ -202,11 +202,6 @@ def session(seed: int, repeats: int) -> tuple[Trial, ...]:
     return tuple(out)
 
 
-def key_for(lamp: int, lamps: int, opposite: bool) -> int:
-    """The key that answers ``lamp``: its own, or the one opposite, through the middle of them all."""
-    return lamps - 1 - lamp if opposite else lamp
-
-
 def median(times: Sequence[float]) -> float:
     """The middle one, or the mean of the middle two."""
     if not times:

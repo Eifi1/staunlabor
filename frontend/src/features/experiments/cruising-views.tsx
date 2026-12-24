@@ -40,7 +40,7 @@ function useParts() {
         opacity: 0.8,
       },
       { key: "air", kwh: c.air_kwh, drawn: Math.max(0, c.air_kwh), fill: hue(AIR_HUE), opacity: 0.8 },
-      { key: "drive", kwh: c.drive_kwh, drawn: c.drive_kwh, fill: "currentColor", opacity: 0.3 },
+      { key: "drive", kwh: c.drive_kwh, drawn: c.drive_kwh, fill: "currentColor", opacity: 0.45 },
       { key: "aux", kwh: c.aux_kwh, drawn: c.aux_kwh, fill: hue(AUX_HUE), opacity: 0.8 },
     ];
   };
@@ -289,8 +289,8 @@ export function EnergyChart({ car }: { car: Car }) {
           return <polygon key={key} points={[...upper, ...lower].join(" ")} fill={fill} opacity={opacity} />;
         })}
         <line x1={here} y1={CHART.top} x2={here} y2={CHART.base} stroke="currentColor" strokeWidth={1.5} />
-        <circle cx={here} cy={y(total)} r={4} fill="currentColor" />
       </g>
+      <circle cx={here} cy={y(total)} r={4} fill="currentColor" />
       {ticks.map((v) => (
         <text key={v} x={CHART.left - 4} y={y(v) + 4} textAnchor="end" {...LABEL}>
           {v}

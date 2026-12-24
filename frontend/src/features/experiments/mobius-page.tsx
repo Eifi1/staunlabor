@@ -145,12 +145,14 @@ function MobiusSliders({
   shown,
   turn,
   onStrip,
+  onHold,
   onTurn,
 }: {
   strip: Strip;
   shown: StripFigures;
   turn: number;
   onStrip: (next: Strip) => void;
+  onHold: () => void;
   onTurn: (turn: number) => void;
 }) {
   const { t } = useTranslation();
@@ -158,21 +160,24 @@ function MobiusSliders({
   const cut = strip.cut !== "none";
   return (
     <>
-      <SliderField
-        label={p("way")}
-        unit={p("rounds")}
-        value={strip.way}
-        min={0}
-        max={shown.goal}
-        step={0.01}
-        digits={2}
-        marks={shown.goal > 1 ? [1] : undefined}
-        hint={p(cut ? "way_hint_cut" : "way_hint")}
-        onChange={(v) => {
-          const way = clamp(v, 0, shown.goal);
-          onStrip({ ...strip, way, apart: way < shown.goal ? 0 : strip.apart });
-        }}
-      />
+      {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocus={onHold}>
+        <SliderField
+          label={p("way")}
+          unit={p("rounds")}
+          value={strip.way}
+          min={0}
+          max={shown.goal}
+          step={0.01}
+          digits={2}
+          marks={shown.goal > 1 ? [1] : undefined}
+          hint={p(cut ? "way_hint_cut" : "way_hint")}
+          onChange={(v) => {
+            const way = clamp(v, 0, shown.goal);
+            onStrip({ ...strip, way, apart: way < shown.goal ? 0 : strip.apart });
+          }}
+        />
+      </div>
       {cut && (
         <SliderField
           label={p("apart")}
@@ -312,7 +317,14 @@ function MobiusPlay({ start, preview = false, paused = false }: { start: MobiusR
           <p className="text-sm font-medium text-primary" role="status">
             {p(`status.${statusKey(strip, shown)}`)}
           </p>
-          <MobiusSliders strip={strip} shown={shown} turn={turn} onStrip={hold} onTurn={setTurn} />
+          <MobiusSliders
+            strip={strip}
+            shown={shown}
+            turn={turn}
+            onStrip={hold}
+            onHold={() => setRunning(false)}
+            onTurn={setTurn}
+          />
           <MobiusTiles strip={strip} shown={shown} />
         </div>
       </div>

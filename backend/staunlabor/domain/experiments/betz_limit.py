@@ -226,11 +226,6 @@ def speed_share(rest: float, x: float) -> float:
     return 1 - (1 - rest) / 2 * (1 + x / math.sqrt(1 + x * x))
 
 
-def radius_share(rest: float, x: float) -> float:
-    """The tube's radius there, in the wheel's: as much air passes everywhere."""
-    return math.sqrt(through_share(rest) / speed_share(rest, x))
-
-
 def marks(rest: float, shift: float) -> list[float]:
     """Where the dots in the tube are, in radii behind the wheel, let go at its left end one
     after another, :data:`GAP` apart in time; ``shift`` is how far into the next gap it is, 0 to 1."""

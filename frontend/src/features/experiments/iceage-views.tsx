@@ -89,14 +89,14 @@ function PathView({ shown }: { shown: IceageFigures }) {
       <circle cx={december} cy={PATH.y} r={5} fill="var(--bg-surface-2)" stroke={hue(ICE_HUE)} strokeWidth={1.6} />
       <circle cx={june} cy={PATH.y} r={6} fill={hue(ICE_HUE)} />
       {/* The months outside the path, or its line runs through them. */}
-      <text x={june + 12} y={PATH.y + 4} fontSize={11} className="fill-current">
+      <text x={june + 12} y={PATH.y + 4} fontSize={13} className="fill-current">
         {s("june")}
       </text>
-      <text x={december - 12} y={PATH.y + 4} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={december - 14} y={PATH.y + 4} fontSize={13} textAnchor="end" className="fill-current">
         {s("december")}
       </text>
       <circle cx={16} cy={SCENE.height - 12} r={5} fill={hue(NEAR_HUE)} />
-      <text x={27} y={SCENE.height - 8} fontSize={12} className="fill-current">
+      <text x={27} y={SCENE.height - 8} fontSize={14} className="fill-current">
         {s("nearest")}
       </text>
     </g>
@@ -160,7 +160,7 @@ function GlobeView({ setup, shown }: { setup: Setup; shown: IceageFigures }) {
         strokeWidth={2.4}
         strokeDasharray="5 3"
       />
-      <text x={GLOBE.x} y={GLOBE.y - 112} fontSize={13} textAnchor="middle" className="fill-current">
+      <text x={GLOBE.x} y={GLOBE.y - 112} fontSize={14} textAnchor="middle" className="fill-current">
         {`${t("experiments.iceage.scene.axis")} ${formatNumber(shown.path.tilt_deg, 1, locale)}°`}
       </text>
       <text
@@ -207,7 +207,7 @@ export function PathScene({ setup, shown }: { setup: Setup; shown: IceageFigures
 }
 
 /** The two curves' frame, in its own units: the light's panel above, the mud's below. */
-const TIME = { width: 560, height: 272, left: 44, right: 548, top: 30, light: 128, mudTop: 160, mud: 236 } as const;
+const TIME = { width: 560, height: 290, left: 44, right: 548, top: 30, light: 128, mudTop: 160, mud: 236 } as const;
 const TICKS_KA = [-800, -600, -400, -200, 0];
 
 /** The mud's curve never changes: its share of the way down, warm above, from the present back. */
@@ -270,28 +270,38 @@ export function TimeChart({ setup, shown }: { setup: Setup; shown: IceageFigures
       <line x1={at} y1={TIME.top} x2={at} y2={TIME.mud} stroke={hue(NEAR_HUE)} strokeWidth={1.4} />
       <circle cx={at} cy={yLight(shown.light_w_m2)} r={4.5} fill={hue(NEAR_HUE)} />
       {shown.ice !== null && <circle cx={at} cy={yMud(shown.ice)} r={4.5} fill={hue(NEAR_HUE)} />}
-      <text x={TIME.left} y={18} fontSize={12} className="fill-current">
+      <text x={TIME.left} y={18} fontSize={14} className="fill-current">
         {c("light", { lat: w(lat_deg) })}
       </text>
-      <text x={TIME.left - 5} y={TIME.top + 5} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={TIME.left - 5} y={TIME.top + 5} fontSize={13} textAnchor="end" className="fill-current">
         {w(high)}
       </text>
-      <text x={TIME.left - 5} y={TIME.light + 3} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={TIME.left - 5} y={TIME.light + 3} fontSize={13} textAnchor="end" className="fill-current">
         {w(low)}
       </text>
-      <text x={TIME.left} y={TIME.mudTop - 9} fontSize={12} className="fill-current">
+      {/* On a rim of the ground's colour: the moment's line runs behind the words. */}
+      <text
+        x={TIME.left}
+        y={TIME.mudTop - 9}
+        fontSize={14}
+        className="fill-current"
+        stroke="var(--bg-surface-2)"
+        strokeWidth={5}
+        strokeLinejoin="round"
+        paintOrder="stroke"
+      >
         {c("mud")}
       </text>
       <line x1={TIME.left} y1={TIME.mud + 6} x2={TIME.right} y2={TIME.mud + 6} stroke="currentColor" />
       {TICKS_KA.map((ka) => (
         <g key={ka}>
           <line x1={x(ka)} y1={TIME.mud + 6} x2={x(ka)} y2={TIME.mud + 11} stroke="currentColor" />
-          <text x={x(ka)} y={TIME.mud + 22} fontSize={11} textAnchor="middle" className="fill-current">
+          <text x={x(ka)} y={TIME.mud + 24} fontSize={13} textAnchor="middle" className="fill-current">
             {w(ka)}
           </text>
         </g>
       ))}
-      <text x={TIME.right} y={TIME.height - 3} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={TIME.right} y={TIME.height - 7} fontSize={13} textAnchor="end" className="fill-current">
         {c("axis")}
       </text>
     </svg>

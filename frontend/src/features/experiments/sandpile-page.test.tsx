@@ -66,7 +66,7 @@ describe("the heap that gets no steeper", () => {
   it("pours by itself up to ten metres and starts again from five centimetres", { timeout: 180_000 }, async () => {
     renderWithProviders(<SandpilePage />);
     await heap();
-    press("Run");
+    press("Start");
     await says(fill(S.growing_dry, { slope: "34.0" }));
     await says(dry("10.0 m", "29.7 m"));
     press("Start again");

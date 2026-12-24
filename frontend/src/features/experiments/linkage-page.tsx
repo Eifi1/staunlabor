@@ -144,12 +144,14 @@ function LinkageControls({
   turn,
   onTurn,
   shown,
+  running,
 }: {
   setup: Setup;
   onSetup: (next: Setup) => void;
   turn: number;
   onTurn: (next: number) => void;
   shown: LinkageFigures;
+  running: boolean;
 }) {
   const { t } = useTranslation();
   const locale = useLocale();
@@ -158,7 +160,8 @@ function LinkageControls({
   const crank = formatNumber(CRANK_CM, 0, locale);
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
+      {/* Not read out while the drive turns: its number runs with it. */}
+      <p className="text-sm font-medium text-primary" role="status" aria-live={running ? "off" : "polite"}>
         {status}
       </p>
       <SliderField
@@ -260,7 +263,14 @@ function LinkagePlay({ start }: { start: LinkageRequest }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <LinkageControls setup={setup} onSetup={setSetup} turn={turn} onTurn={drive} shown={shown} />
+          <LinkageControls
+            setup={setup}
+            onSetup={setSetup}
+            turn={turn}
+            onTurn={drive}
+            shown={shown}
+            running={running}
+          />
         </div>
       </div>
     </WidgetCard>

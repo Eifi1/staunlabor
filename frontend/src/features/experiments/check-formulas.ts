@@ -16810,7 +16810,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   press: {
     car: {
-      tex: String.raw`F_1 = m\,g\,\left(\frac{d_1}{d_2}\right)^2, \quad m = 2000\ \text{kg}, \quad \frac{d_1}{d_2} = \frac{2}{24}`,
+      tex: String.raw`\begin{gathered} F_1 = m\,g\,\left(\frac{d_1}{d_2}\right)^2, \\[0.4em] m = 2000\ \text{kg}, \quad \frac{d_1}{d_2} = \frac{2}{24} \end{gathered}`,
       symbols: [
         { tex: "F_1", key: "press_F1", unit: "N" },
         { tex: "m", key: "press_m", unit: "kg" },
@@ -16836,7 +16836,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     oil: {
-      tex: String.raw`\frac{\Delta V}{V} = \frac{p}{K} = 0.45\,\%, \quad p = 1000\ \text{psi} = 6.895\ \text{MPa}`,
+      tex: String.raw`\begin{gathered} \frac{\Delta V}{V} = \frac{p}{K} = 0.45\,\%, \\[0.4em] p = 1000\ \text{psi} = 6.895\ \text{MPa} \end{gathered}`,
       symbols: [
         { tex: String.raw`\Delta V`, key: "press_dV", unit: "mL" },
         { tex: "V", key: "press_V", unit: "mL" },
@@ -16845,7 +16845,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     air: {
-      tex: String.raw`v = V_a - V_a\,\frac{p_0}{p_0 + p}, \quad V_a = 3\ \text{mL}`,
+      tex: String.raw`\begin{gathered} v = V_a - V_a\,\frac{p_0}{p_0 + p}, \\[0.4em] V_a = 3\ \text{mL} \end{gathered}`,
       symbols: [
         { tex: "v", key: "press_v", unit: "mL" },
         { tex: "V_a", key: "press_Va", unit: "mL" },
@@ -16854,7 +16854,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     work: {
-      tex: String.raw`m\,g\,H = F_1\,n\,s = 34.05\ \text{N} \cdot 1000 \cdot 0.1\ \text{m}`,
+      tex: String.raw`\begin{gathered} m\,g\,H = F_1\,n\,s \\[0.4em] = 34.05\ \text{N} \cdot 1000 \cdot 0.1\ \text{m} \end{gathered}`,
       symbols: [
         { tex: "m", key: "press_m", unit: "kg" },
         { tex: "g", key: "press_g", unit: "m/s²" },
@@ -17091,7 +17091,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     super_wide: {
-      tex: String.raw`i = \frac{N_s + N_r}{N_r} = \frac{20 + 52}{52} = 1.384\ldots`,
+      tex: String.raw`\begin{gathered} i = \frac{N_s + N_r}{N_r} \\[0.4em] = \frac{20 + 52}{52} = 1.384\ldots \end{gathered}`,
       symbols: [
         { tex: "i", key: "planetary_i" },
         { tex: "N_s", key: "planetary_Ns" },
@@ -17619,14 +17619,14 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   sodium: {
     red_grey: {
-      tex: String.raw`R(\lambda) = 0.086 + \frac{\lambda - 585}{5} \cdot 0.023`,
+      tex: String.raw`\begin{gathered} R(\lambda) = 0.086 \\[0.4em] {} + \frac{\lambda - 585}{5} \cdot 0.023 \end{gathered}`,
       symbols: [
         { tex: "R", key: "sodium_R" },
         { tex: String.raw`\lambda`, key: "sodium_mean", unit: "nm" },
       ],
     },
     no_colour: {
-      tex: String.raw`a^* = b^* = 0 \quad \text{if} \quad \tfrac{X}{X_n} = \tfrac{Y}{Y_n} = \tfrac{Z}{Z_n}`,
+      tex: String.raw`\begin{gathered} a^* = b^* = 0 \quad \text{if} \\[0.4em] \tfrac{X}{X_n} = \tfrac{Y}{Y_n} = \tfrac{Z}{Z_n} \end{gathered}`,
       symbols: [
         { tex: "a^*", key: "sodium_a" },
         { tex: "b^*", key: "sodium_b" },
@@ -18961,7 +18961,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   choice: {
     young: {
-      tex: String.raw`b = \frac{\sum_k (x_k - \bar x)(y_k - \bar y)}{\sum_k (x_k - \bar x)^2}, \qquad x_k = \log_2 n_k = 0,\,1,\,2,\,3,\,4`,
+      tex: String.raw`\begin{gathered} b = \frac{\sum_k (x_k - \bar x)(y_k - \bar y)}{\sum_k (x_k - \bar x)^2}, \\[0.4em] x_k = \log_2 n_k = 0,\,1,\,2,\,3,\,4 \end{gathered}`,
       symbols: [
         { tex: "b", key: "choice_b", unit: "ms/bit" },
         { tex: "x_k", key: "choice_x", unit: "bit" },
@@ -18986,11 +18986,11 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     coin: {
-      tex: String.raw`H = -0.7\,\log_2 0.7 - 0.3\,\log_2 0.3`,
+      tex: String.raw`\begin{aligned} H = {} & -0.7\,\log_2 0.7 \\ & - 0.3\,\log_2 0.3 \end{aligned}`,
       symbols: [{ tex: "H", key: "choice_H", unit: "bit" }],
     },
     eight: {
-      tex: String.raw`T = a + b\,\log_2 n = 300\ \text{ms} + 31\ \text{ms} \cdot 3`,
+      tex: String.raw`\begin{gathered} T = a + b\,\log_2 n \\[0.4em] = 300\ \text{ms} + 31\ \text{ms} \cdot 3 \end{gathered}`,
       symbols: [
         { tex: "T", key: "choice_T", unit: "ms" },
         { tex: "a", key: "choice_a", unit: "ms" },
@@ -19360,7 +19360,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     turned: {
-      tex: String.raw`\Delta t_2 - \Delta t_1 = \frac{a}{c}\left(\theta_2 + \sin\theta_2 - \theta_1 - \sin\theta_1\right)`,
+      tex: String.raw`\begin{gathered} \Delta t_2 - \Delta t_1 = \\[0.4em] \frac{a}{c}\left(\theta_2 + \sin\theta_2 - \theta_1 - \sin\theta_1\right) \end{gathered}`,
       symbols: [
         { tex: String.raw`\Delta t_1,\ \Delta t_2`, key: "locate_dts", unit: "s" },
         { tex: "a", key: "locate_a", unit: "m" },
@@ -19486,23 +19486,23 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   waterfall: {
     twenty: {
-      tex: String.raw`D = \tau \ln \frac{1 - e^{-T/\tau}}{s}, \qquad T = 20\ \mathrm{s}`,
+      tex: String.raw`\begin{gathered} D = \tau \ln \frac{1 - e^{-T/\tau}}{s}, \\[0.4em] T = 20\ \mathrm{s} \end{gathered}`,
       symbols: WATERFALL_LASTS,
     },
     two_minutes: {
-      tex: String.raw`D = \tau \ln \frac{1 - e^{-T/\tau}}{s}, \qquad T = 120\ \mathrm{s}`,
+      tex: String.raw`\begin{gathered} D = \tau \ln \frac{1 - e^{-T/\tau}}{s}, \\[0.4em] T = 120\ \mathrm{s} \end{gathered}`,
       symbols: WATERFALL_LASTS,
     },
     thirty: {
-      tex: String.raw`D = \tau \ln \frac{1 - e^{-T/\tau}}{s}, \qquad T = 30\ \mathrm{s}`,
+      tex: String.raw`\begin{gathered} D = \tau \ln \frac{1 - e^{-T/\tau}}{s}, \\[0.4em] T = 30\ \mathrm{s} \end{gathered}`,
       symbols: WATERFALL_LASTS,
     },
     undone: {
-      tex: String.raw`\begin{gathered} B_0 = \left(1 - e^{-T/\tau}\right) e^{-U/\tau} - \left(1 - e^{-U/\tau}\right) \\ |B_0| = 0.11 < s \;\Rightarrow\; D = 0 \end{gathered}`,
+      tex: String.raw`\begin{gathered} B_0 = \left(1 - e^{-T/\tau}\right) e^{-U/\tau} \\ {} - \left(1 - e^{-U/\tau}\right) \\ |B_0| = 0.11 < s \;\Rightarrow\; D = 0 \end{gathered}`,
       symbols: [{ tex: "B_0", key: "waterfall_B0" }, { tex: "U", key: "waterfall_U", unit: "s" }, ...WATERFALL_LASTS],
     },
     constant: {
-      tex: String.raw`a = 1 - e^{-T/\tau} = 1 - \frac{1}{e} = 63.2\,\%, \qquad T = \tau`,
+      tex: String.raw`\begin{gathered} a = 1 - e^{-T/\tau} \\[0.4em] = 1 - \frac{1}{e} = 63.2\,\%, \\[0.4em] T = \tau \end{gathered}`,
       symbols: [
         { tex: "a", key: "waterfall_a" },
         { tex: "T", key: "waterfall_T", unit: "s" },
@@ -19696,7 +19696,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     rated: {
-      tex: String.raw`s = s_k\left(\frac{M_k}{M_N} - \sqrt{\left(\frac{M_k}{M_N}\right)^2 - 1}\right) = 0.124\,\big(2 - \sqrt{3}\big)`,
+      tex: String.raw`\begin{gathered} s = s_k\Big(\tfrac{M_k}{M_N} - \sqrt{\big(\tfrac{M_k}{M_N}\big)^2 - 1}\,\Big) \\[0.4em] = 0.124\,\big(2 - \sqrt{3}\big) \end{gathered}`,
       symbols: [
         { tex: "s", key: "rotor_s" },
         { tex: "s_k", key: "rotor_sk" },
@@ -19705,7 +19705,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     start: {
-      tex: String.raw`M_A = \frac{2\,M_k}{\frac{1}{s_k} + s_k} = \frac{2 \cdot 131.8}{8.065 + 0.124}`,
+      tex: String.raw`\begin{gathered} M_A = \frac{2\,M_k}{\frac{1}{s_k} + s_k} \\[0.4em] = \frac{2 \cdot 131.8}{8.065 + 0.124} \end{gathered}`,
       symbols: [
         { tex: "M_A", key: "rotor_MA", unit: "Nm" },
         { tex: "M_k", key: "rotor_Mk", unit: "Nm" },
@@ -19755,15 +19755,15 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       symbols: PHI_LIMIT,
     },
     nothing: {
-      tex: String.raw`\int \left(z_1 y_2 - z_2 y_1\right) \mathrm{d}t = 0, \qquad y_1 = y_2`,
+      tex: String.raw`\begin{gathered} \int \left(z_1 y_2 - z_2 y_1\right) \mathrm{d}t = 0, \\[0.4em] y_1 = y_2 \end{gathered}`,
       symbols: PHI_STEPS,
     },
     stepped: {
-      tex: String.raw`\frac{S(180\ \mathrm{ms})}{S(s^*)}, \qquad S = \int \left(z_1 y_2 - z_2 y_1\right) \mathrm{d}t`,
+      tex: String.raw`\begin{gathered} \frac{S(180\ \mathrm{ms})}{S(s^*)}, \\[0.4em] S = \int \left(z_1 y_2 - z_2 y_1\right) \mathrm{d}t \end{gathered}`,
       symbols: [...PHI_LIMIT, ...PHI_STEPS],
     },
     long_flash: {
-      tex: String.raw`s^* - d = -28\ \mathrm{ms}, \qquad d = 150\ \mathrm{ms}`,
+      tex: String.raw`\begin{gathered} s^* - d = -28\ \mathrm{ms}, \\[0.4em] d = 150\ \mathrm{ms} \end{gathered}`,
       symbols: [
         { tex: "s^*", key: "phi_best", unit: "ms" },
         { tex: "d", key: "phi_d", unit: "ms" },
@@ -20987,7 +20987,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   positron: {
     energy: {
-      tex: String.raw`E = m\,c^2 = \frac{9.109 \cdot 10^{-31} \cdot 299\,792\,458^2}{1.602 \cdot 10^{-19}}\ \text{eV}`,
+      tex: String.raw`\begin{gathered} E = m\,c^2 \\[0.4em] = \tfrac{9.109 \cdot 10^{-31} \cdot 299\,792\,458^2}{1.602 \cdot 10^{-19}}\ \text{eV} \end{gathered}`,
       symbols: [
         { tex: "E", key: "positron_E", unit: "eV" },
         { tex: "m", key: "positron_m", unit: "kg" },
@@ -21027,7 +21027,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     ring: {
-      tex: String.raw`f = \frac{N}{\pi\,(r_2^2 - r_1^2)} = \frac{10^6}{\pi\,(64^2 - 32^2)}`,
+      tex: String.raw`\begin{gathered} f = \frac{N}{\pi\,(r_2^2 - r_1^2)} \\[0.4em] = \frac{10^6}{\pi\,(64^2 - 32^2)} \end{gathered}`,
       symbols: [
         { tex: "f", key: "positron_f", unit: "1/mm²" },
         { tex: "N", key: "positron_N" },
@@ -21451,7 +21451,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     metered: {
-      tex: String.raw`Q = \frac{\pi D^2}{4}\,v, \qquad g\,h = \frac{v^2}{2}\left(1 + f\,\frac{L}{D}\right)`,
+      tex: String.raw`\begin{gathered} Q = \frac{\pi D^2}{4}\,v, \\[0.4em] g\,h = \frac{v^2}{2}\left(1 + f\,\frac{L}{D}\right) \end{gathered}`,
       symbols: [
         { tex: "Q", key: "siphon_Q", unit: "m³/s" },
         { tex: "D", key: "siphon_D", unit: "m" },
@@ -21473,7 +21473,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     waterfall: {
-      tex: String.raw`p_0(z) = p_v + \rho\,g\,H + \frac{\rho\,v^2}{2}\left(1 + f\,\frac{L_1}{D}\right)`,
+      tex: String.raw`\begin{gathered} p_0(z) = p_v + \rho\,g\,H \\[0.4em] {} + \frac{\rho\,v^2}{2}\left(1 + f\,\frac{L_1}{D}\right) \end{gathered}`,
       symbols: [
         { tex: "p_0", key: "siphon_p0", unit: "Pa" },
         { tex: "z", key: "siphon_z", unit: "m" },

@@ -64,7 +64,7 @@ export function ZipComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`L = \max_{1 \le D \le F}\ \max\,\{\ell \le 258 : x_{i+j} = x_{i+j-D},\ 0 \le j < \ell\}`}
+        tex={String.raw`\begin{gathered} L = \max_{1 \le D \le F}\ \max\,\{\ell \le 258 : \\[4pt] x_{i+j} = x_{i+j-D},\ 0 \le j < \ell\} \end{gathered}`}
         reads={c("longest")}
         symbols={[
           { tex: "L", meaning: s("L"), unit: s("byte") },

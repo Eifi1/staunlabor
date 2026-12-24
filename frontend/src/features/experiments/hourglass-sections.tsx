@@ -55,7 +55,7 @@ function FlowEquations() {
     <>
       <p>{m("flow_intro")}</p>
       <Equation
-        tex={String.raw`\Delta N = -F\,(u - v_0) - F\,(v_0 - w) + F\,(u + h') = F\,(w + h')`}
+        tex={String.raw`\begin{aligned} \Delta N &= -F\,(u - v_0) - F\,(v_0 - w) \\ &\quad + F\,(u + h') \\[4pt] &= F\,(w + h') \end{aligned}`}
         reads={m("flow")}
         symbols={[
           { tex: "u", meaning: s("u"), unit: "m/s" },
@@ -114,7 +114,7 @@ export function HourglassComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`u = w + \sqrt{(v_0 - w)^2 + 2\,g\,(H - w\,t)}, \qquad h' = \frac{w\,u}{u - w}`}
+        tex={String.raw`\begin{gathered} u = w + \sqrt{(v_0 - w)^2 + 2\,g\,(H - w\,t)}, \\[4pt] h' = \frac{w\,u}{u - w} \end{gathered}`}
         reads={c("landing")}
         symbols={[
           { tex: "u", meaning: s("u"), unit: "m/s" },

@@ -45,7 +45,7 @@ function EarEquations() {
       />
       <p>{m("bark_numbers")}</p>
       <Equation
-        tex={String.raw`T = P - 0.275\,z - 6.025 + S(\Delta z), \qquad S = \begin{cases} 17\,\Delta z - 0.4\,P + 11 & \Delta z < -1 \\ (0.4\,P + 6)\,\Delta z & -1 \le \Delta z < 0 \\ -17\,\Delta z & 0 \le \Delta z < 1 \\ (0.15\,P - 17)\,\Delta z - 0.15\,P & \Delta z \ge 1 \end{cases}`}
+        tex={String.raw`\begin{gathered} T = P - 0.275\,z - 6.025 + S(\Delta z), \\[4pt] S = \begin{cases} 17\,\Delta z - 0.4\,P + 11 & \Delta z < -1 \\ (0.4\,P + 6)\,\Delta z & -1 \le \Delta z < 0 \\ -17\,\Delta z & 0 \le \Delta z < 1 \\ (0.15\,P - 17)\,\Delta z - 0.15\,P & \Delta z \ge 1 \end{cases} \end{gathered}`}
         reads={m("tone")}
         symbols={[
           { tex: "T", meaning: s("T"), unit: "dB" },
@@ -86,7 +86,7 @@ function BitEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`R = \sum_j 2\,B_j\,b_j, \qquad R_{\text{CD}} = 44\,100\ \tfrac{1}{\text{s}} \cdot 16 = 705.6\ \tfrac{\text{kbit}}{\text{s}}`}
+        tex={String.raw`\begin{gathered} R = \sum_j 2\,B_j\,b_j, \\[4pt] R_{\text{CD}} = 44\,100\ \tfrac{1}{\text{s}} \cdot 16 = 705.6\ \tfrac{\text{kbit}}{\text{s}} \end{gathered}`}
         reads={m("rate")}
         symbols={[
           { tex: "R", meaning: s("R"), unit: "bit/s" },

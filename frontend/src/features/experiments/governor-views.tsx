@@ -214,22 +214,24 @@ function Chart({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-/** Words on a chart, small and in its ink unless given a hue. */
+/** Words on a chart, small and in its ink: a hue is only a dot before them, since the palette's red and
+ *  purple are too dark to read on the dark ground. */
 function Words({
   x,
   y,
   children,
   anchor = "start",
-  fill,
+  dot,
 }: {
   x: number;
   y: number;
   children: ReactNode;
   anchor?: "start" | "middle" | "end";
-  fill?: string;
+  dot?: string;
 }) {
   return (
-    <text x={x} y={y} fontSize={10} textAnchor={anchor} fill={fill} className={fill ? undefined : "fill-current"}>
+    <text x={x} y={y} fontSize={10} textAnchor={anchor} className="fill-current">
+      {dot && <tspan fill={dot}>{"● "}</tspan>}
       {children}
     </text>
   );
@@ -367,7 +369,7 @@ export const FunnelChart = memo(function FunnelChart({ setup, shown }: { setup: 
       <Words x={74} y={y(42.5)}>
         {c("at_load", share(FUNNEL.heavy))}
       </Words>
-      <Words x={CHART.right} y={14} anchor="end" fill={hue(EAGER_HUE)}>
+      <Words x={CHART.right} y={14} anchor="end" dot={hue(EAGER_HUE)}>
         {c("hunting")}
       </Words>
       {[5, 10, 15, 20].map((gain) => (
@@ -416,10 +418,10 @@ export const RunsView = memo(function RunsView({ start }: { start: Setup }) {
       <SpeedAxis ticks={[46, 48, 50]} y={y} />
       <polyline points={curve(eager)} fill="none" stroke={hue(EAGER_HUE)} strokeWidth={1.8} strokeDasharray="5 2" />
       <polyline points={curve(gentle)} fill="none" stroke={hue(BALL_HUE)} strokeWidth={2.6} />
-      <Words x={CHART.left + 20} y={14} fill={hue(BALL_HUE)}>
+      <Words x={CHART.left + 20} y={14} dot={hue(BALL_HUE)}>
         {c("gentle")}
       </Words>
-      <Words x={CHART.right} y={14} anchor="end" fill={hue(EAGER_HUE)}>
+      <Words x={CHART.right} y={14} anchor="end" dot={hue(EAGER_HUE)}>
         {c("eager")}
       </Words>
       {[0, 5, 10, 15, 20].map((s) => (

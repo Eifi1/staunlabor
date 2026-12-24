@@ -33460,8 +33460,8 @@ defaults carry the start and the seed, the port (`simulate/atomclock.ts`) is hel
 
 **Checks**, 6, none derived: `toss`, 0.545 s (Weyers et al. 2018), within 0.5 %; `width`, 0.92 Hz
 (the same), within 2 %; `one`, 99.0 % at 5 Hz (Rabi's formula), exact; `two`, 43.0 % at 0.5 Hz
-(Ramsey's), within 2 %, the flashes' length; `chance`, 1.6·10⁻¹⁴ at a second (Guéna et al. 2012),
-within 20 %; `height`, 1.09·10⁻¹⁹ a millimetre (Bothwell et al. 2022), within 0.5 %.
+(Ramsey's), within 2 %, the flashes' length; `chance`, 1.6·10⁻¹⁴ at a second (Guéna et al. 2012)
+against the scatter of the clock left to itself for 5000 pairs, within 20 %; `height`, 1.09·10⁻¹⁹ a millimetre (Bothwell et al. 2022), within 0.5 %.
 
 **Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
@@ -36398,8 +36398,8 @@ does not repeat. No course lesson.
 seeing that wide jumps probably need.
 
 **Checked by** `tests/unit/test_experiment_phi.py` (14 tests): the page's figures, the closed form against the lags stepped,
-the flashes a second, the refusals, the checks. `phi-page.test.tsx` (7 tests) and `simulate.test.ts` (3 tests) are written,
-not yet run.
+the flashes a second, the refusals, the checks. `phi-page.test.tsx` (7 tests) and `simulate.test.ts` (3 tests) for
+the page and the port.
 
 **Its checks** (six, `domain/checks/phi.py`; read on 2026-12-24): `together`, 31.1 against 30 ms, and `after`, 178.4 against
 180 ms (6 % allowed), both used for choosing the two numbers; `movement`, 83 against 56 ms, not used and missed by half (50 %
@@ -36775,7 +36775,7 @@ exhibit has a page of its own (`well`), which this one links.
 **The model** (`domain/experiments/kepler_areas.py`, the page `areas`). Only the sun pulls, `GM/r²`, and stands still: the
 ellipse `r = a(1 − e·cos E)`, `2πt/T = E − e·sin E`, `T = 2π√(a³/GM)`. Newton's method starts at `E = π`, from where it
 comes to the root from one side for every `e < 1`; twelve steps at most. The near half of the path takes `1/2 − e/π` of the
-lap (derived). Newton's triangles (*Principia*, book I, proposition I) are `kicked`: a tug towards the sun moves `c`
+lap (derived). Newton's triangles (*Principia*, book I, proposition I) are the port's `kicked`: a tug towards the sun moves `c`
 parallel to `SB`, so the area stays, whatever the tug's size.
 
 **What checking found.** The row held: decades far out (36 of 76 years beyond Neptune's 30.07 au) and months at the sun (78
@@ -38042,8 +38042,8 @@ is computed), thirteen with the checks'. No lesson, no sound, no route, nothing 
 the mouth and in the bends, the filling, the air's slightly greater pressure at the outlet.
 
 **Checked by** `tests/unit/test_experiment_siphon.py` (the prose's figures, the two borders, the energy spent, the pressure
-along the hose, the ways it ends, the refusals, the checks); `siphon-page.test.tsx` and the port's block in
-`simulate.test.ts` (fifteen hoses) are written, not yet run.
+along the hose, the ways it ends, the refusals, the checks); `siphon-page.test.tsx` (7 tests) and the port's block in
+`simulate.test.ts` (fifteen hoses).
 
 **Its checks** (six, `domain/checks/siphon.py`): `free`, 2.80 m/s (Wikipedia); `metered`, 5.6 l/min, `waterfall`, 11 887 m,
 and `parts`, 12 344 m (Hughes and Gurung); `highest`, 9.94 m (Boatwright, Hughes and Barry); `smooth` (derived), 8.1 cm/s by
@@ -38238,9 +38238,11 @@ Proc. Royal Institution 14, 20 January 1893 (archive.org). **Not read**: the ASH
 after EN 12546-1 (no answer).
 
 **What it shows.** After six hours 33 °C with air and bare glass, 40 only pumped empty, 43 only silvered, 80 with both, 51 after a day.
+Which helps more alone hangs on the gap: at 3 mm silver alone gives 36 °C, a vacuum alone still 40.
 At the filling 24.2, 19.3, 15.7 and 2.9 W. With one way closed more goes by the other: 16.6 W of radiation instead of 13.2. Twice the
 `G`: 69 °C; none: 93. Silvered with a hundred-thousandth of the air: 67 °C, with a millionth 78. Water from the fridge: 7 °C, 13 after a day.
-Dewar, 1893, with liquid oxygen: a high vacuum cut the evaporation to a fifth, silver by more than half again.
+Dewar, 1893, with liquid oxygen: a high vacuum cut the evaporation to a fifth; with silver it "is further reduced to more than a half", which may mean
+to under a half or to over one, so the page gives no number for it.
 
 **The page.** "Drei Wege zumachen": the flask cut open with an arrow for each way, the four flasks' days beside it and the
 reader's own; it opens paused at six hours, 1.5 hours a second. Two switches, hot or cold, four sliders, a status that names the
@@ -38251,7 +38253,7 @@ sound, nothing stored.
 **Left out, and said**: the walls' thickness and heat, the gap's curvature, layers in the drink, opening and pouring, steam.
 
 **Its checks** (six, `domain/checks/thermos.py`, read on 2026-12-24). Sourced: `silver`, 0.313 W; `glass`, 16.6 W; `thin`, 30.8 % of the
-conductivity at 2.03 Pa; `promise`, 80 °C (fitted). Derived: `cold`, 7.1 °C; `day`, 50.9 °C (the engine 50.8).
+conductivity at 2.03 Pa (a list worked out by the engine's own formula: it checks the use, not the air); `promise`, 80 °C (fitted). Derived: `cold`, 7.1 °C; `day`, 50.9 °C (the engine 50.8).
 
 **Checked by** `tests/unit/test_experiment_thermos.py` (every figure above, the wall's balance, the day against Euler's rule, the
 refusals), `thermos-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` for the port.

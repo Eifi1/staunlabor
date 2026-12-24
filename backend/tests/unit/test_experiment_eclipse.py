@@ -294,7 +294,7 @@ def test_fewer_than_one_new_moon_in_five_brings_an_eclipse():
 
 
 def test_the_tilt_lifts_the_moon_more_than_five_earth_radii():
-    assert round(e.offset_radii(), 1) == 5.4
+    assert round(e.OFFSET_RADII, 1) == 5.4
     assert round(e.MOON_KM / e.EARTH_RADIUS_KM, 1) == 60.3
     # What the shadow may be off: the earth's radius, and the penumbra's half of one.
     reach = [e.TOUCH + p.u for p in CENTURY]
@@ -345,7 +345,8 @@ def test_the_seasons_and_the_saros():
     assert round(e.SYNODIC_D, 1) == 29.5
     assert round(e.SAROS_MOONS * e.SYNODIC_D, 2) == 6585.32
     assert round(242 * 27.212221, 2) == 6585.36
-    assert round(e.saros_shift_deg(), 2) == 0.48
+    # How far a new moon has moved against the node after a saros: 242 rounds less so much.
+    assert round(242 * 360 - e.SAROS_MOONS * e.NODE_STEP_DEG, 2) == 0.48
     first, second = e.passing(341), e.passing(341 + e.SAROS_MOONS)
     assert e.calendar(second.jde)[:3] == (2045, 8, 12)
     assert (round(first.gamma, 2), round(second.gamma, 2)) == (0.14, 0.21)
@@ -363,15 +364,19 @@ def test_a_flatter_path_brings_more_eclipses():
 
 
 def test_the_umbra_ends_short_of_the_ground_at_the_mean_distances():
-    mean = e.umbra_km(e.AU_KM, e.MOON_KM)
+    def umbra_km(moon_km: float) -> float:
+        return e.MOON_RADIUS_KM * (e.AU_KM - moon_km) / (e.SUN_RADIUS_KM - e.MOON_RADIUS_KM)
+
+    mean = e.UMBRA_KM
+    assert mean == umbra_km(e.MOON_KM)
     to_ground = e.MOON_KM - e.EARTH_RADIUS_KM
     assert round(mean, -2) == 373_500
     assert round(to_ground, -2) == 378_000
     # The side view: the umbra's tip lies before the earth, not at its middle.
     assert (e.MOON_KM - mean) / e.EARTH_RADIUS_KM == pytest.approx(1.71, abs=0.005)
     assert round(to_ground - mean, -2) == 4500
-    assert e.umbra_km(e.AU_KM, e.MOON_NEAR_KM) > e.MOON_NEAR_KM - e.EARTH_RADIUS_KM
-    assert e.umbra_km(e.AU_KM, e.MOON_FAR_KM) < e.MOON_FAR_KM - e.EARTH_RADIUS_KM
+    assert umbra_km(e.MOON_NEAR_KM) > e.MOON_NEAR_KM - e.EARTH_RADIUS_KM
+    assert umbra_km(e.MOON_FAR_KM) < e.MOON_FAR_KM - e.EARTH_RADIUS_KM
     assert round(e.MOON_NEAR_KM - e.EARTH_RADIUS_KM, -3) == 357_000
     assert round(e.MOON_FAR_KM - e.EARTH_RADIUS_KM, -3) == 399_000
 

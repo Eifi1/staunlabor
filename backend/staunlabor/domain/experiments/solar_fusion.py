@@ -1,7 +1,7 @@
 """Why the Sun does not go out: protons in the Sun's core run at each other and turn back,
 and almost never one of the pairs fuses (the page ``fusion``).
 
-**The hill** (:func:`hill_kev`, :func:`turn_fm`). Two protons repel each other with the energy
+**The hill** (:func:`hill_kev`). Two protons repel each other with the energy
 ``αħc/r``: 1440 keV where they touch, taken as a femtometre (Wikipedia, "Nuclear fusion"). At
 15.7 million kelvins a pair has 2 keV on average, so it turns back hundreds of femtometres out,
 and the share of pairs with enough energy for the top (:func:`classic_log10`) has 460 noughts
@@ -106,13 +106,6 @@ def hill_kev(distance_fm: float) -> float:
     return HILL_KEV_FM / distance_fm
 
 
-def turn_fm(energy_kev: float) -> float:
-    """How near a pair with this energy gets before it turns back."""
-    if not (math.isfinite(energy_kev) and energy_kev > 0):
-        raise ValueError("the pair has some energy")
-    return HILL_KEV_FM / energy_kev
-
-
 def through(energy_kev: float) -> float:
     """The Gamow factor ``exp(−√(E_G/E))``; naught for a pair at rest."""
     return math.exp(-math.sqrt(GAMOW_KEV / energy_kev)) if energy_kev > 0 else 0.0
@@ -151,20 +144,6 @@ def sigma_v(kt_kev: float) -> float:
         total += weight * (S0_KEV_B + S1_B * energy) * through(energy) * math.exp(-energy / kt_kev)
     speed = LIGHT_M_S * math.sqrt(16 / (math.pi * PROTON_KEV))
     return speed * kt_kev**-1.5 * total * h / 3 * BARN_M2
-
-
-def _part(x: float) -> float:
-    return x - math.floor(x)
-
-
-def pair_kev(kt_kev: float, k: int) -> float:
-    """The energy of the page's ``k``-th pair: spread as in the gas, the same list every time.
-
-    ``−ln u₁ − ln u₂·cos²(2πu₃)`` has the Maxwell energies' distribution for even ``u``; here they are the
-    broken parts of the multiples of √2, √3 and √5.
-    """
-    u, v, w = (_part((k + 1) * math.sqrt(p)) for p in (2, 3, 5))
-    return kt_kev * (-math.log(u) - math.log(v) * math.cos(2 * math.pi * w) ** 2)
 
 
 @dataclass(frozen=True)

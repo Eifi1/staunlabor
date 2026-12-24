@@ -165,14 +165,21 @@ def test_words_with_a_u_in_the_middle_mean_blocks_that_shun_water() -> None:
     assert min(e.POLAR[m] for w, m in e.CODE.items() if w[1] == "A" and m not in "*Y") == 8.4
 
 
+def _mean_of_all_codes() -> float:
+    """Over all ``20!`` codes, as the page's formula has it: every pair of blocks is as likely at every border."""
+    values = [e.POLAR[block] for block in e.BLOCKS]
+    gaps = [(a - b) ** 2 for a in values for b in values]
+    return sum(n for _, _, n in e.BORDERS) / e.CHANGES * sum(gaps) / (len(values) * (len(values) - 1))
+
+
 def test_one_random_code_in_about_nine_thousand_is_better() -> None:
     first = e.heap(1)
     assert (first.drawn, first.better) == (10_000, 1)
     assert first.total / first.drawn == pytest.approx(9.41, abs=0.005)
     whole = e.heap(e.MOST_ROUNDS)
     assert (whole.drawn, whole.better) == (300_000, 34)
-    assert whole.total / whole.drawn == pytest.approx(e.expected_cost(), rel=0.001)
-    assert e.expected_cost() == pytest.approx(9.41, abs=0.005)
+    assert whole.total / whole.drawn == pytest.approx(_mean_of_all_codes(), rel=0.001)
+    assert _mean_of_all_codes() == pytest.approx(9.41, abs=0.005)
     assert sum(whole.bins) == whole.drawn
     assert whole.bins.index(max(whole.bins)) == 10
 
@@ -184,7 +191,7 @@ def test_another_generator_finds_as_many_better_codes() -> None:
     for _ in range(20_000):
         draw.shuffle(values)
         prices.append(e.cost(values))
-    assert statistics.fmean(prices) == pytest.approx(e.expected_cost(), rel=0.005)
+    assert statistics.fmean(prices) == pytest.approx(_mean_of_all_codes(), rel=0.005)
     assert statistics.stdev(prices) == pytest.approx(1.51, abs=0.03)
     assert sum(p < e.NATURAL for p in prices) <= 10
 

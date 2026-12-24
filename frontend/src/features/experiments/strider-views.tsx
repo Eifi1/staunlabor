@@ -235,7 +235,7 @@ export function WalkerView({
         {part && first && <Chosen part={part} leg={first} />}
       </g>
       {!sticks && (
-        <text x={10} y={20} fontSize={13} className="fill-current">
+        <text x={10} y={24} fontSize={17} className="fill-current">
           {`${t("experiments.strider.play.way")} ${formatNumber(place.way, 0, locale)} cm`}
         </text>
       )}
@@ -244,7 +244,7 @@ export function WalkerView({
 }
 
 /** The chart's frame, in its own units. */
-const CHART = { width: 320, height: 170, left: 30, right: 310, base: 138, top: 24 } as const;
+const CHART = { width: 320, height: 170, left: 30, right: 304, base: 138, top: 24 } as const;
 
 /**
  * How high each foot is over the ground during one turn of the crank: a line a

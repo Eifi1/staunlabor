@@ -232,6 +232,8 @@ class ClockFigures:
     #: What chance leaves open after one toss and after a day, as shares of the caesium's pitch.
     toss_error: float
     day_error: float
+    #: When the counting beam sees the cloud, seconds after the toss.
+    counted_s: float
 
 
 def figures(s: Setup) -> ClockFigures:
@@ -243,4 +245,5 @@ def figures(s: Setup) -> ClockFigures:
         share=share(s, s.offset_hz),
         toss_error=toss_error(s),
         day_error=error_after(s, DAY_S),
+        counted_s=passes_s(s.height_cm)[2],
     )

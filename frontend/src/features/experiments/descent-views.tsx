@@ -52,7 +52,7 @@ const mapY = (land: Land, y: number) => {
 /** A place far outside is drawn no further than this, which an SVG still takes. */
 const kept = (v: number) => Math.min(1e5, Math.max(-1e5, v));
 
-/** The land from above: the lower, the darker; a cross at each lowest place. */
+/** The land from above: the lower, the bluer (in the dark, where blue is the lighter, too); a cross at each lowest place. */
 function Terrain({ land, stretch }: { land: Land; stretch: number }) {
   const hue = useChartHue();
   const lines = useMemo(() => contours(land, stretch, MAP.width), [land, stretch]);
@@ -84,6 +84,8 @@ function Terrain({ land, stretch }: { land: Land; stretch: number }) {
 /** The fog over everything but what lies close about the walker. */
 function Fog({ x, y }: { x: number; y: number }) {
   const id = useId().replace(/:/g, "");
+  // A little beyond the map: ending at its edge, the fog let the edge's contour line through.
+  const over = { x: -4, y: -4, width: MAP.width + 8, height: MAP.height + 8 };
   return (
     <g>
       <defs>
@@ -91,13 +93,13 @@ function Fog({ x, y }: { x: number; y: number }) {
           <stop offset="55%" stopColor="black" />
           <stop offset="100%" stopColor="white" />
         </radialGradient>
-        <mask id={`${id}-fog`} maskUnits="userSpaceOnUse" x={0} y={0} width={MAP.width} height={MAP.height}>
-          <rect width={MAP.width} height={MAP.height} fill="white" />
+        <mask id={`${id}-fog`} maskUnits="userSpaceOnUse" {...over}>
+          <rect {...over} fill="white" />
           <circle cx={x} cy={y} r={MAP.sight} fill={`url(#${id}-sight)`} />
         </mask>
       </defs>
-      <rect width={MAP.width} height={MAP.height} fill="var(--bg-surface-2)" mask={`url(#${id}-fog)`} />
-      <rect width={MAP.width} height={MAP.height} fill="currentColor" fillOpacity={0.14} mask={`url(#${id}-fog)`} />
+      <rect {...over} fill="var(--bg-surface-2)" mask={`url(#${id}-fog)`} />
+      <rect {...over} fill="currentColor" fillOpacity={0.14} mask={`url(#${id}-fog)`} />
     </g>
   );
 }
@@ -297,7 +299,7 @@ export function DataView({ at }: { at: Point }) {
 }
 
 /** Three parabolas side by side: a panel's width, its curve's middle, half width and height. */
-const TRICK = { width: 560, height: 176, panel: 560 / 3, half: 74, top: 14, foot: 128, steps: 9 };
+const TRICK = { width: 560, height: 182, panel: 560 / 3, half: 74, top: 14, foot: 128, steps: 9 };
 /** The step size times the curvature, and where each walk begins. */
 const WALKS = [
   { key: "short", turn: 0.4, from: -1 },
@@ -341,10 +343,10 @@ export function TrickView() {
               return <circle key={n} cx={px} cy={py} r={3} fill={hue(WALK_HUE)} />;
             })}
             <circle cx={sx} cy={sy} r={7} fill="none" stroke="currentColor" strokeWidth={2} />
-            <text x={middle} y={148} fontSize={13} textAnchor="middle" className="fill-current">
+            <text x={middle} y={151} fontSize={16} textAnchor="middle" className="fill-current">
               {`ηλ = ${formatNumber(turn, 1, locale)}`}
             </text>
-            <text x={middle} y={166} fontSize={13} textAnchor="middle" className="fill-current">
+            <text x={middle} y={172} fontSize={16} textAnchor="middle" className="fill-current">
               {t(`experiments.descent.trick.${key}`)}
             </text>
           </g>

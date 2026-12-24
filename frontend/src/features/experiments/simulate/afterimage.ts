@@ -158,31 +158,6 @@ export function nameOf(hueDeg: number): ColourName {
 /** A colour at the field's lightness as the screen shows it. */
 export const screenOf = (hueDeg: number, chroma: number): Rgb => onScreen(linearRgb(colourXyz(hueDeg, chroma)));
 
-/** The engine's `Agreement`. */
-export interface Agreement {
-  correlation: number;
-  model_miss_deg: number;
-  opposite_miss_deg: number;
-}
-
-/** The model against the 24 measured hues. */
-export function agreement(): Agreement {
-  const hues = MEASURED_DEG.map((_, k) => k * MEASURED_STEP_DEG);
-  const measured = hues.map((h, k) => offOpposite(h, MEASURED_DEG[k]));
-  const model = hues.map((h) => offOpposite(h, modelledDeg(h)));
-  const n = hues.length;
-  const sum = (values: number[]) => values.reduce((total, v) => total + v, 0);
-  const meanA = sum(measured) / n;
-  const meanB = sum(model) / n;
-  const both = sum(measured.map((a, k) => (a - meanA) * (model[k] - meanB)));
-  const spread = Math.sqrt(sum(measured.map((a) => (a - meanA) ** 2)) * sum(model.map((b) => (b - meanB) ** 2)));
-  return {
-    correlation: both / spread,
-    model_miss_deg: Math.sqrt(sum(measured.map((a, k) => (a - model[k]) ** 2)) / n),
-    opposite_miss_deg: Math.sqrt(sum(measured.map((a) => a ** 2)) / n),
-  };
-}
-
 /** `D/d`: how many times the cross's width the afterimage covers on the wall. */
 function wallScale(wallM: number): number {
   return wallM / READING_M;

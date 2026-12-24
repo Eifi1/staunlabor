@@ -225,7 +225,8 @@ function PrecessionPlay({ start, preview = false, paused = false }: { start: Pre
         </div>
         <div className={SIDE.column}>
           <PrecessionControls now={now} onChange={set} />
-          <p className="text-sm font-medium text-primary" role="status">
+          {/* Not read out while the years run by, sixty a second. */}
+          <p className="text-sm font-medium text-primary" role="status" aria-live={running ? "off" : "polite"}>
             {status}
           </p>
           <PrecessionTiles shown={shown} />

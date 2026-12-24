@@ -264,13 +264,6 @@ def cost(values: tuple[float, ...] | list[float]) -> float:
 NATURAL = cost([POLAR[block] for block in BLOCKS])
 
 
-def expected_cost() -> float:
-    """The mean cost of all ``20!`` codes dealt out: every pair of blocks is as likely at every border."""
-    values = [POLAR[block] for block in BLOCKS]
-    gaps = [(a - b) ** 2 for a in values for b in values]
-    return sum(n for _, _, n in BORDERS) / CHANGES * sum(gaps) / (len(BLOCKS) * (len(BLOCKS) - 1))
-
-
 def batch(seed: int, count: int = DRAWS) -> Heap:
     """``count`` random codes: the twenty values shuffled again and again (Fisher and Yates, with
     Mulberry32's numbers) and each code's cost laid on the heap."""

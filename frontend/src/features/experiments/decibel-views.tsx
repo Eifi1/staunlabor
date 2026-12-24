@@ -27,7 +27,7 @@ import { STAGE, VIEW_FRAME } from "./stage";
 const LEVEL_HUE = 0;
 const LOUD_HUE = 1;
 
-/** The scene in its own units: the ground, the listener, the crowd's left edge at 1 m and at 50 m, its width. */
+/** The scene in its own units: the ground, the listener, the crowd's first violin at 1 m and at 50 m, its width. */
 const SCENE = { width: 440, height: 290, ground: 146, listener: 34, near: 72, far: 326, crowd: 100 } as const;
 /** The two scales under it: the levels they span and where they lie. */
 const SCALE = { from: 40, to: 100, left: 30, right: 410, level: 214, loud: 262 } as const;
@@ -58,7 +58,7 @@ function Crowd({ players, distanceM }: { players: number; distanceM: number }) {
       {Array.from({ length: players }, (_, i) => (
         <Violin
           key={i}
-          x={crowdX(distanceM) + ((i % perRow) + 0.5) * wide}
+          x={crowdX(distanceM) + (i % perRow) * wide}
           y={SCENE.ground - Math.floor(i / perRow) * tall}
           size={size}
         />

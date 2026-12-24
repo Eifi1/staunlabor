@@ -8,14 +8,14 @@
  * model is made in Python first.
  */
 
+export type Material = "steel" | "aluminium" | "maraging" | "carbon";
 /** Tensile strength, Pa, and density, kg/m³. */
-export const MATERIALS = {
+export const MATERIALS: Readonly<Record<Material, readonly [strength: number, density: number]>> = {
   steel: [505e6, 8000],
   aluminium: [572e6, 2810],
   maraging: [2450e6, 8200],
   carbon: [1240e6, 1580],
-} as const satisfies Record<string, readonly [strength: number, density: number]>;
-export type Material = keyof typeof MATERIALS;
+};
 
 export const RING_SHAPE = 0.5;
 export const ROUND_TRIP = 0.85;

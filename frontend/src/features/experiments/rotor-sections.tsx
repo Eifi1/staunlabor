@@ -30,7 +30,7 @@ function FieldEquations() {
     <>
       <p>{p("model.sum_intro")}</p>
       <Equation
-        tex={String.raw`\vec B(t) = \sum_{k=0}^{2} \hat B \cos\!\left(2\pi f t - \tfrac{2\pi k}{3}\right) \vec e_k, \qquad |\vec B| = \tfrac{3}{2}\,\hat B`}
+        tex={String.raw`\begin{gathered} \vec B(t) = \sum_{k=0}^{2} \hat B \cos\!\left(2\pi f t - \tfrac{2\pi k}{3}\right) \vec e_k, \\[0.4em] |\vec B| = \tfrac{3}{2}\,\hat B \end{gathered}`}
         reads={p("model.sum")}
         symbols={[
           symbol(String.raw`\vec B`, "B", "T"),

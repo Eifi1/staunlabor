@@ -76,6 +76,11 @@ const { sin, cos, abs, floor } = Math;
 /** As Python's `math.radians`: by the factor, to the same bit. */
 const radians = (deg: number) => deg * (Math.PI / 180);
 
+/** `a·sin i`: how far the moon can stand above the earth's plane, earth radii. */
+export const OFFSET_RADII = (MOON_KM / EARTH_RADIUS_KM) * Math.sin(radians(TILT_DEG));
+/** `r_m·d/(R_s − r_m)`: how long the moon's umbra is at both mean distances, km. */
+export const UMBRA_KM = (MOON_RADIUS_KM * (AU_KM - MOON_KM)) / (SUN_RADIUS_KM - MOON_RADIUS_KM);
+
 /** The engine's `_series`: `T`, `E`, and `M`, `M′`, `F`, `Ω` in radians at new moon `k`. */
 function series(k: number): { t: number; e: number; m: number; mp: number; f: number; o: number } {
   const t = k / MOONS_A_CENTURY;
@@ -194,16 +199,6 @@ function hoursOnEarth(p: Passing): number | null {
 function groundKm(p: Passing): number | null {
   if (p.kind === null || abs(p.gamma) >= CENTRAL) return null;
   return 2 * abs(p.u - NARROWS * Math.sqrt(1 - p.gamma * p.gamma)) * EARTH_RADIUS_KM;
-}
-
-/** `a·sin i`: how far the moon can stand above the earth's plane, earth radii. */
-export function offsetRadii(tiltDeg: number = TILT_DEG): number {
-  return (MOON_KM / EARTH_RADIUS_KM) * sin(radians(tiltDeg));
-}
-
-/** `r_m·d/(R_s − r_m)`: how long the moon's umbra is at the sun's mean distance, km. */
-export function umbraKm(moonKm: number = MOON_KM): number {
-  return (MOON_RADIUS_KM * (AU_KM - moonKm)) / (SUN_RADIUS_KM - MOON_RADIUS_KM);
 }
 
 /** The century's new moons by where the shadow passes: a row a bar from south to north, all and eclipses. */

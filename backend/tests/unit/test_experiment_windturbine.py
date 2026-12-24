@@ -140,9 +140,10 @@ def test_the_drawing_s_tube_has_betz_s_speeds_loses_no_air_and_its_dots_crowd_wh
         assert wind.speed_share(rest, 0.0) == pytest.approx((1 + rest) / 2)
         assert wind.speed_share(rest, 1e9) == pytest.approx(rest)
         for x in (-5.0, 0.0, 2.0):
-            flow = wind.radius_share(rest, x) ** 2 * wind.speed_share(rest, x)
-            assert flow == pytest.approx(wind.through_share(rest), rel=1e-14)
-    assert wind.radius_share(0.1, 0.0) == 1.0
+            # As much air passes everywhere, so the tube's width follows from the speed: narrower ahead,
+            # as wide as the wheel at the wheel, wider behind.
+            wide = math.sqrt(wind.through_share(rest) / wind.speed_share(rest, x))
+            assert math.copysign(1, x) * (wide - 1) >= 0 if x else wide == pytest.approx(1)
     even = wind.marks(1.0, 0.0)
     assert even == pytest.approx([-wind.REACH + wind.GAP * i for i in range(len(even))])
     slow = wind.marks(0.1, 0.25)

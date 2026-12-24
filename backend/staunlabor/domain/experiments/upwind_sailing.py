@@ -37,7 +37,7 @@ before the wind. A sail let out past the felt wind flutters: no lift, a flag's d
 the boat is under way already (an ice yacht is pushed off). **The course theorem** (Garrett's, in
 Wikipedia's "High-performance sailing") follows and is not put in: ``β = δ_A + δ_H``, the sail's angle
 of drag to lift plus the hull's of resistance to side force. For a craft whose ``β`` stayed the same
-on every course the best one to windward would be ``45° + β/2`` (:func:`steady_course`, derived).
+on every course the best one to windward would be ``45° + β/2`` (derived; the unit test tries it).
 
 **What it leaves out**: heeling, and with it that a crew spills wind when it blows hard (the ice yacht's
 lead over the wind shrinks in strong wind, here it grows); waves and gusts; the drift, some degrees by which
@@ -289,20 +289,6 @@ def courses(craft: Craft, wind: float) -> Courses:
         if to_windward(trim.course_deg, trim.speed_m_s) > to_windward(best.course_deg, best.speed_m_s):
             best = trim
     return Courses(trims, best)
-
-
-def steady_ratio(course_deg: float, beta_deg: float) -> float:
-    """``sin(γ − β)/sin β``: the craft's speed in winds if the felt wind stands at ``beta_deg``."""
-    if not 0 < beta_deg < 180:
-        raise ValueError("the felt wind stands between 0 and 180 degrees")
-    return max(0.0, math.sin(math.radians(course_deg - beta_deg)) / math.sin(math.radians(beta_deg)))
-
-
-def steady_course(beta_deg: float) -> float:
-    """``45° + β/2``: the best course to windward of a craft that keeps ``beta_deg`` on every course."""
-    if not 0 < beta_deg < 90:
-        raise ValueError("such a craft feels the wind between 0 and 90 degrees")
-    return 45 + beta_deg / 2
 
 
 @dataclass(frozen=True)

@@ -104,7 +104,7 @@ function Beam({ setup, name }: { setup: Setup; name: string }) {
       <text
         x={Math.max(start - 8, 108)}
         y={sy(-BEAMS.behind) - 2}
-        fontSize={14}
+        fontSize={16}
         textAnchor="end"
         stroke="none"
         className="fill-current"
@@ -139,11 +139,11 @@ function Seeming({ setup, image, half, line }: { setup: Setup; image: Image; hal
 /** What stands in the left margin beside its row, a thin line leading to it. */
 function RowName({ y, to, name }: { y: number; to: number; name: string }) {
   // A Chinese character is as wide as it is high.
-  const width = [...name].reduce((sum, c) => sum + (c > "\u2e80" ? 14 : 7.5), 0);
+  const width = [...name].reduce((sum, c) => sum + (c > "\u2e80" ? 16 : 8.6), 0);
   return (
     <g>
       <line x1={SCENE.left + width + 8} y1={y} x2={to} y2={y} stroke="currentColor" strokeOpacity={0.25} />
-      <text x={SCENE.left} y={y + 5} fontSize={14} className="fill-current">
+      <text x={SCENE.left} y={y + 5} fontSize={16} className="fill-current">
         {name}
       </text>
     </g>
@@ -207,7 +207,7 @@ export function SceneView({ setup, shown }: { setup: Setup; shown: HologramFigur
         <text
           x={ex + inner * 18}
           y={ey + 5}
-          fontSize={14}
+          fontSize={16}
           textAnchor={inner < 0 ? "end" : "start"}
           className="fill-current"
         >
@@ -335,10 +335,10 @@ export function StripesView({ setup, shown }: { setup: Setup; shown: HologramFig
         );
       })}
       <line x1={12} y1={80} x2={12 + perUm} y2={80} stroke="currentColor" strokeWidth={3} />
-      <text x={20 + perUm} y={85} fontSize={14} className="fill-current">
+      <text x={20 + perUm} y={85} fontSize={16} className="fill-current">
         {`${formatNumber(1, 0, locale)} µm`}
       </text>
-      <text x={ZOOM.width - 12} y={85} fontSize={14} textAnchor="end" className="fill-current">
+      <text x={ZOOM.width - 12} y={85} fontSize={16} textAnchor="end" className="fill-current">
         {t("experiments.hologram.trick.per_mm", { n: formatNumber(lines, 0, locale) })}
       </text>
     </svg>

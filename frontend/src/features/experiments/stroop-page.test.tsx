@@ -93,7 +93,7 @@ describe("it says red and it is blue", () => {
     press(S.run.model);
     const says = (key: "unsure" | "slower", ms: string, low: string, high: string) =>
       waitFor(() => expect(statuses()[0]).toBe(`${S.run.status.model} ${fill(S.run.status[key], { ms, low, high })}`));
-    await says("unsure", "180", "-105", "425");
+    await says("unsure", "180", "−105", "425");
     press(S.run.model);
     await says("slower", "335", "50", "420");
   });
@@ -115,7 +115,7 @@ describe("it says red and it is blue", () => {
     const buttons = await screen.findAllByRole("button", { name: E.checks.set_up });
     expect(buttons).toHaveLength(5);
     act(() => fireEvent.click(buttons[4]));
-    await waitFor(() => expect(statuses()[1]).toBe(fill(S.play.status.delay, { ms: "197", wrong: "0.0" })));
+    await waitFor(() => expect(statuses()[1]).toBe(fill(S.play.status.delay, { ms: "197", wrong: "0.1" })));
     act(() => fireEvent.click(buttons[1]));
     await waitFor(() => expect(statuses()[1]).toBe(S.play.status.none));
     act(() => fireEvent.click(buttons[0]));

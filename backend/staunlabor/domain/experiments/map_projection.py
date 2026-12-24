@@ -182,11 +182,6 @@ def moved(piece: str, lon_deg: float, lat_deg: float) -> list[Ring]:
     return rings
 
 
-def reach_deg(piece: str, lat_deg: float) -> float:
-    """How far east or west the piece's centre may go at a latitude before a part leaves the map's side."""
-    return 180.0 - max(abs(lon) for ring in moved(piece, 0.0, lat_deg) for lon, _ in ring)
-
-
 def true_area_km2(piece: str) -> float:
     """The piece's area on the ball, millions of km²: triangles from its centre to every stretch of coast,
     ``tan(E/2) = t₁t₂ sin γ/(1 + t₁t₂ cos γ)`` with ``t = tan(distance/2)``."""

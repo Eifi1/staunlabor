@@ -110,11 +110,11 @@ def test_the_crosby_group_s_tables_are_met_with_one_friction_factor_each():
 def test_the_rope_runs_steadily_so_more_strands_lift_more_slowly():
     six = replace(PAGE, parts=6)
     # A metre up takes six metres of rope, ten seconds at 0.6 m/s.
-    assert tackle.ROPE_M_S == 0.6 and tackle.TOP_M == 1.0
-    assert tackle.height_after(six, 0.0, 5.0) == pytest.approx(0.5)
-    assert tackle.height_after(six, 0.0, 11.0) == 1.0
-    assert tackle.height_after(replace(six, hand_n=50.0), 0.2, 9.0) == 0.0
-    assert tackle.height_after(PAGE, 0.3, 9.0) == 0.3
+    assert tackle.ROPE_M_S == 0.6
+    assert pulleys_figures(six).climb_m_s == pytest.approx(0.1)
+    # Let go, it sinks as steadily; with the page's 250 N on four strands friction holds it.
+    assert pulleys_figures(replace(six, hand_n=50.0)).climb_m_s == pytest.approx(-0.1)
+    assert pulleys_figures(PAGE).climb_m_s == 0.0
 
 
 @pytest.mark.parametrize(
@@ -131,12 +131,6 @@ def test_the_rope_runs_steadily_so_more_strands_lift_more_slowly():
 def test_what_is_no_tackle_is_refused(values: dict[str, float], words: str):
     with pytest.raises(ValueError, match=words):
         tackle.Tackle(**values)  # type: ignore[arg-type]
-
-
-def test_a_height_beyond_the_top_and_time_backwards_are_refused():
-    for height, seconds in ((1.5, 1.0), (0.5, -1.0)):
-        with pytest.raises(ValueError, match="time runs on"):
-            tackle.height_after(PAGE, height, seconds)
 
 
 def test_the_checks_hold_and_say_what_their_words_say():

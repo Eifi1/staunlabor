@@ -105,11 +105,6 @@ def test_the_lamps_are_drawn_evenly_and_the_blocks_come_in_every_order() -> None
     assert len(orders) == 24
 
 
-def test_the_opposite_key_lies_through_the_middle() -> None:
-    assert [e.key_for(k, 4, True) for k in range(4)] == [3, 2, 1, 0]
-    assert e.key_for(5, 8, True) == 2 and e.key_for(5, 8, False) == 5 and e.key_for(0, 1, True) == 0
-
-
 def _answers(times: dict[int, list[float]], missed: int = 0) -> list[e.Answer]:
     out = [e.Answer(n, True, ms) for n, row in times.items() for ms in row]
     return out + [e.Answer(8, False, 1.0)] * missed

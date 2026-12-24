@@ -15,9 +15,14 @@ from staunlabor.domain.experiments import hula_hoop as e
 PAGE = e.Setup()
 
 
+def _launched(s: e.Setup) -> e.State:
+    """The hoop as the page lets it go: straight outwards, at the launch's share of the beat."""
+    return (0.0, s.launch * e.omega(s), e.START_M, 0.0, 0.0)
+
+
 def _run(s: e.Setup, seconds: float = 60.0) -> tuple[float, e.State]:
     """The launched hoop after ``seconds`` or at its end, and when that was."""
-    y, t = e.launched(s), 0.0
+    y, t = _launched(s), 0.0
     while t < seconds - 1e-9 and e.ended(s, y) is None:
         y, t = e.step(s, y, 0.1), t + 0.1
     return t, y
@@ -55,7 +60,9 @@ def test_the_live_run_settles_where_the_closed_form_says() -> None:
         held = e.level(s)
         assert held is not None and e.share(s, held) == pytest.approx(1)
         assert y[2] == pytest.approx(held, abs=2e-3)
-        assert e.wobble(s, y) < 0.05
+        # What is left of its swing about being in step, in turning and in angle: under a twentieth of the beat.
+        angle = 2 * math.sin(y[0] / 2) / (s.beat_hz * e.figures(s).swing_s)
+        assert math.hypot(y[1] / e.omega(s) - 1, angle) < 0.05
     # In step it stays there: nothing moves but the turning.
     y = e.step(PAGE, e.settled(PAGE), 10.0)
     assert y[:3] == pytest.approx(e.settled(PAGE)[:3], abs=1e-4)
@@ -214,7 +221,7 @@ def test_a_setup_outside_its_bounds_is_refused(change: dict[str, float], says: s
 def test_a_run_is_bounded() -> None:
     for seconds in (-1.0, 601.0, math.nan):
         with pytest.raises(ValueError, match="a run is"):
-            e.step(PAGE, e.launched(PAGE), seconds)
+            e.step(PAGE, _launched(PAGE), seconds)
 
 
 @pytest.mark.parametrize("case", checks.CASES, ids=lambda case: case.key)

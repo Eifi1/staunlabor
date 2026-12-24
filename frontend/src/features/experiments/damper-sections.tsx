@@ -18,7 +18,7 @@ function MotionEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`\ddot x + 2\zeta_1\omega_1\,\dot x + \omega_1^2\,x = \omega_1^2\,s\,\sin\varphi + \mu\,\big(\omega_2^2\,r + 2\zeta_2\omega_2\,\dot r\big)`}
+        tex={String.raw`\begin{gathered} \ddot x + 2\zeta_1\omega_1\,\dot x + \omega_1^2\,x \\ {} = \omega_1^2\,s\,\sin\varphi + \mu\,\big(\omega_2^2\,r + 2\zeta_2\omega_2\,\dot r\big) \end{gathered}`}
         reads={m("tower")}
         symbols={[
           { tex: "x", meaning: s("x"), unit: "cm" },
@@ -33,7 +33,7 @@ function MotionEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`\ddot r + 2\zeta_2\omega_2\,\dot r + \omega_2^2\,r = -\ddot x, \qquad \omega_2 = \sqrt{\frac{g}{L}}`}
+        tex={String.raw`\begin{gathered} \ddot r + 2\zeta_2\omega_2\,\dot r + \omega_2^2\,r = -\ddot x \\[4pt] \omega_2 = \sqrt{\frac{g}{L}} \end{gathered}`}
         reads={m("ball")}
         symbols={[
           { tex: "g", meaning: s("g"), unit: "m/s²" },
@@ -112,7 +112,7 @@ export function DamperComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`X = s\,\frac{P - \Omega^2}{(1 - \Omega^2 + 2i\zeta_1\Omega + \mu P)(P - \Omega^2) - \mu P^2}, \qquad P = f^2 + 2i\zeta_2 f\,\Omega`}
+        tex={String.raw`\begin{gathered} X = s\,\frac{P - \Omega^2}{\begin{gathered} (1 - \Omega^2 + 2i\zeta_1\Omega + \mu P) \\ {} \cdot (P - \Omega^2) - \mu P^2 \end{gathered}} \\[4pt] P = f^2 + 2i\zeta_2 f\,\Omega \end{gathered}`}
         reads={c("steady")}
         symbols={[
           { tex: "X", meaning: s("X"), unit: "cm" },

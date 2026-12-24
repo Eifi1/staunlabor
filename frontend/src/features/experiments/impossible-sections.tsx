@@ -38,7 +38,7 @@ export function ImpossibleModel() {
       />
       <p>{m("built")}</p>
       <Equation
-        tex={String.raw`\overrightarrow{PQ} = L\,(\mathbf{e}_x + \mathbf{e}_y + \mathbf{e}_z), \qquad |PQ| = \sqrt{3}\,L`}
+        tex={String.raw`\begin{gathered} \overrightarrow{PQ} = L\,(\mathbf{e}_x + \mathbf{e}_y + \mathbf{e}_z) \\[4pt] |PQ| = \sqrt{3}\,L \end{gathered}`}
         reads={m("diagonal")}
         symbols={[
           { tex: "P, Q", meaning: s("PQ") },
@@ -47,7 +47,7 @@ export function ImpossibleModel() {
         ]}
       />
       <Equation
-        tex={String.raw`g \approx \sqrt{3}\,L\,\sin\theta, \qquad \cos\theta = \cos\nu\,\cos\psi`}
+        tex={String.raw`\begin{gathered} g \approx \sqrt{3}\,L\,\sin\theta \\[4pt] \cos\theta = \cos\nu\,\cos\psi \end{gathered}`}
         reads={m("gap")}
         symbols={[
           { tex: "g", meaning: s("g"), unit: "m" },
@@ -146,12 +146,23 @@ export function ImpossibleTrick({ view }: { view: View }) {
             title: `${t("experiments.impossible.trick.off")} (°)`,
             format: (v) => formatNumber(v, 0, locale),
           }}
-          references={[
-            { key: "thick", axis: "y", value: view.thick_cm, label: t("experiments.impossible.trick.thick") },
-          ]}
-          markers={[{ x: off, y: 100 * shown.gap_m, label: t("experiments.impossible.trick.here") }]}
+          references={[{ key: "thick", axis: "y", value: view.thick_cm }]}
+          markers={[{ x: off, y: 100 * shown.gap_m }]}
         />
-        <StaticLegend entries={seriesLegendEntries(series)} />
+        {/* The line and the point are named here: on the plot their words lie on each other near 0°. */}
+        <StaticLegend
+          entries={[
+            ...seriesLegendEntries(series),
+            {
+              key: "thick",
+              label: t("experiments.impossible.trick.thick"),
+              color: "var(--text-muted)",
+              marker: "stroke",
+              dash: 1,
+            },
+            { key: "here", label: t("experiments.impossible.trick.here"), color: "var(--brand)", marker: "dot" },
+          ]}
+        />
         <figcaption className="text-center text-caption text-muted">
           {t("experiments.impossible.trick.caption", { distance: formatNumber(distance, 0, locale) })}
         </figcaption>

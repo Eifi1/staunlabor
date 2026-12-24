@@ -96,6 +96,7 @@ function SlingshotSliders({ flyby, onChange }: { flyby: Flyby; onChange: (next: 
       <SliderField
         label={p("aim")}
         unit={p("mkm")}
+        readoutClassName="w-40"
         value={flyby.aim_mkm}
         min={-MOST_AIM_MKM}
         max={MOST_AIM_MKM}

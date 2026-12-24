@@ -282,7 +282,7 @@ export function RaysView({ telescope, shown }: { telescope: Telescope; shown: Te
         stroke="currentColor"
         strokeWidth={3}
       />
-      <g fontSize={13} className="fill-current">
+      <g fontSize={15} className="fill-current">
         <text x={6} y={14}>
           {v("front")}
         </text>
@@ -298,7 +298,7 @@ export function RaysView({ telescope, shown }: { telescope: Telescope; shown: Te
 }
 
 /** The chart's frame in its own units, and its ends: magnifications and kilometres, both in equal ratios. */
-const CHART = { width: 320, height: 190, left: 34, right: 284, base: 150, top: 28 } as const;
+const CHART = { width: 320, height: 190, left: 34, right: 276, base: 150, top: 28 } as const;
 const POWERS = [4, 240] as const;
 const KM = [1.5, 32] as const;
 const WIDTHS_MM = [30, 60, 100] as const;

@@ -89,11 +89,6 @@ export function shiftPpm(temperatureC: number): number {
   return 0 + BETA_PPM_K2 * (temperatureC - TURNOVER_C) ** 2;
 }
 
-/** The same for a steel fork in tune at 25 °C. */
-export function steelPpm(temperatureC: number): number {
-  return 0 + STEEL_PPM_K * (temperatureC - TURNOVER_C);
-}
-
 const roomHz = (w: Watch) => (PACE_M_S * w.thickness_m) / w.length_m ** 2;
 const frequencyHz = (w: Watch) => roomHz(w) * (1 + shiftPpm(w.temperature_c) * 1e-6);
 

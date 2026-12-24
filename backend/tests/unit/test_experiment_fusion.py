@@ -64,7 +64,7 @@ def test_twice_as_dense_gives_four_times_the_heat_and_half_the_wait():
 
 def test_a_pair_turns_where_the_hill_is_as_high_as_its_energy():
     for energy in (0.1, 2.0, 1440.0):
-        assert e.hill_kev(e.turn_fm(energy)) == pytest.approx(energy)
+        assert e.hill_kev(e.HILL_KEV_FM / energy) == pytest.approx(energy)
     assert e.hill_kev(5.0) == pytest.approx(2 * e.hill_kev(10.0))
     assert e.through(0.0) == 0
     assert e.through(1.0) < e.through(2.0) < e.through(20.0) < 1
@@ -83,7 +83,10 @@ def test_the_peak_is_where_most_pairs_fuse():
 
 
 def test_the_drawn_pairs_are_spread_as_in_the_gas():
-    pairs = [e.pair_kev(1.0, k) for k in range(5000)]
+    # The page's list (`pairKev` in `simulate/fusion.ts`), written out again: the broken parts of the multiples of
+    # √2, √3 and √5 for the even numbers of the Maxwell energies' own rule.
+    broken = [[(k + 1) * math.sqrt(p) % 1 for p in (2, 3, 5)] for k in range(5000)]
+    pairs = [-math.log(u) - math.log(v) * math.cos(2 * math.pi * w) ** 2 for u, v, w in broken]
     assert sum(pairs) / len(pairs) == pytest.approx(1.5, abs=0.01)
     for energy in (0.2, 1.0, 3.0, 5.0):
         share = sum(p > energy for p in pairs) / len(pairs)
@@ -126,7 +129,8 @@ def test_the_suns_middle():
 
 def test_the_hill_is_700_times_too_high():
     assert e.hill_kev(e.TOUCH_FM) == pytest.approx(1440, abs=0.5)
-    assert e.turn_fm(1.5 * KT) == pytest.approx(700, abs=15)
+    # Where the hill is as high as the mean pair's energy.
+    assert pytest.approx(700, abs=15) == e.HILL_KEV_FM / (1.5 * KT)
     needed_mk = e.hill_kev(e.TOUCH_FM) / 1.5 / e.thermal_kev(1.0)
     assert needed_mk == pytest.approx(11_000, abs=200)
     assert needed_mk / SUN.temp_mk == pytest.approx(700, abs=15)
@@ -199,5 +203,3 @@ def test_impossible_inputs_are_refused():
         e.thermal_kev(0.0)
     with pytest.raises(ValueError, match="some way apart"):
         e.hill_kev(0.0)
-    with pytest.raises(ValueError, match="some energy"):
-        e.turn_fm(math.inf)

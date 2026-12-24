@@ -197,11 +197,3 @@ def figures(s: Setup) -> SlitFigures:
         best_half_um=best * half_strip(BEST_FRESNEL),
         sideways_m_s=H_J_S / (slit_m * mass) if mass else None,
     )
-
-
-def least_speed_m_s(mass_kg: float, place_m: float) -> float:
-    """Kennard's bound for a thing whose place is spread by ``place_m``: its speed's spread is at least
-    ``ħ/(2·m·Δx)``."""
-    if not (mass_kg > 0 and place_m > 0):
-        raise ValueError("a mass and a spread above naught")
-    return H_J_S / (4 * math.pi * mass_kg * place_m)

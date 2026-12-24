@@ -51,8 +51,7 @@ from dataclasses import dataclass
 G0 = 9.80665
 #: The most strands the engine looks through.
 MOST_PARTS = 2_000
-#: How high the page lifts the load, and how fast the rope runs through the hand (assumed).
-TOP_M = 1.0
+#: How fast the rope runs through the hand, m/s (assumed).
 ROPE_M_S = 0.6
 
 
@@ -146,13 +145,6 @@ def moves(t: Tackle) -> int:
     return -1 if t.hand_n < strands_n(t, True)[0] else 0
 
 
-def height_after(t: Tackle, height_m: float, seconds: float) -> float:
-    """Where the load is ``seconds`` later: ``n`` metres of rope for each metre, between floor and top."""
-    if not (math.isfinite(height_m) and 0 <= height_m <= TOP_M and math.isfinite(seconds) and seconds >= 0):
-        raise ValueError(f"the load hangs from naught to {TOP_M:g} m up, and time runs on")
-    return min(TOP_M, max(0.0, height_m + moves(t) * ROPE_M_S * seconds / t.parts))
-
-
 @dataclass(frozen=True)
 class PulleysFigures:
     #: The load's weight, and what the strands carry with the lower block's sheaves.
@@ -172,6 +164,8 @@ class PulleysFigures:
     efficiency: float
     needed_parts: int | None
     best_parts: int | None
+    #: How fast the load rises at the rope's steady speed, ``n`` metres of rope for each metre: below naught it sinks.
+    climb_m_s: float
 
 
 def figures(t: Tackle) -> PulleysFigures:
@@ -191,4 +185,5 @@ def figures(t: Tackle) -> PulleysFigures:
         efficiency=load / (pull * t.parts),
         needed_parts=needed_parts(t),
         best_parts=best_parts(t),
+        climb_m_s=moves(t) * ROPE_M_S / t.parts,
     )

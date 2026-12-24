@@ -19,7 +19,6 @@ export const TURN_ARCSEC = 50.439273;
 export const TURN_FROM_DEG = 3.392506;
 export const FIRST_KA = -800;
 export const LAST_KA = 100;
-export const START_KA = -240;
 export const START_LAT_DEG = 65;
 export const MOVES = ["all", "tilt", "turn", "shape"] as const;
 export const MUCH_ICE = 2 / 3;

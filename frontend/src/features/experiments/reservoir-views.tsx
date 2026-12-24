@@ -326,7 +326,8 @@ export function DayChart({ works, day, hour }: { works: Works; day: Day; hour: n
             0 %
           </text>
         </g>
-        <text x={left + 5} y={high - 5}>
+        {/* Rimmed in the ground's colour: the line of the hour runs behind it. */}
+        <text x={left + 5} y={high - 5} stroke="var(--bg-surface-2)" strokeWidth={4} paintOrder="stroke">
           {word("level")}
         </text>
         {[0, 6, 12, 18, 24].map((h) => (

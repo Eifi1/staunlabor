@@ -129,15 +129,18 @@ function Arrow({ from, to, hue }: { from: Place; to: Place; hue: string }) {
   );
 }
 
-/** The boomerang edge on, as one flying behind it sees it: its lean, its lift and its weight. */
+/** The boomerang edge on, as one flying behind it sees it: its lean, its lift and its weight. It is
+ *  drawn pale, or the short arrow of the weight would vanish on the upright wood. */
 function FromBehind({ flown, now, weight }: { flown: Flight; now: Moment; weight: number }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const hue = useChartHue();
   const lean = (now.lean_deg * Math.PI) / 180;
   const middle: Place = [BEHIND.x + 0.6 * BEHIND.width, BEHIND.y + 54];
-  const most = Math.max(...flown.moments.map((m) => Math.abs(m.lift_n)));
-  const k = Math.min(48 / Math.max(most, 1e-6), 34 / weight);
+  // As long as the box allows over the whole flight, sideways and up, so that the weight's arrow is seen too.
+  const most = (part: (radians: number) => number) =>
+    Math.max(1e-6, ...flown.moments.map((m) => Math.abs(m.lift_n * part((m.lean_deg * Math.PI) / 180))));
+  const k = Math.min(110 / most(Math.cos), 48 / most(Math.sin), 34 / weight);
   const [dx, dy] = [34 * Math.sin(lean), -34 * Math.cos(lean)];
   const force = k * now.lift_n;
   const f = (key: string, n: number) => `${t(`experiments.boomerang.scene.${key}`)} ${formatNumber(n, 1, locale)} N`;
@@ -149,6 +152,7 @@ function FromBehind({ flown, now, weight }: { flown: Flight; now: Moment; weight
         x2={middle[0] + dx}
         y2={middle[1] + dy}
         stroke="currentColor"
+        strokeOpacity={0.4}
         strokeWidth={5}
         strokeLinecap="round"
       />
@@ -320,7 +324,7 @@ export function LeanChart({ flown, now }: { flown: Flight; now: number }) {
       ))}
       {Array.from({ length: Math.floor(lasts / every + 1e-9) + 1 }, (_, i) => i * every).map((s) => (
         <text key={s} x={x(s)} y={CHART.bottom + 18} fontSize={14} textAnchor="middle" className="fill-current">
-          {n(s, every < 1 ? 1 : 0)}
+          {n(s, s > 0 && every < 1 ? 1 : 0)}
         </text>
       ))}
       <text

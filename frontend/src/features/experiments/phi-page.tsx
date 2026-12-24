@@ -14,7 +14,7 @@ import { PhiComputed, PhiModel, PhiTrick } from "./phi-sections";
 import { SceneView, SightMark, StrengthChart, type Sight } from "./phi-views";
 import { IconAction, RunPauseButton } from "./play-controls";
 import type { PreviewProps } from "./preview-mode";
-import { figures, lit, passMs, REST_MS, type FlashFigures, type Flashes, type Seen } from "./simulate/phi";
+import { figures, lit, REST_MS, type FlashFigures, type Flashes, type Seen } from "./simulate/phi";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 
@@ -90,7 +90,7 @@ export function PhiPreview({ paused }: PreviewProps) {
 }
 
 /** The run at the frame `now`. A first pass waits until a dark second has gone by since a light last shone. */
-function stepped(run: Run, now: number, flashes: Flashes): Run {
+function stepped(run: Run, now: number, flashes: Flashes, pass_ms: number): Run {
   if (!run.on) return run;
   let next: Run;
   if (run.began === null) {
@@ -98,7 +98,7 @@ function stepped(run: Run, now: number, flashes: Flashes): Run {
     next = { ...run, began: now, into_ms: 0 };
   } else {
     const into_ms = now - run.began + EARLY_MS;
-    next = into_ms >= passMs(flashes) ? { ...run, pass: run.pass + 1, began: now, into_ms: 0 } : { ...run, into_ms };
+    next = into_ms >= pass_ms ? { ...run, pass: run.pass + 1, began: now, into_ms: 0 } : { ...run, into_ms };
   }
   const { first, second } = lit(flashes, next.into_ms);
   return first || second ? { ...next, shone: now } : next;
@@ -109,9 +109,9 @@ function stepped(run: Run, now: number, flashes: Flashes): Run {
  * moved slider or a stop and start, it is dark for a second first: a drag across a slider would otherwise
  * begin a flash with every step.
  */
-function usePasses(flashes: Flashes) {
+function usePasses(flashes: Flashes, pass_ms: number) {
   const [run, setRun] = useState<Run>({ on: false, ...FIRST, shone: null });
-  useFrameLoop(run.on, (_dt, now) => setRun((r) => stepped(r, now, flashes)));
+  useFrameLoop(run.on, (_dt, now) => setRun((r) => stepped(r, now, flashes, pass_ms)));
   // Before its first frame a pass is dark: its flash would last a frame too long.
   const shining = run.began !== null ? lit(flashes, run.into_ms) : { first: false, second: false };
   const back = run.pass % 2 === 1;
@@ -234,7 +234,7 @@ function PhiPlay({ start }: { start: Flashes }) {
   const [sights, setSights] = useState<readonly Sight[]>([]);
   const [answer, setAnswer] = useState<Seen | null>(null);
   const shown = figures(flashes);
-  const passes = usePasses(flashes);
+  const passes = usePasses(flashes, shown.pass_ms);
 
   /** Another pair of lights. Answers given for other flashes or another distance are not this chart's. */
   const change = (next: Flashes, nextApart = apart) => {

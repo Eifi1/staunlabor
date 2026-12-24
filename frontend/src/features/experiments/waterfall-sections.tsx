@@ -52,7 +52,7 @@ export function WaterfallModel() {
         symbols={["a", "m", "tau", "t"]}
       />
       <Formula
-        tex={String.raw`a(T) = 1 - e^{-T/\tau}, \qquad a(T + t) = a(T)\,e^{-t/\tau}`}
+        tex={String.raw`\begin{gathered} a(T) = 1 - e^{-T/\tau}, \\[0.4em] a(T + t) = a(T)\,e^{-t/\tau} \end{gathered}`}
         reads="model.look"
         symbols={["a", "T", "t", "tau"]}
       />
@@ -77,7 +77,7 @@ export function WaterfallComputed() {
     <>
       <p>{c("system")}</p>
       <Formula
-        tex={String.raw`B_0 = \left(1 - e^{-T/\tau}\right) e^{-U/\tau} - \left(1 - e^{-U/\tau}\right)`}
+        tex={String.raw`\begin{aligned} B_0 = {} & \left(1 - e^{-T/\tau}\right) e^{-U/\tau} \\ & - \left(1 - e^{-U/\tau}\right) \end{aligned}`}
         reads="computed.reversal"
         symbols={["B0", "T", "U", "tau"]}
       />

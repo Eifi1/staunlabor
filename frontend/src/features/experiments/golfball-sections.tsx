@@ -101,6 +101,8 @@ export function GolfballComputed() {
         reads={c("motion")}
         symbols={[
           { tex: "m", meaning: s("m"), unit: "kg" },
+          { tex: "D", meaning: s("D"), unit: "N" },
+          { tex: "L", meaning: s("L"), unit: "N" },
           { tex: String.raw`\vec v`, meaning: s("vec_v"), unit: "m/s" },
           { tex: String.raw`\vec g`, meaning: s("g"), unit: "m/s²" },
           { tex: String.raw`\hat v`, meaning: s("vhat") },
@@ -112,6 +114,7 @@ export function GolfballComputed() {
         reads={c("spin")}
         symbols={[
           { tex: String.raw`\omega`, meaning: s("omega"), unit: "rad/s" },
+          { tex: "v", meaning: s("v"), unit: "m/s" },
           { tex: "r", meaning: s("r"), unit: "m" },
         ]}
       />

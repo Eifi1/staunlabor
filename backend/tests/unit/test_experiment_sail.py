@@ -26,6 +26,16 @@ KNOT = 1852 / 3600
 J24 = {6: (3.01, 4.87), 10: (4.03, 6.12), 14: (4.38, 6.61)}
 
 
+def steady_ratio(course_deg: float, beta_deg: float) -> float:
+    """``sin(γ − β)/sin β``, the wind triangle: the speed in winds if the felt wind stands at ``beta_deg``."""
+    return max(0.0, math.sin(math.radians(course_deg - beta_deg)) / math.sin(math.radians(beta_deg)))
+
+
+def steady_course(beta_deg: float) -> float:
+    """``45° + β/2``: the best course to windward of a craft that keeps ``beta_deg`` on every course."""
+    return 45 + beta_deg / 2
+
+
 def test_the_page_starts_at_60_degrees_and_makes_3_3_metres_a_second_1_7_of_them_to_windward():
     f = sail_figures(PAGE)
     assert (PAGE.craft, PAGE.wind_m_s, PAGE.course_deg, PAGE.boom_deg) == ("keelboat", 5.0, 60.0, 25.0)
@@ -71,7 +81,7 @@ def test_no_course_closer_than_28_degrees_and_the_keel_is_the_reason():
     price = [u.resistance("keelboat", v, 1000.0) for v in (0.5, 1.0, 2.0)]
     assert price[0] > price[1] > price[2]
     # Without a keel the water only drags straight back, 90 degrees: with it no course reaches to windward.
-    assert all(u.steady_ratio(course, 90 + 10) == 0 for course in range(0, 100))
+    assert all(steady_ratio(course, 90 + 10) == 0 for course in range(0, 100))
 
 
 def test_the_sail_too_tight_stalls_too_loose_flutters_and_both_cost_speed():
@@ -136,7 +146,7 @@ def test_the_felt_winds_angle_is_the_sails_and_the_hulls_together():
             f = sail_figures(u.Boat(craft, 5.0, float(course), float(boom)))
             if f.hull_deg is not None:
                 assert f.sail_deg + f.hull_deg == pytest.approx(f.apparent_deg, abs=1e-9)
-                assert f.ratio == pytest.approx(u.steady_ratio(course, f.apparent_deg), rel=1e-9)
+                assert f.ratio == pytest.approx(steady_ratio(course, f.apparent_deg), rel=1e-9)
     keel = sail_figures(replace(PAGE, course_deg=42.0, boom_deg=0.0))
     assert [f"{x:.0f}" for x in (keel.sail_deg, keel.hull_deg, keel.apparent_deg)] == ["11", "16", "27"]
     ice = sail_figures(u.Boat("iceboat", 5.0, 52.0, 0.0))
@@ -146,11 +156,11 @@ def test_the_felt_winds_angle_is_the_sails_and_the_hulls_together():
 def test_a_craft_with_a_steady_angle_goes_best_at_45_degrees_and_half_of_it():
     for beta in (7.5, 12.0, 27.0, 40.0):
         tried = [c / 100 for c in range(1, 9000)]
-        best = max(tried, key=lambda c: u.to_windward(c, u.steady_ratio(c, beta)))
-        assert best == pytest.approx(u.steady_course(beta), abs=0.011)
+        best = max(tried, key=lambda c: u.to_windward(c, steady_ratio(c, beta)))
+        assert best == pytest.approx(steady_course(beta), abs=0.011)
     # Bethwaite's fast ice yacht: 7.5 degrees at 135 degrees off the wind, "six times the true wind speed".
-    assert f"{u.steady_ratio(135, 7.5):.1f}" == "6.1"
-    assert f"{u.steady_course(12):.0f}" == "51"
+    assert f"{steady_ratio(135, 7.5):.1f}" == "6.1"
+    assert f"{steady_course(12):.0f}" == "51"
 
 
 def test_it_keeps_to_the_orcs_j24_within_a_quarter():
@@ -215,10 +225,6 @@ def test_it_refuses_what_is_no_craft_wind_course_or_sail():
     ):
         with pytest.raises(ValueError, match=words):
             replace(PAGE, **change)
-    with pytest.raises(ValueError):
-        u.steady_ratio(60, 0)
-    with pytest.raises(ValueError):
-        u.steady_course(90)
 
 
 def test_the_six_checks_hold():

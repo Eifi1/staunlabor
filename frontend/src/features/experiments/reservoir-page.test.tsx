@@ -4,7 +4,7 @@
  * the night lived off the lake; a lake too small, a pipe too narrow and a plant
  * that never stops; the lake set to fit; the check cases' "Set it up"; the preview.
  */
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
@@ -16,11 +16,14 @@ const S = R.play.status;
 const status = () => screen.getAllByRole("status").map((element) => element.textContent);
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const scene = () => screen.findByRole("img", { name: R.view_scene });
-const LONG = { timeout: 60_000 };
 
 beforeEach(() => {
   useTried.getState().forget();
   mockExperiments();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe("a lake for a battery", () => {
@@ -84,11 +87,16 @@ describe("a lake for a battery", () => {
   });
 
   it("runs on into the next day with the lake as the last one left it", async () => {
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
     renderWithProviders(<ReservoirPage />);
     await scene();
     const day = (n: string) => new RegExp(`^${R.play.clock.replace("{{day}}", n).replace("{{time}}", "")}`);
     expect(screen.getByText(day("1"))).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByText(day("2"))).toBeInTheDocument(), LONG);
+    // An hour of the town a second: 24 of them, on faked frames.
+    await act(async () => {
+      vi.advanceTimersByTime(24_500);
+    });
+    expect(screen.getByText(day("2"))).toBeInTheDocument();
     expect(sliderText(R.play.fill)).toMatch(/^52\b/);
-  }, 180_000);
+  }, 30_000);
 });

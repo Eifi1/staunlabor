@@ -18,6 +18,7 @@ import {
   FIRST_GA,
   FRICTION,
   LAST_GA,
+  MOON_AGE_GA,
   ROCKS_FRICTION,
   ROCKS_GA,
   SUN_GA,
@@ -34,8 +35,8 @@ import { useExperimentsDefaults } from "./use-experiments";
 /** Billions of years that pass a second, on the page and in the preview; where the preview starts. */
 const GA_A_SECOND = 0.6;
 const PREVIEW = { rate: 1.6, from: -1.5 } as const;
-/** From this long ago on, billions of years, a closest approach rounds to the Moon's age of 4.4 (`MOON_AGE_GA`). */
-const JUST_GA = 4.35;
+/** Billions of years in tenths, as the status line writes the Moon's age. */
+const tenths = (ga: number) => Math.round(10 * ga);
 /** How many turns a second the drawn earth makes while it turns as fast as today. */
 const TURNS_A_SECOND = 0.2;
 /** Today's friction, and the first hundredth of a billion years at which turn and month are equal by it. */
@@ -110,7 +111,7 @@ function useStatus(setup: Setup, shown: MoonbrakeFigures): string {
       turn: turnText(shown.turn_h, t, locale),
       km: kmText(shown, locale),
     });
-  if (shown.state === "contact" && met >= JUST_GA) return s("just");
+  if (shown.state === "contact" && tenths(met) >= tenths(MOON_AGE_GA)) return s("just");
   return shown.state === "future" && setup.at_ga >= SUN_GA ? `${s("future")} ${s("sun")}` : s(shown.state);
 }
 
@@ -129,6 +130,7 @@ function MoonbrakeSliders({ now, onChange }: { now: Setup; onChange: (next: Setu
         digits={2}
         marks={[-ROCKS_GA, 0, SUN_GA]}
         hint={p("time_hint")}
+        readoutClassName="w-44"
         onChange={(v) => onChange({ ...now, at_ga: clamp(Math.round(100 * v) / 100, FIRST_GA, LAST_GA) })}
       />
       <SliderField

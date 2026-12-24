@@ -131,11 +131,6 @@ export function session(seed: number, repeats: number): Trial[] {
   return out;
 }
 
-/** The key that answers `lamp`: its own, or the one opposite, through the middle of them all. */
-export function keyFor(lamp: number, lamps: number, opposite: boolean): number {
-  return opposite ? lamps - 1 - lamp : lamp;
-}
-
 function median(times: readonly number[]): number {
   const row = [...times].sort((a, b) => a - b);
   const half = Math.floor(row.length / 2);

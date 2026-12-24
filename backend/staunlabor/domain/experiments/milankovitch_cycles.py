@@ -156,13 +156,6 @@ def light_w_m2(path: Path, lat_deg: float) -> float:
     return SUN_W_M2 / math.pi * nearness(path) ** 2 * height
 
 
-def year_light(eccentricity: float) -> float:
-    """``1/√(1 − e²)``: the whole earth's light in a year against a circle's of the same mean distance."""
-    if not (math.isfinite(eccentricity) and 0 <= eccentricity < 1):
-        raise ValueError("an eccentricity is from naught to under one")
-    return 1 / math.sqrt(1 - eccentricity * eccentricity)
-
-
 def mud_at(at_ka: float) -> float | None:
     """The shells' δ18O, per mil, on the straight line between two of the record's values; none ahead."""
     if at_ka > 0:

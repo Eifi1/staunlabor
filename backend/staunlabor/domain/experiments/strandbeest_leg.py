@@ -204,7 +204,8 @@ def gait(path: list[Point], legs: int) -> Gait:
         down.append(sum(1 for _, y in now if y <= low + NEAR))
         here += then[stands][0] - now[stands][0]
         now = then
-    return Gait(hip=hip, way=way, down=down, advance=here)
+    # A single foot is back where it was: naught, not what rounding leaves of 720 sums.
+    return Gait(hip=hip, way=way, down=down, advance=here if legs > 1 else 0.0)
 
 
 @dataclass(frozen=True)

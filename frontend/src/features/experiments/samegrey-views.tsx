@@ -191,7 +191,7 @@ export function SpreadChart({ scene }: { scene: Scene }) {
         series={series}
         axes={[{ id: "y", title: c("shift"), format: (v) => formatNumber(v, 0, locale), includeZero: true }]}
         x={{ key: "spread", title: c("spread"), format: (v) => formatNumber(v, 1, locale) }}
-        references={[{ axis: "y", value: 0, label: c("none") }]}
+        references={[{ axis: "y", value: 0 }]}
         animationMs={0}
       />
       <StaticLegend entries={seriesLegendEntries(series)} />

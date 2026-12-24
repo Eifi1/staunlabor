@@ -14,14 +14,14 @@ import { ReachChart, SceneView } from "./heatpump-views";
 import { useRunning } from "./play";
 import { RunPauseButton } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { figures, type HeatpumpFigures, type Machine, type Place } from "./simulate/heatpump";
+import { SHARE, SHARE_LEAST, figures, type HeatpumpFigures, type Machine, type Place } from "./simulate/heatpump";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 
 /** The sliders' ends, in °C and in per cent of the limit. */
 const COLD_C = { lowest: -20, highest: 15 } as const;
 const WARM_C = { lowest: 30, highest: 65 } as const;
-const SHARE = { lowest: 30, highest: 100 } as const;
+const SHARE_PCT = { lowest: 100 * SHARE_LEAST, highest: 100 } as const;
 /** The fridge's inside and the coil behind it, assumed. */
 const FRIDGE = { cold_c: 4, warm_c: 35 } as const;
 /** The refrigerant's rounds a second as drawn; the preview's sweep of the air: middle and swing in °C, seconds. */
@@ -117,13 +117,13 @@ function HeatpumpSliders({ machine, onMachine }: { machine: Machine; onMachine: 
         label={p("share")}
         unit="%"
         value={machine.share * 100}
-        min={SHARE.lowest}
-        max={SHARE.highest}
+        min={SHARE_PCT.lowest}
+        max={SHARE_PCT.highest}
         step={1}
         digits={0}
-        marks={[38]}
+        marks={[100 * SHARE]}
         hint={p("share_hint")}
-        onChange={(v) => set({ share: clamp(v, SHARE) / 100 })}
+        onChange={(v) => set({ share: clamp(v, SHARE_PCT) / 100 })}
       />
     </>
   );

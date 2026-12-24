@@ -7,7 +7,7 @@ mechanisms make something straight of them, in one plane, with nothing that slid
 ends joined by a short rod ``c``, the pen in its middle. The pins stand so that, when the long rods
 are parallel, the short one is square to them (Kempe, *How to Draw a Straight Line*, 1877, p. 8). The
 two ends' arcs bend opposite ways and the pen between them goes nearly straight. How nearly:
-``x ≈ y⁵/(4·c·R³)`` at the height ``y`` (derived here, :func:`fifth_cm`; Chebyshev had reckoned "the
+``x ≈ y⁵/(4·c·R³)`` at the height ``y`` (derived in the unit test; Chebyshev had reckoned "the
 deviation as of the fifth degree", Ferguson 1962). Its whole way is a figure of eight, Watt's curve.
 
 **Peaucellier's** (1864; ``peaucellier``): two long rods ``a`` from a fixed pin O to two opposite
@@ -179,17 +179,6 @@ def radius_cm(s: Setup) -> float | None:
     if s.linkage == "watt" or apart < 1e-9:
         return None
     return power_cm2(s) * CRANK_CM / apart
-
-
-def fifth_cm(s: Setup, height_cm: float) -> float:
-    """``x ≈ y⁵/(4·c·R³)``: Watt's deviation near the middle.
-
-    Derived: with both ends about ``y`` up, each arc has gone ``y²/(2R)`` sideways, one to the left and
-    one to the right, so the short rod leans by ``y²/R`` in all and stands shorter by
-    ``(y²/R)²/(2c)``. By that much the two ends' heights differ, and so, by ``y/R`` of it, their ways
-    sideways; the pen has half of that.
-    """
-    return height_cm**5 / (4 * s.coupler_cm * s.beam_cm**3)
 
 
 @dataclass(frozen=True)

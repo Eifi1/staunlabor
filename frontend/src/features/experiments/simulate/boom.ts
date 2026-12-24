@@ -115,7 +115,9 @@ const side = (f: Flight) => Math.sqrt(1 / soundMS(f.air, 0) ** 2 - 1 / speedMS(f
 export function footprint(f: Flight, share: number): [number, number] {
   checkFlight(f);
   if (!reaches(f)) throw new RangeError("no bang reaches the ground");
-  if (!(share >= 0 && share <= MOST_SHARE)) throw new RangeError("the share of the way to the edge is 0 to 0.999");
+  if (!(share >= 0 && share <= (f.air === "even" ? MOST_SHARE : 1))) {
+    throw new RangeError("the share of the way to the edge is 0 to 1, in even air to 0.999");
+  }
   const q = side(f) * Math.sin((share * Math.PI) / 2);
   const v = speedMS(f);
   const b = 1 / v ** 2 + q ** 2;
@@ -135,7 +137,6 @@ export function figures(f: Flight): BoomFigures {
   const heard = reaches(f);
   const delay = heardS(f, 0);
   const b = 1 / v ** 2;
-  const q = heard ? side(f) : 0;
   return {
     speed_m_s: v,
     sound_m_s: soundMS(f.air, f.height_m),
@@ -145,6 +146,6 @@ export function figures(f: Flight): BoomFigures {
     delay_s: delay,
     trail_m: delay === null ? null : v * delay,
     sent_m: heard ? reach(f, b) / v : null,
-    carpet_m: heard && f.air === "standard" ? 2 * q * reach(f, b + q ** 2) : null,
+    carpet_m: heard && f.air === "standard" ? 2 * footprint(f, 1)[0] : null,
   };
 }

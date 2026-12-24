@@ -42,8 +42,8 @@ direction followed at once by 5 s of the other gave Wohlgemuth 2 s of rest and t
 **The picture** (:data:`SPEED`, :data:`PERIOD`, :data:`FLECKS`). The page's water is
 irregular flecks, not stripes, and slow enough that no place brightens more than twice
 within a second (W3C's WCAG 2.1, criterion 2.3.1, allows three flashes):
-:func:`nearest_third` for water that runs one way, the unit test, with the page's own
-pattern, for the start, the turn and the change to rock. The turn sets the speed: at 90
+the unit test shows it for water that runs one way, and with the page's own pattern for
+the start, the turn and the change to rock. The turn sets the speed: at 90
 units a second some places met three flecks within 0.97 s.
 
 **What it leaves out.** All directions but two; the water's speed, contrast and size;
@@ -140,14 +140,6 @@ def fallen(look: Look, at_s: float) -> float:
     fell = min(at_s, look.down_s)
     climbed = min(max(0.0, at_s - look.down_s), look.up_s)
     return SPEED * (fell - climbed)
-
-
-def nearest_third() -> float:
-    """How close three flecks of a column can follow one another, the first's edge to the
-    third's: two parts of the column less the room a fleck has in its own. Further than
-    the water falls in a second, so while it runs one way no place meets three in one."""
-    room = PERIOD / FLECKS
-    return 2 * room - (room - LEAST_FLECK)
 
 
 @dataclass(frozen=True)

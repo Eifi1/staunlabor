@@ -432,7 +432,7 @@ export const PeopleView = memo(function PeopleView({ start }: { start: Setup }) 
       <Words x={x(0.83)} y={y(2.05)} fill={hue(HOOP_HUE)}>
         {c("chosen")}
       </Words>
-      <Words x={x(0.62)} y={y(1.25)} fill={hue(PUSH_HUE)}>
+      <Words x={x(0.62)} y={y(1.25)}>
         {c("least")}
       </Words>
       {[60, 80, 100, 120].map((cm) => (

@@ -165,7 +165,10 @@ def _most_a_second(times: list[float]) -> int:
 
 
 def test_no_place_in_the_picture_brightens_more_than_twice_a_second():
-    assert m.nearest_third() == 99.0 > m.SPEED
+    # Three flecks of a column follow one another, the first's edge to the third's, no closer than two parts of
+    # the column less the room a fleck has in its own: further than the water falls in a second.
+    room = m.PERIOD / m.FLECKS
+    assert 2 * room - (room - m.LEAST_FLECK) == 99.0 > m.SPEED
     # And on average hardly more than once.
     a_second = m.FLECKS * m.SPEED / m.PERIOD
     assert f"{a_second:.1f}" == "1.1"
