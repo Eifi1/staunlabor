@@ -299,6 +299,7 @@ import {
 } from "lucide-react";
 import { exhibitModule, exhibitModules } from "./exhibit-module";
 import { LATEST_MODULES } from "./exhibit-modules-latest";
+import { TWENTIETH_MODULES } from "./exhibit-modules-twentieth";
 
 export const EXHIBIT_MODULES = exhibitModules({
   chair: exhibitModule(() => import("./chair-page"), "Chair", Armchair),
@@ -582,4 +583,5 @@ export const EXHIBIT_MODULES = exhibitModules({
   matching: exhibitModule(() => import("./matching-page"), "Matching", BriefcaseBusiness),
   seats: exhibitModule(() => import("./seats-page"), "Seats", Vote),
   ...LATEST_MODULES,
+  ...TWENTIETH_MODULES,
 });

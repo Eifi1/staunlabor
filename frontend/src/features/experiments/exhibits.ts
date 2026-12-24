@@ -790,6 +790,12 @@ export const EIGHTEENTH_SERIES = "2026-12-24";
  */
 export const NINETEENTH_SERIES = "2026-12-24";
 
+/**
+ * The day the twentieth series ships (`docs/plan.md`, "The twentieth
+ * series"): a hundred exhibits, most for the smallest topics, no new topic. Provisional until they ship.
+ */
+export const TWENTIETH_SERIES = "2026-12-24";
+
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
   {
@@ -3124,6 +3130,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: [],
     since: NINETEENTH_SERIES,
   },
+  // The twentieth series: from TWENTIETH_SERIES on.
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

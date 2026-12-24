@@ -299,6 +299,7 @@ from staunlabor.domain.checks import (
     zebra,
 )
 from staunlabor.domain.checks._catalogue_latest import LATEST_CASES
+from staunlabor.domain.checks._catalogue_twentieth import TWENTIETH_CASES
 
 CASES: dict[str, tuple[Case, ...]] = {
     "acoustic": acoustic.CASES,
@@ -582,4 +583,5 @@ CASES: dict[str, tuple[Case, ...]] = {
     "yeast": yeast.CASES,
     "zebra": zebra.CASES,
     **LATEST_CASES,
+    **TWENTIETH_CASES,
 }
