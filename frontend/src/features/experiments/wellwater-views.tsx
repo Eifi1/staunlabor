@@ -106,7 +106,7 @@ function LandWords({ place }: { place: number }) {
       <text x={landX(2.4)} y={LAND.height - 8} textAnchor="middle">
         {w("clay")}
       </text>
-      <text x={landX(line)} y={landY(naturalM(line)) - 6} fontSize={11} textAnchor="middle">
+      <text x={landX(line)} y={landY(naturalM(line)) - 6} fontSize={13} textAnchor="middle">
         {w("head")}
       </text>
     </g>

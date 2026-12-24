@@ -32,6 +32,8 @@ describe("a nudge, years ahead", () => {
     expect(legends()).toHaveLength(13);
     expect(await screen.findByText(hits("87 s", "32"))).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: P.likes.late })).toBeChecked();
+    // The probe that would be heavy enough for the same ten years.
+    expect(screen.getByText(P.enough_kg).closest(".\\@container")).toHaveTextContent(/1[,']?900/);
     // The rule with the 3 beside the measured 33 minutes, worked out by the port.
     expect(screen.getByText(fill(X.sweet.dimorphos, { minutes: "32.8" }))).toBeInTheDocument();
   });

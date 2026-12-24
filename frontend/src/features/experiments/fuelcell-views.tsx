@@ -207,7 +207,7 @@ export function CellView({ shown, cells, round }: { shown: FuelcellFigures; cell
 // ── the curve ────────────────────────────────────────────────────────────────
 
 /** The chart in its own units; its voltage ends a little over the hydrogen's whole energy. */
-const CHART = { width: 440, height: 306, left: 40, right: 424, top: 22, base: 200, most: 1.55 };
+const CHART = { width: 440, height: 314, left: 40, right: 424, top: 22, base: 200, most: 1.55 };
 const POINTS = 90;
 /** The steps between the current's ticks, A, and how many ticks fit. */
 const TICKS = [1, 2, 5, 10, 20] as const;

@@ -252,6 +252,7 @@ function DiscPlay({ start }: { start: DiscRequest }) {
           <IconAction
             icon={Dices}
             label={p("dice")}
+            variant="secondary"
             onClick={() => setCourse(begin({ ...setup, seed: Math.floor(Math.random() * (MOST_SEED + 1)) }))}
           />
           <Button variant="secondary" size="sm" disabled={done} onClick={toTheEnd}>

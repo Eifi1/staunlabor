@@ -4,7 +4,7 @@
  * carotenes to choose; the chain that grows; the dye's amount; the check cases' "Set it
  * up"; the preview.
  *
- * Read for a reader who asked for reduced motion, so the chain stands until Run is
+ * Read for a reader who asked for reduced motion, so the chain stands until Start is
  * pressed.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -83,7 +83,7 @@ describe("why carrots are orange", () => {
   it("lets the chain grow, and starts short again", { timeout: 180_000 }, async () => {
     renderWithProviders(<DyecolourPage />);
     await sceneView();
-    act(() => fireEvent.click(screen.getByRole("button", { name: "Run" })));
+    act(() => fireEvent.click(screen.getByRole("button", { name: "Start" })));
     await waitFor(() => expect(status()).not.toBe(START), { timeout: 60_000 });
     act(() => fireEvent.click(screen.getByRole("button", { name: "Start again" })));
     await waitFor(() => expect(sliderText(X.play.bonds)).toMatch(/^3\b/), { timeout: 60_000 });

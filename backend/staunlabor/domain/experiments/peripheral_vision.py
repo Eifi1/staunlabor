@@ -41,6 +41,10 @@ THUMB_DEG = 2.0
 #: and the median acuity of 35 adults, logMAR, for an E with neighbours. The worst of their eight
 #: directions, one of the two vertical ones, has 1.0 at 10°.
 MEASURED = ((2.5, 0.4), (5.0, 0.5), (7.5, 0.7), (10.0, 0.8), (12.5, 1.0), (15.0, 1.1))
+#: What the page draws beside its own line, angle and arc minutes: the two ends of Anstis's line from 4° on, and
+#: the measured medians as a letter's height, five times the gap of ``10^logMAR`` arc minutes.
+ANSTIS_LINE = tuple((angle, 60 * (ANSTIS[0] * angle + ANSTIS[1])) for angle in (4.0, LINEAR_DEG))
+MEASURED_ARCMIN = tuple((angle, FOVEA_ARCMIN * 10**log_mar) for angle, log_mar in MEASURED)
 #: The page, half its width and half its height, mm, and the bare edge round its letters.
 HALF_PAGE_MM = (100.0, 70.0)
 EDGE_MM = 5.0
@@ -101,16 +105,6 @@ def threshold_arcmin(angle_deg: float) -> float:
 def acuity(angle_deg: float) -> float:
     """The acuity as a share of the one straight ahead: ``E₂/(E₂ + E)``."""
     return E2_DEG / (E2_DEG + angle_deg)
-
-
-def anstis_arcmin(angle_deg: float) -> float:
-    """Anstis's own line in arc minutes, for 4° to 30°."""
-    return 60 * (ANSTIS[0] * angle_deg + ANSTIS[1])
-
-
-def measured_arcmin(log_mar: float) -> float:
-    """A letter's height for an acuity in logMAR: five times the gap of ``10^logMAR`` arc minutes."""
-    return FOVEA_ARCMIN * 10**log_mar
 
 
 def angle_deg(size_mm: float, distance_cm: float) -> float:

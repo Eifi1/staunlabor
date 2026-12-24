@@ -4,8 +4,11 @@
  * explained; just above freezing at first; without the lamp far below it;
  * nobody at all; behind solid ice; a wall too thick, which melts; a check
  * case's "Set it up"; the big fire until the wall stops melting; and the preview.
+ *
+ * The melting runs on frames stepped by hand: the kit takes at most 50 ms a
+ * frame, so on a busy machine the wall's days would outlast any real wait.
  */
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
@@ -19,8 +22,35 @@ const said = (text: string) => waitFor(() => expect(screen.getByText(text)).toBe
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const scene = () => screen.findByRole("img", { name: P.view_scene });
 
+/** Steps the browser's frames by hand, each drawn before the next: `run(n)` plays `n` of a twentieth of a second. */
+function frames() {
+  let next: FrameRequestCallback | null = null;
+  let now = 1000;
+  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+    next = callback;
+    return 1;
+  });
+  vi.stubGlobal("cancelAnimationFrame", () => {
+    next = null;
+  });
+  return (n: number) => {
+    for (let i = 0; i < n; i += 1) {
+      act(() => {
+        const callback = next;
+        next = null;
+        now += 50;
+        callback?.(now);
+      });
+    }
+  };
+}
+
 beforeEach(() => {
   mockExperiments();
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
 });
 
 describe("how snow keeps one warm", () => {
@@ -75,14 +105,15 @@ describe("how snow keeps one warm", () => {
     await said(fill(S.cold, { air: "−25.5", warmer: "14.5" }));
   });
 
-  it("melts under the big fire until the wall lets out all the heat", { timeout: 180_000 }, async () => {
+  it("melts under the big fire until the wall lets out all the heat", async () => {
+    const run = frames();
     renderWithProviders(<IglooPage />);
     const view = await scene();
     press(P.play.big_fire);
     await said(fill(S.melting, { air: "16.5" }));
-    await waitFor(() => expect(screen.getByText(fill(S.settled, { left: "7.4" }))).toBeInTheDocument(), {
-      timeout: 60_000,
-    });
+    // Twelve days at a day a second.
+    run(13 * 20);
+    await said(fill(S.settled, { left: "7.4" }));
     expect(view.querySelectorAll("[data-began]")).toHaveLength(1);
   });
 

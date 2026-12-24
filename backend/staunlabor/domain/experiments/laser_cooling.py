@@ -233,7 +233,7 @@ def later(setup: Setup, before: Cloud, steps: int) -> Cloud:
             for i in range(3):
                 kick = recoil * math.sqrt((met[i] + followed[i] + sent) * STEP_S)
                 sign = 1 if draw() < 0.5 else -1
-                speed[i] += recoil * (followed[i] - met[i]) * STEP_S + sign * kick
+                speed[i] += push_m_s2(setup, speed[i]) * STEP_S + sign * kick
                 place[i] += speed[i] * STEP_S
     return Cloud(
         tuple((x, y, z) for x, y, z in places),

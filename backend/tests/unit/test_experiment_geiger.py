@@ -28,7 +28,7 @@ def test_the_page_starts_with_two_particles_a_second_and_no_dead_time():
 
 
 def test_the_first_minute_has_105_clicks_and_a_pause_of_more_than_three_seconds():
-    whole = engine.so_far(FIRST, 60)
+    whole = engine.so_far(FIRST, 60, PAGE)
     assert (whole.clicks, whole.lost) == (105, 0)
     assert whole.longest_s is not None and f"{whole.longest_s:.1f}" == "3.2"
     assert whole.shortest_s is not None and whole.shortest_s < 0.001
@@ -55,7 +55,7 @@ def test_drawn_minutes_have_the_closed_forms_mean_scatter_and_gaps(counter: engi
     assert statistics.pstdev(clicks) == pytest.approx(f.scatter, rel=0.08)
     lost = sum(len(run.lost) for run in runs)
     assert lost / (lost + sum(clicks)) == pytest.approx(f.lost_share, abs=0.005)
-    counts = [sum(c) for c in zip(*(engine.gap_counts(run, 60, counter) for run in runs), strict=True)]
+    counts = [sum(c) for c in zip(*(engine.so_far(run, 60, counter).counts for run in runs), strict=True)]
     for count, share in zip(counts, engine.gap_shares(counter), strict=True):
         assert count / sum(counts) == pytest.approx(share, abs=0.015)
 
@@ -112,9 +112,9 @@ def test_ten_particles_a_second_and_a_tenth_of_a_second_of_dead_time_lose_half()
 def test_evenly_laid_clicks_are_as_many_and_all_their_gaps_are_the_mean():
     run = engine.evenly(PAGE)
     assert len(run.clicks) == 120 and run.lost == () and run.clicks[-1] == 60
-    assert engine.gap_counts(run, 60, PAGE) == [0, 0, 0, 0, 119, *[0] * 12]
+    assert engine.so_far(run, 60, PAGE).counts == (0, 0, 0, 0, 119, *[0] * 12)
     for counter in (engine.Counter(20, 200), engine.Counter(0.5), engine.Counter(7.3, 35)):
-        counts = engine.gap_counts(engine.evenly(counter), 60, counter)
+        counts = engine.so_far(engine.evenly(counter), 60, counter).counts
         assert counts[4] == sum(counts)
 
 
@@ -156,10 +156,10 @@ def test_clicks_that_set_each_other_off_would_scatter_more():
 
 
 def test_a_moment_before_the_second_click_has_no_gap():
-    assert engine.so_far(FIRST, 0) == engine.SoFar(0, 0, None, None, None)
-    first = engine.so_far(FIRST, FIRST.clicks[0])
+    assert engine.so_far(FIRST, 0, PAGE) == engine.SoFar(0, 0, None, None, None, (0,) * 17)
+    first = engine.so_far(FIRST, FIRST.clicks[0], PAGE)
     assert first.clicks == 1 and first.longest_s is None
-    third = engine.so_far(FIRST, FIRST.clicks[2])
+    third = engine.so_far(FIRST, FIRST.clicks[2], PAGE)
     assert third.clicks == 3 and third.longest_from_s in FIRST.clicks[:2]
 
 

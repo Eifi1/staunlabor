@@ -30,9 +30,11 @@ describe("how much light a leaf needs", () => {
   it("draws the leaf, the curve, the day's sum and the colours, every equation explained", async () => {
     renderWithProviders(<LeafPage />);
     await scene();
-    for (const name of [W.view_chart, W.view_balance, W.view_colours]) {
+    for (const name of [W.view_chart, W.view_balance]) {
       expect(screen.getByRole("img", { name })).toBeInTheDocument();
     }
+    // The colours stand in the mathematics, which are folded away until the reader opens them.
+    expect(screen.getByLabelText(W.view_colours)).toBeInTheDocument();
     // Five in the model, one in how it is computed, six check cases.
     expect(legends()).toHaveLength(12);
     expect(said(`${fill(S.night, { g: "1.3" })} ${fill(S.shade_would, { g: "0.5" })}`)).toBe(true);

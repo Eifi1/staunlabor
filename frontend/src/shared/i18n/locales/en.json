@@ -21014,9 +21014,7 @@
         "antibody_dt": "time gained",
         "antibody_k": "how many times as many cells wait",
         "vote_nCA": "ballots on which C stands above A",
-        "vote_nCB": "ballots on which C stands above B",
         "vote_PB": "points of B by the rule 2–1–0",
-        "vote_PC": "points of C by the rule 2–1–0",
         "vote_eB": "number of first places of B",
         "vote_zB": "number of second places of B",
         "vote_p": "share of elections that go round in a circle",
@@ -21396,7 +21394,9 @@
         "wellwater_Lambda": "how strongly the one well acts at the other",
         "wellwater_Q1": "water taken from your well",
         "wellwater_h2": "height of the pressure line at the neighbour’s, without wells",
-        "countersteer_k": "how fast the lean grows"
+        "countersteer_k": "how fast the lean grows",
+        "vote_K": "elections by lot that go round in a circle",
+        "spindryer_n": "speed of the drum"
       },
       "cases": {
         "tornado": {
@@ -40075,7 +40075,7 @@
             "step": "The source asks for h² > 4M and gives M = 191. At the bound h = 2√191 = 27.64. Times I_t/I_s = 1.6546 that is 45.7 rad/s, or 437 turns a minute."
           },
           "broadside": {
-            "title": "Broadside the air brakes with 8.4 N",
+            "title": "Broadside the air brakes with 8.35 N",
             "setting": "27.4 m/s, 30°, no spin, with air.",
             "reads": "The drag of the ball held broadside at the launch's speed.",
             "why": "The coefficient is the mean of the two values measured in the wind tunnel, 0.78 and 0.77.",
@@ -41228,12 +41228,11 @@
             "why": "Checks where the rule changes the winner.",
             "step": "The mountain has 8 first and no second places, the town 6 first and 14 second. From 8 = 6 + 14·g follows g = 1/7. The lake has 7 + 7/7 = 8 then too."
           },
-          "sum": {
-            "title": "Points are comparisons won: 26",
-            "setting": "The ballots from the start: 1, 7, 0, 7, 0 and 6.",
-            "reads": "The town’s votes from both its duels together.",
-            "why": "Checks that 2–1–0 and counting the duels give the same score.",
-            "step": "Whoever stands at the top has two destinations below, in the middle one: 2 points and 1. The town stands above the mountain on 13 ballots and above the lake on 13."
+          "drawn": {
+            "title": "10,000 elections by lot: 5.75 % circles",
+            "setting": "3 voters in each election, 10,000 elections drawn.",
+            "reads": "The calculated share of 5.556 % is in the source’s table. The page draws 575 circles.",
+            "why": "Checks the page’s drawing of lots against the calculation. With so many elections the drawn share lies at most 0.45 percentage points off in 95 % of cases."
           }
         },
         "epicycles": {
@@ -84491,7 +84490,7 @@
         "backwards": "The same reaction runs backwards when a current takes water apart. There 1.23 V is the least, here it is the most:",
         "losses": "As soon as a current flows, some voltage goes missing, for three reasons: the reaction at the platinum needs a push, the skin has a resistance, and at a large current the gases no longer arrive fast enough.",
         "curve": "Three losses come off the highest voltage. The first grows with the logarithm of the current: it is large even at a small current and then rises only slowly. The second grows evenly. The third stays small until the current nearly uses up the supply.",
-        "numbers": "The cell’s four numbers, α, I₀, Rₛ and I_L, come from a master’s thesis at METU in Ankara (2012), fitted to a real cell. The curve meets its twelve readings with a current to within 24 mV. At 6 A the model loses 0.46 V to the reaction, 0.12 V to the skin and 0.01 V to the supply. Without a current the formula does not hold: the reading there was 0.97 V, not 1.20 V.",
+        "numbers": "The cell’s four numbers, α, I₀, Rₛ and the current the supply is enough for, come from a master’s thesis at METU in Ankara (2012), fitted to a real cell. The curve meets its twelve readings with a current to within 24 mV. At 6 A the model loses 0.46 V to the reaction, 0.12 V to the skin and 0.01 V to the supply. Without a current the formula does not hold: the reading there was 0.97 V, not 1.20 V.",
         "share": "The voltage tells which part of the energy becomes electricity. 1.48 V would be all of it. At 6 A, 0.61 V is left, so 41 %; at 1 A it is 53 %, but only 0.8 W.",
         "stack": "One cell gives less than a volt. For more, many are put in a row: 20 of them give 12.3 V and 74 W at 6 A.",
         "round_trip": "Hydrogen is a store here, not a source: pure hydrogen has to be made first. If water is taken apart for it at 1.9 V, a kilogram costs 50.5 kWh. At 6 A this cell gives back 16.3 kWh of that, 32 %.",
@@ -86121,8 +86120,8 @@
         "F": "drag",
         "CD": "drag coefficient",
         "Omega": "angular speed of the two circular motions",
-        "h": "the spin's angular momentum over I_t",
-        "M": "torque per radian over I_t"
+        "h": "the spin's angular momentum, divided by the moment of inertia across",
+        "M": "torque per radian, divided by the moment of inertia across"
       }
     },
     "disc": {
@@ -87879,7 +87878,7 @@
       },
       "sweet": {
         "late": "The current comes too late, and that is just what lifts the train. When the car runs slowly, the current is strongest below the upright magnets. There the field goes straight down or up through the wire, and the force acts only along the track: it brakes. When the car runs fast, the sluggish coils cannot keep up. The current is strongest only a quarter of a wave later, below the level magnets. There the field runs along the track, and the force points up.",
-        "numbers": "At a third of v_t the coils carry 10 % of the limit and brake with 30 %. At v_t both are the same, 50 % each. At eight times v_t it is 98 % and 12 %.",
+        "numbers": "At 3.6 km/h the coils reach half of their greatest lift and brake just as hard, 50 % each. At a third of this speed they carry 10 % and brake with 30 %. At eight times the speed it is 98 % and 12 %.",
         "halbach": "The magnets, too, are cleverly arranged. Each is turned by 90° against its neighbour. So their fields add up below, where the coils are, and nearly cancel above. This is called a Halbach array."
       },
       "symbols": {
@@ -88695,8 +88694,8 @@
         "title": "Let the island fill up",
         "hint": "Wait until the number of kinds stops rising. Then make the island ten times as large and count again. Halve a full island and see how long it takes until one notices.",
         "again": "New dice",
-        "ten": "Ten times as large",
-        "half": "Half as large",
+        "ten": "Area × 10",
+        "half": "Area ÷ 2",
         "speed": "Years a second",
         "area": "Area of the island",
         "area_hint": "On a large island each kind has more animals or plants. That is why a kind dies out there more rarely. In the model the area acts in this way only. The island is not drawn to scale.",
@@ -89110,7 +89109,7 @@
         "f": "share of fat in the weight",
         "c": "heat capacity of the body, 3500 J/(kg K)",
         "T": "temperature of the body",
-        "G": "warmth lost per degree of difference, V divided by 37 °C − T_L",
+        "G": "warmth lost per degree of difference, V divided by the difference between 37 °C and the air",
         "tau": "time constant of cooling",
         "Mw": "mass from which rest is enough",
         "V1": "warmth the air takes from an animal of 1 kg"
@@ -89493,7 +89492,7 @@
         "title": "And with hundreds of digits?",
         "hint": "Padlocks this long cannot be worked open here, only estimated. Lengthen the number n and compare Anna's work with the burglar's.",
         "caption": "Every mark higher up stands for many more noughts. Anna's line stays almost on the ground; the line for dividing climbs with every digit.",
-        "length": "Digits of n",
+        "length": "Length of n in digits",
         "length_hint": "A number of 2048 bits, a usual length, has 617 digits.",
         "by_dividing": "burglar, dividing",
         "by_1978": "burglar, best method of 1978",
@@ -91707,8 +91706,8 @@
           "tiny": "under 0.1 mm",
           "chain": "The bare rope hangs in the chain line. At the ring it is {{half}}% of the sag above its lowest point; a parabola would be at {{quarter}}% there.",
           "parabola": "The rope itself weighs nothing, only the road does: it hangs in the parabola, at the ring at exactly {{half}}% of the sag. A bare rope would hang up to {{chain}} lower.",
-          "between": "Rope and road both weigh: the rope hangs between the two curves, at the ring at {{half}}% of the sag. It is at most {{gap}} below the parabola, a bare rope {{chain}}.",
-          "flat": "Stretched this flat, both curves are almost the same, with a road or without: a bare rope would hang at most {{chain}} below the parabola. But the pull is large."
+          "between": "Rope and road both weigh: the rope hangs between the two curves, at the ring at {{half}}% of the sag. Its greatest distance from the parabola: {{gap}}; for a bare rope, {{chain}}.",
+          "flat": "Stretched this flat, both curves are almost the same, with a road or without. Greatest distance of a bare rope from the parabola: {{chain}}. But the pull is large."
         }
       },
       "scene": {

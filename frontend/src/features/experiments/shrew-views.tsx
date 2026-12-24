@@ -254,7 +254,7 @@ function LogChart({ frame, name, children }: { frame: Frame; name: string; child
             <text
               x={xOf(10 ** e)}
               y={PLOT.foot + 13}
-              fontSize={9}
+              fontSize={10.5}
               textAnchor={e === XS[1] ? "end" : "middle"}
               className="fill-current"
             >
@@ -273,15 +273,15 @@ function LogChart({ frame, name, children }: { frame: Frame; name: string; child
             stroke="currentColor"
             opacity={0.15}
           />
-          <text x={PLOT.left - 4} y={yOf(10 ** e, ys) + 3} fontSize={9} textAnchor="end" className="fill-current">
+          <text x={PLOT.left - 4} y={yOf(10 ** e, ys) + 3} fontSize={10.5} textAnchor="end" className="fill-current">
             {tick(10 ** e)}
           </text>
         </g>
       ))}
-      <text x={PLOT.right} y={PLOT.height - 8} fontSize={9} textAnchor="end" className="fill-current">
+      <text x={PLOT.right} y={PLOT.height - 8} fontSize={10.5} textAnchor="end" className="fill-current">
         {xTitle}
       </text>
-      <text x={8} y={11} fontSize={9} className="fill-current">
+      <text x={8} y={12} fontSize={10.5} className="fill-current">
         {yTitle}
       </text>
       {children}
@@ -303,7 +303,7 @@ function LegendRow({ x, row, label, children }: { x: number; row: number; label:
   return (
     <g transform={`translate(${x} ${PLOT.top + 13 + 13 * row})`}>
       {children}
-      <text x={24} y={3} fontSize={9} className="fill-current">
+      <text x={24} y={3} fontSize={10.5} className="fill-current">
         {label}
       </text>
     </g>

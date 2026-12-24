@@ -24911,7 +24911,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     crossing: {
-      tex: String.raw`d^{*} = \min_{\alpha}\, \max\!\left(\frac{0.61\,\lambda}{\alpha},\ C_s\,\alpha^3\right)`,
+      tex: String.raw`d^{*} = \min_{\alpha}\, \max\!\left(\tfrac{0.61\,\lambda}{\alpha},\, C_s\,\alpha^3\right)`,
       symbols: [
         { tex: "d^{*}", key: "electronmicroscope_dbest", unit: "m" },
         { tex: String.raw`\alpha`, key: "electronmicroscope_alpha", unit: "rad" },
@@ -25031,7 +25031,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       symbols: [{ tex: String.raw`\bar k`, key: "changeblind_kbar" }],
     },
     forgets: {
-      tex: String.raw`\bar k_z = \sum_{i=1}^{\infty} i\,p\,(1 - p)^{i - 1} = \frac{1}{p}, \qquad p = \frac{4}{48}`,
+      tex: String.raw`\begin{gathered} \bar k_z = \sum_{i=1}^{\infty} i\,p\,(1 - p)^{i - 1} = \frac{1}{p} \\ p = \frac{4}{48} \end{gathered}`,
       symbols: [
         { tex: String.raw`\bar k_z`, key: "changeblind_kz" },
         { tex: "p", key: "changeblind_p" },
@@ -25057,7 +25057,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     spin_bicycle: {
-      tex: String.raw`\frac{2\,m\,r}{M\,h} = \frac{2 \cdot 0.87 \cdot 0.33}{100 \cdot 1.25} = 0.0046`,
+      tex: String.raw`\begin{aligned} \frac{2\,m\,r}{M\,h} &= \frac{2 \cdot 0.87 \cdot 0.33}{100 \cdot 1.25} \\ &= 0.0046 \end{aligned}`,
       symbols: [
         { tex: "m", key: "countersteer_m", unit: "kg" },
         { tex: "r", key: "countersteer_r", unit: "m" },
@@ -25083,7 +25083,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     forced: {
-      tex: String.raw`\begin{aligned} |\varphi| &= \delta\,\frac{A}{G}\,(\cosh k t - 1) \\ &\quad + \delta\,\frac{B}{k\,I}\,\sinh k t, \quad k = \sqrt{G/I} \end{aligned}`,
+      tex: String.raw`\begin{aligned} |\varphi| &= \delta\,\frac{A}{G}\,(\cosh k t - 1) \\ &\quad + \delta\,\frac{B}{k\,I}\,\sinh k t \\ k &= \sqrt{G/I} \end{aligned}`,
       symbols: [
         { tex: String.raw`\varphi`, key: "countersteer_phi", unit: "rad" },
         { tex: String.raw`\delta`, key: "countersteer_delta", unit: "rad" },
@@ -25200,7 +25200,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     peak: {
-      tex: String.raw`A(f) = 2.6\,(0.0192 + 0.114\,f)\,e^{-(0.114\,f)^{1.1}}`,
+      tex: String.raw`\begin{aligned} A(f) &= 2.6\,(0.0192 + 0.114\,f) \\ &\quad \cdot e^{-(0.114\,f)^{1.1}} \end{aligned}`,
       symbols: [
         { tex: "A", key: "hybrid_A" },
         { tex: "f", key: "hybrid_f", unit: "1/°" },
@@ -25215,7 +25215,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     lines: {
-      tex: String.raw`\begin{aligned} f &= \frac{k_2}{2\arctan(S/2D)} \\ A(f) &= 2.6\,(0.0192 + 0.114\,f)\,e^{-(0.114\,f)^{1.1}} \end{aligned}`,
+      tex: String.raw`\begin{aligned} f &= \frac{k_2}{2\arctan(S/2D)} \\ A(f) &= 2.6\,(0.0192 + 0.114\,f) \\ &\quad \cdot e^{-(0.114\,f)^{1.1}} \end{aligned}`,
       symbols: [
         { tex: "f", key: "hybrid_f", unit: "1/°" },
         { tex: "k_2", key: "hybrid_k2" },
@@ -25308,7 +25308,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   shrew: {
     food: {
-      tex: String.raw`\log(q + 1) = 0.4773 - 0.0141\,W`,
+      tex: String.raw`\begin{aligned} \log(q + 1) &= 0.4773 \\ &\quad - 0.0141\,W \end{aligned}`,
       symbols: [
         { tex: "q", key: "shrew_q" },
         { tex: "W", key: "shrew_W", unit: "g" },
@@ -25657,7 +25657,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   spindryer: {
     pull: {
-      tex: String.raw`F = m_u\,R\,\omega^2 = 0.5 \cdot 0.25 \cdot \left(\frac{2\pi \cdot 1400}{60}\right)^2`,
+      tex: String.raw`\begin{aligned} F &= m_u\,R\,\omega^2 \\ &= 0.5 \cdot 0.25 \cdot \left(\frac{2\pi \cdot 1400}{60}\right)^2 \end{aligned}`,
       symbols: [
         { tex: "F", key: "spindryer_F", unit: "N" },
         { tex: "m_u", key: "spindryer_mu", unit: "kg" },
@@ -25683,7 +25683,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     swing: {
-      tex: String.raw`X = \frac{m_u R}{m} \cdot \frac{r^2}{\sqrt{(1 - r^2)^2 + (2 \zeta r)^2}}`,
+      tex: String.raw`\begin{aligned} X &= \frac{m_u R}{m} \\ &\quad\cdot \frac{r^2}{\sqrt{(1 - r^2)^2 + (2 \zeta r)^2}} \end{aligned}`,
       symbols: [
         { tex: "X", key: "spindryer_X", unit: "m" },
         { tex: "m_u", key: "spindryer_mu", unit: "kg" },
@@ -25694,7 +25694,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     share: {
-      tex: String.raw`F_T = m_u R\,\omega^2 \cdot \sqrt{\frac{1 + (2 \zeta r)^2}{(1 - r^2)^2 + (2 \zeta r)^2}}`,
+      tex: String.raw`\begin{aligned} F_T &= m_u R\,\omega^2 \\ &\quad\cdot \sqrt{\frac{1 + (2 \zeta r)^2}{(1 - r^2)^2 + (2 \zeta r)^2}} \end{aligned}`,
       symbols: [
         { tex: "F_T", key: "spindryer_FT", unit: "N" },
         { tex: "m_u", key: "spindryer_mu", unit: "kg" },
@@ -25931,12 +25931,11 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       tex: String.raw`8 = 6 + 14\,g \;\Rightarrow\; g = \tfrac{1}{7}`,
       symbols: [{ tex: "g", key: "vote_g" }],
     },
-    sum: {
-      tex: String.raw`P_C = n_{CA} + n_{CB} = 13 + 13`,
+    drawn: {
+      tex: String.raw`\frac{K}{10\,000} = \frac{575}{10\,000} \approx p_3`,
       symbols: [
-        { tex: "P_C", key: "vote_PC" },
-        { tex: "n_{CA}", key: "vote_nCA" },
-        { tex: "n_{CB}", key: "vote_nCB" },
+        { tex: "K", key: "vote_K" },
+        { tex: "p_3", key: "vote_p" },
       ],
     },
   },
@@ -26022,7 +26021,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   bandit: {
     pick: {
-      tex: String.raw`P_m = \sum_{k=m}^{2m-1} \binom{2m-1}{k}\, q^k\,(1-q)^{2m-1-k}`,
+      tex: String.raw`\begin{aligned} P_m &= \sum_{k=m}^{2m-1} \binom{2m-1}{k} \\ &\quad \cdot q^k\,(1-q)^{2m-1-k} \end{aligned}`,
       symbols: [
         { tex: "P_m", key: "bandit_Pm" },
         { tex: "m", key: "bandit_m" },
@@ -26039,7 +26038,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     best: {
-      tex: String.raw`V(m) = \Delta\,m + \Delta\,(N - 2m)\,P_m \to \min`,
+      tex: String.raw`\begin{gathered} V(m) = \Delta\,m + \Delta\,(N - 2m)\,P_m \\ V(m) \to \min \end{gathered}`,
       symbols: [
         { tex: "V", key: "bandit_V" },
         { tex: String.raw`\Delta`, key: "bandit_gap" },
@@ -26079,7 +26078,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   misjudge: {
     observer: {
-      tex: String.raw`\begin{aligned} F &= \frac{A\,\sigma\,c\,(1 - e^{-w^2(1 + c^2)/2\sigma^2})}{(1 + c^2)\,\sqrt{\pi/2}\;\operatorname{erf}(w/\sigma\sqrt{2})} \\ c &= \cos\frac{\alpha}{2} \end{aligned}`,
+      tex: String.raw`\begin{aligned} F &= \frac{A\,\sigma\,c}{\sqrt{\pi/2}} \\ &\quad\cdot \frac{1 - e^{-w^2(1 + c^2)/2\sigma^2}}{(1 + c^2)\,\operatorname{erf}(w/\sigma\sqrt{2})} \\ c &= \cos\frac{\alpha}{2} \end{aligned}`,
       symbols: [
         { tex: "F", key: "misjudge_F", unit: "%" },
         { tex: "A", key: "misjudge_A" },
@@ -26164,7 +26163,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     round: {
-      tex: String.raw`\begin{aligned} \frac{4\pi r^2 - 2 \cdot 2\pi r h}{4\pi r^2} &= \sin\beta = \frac{1}{2} \\ h &= r\,(1 - \sin\beta) \end{aligned}`,
+      tex: String.raw`\begin{aligned} \sin\beta &= \frac{4\pi r^2 - 2 \cdot 2\pi r h}{4\pi r^2} = \frac{1}{2} \\ h &= r\,(1 - \sin\beta) \end{aligned}`,
       symbols: [
         { tex: "r", key: "disc_r", unit: "R" },
         { tex: "h", key: "disc_h", unit: "R" },
@@ -26190,7 +26189,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   dyecolour: {
     phytoene: {
-      tex: String.raw`\frac{1}{\lambda} = \frac{V_0}{h\,c}\left(1 - \frac{1}{N}\right) + \frac{h\,(N + 1)}{8\,m\,c\,L^2}`,
+      tex: String.raw`\begin{aligned} \frac{1}{\lambda} = {}&\frac{V_0}{h\,c}\left(1 - \frac{1}{N}\right) \\ &+ \frac{h\,(N + 1)}{8\,m\,c\,L^2} \end{aligned}`,
       symbols: [
         { tex: String.raw`\lambda`, key: "dyecolour_lambda", unit: "m" },
         { tex: "V_0", key: "dyecolour_V0", unit: "J" },
@@ -26202,7 +26201,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     lycopene: {
-      tex: String.raw`\frac{1}{\lambda} = \frac{V_0}{h\,c}\left(1 - \frac{1}{N}\right) + \frac{h\,(N + 1)}{8\,m\,c\,L^2}`,
+      tex: String.raw`\begin{aligned} \frac{1}{\lambda} = {}&\frac{V_0}{h\,c}\left(1 - \frac{1}{N}\right) \\ &+ \frac{h\,(N + 1)}{8\,m\,c\,L^2} \end{aligned}`,
       symbols: [
         { tex: String.raw`\lambda`, key: "dyecolour_lambda", unit: "m" },
         { tex: "V_0", key: "dyecolour_V0", unit: "J" },
@@ -26214,7 +26213,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     lutein: {
-      tex: String.raw`\frac{1}{\lambda} = \frac{V_0}{h\,c}\left(1 - \frac{1}{N}\right) + \frac{h\,(N + 1)}{8\,m\,c\,L^2}`,
+      tex: String.raw`\begin{aligned} \frac{1}{\lambda} = {}&\frac{V_0}{h\,c}\left(1 - \frac{1}{N}\right) \\ &+ \frac{h\,(N + 1)}{8\,m\,c\,L^2} \end{aligned}`,
       symbols: [
         { tex: String.raw`\lambda`, key: "dyecolour_lambda", unit: "m" },
         { tex: "V_0", key: "dyecolour_V0", unit: "J" },
@@ -26226,7 +26225,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     kuhn: {
-      tex: String.raw`\frac{1}{\lambda} = \frac{V_0}{h\,c}\left(1 - \frac{1}{N}\right) + \frac{h\,(N + 1)}{8\,m\,c\,L^2}`,
+      tex: String.raw`\begin{aligned} \frac{1}{\lambda} = {}&\frac{V_0}{h\,c}\left(1 - \frac{1}{N}\right) \\ &+ \frac{h\,(N + 1)}{8\,m\,c\,L^2} \end{aligned}`,
       symbols: [
         { tex: String.raw`\lambda`, key: "dyecolour_lambda", unit: "m" },
         { tex: "V_0", key: "dyecolour_V0", unit: "J" },
@@ -26510,7 +26509,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     warm: {
-      tex: String.raw`\begin{aligned} q &= \bigl(1 + k\,(\beta_\mathrm{A} - \beta_\mathrm{K})\,\Delta T\bigr)(1 + \alpha\,\Delta T) \\ m' &= \left(\frac{q}{1 + q} - \frac{1}{2}\right)\frac{4}{k\,\varepsilon_1} \end{aligned}`,
+      tex: String.raw`\begin{aligned} q &= \bigl(1 + k\,(\beta_\mathrm{A} - \beta_\mathrm{K})\,\Delta T\bigr) \\ &\quad \cdot (1 + \alpha\,\Delta T) \\ m' &= \left(\frac{q}{1 + q} - \frac{1}{2}\right)\frac{4}{k\,\varepsilon_1} \end{aligned}`,
       symbols: [
         { tex: "q", key: "straingauge_q" },
         { tex: "k", key: "straingauge_k" },
@@ -26555,7 +26554,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     mean: {
-      tex: String.raw`\frac{5.32 + 5.29 + 5.40 + 5.90}{4} = \frac{1}{4} \sum_{i=1}^{4} \frac{e\,U_i\,\lambda_i}{c}`,
+      tex: String.raw`\begin{gathered} \frac{1}{4} \sum_{i=1}^{4} \frac{e\,U_i\,\lambda_i}{c} \\[4pt] = \frac{5.32 + 5.29 + 5.40 + 5.90}{4} \end{gathered}`,
       symbols: [
         { tex: "e", key: "led_e", unit: "C" },
         { tex: "U_i", key: "led_U", unit: "V" },
@@ -26702,7 +26701,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     single: {
-      tex: String.raw`H = r - \sqrt{r^2 - \left(A + \sqrt{2rh - h^2}\right)^2}`,
+      tex: String.raw`\begin{aligned} H &= r - \Bigl[\, r^2 \\ &\quad - \bigl(A + \sqrt{2rh - h^2}\bigr)^2 \Bigr]^{1/2} \end{aligned}`,
       symbols: [
         { tex: "H", key: "lightningrod_H", unit: "m" },
         { tex: "r", key: "lightningrod_r", unit: "m" },
@@ -26903,7 +26902,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   maglev: {
     power: {
-      tex: String.raw`P = \frac{m\,g\,v}{q} = \frac{40\,000 \cdot 9.807 \cdot 138.9}{200}`,
+      tex: String.raw`\begin{aligned} P &= \frac{m\,g\,v}{q} \\ &= \frac{40\,000 \cdot 9.807 \cdot 138.9}{200} \end{aligned}`,
       symbols: [
         { tex: "P", key: "maglev_P", unit: "W" },
         { tex: "m", key: "maglev_m", unit: "kg" },
@@ -27099,7 +27098,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   noisewall: {
     touch: {
-      tex: String.raw`\Delta L = 10\,\lg\!\left(3 + \frac{40\,\delta}{\lambda}\right),\quad \delta = 0`,
+      tex: String.raw`\begin{gathered} \Delta L = 10\,\lg\!\left(3 + \frac{40\,\delta}{\lambda}\right) \\ \delta = 0 \end{gathered}`,
       symbols: [
         { tex: String.raw`\Delta L`, key: "noisewall_loss", unit: "dB" },
         { tex: String.raw`\delta`, key: "noisewall_delta", unit: "m" },
@@ -27107,7 +27106,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     chart: {
-      tex: String.raw`\Delta L = 10\,\lg N + 13,\quad N = \frac{2\,\delta}{\lambda}`,
+      tex: String.raw`\begin{gathered} \Delta L = 10\,\lg N + 13 \\ N = \frac{2\,\delta}{\lambda} \end{gathered}`,
       symbols: [
         { tex: String.raw`\Delta L`, key: "noisewall_loss", unit: "dB" },
         { tex: "N", key: "noisewall_N" },
@@ -27477,7 +27476,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     modules: {
-      tex: String.raw`D = A^2 - B - C = 25^2 - 235 - 31 = 359`,
+      tex: String.raw`\begin{aligned} D &= A^2 - B - C \\ &= 25^2 - 235 - 31 = 359 \end{aligned}`,
       symbols: [
         { tex: "A", key: "qrcode_A" },
         { tex: "B", key: "qrcode_B" },
@@ -27583,7 +27582,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   ticking: {
     dark: {
-      tex: String.raw`T_\mathrm{d} = R\,C\,\ln\frac{V_\mathrm{s} - V_1}{V_\mathrm{s} - V_2} = 0.75\ \mathrm{s}\cdot\ln 2`,
+      tex: String.raw`\begin{aligned} T_\mathrm{d} &= R\,C\,\ln\frac{V_\mathrm{s} - V_1}{V_\mathrm{s} - V_2} \\ &= 0.75\ \mathrm{s}\cdot\ln 2 \end{aligned}`,
       symbols: [
         { tex: String.raw`T_\mathrm{d}`, key: "ticking_Td", unit: "s" },
         { tex: "R", key: "ticking_R", unit: "Ω" },
@@ -27606,7 +27605,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     stuck: {
-      tex: String.raw`V_\mathrm{s}\,\frac{r}{R + r} = V_1 \ \Rightarrow\ R = r\,\frac{V_\mathrm{s} - V_1}{V_1}`,
+      tex: String.raw`\begin{gathered} V_\mathrm{s}\,\frac{r}{R + r} = V_1 \\ \Rightarrow\ R = r\,\frac{V_\mathrm{s} - V_1}{V_1} \end{gathered}`,
       symbols: [
         { tex: "R", key: "ticking_R", unit: "Ω" },
         { tex: "r", key: "ticking_r", unit: "Ω" },
@@ -27629,7 +27628,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     round: {
-      tex: String.raw`T = \frac{2\pi}{1 - \frac{\mu^2}{16} + \frac{17\,\mu^4}{3072}}, \qquad \mu = 0.5`,
+      tex: String.raw`\begin{gathered} T = \frac{2\pi}{1 - \frac{\mu^2}{16} + \frac{17\,\mu^4}{3072}} \\ \mu = 0.5 \end{gathered}`,
       symbols: [
         { tex: "T", key: "ticking_T" },
         { tex: String.raw`\mu`, key: "ticking_mu" },
@@ -27771,7 +27770,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     pan: {
-      tex: String.raw`\begin{aligned} R_{\mathrm{pan}} &= \mathrm{Re}\; j\omega\mu_0\pi \int_0^\infty \varphi\, e^{-2\beta z}\, S^2\, \mathrm{d}\beta \\ S &= \sum_i a_i\,J_1(a_i\beta) \end{aligned}`,
+      tex: String.raw`\begin{aligned} &R_{\mathrm{pan}} = \mathrm{Re}\; j\omega\mu_0\pi \\ &\quad \cdot \int_0^\infty \varphi\, e^{-2\beta z}\, S^2\, \mathrm{d}\beta \\ &S = \sum_i a_i\,J_1(a_i\beta) \end{aligned}`,
       symbols: [
         { tex: String.raw`R_{\mathrm{pan}}`, key: "inductionhob_Rpan", unit: "Ω" },
         { tex: String.raw`\omega`, key: "inductionhob_omega", unit: "rad/s" },
@@ -27839,7 +27838,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     origin: {
-      tex: String.raw`t = \frac{\Delta t}{T_2}\Big/\Big(\frac{1}{T_2} - \frac{1}{T_1}\Big) = \Delta t\,\frac{T_1}{T_1 - T_2}`,
+      tex: String.raw`\begin{aligned} t &= \frac{\Delta t}{T_2}\Big/\Big(\frac{1}{T_2} - \frac{1}{T_1}\Big) \\ &= \Delta t\,\frac{T_1}{T_1 - T_2} \end{aligned}`,
       symbols: [
         { tex: "t", key: "swell_t", unit: "s" },
         { tex: String.raw`\Delta t`, key: "swell_dt", unit: "s" },

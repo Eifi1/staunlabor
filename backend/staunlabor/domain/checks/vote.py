@@ -1,7 +1,7 @@
 """Three counts, three winners, checked: Condorcet's 81 ballots by points and the 21 ballots of the page's start in a
 duel, as the Stanford Encyclopedia of Philosophy counts them; the share of circles among elections by lot for three and
-for 101 voters, as Wikipedia tables it; the worth of a second place that turns the start's result, and the points as the
-ballots won in the duels (both derived).
+for 101 voters, as Wikipedia tables it; the elections the page draws by lot against the same table; and the worth of a
+second place that turns the start's result (derived).
 
 The expected values are the sources' numbers or worked out here from their rankings, not by the engine's counting.
 """
@@ -33,12 +33,6 @@ _SCORES = Source(
     quote="A scoring rule is any method that calculates a score based on weights assigned to candidates according to where "
     "they fall in the voters’ rankings.",
 )
-_DUELS = Source(
-    cite="Wikipedia, “Borda count”, §Ballot",
-    url="https://en.wikipedia.org/wiki/Borda_count",
-    quote="Each candidate is assigned a number of points from each ballot equal to the number of candidates to whom he or "
-    "she is preferred.",
-)
 _LOT = Source(
     cite="Wikipedia, “Condorcet paradox”, §Impartial culture model",
     url="https://en.wikipedia.org/wiki/Condorcet_paradox",
@@ -59,6 +53,11 @@ def _turns() -> float:
     turns = engine.figures(engine.Setup()).turns_at
     assert turns is not None
     return turns
+
+
+def _drawn(voters: int) -> int:
+    """The circles in all the elections the page can draw."""
+    return sum(engine.cycles_drawn(voters, batch) for batch in range(engine.MOST_ELECTIONS // engine.BATCH))
 
 
 CASES: tuple[Case, ...] = (
@@ -112,14 +111,14 @@ CASES: tuple[Case, ...] = (
         setting=_setting(),
     ),
     Case(
-        key="sum",
-        unit="",
-        # C is above A on 13 ballots, above B on 7 + 6 = 13.
-        expected=lambda: 13.0 + 13.0,
-        measured=lambda: float(engine.figures(engine.Setup()).points[2]),
-        tolerance=1e-9,
-        sources=(_START, _DUELS),
-        derived=True,
-        setting=_setting(),
+        key="drawn",
+        unit="%",
+        expected=lambda: 5.556,
+        # The page's own elections, drawn from its fixed start: 575 circles in 10 000.
+        measured=lambda: 100 * _drawn(3) / engine.MOST_ELECTIONS,
+        # Drawn by lot: 0.45 points, 8.1 % of the share, are what 95 of 100 such series keep to.
+        tolerance=0.081,
+        sources=(_LOT,),
+        setting=_setting(voters=3),
     ),
 )

@@ -59,6 +59,7 @@ export interface InductionhobFigures {
   coil_w: number;
   share: number;
   boil_s: number;
+  far_share: number;
 }
 
 /** The engine's `Setup.__post_init__`: the same bounds, the same refusals. */
@@ -164,5 +165,6 @@ export function figures(s: Setup): InductionhobFigures {
     coil_w: amps * amps * coil,
     share: pan / (pan + coil),
     boil_s: (WATER_KG * WATER_J_KG_K * (BOIL_C - COLD_C)) / heat,
+    far_share: currentShare(s, 1),
   };
 }

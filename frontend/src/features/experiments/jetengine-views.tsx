@@ -245,7 +245,7 @@ export function PowerView({ shown }: { shown: JetFigures }) {
 
 // ── the charts ───────────────────────────────────────────────────────────────
 
-const CHART = { width: 440, height: 250, left: 44, right: 424, top: 26, base: 204 };
+const CHART = { width: 440, height: 250, left: 44, right: 418, top: 26, base: 204 };
 type Tick = readonly number[];
 
 /** A chart's frame: the grid, the axes with their numbers and words. */

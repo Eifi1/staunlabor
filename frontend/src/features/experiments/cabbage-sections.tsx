@@ -74,7 +74,7 @@ export function CabbageComputed() {
   return (
     <>
       <Equation
-        tex={String.raw`x_i = \frac{r_i}{r_0 + r_1 + r_2 + r_3}, \quad r_0 = 1, \quad r_i = r_{i-1}\,10^{\,\mathrm{pH} - \mathrm{p}K_i}`}
+        tex={String.raw`\begin{gathered} x_i = \frac{r_i}{r_0 + r_1 + r_2 + r_3} \\ r_0 = 1, \quad r_i = r_{i-1}\,10^{\,\mathrm{pH} - \mathrm{p}K_i} \end{gathered}`}
         reads={p("computed.shares")}
         symbols={[
           symbol("x_i", "x"),

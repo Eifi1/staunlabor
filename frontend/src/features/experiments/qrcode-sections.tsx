@@ -46,7 +46,7 @@ export function QrcodeModel() {
       />
       <p>{p("model.rule_numbers")}</p>
       <Equation
-        tex={String.raw`u + v = u \oplus v, \qquad \alpha^8 = \alpha^4 + \alpha^3 + \alpha^2 + 1`}
+        tex={String.raw`\begin{gathered} u + v = u \oplus v \\ \alpha^8 = \alpha^4 + \alpha^3 + \alpha^2 + 1 \end{gathered}`}
         reads={p("model.field")}
         symbols={[symbol("u, v", "uv"), symbol(String.raw`\oplus`, "xor"), symbol(String.raw`\alpha`, "alpha")]}
       />
@@ -64,7 +64,7 @@ export function QrcodeModel() {
         ]}
       />
       <Equation
-        tex={String.raw`S_i = r(\alpha^i) = \sum_j e_j\,\alpha^{i j}, \qquad i = 0, \dots, d - 1`}
+        tex={String.raw`\begin{gathered} S_i = r(\alpha^i) = \sum_j e_j\,\alpha^{i j} \\ i = 0, \dots, d - 1 \end{gathered}`}
         reads={p("model.values")}
         symbols={[
           symbol("S_i", "S"),

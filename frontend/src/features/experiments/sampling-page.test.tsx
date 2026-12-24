@@ -46,7 +46,7 @@ describe("how often one must listen", () => {
     expect(legends()).toHaveLength(11);
     expect(status()).toContain(whistle);
     expect(status()).not.toContain(S.quarter);
-    expect(screen.getByText(/32,767 · 23,170 · 0 · -23,171/)).toBeInTheDocument();
+    expect(screen.getByText(/32,767 · 23,170 · 0 · −23,171/)).toBeInTheDocument();
     // There is no sound in jsdom, so nothing can be heard.
     expect(screen.getByRole("switch", { name: E.play.sound })).toBeDisabled();
     expect(screen.getByRole("button", { name: X.play.hear_back })).toBeDisabled();

@@ -67,7 +67,7 @@ function CountEquations() {
         symbols={[symbol(String.raw`\sigma`, "sigma"), symbol("N", "N")]}
       />
       <Equation
-        tex={String.raw`\begin{gathered} m = \frac{r}{1 + r\,\tau} \\ r = \frac{m}{1 - m\,\tau} \end{gathered}`}
+        tex={String.raw`\begin{gathered} m = \frac{r}{1 + r\,\tau} \\[8pt] r = \frac{m}{1 - m\,\tau} \end{gathered}`}
         reads={p("model.dead")}
         symbols={[symbol("m", "m", "1/s"), symbol("r", "r", "1/s"), symbol(String.raw`\tau`, "tau", "s")]}
       />

@@ -24,7 +24,6 @@ import {
   SLOWEST_S,
   evenly,
   figures,
-  gapCounts,
   minute,
   soFar,
   type Counter,
@@ -115,10 +114,11 @@ function GeigerSliders({ counter, onChange }: { counter: Counter; onChange: (nex
   );
 }
 
-function GeigerTiles({ shown, seen, counts }: { shown: GeigerFigures; seen: SoFar; counts: number[] }) {
+function GeigerTiles({ shown, seen }: { shown: GeigerFigures; seen: SoFar }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const p = (key: string, o?: Record<string, string>) => t(`experiments.geiger.play.${key}`, o);
+  const { counts } = seen;
   const gaps = sum(counts);
   const percent = (part: number[]) => (gaps === 0 ? null : (100 * sum(part)) / gaps);
   const chance = (share: number) => p("chance_note", { percent: formatNumber(100 * share, 0, locale) });
@@ -207,13 +207,12 @@ function GeigerPlay({ start, preview = false, paused = false }: { start: GeigerR
   });
 
   const shown = figures(counter);
-  const seen = soFar(run, now);
+  const seen = soFar(run, now, counter);
   const status = useStatus(order, now, seen, shown);
   const scene = <TapeView run={run} counter={counter} seen={seen} now={now} />;
   if (preview) return scene;
 
   const p = (key: string) => t(`experiments.geiger.play.${key}`);
-  const counts = gapCounts(run, now, counter);
   /** Run at the minute's end starts it anew. */
   const runOn = (on: boolean) => {
     if (on && done) setClock(0);
@@ -262,7 +261,7 @@ function GeigerPlay({ start, preview = false, paused = false }: { start: GeigerR
             <figcaption className="text-center text-caption text-muted">{p("caption")}</figcaption>
           </figure>
           <figure className="mx-auto w-full max-w-xl space-y-1" data-no-dock>
-            <GapChart counts={counts} counter={counter} meanGapS={shown.mean_gap_s} />
+            <GapChart counts={seen.counts} counter={counter} meanGapS={shown.mean_gap_s} />
             <figcaption className="text-center text-caption text-muted">
               {t("experiments.geiger.chart.caption")}
             </figcaption>
@@ -274,7 +273,7 @@ function GeigerPlay({ start, preview = false, paused = false }: { start: GeigerR
           </p>
           <GeigerSliders counter={counter} onChange={(next) => setCounter({ ...counter, ...next })} />
           <SoundSwitch checked={soundOn} onChange={setSound} available={available} hint={p("sound_hint")} />
-          <GeigerTiles shown={shown} seen={seen} counts={counts} />
+          <GeigerTiles shown={shown} seen={seen} />
         </div>
       </div>
     </WidgetCard>

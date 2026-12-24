@@ -143,6 +143,12 @@ def test_the_drawn_elections_come_as_near_as_the_page_says():
     assert abs(sum(drawn) / 10_000 - p) < off[1] / 100
 
 
+def test_575_of_the_10_000_elections_drawn_for_three_voters_go_round_in_a_circle():
+    p = e.cycle_share(3)
+    assert sum(e.cycles_drawn(3, batch) for batch in range(100)) == 575
+    assert f"{100 * 1.96 * math.sqrt(p * (1 - p) / 10_000):.2f}" == "0.45"
+
+
 def test_the_engine_refuses_what_is_no_election():
     for votes in ((1, 2, 3), (41, 0, 0, 0, 0, 0), (-1, 1, 1, 1, 1, 1)):
         with pytest.raises(ValueError, match="six orders"):
@@ -165,6 +171,6 @@ def test_what_others_counted_is_quoted_as_the_page_says_it():
 
 
 def test_every_check_case_holds():
-    assert [case.key for case in checks.CASES] == ["duel", "points", "three", "hundred", "worth", "sum"]
+    assert [case.key for case in checks.CASES] == ["duel", "points", "three", "hundred", "worth", "drawn"]
     for case in checks.CASES:
         assert case.measured() == pytest.approx(case.expected(), rel=case.tolerance)

@@ -50,7 +50,7 @@ function PullEquations() {
       />
       <p>{p("model.pull_numbers")}</p>
       <Equation
-        tex={String.raw`F_T\,\sqrt{1 + \mu^2} \le \mu\,W, \qquad W = (M + m)\,g`}
+        tex={String.raw`\begin{gathered} F_T\,\sqrt{1 + \mu^2} \le \mu\,W \\ W = (M + m)\,g \end{gathered}`}
         reads={p("model.slip")}
         symbols={[
           symbol("F_T", "FT", "N"),

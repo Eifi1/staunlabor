@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
-import { landing } from "./simulate/twopoint";
+import { GAP_MM, landing } from "./simulate/twopoint";
 import { useTried } from "./tried";
 import { TwopointPage, TwopointPreview } from "./twopoint-page";
 
@@ -17,6 +17,8 @@ const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
 const says = (text: string) =>
   waitFor(() => expect(screen.getAllByRole("status").map((element) => element.textContent)).toContain(text));
+/** A gap in mm as the slider's place: its track is logarithmic. */
+const track = (mm: number) => Math.log(mm / GAP_MM[0]) / Math.log(GAP_MM[1] / GAP_MM[0]);
 const skin = () => screen.findByRole("img", { name: T.view_skin });
 const pick = (value: string) =>
   act(() => fireEvent.change(screen.getByRole("combobox", { name: T.play.place }), { target: { value } }));
@@ -50,7 +52,7 @@ describe("two points, one touch", () => {
     await says(`${close} ${S.never}`);
     expect(screen.getByTestId("here")).toHaveTextContent(T.scene.one);
     expect(screen.getByTestId("calm")).toBeEmptyDOMElement();
-    setSlider(T.play.gap, "40");
+    setSlider(T.play.gap, track(40));
     await says(`${fill(S.enough, { place: T.places.calf, gap: "40.0" })} ${S.always}`);
     expect(screen.getByRole("img", { name: T.view_places }).querySelectorAll('[data-felt="true"]')).toHaveLength(11);
   });
@@ -59,7 +61,7 @@ describe("two points, one touch", () => {
     renderWithProviders(<TwopointPage />);
     await skin();
     pick("forearm");
-    setSlider(T.play.gap, "10");
+    setSlider(T.play.gap, track(10));
     const close = fill(S.too_close, { place: T.places.forearm, gap: "10.0", needed: "23.5" });
     await says(`${close} ${fill(S.some, { share: "57" })}`);
     // The points stand 1.57 spacings apart: two of the row's numbers apart or only one.

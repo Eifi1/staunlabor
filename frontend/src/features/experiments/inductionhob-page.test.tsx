@@ -66,7 +66,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const reached = (amps: string, coil: string) => fill(S.reached, { amps, pan: formatNumber(1800, 0, "de-CH"), coil });
+const reached = (amps: string, coil: string) => fill(S.reached, { amps, pan: formatNumber(1800, 0, "en"), coil });
 
 describe("the hob that stays cold", () => {
   it("draws the hob, the current and the trick, every equation explained, the steel pan at 1800 W", async () => {

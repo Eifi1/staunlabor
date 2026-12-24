@@ -63,8 +63,6 @@ STEP_S = 0.002
 KEPT = 5
 #: No throw within the bounds lasts longer, s.
 LONGEST_S = 8.0
-#: The spins the page's chart is drawn from, turns a minute.
-CHART_RPM = tuple(range(0, 1001, 50))
 
 _AREA_M2 = math.pi * WIDTH_M**2 / 4
 
@@ -190,11 +188,6 @@ def _lean_rad(throw: Throw, h: float) -> float:
     """``g·cos φ·h/(M·v)``: how far to the side the nose stands on average, at the launch."""
     bend = G_M_S2 * math.cos(math.radians(throw.launch_deg)) / throw.speed_m_s
     return bend * h / _stiffness(throw.speed_m_s)
-
-
-def by_spin(throw: Throw) -> tuple[tuple[float, float], ...]:
-    """How far the same throw goes with each spin of the chart."""
-    return tuple((float(rpm), fly(replace(throw, spin_rpm=float(rpm))).range_m) for rpm in CHART_RPM)
 
 
 @dataclass(frozen=True)

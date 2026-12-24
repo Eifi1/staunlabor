@@ -15,15 +15,14 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import {
+  ANSTIS_LINE,
   E2_DEG,
   FOVEA_ARCMIN,
   HALF_PAGE_MM,
   LINEAR_DEG,
-  MEASURED,
-  anstisArcmin,
   judged,
   letters,
-  measuredArcmin,
+  MEASURED_ARCMIN,
   onPageMm,
   thresholdArcmin,
   type FoveaFigures,
@@ -237,7 +236,7 @@ export interface Mine {
   arcmin: number;
 }
 
-const CHART = { width: 400, height: 262, left: 40, right: 388, top: 80, base: 222, most: 90, from: 4 } as const;
+const CHART = { width: 400, height: 262, left: 40, right: 388, top: 80, base: 222, most: 90 } as const;
 const chartX = (angle: number) => CHART.left + (angle / LINEAR_DEG) * (CHART.right - CHART.left);
 const chartY = (arcmin: number) => CHART.base - (Math.min(arcmin, CHART.most) / CHART.most) * (CHART.base - CHART.top);
 
@@ -248,12 +247,13 @@ export function ThresholdView({ mine }: { mine: readonly Mine[] }) {
   const locale = useLocale();
   const hue = useChartHue();
   const c = (key: string) => t(`experiments.fovea.chart.${key}`);
-  const line = (from: number, arcmin: (angle: number) => number) => ({
-    x1: chartX(from),
-    y1: chartY(arcmin(from)),
-    x2: chartX(LINEAR_DEG),
-    y2: chartY(arcmin(LINEAR_DEG)),
+  const line = ([from, to]: readonly (readonly [number, number])[]) => ({
+    x1: chartX(from[0]),
+    y1: chartY(from[1]),
+    x2: chartX(to[0]),
+    y2: chartY(to[1]),
   });
+  const model = [0, LINEAR_DEG].map((angle) => [angle, thresholdArcmin(angle)] as const);
   const legend = [
     { key: "model", mark: <line x1={0} y1={-4} x2={14} y2={-4} stroke={hue(SIZE_HUE)} strokeWidth={2.5} /> },
     {
@@ -309,8 +309,8 @@ export function ThresholdView({ mine }: { mine: readonly Mine[] }) {
       <text x={CHART.right} y={CHART.height - 7} fontSize={10} textAnchor="end" className="fill-current">
         {c("axis")}
       </text>
-      <line {...line(0, thresholdArcmin)} stroke={hue(SIZE_HUE)} strokeWidth={2.5} />
-      <line {...line(CHART.from, anstisArcmin)} stroke={hue(CROWD_HUE)} strokeWidth={2} strokeDasharray="6 4" />
+      <line {...line(model)} stroke={hue(SIZE_HUE)} strokeWidth={2.5} />
+      <line {...line(ANSTIS_LINE)} stroke={hue(CROWD_HUE)} strokeWidth={2} strokeDasharray="6 4" />
       {/* Where the letter has to be twice as high as straight ahead. */}
       <circle
         cx={chartX(E2_DEG)}
@@ -320,12 +320,12 @@ export function ThresholdView({ mine }: { mine: readonly Mine[] }) {
         stroke={hue(SIZE_HUE)}
         strokeWidth={2}
       />
-      {MEASURED.map(([angle, logMar]) => (
+      {MEASURED_ARCMIN.map(([angle, arcmin]) => (
         <circle
           key={angle}
           data-testid="measured"
           cx={chartX(angle)}
-          cy={chartY(measuredArcmin(logMar))}
+          cy={chartY(arcmin)}
           r={4}
           fill={hue(MEASURED_HUE)}
         />

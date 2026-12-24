@@ -257,7 +257,7 @@ export function ForceChart({ setup, shown }: { setup: Setup; shown: GeckoFigures
             stroke="currentColor"
             strokeOpacity={0.2}
           />
-          <text x={left - 6} y={y(10 ** power) + 4} fontSize={11} textAnchor="end" className="fill-current">
+          <text x={left - 9} y={y(10 ** power) + 4} fontSize={11} textAnchor="end" className="fill-current">
             {power === 3 ? `${formatNumber(1, 0, locale)} kN` : writeForce(10 ** power, locale)}
           </text>
         </g>

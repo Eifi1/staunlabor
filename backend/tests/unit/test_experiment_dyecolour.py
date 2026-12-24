@@ -92,7 +92,13 @@ def test_even_an_endless_chain_swallows_no_red_beyond_653_nanometres():
 
 
 def test_the_bare_box_comes_near_the_cyanines_without_any_fitting():
-    off = [d.cyanine_nm(k) / nm - 1 for k, nm in d.CYANINES]
+    # 6 + 2k electrons on as many bond lengths fill half as many levels; light lifts one to the next.
+    off = []
+    for pairs, nm in d.CYANINES:
+        electrons = 6 + 2 * pairs
+        long = electrons * d.BOND_NM
+        jump = d.level_ev(electrons / 2 + 1, long) - d.level_ev(electrons / 2, long)
+        off.append(d.wavelength_nm(jump) / nm - 1)
     assert [round(100 * o) for o in off] == [-23, -19, -11, -7]
     assert off == sorted(off)
     assert d.CYANINES[-1] == (3, 758)

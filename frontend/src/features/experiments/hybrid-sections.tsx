@@ -94,7 +94,7 @@ export function HybridComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`C_1(V^*) = C_2(V^*), \qquad D^* = \frac{S}{2\tan(V^*/2)}`}
+        tex={String.raw`\begin{gathered} C_1(V^*) = C_2(V^*) \\ D^* = \frac{S}{2\tan(V^*/2)} \end{gathered}`}
         reads={p("computed.swap")}
         symbols={[contrasts, symbol("V^*", "Vs", "°"), symbol("D^*", "Ds", "m"), symbol("S", "S", "m")]}
       />

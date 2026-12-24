@@ -30,8 +30,8 @@ export const MOST_THINNER = 0.5;
 export const STEPS = 1000;
 export const STEP_K = 8.0;
 export const HALVINGS = 16;
-export const CHART_STEP = 0.02;
-export const CHART_POINTS = 21;
+const CHART_STEP = 0.02;
+const CHART_POINTS = 21;
 
 /** The engine's `Lamp`: the wire, its heat in steady light, its shadow factor, the time shown. */
 interface Lamp {

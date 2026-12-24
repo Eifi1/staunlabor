@@ -376,7 +376,7 @@ export function LayoutsView() {
       {ways.map(({ key, drawing }, k) => (
         <g key={key} transform={`translate(${WAYS.first + k * WAYS.apart} 0)`}>
           <g transform={`translate(0 ${WAYS.y})`}>{drawing}</g>
-          <text y={WAYS.height - 14} textAnchor="middle" fontSize={12} className="fill-current">
+          <text y={WAYS.height - 14} textAnchor="middle" fontSize={14} className="fill-current">
             {t(`experiments.helicopter.ways.${key}`)}
           </text>
         </g>

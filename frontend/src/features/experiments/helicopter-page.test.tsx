@@ -70,9 +70,9 @@ describe("what the little rotor at the back is for", () => {
   it("draws the helicopter held still, the balance, the chart and the ways, every equation explained", async () => {
     renderWithProviders(<HelicopterPage />);
     await scene();
-    for (const name of [W.view_balance, W.view_chart, W.view_ways]) {
-      expect(screen.getByRole("img", { name })).toBeInTheDocument();
-    }
+    for (const name of [W.view_balance, W.view_ways]) expect(screen.getByRole("img", { name })).toBeInTheDocument();
+    // The chart stands in the mathematical background, folded up at first, where a role has no name.
+    expect(screen.getByLabelText(W.view_chart)).toBeInTheDocument();
     // Three in the model, two in how it is computed, six check cases.
     expect(legends()).toHaveLength(11);
     expect(statuses()).toContain(S.held);

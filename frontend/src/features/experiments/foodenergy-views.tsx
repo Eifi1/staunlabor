@@ -36,7 +36,7 @@ const PORTION = { cx: 100, top: 36, cell: 25, columns: 4, rows: 6 } as const;
 const SQUARES = PORTION.columns * PORTION.rows;
 const BAR = { left: 12, width: 176, y: 218, height: 14 } as const;
 /** The height's axis from the ground to its top, the landmark's middle and the shaft's two sides. */
-const TOWER = { axis: 244, ground: 300, top: 46, landmark: 316, left: 408, right: 452, beam: 18 } as const;
+const TOWER = { axis: 244, ground: 300, top: 46, landmark: 326, left: 408, right: 452, beam: 18 } as const;
 /** The axis' tops, m: the lowest that holds the height. */
 const TOPS = [20, 50, 100, 400, 1000, 2000, 5000] as const;
 /** A flight of stairs is so high in the drawing, whatever the scale. */
@@ -119,7 +119,7 @@ function Landmark({ top, toY }: { top: number; toY: (metres: number) => number }
   return (
     <g>
       <path d={shape} fill="currentColor" fillOpacity={0.35} />
-      <text x={x} y={peak - 7} fontSize={12} textAnchor="middle" className="fill-current">
+      <text x={x} y={peak - 7} fontSize={14} textAnchor="middle" className="fill-current">
         {t(`experiments.foodenergy.scene.${metres === HOUSE_M ? "house" : "eiffel"}`, { height: String(metres) })}
       </text>
     </g>
@@ -195,7 +195,7 @@ export function SceneView({ setup, shown, progress }: { setup: Setup; shown: Ene
       {[0, top / 2, top].map((metres) => (
         <g key={metres}>
           <line x1={TOWER.axis - 4} y1={toY(metres)} x2={TOWER.axis} y2={toY(metres)} stroke="currentColor" />
-          <text x={TOWER.axis + 5} y={toY(metres) - 4} fontSize={12} className="fill-current">
+          <text x={TOWER.axis + 5} y={toY(metres) - 4} fontSize={14} className="fill-current">
             {metres === 0 ? "" : `${formatNumber(metres, 0, locale)} m`}
           </text>
         </g>

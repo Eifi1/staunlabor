@@ -70,10 +70,10 @@ function Thermometer({ x, reading, label, wet }: { x: number; reading: number; l
           />
         </g>
       )}
-      <text x={x} y={20} fontSize={12} textAnchor="middle" className="fill-current">
+      <text x={x} y={19} fontSize={14} textAnchor="middle" className="fill-current">
         {label}
       </text>
-      <text x={x} y={39} fontSize={14} fontWeight={600} textAnchor="middle" className="fill-current">
+      <text x={x} y={39} fontSize={16} fontWeight={600} textAnchor="middle" className="fill-current">
         {`${formatNumber(reading, 1, locale)} °C`}
       </text>
     </g>
@@ -159,14 +159,14 @@ function Bars({ setup, shown }: { setup: Setup; shown: WetbulbFigures }) {
       <text
         x={x}
         y={BAR.base - top * scale - 6}
-        fontSize={13}
+        fontSize={15}
         fontWeight={600}
         textAnchor="middle"
         className="fill-current"
       >
         {`${formatNumber(watts, 0, locale)} W`}
       </text>
-      <text x={x} y={BAR.base + 16} fontSize={12} textAnchor="middle" className="fill-current">
+      <text x={x} y={BAR.base + 18} fontSize={14} textAnchor="middle" className="fill-current">
         {label}
       </text>
     </>

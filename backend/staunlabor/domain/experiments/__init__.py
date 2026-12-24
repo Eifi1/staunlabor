@@ -2464,6 +2464,9 @@ from staunlabor.domain.experiments.chain_growth import figures as polymer_figure
 from staunlabor.domain.experiments.chain_reaction import figures as reactor_figures
 from staunlabor.domain.experiments.chain_scale import figures as scale_figures
 from staunlabor.domain.experiments.change_blindness import figures as changeblind_figures
+from staunlabor.domain.experiments.change_blindness import found_by as changeblind_found_by
+from staunlabor.domain.experiments.change_blindness import found_by_chance as changeblind_found_by_chance
+from staunlabor.domain.experiments.change_blindness import sitting as changeblind_sitting
 from staunlabor.domain.experiments.chaos import DoublePendulum, lyapunov
 from staunlabor.domain.experiments.chaos import mode_rates as double_mode_rates
 from staunlabor.domain.experiments.chaos import run as run_chaos
@@ -2754,6 +2757,7 @@ from staunlabor.domain.experiments.glass import nodes_rad as glass_nodes_rad
 from staunlabor.domain.experiments.golf_ball_drag import figures as golfball_figures
 from staunlabor.domain.experiments.gomboc import figures as gomboc_figures
 from staunlabor.domain.experiments.gradient_descent import figures as descent_figures
+from staunlabor.domain.experiments.graham_ring import by_ratio as whitering_by_ratio
 from staunlabor.domain.experiments.graham_ring import figures as whitering_figures
 from staunlabor.domain.experiments.gravitational_chirp import figures as chirp_figures
 from staunlabor.domain.experiments.gravity_assist import figures as slingshot_figures
@@ -2827,6 +2831,7 @@ from staunlabor.domain.experiments.index_matching import figures as cloak_figure
 from staunlabor.domain.experiments.induction_cooker import figures as inductionhob_figures
 from staunlabor.domain.experiments.inductor import flux_wb as inductor_flux_wb
 from staunlabor.domain.experiments.inductor import total_t as inductor_total_t
+from staunlabor.domain.experiments.inductrack_levitation import current_share as maglev_current_share
 from staunlabor.domain.experiments.inductrack_levitation import figures as maglev_figures
 from staunlabor.domain.experiments.ink_fractal import DLA_DIMENSION as INK_DLA_DIMENSION
 from staunlabor.domain.experiments.ink_fractal import newest_places as ink_newest_places
@@ -2994,6 +2999,7 @@ from staunlabor.domain.experiments.paper_chromatography import figures as chroma
 from staunlabor.domain.experiments.parabola import Vessel, dry_rate, height_at, spill_rate, spin_up_time_s, surface
 from staunlabor.domain.experiments.parabola import spin as water_spin
 from staunlabor.domain.experiments.parachute_jump import fall as parachute_fall
+from staunlabor.domain.experiments.parachute_jump import steady_m_s as parachute_steady_m_s
 from staunlabor.domain.experiments.parrondo import figures as parrondo_figures
 from staunlabor.domain.experiments.paschen import figures as spark_figures
 from staunlabor.domain.experiments.paschen import paschen_1889 as spark_paschen_1889
@@ -3691,6 +3697,9 @@ __all__ = [
     "chain_figures",
     "chair_analysis",
     "changeblind_figures",
+    "changeblind_found_by",
+    "changeblind_found_by_chance",
+    "changeblind_sitting",
     "cherenkov_figures",
     "chill_freeze_minutes",
     "chirp_figures",
@@ -4049,6 +4058,7 @@ __all__ = [
     "lung_figures",
     "lyapunov",
     "magdeburg_figures",
+    "maglev_current_share",
     "maglev_figures",
     "mars_figures",
     "mask_eye_points",
@@ -4137,6 +4147,7 @@ __all__ = [
     "padlock_long_lock",
     "padlock_round_trip",
     "parachute_fall",
+    "parachute_steady_m_s",
     "parallax_figures",
     "parallax_star",
     "parrondo_figures",
@@ -4594,6 +4605,7 @@ __all__ = [
     "whisper_lift",
     "whisper_real_lift",
     "white_pattern",
+    "whitering_by_ratio",
     "whitering_figures",
     "widest_gap",
     "window_through",

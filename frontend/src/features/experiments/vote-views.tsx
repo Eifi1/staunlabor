@@ -42,7 +42,7 @@ function Frame({ label, height, children }: { label: string; height: number; chi
 /** Three ballots a row: a cell's width and height, and in it the count's right edge and the paper. */
 const BALLOT = {
   height: 212,
-  x: 8,
+  x: 0,
   y: 10,
   across: 183,
   down: 100,
@@ -105,7 +105,7 @@ function Panel({ at, title, note, children }: { at: number; title: string; note:
         {title}
       </text>
       {children}
-      <text x={ROW.words} y={ROW.foot} fontSize={12.5}>
+      <text x={ROW.words} y={ROW.foot} fontSize={13}>
         {note}
       </text>
     </g>
@@ -149,7 +149,7 @@ function Duels({ shown }: { shown: VoteFigures }) {
         <text x={PANEL.width - ROW.words} textAnchor="end" fontWeight={theirs > mine ? 700 : 400}>
           {names[other]}
         </text>
-        <g fontSize={12.5}>
+        <g fontSize={13}>
           <text x={bar} y={-6}>
             {mine}
           </text>

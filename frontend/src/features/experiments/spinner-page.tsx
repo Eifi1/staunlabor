@@ -166,6 +166,7 @@ function SpinnerSliders({ setup, onChange }: { setup: Setup; onChange: (next: Pa
       max={bounds[1]}
       step={step}
       digits={digits}
+      readoutClassName="w-44"
       hint={p(`${key}_hint`)}
       onChange={(v) => onChange({ [key]: clamp(v, bounds) })}
     />

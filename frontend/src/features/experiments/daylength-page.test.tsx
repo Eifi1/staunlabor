@@ -20,7 +20,7 @@ const said = (line: string, values?: Record<string, string>) =>
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const scene = () => screen.findByRole("img", { name: P.view_scene });
 const chart = () => screen.getByRole("img", { name: P.view_chart });
-const FIRST = { date: "January 1", ms: "0.19", cm: "9" };
+const FIRST = { date: "1 January", ms: "0.19", cm: "9" };
 
 beforeEach(() => {
   mockExperiments();
@@ -46,9 +46,9 @@ describe("the wind that makes the day longer", () => {
     renderWithProviders(<DaylengthPage />);
     await scene();
     setSlider(P.play.day, "219");
-    await said(S.shorter, { date: "August 7", ms: "0.63", cm: "29" });
+    await said(S.shorter, { date: "7 August", ms: "0.63", cm: "29" });
     setSlider(P.play.day, "328");
-    await said(S.longer, { date: "November 24", ms: "0.36", cm: "17" });
+    await said(S.longer, { date: "24 November", ms: "0.36", cm: "17" });
   });
 
   it("gives the ground all the spin when the wind is off", async () => {
@@ -65,7 +65,7 @@ describe("the wind that makes the day longer", () => {
     renderWithProviders(<DaylengthPage />);
     await scene();
     press(P.play.nino);
-    await said(S.longer, { date: "January 6", ms: "0.96", cm: "45" });
+    await said(S.longer, { date: "6 January", ms: "0.96", cm: "45" });
   });
 
   it("sets up the check case of the shortest day", async () => {
@@ -74,7 +74,7 @@ describe("the wind that makes the day longer", () => {
     const buttons = await screen.findAllByRole("button", { name: E.checks.set_up });
     expect(buttons).toHaveLength(6);
     act(() => fireEvent.click(buttons[2]));
-    await said(S.shorter, { date: "August 7", ms: "0.63", cm: "29" });
+    await said(S.shorter, { date: "7 August", ms: "0.63", cm: "29" });
   });
 
   it("lets the year run once asked", { timeout: 180_000 }, async () => {

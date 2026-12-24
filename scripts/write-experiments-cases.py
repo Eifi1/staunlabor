@@ -25687,7 +25687,7 @@ def _fovea_cases(out: dict[str, Any]) -> None:
     ends and the growing page, each with its letters and what becomes of them; and the lines over the angle."""
     e = peripheral_vision
     names = "FOVEA_ARCMIN E2_DEG BOUMA ANSTIS LINEAR_DEG THUMB_DEG MEASURED HALF_PAGE_MM EDGE_MM RINGS_MM SIDES_MM "
-    names += "AROUND PAGES LIMITS DISTANCES_CM LETTERS_MM SPACINGS_MM TIMES GAZE_MM"
+    names += "ANSTIS_LINE MEASURED_ARCMIN AROUND PAGES LIMITS DISTANCES_CM LETTERS_MM SPACINGS_MM TIMES GAZE_MM"
     setups = [
         e.Setup(),
         e.Setup(limit="both"),
@@ -25710,10 +25710,9 @@ def _fovea_cases(out: dict[str, Any]) -> None:
             for s in setups
         ],
         "angles": [
-            [angle, e.threshold_arcmin(angle), e.acuity(angle), e.anstis_arcmin(angle), e.on_page_mm(angle, 40)]
+            [angle, e.threshold_arcmin(angle), e.acuity(angle), e.on_page_mm(angle, 40)]
             for angle in (0.0, 1.0, 5.0, 12.5, 30.0)
         ],
-        "measured": [[log_mar, e.measured_arcmin(log_mar)] for _, log_mar in e.MEASURED],
     }
 
 
@@ -25748,7 +25747,7 @@ def _disc_cases(out: dict[str, Any]) -> None:
 
 def _dyecolour_cases(out: dict[str, Any]) -> None:
     """Why carrots are orange: every chain at the sliders' ends and the page's settings, with its figures; the
-    straight chains' jumps between whole numbers, the cyanines' box, and the band inside, between and past its table."""
+    straight chains' jumps between whole numbers, and the band inside, between and past its table."""
     e = dye_colour
     names = "BONDS MOST_RINGS AMOUNTS OPEN_CHAINS RINGED CYANINES GAP_EV"
     setups = [e.Setup(bonds) for bonds in range(e.BONDS[0], e.BONDS[1] + 1)]
@@ -25758,7 +25757,6 @@ def _dyecolour_cases(out: dict[str, Any]) -> None:
         "constants": {name: getattr(e, name) for name in names.split()},
         "setups": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
         "jumps": [[n, e.box_ev(n), e.jump_ev(n)] for n in (3.0, 4.5, 9.86, 15.5)],
-        "cyanines": [[k, e.cyanine_nm(k)] for k in range(4)],
         "through": [
             [ev, 21.5, nm, e.through(ev, 21.5, nm)] for ev in (2.4, 2.743, 4.36) for nm in (380, 455, 520, 700)
         ],
@@ -25916,10 +25914,10 @@ def _lasercooling_cases(out: dict[str, Any]) -> None:
 
 def _inrush_cases(out: dict[str, Any]) -> None:
     """The bulb at switching on: the page's, every lamp with an even wire, both sides of the thinnest place that holds,
-    a slow rise, a warm wire, the sliders' ends and the engine's; every 50th point of each run; the light; the trick."""
+    a slow rise, a warm wire, the sliders' ends and the engine's; every 50th point of each run; the light."""
     e = filament_inrush
     names = "VOLTS ROOM_K MELTS_K RESISTANCE_POWER EMISSIVITY EMISSIVITY_POWER STEFAN DENSITY CAPACITY VAPOUR_K LIT "
-    names += "MOST_THINNER STEPS STEP_K HALVINGS CHART_STEP CHART_POINTS"
+    names += "MOST_THINNER STEPS STEP_K HALVINGS"
     page = e.Setup()
     setups = [page, *(e.Setup(watts, 0.0) for watts in e.LAMPS)]
     setups += [replace(page, thinner=gone) for gone in (0.01, 0.05, 0.096, 0.097, 0.4)]
@@ -25939,7 +25937,6 @@ def _inrush_cases(out: dict[str, Any]) -> None:
             for s, r in zip(setups, runs, strict=True)
         ],
         "light": [[watts, t_k, e.light_share(watts, t_k)] for watts in e.LAMPS for t_k in (800.0, 2000.0, 2900.0)],
-        "chart": e.chart(page),
     }
 
 
@@ -26208,10 +26205,7 @@ def _geiger_cases(out: dict[str, Any]) -> None:
                         "seed": seed,
                         "clicks": run.clicks[:12],
                         "lost": run.lost[:12],
-                        "read": [
-                            [until, asdict(e.so_far(run, until)), e.gap_counts(run, until, counter)]
-                            for until in (0.0, 17.5, 60.0)
-                        ],
+                        "read": [[until, asdict(e.so_far(run, until, counter))] for until in (0.0, 17.5, 60.0)],
                     }
                     for seed, run in runs
                 ],
@@ -26412,10 +26406,10 @@ def _spindryer_cases(out: dict[str, Any]) -> None:
 
 def _spiralpass_cases(out: dict[str, Any]) -> None:
     """The spinning football: the page's throw with every kind of spin, without air, with a tilted nose, and the
-    bounds, with their figures and a few moments of their flights; one throw's ranges over the spin."""
+    bounds, with their figures and a few moments of their flights."""
     e = spinning_football
     names = "MASS_KG WIDTH_M SPIN_KG_M2 CROSS_KG_M2 TORQUE TORQUE_TO_DEG DRAG_NOSE DRAG_SIDE AIR_KG_M3 G_M_S2 SPEED_M_S"
-    names += " LAUNCH_DEG SPIN_RPM TILT_DEG STEP_S KEPT LONGEST_S CHART_RPM"
+    names += " LAUNCH_DEG SPIN_RPM TILT_DEG STEP_S KEPT LONGEST_S"
     page = e.Throw()
     throws = [replace(page, spin_rpm=rpm) for rpm in (600.0, 0.0, 100.0, 300.0, 440.0, 1000.0)]
     throws += [replace(page, air=False), replace(page, tilt_deg=10.0), replace(page, spin_rpm=0.0, tilt_deg=15.0)]
@@ -26432,7 +26426,6 @@ def _spiralpass_cases(out: dict[str, Any]) -> None:
             }
             for throw, flight in flown
         ],
-        "by_spin": e.by_spin(replace(page, tilt_deg=3.0)),
     }
 
 
@@ -27103,7 +27096,6 @@ def _grover_cases(out: dict[str, Any]) -> None:
             {
                 "setup": asdict(s),
                 "last_half": max(at),
-                "last_round": e.last_round(s),
                 "full_boxes": e.full_boxes(s),
                 "classical": [e.classical(s, q) for q in range(8)],
                 "at": [

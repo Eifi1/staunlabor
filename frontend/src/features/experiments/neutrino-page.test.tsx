@@ -14,7 +14,12 @@ const M = E.neutrino;
 const P = M.play;
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
-const status = () => screen.getByRole("status").textContent ?? "";
+/** The line beside the drawing, not the empty one the kit keeps for its own announcements. */
+const status = () =>
+  screen
+    .getAllByRole("status")
+    .map((element) => element.textContent)
+    .find(Boolean) ?? "";
 /** The status up to the neutrinos that flew through, a power of ten. */
 const says = (line: string, values: Record<string, string>) =>
   waitFor(() => expect(status()).toContain(fill(line, values).split("{{through}}")[0]));

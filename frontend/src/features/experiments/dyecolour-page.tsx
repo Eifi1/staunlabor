@@ -216,6 +216,7 @@ function DyecolourPlay({ start, preview = false, paused = false }: { start: Dyec
             label={p("substance")}
             labelPlacement="above"
             size="sm"
+            overflow="wrap"
             value={chosen?.key ?? ""}
             onChange={(key) => {
               const substance = SUBSTANCES.find((one) => one.key === key);

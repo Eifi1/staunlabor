@@ -14,7 +14,7 @@ import { useChartHue } from "@/shared/state/palette-store";
 import { place, rate, type SeenFrom, type SunspotsFigures, type Watch } from "./simulate/sunspots";
 import { STAGE, VIEW_FRAME } from "./stage";
 
-const SUN_HUE = 1;
+const SUN_HUE = 3;
 const EQUATOR_HUE = 0;
 const SPOT_HUE = 4;
 

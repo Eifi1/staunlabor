@@ -60,7 +60,7 @@ export function InductionhobModel() {
       />
       <p>{p("model.sheet_numbers")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} P &= I^2\,R_{\mathrm{pan}} \\ \eta &= \frac{R_{\mathrm{pan}}}{R_{\mathrm{pan}} + R_{\mathrm{coil}}} \end{aligned}`}
+        tex={String.raw`\begin{aligned} P &= I^2\,R_{\mathrm{pan}} \\[4pt] \eta &= \frac{R_{\mathrm{pan}}}{R_{\mathrm{pan}} + R_{\mathrm{coil}}} \end{aligned}`}
         reads={p("model.heat")}
         symbols={[
           symbol("P", "P", "W"),
@@ -83,7 +83,7 @@ export function InductionhobComputed() {
     <>
       <p>{p("computed.system")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} R_{\mathrm{pan}} &= \mathrm{Re}\; j\omega\mu_0\pi \int_0^\infty \varphi\, e^{-2\beta z}\, S^2\, \mathrm{d}\beta \\ S &= \sum_i a_i\,J_1(a_i\beta) \end{aligned}`}
+        tex={String.raw`\begin{aligned} &R_{\mathrm{pan}} = \mathrm{Re}\; j\omega\mu_0\pi \\ &\quad \cdot \int_0^\infty \varphi\, e^{-2\beta z}\, S^2\, \mathrm{d}\beta \\ &S = \sum_i a_i\,J_1(a_i\beta) \end{aligned}`}
         reads={p("computed.integral")}
         symbols={[
           symbol("z", "z", "m"),
@@ -95,12 +95,12 @@ export function InductionhobComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} \varphi &= \varphi_1\,\frac{1 - e^{-2\kappa d}}{1 - \varphi_1^2\,e^{-2\kappa d}} \\ \varphi_1 &= \frac{\beta\mu_r - \kappa}{\beta\mu_r + \kappa} \\ \kappa &= \sqrt{\beta^2 + j\omega\mu_0\mu_r/\rho} \end{aligned}`}
+        tex={String.raw`\begin{aligned} \varphi &= \varphi_1\,\frac{1 - e^{-2\kappa d}}{1 - \varphi_1^2\,e^{-2\kappa d}} \\[8pt] \varphi_1 &= \frac{\beta\mu_r - \kappa}{\beta\mu_r + \kappa} \\[6pt] \kappa &= \sqrt{\beta^2 + j\omega\mu_0\mu_r/\rho} \end{aligned}`}
         reads={p("computed.layer")}
         symbols={[symbol(String.raw`\varphi_1`, "phi1"), symbol(String.raw`\kappa`, "kappa", "1/m")]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} R_s &= \mathrm{Re}\,\big[\rho\,\gamma \coth(\gamma d)\big] \\ \frac{|J(x)|}{|J(0)|} &= \left|\frac{\cosh \gamma(d - x)}{\cosh \gamma d}\right| \\ \gamma &= \frac{1 + j}{\delta} \end{aligned}`}
+        tex={String.raw`\begin{aligned} R_s &= \mathrm{Re}\,\big[\rho\,\gamma \coth(\gamma d)\big] \\[4pt] \frac{|J(x)|}{|J(0)|} &= \left|\frac{\cosh \gamma(d - x)}{\cosh \gamma d}\right| \\[8pt] \gamma &= \frac{1 + j}{\delta} \end{aligned}`}
         reads={p("computed.between")}
         symbols={[
           symbol(String.raw`\gamma`, "gamma", "1/m"),

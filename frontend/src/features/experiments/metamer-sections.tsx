@@ -74,7 +74,7 @@ export function MetamerComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} x &= \frac{X}{X + Y + Z} \\ y &= \frac{Y}{X + Y + Z} \end{aligned}`}
+        tex={String.raw`\begin{aligned} x &= \frac{X}{X + Y + Z} \\[8pt] y &= \frac{Y}{X + Y + Z} \end{aligned}`}
         reads={c("place")}
         symbols={[
           { tex: "x, y", meaning: s("xy") },

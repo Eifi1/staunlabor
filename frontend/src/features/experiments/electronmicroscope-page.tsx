@@ -181,9 +181,10 @@ function Controls({
         hint={p("opening_hint")}
         onChange={(v) => onChange({ opening_mrad: clamp(v, OPENING_MRAD) })}
       />
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-end gap-2">
         <ToggleGroup
           label={p("lens")}
+          labelPlacement="above"
           size="sm"
           value={look.lens}
           onChange={(lens: LensKey) => onChange({ lens })}

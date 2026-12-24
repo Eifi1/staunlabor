@@ -107,7 +107,18 @@ function Resultant({ level, force }: { level: number; force: string }) {
     <g>
       <line x1={56} y1={y} x2={VIEW.cx - 9} y2={y} stroke={hue(WIND_HUE)} strokeWidth={3.5} />
       <path d={`M${VIEW.cx - 11},${y - 6} l11,6 l-11,6 Z`} fill={hue(WIND_HUE)} />
-      <text x={56} y={y - 8} fontSize={12} className="fill-current" data-testid="resultant">
+      <text
+        x={56}
+        y={y - 8}
+        fontSize={12}
+        className="fill-current"
+        // A halo: with a wide foot the tower's edge runs behind the words.
+        stroke="var(--bg-surface-2)"
+        strokeWidth={3}
+        paintOrder="stroke"
+        strokeLinejoin="round"
+        data-testid="resultant"
+      >
         {words}
       </text>
     </g>
@@ -233,9 +244,12 @@ export function ProfileView({ tower }: { tower: Tower }) {
     >
       {[0, 100, 200].map((level) => (
         <text key={level} x={34} y={y(level) + 4} fontSize={12} textAnchor="end" className="fill-current">
-          {`${formatNumber(level, 0, locale)}${level === 200 ? " m" : ""}`}
+          {formatNumber(level, 0, locale)}
         </text>
       ))}
+      <text x={34} y={20} fontSize={12} textAnchor="end" className="fill-current">
+        m
+      </text>
       <line x1={38} y1={PROFILE.ground} x2={186} y2={PROFILE.ground} stroke="currentColor" />
       <path
         d={`M${side(-1, wide).join(" L")} L${side(1, wide).reverse().join(" L")} Z`}

@@ -91,8 +91,8 @@ function Arrow({
 /** The scene in its own units: the strip from above, the magnet's patch round it, the wires, the meter. */
 const SCENE = { width: 480, height: 300, left: 74, right: 366, top: 84, foot: 216, middle: 150, tap: 220 };
 const FIELD = { left: 94, right: 346, top: 60, foot: 240 };
-const WIRE = { x: 440, up: 54, down: 246 };
-const METER = { left: 402, top: 114, width: 76, height: 74, pivot: 168, needle: 36, most: 50 };
+const WIRE = { x: 434, up: 54, down: 246 };
+const METER = { left: 396, top: 114, width: 76, height: 74, pivot: 168, needle: 36, most: 50 };
 /** Where the field's marks stand, clear of the wire in the middle. */
 const MARKS = [112, 148, 184, 256, 292, 328] as const;
 /** How many charges a row has, and how many places for a charge on an edge. */
@@ -355,7 +355,7 @@ export function VoltageChart({ setup }: { setup: Setup }) {
           {t("experiments.hall.chart.along")}
         </text>
         {ticks.map((value) => (
-          <text key={value} x={left - 6} y={y(value) + 4} textAnchor="end">
+          <text key={value} x={left - 9} y={y(value) + 4} textAnchor="end">
             {formatNumber(value, digits, locale)}
           </text>
         ))}
@@ -367,7 +367,7 @@ export function VoltageChart({ setup }: { setup: Setup }) {
         {[setup, other].map((s) => (
           <text
             key={s.strip}
-            x={right + 6}
+            x={right + 9}
             y={y(per * voltage(s, MOST_MT)) + 4}
             fontWeight={s === setup ? 600 : undefined}
           >

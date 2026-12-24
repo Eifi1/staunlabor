@@ -317,7 +317,7 @@ export function PhaseChart({ choice }: { choice: { through_pct: number; phase_de
       {[0, 0.25, 0.5, 1].map((share) => (
         <text
           key={share}
-          x={CHART.left - 5}
+          x={CHART.left - 9}
           y={shareY(share) + 4}
           fontSize={10}
           textAnchor="end"

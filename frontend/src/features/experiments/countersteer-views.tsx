@@ -269,7 +269,7 @@ export function RideChart({ machine, trail }: { machine: MachineName; trail: rea
         />
       </Band>
       {ticks.map((s) => (
-        <text key={s} x={x(s)} y={CHART.axis + 13} fontSize={10} textAnchor="middle" className="fill-current">
+        <text key={s} x={x(s)} y={CHART.axis + 13} fontSize={11} textAnchor="middle" className="fill-current">
           {s}
         </text>
       ))}
@@ -312,13 +312,13 @@ export function SidewaysChart({ setup }: { setup: Setup }) {
             stroke="currentColor"
             strokeOpacity={cm === 0 ? 0.7 : 0.18}
           />
-          <text x={ASIDE.left - 6} y={y(cm) + 4} fontSize={10} textAnchor="end" className="fill-current">
+          <text x={ASIDE.left - 6} y={y(cm) + 4} fontSize={11} textAnchor="end" className="fill-current">
             {formatNumber(cm, 0, locale)}
           </text>
         </g>
       ))}
       {[0, 0.2, 0.4, 0.6, 0.8, 1, 1.2].map((s) => (
-        <text key={s} x={x(s)} y={ASIDE.base + 14} fontSize={10} textAnchor="middle" className="fill-current">
+        <text key={s} x={x(s)} y={ASIDE.base + 14} fontSize={11} textAnchor="middle" className="fill-current">
           {formatNumber(s, 1, locale)}
         </text>
       ))}

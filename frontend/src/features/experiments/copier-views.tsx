@@ -255,11 +255,17 @@ export function SceneView({ machine, picture, clock }: { machine: Machine; pictu
 /** The chart's frame, in its own units. */
 const CHART = { width: 320, height: 176, left: 34, right: 308, base: 146, top: 26 } as const;
 
+/** How far over its point the light grey's name stands. */
+const PALE_RISE = -18;
+
 /** Where the bias's words stand: under its line at the left while the curve is still above it there, or over it at the
- *  right, clear of the names of the two bright tones. */
-function biasWords(line: number, cleanAt: number) {
+ *  right, clear of the bright tones' names, the light grey's standing at the height `pale`. */
+function biasWords(line: number, cleanAt: number, pale: number) {
   const left = cleanAt > 0.45;
-  if (!left) return { x: CHART.right, y: Math.min(line - 5, CHART.base - 34), anchor: "end" as const };
+  if (!left) {
+    const y = Math.min(line - 5, CHART.base - 34);
+    return { x: CHART.right, y: Math.abs(y - pale) < 11 ? pale - 11 : y, anchor: "end" as const };
+  }
   return { x: CHART.left + 5, y: line < CHART.base - 14 ? line + 10 : line - 4, anchor: "start" as const };
 }
 
@@ -279,13 +285,13 @@ export function DischargeChart({ machine, shown }: { machine: Machine; shown: Co
     .map((light) => `${x(light).toFixed(1)},${y(potentialV(machine, light)).toFixed(1)}`)
     .join(" ");
   const bias = y(machine.bias_v);
-  const words = biasWords(bias, shown.clean_mj / span);
+  const words = biasWords(bias, shown.clean_mj / span, y(shown.pale.potential_v) + PALE_RISE);
   // With little light the four stand close together: then only those are named that have the room.
   const wide = machine.light_mj / span;
   const tones = [
     { key: "black", at: shown.black, named: true, dx: 7, dy: -5, anchor: "start" as const },
     { key: "dark", at: shown.dark, named: wide > 0.7, dx: 7, dy: -5, anchor: "start" as const },
-    { key: "pale", at: shown.pale, named: wide > 0.7, dx: 0, dy: -18, anchor: "start" as const },
+    { key: "pale", at: shown.pale, named: wide > 0.7, dx: 0, dy: PALE_RISE, anchor: "start" as const },
     { key: "white", at: shown.white, named: wide > 0.3, dx: 0, dy: -8, anchor: "middle" as const },
   ];
   return (

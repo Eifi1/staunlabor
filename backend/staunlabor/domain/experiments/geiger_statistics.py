@@ -10,7 +10,8 @@ the blindness longer (Wikipedia, "Dead time": non-paralyzable). The mean gap is 
 
 * :func:`minute`: one minute of particles, drawn from a seed (Mulberry32, bit for bit the browser's), sorted into
   clicks and lost ones; :func:`evenly` lays as many clicks out at equal gaps, to compare with;
-* :func:`so_far` and :func:`gap_counts` read a minute; :func:`gap_shares` is what chance makes of the gaps;
+* :func:`so_far` reads a minute, with its gaps sorted by length (:func:`gap_counts`); :func:`gap_shares` is what chance
+  makes of the gaps;
 * :func:`figures`: the closed forms; the scatter with a dead time is the one of a long count, ``√N/(1 + r·τ)``;
 * :data:`RUTHERFORD`: how often Rutherford and Geiger counted 0, 1, 2 … particles in an eighth of a minute, read off
   their table on p. 701, beside :func:`intervals`, what chance makes of 2608 such intervals, and
@@ -81,6 +82,8 @@ class SoFar:
     shortest_s: float | None
     longest_s: float | None
     longest_from_s: float | None
+    #: The gaps sorted by their length (:func:`gap_counts`).
+    counts: tuple[int, ...]
 
 
 @dataclass(frozen=True)
@@ -135,25 +138,25 @@ def evenly(counter: Counter) -> Minute:
     return Minute(tuple((k + 1) * gap for k in range(math.floor(MINUTE_S / gap + EDGE))), ())
 
 
-def so_far(run: Minute, until_s: float) -> SoFar:
-    """What has come by ``until_s``."""
+def so_far(run: Minute, until_s: float, counter: Counter) -> SoFar:
+    """What has come from ``counter`` by ``until_s``."""
     clicks = [t for t in run.clicks if t <= until_s]
     lost = sum(1 for t in run.lost if t <= until_s)
+    counts = gap_counts(clicks, counter)
     if len(clicks) < 2:
-        return SoFar(len(clicks), lost, None, None, None)
+        return SoFar(len(clicks), lost, None, None, None, counts)
     gaps = [b - a for a, b in itertools.pairwise(clicks)]
     longest = max(gaps)
-    return SoFar(len(clicks), lost, min(gaps), longest, clicks[gaps.index(longest)])
+    return SoFar(len(clicks), lost, min(gaps), longest, clicks[gaps.index(longest)], counts)
 
 
-def gap_counts(run: Minute, until_s: float, counter: Counter) -> list[int]:
-    """The gaps up to ``until_s``, sorted by their length in mean gaps; the last class takes all from four on."""
+def gap_counts(clicks: Sequence[float], counter: Counter) -> tuple[int, ...]:
+    """The gaps between the clicks, sorted by their length in mean gaps; the last class takes all from four on."""
     counts = [0] * (CLASSES + 1)
-    clicks = [t for t in run.clicks if t <= until_s]
     gap = _mean_gap_s(counter)
     for a, b in itertools.pairwise(clicks):
         counts[min(CLASSES, math.floor((b - a) / gap / CLASS + EDGE))] += 1
-    return counts
+    return tuple(counts)
 
 
 def gap_shares(counter: Counter) -> list[float]:
@@ -167,14 +170,15 @@ def figures(counter: Counter) -> GeigerFigures:
     gap = _mean_gap_s(counter)
     blind = counter.rate_s * counter.dead_ms / 1000
     a_minute = MINUTE_S / gap
+    shares = gap_shares(counter)
     return GeigerFigures(
         clicks_s=1 / gap,
         mean_gap_s=gap,
         lost_share=blind / (1 + blind),
         a_minute=a_minute,
         scatter=math.sqrt(a_minute) / (1 + blind),
-        short_share=1 - _longer(counter, 0.5),
-        long_share=_longer(counter, 2.0),
+        short_share=sum(shares[: round(0.5 / CLASS)]),
+        long_share=sum(shares[round(2 / CLASS) :]),
         one_per_cent_s=ONE_PER_CENT * gap,
     )
 

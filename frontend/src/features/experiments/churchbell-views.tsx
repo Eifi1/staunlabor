@@ -31,10 +31,10 @@ const SECOND_HUE = 2;
  * The scene in its own units: the bell's middle; the partials' bars from `top` (0 dB) to `base`
  * (−60 dB), one octave `octave` wide, the nominal standing at `nominal` whatever the bell's height.
  */
-const SCENE = { width: 560, height: 300, bell: 70, top: 128, base: 238, octave: 78, nominal: 318, db: 60 } as const;
+const SCENE = { width: 560, height: 328, bell: 70, top: 156, base: 266, octave: 78, nominal: 318, db: 60 } as const;
 const BAR = 6;
 /** The least distance between two names that stand on end: Freiburg's tierce and nominal are nearer than that. */
-const NAME = 11;
+const NAME = 13;
 
 /** A church bell's outline about its middle, and Freiburg's old one, straight and long like a flowerpot. */
 const OUTLINE = "M0,-62 C20,-62 27,-55 29,-34 C31,2 37,28 54,48 L-54,48 C-37,28 -31,2 -29,-34 C-27,-55 -20,-62 0,-62 Z";
@@ -45,7 +45,7 @@ const OLD_OUTLINE =
 function Bell({ bell, ringing, struck, time }: { bell: BellKey; ringing: number; struck: boolean; time: string }) {
   const outline = bell === "freiburg" ? OLD_OUTLINE : OUTLINE;
   return (
-    <g transform={`translate(${SCENE.bell},150)`}>
+    <g transform={`translate(${SCENE.bell},170)`}>
       <g transform={`rotate(${struck ? -24 : 0},0,-40)`} className="fill-current">
         <line x1={0} y1={-40} x2={0} y2={52} stroke="currentColor" strokeWidth={3} />
         <circle cx={0} cy={54} r={8} />
@@ -109,8 +109,8 @@ function Partials({ shown }: { shown: BellFigures }) {
               fill={hue(made ? NOTE_HUE : PARTIAL_HUE)}
             />
             <text
-              transform={`translate(${place(hz) + aside[i] + 3.5},${SCENE.top - 6}) rotate(-90)`}
-              fontSize={10}
+              transform={`translate(${place(hz) + aside[i] + 4},${SCENE.top - 6}) rotate(-90)`}
+              fontSize={12}
               fontWeight={made ? 700 : 400}
               className="fill-current"
             >

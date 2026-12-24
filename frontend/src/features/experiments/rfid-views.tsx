@@ -331,7 +331,8 @@ export function AnswerView({ shown }: { shown: RfidFigures }) {
     >
       {[1, 2, 3].map((bit) => {
         const x = left + (bit * (right - left)) / 4;
-        return <line key={bit} x1={x} y1={16} x2={x} y2={144} stroke="currentColor" strokeOpacity={0.35} />;
+        // Broken where the lower drawing's words stand.
+        return <path key={bit} d={`M${x},16 V54 M${x},71 V144`} stroke="currentColor" strokeOpacity={0.35} />;
       })}
       <polyline
         points={along((busy) => (busy ? on : off)).join(" ")}

@@ -40,6 +40,7 @@ export interface SoFar {
   shortest_s: number | null;
   longest_s: number | null;
   longest_from_s: number | null;
+  counts: number[];
 }
 
 /** The engine's `GeigerFigures`. */
@@ -109,11 +110,12 @@ export function evenly(counter: Counter): Minute {
   return { clicks: Array.from({ length: Math.floor(MINUTE_S / gap + EDGE) }, (_, k) => (k + 1) * gap), lost: [] };
 }
 
-export function soFar(run: Minute, untilS: number): SoFar {
+export function soFar(run: Minute, untilS: number, counter: Counter): SoFar {
   const clicks = run.clicks.filter((t) => t <= untilS);
   const lost = run.lost.filter((t) => t <= untilS).length;
+  const counts = gapCounts(clicks, counter);
   if (clicks.length < 2)
-    return { clicks: clicks.length, lost, shortest_s: null, longest_s: null, longest_from_s: null };
+    return { clicks: clicks.length, lost, shortest_s: null, longest_s: null, longest_from_s: null, counts };
   const gaps = clicks.slice(1).map((t, i) => t - clicks[i]);
   const longest = Math.max(...gaps);
   return {
@@ -122,14 +124,15 @@ export function soFar(run: Minute, untilS: number): SoFar {
     shortest_s: Math.min(...gaps),
     longest_s: longest,
     longest_from_s: clicks[gaps.indexOf(longest)],
+    counts,
   };
 }
 
-export function gapCounts(run: Minute, untilS: number, counter: Counter): number[] {
+function gapCounts(clicks: readonly number[], counter: Counter): number[] {
   const counts = new Array<number>(CLASSES + 1).fill(0);
   const gap = meanGapS(counter);
-  for (let i = 1; i < run.clicks.length && run.clicks[i] <= untilS; i++)
-    counts[Math.min(CLASSES, Math.floor((run.clicks[i] - run.clicks[i - 1]) / gap / CLASS + EDGE))] += 1;
+  for (let i = 1; i < clicks.length; i++)
+    counts[Math.min(CLASSES, Math.floor((clicks[i] - clicks[i - 1]) / gap / CLASS + EDGE))] += 1;
   return counts;
 }
 
@@ -142,14 +145,15 @@ export function figures(counter: Counter): GeigerFigures {
   const gap = meanGapS(counterOk(counter));
   const blind = (counter.rate_s * counter.dead_ms) / 1000;
   const aMinute = MINUTE_S / gap;
+  const shares = gapShares(counter);
   return {
     clicks_s: 1 / gap,
     mean_gap_s: gap,
     lost_share: blind / (1 + blind),
     a_minute: aMinute,
     scatter: Math.sqrt(aMinute) / (1 + blind),
-    short_share: 1 - longer(counter, 0.5),
-    long_share: longer(counter, 2),
+    short_share: sum(shares.slice(0, 0.5 / CLASS)),
+    long_share: sum(shares.slice(2 / CLASS)),
     one_per_cent_s: ONE_PER_CENT * gap,
   };
 }

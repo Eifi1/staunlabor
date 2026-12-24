@@ -146,8 +146,8 @@ export function FoldView({
       ))}
       <text
         x={places[0][0]}
-        y={places[0][1] + 0.12 * step}
-        fontSize={0.36 * step}
+        y={places[0][1] + 0.19 * step}
+        fontSize={0.55 * step}
         fontWeight={700}
         textAnchor="middle"
         fill="var(--bg-surface)"

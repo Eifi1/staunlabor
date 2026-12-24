@@ -284,7 +284,8 @@ export function RingChart({ tube, shown }: { tube: Tube; shown: RingFigures }) {
       <text x={CHART.left + 5} y={y(textbookShare(shown)) - 5} {...words}>
         {c("textbook")}
       </text>
-      <text x={CHART.right - 2} y={y(0.47)} textAnchor="end" {...words} fill={hue(NH3_HUE)}>
+      {/* Clear of the grid line at the middle, which ran through the words. */}
+      <text x={CHART.right - 2} y={y(0.42)} textAnchor="end" {...words} fill={hue(NH3_HUE)}>
         {c("first")}
       </text>
       <text x={CHART.left + 5} y={y(0.1)} {...words} fill={hue(LAST_HUE)}>

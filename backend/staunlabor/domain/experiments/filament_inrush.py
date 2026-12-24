@@ -74,8 +74,6 @@ STEPS = 1000
 STEP_K = 8.0
 #: Halvings for the thinnest place that survives, and for the temperature at 90 % of the light.
 HALVINGS = 16
-#: The trick's drawing: how thin, in steps of the diameter.
-CHART_STEP, CHART_POINTS = 0.02, 21
 
 
 @dataclass(frozen=True)
@@ -255,16 +253,6 @@ def limit(setup: Setup) -> float:
         there = Setup(setup.power_w, mid, setup.ramp_s, setup.start_k)
         low, high = (mid, high) if switch_on(there).melts_s is None else (low, mid)
     return low
-
-
-def chart(setup: Setup) -> list[tuple[float, float, float]]:
-    """For places ever thinner: the hottest at this start, never over the melting point,
-    and in steady light, K."""
-    out = []
-    for k in range(CHART_POINTS):
-        there = Setup(setup.power_w, k * CHART_STEP, setup.ramp_s, setup.start_k)
-        out.append((there.thinner, max(spot for _, _, spot in switch_on(there).points), steady_spot_k(there)))
-    return out
 
 
 @dataclass(frozen=True)

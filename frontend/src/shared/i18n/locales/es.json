@@ -21014,9 +21014,7 @@
         "antibody_dt": "tiempo ganado",
         "antibody_k": "cuántas veces más células esperan",
         "vote_nCA": "papeletas en las que C está por encima de A",
-        "vote_nCB": "papeletas en las que C está por encima de B",
         "vote_PB": "puntos de B según la regla 2–1–0",
-        "vote_PC": "puntos de C según la regla 2–1–0",
         "vote_eB": "número de primeros puestos de B",
         "vote_zB": "número de segundos puestos de B",
         "vote_p": "proporción de votaciones que van en círculo",
@@ -21396,7 +21394,9 @@
         "wellwater_Lambda": "cuánto actúa un pozo en el otro",
         "wellwater_Q1": "agua extraída de su pozo",
         "wellwater_h2": "altura de la línea de presión en el del vecino, sin pozos",
-        "countersteer_k": "con qué rapidez crece la inclinación"
+        "countersteer_k": "con qué rapidez crece la inclinación",
+        "vote_K": "votaciones al azar que van en círculo",
+        "spindryer_n": "velocidad del tambor"
       },
       "cases": {
         "tornado": {
@@ -40075,7 +40075,7 @@
             "step": "La fuente exige h² > 4M y da M = 191. En el límite, h = 2√191 = 27,64. Por I_t/I_s = 1,6546 son 45,7 rad/s, o 437 vueltas por minuto."
           },
           "broadside": {
-            "title": "De través, el aire frena con 8,4 N",
+            "title": "De través, el aire frena con 8,35 N",
             "setting": "27,4 m/s, 30°, sin giro, con aire.",
             "reads": "La resistencia del aire del balón de través a la velocidad de salida.",
             "why": "El coeficiente es la media de los dos valores medidos en el túnel de viento, 0,78 y 0,77.",
@@ -41228,12 +41228,11 @@
             "why": "Comprueba dónde la regla cambia de ganador.",
             "step": "La montaña tiene 8 primeros puestos y ningún segundo; la ciudad, 6 primeros y 14 segundos. De 8 = 6 + 14·g sale g = 1/7. También el lago tiene entonces 7 + 7/7 = 8."
           },
-          "sum": {
-            "title": "Los puntos son comparaciones ganadas: 26",
-            "setting": "Las papeletas del principio: 1, 7, 0, 7, 0 y 6.",
-            "reads": "Los votos de la ciudad en sus dos duelos juntos.",
-            "why": "Comprueba que 2–1–0 y contar los duelos dan la misma puntuación.",
-            "step": "Quien está arriba tiene dos destinos debajo; en el centro, uno: 2 puntos y 1. La ciudad está por encima de la montaña en 13 papeletas y por encima del lago en 13."
+          "drawn": {
+            "title": "10 000 votaciones al azar: 5,75 % de círculos",
+            "setting": "3 votantes por votación, 10 000 votaciones sorteadas.",
+            "reads": "La proporción calculada, 5,556 %, está en la tabla de la fuente. En la página salen 575 círculos.",
+            "why": "Comprueba el sorteo de la página con el cálculo. Con tantas votaciones, la proporción sorteada se aparta, en el 95 % de los casos, 0,45 puntos porcentuales como mucho."
           }
         },
         "epicycles": {
@@ -84491,7 +84490,7 @@
         "backwards": "La misma reacción va al revés cuando una corriente separa el agua. Allí 1,23 V es lo mínimo; aquí es lo máximo:",
         "losses": "En cuanto pasa corriente falta tensión, por tres motivos: la reacción en el platino necesita un empuje, la piel tiene una resistencia y, con mucha corriente, los gases ya no llegan lo bastante deprisa.",
         "curve": "De la tensión más alta se restan tres pérdidas. La primera crece con el logaritmo de la corriente: ya es grande con poca corriente y luego sube despacio. La segunda crece de manera uniforme. La tercera es pequeña hasta que la corriente casi agota los gases que llegan.",
-        "numbers": "Los cuatro números de la celda, α, I₀, Rₛ e I_L, vienen de una tesis de máster de la METU en Ankara (2012), ajustados a una celda real. La curva acierta sus doce medidas con corriente con un margen de 24 mV. A 6 A, el modelo pierde 0,46 V en la reacción, 0,12 V en la piel y 0,01 V en la llegada de los gases. Sin corriente la fórmula no vale: allí se midieron 0,97 V, no 1,20 V.",
+        "numbers": "Los cuatro números de la celda, α, I₀, Rₛ y la corriente para la que alcanza la llegada de los gases, vienen de una tesis de máster de la METU en Ankara (2012), ajustados a una celda real. La curva acierta sus doce medidas con corriente con un margen de 24 mV. A 6 A, el modelo pierde 0,46 V en la reacción, 0,12 V en la piel y 0,01 V en la llegada de los gases. Sin corriente la fórmula no vale: allí se midieron 0,97 V, no 1,20 V.",
         "share": "La tensión dice qué parte de la energía se vuelve electricidad. 1,48 V sería toda. A 6 A quedan 0,61 V, es decir, el 41 %; a 1 A es el 53 %, pero solo 0,8 W.",
         "stack": "Una celda da menos de un voltio. Para tener más se ponen muchas en serie: 20 de ellas dan 12,3 V y 74 W a 6 A.",
         "round_trip": "El hidrógeno es aquí un almacén, no una fuente: el hidrógeno puro hay que fabricarlo antes. Si para ello se separa agua a 1,9 V, un kilogramo cuesta 50,5 kWh. A 6 A, esta celda devuelve 16,3 kWh, el 32 %.",
@@ -86121,8 +86120,8 @@
         "F": "resistencia del aire",
         "CD": "coeficiente de resistencia",
         "Omega": "velocidad angular de los dos movimientos circulares",
-        "h": "momento angular del giro entre I_t",
-        "M": "momento por radián entre I_t"
+        "h": "momento angular del giro, dividido entre el momento de inercia transversal",
+        "M": "momento por radián, dividido entre el momento de inercia transversal"
       }
     },
     "disc": {
@@ -87879,7 +87878,7 @@
       },
       "sweet": {
         "late": "La corriente llega tarde, y justo eso levanta el tren. Si el vagón va despacio, la corriente es más fuerte bajo los imanes verticales. Allí el campo atraviesa el hilo en vertical, y la fuerza actúa solo a lo largo de la vía: frena. Si va deprisa, las bobinas, perezosas, no pueden seguir el ritmo. La corriente es máxima un cuarto de onda más tarde, bajo los imanes horizontales. Allí el campo corre a lo largo de la vía, y la fuerza apunta hacia arriba.",
-        "numbers": "A un tercio de v_t las bobinas sostienen el 10 % del límite y frenan con el 30 %. A v_t ambas cosas son iguales, el 50 % cada una. A ocho veces v_t son el 98 % y el 12 %.",
+        "numbers": "A 3,6 km/h las bobinas alcanzan la mitad de su mayor sustentación y frenan con la misma fuerza, el 50 % cada una. A un tercio de esa velocidad sostienen el 10 % y frenan con el 30 %. A ocho veces esa velocidad son el 98 % y el 12 %.",
         "halbach": "También los imanes están colocados con ingenio. Cada uno está girado 90° respecto a su vecino. Así sus campos se refuerzan abajo, donde están las bobinas, y casi se anulan arriba. Se llama disposición de Halbach."
       },
       "symbols": {
@@ -88695,8 +88694,8 @@
         "title": "Deje que la isla se llene",
         "hint": "Espere hasta que el número de especies deje de subir. Haga entonces la isla diez veces más grande y vuelva a contar. Reduzca a la mitad una isla llena y mire cuánto tarda en notarse.",
         "again": "Tirar de nuevo",
-        "ten": "Diez veces más grande",
-        "half": "La mitad de grande",
+        "ten": "Diez veces mayor",
+        "half": "La mitad",
         "speed": "Años por segundo",
         "area": "Superficie de la isla",
         "area_hint": "En una isla grande viven más animales o plantas de cada especie. Por eso una especie se extingue allí con menos frecuencia. En el modelo la superficie actúa solo así. La isla no está dibujada a escala.",
@@ -89110,7 +89109,7 @@
         "f": "parte de grasa en el peso",
         "c": "capacidad calorífica del cuerpo, 3500 J/(kg K)",
         "T": "temperatura del cuerpo",
-        "G": "calor perdido por grado de diferencia, V dividido por 37 °C − T_L",
+        "G": "calor perdido por grado de diferencia, V dividido por la diferencia entre 37 °C y el aire",
         "tau": "constante de tiempo del enfriamiento",
         "Mw": "masa desde la que basta el reposo",
         "V1": "calor que el aire le quita a un animal de 1 kg"
@@ -89493,7 +89492,7 @@
         "title": "¿Y con cientos de cifras?",
         "hint": "Candados tan largos ya no se pueden abrir aquí por cálculo, solo estimar. Alargue el número n y compare el trabajo de Anna con el del ladrón.",
         "caption": "Cada marca más arriba supone muchos ceros más. La línea de Anna se queda casi en el suelo; la de dividir sube con cada cifra.",
-        "length": "Cifras de n",
+        "length": "Longitud de n en cifras",
         "length_hint": "Un número de 2048 bits, una longitud habitual, tiene 617 cifras.",
         "by_dividing": "ladrón, dividiendo",
         "by_1978": "ladrón, mejor método de 1978",
@@ -91707,8 +91706,8 @@
           "tiny": "menos de 0,1 mm",
           "chain": "La cuerda sola cuelga en la catenaria. En el anillo está al {{half}} % de la flecha sobre su punto más bajo; una parábola estaría allí al {{quarter}} %.",
           "parabola": "La cuerda no pesa nada, solo la carretera: cuelga en la parábola, en el anillo exactamente al {{half}} % de la flecha. Una cuerda sola colgaría hasta {{chain}} más abajo.",
-          "between": "Pesan la cuerda y la carretera: la cuerda cuelga entre las dos curvas, en el anillo al {{half}} % de la flecha. Queda como mucho {{gap}} bajo la parábola; una cuerda sola, {{chain}}.",
-          "flat": "Tan tensada, ambas curvas son casi iguales, con carretera o sin ella: una cuerda sola colgaría como mucho {{chain}} bajo la parábola. A cambio, la tracción es grande."
+          "between": "Pesan la cuerda y la carretera: la cuerda cuelga entre las dos curvas, en el anillo al {{half}} % de la flecha. Su mayor distancia a la parábola: {{gap}}; la de una cuerda sola: {{chain}}.",
+          "flat": "Tan tensada, ambas curvas son casi iguales, con carretera o sin ella. Mayor distancia de una cuerda sola a la parábola: {{chain}}. A cambio, la tracción es grande."
         }
       },
       "scene": {

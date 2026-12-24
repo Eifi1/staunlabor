@@ -34,7 +34,7 @@ function ReactionEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`\begin{aligned} \alpha &= \alpha_u\,e^{-(\tau/t_e)^{\beta}} \\ \alpha_u &= \frac{1.031\,w}{0.194 + w} \end{aligned}`}
+        tex={String.raw`\begin{aligned} \alpha &= \alpha_u\,e^{-(\tau/t_e)^{\beta}} \\[4pt] \alpha_u &= \frac{1.031\,w}{0.194 + w} \end{aligned}`}
         reads={m("degree")}
         symbols={[
           { tex: String.raw`\alpha`, meaning: s("alpha") },
@@ -79,7 +79,7 @@ export function ConcreteModel() {
       <p>{m("intro")}</p>
       <ReactionEquations />
       <Equation
-        tex={String.raw`\begin{aligned} X &= \frac{0.68\,\alpha}{0.32\,\alpha + w} \\ f &= 75.75\,X^{2.677} \end{aligned}`}
+        tex={String.raw`\begin{aligned} X &= \frac{0.68\,\alpha}{0.32\,\alpha + w} \\[6pt] f &= 75.75\,X^{2.677} \end{aligned}`}
         reads={m("strength")}
         symbols={[
           { tex: "X", meaning: s("X") },
@@ -111,7 +111,7 @@ export function ConcreteComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} \rho\,c\,\frac{\partial T}{\partial t} &= k\,\frac{\partial^2 T}{\partial x^2} + H\,C\,\frac{\partial \alpha}{\partial t} \\ -k\,\frac{\partial T}{\partial x} &= h\,(T - T_a) \end{aligned}`}
+        tex={String.raw`\begin{aligned} \rho\,c\,\frac{\partial T}{\partial t} &= k\,\frac{\partial^2 T}{\partial x^2} + H\,C\,\frac{\partial \alpha}{\partial t} \\[8pt] -k\,\frac{\partial T}{\partial x} &= h\,(T - T_a) \end{aligned}`}
         reads={c("heat")}
         symbols={[
           { tex: "x", meaning: s("x"), unit: "m" },

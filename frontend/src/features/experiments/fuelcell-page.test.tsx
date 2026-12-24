@@ -45,9 +45,11 @@ describe("power from hydrogen without a fire", () => {
   it("draws the cell, the curve, the flame and the ways, every equation explained", async () => {
     renderWithProviders(<FuelcellPage />);
     await scene();
-    for (const name of [W.view_chart, W.view_split, W.view_ways]) {
+    for (const name of [W.view_chart, W.view_split]) {
       expect(screen.getByRole("img", { name })).toBeInTheDocument();
     }
+    // In the background, which is folded until the reader opens it.
+    expect(screen.getByLabelText(W.view_ways)).toBeInTheDocument();
     // Five in the model, one in how it is computed, six check cases.
     expect(legends()).toHaveLength(12);
     expect(status()).toBe(`${runs("6.0", "0.61", "3.7", "41")} ${fill(S.under, { peak: "14.7" })}`);

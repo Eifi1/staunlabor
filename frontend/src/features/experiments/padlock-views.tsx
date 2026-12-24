@@ -31,7 +31,7 @@ const ramp = (clock: number, from: number, to: number) => Math.min(1, Math.max(0
 
 /** The padlock in its own units: the body, its keyhole, the shackle's two legs. */
 const LOCK = { x: 130, y: 86, w: 100, h: 74, mid: 180, hole: 148, left: 152, right: 208, top: 70, lift: 18 };
-const PANEL = { y: 10, w: 108, h: 112, left: 6, right: 246 };
+const PANEL = { y: 10, w: 114, h: 112, left: 3, right: 243 };
 /** The keys at rest, the ring's middle, and how far the ring stops from the keyhole. */
 const KEY = { secret: 326, public: 34, shaft: 32 };
 
@@ -76,7 +76,7 @@ function Key({
   const tip = ring - side * KEY.shaft;
   const y = LOCK.hole;
   return (
-    <g opacity={dim ? 0.35 : 1}>
+    <g opacity={dim ? 0.55 : 1}>
       <circle cx={ring} cy={y} r={7} fill="none" stroke={color} strokeWidth={3} />
       <path
         d={`M ${ring - side * 8} ${y} H ${tip} M ${tip + side * 3} ${y} v 6 M ${tip + side * 9} ${y} v 5`}

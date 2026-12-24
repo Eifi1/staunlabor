@@ -76,7 +76,7 @@ function JointEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} W &= \int_{\ell_{30}}^{\ell_{150}} F\,\mathrm{d}\ell \\ &= (m\,L + m_\mathrm{A}\,c)\,g\,(\cos 30° - \cos 150°) \end{aligned}`}
+        tex={String.raw`\begin{aligned} W &= \int_{\ell_{30}}^{\ell_{150}} F\,\mathrm{d}\ell \\ &= (m\,L + m_\mathrm{A}\,c)\,g \\ &\quad\cdot (\cos 30° - \cos 150°) \end{aligned}`}
         reads={m("work")}
         symbols={[
           { tex: "W", meaning: s("W"), unit: "J" },

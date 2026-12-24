@@ -82,6 +82,12 @@ def _percent(**change: float) -> float:
     return 100 * engine.figures(engine.Setup(**change)).error
 
 
+def _spread() -> float:
+    """Ten settings, five too long and five too short, that scatter by exactly 4 %: how far off their mean may lie."""
+    off = 0.04 * math.sqrt(9 / 10)
+    return 100 * (engine.summary((off, -off) * 5).band or 0.0)
+
+
 def _setting(**values: float) -> dict[str, float | str]:
     """The page's start, and what the case changes."""
     out: dict[str, float | str] = {
@@ -123,7 +129,8 @@ CASES: tuple[Case, ...] = (
         unit="%",
         # cos 135° = −cos 45°: the same shift to the other side.
         expected=lambda: -100 * 2.83 * _paper(16.0, _C, 0.0914 * _LINE) / _LINE,
-        measured=lambda: _percent(angle_deg=270.0),
+        # The point the page's chart draws at 270°.
+        measured=lambda: 100 * dict(engine.by_angle(engine.Setup(), 0.25))[270],
         tolerance=1e-9,
         sources=(_FORMULA, _ANGLE),
         derived=True,
@@ -146,7 +153,8 @@ CASES: tuple[Case, ...] = (
         unit="%",
         # Beyond the window: 2.83 · 0.0914 · √(2/π) · cos 45°/1.5.
         expected=lambda: 100 * 2.83 * 0.0914 * math.sqrt(2 / math.pi) * _C / 1.5,
-        measured=lambda: _percent(wing=0.35),
+        # The last point of the page's chart.
+        measured=lambda: 100 * engine.by_wing(engine.Setup())[-1][1],
         # erf(2.71) is 1 to 1.3·10⁻⁴.
         tolerance=2e-4,
         sources=(_FORMULA,),
@@ -158,7 +166,7 @@ CASES: tuple[Case, ...] = (
         unit="%",
         # 2.262 · 4 %/√10 = 2.86 %.
         expected=lambda: 2.262 * 4 / math.sqrt(10),
-        measured=lambda: 100 * engine.figures(engine.Setup(tries=10)).band,
+        measured=_spread,
         tolerance=1e-9,
         sources=(_STUDENT, _TABLE),
         derived=True,

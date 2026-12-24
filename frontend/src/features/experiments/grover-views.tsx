@@ -11,17 +11,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { percent } from "./grover-state";
-import {
-  chance,
-  classical,
-  figures,
-  fullBoxes,
-  lastRound,
-  mean,
-  walk,
-  type Setup,
-  type State,
-} from "./simulate/grover";
+import { chance, classical, figures, fullBoxes, mean, walk, type Setup, type State } from "./simulate/grover";
 import { STAGE, VIEW_FRAME } from "./stage";
 
 const FULL_HUE = 4;
@@ -85,8 +75,8 @@ function BoxRow({ setup, opened }: { setup: Setup; opened: number | null }) {
         <text
           key={box}
           x={inside(x(placeOf(box, boxes)))}
-          y={SCENE.row + 41}
-          fontSize={13}
+          y={SCENE.row + 43}
+          fontSize={16}
           textAnchor="middle"
           className={`fill-current ${box === opened ? "font-semibold" : ""}`}
         >
@@ -163,7 +153,7 @@ export function SceneView({
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
       {[1, 0, -1].map((a) => (
-        <text key={a} x={SCENE.left - 10} y={amplitudeY(a) + 5} fontSize={13} textAnchor="end" className="fill-current">
+        <text key={a} x={SCENE.left - 10} y={amplitudeY(a) + 5} fontSize={16} textAnchor="end" className="fill-current">
           {formatNumber(a, 0, locale)}
         </text>
       ))}
@@ -174,7 +164,7 @@ export function SceneView({
         strokeOpacity={0.6}
       />
       {boxes > MOST_DRAWN && (
-        <text x={SCENE.left} y={17} fontSize={13} className="fill-current">
+        <text x={SCENE.left} y={17} fontSize={15} className="fill-current">
           {w("drawn", { drawn: formatNumber(MOST_DRAWN, 0, locale), boxes: formatNumber(boxes, 0, locale) })}
         </text>
       )}
@@ -190,16 +180,16 @@ export function SceneView({
             strokeWidth={2}
             strokeDasharray="7 5"
           />
-          <text x={side} y={level + 4} fontSize={13}>
+          <text x={side} y={level + 5} fontSize={15}>
             {w("mean")}
           </text>
         </g>
       )}
       <g className="fill-current">
-        <text x={side} y={24} fontSize={13}>
+        <text x={side} y={24} fontSize={15}>
           {w(opened === null ? "chance" : "opened")}
         </text>
-        <text x={side} y={45} fontSize={15} className="font-semibold">
+        <text x={side} y={46} fontSize={16} className="font-semibold">
           {opened === null
             ? `${percent(chance(setup, share < 1 ? from : to), locale)} %`
             : w(fullBoxes(setup).includes(opened) ? "full" : "empty")}
@@ -218,12 +208,11 @@ const MOST_DOTS = 34;
 const MOST_POINTS = 400;
 
 /** The chance over the rounds, up and down again, and beside it the one of opening as many boxes by hand. */
-export function ChanceChart({ setup, best, round }: { setup: Setup; best: number; round: number }) {
+export function ChanceChart({ setup, last, best, round }: { setup: Setup; last: number; best: number; round: number }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const hue = useChartHue();
   const c = (key: string) => t(`experiments.grover.chart.${key}`);
-  const last = lastRound(setup);
   const states = walk(setup, 2 * last);
   const x = (r: number) => CHART.left + (r / last) * (CHART.right - CHART.left);
   const every = Math.ceil(last / MOST_POINTS);

@@ -136,6 +136,9 @@ export function CourseChart({ marks, shown }: { marks: Mark[]; shown: DiscFigure
       .join(" ");
   const same = 100 * (shown.same_way ?? 0);
   const angle = shown.angle_deg ?? 0;
+  // This line can be a jagged one: its words stand clear of all of it that runs above or below them.
+  const beside = [angle, ...marks.flatMap((m) => (m.rounds > ROUNDS / 2 && m.angle_deg !== null ? [m.angle_deg] : []))];
+  const under = y(Math.min(...beside)) + 12;
   const lines = [
     {
       key: "same",
@@ -149,7 +152,7 @@ export function CourseChart({ marks, shown }: { marks: Mark[]; shown: DiscFigure
       key: "angle",
       points: line((mark) => mark.angle_deg),
       colour: hue(STAR_HUE),
-      at: y(angle) + (angle > 20 ? 15 : -7),
+      at: under < CHART.base - 3 ? under : y(Math.max(...beside)) - 6,
       words: `${c("angle")}: ${formatNumber(angle, 1, locale)}°`,
     },
   ];

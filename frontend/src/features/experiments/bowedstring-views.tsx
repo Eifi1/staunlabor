@@ -129,13 +129,13 @@ export function StringView({
         stroke={hue(BOW_HUE)}
         strokeWidth={2.5}
       />
-      <text x={bow + 14} y={22} fontSize={16} fontWeight={700} fill={hue(BOW_HUE)}>
+      <text x={bow + 14} y={22} fontSize={16} fontWeight={700} className="fill-current">
         {s(slips ? "slips" : "sticks")}
       </text>
       <text x={6} y={228} fontSize={13} className="fill-current">
         {s("bridge")}
       </text>
-      <text x={bow + 14} y={228} fontSize={13} fill={hue(BOW_HUE)}>
+      <text x={bow + 14} y={228} fontSize={13} className="fill-current">
         {s("bow")}
       </text>
       <text x={SCENE.width - 6} y={228} fontSize={13} textAnchor="end" className="fill-current">
@@ -177,7 +177,7 @@ export function SpeedChart({ bowing, run, step }: { bowing: Bowing; run: Motion;
       <text x={6} y={13} fontSize={9} className="fill-current">
         {c("axis")}
       </text>
-      <text x={SPEED.right} y={13} fontSize={9} textAnchor="end" fill={hue(BOW_HUE)}>
+      <text x={SPEED.right} y={13} fontSize={9} textAnchor="end" className="fill-current">
         {c("bow")}
       </text>
       {(y(low) - y(0) > 10 ? [0, low] : [0]).map((v) => (
@@ -386,7 +386,7 @@ export function TrickView({ place }: { place: number }) {
               strokeWidth={1.5}
               markerEnd={`url(#${head})`}
             />
-            <text x={left} y={mid + 48} fontSize={11} className="fill-current">
+            <text x={left} y={mid + 55} fontSize={11} className="fill-current">
               {`${i + 1} ${t(`experiments.bowedstring.trick.${key}`)}`}
             </text>
           </g>

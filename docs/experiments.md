@@ -41685,47 +41685,51 @@ the engine is off.
 or a bicycle rolls straight ahead; the reader pushes its bars to the left, and it leans to the right and rides a right-hand bend. Forced
 right at once, it topples to the left. The page's question: "Wie kommt ein Motorrad in die Kurve?" Title "Rechts beginnt mit links", short
 "Gegenlenken"; `en` "Going right begins with left". The museum has it **in part**: the text to «Drehstuhl mit Velokreisel» (EG, Mechanikum)
-opens with pulling the handlebar the other way for a bend, but what one tries there is a spinning wheel on a swivel chair, not a machine that
-leans; `swivel` is the exhibit made after it.
+opens with pulling the handlebar the other way for a bend, but what one tries there is a spinning wheel on a swivel chair, not a machine
+that leans; `swivel` is the exhibit made after it.
 
-**Beside its neighbours.** `bicycle` has the machine nobody steers and why it catches itself; it is linked, not repeated. Here someone steers.
+**Beside its neighbours.** `bicycle` has the machine nobody steers and why it catches itself; it is linked, not repeated. Here someone
+steers.
 
 **The model** (`domain/experiments/motorbike_lean.py`). J. Fajans, "Steering in bicycles and motorcycles" (Am. J. Phys. 68, 654–659, 2000):
 his equations (1) to (3) with his damping by the arms, his fork torque taken out, which leaves one equation for the lean and one for the
-bars; his motorbike (a Harley-Davidson with rider, 300 kg) and his bicycle with his own numbers; his push of 12.7 and 0.44 N·m, half a second
-up, half held, half down. The last times and the 0.44 are read off his figures 2 and 3. Positive is to the right. `g` = 9.81 m/s² is ours. With
-the bars forced only the lean's equation runs. The equations are linear, so a ride ends at 30° of lean, the site's own limit. Runge and
-Kutta, a millisecond a step. No route: the start comes with the defaults.
+bars; his motorbike (a Harley-Davidson with rider, 300 kg) and his bicycle with his own numbers; his push of 12.7 and 0.44 N·m, half a
+second up, half held, half down. The last times and the 0.44 are read off his figures 2 and 3. Positive is to the right. `g` = 9.81 m/s² is
+ours. With the bars forced only the lean's equation runs. The equations are linear, so a ride ends at 30° of lean, the site's own limit.
+Runge and Kutta, a millisecond a step. No route: the start comes with the defaults.
 
 **What checking found.** The row's lean `tan θ = v²/(r·g)` holds (Wikipedia): 11.5° for its bend; the model gives 12.0°, 2.9 % more by the
-wheels' spin and 1.4 % by the small angles, and Fajans draws 12°. That wide tyres ask for more is Wikipedia's; the page says so and leaves them
-out. The gyroscopes' share is small, as the row has it: Fajans's equation (4) gives 0.029 and 0.0046 of the centrifugal torque. But they do
-help to turn the bars back, which the page says too. He writes that 12.7 N·m are 12.7 N at grips 0.5 m apart; as a couple they are 25 N on
-each side, which the page gives (his bicycle's 0.9 N for 0.44 N·m is reckoned that way). That one never pushes towards the bend until its
-end he says of the bicycle, and calls the motorbike's turn "qualitatively similar". By the equations' eigenvalues the motorbike's bars shake
-more and more from about 25 m/s, so the slider stops at 22. Without the arms' damping they do so at the page's speeds too: after its push
-the motorbike is down at 30° after 6.0 s, the bicycle after 6.9 s, so nothing on the page is a ride without hands. The motorbike's numbers
-are Fajans's estimates, from specifications, pictures and talks with dealers (his note 10).
+wheels' spin and 1.4 % by the small angles, and Fajans draws 12°. That wide tyres ask for more is Wikipedia's; the page says so and leaves
+them out. The gyroscopes' share is small, as the row has it: Fajans's equation (4) gives 0.029 and 0.0046 of the centrifugal torque. But
+they do help to turn the bars back, which the page says too. He writes that 12.7 N·m are 12.7 N at grips 0.5 m apart; as a couple they are
+25 N on each side, which the page gives (his bicycle's 0.9 N for 0.44 N·m is reckoned that way). That one never pushes towards the bend
+until its end he says of the bicycle, and calls the motorbike's turn "qualitatively similar". By the equations' eigenvalues the motorbike's
+bars shake more and more from about 25 m/s, so the slider stops at 22. Without the arms' damping they do so at the page's speeds too: after
+its push the motorbike is down at 30° after 6.0 s, the bicycle after 6.9 s, so nothing on the page is a ride without hands. The motorbike's
+numbers are Fajans's estimates, from specifications, pictures and talks with dealers (his note 10).
 
 **What it shows** (motorbike, 20 m/s, 12.7 N·m to the left). The bars go 0.05° left, are straight again after 0.5 s while the hands still
 push left, and the lean is greatest after 1.8 s, 11.3°. The wheels run 2.3 cm to the left, the bicycle's at 7 m/s 5.8 cm (Fajans: "less than
-6 cm in all the examples shown here"). Holding the bend of 200 m takes 1.0 N·m, still to the left; with hands that only damp, 5.8° are left after 10 s. The
-bars need only 0.44° for that bend; forced there at once, the motorbike lies 30° to the left after 0.47 s. All in this model.
+6 cm in all the examples shown here"). Holding the bend of 200 m takes 1.0 N·m, still to the left; with hands that only damp, 5.8° are left
+after 10 s. The bars need only 0.44° for that bend; forced there at once, the motorbike lies 30° to the left after 0.47 s. All in this
+model.
 
 **The page.** "Am Lenker drücken": the machine from behind at its true lean and from above with the bars' angle magnified (60 times, the
 bicycle's 12), arrows for the hands; under it the last eight seconds. "Lenker links", "Lenker rechts", upright again, run and pause; the
 machine and "Sofort rechts einschlagen" above; sliders for push and speed, real time, a quarter and a tenth. Ten statuses, nine figures.
-Nothing moves before the first push. A push the other way sets the machine upright, 9 N·m after four seconds; one as strong as the first
-is too much and leaves it 3° over to the other side, 6° after ten seconds, and the hint says so. The drawn bars stop at 65°, the
-motorbike's 1.08° and the bicycle's 5.42° (with the marked push up to 14 and 5 m/s); the caption says so. The trick has the wheels running out from under the centre of mass. **Nothing is held.** Five equations, eleven with the checks'. No course
-lesson, no sound, nothing stored. It says that it is a model, not riding instruction.
+Nothing moves before the first push. A push the other way sets the machine upright, 9 N·m after four seconds; one as strong as the first is
+too much and leaves it 3° over to the other side, 6° after ten seconds, and the hint says so. The drawn bars stop at 65°, the motorbike's
+1.08° and the bicycle's 5.42° (with the marked push up to 14 and 5 m/s); the caption says so. The trick has the wheels running out from
+under the centre of mass. **Nothing is held.** Five equations, eleven with the checks'. No course lesson, no sound, nothing stored. It says
+that it is a model, not riding instruction.
 
-**Left out, and said:** the swing of the hips, the tyres' width and slip, the frame's give, the air's drag, and a rider who watches the road.
+**Left out, and said:** the swing of the hips, the tyres' width and slip, the frame's give, the air's drag, and a rider who watches the
+road.
 
 **Its checks** (six, `domain/checks/countersteer.py`; read on 2026-12-24). Sourced: `spin_motorbike`, 0.0295 against 0.029 (held to 2 %, the
 source rounds the wheel's mass); `spin_bicycle`, 0.00461 against 0.00459; `lean`, 12.03° against 11.52° (held to 5 %, for the two reasons
-above); `bars`, 0.441° (the same formula on both sides, so no evidence for the model). Derived: `forced`, 0.470 s, against the hyperbolic solution by hand; `hold`, 1.04 N·m. Fajans was read in his own copy,
-kept by the Internet Archive.
+above); `bars`, 0.441° (the same formula on both sides, so no evidence for the model). Derived: `forced`, 0.470 s, against the hyperbolic
+solution by hand; `hold`, 1.04 N·m. Fajans was read in his own copy, kept by the Internet Archive.
 
 **Checked by** `tests/unit/test_experiment_countersteer.py` (18 tests), `countersteer-page.test.tsx` (6 tests, on faked frames) and three
 tests in `simulate.test.ts`.
@@ -43127,9 +43131,10 @@ held.** Six equations, twelve with the checks'. Nothing moves but the preview, w
 
 **Left out, and said:** ballots with a gap or two put level, more than three choices, voters who write down another order because they know the rule.
 
-**Its checks** (six, `domain/checks/vote.py`). Sourced: `duel`, 13; `points`, 109; `three`, 5.556 %; `hundred`, 8.690 %. Derived: `worth`, 1/7; `sum`, 26.
+**Its checks** (six, `domain/checks/vote.py`). Sourced: `duel`, 13; `points`, 109; `three`, 5.556 %; `hundred`, 8.690 %. `drawn`, the page's own 10 000 elections of
+three voters, 5.75 % for 5.556 %. Derived: `worth`, 1/7.
 
-**Checked by** `tests/unit/test_experiment_vote.py` (120 tests: the counts against ballots read one by one, the share of circles against every election of three
+**Checked by** `tests/unit/test_experiment_vote.py` (121 tests: the counts against ballots read one by one, the share of circles against every election of three
 and five voters, every figure of the prose); `vote-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are written, not yet run.
 
 **Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.

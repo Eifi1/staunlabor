@@ -21014,9 +21014,7 @@
         "antibody_dt": "Gewonnene Zeit",
         "antibody_k": "Wievielmal so viele Zellen warten",
         "vote_nCA": "Stimmzettel, auf denen C über A steht",
-        "vote_nCB": "Stimmzettel, auf denen C über B steht",
         "vote_PB": "Punkte von B nach der Regel 2–1–0",
-        "vote_PC": "Punkte von C nach der Regel 2–1–0",
         "vote_eB": "Anzahl erster Plätze von B",
         "vote_zB": "Anzahl zweiter Plätze von B",
         "vote_p": "Anteil der Wahlen, die im Kreis gehen",
@@ -21396,7 +21394,9 @@
         "wellwater_Lambda": "wie stark der eine Brunnen beim anderen wirkt",
         "wellwater_Q1": "Entnahme aus Ihrem Brunnen",
         "wellwater_h2": "Höhe der Drucklinie beim Nachbarn, ohne Brunnen",
-        "countersteer_k": "wie rasch die Neigung wächst"
+        "countersteer_k": "wie rasch die Neigung wächst",
+        "vote_K": "geloste Wahlen, die im Kreis gehen",
+        "spindryer_n": "Drehzahl der Trommel"
       },
       "cases": {
         "tornado": {
@@ -40075,7 +40075,7 @@
             "step": "Die Quelle verlangt h² > 4M und nennt M = 191. An der Grenze ist h = 2√191 = 27.64. Mal I_t/I_s = 1.6546 ergibt das 45.7 rad/s oder 437 Umdrehungen pro Minute."
           },
           "broadside": {
-            "title": "Quer bremst die Luft mit 8.4 N",
+            "title": "Quer bremst die Luft mit 8.35 N",
             "setting": "27.4 m/s, 30°, ohne Drall, mit Luft.",
             "reads": "Der Luftwiderstand des quer gestellten Balls beim Tempo des Abwurfs.",
             "why": "Der Beiwert ist das Mittel der beiden im Windkanal gemessenen Werte 0.78 und 0.77.",
@@ -41228,12 +41228,11 @@
             "why": "Prüft, wo die Regel den Sieger wechselt.",
             "step": "Der Berg hat 8 erste und keine zweiten Plätze, die Stadt 6 erste und 14 zweite. Aus 8 = 6 + 14·g folgt g = 1/7. Auch der See hat dann 7 + 7/7 = 8."
           },
-          "sum": {
-            "title": "Punkte sind gewonnene Vergleiche: 26",
-            "setting": "Die Stimmzettel vom Anfang: 1, 7, 0, 7, 0 und 6.",
-            "reads": "Die Stimmen der Stadt aus ihren beiden Duellen zusammen.",
-            "why": "Prüft, dass 2–1–0 und das Zählen der Duelle dieselbe Punktzahl geben.",
-            "step": "Wer zuoberst steht, hat zwei Ziele unter sich, wer in der Mitte steht, eines: 2 und 1 Punkte. Die Stadt steht auf 13 Stimmzetteln über dem Berg und auf 13 über dem See."
+          "drawn": {
+            "title": "10 000 Wahlen per Los: 5.75 % Kreise",
+            "setting": "3 Stimmen pro Wahl, 10 000 geloste Wahlen.",
+            "reads": "Der berechnete Anteil von 5.556 % steht in der Tabelle der Quelle. Die Seite lost 575 Kreise.",
+            "why": "Prüft das Losen der Seite an der Rechnung. Bei so vielen Wahlen liegt der geloste Anteil in 95 % der Fälle höchstens 0.45 Prozentpunkte daneben."
           }
         },
         "epicycles": {
@@ -84491,7 +84490,7 @@
         "backwards": "Rückwärts läuft dieselbe Reaktion, wenn Strom Wasser zerlegt. Dort sind 1.23 V das Mindeste, hier sind sie das Höchste:",
         "losses": "Sobald Strom fliesst, fehlt Spannung, aus drei Gründen: Die Reaktion am Platin braucht einen Antrieb, die Haut hat einen Widerstand, und bei grossem Strom kommen die Gase nicht mehr schnell genug nach.",
         "curve": "Von der höchsten Spannung gehen drei Verluste ab. Der erste wächst mit dem Logarithmus des Stroms: Er ist schon bei wenig Strom gross und steigt dann nur noch langsam. Der zweite wächst gleichmässig. Der dritte bleibt klein, bis der Strom fast den Nachschub aufbraucht.",
-        "numbers": "Die vier Zahlen der Zelle, α, I₀, Rₛ und I_L, stammen aus einer Masterarbeit der METU in Ankara (2012), angepasst an eine wirkliche Zelle. Die Kurve trifft deren zwölf Messungen mit Strom auf 24 mV genau. Bei 6 A verliert sie im Modell 0.46 V an die Reaktion, 0.12 V an die Haut und 0.01 V an den Nachschub. Ohne Strom gilt die Formel nicht: Gemessen wurden da 0.97 V, nicht 1.20 V.",
+        "numbers": "Die vier Zahlen der Zelle, α, I₀, Rₛ und der Strom, für den der Nachschub reicht, stammen aus einer Masterarbeit der METU in Ankara (2012), angepasst an eine wirkliche Zelle. Die Kurve trifft deren zwölf Messungen mit Strom auf 24 mV genau. Bei 6 A verliert sie im Modell 0.46 V an die Reaktion, 0.12 V an die Haut und 0.01 V an den Nachschub. Ohne Strom gilt die Formel nicht: Gemessen wurden da 0.97 V, nicht 1.20 V.",
         "share": "Die Spannung verrät, welcher Teil der Energie elektrisch wird. 1.48 V wäre alles. Bei 6 A bleiben 0.61 V, also 41 %; bei 1 A sind es 53 %, dafür nur 0.8 W.",
         "stack": "Eine Zelle gibt weniger als ein Volt. Für mehr stellt man viele hintereinander: 20 von ihnen geben bei 6 A 12.3 V und 74 W.",
         "round_trip": "Wasserstoff ist hier ein Speicher, keine Quelle: Reinen Wasserstoff muss man erst herstellen. Zerlegt man dafür Wasser bei 1.9 V, kostet ein Kilogramm 50.5 kWh. Diese Zelle gibt daraus bei 6 A 16.3 kWh zurück, 32 %.",
@@ -86121,8 +86120,8 @@
         "F": "Luftwiderstand",
         "CD": "Widerstandsbeiwert",
         "Omega": "Winkelgeschwindigkeit der beiden Kreisbewegungen",
-        "h": "Drehimpuls des Dralls durch I_t",
-        "M": "Drehmoment pro Radiant durch I_t"
+        "h": "Drehimpuls des Dralls, geteilt durch das Trägheitsmoment quer",
+        "M": "Drehmoment pro Radiant, geteilt durch das Trägheitsmoment quer"
       }
     },
     "disc": {
@@ -87879,7 +87878,7 @@
       },
       "sweet": {
         "late": "Der Strom kommt zu spät, und genau das hebt den Zug. Fährt der Wagen langsam, ist der Strom unter den senkrechten Magneten am stärksten. Dort geht das Feld senkrecht durch den Draht, und die Kraft wirkt nur längs des Gleises: Sie bremst. Fährt er schnell, kommen die trägen Spulen nicht nach. Der Strom ist erst eine Viertelwelle später am stärksten, unter den waagrechten Magneten. Dort läuft das Feld längs des Gleises, und die Kraft zeigt nach oben.",
-        "numbers": "Bei einem Drittel von v_t tragen die Spulen 10 % der Grenze und bremsen mit 30 %. Bei v_t sind beide gleich, je 50 %. Beim Achtfachen sind es 98 % und 12 %.",
+        "numbers": "Bei 3.6 km/h erreichen die Spulen die Hälfte ihrer grössten Tragkraft und bremsen ebenso stark, je 50 %. Bei einem Drittel dieses Tempos tragen sie 10 % und bremsen mit 30 %. Beim Achtfachen sind es 98 % und 12 %.",
         "halbach": "Auch die Magnete sind geschickt angeordnet. Jeder ist gegen seinen Nachbarn um 90° gedreht. So verstärken sich ihre Felder unten, wo die Spulen liegen, und heben sich oben fast auf. Das heisst Halbach-Anordnung."
       },
       "symbols": {
@@ -88695,8 +88694,8 @@
         "title": "Lassen Sie die Insel sich füllen",
         "hint": "Warten Sie, bis die Zahl der Arten nicht mehr steigt. Machen Sie die Insel dann zehnmal so gross und zählen Sie noch einmal. Halbieren Sie eine volle Insel und schauen Sie, wie lange es dauert, bis man es merkt.",
         "again": "Neu würfeln",
-        "ten": "Zehnmal so gross",
-        "half": "Halb so gross",
+        "ten": "Fläche × 10",
+        "half": "Fläche ÷ 2",
         "speed": "Jahre pro Sekunde",
         "area": "Fläche der Insel",
         "area_hint": "Auf einer grossen Insel leben von jeder Art mehr Tiere oder Pflanzen. Darum stirbt eine Art dort seltener aus. Im Modell wirkt die Fläche nur so. Die Insel ist nicht im Massstab gezeichnet.",
@@ -89110,7 +89109,7 @@
         "f": "Anteil des Fetts am Gewicht",
         "c": "Wärmekapazität des Körpers, 3500 J/(kg K)",
         "T": "Temperatur des Körpers",
-        "G": "Wärmeverlust je Grad Unterschied, V geteilt durch 37 °C − T_L",
+        "G": "Wärmeverlust je Grad Unterschied, V geteilt durch den Unterschied zwischen 37 °C und der Luft",
         "tau": "Zeitkonstante des Auskühlens",
         "Mw": "Masse, ab der die Ruhe genügt",
         "V1": "Wärme, die die Luft einem Tier von 1 kg nimmt"
@@ -89493,7 +89492,7 @@
         "title": "Und mit Hunderten von Stellen?",
         "hint": "So lange Schlösser lassen sich hier nicht mehr aufrechnen, nur noch schätzen. Verlängern Sie die Zahl n und vergleichen Sie Annas Arbeit mit der des Einbrechers.",
         "caption": "Jeder Teilstrich oben steht für viele Nullen mehr. Annas Linie bleibt fast am Boden; die Linie des Teilens steigt mit jeder Stelle.",
-        "length": "Stellen von n",
+        "length": "Länge von n in Stellen",
         "length_hint": "617 Stellen hat eine Zahl von 2048 Bit, eine übliche Länge.",
         "by_dividing": "Einbrecher, teilen",
         "by_1978": "Einbrecher, beste Methode von 1978",
@@ -91707,8 +91706,8 @@
           "tiny": "unter 0.1 mm",
           "chain": "Das blosse Seil hängt in der Kettenlinie. Am Ring liegt es {{half}} % des Durchhangs über seinem tiefsten Punkt, eine Parabel läge dort bei {{quarter}} %.",
           "parabola": "Das Seil selbst wiegt nichts, nur die Strasse: Es hängt in der Parabel, am Ring genau bei {{half}} % des Durchhangs. Ein blosses Seil hinge bis zu {{chain}} tiefer.",
-          "between": "Seil und Strasse wiegen beide: Das Seil hängt zwischen den zwei Kurven, am Ring bei {{half}} % des Durchhangs. Unter der Parabel liegt es höchstens {{gap}}, ein blosses Seil {{chain}}.",
-          "flat": "So flach gespannt sind beide Kurven fast gleich, mit Strasse und ohne: Ein blosses Seil hinge höchstens {{chain}} unter der Parabel. Dafür ist der Zug gross."
+          "between": "Seil und Strasse wiegen beide: Das Seil hängt zwischen den zwei Kurven, am Ring bei {{half}} % des Durchhangs. Sein grösster Abstand zur Parabel: {{gap}}, bei einem blossen Seil {{chain}}.",
+          "flat": "So flach gespannt sind beide Kurven fast gleich, mit Strasse und ohne. Grösster Abstand eines blossen Seils zur Parabel: {{chain}}. Dafür ist der Zug gross."
         }
       },
       "scene": {

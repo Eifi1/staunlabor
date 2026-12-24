@@ -127,18 +127,25 @@ export function FlightView({ flown, spun, air, now }: { flown: Flights; spun: bo
       )}
       <Ball x={x(at)} y={y(at)} at={at} hue={hue(SPUN_HUE)} />
       <g fontSize={15} fontWeight={600}>
-        <text x={14} y={22} fill={hue(SPUN_HUE)}>
+        <line x1={14} x2={38} y1={17} y2={17} stroke={hue(SPUN_HUE)} strokeWidth={3} />
+        <text x={46} y={22} className="fill-current">
           {s(spun ? "yours" : "yours_still", metres(shown))}
         </text>
         {air && spun && (
-          <text x={14} y={42} fill={hue(STILL_HUE)}>
-            {s("still", metres(still))}
-          </text>
+          <>
+            <line x1={14} x2={38} y1={37} y2={37} stroke={hue(STILL_HUE)} strokeWidth={3} strokeDasharray="7 4" />
+            <text x={46} y={42} className="fill-current">
+              {s("still", metres(still))}
+            </text>
+          </>
         )}
         {air && (
-          <text x={14} y={spun ? 62 : 42} fill={hue(AIRLESS_HUE)}>
-            {s("airless", metres(airless))}
-          </text>
+          <g transform={`translate(0 ${spun ? 57 : 37})`}>
+            <line x1={14} x2={38} y1={0} y2={0} stroke={hue(AIRLESS_HUE)} strokeWidth={3} strokeDasharray="3 4" />
+            <text x={46} y={5} className="fill-current">
+              {s("airless", metres(airless))}
+            </text>
+          </g>
         )}
       </g>
       <text x={546} y={22} fontSize={14} textAnchor="end" className="fill-current">
@@ -227,7 +234,7 @@ export function NoseView({ flight, now }: { flight: Flight; now: number }) {
 }
 
 /** The chart's frame, in its own units. */
-const CHART = { width: 320, height: 240, left: 40, right: 304, top: 46, base: 196 } as const;
+const CHART = { width: 320, height: 240, left: 40, right: 298, top: 46, base: 196 } as const;
 const STEPS = [1, 2, 5, 10, 20, 25] as const;
 
 /** How far the reader's throw goes over its spin, the least spin that keeps the nose ahead, and the reader's own. */
@@ -276,7 +283,7 @@ export function RangeChart({
       {needed !== null && (
         <g>
           <line x1={x(needed)} y1={top - 8} x2={x(needed)} y2={base} stroke={hue(STILL_HUE)} strokeDasharray="5 4" />
-          <text x={x(needed) + 5} y={top - 2} fontSize={12} fill={hue(STILL_HUE)}>
+          <text x={x(needed) + 5} y={top - 2} fontSize={12} className="fill-current">
             {c("needed", { n: formatNumber(needed, 0, locale) })}
           </text>
         </g>
@@ -345,10 +352,12 @@ export function TrickView() {
         );
       })}
       <g fontSize={13} fontWeight={600} textAnchor="middle">
-        <text x={cx} y={221} fill={hue(STILL_HUE)}>
+        <text x={cx} y={221} className="fill-current">
+          <tspan fill={hue(STILL_HUE)}>{"\u25a0 "}</tspan>
           {t("experiments.spiralpass.trick.push")}
         </text>
-        <text x={cx} y={240} fill={hue(SPUN_HUE)}>
+        <text x={cx} y={240} className="fill-current">
+          <tspan fill={hue(SPUN_HUE)}>{"\u25a0 "}</tspan>
           {t("experiments.spiralpass.trick.turn")}
         </text>
       </g>

@@ -132,7 +132,7 @@ function Pieces({ shown }: { shown: Cell }) {
   const heavy = ["V", "D", "J"].map((name, i) => ({ name, piece: shown.heavy[i], of: HEAVY[i], x: 14 + i * 100 }));
   const light = ["V", "J"].map((name, i) => ({ name, piece: shown.light_pieces[i], of: of[i], x: 346 + i * 100 }));
   return (
-    <g fontSize={13} className="fill-current">
+    <g fontSize={15} className="fill-current">
       <text x={14} y={248}>
         {t("experiments.antibody.scene.heavy")}
       </text>
@@ -181,6 +181,7 @@ export function SceneView({
   const locale = useLocale();
   const hue = useChartHue();
   const s = (key: string, values?: Record<string, string>) => t(`experiments.antibody.scene.${key}`, values);
+  const clones = s("copies", { copies: formatNumber(Math.floor(copies), 0, locale) });
   return (
     <svg
       viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
@@ -189,13 +190,13 @@ export function SceneView({
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
       <Germ lock={lock} />
-      <text x={GERM.x} y={22} fontSize={13} fontWeight={600} textAnchor="middle" className="fill-current">
+      <text x={GERM.x} y={22} fontSize={15} fontWeight={600} textAnchor="middle" className="fill-current">
         {s("germ")}
       </text>
       {shown && (
         <>
           <Key shown={shown} lock={lock} />
-          <text x={290} y={22} fontSize={13} fontWeight={600} textAnchor="middle" className="fill-current">
+          <text x={290} y={22} fontSize={15} fontWeight={600} textAnchor="middle" className="fill-current">
             {s("cell", { number: formatNumber(number, 0, locale) })}
           </text>
           <Pieces shown={shown} />
@@ -215,8 +216,16 @@ export function SceneView({
           {PLACES.slice(0, Math.floor(copies)).map(([x, y], k) => (
             <circle key={k} cx={x} cy={y} r={2.9} fill={hue(KEY_HUE)} />
           ))}
-          <text x={CLONE.x} y={22} fontSize={13} fontWeight={600} textAnchor="middle" className="fill-current">
-            {s("copies", { copies: formatNumber(Math.floor(copies), 0, locale) })}
+          {/* Over the clone, a thousand million cells no further right than the frame. */}
+          <text
+            x={Math.min(CLONE.x, VIEW.width - 8 - 4.4 * clones.length)}
+            y={22}
+            fontSize={15}
+            fontWeight={600}
+            textAnchor="middle"
+            className="fill-current"
+          >
+            {clones}
           </text>
         </>
       )}
@@ -287,7 +296,7 @@ export function GrowthChart({ setup, shown, days }: { setup: Setup; shown: Antib
       <line x1={left} y1={top} x2={left} y2={bottom} stroke="currentColor" />
       <line x1={left} y1={top} x2={right} y2={top} stroke="currentColor" strokeOpacity={0.5} strokeDasharray="2 3" />
       {powers.map((n) => (
-        <Power key={n} x={left - 6} y={y(10 ** n) + 4} n={n} anchor="end" />
+        <Power key={n} x={left - 9} y={y(10 ** n) + 4} n={n} anchor="end" />
       ))}
       <line x1={x(0)} y1={y(1)} x2={right} y2={top} stroke={hue(KEY_HUE)} strokeWidth={2.5} />
       <line

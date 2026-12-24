@@ -106,7 +106,7 @@ export function HeliumvoiceComputed() {
     <>
       <p>{c("search")}</p>
       <Equation
-        tex={String.raw`a_h = S(h f_0)\;T(h f_0)\;R(h f_0), \qquad h = 1, 2, 3, \dots`}
+        tex={String.raw`\begin{gathered} a_h = S(h f_0)\;T(h f_0)\;R(h f_0) \\ h = 1, 2, 3, \dots \end{gathered}`}
         reads={c("sound")}
         symbols={[
           { tex: "a_h", meaning: s("ah") },

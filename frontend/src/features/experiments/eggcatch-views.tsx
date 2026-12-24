@@ -18,7 +18,7 @@ const HANDS_HUE = 2;
 const LIMIT_HUE = 3;
 
 /** The scene in its own units: where the egg meets the catcher, its flight's height, and a metre's length. */
-const SCENE = { width: 560, height: 220, touch: 236, y: 104, metre: 260, top: 18, foot: 172 } as const;
+const SCENE = { width: 560, height: 236, touch: 236, y: 104, metre: 260, top: 18, foot: 172 } as const;
 /** The part of the flight that is drawn, in the scene's units, and the egg, drawn larger than life. */
 const FLIGHT = 180;
 export const FLIGHT_M = FLIGHT / SCENE.metre;
@@ -116,10 +116,10 @@ function ForceBar({ force, limit }: { force: number; limit: number }) {
         fill={hue(LIMIT_HUE)}
       />
       <rect x={BAR.left} y={BAR.y} width={long} height={BAR.height} fill="none" stroke="currentColor" />
-      <text x={BAR.left} y={BAR.y - 6} fontSize={11} className="fill-current">
+      <text x={BAR.left} y={BAR.y - 6} fontSize={14} className="fill-current">
         {t("experiments.eggcatch.scene.force", { n: n(force) })}
       </text>
-      <text x={BAR.right} y={BAR.y - 6} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={BAR.right} y={BAR.y + BAR.height + 16} fontSize={14} textAnchor="end" className="fill-current">
         {t("experiments.eggcatch.scene.limit", { n: n(limit) })}
       </text>
     </g>
@@ -164,7 +164,7 @@ export function SceneView({ setup, flown, sinceTouch }: { setup: Setup; flown: n
         <line x1={touch} y1={BAR.y - 5} x2={touch} y2={BAR.y + 5} />
         <line x1={x} y1={BAR.y - 5} x2={x} y2={BAR.y + 5} />
       </g>
-      <text x={touch} y={BAR.y + 18} fontSize={11} className="fill-current">
+      <text x={touch} y={BAR.y + BAR.height + 16} fontSize={14} className="fill-current">
         {t("experiments.eggcatch.scene.way", { n: formatNumber(100 * way, 1, locale) })}
       </text>
       <ForceBar force={force} limit={setup.break_n} />
@@ -174,6 +174,9 @@ export function SceneView({ setup, flown, sinceTouch }: { setup: Setup; flown: n
 
 /** A chart's frame, in its own units. */
 const CHART = { width: 320, height: 186, left: 34, right: 308, base: 152, top: 24 } as const;
+
+/** Keeps a word readable where a fast throw's curve runs behind it. */
+const HALO = { stroke: "var(--bg-surface-2)", strokeWidth: 3, paintOrder: "stroke", strokeLinejoin: "round" } as const;
 
 /** The axes with their titles and marks, and the line at which the egg breaks, shared by both charts. */
 function Axes({
@@ -202,10 +205,10 @@ function Axes({
       <text x={4} y={12} fontSize={9} className="fill-current">
         {title}
       </text>
-      <text x={CHART.left - 4} y={CHART.top + 6} fontSize={9} textAnchor="end" className="fill-current">
+      <text x={CHART.left - 9} y={CHART.top + 6} fontSize={9} textAnchor="end" className="fill-current">
         {formatNumber(most, 0, locale)}
       </text>
-      <text x={CHART.left - 4} y={CHART.base} fontSize={9} textAnchor="end" className="fill-current">
+      <text x={CHART.left - 9} y={CHART.base} fontSize={9} textAnchor="end" className="fill-current">
         0
       </text>
       {marks.map((mark) => {
@@ -231,7 +234,7 @@ function Axes({
         strokeWidth={1.5}
         strokeDasharray="5 3"
       />
-      <text x={CHART.right} y={line - 4} fontSize={9} textAnchor="end" className="fill-current">
+      <text x={CHART.right} y={line - 4} fontSize={9} textAnchor="end" className="fill-current" {...HALO}>
         {t("experiments.eggcatch.chart.limit", { n: formatNumber(limit, 1, locale) })}
       </text>
     </g>
@@ -265,6 +268,15 @@ export function ForceChart({ setup }: { setup: Setup }) {
       aria-label={t("experiments.eggcatch.view_chart")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
+      {(["sheet", "hands"] as const).map((catcher) => (
+        <polyline
+          key={catcher}
+          points={curve(catcher)}
+          fill="none"
+          stroke={hue(catcher === "sheet" ? SHEET_HUE : HANDS_HUE)}
+          strokeWidth={2}
+        />
+      ))}
       <Axes
         title={t("experiments.eggcatch.chart.axis")}
         foot={t("experiments.eggcatch.chart.foot")}
@@ -278,9 +290,8 @@ export function ForceChart({ setup }: { setup: Setup }) {
         const line = LEGEND.y + LEGEND.line * k;
         return (
           <g key={catcher}>
-            <polyline points={curve(catcher)} fill="none" stroke={colour} strokeWidth={2} />
             <line x1={LEGEND.x - 20} y1={line} x2={LEGEND.x - 5} y2={line} stroke={colour} strokeWidth={2.5} />
-            <text x={LEGEND.x} y={line + 3} fontSize={10} className="fill-current">
+            <text x={LEGEND.x} y={line + 3} fontSize={10} className="fill-current" {...HALO}>
               {t(`experiments.eggcatch.play.${catcher}`)}
             </text>
           </g>

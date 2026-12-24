@@ -55,7 +55,7 @@ function FallEquations() {
       />
       <p>{p("model.numbers")}</p>
       <Equation
-        tex={String.raw`${CB} = \begin{cases} 0.60 & M \le 0.6 \\ 0.60 + 0.55\,(M - 0.6)^2 & M \le 1.1 \\ 0.74 - 0.32\,(M - 1.1) & M \le 1.25 \end{cases}`}
+        tex={String.raw`${CB} = \begin{cases} 0.60, \quad M \le 0.6 \\ 0.60 + 0.55\,(M - 0.6)^2, \\ \qquad M \le 1.1 \\ 0.74 - 0.32\,(M - 1.1), \\ \qquad M \le 1.25 \end{cases}`}
         reads={p("model.mach")}
         symbols={[symbol(CB, "C1"), symbol("M", "Mach")]}
       />

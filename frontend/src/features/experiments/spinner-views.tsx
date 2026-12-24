@@ -209,10 +209,10 @@ function Axes({ rpm, foot }: { rpm: number; foot: string }) {
       <text x={4} y={12} fontSize={9} className="fill-current">
         {t("experiments.spinner.chart.axis")}
       </text>
-      <text x={CHART.left - 4} y={CHART.top + 6} fontSize={9} textAnchor="end" className="fill-current">
+      <text x={CHART.left - 8} y={CHART.top + 6} fontSize={9} textAnchor="end" className="fill-current">
         {formatNumber(rpm, 0, locale)}
       </text>
-      <text x={CHART.left - 4} y={CHART.base} fontSize={9} textAnchor="end" className="fill-current">
+      <text x={CHART.left - 8} y={CHART.base} fontSize={9} textAnchor="end" className="fill-current">
         0
       </text>
       <text x={CHART.right} y={CHART.height - 6} fontSize={9} textAnchor="end" className="fill-current">

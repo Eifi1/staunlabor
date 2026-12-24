@@ -41,7 +41,7 @@ function signed(value: number, digits: number, locale: string): string {
 /** The scene in its own units: the globe's middle, its radius and the air's. */
 const SCENE = { width: 560, height: 236, cx: 122, cy: 118, r: 66, air: 90 };
 /** The two bars: where air at rest stands, and how long 10²⁶ kg·m²/s are drawn; the text's left edge. */
-const BARS = { x: 402, per: 42, left: 258, height: 18 };
+const BARS = { x: 402, per: 42, left: 242, height: 18 };
 /** Days to one drawn turn of the globe, and to one turn the air gains on it in an ordinary year. */
 const DAYS_A_TURN = 24;
 const DAYS_A_LEAD = 60;
@@ -126,18 +126,18 @@ function Balance({ momentum }: { momentum: number }) {
     t(`experiments.daylength.scene.${key}`, { value: signed(sign * momentum, 2, locale) });
   return (
     <g>
-      <text x={BARS.left} y={58} fontSize={12} className="fill-current">
+      <text x={BARS.left} y={58} fontSize={13.5} className="fill-current">
         {s("air", 1)}
       </text>
       <rect x={BARS.x} y={66} width={width} height={BARS.height} fill={hue(AIR_HUE)} fillOpacity={0.8} />
-      <text x={BARS.left} y={108} fontSize={12} className="fill-current">
+      <text x={BARS.left} y={108} fontSize={13.5} className="fill-current">
         {s("ground", -1)}
       </text>
       <rect x={BARS.x - width} y={116} width={width} height={BARS.height} fill={hue(GROUND_HUE)} fillOpacity={0.8} />
       {[64, 114].map((y) => (
         <line key={y} x1={BARS.x} y1={y} x2={BARS.x} y2={y + 22} stroke="currentColor" strokeWidth={1.5} />
       ))}
-      <text x={BARS.x} y={152} fontSize={11} textAnchor="middle" className="fill-current">
+      <text x={BARS.x} y={152} fontSize={12.5} textAnchor="middle" className="fill-current">
         {t("experiments.daylength.scene.rest")}
       </text>
     </g>
@@ -176,10 +176,10 @@ export function SceneView({ setup, shown }: { setup: Setup; shown: DaylengthFigu
         {dateText(setup.day, locale)}
       </text>
       <Balance momentum={shown.momentum_e26} />
-      <text x={BARS.left} y={188} fontSize={12} fontWeight={700} className="fill-current">
+      <text x={BARS.left} y={188} fontSize={13.5} fontWeight={700} className="fill-current">
         {s("over_mean", shown.longer_ms)}
       </text>
-      <text x={BARS.left} y={210} fontSize={12} className="fill-current">
+      <text x={BARS.left} y={210} fontSize={13.5} className="fill-current">
         {s("over_calm", shown.day_ms)}
       </text>
     </svg>

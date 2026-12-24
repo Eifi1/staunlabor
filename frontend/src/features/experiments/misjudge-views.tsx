@@ -192,7 +192,7 @@ export function RulerView({ match, other, told }: { match: number; other: number
 }
 
 /** The settings: per cent from end to end, a row's height, where its words and its dots stand. */
-const TRIES = { height: 196, x: 30, length: 500, low: -20, high: 30, row: 42, words: 16, dots: 33, axis: 188 } as const;
+const TRIES = { height: 202, x: 30, length: 500, low: -20, high: 30, row: 42, words: 22, dots: 39, axis: 194 } as const;
 
 function triesX(share: number): number {
   const { x, length, low, high } = TRIES;

@@ -14,7 +14,8 @@ const M = E.antibody;
 const P = M.play;
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
-const status = () => screen.getByRole("status").textContent ?? "";
+/** The line beside the drawing: the page's first status; the check cases announce what they set up in one of their own. */
+const status = () => screen.getAllByRole("status")[0].textContent ?? "";
 const says = (line: string, values: Record<string, string>) => waitFor(() => expect(status()).toBe(fill(line, values)));
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const scene = () => screen.findByRole("img", { name: M.view_scene });

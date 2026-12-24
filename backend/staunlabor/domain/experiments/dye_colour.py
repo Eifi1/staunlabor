@@ -20,8 +20,8 @@ them in its end rings, which stand turned out of the chain's plane (by some 45°
 is counted here as 0.43 of one: fitted to beta-carotene's peak, a rule of this page's own.
 Lutein's, with one ring, then follows within 2 nm.
 
-**For cyanines the bare box does** (:func:`cyanine_nm`): their bonds are all alike. Between the two
-nitrogens of a thiacyanine lie ``3 + 2k`` carbons with ``6 + 2k`` electrons on ``6 + 2k`` bond
+**For cyanines the bare box does** (:data:`CYANINES`; the page's chart draws it from
+:func:`level_ev`): their bonds are all alike. Between the two nitrogens of a thiacyanine lie ``3 + 2k`` carbons with ``6 + 2k`` electrons on ``6 + 2k`` bond
 lengths; nothing is fitted, and the box falls short by 23 % at the shortest and 7 % at the longest.
 
 **The colour** (:func:`colour_through`). The absorption band is beta-carotene's own as measured in
@@ -141,13 +141,6 @@ def jump_ev(bonds: float) -> float:
 def effective_bonds(bonds: int, rings: int) -> float:
     """As many double bonds of an open chain swallow the same light."""
     return bonds - rings * (1 - RING_SHARE)
-
-
-def cyanine_nm(pairs: int) -> float:
-    """What the bare box says a thiacyanine with ``pairs`` pairs of carbons put in swallows, nm."""
-    electrons = 6 + 2 * pairs
-    long = electrons * BOND_NM
-    return wavelength_nm(level_ev(electrons / 2 + 1, long) - level_ev(electrons / 2, long))
 
 
 def band(off_ev: float) -> float:

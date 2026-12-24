@@ -226,7 +226,7 @@ const thickDigits = (mm: number) => (mm < 0.1 ? 3 : mm < 1 ? 2 : 1);
 
 /**
  * How strong the current is through the pan's bottom, from its lower face to its upper, over that at the
- * lower face; dashed where it has fallen to 1/e in a bottom much thicker than that.
+ * lower face, with what is left of it at the upper; dashed where it has fallen to 1/e in a bottom much thicker than that.
  */
 export function CurrentChart({ setup, shown }: { setup: Setup; shown: InductionhobFigures }) {
   const { t } = useTranslation();
@@ -271,6 +271,10 @@ export function CurrentChart({ setup, shown }: { setup: Setup; shown: Inductionh
         anchor={inside && skin < 0.5 ? "start" : "end"}
       >
         {t(`experiments.inductionhob.chart.${inside ? "skin" : "beyond"}`, { mm: mm(shown.skin_mm) })}
+      </Label>
+      <circle cx={right} cy={y(shown.far_share)} r={2.5} fill={hue(HEAT_HUE)} />
+      <Label x={right - 4} y={y(shown.far_share) + (shown.far_share > 0.5 ? 13 : -5)} size={9} anchor="end">
+        {`${formatNumber(100 * shown.far_share, 0, locale)} %`}
       </Label>
       {[0, 1].map((strength) => (
         <Label key={strength} x={left - 4} y={y(strength) + 3} size={9} anchor="end">

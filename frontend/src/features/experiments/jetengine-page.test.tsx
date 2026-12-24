@@ -70,9 +70,11 @@ describe("what a jet engine pushes against", () => {
   it("draws the engine, the power and both charts, every equation explained", async () => {
     renderWithProviders(<JetenginePage />);
     await scene();
-    for (const name of [W.view_power, W.view_thrust, W.view_fuel]) {
+    for (const name of [W.view_power, W.view_fuel]) {
       expect(screen.getByRole("img", { name })).toBeInTheDocument();
     }
+    // In the background, which is folded until the reader opens it.
+    expect(screen.getByLabelText(W.view_thrust)).toBeInTheDocument();
     // Three in the model, two in how it is computed, one in the trick, six check cases.
     expect(legends()).toHaveLength(12);
     expect(statuses()).toContain(GROUND);

@@ -14,6 +14,7 @@ the same place of the wave as another, as the source's evenly spread error asks.
 from __future__ import annotations
 
 import math
+from itertools import pairwise
 
 from staunlabor.domain.checks import Case, Source
 from staunlabor.domain.experiments import tone_sampling as engine
@@ -68,8 +69,8 @@ def _one_bit_db() -> float:
 def _heard_hz(s: engine.Setup) -> float:
     """The tone made from the numbers, as the page draws and plays it: how often a second it rises through naught,
     counted over a tenth of a second."""
-    places = [engine.rebuilt(s, (i + 0.5) / 160_000) for i in range(16_000)]
-    return 10.0 * sum(a < 0 <= b for a, b in zip(places, places[1:], strict=False))
+    places = [engine.rebuilt(s, (i + 0.5) / 40_000) for i in range(4_000)]
+    return 10.0 * sum(a < 0 <= b for a, b in pairwise(places))
 
 
 def _setting(**values: float) -> dict[str, float | str]:

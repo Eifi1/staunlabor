@@ -223,7 +223,7 @@ export function ForceChart({ setup, rpm }: { setup: Setup; rpm: number }) {
         {c("up")}
       </text>
       {hues.map(([mount, index, at]) => (
-        <g key={mount} opacity={mount === setup.mount ? 1 : 0.4}>
+        <g key={mount} opacity={mount === setup.mount ? 1 : 0.55}>
           <polyline points={curve(mount)} fill="none" stroke={hue(index)} strokeWidth={2} />
           <line x1={at} y1={21} x2={at + 14} y2={21} stroke={hue(index)} strokeWidth={2.5} />
           <text x={at + 18} y={24} fontSize={9} className="fill-current">

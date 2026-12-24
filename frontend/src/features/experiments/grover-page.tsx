@@ -17,7 +17,6 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import {
   figures,
   fullBoxes,
-  lastRound,
   LEAST_QUBITS,
   measure,
   MOST_HITS,
@@ -166,9 +165,8 @@ function GroverPlay({ start, preview = false, paused = false }: { start: GroverR
   const [opened, setOpened] = useState<number | null>(null);
   const [tries, setTries] = useState(0);
 
-  const last = lastRound(setup);
+  const { best, last } = useMemo(() => figures(setup, 0), [setup]);
   const states = useMemo(() => walk(setup, 2 * last), [setup, last]);
-  const { best } = useMemo(() => figures(setup, 0), [setup]);
   const rounds = useRounds({ best, most: 2 * last, preview, paused });
   const { half, from, share, fast, stand } = rounds;
   const shown = useMemo(() => figures(setup, half), [setup, half]);
@@ -198,7 +196,7 @@ function GroverPlay({ start, preview = false, paused = false }: { start: GroverR
       hits: n("hits", setup.hits),
       box: n("box", setup.box),
     });
-    change(next, 2 * clamp(n("rounds", 0), 0, lastRound(next)));
+    change(next, 2 * clamp(n("rounds", 0), 0, figures(next, 0).last));
     return true;
   });
 
@@ -274,7 +272,7 @@ function GroverPlay({ start, preview = false, paused = false }: { start: GroverR
             <figcaption className="text-center text-caption text-muted">{p("caption")}</figcaption>
           </figure>
           <figure className="mx-auto w-full max-w-xl space-y-1">
-            <ChanceChart setup={setup} best={best} round={Math.floor(half / 2)} />
+            <ChanceChart setup={setup} last={last} best={best} round={Math.floor(half / 2)} />
             <figcaption className="text-center text-caption text-muted">
               {t("experiments.grover.chart.caption")}
             </figcaption>

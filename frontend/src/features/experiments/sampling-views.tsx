@@ -115,17 +115,17 @@ export function SceneView({ setup, shown }: { setup: Setup; shown: SamplingFigur
           <circle cx={x} cy={back - swing * y} r={dot} />
         </g>
       ))}
-      <g fontSize={13} className="fill-current">
+      <g fontSize={15} className="fill-current">
         <text x={left} y={19} fontWeight={700}>
           {s(gone ? "filtered" : "played", { hz: hz(setup.tone_hz) })}
         </text>
-        <text x={left} y={SCENE.numbers} fontSize={12}>
+        <text x={left} y={SCENE.numbers} fontSize={14}>
           {s("numbers", { list: `${written.join(" · ")} · …` })}
         </text>
         <text x={left} y={162} fontWeight={700}>
           {silent ? t("experiments.sampling.scene.silent") : s("back", { hz: hz(shown.returned_hz) })}
         </text>
-        <text x={right} y={SCENE.height - 8} fontSize={11} textAnchor="end">
+        <text x={right} y={SCENE.height - 8} fontSize={14} textAnchor="end">
           {s("time", { ms: formatNumber(WINDOW_S * 1000, 0, locale) })}
         </text>
       </g>
@@ -149,7 +149,8 @@ export function FoldChart({ setup, shown }: { setup: Setup; shown: SamplingFigur
   const corners = setup.filtered
     ? [0, Math.min(limit, CHART.most)].map((hz) => [hz, hz])
     : [0, ...folds, CHART.most].map((hz) => [hz, returnedHz(hz, setup.rate_hz)]);
-  // The limit's name stands clear of the dashed diagonal: at the right while the limit is low, at the left once it is high.
+  // The limit's name stands clear of the dashed diagonal: at the right while the limit is low,
+  // at the left once it is high, and there under its line, off the axis' name.
   const low = limit < CHART.most / 2;
   return (
     <svg
@@ -191,8 +192,8 @@ export function FoldChart({ setup, shown }: { setup: Setup; shown: SamplingFigur
             strokeOpacity={0.4}
           />
           <text
-            x={low ? CHART.right : CHART.left + 5}
-            y={y(limit) - 5}
+            x={low ? CHART.right - 8 : CHART.left + 5}
+            y={y(limit) + (low ? -5 : 11)}
             fontSize={9}
             textAnchor={low ? "end" : "start"}
             className="fill-current"

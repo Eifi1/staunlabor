@@ -112,7 +112,7 @@ export function IslandsComputed() {
     <>
       <p>{p("computed.dice")}</p>
       <Equation
-        tex={String.raw`\begin{gathered} p_+ = \frac{i}{i + e}\left(1 - e^{-(i + e)}\right) \\ p_- = \frac{e}{i + e}\left(1 - e^{-(i + e)}\right) \end{gathered}`}
+        tex={String.raw`\begin{gathered} p_+ = \frac{i}{i + e}\left(1 - e^{-(i + e)}\right) \\[6pt] p_- = \frac{e}{i + e}\left(1 - e^{-(i + e)}\right) \end{gathered}`}
         reads={p("computed.year")}
         symbols={[symbol("p_+", "pplus"), symbol("p_-", "pminus"), symbol("i", "i_year"), symbol("e", "e_year")]}
       />

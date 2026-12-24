@@ -66,10 +66,11 @@ def _run_slip_speed() -> float:
 
 
 def _run_way_mm() -> float:
-    """How far the simulated string goes in a round while it sticks."""
+    """How far the simulated string goes to and fro at the bow, read off its shapes over the last round."""
     run = engine.simulate(_PAGE)
-    way = math.fsum(v for v, slips in zip(run.speed, run.slips, strict=True) if not slips)
-    return 1000 * way / (engine.STEPS * engine.TONE_HZ * engine.KEPT)
+    last = range((engine.KEPT - 1) * engine.STEPS, engine.KEPT * engine.STEPS)
+    at_bow = [engine.shape_m(run, step)[run.bridge_steps // 2] for step in last]
+    return 1000 * (max(at_bow) - min(at_bow))
 
 
 CASES: tuple[Case, ...] = (

@@ -35,6 +35,7 @@ export interface GroverFigures {
   classical: number;
   best: number;
   best_chance: number;
+  last: number;
   classical_mean: number;
 }
 
@@ -95,8 +96,7 @@ function bestRound(s: Setup): number {
 }
 
 /** How far the page goes: past the second crest. */
-export function lastRound(s: Setup): number {
-  checkSetup(s);
+function lastRound(s: Setup): number {
   return Math.max(LEAST_LAST_ROUND, 4 * bestRound(s) + 2);
 }
 
@@ -122,6 +122,7 @@ export function figures(s: Setup, halves: number): GroverFigures {
     classical: classical(s, asked),
     best,
     best_chance: chance(s, states[2 * best]),
+    last: lastRound(s),
     classical_mean: (2 ** s.qubits + 1) / (s.hits + 1),
   };
 }

@@ -93,7 +93,7 @@ export function VoteComputed() {
     <>
       <p>{c("counts")}</p>
       <Formula
-        tex={String.raw`\begin{aligned} w_{n+1}(i, j) &= \tfrac{1}{6}\,w_n(i, j) + \tfrac{1}{3}\,w_n(i-1, j) \\ &+ \tfrac{1}{3}\,w_n(i, j-1) + \tfrac{1}{6}\,w_n(i-1, j-1) \end{aligned}`}
+        tex={String.raw`\begin{aligned} w_{n+1}(i, j) &= \tfrac{1}{6}\,w_n(i, j) \\ &+ \tfrac{1}{3}\,w_n(i-1, j) \\ &+ \tfrac{1}{3}\,w_n(i, j-1) \\ &+ \tfrac{1}{6}\,w_n(i-1, j-1) \end{aligned}`}
         reads="computed.step"
         symbols={["w", "n", "ij"]}
       />

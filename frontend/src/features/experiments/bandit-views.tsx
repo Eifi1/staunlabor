@@ -53,7 +53,7 @@ function Machine({
   const text = (key: string, values: Record<string, string>) => t(`experiments.bandit.machine.${key}`, values);
   return (
     <g>
-      <text x={middle} y={20} fontSize={15} textAnchor="middle" className="fill-current">
+      <text x={middle} y={21} fontSize={17} textAnchor="middle" className="fill-current">
         {text("name", { name: machine === 0 ? "A" : "B" })}
       </text>
       <rect
@@ -84,7 +84,7 @@ function Machine({
           stroke={coin.won ? hue(POINT_HUE) : "currentColor"}
         />
       ))}
-      <text x={middle} y={MACHINES.top + 104} fontSize={14} textAnchor="middle" className="fill-current">
+      <text x={middle} y={MACHINES.top + 104} fontSize={17} textAnchor="middle" className="fill-current">
         {text("tally", { points: formatNumber(points, 0, locale), coins: formatNumber(own.length, 0, locale) })}
       </text>
       <rect
@@ -115,7 +115,7 @@ function Machine({
             stroke="currentColor"
             strokeWidth={3}
           />
-          <text x={middle} y={MACHINES.bar + 18} fontSize={14} textAnchor="middle" className="fill-current">
+          <text x={middle} y={MACHINES.bar + 18} fontSize={17} textAnchor="middle" className="fill-current">
             {text("pays", { pct: formatNumber(100 * chance, 0, locale) })}
           </text>
         </g>

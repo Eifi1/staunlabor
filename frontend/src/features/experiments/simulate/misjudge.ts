@@ -10,6 +10,7 @@
  * Python first.
  */
 
+import { pySum } from "./cartpole-matrix";
 import { erf } from "./hermann";
 
 export const T95 = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262] as const;
@@ -91,13 +92,14 @@ function band(scatter: number, tries: number): number {
   return (T95[tries - 2] * scatter) / Math.sqrt(tries);
 }
 
-/** What the visitor's settings of one figure come to. */
+/** What the visitor's settings of one figure come to. Added as the engine adds: with a plain running sum, ten equal
+ *  settings would scatter by a hair instead of not at all. */
 export function summary(errors: readonly number[]): Tries {
   const n = errors.length;
   if (n < 1 || n > TRIES_MAX) throw new Error("one to ten settings are averaged");
-  const mean = errors.reduce((sum, e) => sum + e, 0) / n;
+  const mean = pySum(errors) / n;
   if (n === 1) return { count: 1, mean, scatter: null, band: null };
-  const scatter = Math.sqrt(errors.reduce((sum, e) => sum + (e - mean) ** 2, 0) / (n - 1));
+  const scatter = Math.sqrt(pySum(errors.map((e) => (e - mean) ** 2)) / (n - 1));
   return { count: n, mean, scatter, band: band(scatter, n) };
 }
 

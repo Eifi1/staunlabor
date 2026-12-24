@@ -96,7 +96,7 @@ function Lamps({ diodes, chosen }: { diodes: DiodeFigures[]; chosen: Diode }) {
               <circle
                 cx={x}
                 cy={lampY}
-                r={lampR + 10}
+                r={lampR + 7}
                 fill={ink}
                 fillOpacity={dashes ? 0 : 0.4 * bright}
                 stroke={dashes ? ink : "none"}

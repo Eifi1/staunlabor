@@ -256,7 +256,7 @@ export function CurveChart({ setup, run, shown, now }: { setup: Setup; run: Run;
     <path d={`M${left},${y0} V${y1} H${right}`} fill="none" stroke="currentColor" strokeOpacity={0.6} />
   );
   const word = (at: readonly [number, number], text: string, anchor: "start" | "end", fill = "currentColor") => (
-    <text x={at[0]} y={at[1]} fontSize={11} textAnchor={anchor} fill={fill} {...RIM}>
+    <text x={at[0]} y={at[1]} fontSize={13} textAnchor={anchor} fill={fill} {...RIM}>
       {text}
     </text>
   );
@@ -284,9 +284,10 @@ export function CurveChart({ setup, run, shown, now }: { setup: Setup; run: Run;
       {word([left - 5, kelvin[0] + 8], n(MOST_CURVE_K, 0), "end")}
       {word([left - 5, kelvin[1]], "0", "end")}
       {word([right, melt - 4], `${c("melts")} ${n(MELTS_K, 0)} K`, "end")}
-      {word([right, kelvin[1] - 40], c("spot"), "end", hue(SPOT_HUE))}
-      {word([right, kelvin[1] - 25], c("wire"), "end", hue(WIRE_HUE))}
-      {word([right, kelvin[1] - 10], c("dashed"), "end")}
+      {word([right, kelvin[1] - 43], c("spot"), "end", hue(SPOT_HUE))}
+      {word([right, kelvin[1] - 27], c("wire"), "end", hue(WIRE_HUE))}
+      {/* Beside the first heading: lower down a slow wire runs through it. */}
+      {word([right, 15], c("dashed"), "end")}
       {word([left, kelvin[1] + 16], "0", "start")}
       {word([right, kelvin[1] + 16], `${c("time")} ${inMs(span, locale)} ms`, "end")}
     </svg>
@@ -317,8 +318,8 @@ export function LimitChart({ points, shown }: { points: readonly (readonly numbe
     [x(limit), y(MELTS_K)] as const,
   ];
   const both = [
-    { key: "start", hue: hue(SPOT_HUE), limit: shown.limit, points: curve(1, shown.limit), row: 40 },
-    { key: "steady", hue: hue(WIRE_HUE), limit: shown.steady_limit, points: curve(2, shown.steady_limit), row: 24 },
+    { key: "start", hue: hue(SPOT_HUE), limit: shown.limit, points: curve(1, shown.limit), row: 44 },
+    { key: "steady", hue: hue(WIRE_HUE), limit: shown.steady_limit, points: curve(2, shown.steady_limit), row: 26 },
   ];
   return (
     <svg
@@ -342,15 +343,15 @@ export function LimitChart({ points, shown }: { points: readonly (readonly numbe
           />
           <polyline points={line(one.points)} fill="none" stroke={one.hue} strokeWidth={2.4} />
           <circle cx={x(one.limit)} cy={y(MELTS_K)} r={4.5} fill={one.hue} />
-          <text x={x(one.limit)} y={base + 15} textAnchor="middle" fontSize={11} fill={one.hue}>
+          <text x={x(one.limit)} y={base + 15} textAnchor="middle" fontSize={13} fill={one.hue}>
             {percent(one.limit, 0)}
           </text>
-          <text x={right} y={base - one.row} textAnchor="end" fontSize={11} fill={one.hue} {...RIM}>
+          <text x={right} y={base - one.row} textAnchor="end" fontSize={13} fill={one.hue} {...RIM}>
             {c(one.key)}
           </text>
         </g>
       ))}
-      <g fontSize={11} className="fill-current">
+      <g fontSize={13} className="fill-current">
         <text x={left - 6} y={16}>{`${c("heat")} (K)`}</text>
         <text x={right} y={y(MELTS_K) - 6} textAnchor="end">
           {c("melts")}

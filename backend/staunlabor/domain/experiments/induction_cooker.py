@@ -193,6 +193,8 @@ class InductionhobFigures:
     share: float
     #: A litre from 20 °C to boiling, s, if the water kept all heat.
     boil_s: float
+    #: The current at the bottom's upper face, over that at the lower.
+    far_share: float
 
 
 def figures(s: Setup) -> InductionhobFigures:
@@ -211,4 +213,5 @@ def figures(s: Setup) -> InductionhobFigures:
         coil_w=amps * amps * coil,
         share=pan / (pan + coil),
         boil_s=WATER_KG * WATER_J_KG_K * (BOIL_C - COLD_C) / heat,
+        far_share=current_share(s, 1.0),
     )

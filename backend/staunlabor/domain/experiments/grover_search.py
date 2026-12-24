@@ -137,6 +137,8 @@ class GroverFigures:
     #: The rounds to the first crest, and the chance there.
     best: int
     best_chance: float
+    #: The rounds the page goes to.
+    last: int
     #: Boxes to open on average, one after the other, until a full one is found.
     classical_mean: float
 
@@ -153,6 +155,7 @@ def figures(s: Setup, halves: int) -> GroverFigures:
         classical=classical(s, asked),
         best=best,
         best_chance=chance(s, states[2 * best]),
+        last=last_round(s),
         classical_mean=(2**s.qubits + 1) / (s.hits + 1),
     )
 

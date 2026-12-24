@@ -124,8 +124,9 @@ def test_shorter_steps_change_nothing_the_page_shows(monkeypatch):
 
 
 def test_the_trick_climbs_from_the_even_wire_to_the_melting_point():
-    points = f.chart(PAGE)
-    assert [f"{d:.2f}" for d, _, _ in points[:2]] == ["0.00", "0.02"] and f"{points[-1][0]:.1f}" == "0.4"
+    # The page's chart: a point for every fiftieth of the diameter gone, up to two fifths.
+    places = [replace(PAGE, thinner=k * 0.02) for k in range(21)]
+    points = [(s.thinner, max(k for _, _, k in f.switch_on(s).points), f.steady_spot_k(s)) for s in places]
     assert all(peak >= steady for d, peak, steady in points if 0 < d < 0.29)
     assert max(peak for _, peak, _ in points) == f.MELTS_K
 

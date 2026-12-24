@@ -62,7 +62,7 @@ function BalanceEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`a \approx -\frac{v}{\tau}, \qquad \frac{1}{\tau} = \frac{4\hbar k^2}{m} \cdot \frac{s\,x}{(1 + 6s + x^2)^2}`}
+        tex={String.raw`\begin{gathered} a \approx -\frac{v}{\tau} \\[4pt] \frac{1}{\tau} = \frac{4\hbar k^2}{m} \cdot \frac{s\,x}{(1 + 6s + x^2)^2} \end{gathered}`}
         reads={m("brake")}
         symbols={[
           { tex: String.raw`\tau`, meaning: s("tau"), unit: "s" },

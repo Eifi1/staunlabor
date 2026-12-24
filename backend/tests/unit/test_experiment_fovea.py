@@ -22,6 +22,16 @@ pytestmark = pytest.mark.unit
 PAGE = pv.Setup()
 
 
+def _anstis(angle: float) -> float:
+    """Anstis's regression line, 0.046° a degree less 0.031°, in arc minutes."""
+    return 60 * (0.046 * angle - 0.031)
+
+
+def _height(log_mar: float) -> float:
+    """A letter of an acuity in logMAR: five gaps of ``10^logMAR`` arc minutes."""
+    return 5 * 10**log_mar
+
+
 def test_a_letter_needs_five_arc_minutes_ahead_and_half_as_much_more_for_each_degree():
     assert pv.threshold_arcmin(0) == 5
     assert pv.threshold_arcmin(1) - pv.threshold_arcmin(0) == 2.5
@@ -34,12 +44,18 @@ def test_a_letter_needs_five_arc_minutes_ahead_and_half_as_much_more_for_each_de
 
 
 def test_anstis_s_own_line_lies_under_the_model_near_the_gaze_and_meets_it_far_out():
-    assert f"{pv.threshold_arcmin(5) / 60:.2f}" == "0.29" and f"{pv.anstis_arcmin(5) / 60:.2f}" == "0.20"
+    assert f"{pv.threshold_arcmin(5) / 60:.2f}" == "0.29" and f"{_anstis(5) / 60:.2f}" == "0.20"
     # His slope of 0.046° a degree is his "about 2.5 min".
     assert 60 * pv.ANSTIS[0] == pytest.approx(2.76)
-    assert pv.anstis_arcmin(30) / pv.threshold_arcmin(30) == pytest.approx(1, abs=0.02)
+    assert _anstis(30) / pv.threshold_arcmin(30) == pytest.approx(1, abs=0.02)
     # Without a foveal value it falls to naught before the gaze.
-    assert pv.anstis_arcmin(0) < 0
+    assert _anstis(0) < 0
+
+
+def test_the_chart_draws_anstis_s_line_from_4_to_30_degrees_and_the_six_medians():
+    assert ((4, pytest.approx(_anstis(4))), (30, pytest.approx(_anstis(30)))) == pv.ANSTIS_LINE
+    drawn = tuple((angle, pytest.approx(_height(log_mar))) for angle, log_mar in pv.MEASURED)
+    assert drawn == pv.MEASURED_ARCMIN and len(drawn) == 6
 
 
 def test_of_63_letters_25_are_large_enough_and_9_stand_free_enough():
@@ -109,11 +125,11 @@ def test_a_letter_too_small_straight_ahead_is_read_nowhere_and_the_line_ends_at_
 
 
 def test_the_medians_of_2026_lie_within_12_per_cent_up_to_10_degrees_and_above_the_line_further_out():
-    off = {angle: pv.measured_arcmin(log_mar) / pv.threshold_arcmin(angle) - 1 for angle, log_mar in pv.MEASURED}
+    off = {angle: _height(log_mar) / pv.threshold_arcmin(angle) - 1 for angle, log_mar in pv.MEASURED}
     assert max(abs(off[angle]) for angle in (2.5, 5, 7.5, 10)) < 0.12
     assert f"{100 * off[12.5]:.0f}" == "38" and f"{100 * off[15.0]:.0f}" == "48"
     # The check's words: 32 measured, 30 asked for, 5 per cent apart.
-    assert f"{pv.measured_arcmin(0.8):.0f}" == "32" and pv.threshold_arcmin(10) == 30
+    assert f"{_height(0.8):.0f}" == "32" and pv.threshold_arcmin(10) == 30
     assert f"{100 * off[10.0]:.0f}" == "5"
 
 
@@ -122,10 +138,10 @@ def test_level_with_the_gaze_both_sides_agree_and_one_vertical_direction_needs_t
     left = (0.4, 0.5, 0.7, 0.8, 1.0, 1.1)
     assert tuple(log_mar for _, log_mar in pv.MEASURED) == left
     at_10 = {0: 0.8, 45: 0.9, 90: 0.9, 135: 0.9, 180: 0.8, 225: 0.8, 270: 1.0, 315: 0.9}
-    more = {way: pv.measured_arcmin(log_mar) / pv.threshold_arcmin(10) - 1 for way, log_mar in at_10.items()}
+    more = {way: _height(log_mar) / pv.threshold_arcmin(10) - 1 for way, log_mar in at_10.items()}
     assert max(more, key=more.__getitem__) == 270 and more[270] == pytest.approx(2 / 3)
     # Clearly more nearer in too: 0.5 instead of 0.4 at 2.5°, in four of the eight.
-    assert pv.measured_arcmin(0.5) / pv.threshold_arcmin(2.5) - 1 > 0.4
+    assert _height(0.5) / pv.threshold_arcmin(2.5) - 1 > 0.4
 
 
 def test_the_cones_a_millimetre_out_stand_a_good_three_times_as_far_apart():

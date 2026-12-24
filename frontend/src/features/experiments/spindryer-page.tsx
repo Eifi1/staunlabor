@@ -190,6 +190,7 @@ function SpindryerSliders({
         max={RPM.highest}
         step={1}
         digits={0}
+        readoutClassName="w-36"
         marks={bolted ? [] : [shown.own_rpm]}
         hint={p("rpm_hint")}
         onChange={(v) => onSetup({ ...setup, rpm: clamp(v, RPM.lowest, RPM.highest) })}

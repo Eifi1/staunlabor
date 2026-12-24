@@ -155,6 +155,7 @@ function LeafSliders({ setup, onSetup, shown }: { setup: Setup; onSetup: (next: 
         digits={1}
         log
         marks={shown.need_umol === null ? [] : [shown.need_umol]}
+        readoutClassName="w-40"
         hint={p("light_hint")}
         onChange={(v) => onSetup({ ...setup, light_umol: clamp(v, 0, MOST_LIGHT) })}
       />

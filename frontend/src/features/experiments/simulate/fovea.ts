@@ -23,6 +23,10 @@ export const MEASURED = [
   [12.5, 1.0],
   [15.0, 1.1],
 ] as const;
+/** What the page draws beside its own line, angle and arc minutes: the two ends of Anstis's line from 4° on, and the
+ *  measured medians as a letter's height, five times the gap of `10^logMAR` arc minutes. */
+export const ANSTIS_LINE = [4.0, LINEAR_DEG].map((angle) => [angle, 60 * (ANSTIS[0] * angle + ANSTIS[1])] as const);
+export const MEASURED_ARCMIN = MEASURED.map(([angle, logMar]) => [angle, FOVEA_ARCMIN * 10 ** logMar] as const);
 export const HALF_PAGE_MM = [100.0, 70.0] as const;
 export const EDGE_MM = 5.0;
 export const RINGS_MM = [8.0, 13.0, 21.0, 34.0, 55.0] as const;
@@ -62,16 +66,6 @@ export function thresholdArcmin(angle: number): number {
 /** The acuity as a share of the one straight ahead: `E₂/(E₂ + E)`. */
 export function acuity(angle: number): number {
   return E2_DEG / (E2_DEG + angle);
-}
-
-/** Anstis's own line in arc minutes, for 4° to 30°. */
-export function anstisArcmin(angle: number): number {
-  return 60 * (ANSTIS[0] * angle + ANSTIS[1]);
-}
-
-/** A letter's height for an acuity in logMAR, arc minutes. */
-export function measuredArcmin(logMar: number): number {
-  return FOVEA_ARCMIN * 10 ** logMar;
 }
 
 /** The angle of `sizeMm` straight before the eyes, degrees. */

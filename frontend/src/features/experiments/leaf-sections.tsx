@@ -136,7 +136,7 @@ export function LeafComputed() {
     <>
       <p>{p("computed.system")}</p>
       <Equation
-        tex={String.raw`\begin{gathered} G = \frac{24\ \mathrm{h}}{h}\,R \\[4pt] I = \frac{G\,(P_\infty - \theta\,G)}{\varphi\,(P_\infty - G)} \end{gathered}`}
+        tex={String.raw`\begin{gathered} G = \frac{24\ \mathrm{h}}{h}\,R \\[8pt] I = \frac{G\,(P_\infty - \theta\,G)}{\varphi\,(P_\infty - G)} \end{gathered}`}
         reads={p("computed.need")}
         symbols={[
           symbol("G", "G", RATE),

@@ -106,7 +106,7 @@ export function BowedstringComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{gathered} \mu(s) = 0.35 + 0.45\,e^{-s/s_1} + 0.40\,e^{-s/s_2} \\ s_1 = 0.1\ \text{m/s}, \quad s_2 = 0.01\ \text{m/s} \end{gathered}`}
+        tex={String.raw`\begin{gathered} \mu(s) = 0.35 + 0.45\,e^{-s/s_1} + 0.4\,e^{-s/s_2} \\ s_1 = 0.1\ \text{m/s}, \quad s_2 = 0.01\ \text{m/s} \end{gathered}`}
         reads={p("computed.friction")}
         symbols={[symbol("s", "s", "m/s"), symbol("s_1,\\ s_2", "s12", "m/s")]}
       />

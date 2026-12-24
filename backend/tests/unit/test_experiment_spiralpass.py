@@ -15,7 +15,8 @@ pytestmark = pytest.mark.unit
 PAGE = engine.Throw()
 F = engine.figures(PAGE)
 SHOWN, STILL, AIRLESS = engine.flights(PAGE)
-CURVE = dict(engine.by_spin(PAGE))
+#: The ranges at the spins the page's chart is drawn from.
+CURVE = {rpm: engine.fly(replace(PAGE, spin_rpm=float(rpm))).range_m for rpm in range(0, 1001, 50)}
 
 
 def _drag_coefficient(off_deg: float) -> float:

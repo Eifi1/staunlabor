@@ -293,7 +293,7 @@ function PointColumn({
       <text x={x} y={BOARD.foot + 24} fontSize={16} textAnchor="middle" fill="currentColor">
         {index + 1}
       </text>
-      <text x={x} y={BOARD.foot + 43} fontSize={13} textAnchor="middle" fill="currentColor">
+      <text x={x} y={BOARD.foot + 43} fontSize={15} textAnchor="middle" fill="currentColor">
         {l(`marks.${mark}`)}
       </text>
     </g>
@@ -382,7 +382,7 @@ export function LevelsView({ level }: { level: string | null }) {
               height={BARS.bar}
               fill={hue(HUE.checks)}
             />
-            <text x={BARS.x} y={y + BARS.bar + 16} fontSize={14} fill="currentColor">
+            <text x={BARS.x} y={y + BARS.bar + 18} fontSize={17} fill="currentColor">
               {t("experiments.qrcode.levels.row", {
                 text: String(text),
                 checks: String(CODEWORDS - text),

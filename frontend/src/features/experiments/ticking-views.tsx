@@ -29,15 +29,15 @@ export const FAST_PER_MIN = 180;
 /** The flasher's picture: the store, the words beside it and the chart share one scale of volts. */
 const F = {
   width: 560,
-  height: 250,
+  height: 254,
   zero: 212,
   perV: 10,
   store: [36, 88],
   words: 96,
-  left: 226,
+  left: 244,
   right: 546,
   lit: 223,
-  pulses: 236,
+  pulses: 240,
 } as const;
 const LAMP = { x: 62, y: 28, r: 19 } as const;
 
@@ -123,10 +123,10 @@ export function FlasherView({
       {[setup.upper_v, setup.lower_v].map((v) => (
         <line key={v} x1={low} x2={F.right} y1={y(v)} y2={y(v)} stroke="currentColor" strokeOpacity={0.7} />
       ))}
-      <text x={F.words} y={y(setup.upper_v) - 5} fontSize={11} className="fill-current">
+      <text x={F.words} y={y(setup.upper_v) - 5} fontSize={14} className="fill-current">
         {s("on", volts(setup.upper_v))}
       </text>
-      <text x={F.words} y={y(setup.lower_v) + 12} fontSize={11} className="fill-current">
+      <text x={F.words} y={y(setup.lower_v) + 15} fontSize={14} className="fill-current">
         {s("off", volts(setup.lower_v))}
       </text>
       <line
@@ -137,7 +137,7 @@ export function FlasherView({
         stroke="currentColor"
         strokeDasharray="4 4"
       />
-      <text x={F.right} y={y(over) - 5} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={F.right} y={y(over) - 5} fontSize={14} textAnchor="end" className="fill-current">
         {s("battery", volts(setup.supply_v))}
       </text>
       <line x1={F.left} x2={F.right} y1={F.zero} y2={F.zero} stroke="currentColor" strokeOpacity={0.4} />
@@ -151,7 +151,7 @@ export function FlasherView({
       {litSpans(film).map(([a, b]) => (
         <line key={a} x1={x(a)} x2={x(b)} y1={F.lit} y2={F.lit} stroke={AMBER} strokeWidth={7} />
       ))}
-      <text x={F.left - 8} y={F.lit + 4} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={F.left - 8} y={F.lit + 5} fontSize={14} textAnchor="end" className="fill-current">
         {s("lamp")}
       </text>
       {setup.pulses_per_min > 0 && (
@@ -161,12 +161,12 @@ export function FlasherView({
             .map((p) => (
               <path key={p.t} d={`M${x(p.t)},${F.pulses - 6} l-4,9 h8 Z`} fill={hue(PULSE_HUE)} />
             ))}
-          <text x={F.left - 8} y={F.pulses + 4} fontSize={11} textAnchor="end" className="fill-current">
+          <text x={F.left - 8} y={F.pulses + 6} fontSize={14} textAnchor="end" className="fill-current">
             {s("pulse")}
           </text>
         </>
       )}
-      <text x={F.right} y={16} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={F.right} y={16} fontSize={14} textAnchor="end" className="fill-current">
         {s("last", { s: String(WINDOW_S) })}
       </text>
     </svg>
@@ -233,7 +233,7 @@ export function SwingView({ run, goal }: { run: Swing; goal: Cycle | null }) {
       <polyline points={drawn.path} fill="none" stroke="currentColor" strokeWidth={1.3} />
       <circle cx={drawn.start[0]} cy={drawn.start[1]} r={4.5} fill={hue(STORE_HUE)} />
       <polyline points={drawn.chart} fill="none" stroke={hue(STORE_HUE)} strokeWidth={2} />
-      <g fontSize={11} className="fill-current">
+      <g fontSize={14} className="fill-current">
         <text x={S.cx - S.half} y={22}>
           {p("phase")}
         </text>
@@ -246,14 +246,14 @@ export function SwingView({ run, goal }: { run: Swing; goal: Cycle | null }) {
           </text>
         ))}
         {[1, -1].map((v) => (
-          <text key={v} x={S.cx + v * one} y={foot + 14} textAnchor="middle">
+          <text key={v} x={S.cx + v * one} y={foot + 16} textAnchor="middle">
             {n(v)}
           </text>
         ))}
-        <text x={S.left} y={foot + 14} textAnchor="middle">
+        <text x={S.left} y={foot + 16} textAnchor="middle">
           0
         </text>
-        <text x={S.right} y={foot + 14} textAnchor="end">
+        <text x={S.right} y={foot + 16} textAnchor="end">
           {n(SPAN)}
         </text>
       </g>
