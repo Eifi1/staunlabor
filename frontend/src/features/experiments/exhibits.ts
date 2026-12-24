@@ -706,7 +706,7 @@ export const SEVENTEENTH_SERIES = "2026-12-23";
  * series"): fifty exhibits, twenty of them open the topic sky and space, the
  * others go to the smaller of the older topics. Provisional until they ship.
  */
-export const EIGHTEENTH_SERIES = "2027-01-04";
+export const EIGHTEENTH_SERIES = "2026-12-24";
 
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
