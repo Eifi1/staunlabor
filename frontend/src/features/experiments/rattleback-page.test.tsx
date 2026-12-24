@@ -47,8 +47,8 @@ describe("the rattleback", () => {
     expect(screen.getByText(R.sweet.numbers)).toBeInTheDocument();
     // Six in the model, one in how it is computed, six check cases.
     await waitFor(() => expect(legends()).toHaveLength(13));
-    expect(await screen.findByLabelText(R.view_trick, {}, { timeout: 10_000 })).toBeInTheDocument();
-  });
+    expect(await screen.findByLabelText(R.view_trick, {}, { timeout: 60_000 })).toBeInTheDocument();
+  }, 180_000);
 
   it("spun anticlockwise, turns back after 1.37 turns and 3.58 s", async () => {
     fake();

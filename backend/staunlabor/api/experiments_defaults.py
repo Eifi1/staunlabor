@@ -13,6 +13,9 @@ from __future__ import annotations
 from dataclasses import asdict
 
 from staunlabor.api.experiments_defaults_later import LATER_DEFAULTS
+from staunlabor.api.experiments_defaults_latest import LATEST_DEFAULTS
+from staunlabor.api.experiments_defaults_newest import NEWEST_DEFAULTS
+from staunlabor.api.experiments_defaults_nineteenth import NINETEENTH_DEFAULTS
 from staunlabor.domain.experiments import (
     BLOCK_HEIGHT_M,
     BLOCK_LENGTH_M,
@@ -480,6 +483,9 @@ DEFAULTS = ExperimentsDefaultsOut(
     compass=CompassDiscIn.model_validate(asdict(CompassDisc())),
     shadows=ShadowsSceneIn.model_validate(asdict(ShadowsScene())),
     **LATER_DEFAULTS,
+    **LATEST_DEFAULTS,
+    **NEWEST_DEFAULTS,
+    **NINETEENTH_DEFAULTS,
     meter_range_a=METER_RANGE_A,
     settle_s=PAGE_SETTLE_S,
 )

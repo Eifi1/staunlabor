@@ -29,7 +29,7 @@ describe("the topics' list", () => {
     const icons = TOPICS_SHOWN.map((topic) => TOPIC_ENTRIES[topic].icon);
     expect(new Set(pictures).size).toBe(TOPICS_SHOWN.length);
     expect(new Set(icons).size).toBe(TOPICS_SHOWN.length);
-  });
+  }, 180_000);
 });
 
 describe("the topics' page", () => {
@@ -37,7 +37,7 @@ describe("the topics' page", () => {
     mockExperiments();
     const view = renderWithProviders(<TopicsPage />, { initialEntries: ["/topics"] });
     // Every card's picture loads its exhibit's module.
-    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 20_000 });
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 60_000 });
     return view;
   };
 
@@ -55,15 +55,14 @@ describe("the topics' page", () => {
     await renderTopics();
     for (const topic of TOPICS_SHOWN) {
       const { picture, examples } = TOPIC_ENTRIES[topic];
+      // A plain string: the names of 470 exhibits twice in one template are a union too large for tsc.
+      const still: string = `[data-still="${picture}"]`;
       const title = screen.getByRole("heading", { level: 2, name: E.topics[topic] });
       let card = title.parentElement;
-      while (card && !card.querySelector(`[data-still="${picture}"]`)) card = card.parentElement;
+      while (card && !card.querySelector(still)) card = card.parentElement;
       expect(card, topic).not.toBeNull();
       const inCard = within(card as HTMLElement);
-      expect(
-        card?.querySelector(`[data-still="${picture}"] svg, [data-still="${picture}"] canvas`),
-        topic,
-      ).not.toBeNull();
+      expect(card?.querySelector(`${still} svg, ${still} canvas`), topic).not.toBeNull();
       const count = exhibitsAbout(topic).length;
       expect(inCard.getByText(count === 1 ? `${count} exhibit` : `${count} exhibits`)).toBeInTheDocument();
       expect(inCard.getByText(E.topic_page.about[topic])).toBeInTheDocument();

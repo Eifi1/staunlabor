@@ -16,8 +16,16 @@
 import {
   Activity,
   ArrowRightLeft,
+  Atom,
+  Beaker,
+  Cog,
+  Cpu,
   Dice5,
+  Earth,
   Eye,
+  Leaf,
+  type LucideIcon,
+  Moon,
   Mountain,
   Rainbow,
   RotateCw,
@@ -27,7 +35,6 @@ import {
   Volume2,
   Wind,
   Zap,
-  type LucideIcon,
 } from "lucide-react";
 import { EXHIBITS, EXHIBITS_PATH, type Exhibit, type ExhibitEntry, type Topic } from "./exhibits";
 
@@ -56,6 +63,13 @@ export const TOPIC_ENTRIES: Readonly<Record<Topic, TopicEntry>> = {
   chance: { icon: Dice5, picture: "galton", examples: ["galton", "needle", "dice"] },
   light: { icon: Rainbow, picture: "rainbow", examples: ["rainbow", "sky", "polarizer"] },
   perception: { icon: Eye, picture: "moire", examples: ["chair", "moire", "pulfrich"] },
+  life: { icon: Leaf, picture: "zebra", examples: ["predator", "ants", "zebra"] },
+  earth: { icon: Earth, picture: "tides", examples: ["seasons", "tides", "quake"] },
+  information: { icon: Cpu, picture: "conway", examples: ["sorting", "conway", "hamming"] },
+  chemistry: { icon: Beaker, picture: "chromatography", examples: ["chromatography", "voltaic", "candle"] },
+  atoms: { icon: Atom, picture: "orbitals", examples: ["goldfoil", "electrons", "orbitals"] },
+  technique: { icon: Cog, picture: "escapement", examples: ["escapement", "capstan", "ram"] },
+  space: { icon: Moon, picture: "orbit", examples: ["phases", "orbit", "slingshot"] },
 };
 
 /** The page of every exhibit, filtered by the topic (`exhibits-page.tsx`). */

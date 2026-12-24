@@ -34,9 +34,9 @@ It began as the "Experiments" area of Kurvenschmiede (`../kurvenschmiede`);
 the first lessons of its differential-equations course moved here too, as the
 **basics** under `/basics` (`docs/course.md`).
 
-**The museum is the model, never the source.** Most exhibits are *inspired
+**The museum is the model, never the source.** Many exhibits are *inspired
 by* exhibits at the Swiss Science Center Technorama; the site says so in one
-line ("most … inspired by"), never "from the Technorama" or "aus dem Technorama", uses no
+line ("many … inspired by"), never "from the Technorama" or "aus dem Technorama", uses no
 logo, photo or text of theirs, and every drawing is its own.
 `catalogues.test.ts` holds the German credit to it.
 

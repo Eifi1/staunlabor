@@ -37,7 +37,14 @@ interface Graph {
   gains: GainNode[];
 }
 
-export function useTones(on: boolean, pitchesHz: readonly number[], levels: readonly number[]): { available: boolean } {
+/** `together` is how many voices share the full level, all of them unless said: a chord of many
+ *  weak partials, each given its share as if it were as loud as the rest, could not be heard. */
+export function useTones(
+  on: boolean,
+  pitchesHz: readonly number[],
+  levels: readonly number[],
+  together: number = pitchesHz.length,
+): { available: boolean } {
   const graph = useRef<Graph | null>(null);
   const Context = audioContextClass();
   const pitchKey = pitchesHz.join(" ");
@@ -46,7 +53,7 @@ export function useTones(on: boolean, pitchesHz: readonly number[], levels: read
     if (!on || !Context) return;
     const context = new Context();
     const master = context.createGain();
-    master.gain.value = MASTER / Math.max(1, pitchesHz.length);
+    master.gain.value = MASTER / Math.max(1, together);
     master.connect(context.destination);
     const oscillators: OscillatorNode[] = [];
     const gains = pitchesHz.map((hz) => {

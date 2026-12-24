@@ -15,7 +15,11 @@ RUN npm ci
 COPY frontend/ ./frontend/
 # The API is the same origin's "/api/v1" (shared/api/client.ts), which Caddy
 # proxies.
-RUN npm run build -w staunlabor-frontend
+#
+# `bundle`, not `build`: the types are checked by the pre-push hook and by CI,
+# and with every catalogue and engine case in the program that takes 5 GB
+# (2026-12-24), too near what the Cloud Build machine has (8 GB).
+RUN npm run bundle -w staunlabor-frontend
 
 # ── stage 2: serve ────────────────────────────────────────────────────────
 FROM caddy:2-alpine

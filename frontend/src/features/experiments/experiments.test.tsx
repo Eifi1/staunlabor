@@ -134,12 +134,18 @@ describe("the overview", { timeout: 480_000 }, () => {
   it("shows every exhibit in the list with its own drawing, held still until the card is pointed at", async () => {
     await renderList();
     const list = document.body;
+    // The headings are found in one pass: a search of the whole page by role once
+    // per exhibit outlasted 480 s with 420 of them under coverage (2026-12-24).
+    const found = screen.getAllByRole("heading", { level: 3 });
+    const headings = new Map(found.map((heading) => [heading.textContent, heading]));
+    expect(headings.size).toBe(found.length); // no title twice
     for (const entry of EXHIBITS) {
-      const heading = within(list).getByRole("heading", { level: 3, name: E.exhibits[entry.exhibit].title });
+      const heading = headings.get(E.exhibits[entry.exhibit].title);
+      expect(heading, entry.exhibit).toBeDefined();
       const drawing = list.querySelector(`[data-still="${entry.exhibit}"]`);
       expect(drawing?.querySelector("svg, canvas"), entry.exhibit).not.toBeNull();
       // In the exhibit's own card: the smallest box holding both holds no other title.
-      let card = heading.parentElement;
+      let card = heading?.parentElement;
       while (card && !card.contains(drawing)) card = card.parentElement;
       expect(card?.querySelectorAll("h3"), entry.exhibit).toHaveLength(1);
     }

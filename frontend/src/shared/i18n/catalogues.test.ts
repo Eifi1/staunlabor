@@ -69,8 +69,8 @@ describe("the catalogues", () => {
   });
 
   it("credit the museum as the model, never as the source", () => {
-    expect(german.get("experiments.overview.credit")).toMatch(/^Die meisten Exponate sind inspiriert von/);
-    expect(german.get("site.about.model")).toMatch(/^Die meisten Exponate sind inspiriert von/);
+    expect(german.get("experiments.overview.credit")).toMatch(/^Viele Exponate sind inspiriert von/);
+    expect(german.get("site.about.model")).toMatch(/^Viele Exponate sind inspiriert von/);
     for (const text of german.values()) expect(text).not.toMatch(/aus dem (Swiss Science Center )?Technorama/);
   });
 });

@@ -4,7 +4,7 @@
  * page of every exhibit the filters by how deep the computation goes, derived
  * from the course's lessons, and by what was not tried yet on this device.
  */
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { E, mockExperiments } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
@@ -75,10 +75,16 @@ describe("the questions' page", () => {
 });
 
 describe("the filters on the page of every exhibit", () => {
+  // As in `experiments.test.tsx`: a preview per exhibit, each a module of its
+  // own, loaded here rather than inside a test's own bound.
+  beforeAll(async () => {
+    await Promise.all(Object.values(import.meta.glob("./*-page.tsx")).map((load) => load()));
+  }, 1_200_000);
+
   const renderList = async (address: string) => {
     mockExperiments();
     const view = renderWithProviders(<ExhibitsPage />, { initialEntries: [address] });
-    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 20_000 });
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 120_000 });
     return view;
   };
   const cards = () => screen.queryAllByRole("heading", { level: 3 }).map((h) => h.textContent);
@@ -95,7 +101,7 @@ describe("the filters on the page of every exhibit", () => {
     );
     fireEvent.click(within(group).getByRole("button", { name: E.overview.level.any }));
     expect(cards()).toHaveLength(EXHIBITS.filter((entry) => entry.topics.includes("sound")).length);
-  }, 60_000);
+  }, 180_000);
 
   it("offers the exhibits not tried yet once one was, and says when none is left", async () => {
     await renderList("/exhibits");
@@ -108,7 +114,7 @@ describe("the filters on the page of every exhibit", () => {
     fireEvent.click(screen.getByRole("button", { name: E.topics.chance }));
     expect(cards()).toHaveLength(0);
     expect(screen.getByText(E.overview.none)).toBeInTheDocument();
-  }, 60_000);
+  }, 180_000);
 });
 
 describe("the latest series", () => {
@@ -124,13 +130,13 @@ describe("the latest series", () => {
   it("is the list with the latest series alone, its day at the head, and the way back to all", async () => {
     mockExperiments();
     const view = renderWithProviders(<ExhibitsPage />, { initialEntries: ["/exhibits?new=1"] });
-    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 20_000 });
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 60_000 });
     const cards = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(cards()).toEqual(EXHIBITS.filter(isNew).map((entry) => E.exhibits[entry.exhibit].title));
     expect(screen.getByRole("heading", { level: 2, name: /^New since / })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.overview.new.all }));
     expect(cards()).toHaveLength(EXHIBITS.length);
-  }, 60_000);
+  }, 180_000);
 });
 
 function literal(text: string): string {

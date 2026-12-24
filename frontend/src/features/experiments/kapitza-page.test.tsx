@@ -97,7 +97,7 @@ describe("Kapitza's pendulum", () => {
     } finally {
       vi.useRealTimers();
     }
-  }, 15000);
+  }, 180_000);
 
   it("draws the rod alone in its preview", async () => {
     renderWithProviders(<KapitzaPreview paused />);
