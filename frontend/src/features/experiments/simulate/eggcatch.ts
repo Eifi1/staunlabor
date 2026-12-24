@@ -9,7 +9,6 @@
  */
 
 export const G0 = 9.80665;
-export const EGG_G = 59.0;
 export const EGG_BREAK_N = 45.2;
 export const SQUEEZE_M = 0.213e-3;
 export const STIFFNESS_N_M = EGG_BREAK_N / SQUEEZE_M;

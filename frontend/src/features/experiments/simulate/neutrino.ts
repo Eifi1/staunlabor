@@ -60,7 +60,6 @@ export const LIGHT_YEAR_CM = 9.4607304725808e17;
 export const WATER_T = [100.0, 200_000.0];
 export const LEAST_MEV = [0.0, 14.0];
 export const MOST_HOURS = 720;
-export const EXHIBIT_SEED = 1987;
 const MOST_SEED = 0xffffffff;
 const DAY_S = 86_400;
 

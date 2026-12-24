@@ -23137,7 +23137,7 @@ describe("the port of the egg in the sheet (eggcatch)", () => {
   const c = cases.eggcatch;
 
   it("has the engine's constants", () => {
-    expectEngineConstants([eggcatch], c.constants);
+    expectEngineConstants([eggcatch], c.constants, ["EGG_G"]);
   });
 
   it("gives the engine's figures, stops and forces for every setup", () => {
@@ -23896,7 +23896,7 @@ describe("the port of the particle that goes through the earth (neutrino)", () =
   const c = cases.neutrino;
 
   it("has the engine's constants, a tank's figures, every hour's hits, and the wall", () => {
-    expectEngineConstants([neutrino], c.constants);
+    expectEngineConstants([neutrino], c.constants, ["EXHIBIT_SEED"]);
     for (const k of c.setups) {
       expect(differences(k.figures, neutrino.figures(k.setup as neutrino.Setup)), JSON.stringify(k.setup)).toEqual([]);
     }
@@ -24474,7 +24474,12 @@ describe("the port of the tower the wind has drawn (towershape)", () => {
   it("gives every tower the engine's figures and its whole height, on the engine's constants", () => {
     expectEngineConstants([towershape], c.constants);
     for (const { tower, figures } of c.towers) {
-      expect(differences(figures, towershape.figures(tower as towershape.Tower)), JSON.stringify(tower)).toEqual([]);
+      const { trellis_n, mean_share, ...rest } = towershape.figures(tower as towershape.Tower);
+      const { trellis_n: trellis, mean_share: mean, ...engine } = figures;
+      expect(differences(engine, rest), JSON.stringify(tower)).toEqual([]);
+      // What the legs leave over is naught up to rounding on the wind's own curve: held against the whole force.
+      expect(Math.abs(trellis_n - trellis) / figures.force_n, JSON.stringify(tower)).toBeLessThan(1e-12);
+      expect(Math.abs(mean_share - mean), JSON.stringify(tower)).toBeLessThan(1e-12);
     }
     for (const { tower, levels } of c.profiles) {
       expect(differences(levels, towershape.profile(tower as towershape.Tower)), JSON.stringify(tower)).toEqual([]);

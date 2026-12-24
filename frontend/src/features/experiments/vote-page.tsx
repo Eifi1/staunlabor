@@ -224,12 +224,14 @@ function LotsCard({ voters, batches, onVoters, onBatches }: LotsProps) {
   const p = (key: string, values?: Record<string, string>) => t(`experiments.vote.lots.${key}`, values);
   const expected = useMemo(() => cycleShare(voters), [voters]);
   const rows = useMemo(() => {
+    const all: { elections: number; circles: number; share: number }[] = [];
     let circles = 0;
-    return Array.from({ length: batches }, (_, k) => {
+    for (let k = 0; k < batches; k++) {
       circles += cyclesDrawn(voters, k);
       const elections = (k + 1) * BATCH;
-      return { elections, circles, share: (100 * circles) / elections };
-    });
+      all.push({ elections, circles, share: (100 * circles) / elections });
+    }
+    return all;
   }, [voters, batches]);
   const { circles, elections, share } = rows[rows.length - 1];
   const said = {

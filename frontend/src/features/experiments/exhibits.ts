@@ -737,7 +737,7 @@ export const ELEVENTH_SERIES = "2026-12-19";
  * Provisional until they ship: the deploy's day replaces it (or the day after,
  * if that is a Monday), so the week already shown does not move.
  */
-export const TWELFTH_SERIES = "2026-12-23";
+export const TWELFTH_SERIES = "2026-12-24";
 
 /**
  * The day the thirteenth series ships (`docs/plan.md`, "The thirteenth
@@ -745,14 +745,14 @@ export const TWELFTH_SERIES = "2026-12-23";
  * the sky (6) and information (6), in one release with the twelfth, so the
  * same day. Provisional until they ship.
  */
-export const THIRTEENTH_SERIES = "2026-12-23";
+export const THIRTEENTH_SERIES = "2026-12-24";
 
 /**
  * The day the fourteenth series ships (`docs/plan.md`, "The fourteenth
  * series"): twenty exhibits for the three youngest topics, life (7), the earth
  * and the sky (7) and information (6). Provisional until they ship.
  */
-export const FOURTEENTH_SERIES = "2026-12-23";
+export const FOURTEENTH_SERIES = "2026-12-24";
 
 /**
  * The day the fifteenth series ships (`docs/plan.md`, "The fifteenth series"):
@@ -760,21 +760,21 @@ export const FOURTEENTH_SERIES = "2026-12-23";
  * (10) and information (12), which bring them level with the older ones.
  * Provisional until they ship.
  */
-export const FIFTEENTH_SERIES = "2026-12-23";
+export const FIFTEENTH_SERIES = "2026-12-24";
 
 /**
  * The day the sixteenth series ships (`docs/plan.md`, "The sixteenth
  * series"): forty exhibits that open two topics, chemistry (20) and atoms and
  * quanta (20). Provisional until they ship.
  */
-export const SIXTEENTH_SERIES = "2026-12-23";
+export const SIXTEENTH_SERIES = "2026-12-24";
 
 /**
  * The day the seventeenth series ships (`docs/plan.md`, "The seventeenth
  * series"): a hundred exhibits, twenty-four of them open the topic mechanisms and
  * technique, the others go to the older topics. Provisional until they ship.
  */
-export const SEVENTEENTH_SERIES = "2026-12-23";
+export const SEVENTEENTH_SERIES = "2026-12-24";
 
 /**
  * The day the eighteenth series ships (`docs/plan.md`, "The eighteenth
