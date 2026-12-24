@@ -70,8 +70,8 @@ function checkOrbit(o: Orbit): void {
 const periodD = (o: Orbit): number => TAU * Math.sqrt(o.a_au ** 3 / GM_AU3_D2);
 const halfWidthAu = (o: Orbit): number => o.a_au * Math.sqrt(1 - o.e ** 2);
 
-/** Kepler's equation solved by Newton's method, from π, which it leaves towards one side only. */
-function helperAngle(e: number, share: number): number {
+/** Kepler's equation solved by Newton's method, from π, which it leaves towards one side only (`mars.ts` flies by it too). */
+export function helperAngle(e: number, share: number): number {
   if (!(share >= 0 && share <= 1)) throw new Error("a moment lies within one lap");
   const mean = TAU * Math.min(share, 1 - share);
   if (mean === 0) return TAU * share;

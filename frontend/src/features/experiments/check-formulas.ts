@@ -383,6 +383,19 @@ const IMPOSSIBLE_RAYS: CheckFormula = {
   ],
 };
 
+/** One atom's brightness to the eye, for the flame's two counts of atoms. */
+const FLAMECOLOUR_ATOMS: CheckSymbol[] = [
+  { tex: "n", key: "flamecolour_n" },
+  { tex: "H", key: "flamecolour_H" },
+  { tex: "g", key: "flamecolour_g" },
+  { tex: "E", key: "flamecolour_E", unit: "eV" },
+  { tex: "k", key: "flamecolour_k", unit: "eV/K" },
+  { tex: "T", key: "flamecolour_T", unit: "K" },
+  { tex: "A", key: "flamecolour_A", unit: "1/s" },
+  { tex: "V", key: "flamecolour_V" },
+  { tex: String.raw`\lambda`, key: "flamecolour_lambda", unit: "nm" },
+];
+
 export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   reaction: {
     rates: {
@@ -21562,6 +21575,938 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
   },
+  starlife: {
+    ten_suns: {
+      tex: String.raw`\tau = 10^{10}\,\text{a} \cdot \frac{m}{1.4\,m^{3.5}}`,
+      symbols: [
+        { tex: String.raw`\tau`, key: "starlife_tau", unit: "a" },
+        { tex: "m", key: "starlife_m" },
+      ],
+    },
+    sun_fuel: {
+      tex: String.raw`\tau_\odot = \frac{0.1 \cdot 0.007\,M_\odot\,c^2}{L_\odot}`,
+      symbols: [
+        { tex: String.raw`\tau_\odot`, key: "starlife_tausun", unit: "s" },
+        { tex: String.raw`M_\odot`, key: "starlife_Msun", unit: "kg" },
+        { tex: "c", key: "starlife_c", unit: "m/s" },
+        { tex: String.raw`L_\odot`, key: "starlife_Lsun", unit: "W" },
+      ],
+    },
+    nine_suns: {
+      tex: String.raw`\tau = 10^{10}\,\text{a} \cdot \frac{m}{1.4\,m^{3.5}}`,
+      symbols: [
+        { tex: String.raw`\tau`, key: "starlife_tau", unit: "a" },
+        { tex: "m", key: "starlife_m" },
+      ],
+    },
+    sirius: {
+      tex: String.raw`\frac{L}{L_\odot} = 1.4\,m^{3.5}`,
+      symbols: [
+        { tex: "L", key: "starlife_L", unit: "W" },
+        { tex: String.raw`L_\odot`, key: "starlife_Lsun", unit: "W" },
+        { tex: "m", key: "starlife_m" },
+      ],
+    },
+    m67: {
+      tex: String.raw`m_* = \left(\frac{10^{10}\,\text{a}}{t}\right)^{1/3}`,
+      symbols: [
+        { tex: "m_*", key: "starlife_mstar" },
+        { tex: "t", key: "starlife_t", unit: "a" },
+      ],
+    },
+    pleiades: {
+      tex: String.raw`m_* = \left(\frac{10^{10}\,\text{a}}{1.4\,t}\right)^{1/2.5}`,
+      symbols: [
+        { tex: "m_*", key: "starlife_mstar" },
+        { tex: "t", key: "starlife_t", unit: "a" },
+      ],
+    },
+  },
+  meteor: {
+    end: {
+      tex: String.raw`\begin{aligned} h &= H\,\ln(2\alpha\beta) \\ &= 7160 \cdot \ln(2 \cdot 5225 \cdot 58.0) \end{aligned}`,
+      symbols: [
+        { tex: "h", key: "meteor_h", unit: "m" },
+        { tex: "H", key: "meteor_H", unit: "m" },
+        { tex: String.raw`\alpha`, key: "meteor_alpha" },
+        { tex: String.raw`\beta`, key: "meteor_beta" },
+      ],
+    },
+    kept: {
+      tex: String.raw`\frac{m}{m_0} = e^{-\sigma\,(V^2 - v^2)/2} = e^{-0.014\,(15^2 - 3^2)/2}`,
+      symbols: [
+        { tex: "m/m_0", key: "meteor_left" },
+        { tex: String.raw`\sigma`, key: "meteor_sigma", unit: "s²/km²" },
+        { tex: "V", key: "meteor_V", unit: "km/s" },
+        { tex: "v", key: "meteor_v", unit: "km/s" },
+      ],
+    },
+    brightest: {
+      tex: String.raw`\begin{aligned} I &\sim s^2\,(1 - s) \ \Rightarrow\ s = \tfrac23 \\ \frac{m}{m_0} &= s^3 = \frac{8}{27} \end{aligned}`,
+      symbols: [
+        { tex: "I", key: "meteor_I", unit: "W" },
+        { tex: "s", key: "meteor_s" },
+        { tex: "m/m_0", key: "meteor_left" },
+      ],
+    },
+    light: {
+      tex: String.raw`I = \tau \cdot \frac{4}{9}\,\frac{m_0\,V \sin\gamma}{H} \cdot \frac{V^2}{2}`,
+      symbols: [
+        { tex: "I", key: "meteor_I", unit: "W" },
+        { tex: String.raw`\tau`, key: "meteor_tau" },
+        { tex: "m_0", key: "meteor_m0", unit: "kg" },
+        { tex: "V", key: "meteor_V", unit: "m/s" },
+        { tex: String.raw`\gamma`, key: "meteor_gamma", unit: "°" },
+        { tex: "H", key: "meteor_H", unit: "m" },
+      ],
+    },
+    tnt: {
+      tex: String.raw`n = \frac{V^2/2}{q} = \frac{59\,000^2/2}{4.184 \cdot 10^6}`,
+      symbols: [
+        { tex: "n", key: "meteor_n" },
+        { tex: "V", key: "meteor_V", unit: "m/s" },
+        { tex: "q", key: "meteor_q", unit: "J/kg" },
+      ],
+    },
+    height: {
+      tex: String.raw`h = \frac{76 + 100}{2}\ \text{km} \pm 12\ \text{km}`,
+      symbols: [{ tex: "h", key: "meteor_hpeak", unit: "km" }],
+    },
+  },
+  blackhole: {
+    edge: {
+      tex: String.raw`a_\text{c} = \sqrt{27}\,\frac{G M}{c^2} = \frac{\sqrt{27}}{2}\,r_\text{s}`,
+      symbols: [
+        { tex: String.raw`a_\text{c}`, key: "blackhole_ac", unit: "m" },
+        { tex: "GM", key: "blackhole_GM", unit: "m³/s²" },
+        { tex: "c", key: "blackhole_c", unit: "m/s" },
+        { tex: String.raw`r_\text{s}`, key: "blackhole_rs", unit: "m" },
+      ],
+    },
+    circle: {
+      tex: String.raw`r = \frac{3}{2}\,r_\text{s}`,
+      symbols: [
+        { tex: "r", key: "blackhole_r", unit: "m" },
+        { tex: String.raw`r_\text{s}`, key: "blackhole_rs", unit: "m" },
+      ],
+    },
+    near: {
+      tex: String.raw`\begin{gathered} x = 1 - \frac{a_\text{c}}{a}, \\[0.4em] L = \ln \frac{216\,(7 - 4\sqrt3)}{x}, \\[0.4em] \alpha = L - \pi \\ {} + \frac{4\sqrt3 - 17 + 5L}{18}\,x \\[0.4em] {} + \frac{236\sqrt3 - 879 + 205L}{1296}\,x^2 \\[0.4em] {} + \frac{90588\sqrt3 - 321590 + 68145L}{629856}\,x^3 \end{gathered}`,
+      symbols: [
+        { tex: "x", key: "blackhole_x" },
+        { tex: String.raw`a_\text{c}`, key: "blackhole_ac", unit: "m" },
+        { tex: "a", key: "blackhole_a", unit: "m" },
+        { tex: "L", key: "blackhole_L" },
+        { tex: String.raw`\alpha`, key: "blackhole_alpha", unit: "rad" },
+      ],
+    },
+    far: {
+      tex: String.raw`\begin{gathered} y = \frac{a_\text{c}}{a}, \\[0.4em] \alpha = \frac{4y}{3\sqrt3} + \frac{5\pi y^2}{36} + \frac{128 y^3}{243\sqrt3} \\[0.4em] {} + \frac{385\pi y^4}{5184} + \frac{3584 y^5}{10935\sqrt3} \end{gathered}`,
+      symbols: [
+        { tex: "y", key: "blackhole_y" },
+        { tex: String.raw`a_\text{c}`, key: "blackhole_ac", unit: "m" },
+        { tex: "a", key: "blackhole_a", unit: "m" },
+        { tex: String.raw`\alpha`, key: "blackhole_alpha", unit: "rad" },
+      ],
+    },
+    sgra: {
+      tex: String.raw`\theta = \frac{\sqrt{27}\;r_\text{s}}{D}, \qquad r_\text{s} = \frac{2\,G M}{c^2}`,
+      symbols: [
+        { tex: String.raw`\theta`, key: "blackhole_theta", unit: "rad" },
+        { tex: String.raw`r_\text{s}`, key: "blackhole_rs", unit: "m" },
+        { tex: "D", key: "blackhole_D", unit: "m" },
+        { tex: "GM", key: "blackhole_GM", unit: "m³/s²" },
+        { tex: "c", key: "blackhole_c", unit: "m/s" },
+      ],
+    },
+    m87: {
+      tex: String.raw`\begin{gathered} \theta = 2 \cdot \sqrt{27}\;\theta_\text{g} \\ = 2 \cdot 5.196 \cdot 3.8 = 39.5 \end{gathered}`,
+      symbols: [
+        { tex: String.raw`\theta`, key: "blackhole_theta", unit: "µas" },
+        { tex: String.raw`\theta_\text{g}`, key: "blackhole_thetag", unit: "µas" },
+      ],
+    },
+  },
+  comet: {
+    light: {
+      tex: String.raw`\beta = \frac{3\,L}{16\pi\,GM\,c\,\rho\,s} = 0.574`,
+      symbols: [
+        { tex: String.raw`\beta`, key: "comet_beta" },
+        { tex: "L", key: "comet_L", unit: "W" },
+        { tex: "GM", key: "comet_GM", unit: "m³/s²" },
+        { tex: "c", key: "comet_c", unit: "m/s" },
+        { tex: String.raw`\rho`, key: "comet_rho", unit: "kg/m³" },
+        { tex: "s", key: "comet_s", unit: "m" },
+      ],
+    },
+    inbound: {
+      tex: String.raw`\begin{gathered} \tan\varepsilon = \frac{V_\text{t}}{w - V_\text{r}} \\ w = 138.7\ \text{km/s} \end{gathered}`,
+      symbols: [
+        { tex: String.raw`\varepsilon`, key: "comet_eps", unit: "°" },
+        { tex: String.raw`V_\text{t}`, key: "comet_Vt", unit: "km/s" },
+        { tex: String.raw`V_\text{r}`, key: "comet_Vr", unit: "km/s" },
+        { tex: "w", key: "comet_w", unit: "km/s" },
+      ],
+    },
+    slow: {
+      tex: String.raw`\begin{gathered} \tan\varepsilon = \frac{V_\text{t}}{w - V_\text{r}} \\ w = 91.9\ \text{km/s} \end{gathered}`,
+      symbols: [
+        { tex: String.raw`\varepsilon`, key: "comet_eps", unit: "°" },
+        { tex: String.raw`V_\text{t}`, key: "comet_Vt", unit: "km/s" },
+        { tex: String.raw`V_\text{r}`, key: "comet_Vr", unit: "km/s" },
+        { tex: "w", key: "comet_w", unit: "km/s" },
+      ],
+    },
+    late: {
+      tex: String.raw`\begin{gathered} \tan\varepsilon = \frac{V_\text{t}}{w - V_\text{r}} \\ w = 240.5\ \text{km/s} \end{gathered}`,
+      symbols: [
+        { tex: String.raw`\varepsilon`, key: "comet_eps", unit: "°" },
+        { tex: String.raw`V_\text{t}`, key: "comet_Vt", unit: "km/s" },
+        { tex: String.raw`V_\text{r}`, key: "comet_Vr", unit: "km/s" },
+        { tex: "w", key: "comet_w", unit: "km/s" },
+      ],
+    },
+    nearest: {
+      tex: String.raw`\tan\varepsilon = \frac{V}{w} = \frac{54.52}{400}`,
+      symbols: [
+        { tex: String.raw`\varepsilon`, key: "comet_eps", unit: "°" },
+        { tex: "V", key: "comet_V", unit: "km/s" },
+        { tex: "w", key: "comet_w", unit: "km/s" },
+      ],
+    },
+    grain: {
+      tex: String.raw`\begin{gathered} d = |\vec r_\text{K} - \vec r_\text{C}| \\ e_\text{K} = \frac{1 + e}{1 - \beta} - 1 \end{gathered}`,
+      symbols: [
+        { tex: "d", key: "comet_d", unit: "au" },
+        { tex: String.raw`\vec r_\text{K}`, key: "comet_rK", unit: "au" },
+        { tex: String.raw`\vec r_\text{C}`, key: "comet_rC", unit: "au" },
+        { tex: String.raw`e_\text{K}`, key: "comet_eK" },
+        { tex: "e", key: "comet_e" },
+        { tex: String.raw`\beta`, key: "comet_beta" },
+      ],
+    },
+  },
+  catalyst: {
+    reactor: {
+      tex: String.raw`X = 1 - e^{-k_\mathrm{G}\,t}, \qquad t = 0.25\ \text{s}`,
+      symbols: [
+        { tex: "X", key: "catalyst_X" },
+        { tex: String.raw`k_\mathrm{G}`, key: "catalyst_kG", unit: "1/s" },
+        { tex: "t", key: "catalyst_t", unit: "s" },
+      ],
+    },
+    area: {
+      tex: String.raw`A = 2.74\ \tfrac{\text{m}^2}{\text{l}} \cdot 0.86\ \text{l}`,
+      symbols: [{ tex: "A", key: "catalyst_A", unit: "m²" }],
+    },
+    edge: {
+      tex: String.raw`\begin{aligned} a_\mathrm{NO} &= \frac{h^2}{h^2 + (\lambda - 1)^2} \\ \lambda &= \tfrac{1}{0.997} \end{aligned}`,
+      symbols: [
+        { tex: String.raw`a_\mathrm{NO}`, key: "catalyst_aNO" },
+        { tex: "h", key: "catalyst_h" },
+        { tex: String.raw`\lambda`, key: "catalyst_lambda" },
+      ],
+    },
+    warm: {
+      tex: String.raw`\begin{aligned} X &= 1 - 2^{-0.99\,k/k_0} \\ \frac{k}{k_0} &= \exp\!\left[\frac{107\,000}{8.314}\left(\frac{1}{493} - \frac{1}{523}\right)\right] \end{aligned}`,
+      symbols: [
+        { tex: "X", key: "catalyst_X" },
+        { tex: "k", key: "catalyst_k", unit: "1/s" },
+        { tex: "k_0", key: "catalyst_k0", unit: "1/s" },
+      ],
+    },
+    glassman: {
+      tex: String.raw`\begin{aligned} X &= 1 - e^{-k_\mathrm{G}\,t}, \qquad t = 0.033\ \text{s} \\ k_\mathrm{G} &= 10^{14.6}\, e^{-167\,360/(8.314\,\cdot\,1123)} \\ &\quad \cdot [\mathrm{H_2O}]^{1/2}\, [\mathrm{O_2}]^{1/4} \end{aligned}`,
+      symbols: [
+        { tex: "X", key: "catalyst_X" },
+        { tex: String.raw`k_\mathrm{G}`, key: "catalyst_kG", unit: "1/s" },
+        { tex: "t", key: "catalyst_t", unit: "s" },
+        { tex: String.raw`[\mathrm{H_2O}]`, key: "catalyst_water", unit: "mol/cm³" },
+        { tex: String.raw`[\mathrm{O_2}]`, key: "catalyst_oxygen", unit: "mol/cm³" },
+      ],
+    },
+    missing: {
+      tex: String.raw`X = \frac{r}{r + 0.02 \cdot 25/64.16}, \qquad r = 0.0078`,
+      symbols: [
+        { tex: "X", key: "catalyst_X" },
+        { tex: "r", key: "catalyst_r" },
+      ],
+    },
+  },
+  ropewalk: {
+    alone: {
+      tex: String.raw`T = \sqrt{\frac{I}{G}}`,
+      symbols: [
+        { tex: "T", key: "ropewalk_T", unit: "s" },
+        { tex: "I", key: "ropewalk_I", unit: "kg·m²" },
+        { tex: "G", key: "ropewalk_G", unit: "N·m" },
+      ],
+    },
+    pole: {
+      tex: String.raw`T = \sqrt{\frac{I_\text{K} + m\,(L^2/12 + h^2)}{g\,(M + m)\,h}}`,
+      symbols: [
+        { tex: "T", key: "ropewalk_T", unit: "s" },
+        { tex: String.raw`I_\text{K}`, key: "ropewalk_IK", unit: "kg·m²" },
+        { tex: "M", key: "ropewalk_M", unit: "kg" },
+        { tex: "m", key: "ropewalk_m", unit: "kg" },
+        { tex: "L", key: "ropewalk_L", unit: "m" },
+        { tex: "h", key: "ropewalk_h", unit: "m" },
+        { tex: "g", key: "ropewalk_g", unit: "m/s²" },
+      ],
+    },
+    latest: {
+      tex: String.raw`\tau_\text{max} = \frac{1}{\pi\sqrt{2}} \cdot 2\pi\sqrt{\frac{I}{G}}`,
+      symbols: [
+        { tex: String.raw`\tau_\text{max}`, key: "ropewalk_taumax", unit: "s" },
+        { tex: "I", key: "ropewalk_I", unit: "kg·m²" },
+        { tex: "G", key: "ropewalk_G", unit: "N·m" },
+      ],
+    },
+    misjudge: {
+      tex: String.raw`\begin{gathered} \frac{\tau}{T} = \frac{0.31\ \text{s}}{\sqrt{2\,\ell/(3g)}} \\ \ell = 1.665\ \text{m} \end{gathered}`,
+      symbols: [
+        { tex: String.raw`\tau`, key: "ropewalk_tau", unit: "s" },
+        { tex: "T", key: "ropewalk_T", unit: "s" },
+        { tex: String.raw`\ell`, key: "ropewalk_ell", unit: "m" },
+        { tex: "g", key: "ropewalk_g", unit: "m/s²" },
+      ],
+    },
+    fall: {
+      tex: String.raw`\ddot\theta = \frac{G}{I}\,\sin\theta, \qquad 1^\circ \to 30^\circ`,
+      symbols: [
+        { tex: String.raw`\theta`, key: "ropewalk_theta", unit: "rad" },
+        { tex: "I", key: "ropewalk_I", unit: "kg·m²" },
+        { tex: "G", key: "ropewalk_G", unit: "N·m" },
+      ],
+    },
+    droop: {
+      tex: String.raw`\begin{gathered} I = I_\text{K} + \sum \Delta m\,(x^2 + y^2) \\ y = h - s\left(\frac{2x}{L}\right)^2 \end{gathered}`,
+      symbols: [
+        { tex: "I", key: "ropewalk_I", unit: "kg·m²" },
+        { tex: String.raw`I_\text{K}`, key: "ropewalk_IK", unit: "kg·m²" },
+        { tex: String.raw`\Delta m`, key: "ropewalk_dm", unit: "kg" },
+        { tex: "x,\\ y", key: "ropewalk_xy", unit: "m" },
+        { tex: "h", key: "ropewalk_h", unit: "m" },
+        { tex: "s", key: "ropewalk_s", unit: "m" },
+        { tex: "L", key: "ropewalk_L", unit: "m" },
+      ],
+    },
+  },
+  romer: {
+    crossing: {
+      tex: String.raw`\Delta t = \frac{2R}{c} = 2 \cdot 8\ \text{min}\ 19\ \text{s}`,
+      symbols: [
+        { tex: String.raw`\Delta t`, key: "romer_late", unit: "s" },
+        { tex: "R", key: "romer_R", unit: "m" },
+        { tex: "c", key: "romer_c", unit: "m/s" },
+      ],
+    },
+    roemer: {
+      tex: String.raw`c' = \frac{2R}{\Theta}, \qquad \Theta = 22\ \text{min}`,
+      symbols: [
+        { tex: "c'", key: "romer_cown", unit: "m/s" },
+        { tex: "R", key: "romer_R", unit: "m" },
+        { tex: String.raw`\Theta`, key: "romer_theta", unit: "s" },
+      ],
+    },
+    march: {
+      tex: String.raw`T' = T + \Delta t(d + T) - \Delta t(d)`,
+      symbols: [
+        { tex: "T'", key: "romer_seen", unit: "h" },
+        { tex: "T", key: "romer_T", unit: "h" },
+        { tex: String.raw`\Delta t`, key: "romer_late", unit: "h" },
+        { tex: "d", key: "romer_d", unit: "d" },
+      ],
+    },
+    november: {
+      tex: String.raw`\Delta t(131\ \text{d}) - \Delta t(37\ \text{d})`,
+      symbols: [{ tex: String.raw`\Delta t`, key: "romer_late", unit: "s" }],
+    },
+    shadow: {
+      tex: String.raw`\frac{1}{T} = \frac{1}{T_\text{Io}} - \frac{1}{T_\text{J}}`,
+      symbols: [
+        { tex: "T", key: "romer_T", unit: "h" },
+        { tex: String.raw`T_\text{Io}`, key: "romer_TIo", unit: "h" },
+        { tex: String.raw`T_\text{J}`, key: "romer_TJ", unit: "h" },
+      ],
+    },
+    quadrature: {
+      tex: String.raw`\Delta t = \frac{\sqrt{a^2 - R^2} - (a - R)}{c}`,
+      symbols: [
+        { tex: String.raw`\Delta t`, key: "romer_late", unit: "s" },
+        { tex: "a", key: "romer_a", unit: "m" },
+        { tex: "R", key: "romer_R", unit: "m" },
+        { tex: "c", key: "romer_c", unit: "m/s" },
+      ],
+    },
+  },
+  libration: {
+    still: {
+      tex: String.raw`\begin{aligned} \frac{A}{4\pi R^2} &= \frac12\left(1 + \frac{R_E - R_M}{d}\right) \\ &= \frac12\left(1 + \frac{6378.14 - 1737.4}{384\,400}\right) \end{aligned}`,
+      symbols: [
+        { tex: String.raw`A/4\pi R^2`, key: "libration_a" },
+        { tex: "R_E", key: "libration_re", unit: "km" },
+        { tex: "R_M", key: "libration_rm", unit: "km" },
+        { tex: "d", key: "libration_d", unit: "km" },
+      ],
+    },
+    ellipse: {
+      tex: String.raw`\lambda = 2e = 2 \cdot 0.0549 = 6.29^\circ`,
+      symbols: [
+        { tex: String.raw`\lambda`, key: "libration_lambda", unit: "°" },
+        { tex: "e", key: "libration_e" },
+      ],
+    },
+    lunes: {
+      tex: String.raw`\frac{A}{4\pi R^2} = 0.506 + 2 \cdot \frac{\theta}{360^\circ}, \qquad \theta = 6.29^\circ`,
+      symbols: [
+        { tex: String.raw`A/4\pi R^2`, key: "libration_a" },
+        { tex: String.raw`\theta`, key: "libration_theta", unit: "°" },
+      ],
+    },
+    nod: {
+      tex: String.raw`\beta = i + I = 5.145^\circ + 1.543^\circ`,
+      symbols: [
+        { tex: String.raw`\beta`, key: "libration_beta", unit: "°" },
+        { tex: "i", key: "libration_i", unit: "°" },
+        { tex: "I", key: "libration_tilt", unit: "°" },
+      ],
+    },
+    shake: {
+      tex: String.raw`\lambda = 7^\circ\,54' = 7.9^\circ`,
+      symbols: [{ tex: String.raw`\lambda`, key: "libration_lambda", unit: "°" }],
+    },
+    seen: {
+      tex: String.raw`\frac{A}{4\pi R^2} \approx 59\,\%`,
+      symbols: [{ tex: String.raw`A/4\pi R^2`, key: "libration_a" }],
+    },
+  },
+  fireflame: {
+    exact: {
+      tex: String.raw`\varphi = \frac{x}{1 - x}\cdot\frac{2}{0.2095}, \qquad x = 0.0948`,
+      symbols: [
+        { tex: String.raw`\varphi`, key: "fireflame_phi" },
+        { tex: "x", key: "fireflame_x" },
+      ],
+    },
+    fastest: {
+      tex: String.raw`S(9.9\,\%) = 37.2\ \text{cm/s}`,
+      symbols: [{ tex: "S", key: "fireflame_S", unit: "cm/s" }],
+    },
+    narrowest: {
+      tex: String.raw`\begin{aligned} d &= \frac{\mathit{Pe}\cdot\alpha}{S} \\ &= \frac{52.5\cdot 22.4\ \text{mm}^2/\text{s}}{372\ \text{mm/s}} \end{aligned}`,
+      symbols: [
+        { tex: "d", key: "fireflame_d", unit: "mm" },
+        { tex: String.raw`\mathit{Pe}`, key: "fireflame_Pe" },
+        { tex: String.raw`\alpha`, key: "fireflame_alpha", unit: "mm²/s" },
+        { tex: "S", key: "fireflame_S", unit: "mm/s" },
+      ],
+    },
+    lean: {
+      tex: String.raw`\begin{aligned} d &= \frac{\mathit{Pe}\cdot\alpha}{S} \\ &= \frac{52.5\cdot 22.4\ \text{mm}^2/\text{s}}{206\ \text{mm/s}} \end{aligned}`,
+      symbols: [
+        { tex: "d", key: "fireflame_d", unit: "mm" },
+        { tex: String.raw`\mathit{Pe}`, key: "fireflame_Pe" },
+        { tex: String.raw`\alpha`, key: "fireflame_alpha", unit: "mm²/s" },
+        { tex: "S", key: "fireflame_S", unit: "mm/s" },
+      ],
+    },
+    davy: {
+      tex: String.raw`d = \frac{\mathit{Pe}\cdot\alpha}{S} \approx \frac{25.4\ \text{mm}}{7}`,
+      symbols: [
+        { tex: "d", key: "fireflame_d", unit: "mm" },
+        { tex: String.raw`\mathit{Pe}`, key: "fireflame_Pe" },
+        { tex: String.raw`\alpha`, key: "fireflame_alpha", unit: "mm²/s" },
+        { tex: "S", key: "fireflame_S", unit: "mm/s" },
+      ],
+    },
+    gauze: {
+      tex: String.raw`w = \frac{25.4\ \text{mm}}{25} - \frac{25.4\ \text{mm}}{70}`,
+      symbols: [{ tex: "w", key: "fireflame_w", unit: "mm" }],
+    },
+  },
+  cherenkov: {
+    threshold: {
+      tex: String.raw`\begin{aligned} E_\text{s} &= m\,c^2\left(\frac{1}{\sqrt{1 - 1/n^2}} - 1\right) \\ &= 0.511\ \text{MeV}\cdot 0.517, \qquad n = 1.33 \end{aligned}`,
+      symbols: [
+        { tex: String.raw`E_\text{s}`, key: "cherenkov_Es", unit: "MeV" },
+        { tex: "m\\,c^2", key: "cherenkov_mc2", unit: "MeV" },
+        { tex: "n", key: "cherenkov_n" },
+      ],
+    },
+    table: {
+      tex: String.raw`\begin{aligned} E_\text{s} &= m\,c^2\left(\frac{1}{\sqrt{1 - 1/n^2}} - 1\right) \\ &= 0.511\ \text{MeV}\cdot 0.565, \qquad n = 1.3 \end{aligned}`,
+      symbols: [
+        { tex: String.raw`E_\text{s}`, key: "cherenkov_Es", unit: "MeV" },
+        { tex: "m\\,c^2", key: "cherenkov_mc2", unit: "MeV" },
+        { tex: "n", key: "cherenkov_n" },
+      ],
+    },
+    widest: {
+      tex: String.raw`\theta = \arccos\frac{1}{n\,\beta}, \qquad n = 1.33,\ \beta \to 1`,
+      symbols: [
+        { tex: String.raw`\theta`, key: "cherenkov_theta", unit: "°" },
+        { tex: "n", key: "cherenkov_n" },
+        { tex: String.raw`\beta`, key: "cherenkov_beta" },
+      ],
+    },
+    lecture: {
+      tex: String.raw`\tan\theta = \sqrt{\beta^2 n^2 - 1} = \sqrt{0.869^2 \cdot 1.3371^2 - 1}`,
+      symbols: [
+        { tex: String.raw`\theta`, key: "cherenkov_theta", unit: "°" },
+        { tex: String.raw`\beta`, key: "cherenkov_beta" },
+        { tex: "n", key: "cherenkov_n" },
+      ],
+    },
+    photons: {
+      tex: String.raw`\begin{aligned} N &= 2\pi\,\alpha\,\sin^2\theta\left(\frac{1}{\lambda_1} - \frac{1}{\lambda_2}\right) \\ \lambda_1 &= 400\ \text{nm}, \quad \lambda_2 = 700\ \text{nm} \end{aligned}`,
+      symbols: [
+        { tex: "N", key: "cherenkov_N", unit: "1/m" },
+        { tex: String.raw`\alpha`, key: "cherenkov_alpha" },
+        { tex: String.raw`\theta`, key: "cherenkov_theta", unit: "°" },
+        { tex: String.raw`\lambda_1, \lambda_2`, key: "cherenkov_band", unit: "m" },
+      ],
+    },
+    blue: {
+      tex: String.raw`\frac{P(450\ \text{nm})}{P(650\ \text{nm})} = \left(\frac{650}{450}\right)^3 = 3.01`,
+      symbols: [{ tex: String.raw`P(\lambda)`, key: "cherenkov_P" }],
+    },
+  },
+  helium: {
+    warmer: {
+      tex: String.raw`\begin{aligned} \sigma &= 10^{-4}\,\frac{\rho_s}{\rho}\,h'^{-1/4} \\ h' &= 7.23 + 1.5\ \text{cm}, \quad \frac{\rho_s}{\rho} = 0.807 \end{aligned}`,
+      symbols: [
+        { tex: String.raw`\sigma`, key: "helium_sigma", unit: "cm³/(s·cm)" },
+        { tex: String.raw`\rho_s/\rho`, key: "helium_share" },
+        { tex: "h'", key: "helium_over", unit: "cm" },
+      ],
+    },
+    colder: {
+      tex: String.raw`\begin{aligned} \sigma &= 10^{-4}\,\frac{\rho_s}{\rho}\,h'^{-1/4} \\ h' &= 6.89 + 1.5\ \text{cm}, \quad \frac{\rho_s}{\rho} = 0.959 \end{aligned}`,
+      symbols: [
+        { tex: String.raw`\sigma`, key: "helium_sigma", unit: "cm³/(s·cm)" },
+        { tex: String.raw`\rho_s/\rho`, key: "helium_share" },
+        { tex: "h'", key: "helium_over", unit: "cm" },
+      ],
+    },
+    daunt: {
+      tex: String.raw`\sigma = 7.5 \cdot 10^{-5} \cdot 3600`,
+      symbols: [{ tex: String.raw`\sigma`, key: "helium_sigma", unit: "cm³/(h·cm)" }],
+    },
+    speed: {
+      tex: String.raw`v = \frac{\sigma}{(\rho_s/\rho)\,d} = \frac{10^{-4}\,h'^{-1/4}}{k\,h'^{-1/3}}`,
+      symbols: [
+        { tex: "v", key: "helium_v", unit: "cm/s" },
+        { tex: String.raw`\sigma`, key: "helium_sigma", unit: "cm³/(s·cm)" },
+        { tex: String.raw`\rho_s/\rho`, key: "helium_share" },
+        { tex: "d", key: "helium_d", unit: "cm" },
+        { tex: "h'", key: "helium_over", unit: "cm" },
+        { tex: "k", key: "helium_k", unit: "cm⁴ᐟ³" },
+      ],
+    },
+    empty: {
+      tex: String.raw`T = \int \frac{D}{4\,\sigma}\,\mathrm{d}h`,
+      symbols: [
+        { tex: "T", key: "helium_T", unit: "s" },
+        { tex: "D", key: "helium_D", unit: "cm" },
+        { tex: String.raw`\sigma`, key: "helium_sigma", unit: "cm³/(s·cm)" },
+        { tex: "h", key: "helium_h", unit: "cm" },
+      ],
+    },
+    friction: {
+      tex: String.raw`T = \int \frac{D}{4\,\sigma}\,\mathrm{d}h, \qquad \sigma = \frac{\rho\,g\,d^3}{3\,\eta}`,
+      symbols: [
+        { tex: "T", key: "helium_T", unit: "s" },
+        { tex: "D", key: "helium_D", unit: "m" },
+        { tex: String.raw`\sigma`, key: "helium_sigma", unit: "m³/(s·m)" },
+        { tex: "h", key: "helium_h", unit: "m" },
+        { tex: String.raw`\rho`, key: "helium_rho", unit: "kg/m³" },
+        { tex: "g", key: "helium_g", unit: "m/s²" },
+        { tex: "d", key: "helium_d", unit: "m" },
+        { tex: String.raw`\eta`, key: "helium_eta", unit: "Pa·s" },
+      ],
+    },
+  },
+  crystalgrow: {
+    capillary: {
+      tex: String.raw`\begin{aligned} t &= \frac{1}{J\,V} = 1\ \text{h}, \qquad V = 5\ \mu\text{l} \\ J &= A\,e^{-\Delta G^*/kT} \end{aligned}`,
+      symbols: [
+        { tex: "t", key: "crystalgrow_t", unit: "s" },
+        { tex: "J", key: "crystalgrow_J", unit: "1/(m³·s)" },
+        { tex: "V", key: "crystalgrow_V", unit: "m³" },
+        { tex: "A", key: "crystalgrow_A", unit: "1/(m³·s)" },
+        { tex: String.raw`\Delta G^*`, key: "crystalgrow_dG", unit: "J" },
+        { tex: "kT", key: "crystalgrow_kT", unit: "J" },
+      ],
+    },
+    radius: {
+      tex: String.raw`\begin{aligned} r^* &= \frac{2\gamma}{\rho \cdot 2\,kT\,\ln(y\,S)} \\ y &= \frac{2.1889}{1 + e^{-2.147\,(S - 1.241)}} \end{aligned}`,
+      symbols: [
+        { tex: "r^*", key: "crystalgrow_r", unit: "m" },
+        { tex: String.raw`\gamma`, key: "crystalgrow_gamma", unit: "J/m²" },
+        { tex: String.raw`\rho`, key: "crystalgrow_rho", unit: "1/m³" },
+        { tex: "kT", key: "crystalgrow_kT", unit: "J" },
+        { tex: "y", key: "crystalgrow_y" },
+        { tex: "S", key: "crystalgrow_S" },
+      ],
+    },
+    barrier: {
+      tex: String.raw`\begin{aligned} \Delta G^* &= \frac{16\pi\,\gamma^3}{3\,(\rho\,\Delta\mu)^2} \\ \Delta\mu &= 2\,kT \cdot 1.86\,\ln 1.4 \end{aligned}`,
+      symbols: [
+        { tex: String.raw`\Delta G^*`, key: "crystalgrow_dG", unit: "J" },
+        { tex: String.raw`\gamma`, key: "crystalgrow_gamma", unit: "J/m²" },
+        { tex: String.raw`\rho`, key: "crystalgrow_rho", unit: "1/m³" },
+        { tex: String.raw`\Delta\mu`, key: "crystalgrow_dmu", unit: "J" },
+        { tex: "kT", key: "crystalgrow_kT", unit: "J" },
+      ],
+    },
+    pairs: {
+      tex: String.raw`n = \tfrac{4}{3}\pi\,{r^*}^3 \cdot \frac{4}{a^3}, \qquad a = 564.02\ \text{pm}`,
+      symbols: [
+        { tex: "n", key: "crystalgrow_n" },
+        { tex: "r^*", key: "crystalgrow_r", unit: "m" },
+        { tex: "a", key: "crystalgrow_a", unit: "m" },
+      ],
+    },
+    salt: {
+      tex: String.raw`m = (S - 1) \cdot 358.9\ \text{g}`,
+      symbols: [
+        { tex: "m", key: "crystalgrow_m", unit: "g" },
+        { tex: "S", key: "crystalgrow_S" },
+      ],
+    },
+  },
+  muon: {
+    twin: {
+      tex: String.raw`\gamma = \frac{1}{\sqrt{1 - v^2/c^2}} = \frac{1}{0.6}, \qquad v = 0.8\,c`,
+      symbols: [
+        { tex: String.raw`\gamma`, key: "muon_gamma" },
+        { tex: "v", key: "muon_v", unit: "m/s" },
+        { tex: "c", key: "muon_c", unit: "m/s" },
+      ],
+    },
+    five: {
+      tex: String.raw`\gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \approx 5, \qquad v = 0.98\,c`,
+      symbols: [
+        { tex: String.raw`\gamma`, key: "muon_gamma" },
+        { tex: "v", key: "muon_v", unit: "m/s" },
+        { tex: "c", key: "muon_c", unit: "m/s" },
+      ],
+    },
+    summit: {
+      tex: String.raw`\gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \approx 10.2, \qquad v = 0.9952\,c`,
+      symbols: [
+        { tex: String.raw`\gamma`, key: "muon_gamma" },
+        { tex: "v", key: "muon_v", unit: "m/s" },
+        { tex: "c", key: "muon_c", unit: "m/s" },
+      ],
+    },
+    way: {
+      tex: String.raw`h' = \frac{h}{\gamma} = 1917\ \text{m} \cdot \sqrt{1 - 0.9952^2}`,
+      symbols: [
+        { tex: "h'", key: "muon_hown", unit: "m" },
+        { tex: "h", key: "muon_h", unit: "m" },
+        { tex: String.raw`\gamma`, key: "muon_gamma" },
+      ],
+    },
+    half: {
+      tex: String.raw`\begin{aligned} P &= e^{-h/(v\tau)} = \tfrac12 \\ h &= \tau\,\ln 2 \cdot v = 2.197\ \mu\text{s} \cdot \ln 2 \cdot 0.9997\,c \end{aligned}`,
+      symbols: [
+        { tex: "P", key: "muon_share" },
+        { tex: "h", key: "muon_h", unit: "m" },
+        { tex: "v", key: "muon_v", unit: "m/s" },
+        { tex: String.raw`\tau`, key: "muon_tau", unit: "s" },
+        { tex: "c", key: "muon_c", unit: "m/s" },
+      ],
+    },
+    ring: {
+      tex: String.raw`\tau' = \gamma\,\tau = 29.33 \cdot 2.197\ \mu\text{s}`,
+      symbols: [
+        { tex: String.raw`\tau'`, key: "muon_life", unit: "s" },
+        { tex: String.raw`\gamma`, key: "muon_gamma" },
+        { tex: String.raw`\tau`, key: "muon_tau", unit: "s" },
+      ],
+    },
+  },
+  mars: {
+    flight: {
+      tex: String.raw`t = \tfrac{1}{2}\,a^{3/2}, \qquad a = \frac{1 + 1.523691}{2}`,
+      symbols: [
+        { tex: "t", key: "mars_t", unit: "a" },
+        { tex: "a", key: "mars_a", unit: "au" },
+      ],
+    },
+    lead: {
+      tex: String.raw`\alpha = 180^\circ\left(1 - \frac{1}{2\sqrt{2}}\sqrt{\left(\frac{r_1}{r_2} + 1\right)^3}\right)`,
+      symbols: [
+        { tex: String.raw`\alpha`, key: "mars_alpha", unit: "°" },
+        { tex: "r_1", key: "mars_r1", unit: "km" },
+        { tex: "r_2", key: "mars_r2", unit: "km" },
+      ],
+    },
+    push: {
+      tex: String.raw`\Delta v = V_1 - V_0 = 32.730 - 29.785\ \text{km/s}`,
+      symbols: [
+        { tex: String.raw`\Delta v`, key: "mars_dv", unit: "km/s" },
+        { tex: "V_1", key: "mars_V1", unit: "km/s" },
+        { tex: "V_0", key: "mars_V0", unit: "km/s" },
+      ],
+    },
+    window: {
+      tex: String.raw`\frac{1}{S} = \frac{1}{T_E} - \frac{1}{T_M}`,
+      symbols: [
+        { tex: "S", key: "mars_S", unit: "d" },
+        { tex: "T_E", key: "mars_TE", unit: "d" },
+        { tex: "T_M", key: "mars_TM", unit: "d" },
+      ],
+    },
+    wait: {
+      tex: String.raw`w = \frac{360^\circ - 2\beta}{360^\circ}\,S, \qquad \beta = 75.14^\circ`,
+      symbols: [
+        { tex: "w", key: "mars_w", unit: "a" },
+        { tex: String.raw`\beta`, key: "mars_beta", unit: "°" },
+        { tex: "S", key: "mars_S", unit: "a" },
+      ],
+    },
+    fast: {
+      tex: String.raw`\begin{aligned} t &= \frac{2}{r_1 V_1}\int_0^{\theta} \frac{r^2}{2}\,\mathrm{d}\varphi \\ r &= \frac{r_1\,(1 + e)}{1 + e\cos\varphi} \end{aligned}`,
+      symbols: [
+        { tex: "t", key: "mars_t", unit: "s" },
+        { tex: "r_1", key: "mars_r1", unit: "km" },
+        { tex: "V_1", key: "mars_V1", unit: "km/s" },
+        { tex: String.raw`\theta`, key: "mars_theta", unit: "rad" },
+        { tex: String.raw`\varphi`, key: "mars_phi", unit: "rad" },
+        { tex: "r", key: "mars_r", unit: "km" },
+        { tex: "e", key: "mars_e" },
+      ],
+    },
+  },
+  darkmatter: {
+    weight: {
+      tex: String.raw`M = \frac{v^2\,r}{G}`,
+      symbols: [
+        { tex: "M", key: "darkmatter_M", unit: "M☉" },
+        { tex: "v", key: "darkmatter_v", unit: "km/s" },
+        { tex: "r", key: "darkmatter_r", unit: "kpc" },
+        { tex: "G", key: "darkmatter_G", unit: "kpc·(km/s)²/M☉" },
+      ],
+    },
+    seen: {
+      tex: String.raw`V_{\text{bar}} = \sqrt{V_{\text{gas}}^2 + \Upsilon\,V_{\text{disk}}^2}`,
+      symbols: [
+        { tex: String.raw`V_{\text{bar}}`, key: "darkmatter_Vbar", unit: "km/s" },
+        { tex: String.raw`V_{\text{gas}}`, key: "darkmatter_Vgas", unit: "km/s" },
+        { tex: String.raw`\Upsilon`, key: "darkmatter_Y", unit: "M☉/L☉" },
+        { tex: String.raw`V_{\text{disk}}`, key: "darkmatter_Vdisk", unit: "km/s" },
+      ],
+    },
+    core: {
+      tex: String.raw`M = \frac{V_\infty^2\,r_c}{G}\left(1 - \frac{\pi}{4}\right)`,
+      symbols: [
+        { tex: "M", key: "darkmatter_M", unit: "M☉" },
+        { tex: String.raw`V_\infty`, key: "darkmatter_Vinf", unit: "km/s" },
+        { tex: "r_c", key: "darkmatter_rc", unit: "kpc" },
+        { tex: "G", key: "darkmatter_G", unit: "kpc·(km/s)²/M☉" },
+      ],
+    },
+    heavy: {
+      tex: String.raw`\Upsilon = \frac{v^2 - V_{\text{gas}}^2}{V_{\text{disk}}^2}`,
+      symbols: [
+        { tex: String.raw`\Upsilon`, key: "darkmatter_Y", unit: "M☉/L☉" },
+        { tex: "v", key: "darkmatter_v", unit: "km/s" },
+        { tex: String.raw`V_{\text{gas}}`, key: "darkmatter_Vgas", unit: "km/s" },
+        { tex: String.raw`V_{\text{disk}}`, key: "darkmatter_Vdisk", unit: "km/s" },
+      ],
+    },
+    law: {
+      tex: String.raw`v = \frac{V_{\text{bar}}}{\sqrt{1 - e^{-\sqrt{V_{\text{bar}}^2/(r\,g_\dagger)}}}}`,
+      symbols: [
+        { tex: "v", key: "darkmatter_v", unit: "m/s" },
+        { tex: String.raw`V_{\text{bar}}`, key: "darkmatter_Vbar", unit: "m/s" },
+        { tex: "r", key: "darkmatter_r", unit: "m" },
+        { tex: String.raw`g_\dagger`, key: "darkmatter_gd", unit: "m/s²" },
+      ],
+    },
+    missing: {
+      tex: String.raw`M = \frac{(v^2 - V_{\text{bar}}^2)\,r}{G}`,
+      symbols: [
+        { tex: "M", key: "darkmatter_M", unit: "M☉" },
+        { tex: "v", key: "darkmatter_v", unit: "km/s" },
+        { tex: String.raw`V_{\text{bar}}`, key: "darkmatter_Vbar", unit: "km/s" },
+        { tex: "r", key: "darkmatter_r", unit: "kpc" },
+        { tex: "G", key: "darkmatter_G", unit: "kpc·(km/s)²/M☉" },
+      ],
+    },
+  },
+  crater: {
+    arizona: {
+      tex: String.raw`\begin{gathered} D_1 = 1.161\left(\frac{\rho}{\rho_\text{g}}\right)^{1/3} \\ {} \cdot \frac{L^{0.78}\,v^{0.44}}{g^{0.22}}\,(\sin\theta)^{1/3} \\[0.4em] D = 1.25\,D_1 \end{gathered}`,
+      symbols: [
+        { tex: "D", key: "crater_D", unit: "m" },
+        { tex: "D_1", key: "crater_D1", unit: "m" },
+        { tex: String.raw`\rho`, key: "crater_rho", unit: "kg/m³" },
+        { tex: String.raw`\rho_\text{g}`, key: "crater_rhog", unit: "kg/m³" },
+        { tex: "L", key: "crater_L", unit: "m" },
+        { tex: "v", key: "crater_v", unit: "m/s" },
+        { tex: "g", key: "crater_g", unit: "m/s²" },
+        { tex: String.raw`\theta`, key: "crater_theta", unit: "°" },
+      ],
+    },
+    ries: {
+      tex: String.raw`\begin{gathered} D_1 = 1.161\left(\frac{\rho}{\rho_\text{g}}\right)^{1/3} \\ {} \cdot \frac{L^{0.78}\,v^{0.44}}{g^{0.22}}\,(\sin\theta)^{1/3} \\[0.4em] \frac{D}{\text{km}} = \frac{1.17}{3.2^{0.13}}\left(\frac{D_1}{\text{km}}\right)^{1.13} \end{gathered}`,
+      symbols: [
+        { tex: "D", key: "crater_D", unit: "m" },
+        { tex: "D_1", key: "crater_D1", unit: "m" },
+        { tex: String.raw`\rho`, key: "crater_rho", unit: "kg/m³" },
+        { tex: String.raw`\rho_\text{g}`, key: "crater_rhog", unit: "kg/m³" },
+        { tex: "L", key: "crater_L", unit: "m" },
+        { tex: "v", key: "crater_v", unit: "m/s" },
+        { tex: "g", key: "crater_g", unit: "m/s²" },
+        { tex: String.raw`\theta`, key: "crater_theta", unit: "°" },
+      ],
+    },
+    chicxulub: {
+      tex: String.raw`\begin{gathered} D_1 = 1.161\left(\frac{\rho}{\rho_\text{g}}\right)^{1/3} \\ {} \cdot \frac{L^{0.78}\,v^{0.44}}{g^{0.22}}\,(\sin\theta)^{1/3} \\[0.4em] \frac{D}{\text{km}} = \frac{1.17}{3.2^{0.13}}\left(\frac{D_1}{\text{km}}\right)^{1.13} \end{gathered}`,
+      symbols: [
+        { tex: "D", key: "crater_D", unit: "m" },
+        { tex: "D_1", key: "crater_D1", unit: "m" },
+        { tex: String.raw`\rho`, key: "crater_rho", unit: "kg/m³" },
+        { tex: String.raw`\rho_\text{g}`, key: "crater_rhog", unit: "kg/m³" },
+        { tex: "L", key: "crater_L", unit: "m" },
+        { tex: "v", key: "crater_v", unit: "m/s" },
+        { tex: "g", key: "crater_g", unit: "m/s²" },
+        { tex: String.raw`\theta`, key: "crater_theta", unit: "°" },
+      ],
+    },
+    energy: {
+      tex: String.raw`E = \frac{\pi}{12}\,\rho\,L^3\,v^2`,
+      symbols: [
+        { tex: "E", key: "crater_E", unit: "J" },
+        { tex: String.raw`\rho`, key: "crater_rho", unit: "kg/m³" },
+        { tex: "L", key: "crater_L", unit: "m" },
+        { tex: "v", key: "crater_v", unit: "m/s" },
+      ],
+    },
+    rare: {
+      tex: String.raw`T = \frac{L_\text{km}^{\,2.354}}{1148 \cdot 1.6 \cdot 10^{-9}}`,
+      symbols: [
+        { tex: "T", key: "crater_T", unit: "a" },
+        { tex: String.raw`L_\text{km}`, key: "crater_L", unit: "km" },
+      ],
+    },
+    real: {
+      tex: String.raw`\begin{gathered} D_1 = 1.161\left(\frac{\rho}{\rho_\text{g}}\right)^{1/3} \\ {} \cdot \frac{L^{0.78}\,v^{0.44}}{g^{0.22}}\,(\sin\theta)^{1/3} \\[0.4em] D = 1.25\,D_1 \end{gathered}`,
+      symbols: [
+        { tex: "D", key: "crater_D", unit: "m" },
+        { tex: "D_1", key: "crater_D1", unit: "m" },
+        { tex: String.raw`\rho`, key: "crater_rho", unit: "kg/m³" },
+        { tex: String.raw`\rho_\text{g}`, key: "crater_rhog", unit: "kg/m³" },
+        { tex: "L", key: "crater_L", unit: "m" },
+        { tex: "v", key: "crater_v", unit: "m/s" },
+        { tex: "g", key: "crater_g", unit: "m/s²" },
+        { tex: String.raw`\theta`, key: "crater_theta", unit: "°" },
+      ],
+    },
+  },
+  nightdark: {
+    kelvin: {
+      tex: String.raw`\Sigma = \frac{3N}{4}\left(\frac{R}{r}\right)^2`,
+      symbols: [
+        { tex: String.raw`\Sigma`, key: "nightdark_sum" },
+        { tex: "N", key: "nightdark_N" },
+        { tex: "R", key: "nightdark_R", unit: "km" },
+        { tex: "r", key: "nightdark_r", unit: "km" },
+      ],
+    },
+    free: {
+      tex: String.raw`\ell = \frac{1}{n\,\pi R^2}`,
+      symbols: [
+        { tex: String.raw`\ell`, key: "nightdark_l", unit: "m" },
+        { tex: "n", key: "nightdark_n", unit: "1/m³" },
+        { tex: "R", key: "nightdark_R", unit: "m" },
+      ],
+    },
+    wood: {
+      tex: String.raw`A = 1 - e^{-n\,d\,r}`,
+      symbols: [
+        { tex: "A", key: "nightdark_A" },
+        { tex: "n", key: "nightdark_trees", unit: "1/m²" },
+        { tex: "d", key: "nightdark_d", unit: "m" },
+        { tex: "r", key: "nightdark_r", unit: "m" },
+      ],
+    },
+    bright: {
+      tex: String.raw`S = \frac{1}{A_\odot}`,
+      symbols: [
+        { tex: "S", key: "nightdark_S" },
+        { tex: String.raw`A_\odot`, key: "nightdark_a1" },
+      ],
+    },
+    drawn: {
+      tex: String.raw`A = 1 - e^{-r/\ell}`,
+      symbols: [
+        { tex: "A", key: "nightdark_A" },
+        { tex: "r", key: "nightdark_r", unit: "m" },
+        { tex: String.raw`\ell`, key: "nightdark_l", unit: "m" },
+      ],
+    },
+  },
+  mercury: {
+    day: {
+      tex: String.raw`D = \frac{T}{|n - 1|} = \frac{87.969\ \text{d}}{1.5 - 1}`,
+      symbols: [
+        { tex: "D", key: "mercury_D", unit: "d" },
+        { tex: "T", key: "mercury_T", unit: "d" },
+        { tex: "n", key: "mercury_n" },
+      ],
+    },
+    venus: {
+      tex: String.raw`D = \frac{T}{|n - 1|} = \frac{224.701\ \text{d}}{0.9246 + 1}`,
+      symbols: [
+        { tex: "D", key: "mercury_D", unit: "d" },
+        { tex: "T", key: "mercury_T", unit: "d" },
+        { tex: "n", key: "mercury_n" },
+      ],
+    },
+    still: {
+      tex: String.raw`r = \sqrt{\frac{a\,b}{n}}\,, \qquad b = a\,\sqrt{1 - e^2}`,
+      symbols: [
+        { tex: "r", key: "mercury_r", unit: "km" },
+        { tex: "a", key: "mercury_a", unit: "km" },
+        { tex: "b", key: "mercury_b", unit: "km" },
+        { tex: "n", key: "mercury_n" },
+        { tex: "e", key: "mercury_e" },
+      ],
+    },
+    width: {
+      tex: String.raw`\delta = 2\arcsin\frac{R}{a\,(1 - e)}`,
+      symbols: [
+        { tex: String.raw`\delta`, key: "mercury_delta", unit: "°" },
+        { tex: "R", key: "mercury_R", unit: "km" },
+        { tex: "a", key: "mercury_a", unit: "km" },
+        { tex: "e", key: "mercury_e" },
+      ],
+    },
+    swing: {
+      tex: String.raw`\alpha = \max\left(\nu - 360^\circ\,\frac{t}{T}\right)`,
+      symbols: [
+        { tex: String.raw`\alpha`, key: "mercury_alpha", unit: "°" },
+        { tex: String.raw`\nu`, key: "mercury_nu", unit: "°" },
+        { tex: "t", key: "mercury_t", unit: "d" },
+        { tex: "T", key: "mercury_T", unit: "d" },
+      ],
+    },
+    back: {
+      tex: String.raw`\beta = 2\left(\nu_s - 360^\circ \cdot n\,\frac{t_s}{T}\right)`,
+      symbols: [
+        { tex: String.raw`\beta`, key: "mercury_beta", unit: "°" },
+        { tex: String.raw`\nu_s`, key: "mercury_nus", unit: "°" },
+        { tex: "n", key: "mercury_n" },
+        { tex: "t_s", key: "mercury_ts", unit: "d" },
+        { tex: "T", key: "mercury_T", unit: "d" },
+      ],
+    },
+  },
   mobius: {
     middle: {
       tex: String.raw`h = 2\,|U| = 2 \cdot 2`,
@@ -21602,6 +22547,42 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
         { tex: String.raw`L_\text{min}`, key: "mobius_Lmin", unit: "cm" },
         { tex: "B", key: "mobius_B", unit: "cm" },
       ],
+    },
+  },
+  kirkwood: {
+    year: {
+      tex: String.raw`T_J = \sqrt{\frac{a_J^3}{1 + m}}`,
+      symbols: [
+        { tex: "T_J", key: "kirkwood_TJ", unit: "a" },
+        { tex: "a_J", key: "kirkwood_aJ", unit: "au" },
+        { tex: "m", key: "kirkwood_m", unit: "M☉" },
+      ],
+    },
+    three_one: {
+      tex: String.raw`a = a_J\left(\frac{1}{3}\right)^{2/3}`,
+      symbols: [
+        { tex: "a", key: "kirkwood_a", unit: "au" },
+        { tex: "a_J", key: "kirkwood_aJ", unit: "au" },
+      ],
+    },
+    two_one: {
+      tex: String.raw`a = a_J\left(\frac{1}{2}\right)^{2/3}`,
+      symbols: [
+        { tex: "a", key: "kirkwood_a", unit: "au" },
+        { tex: "a_J", key: "kirkwood_aJ", unit: "au" },
+      ],
+    },
+    meetings: {
+      tex: String.raw`\Delta\varphi = \frac{360^\circ}{3 - 1}`,
+      symbols: [{ tex: String.raw`\Delta\varphi`, key: "kirkwood_dphi", unit: "°" }],
+    },
+    alone: {
+      tex: "e = 0.15",
+      symbols: [{ tex: "e", key: "kirkwood_e" }],
+    },
+    mars: {
+      tex: String.raw`e = 1 - \frac{1.6660\ \text{au}}{2.50\ \text{au}}`,
+      symbols: [{ tex: "e", key: "kirkwood_e" }],
     },
   },
   thermos: {
@@ -21743,6 +22724,1637 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
         { tex: "e", key: "regression_e", unit: "cm" },
         { tex: "k", key: "regression_k", unit: "cm" },
         { tex: String.raw`\bar e, \bar k`, key: "regression_bar", unit: "cm" },
+      ],
+    },
+  },
+  lagrange: {
+    webb: {
+      tex: String.raw`\begin{aligned} &x^5 + (3 - \mu)\,x^4 + (3 - 2\mu)\,x^3 \\ &\quad - \mu x^2 - 2\mu x - \mu = 0\,, \quad r = x R \end{aligned}`,
+      symbols: [
+        { tex: "x", key: "lagrange_x" },
+        { tex: String.raw`\mu`, key: "lagrange_mu" },
+        { tex: "r", key: "lagrange_r", unit: "km" },
+        { tex: "R", key: "lagrange_R", unit: "km" },
+      ],
+    },
+    moon: {
+      tex: String.raw`\begin{aligned} &x^5 + (\mu - 3)\,x^4 + (3 - 2\mu)\,x^3 \\ &\quad - \mu x^2 + 2\mu x - \mu = 0\,, \quad r = x R \end{aligned}`,
+      symbols: [
+        { tex: "x", key: "lagrange_x" },
+        { tex: String.raw`\mu`, key: "lagrange_mu" },
+        { tex: "r", key: "lagrange_r", unit: "km" },
+        { tex: "R", key: "lagrange_R", unit: "km" },
+      ],
+    },
+    growth: {
+      tex: String.raw`\tau = \frac{T}{2\pi\sqrt{1 + 2\sqrt7}}`,
+      symbols: [
+        { tex: String.raw`\tau`, key: "lagrange_tau", unit: "d" },
+        { tex: "T", key: "lagrange_T", unit: "d" },
+      ],
+    },
+    far_side: {
+      tex: String.raw`\tau = \frac{T}{2\pi\sqrt{\frac{21}{8}\,\mu}}`,
+      symbols: [
+        { tex: String.raw`\tau`, key: "lagrange_tau", unit: "d" },
+        { tex: "T", key: "lagrange_T", unit: "d" },
+        { tex: String.raw`\mu`, key: "lagrange_mu" },
+      ],
+    },
+    trojans: {
+      tex: String.raw`T_S = \frac{2\,T}{\sqrt{2 - \sqrt{27\kappa^2 - 23}}}`,
+      symbols: [
+        { tex: "T_S", key: "lagrange_TS", unit: "d" },
+        { tex: "T", key: "lagrange_T", unit: "d" },
+        { tex: String.raw`\kappa`, key: "lagrange_kappa" },
+      ],
+    },
+    limit: {
+      tex: String.raw`q = \frac{25 + 3\sqrt{69}}{2}`,
+      symbols: [{ tex: "q", key: "lagrange_q" }],
+    },
+  },
+  chirp: {
+    catalogue: {
+      tex: String.raw`\mathcal{M} = \frac{(m_1 m_2)^{3/5}}{(m_1 + m_2)^{1/5}}`,
+      symbols: [
+        { tex: String.raw`\mathcal{M}`, key: "chirp_Mc", unit: "kg" },
+        { tex: "m_1, m_2", key: "chirp_m", unit: "kg" },
+      ],
+    },
+    apart: {
+      tex: String.raw`r = \sqrt[3]{\frac{G\,M}{(\pi f)^2}}`,
+      symbols: [
+        { tex: "r", key: "chirp_r", unit: "m" },
+        { tex: "G", key: "chirp_G", unit: "m³/(kg·s²)" },
+        { tex: "M", key: "chirp_M", unit: "kg" },
+        { tex: "f", key: "chirp_f", unit: "Hz" },
+      ],
+    },
+    cycles: {
+      tex: String.raw`N = \frac{1}{32\pi}\left(\frac{\pi\,G\,\mathcal{M}\,f}{c^3}\right)^{-5/3}`,
+      symbols: [
+        { tex: "N", key: "chirp_N" },
+        { tex: "G", key: "chirp_G", unit: "m³/(kg·s²)" },
+        { tex: String.raw`\mathcal{M}`, key: "chirp_Mc", unit: "kg" },
+        { tex: "f", key: "chirp_f", unit: "Hz" },
+        { tex: "c", key: "chirp_c", unit: "m/s" },
+      ],
+    },
+    hundred: {
+      tex: String.raw`t = \frac{5}{256}\,(\pi f)^{-8/3}\left(\frac{G\,\mathcal{M}}{c^3}\right)^{-5/3}`,
+      symbols: [
+        { tex: "t", key: "chirp_t", unit: "s" },
+        { tex: "f", key: "chirp_f", unit: "Hz" },
+        { tex: "G", key: "chirp_G", unit: "m³/(kg·s²)" },
+        { tex: String.raw`\mathcal{M}`, key: "chirp_Mc", unit: "kg" },
+        { tex: "c", key: "chirp_c", unit: "m/s" },
+      ],
+    },
+    laps: {
+      tex: String.raw`f = \frac{1}{\pi}\sqrt{\frac{G\,M}{r^3}}`,
+      symbols: [
+        { tex: "f", key: "chirp_f", unit: "Hz" },
+        { tex: "G", key: "chirp_G", unit: "m³/(kg·s²)" },
+        { tex: "M", key: "chirp_M", unit: "kg" },
+        { tex: "r", key: "chirp_r", unit: "m" },
+      ],
+    },
+    arms: {
+      tex: String.raw`\Delta L = \frac{4\,L}{d}\left(\frac{G\,\mathcal{M}}{c^2}\right)^{5/3}\left(\frac{\pi f}{c}\right)^{2/3}`,
+      symbols: [
+        { tex: String.raw`\Delta L`, key: "chirp_dL", unit: "m" },
+        { tex: "L", key: "chirp_L", unit: "m" },
+        { tex: "d", key: "chirp_d", unit: "m" },
+        { tex: "G", key: "chirp_G", unit: "m³/(kg·s²)" },
+        { tex: String.raw`\mathcal{M}`, key: "chirp_Mc", unit: "kg" },
+        { tex: "c", key: "chirp_c", unit: "m/s" },
+        { tex: "f", key: "chirp_f", unit: "Hz" },
+      ],
+    },
+  },
+  wobble: {
+    pegasi: {
+      tex: String.raw`K = \sqrt[3]{\frac{2\pi G}{P}}\;\frac{m\,\sin i}{(M + m)^{2/3}}`,
+      symbols: [
+        { tex: "K", key: "wobble_K", unit: "m/s" },
+        { tex: "G", key: "wobble_G", unit: "m³/(kg·s²)" },
+        { tex: "P", key: "wobble_P", unit: "s" },
+        { tex: "m", key: "wobble_m", unit: "kg" },
+        { tex: "M", key: "wobble_M", unit: "kg" },
+        { tex: "i", key: "wobble_i", unit: "°" },
+      ],
+    },
+    jupiter: {
+      tex: String.raw`K = \sqrt[3]{\frac{2\pi G}{P}}\;\frac{m\,\sin i}{(M + m)^{2/3}}\;\frac{1}{\sqrt{1 - e^2}}`,
+      symbols: [
+        { tex: "K", key: "wobble_K", unit: "m/s" },
+        { tex: "G", key: "wobble_G", unit: "m³/(kg·s²)" },
+        { tex: "P", key: "wobble_P", unit: "s" },
+        { tex: "m", key: "wobble_m", unit: "kg" },
+        { tex: "M", key: "wobble_M", unit: "kg" },
+        { tex: "i", key: "wobble_i", unit: "°" },
+        { tex: "e", key: "wobble_e" },
+      ],
+    },
+    earth: {
+      tex: String.raw`K = \sqrt[3]{\frac{2\pi G}{P}}\;\frac{m\,\sin i}{(M + m)^{2/3}}\;\frac{1}{\sqrt{1 - e^2}}`,
+      symbols: [
+        { tex: "K", key: "wobble_K", unit: "m/s" },
+        { tex: "G", key: "wobble_G", unit: "m³/(kg·s²)" },
+        { tex: "P", key: "wobble_P", unit: "s" },
+        { tex: "m", key: "wobble_m", unit: "kg" },
+        { tex: "M", key: "wobble_M", unit: "kg" },
+        { tex: "i", key: "wobble_i", unit: "°" },
+        { tex: "e", key: "wobble_e" },
+      ],
+    },
+    drawn: {
+      tex: String.raw`K = \sqrt[3]{\frac{2\pi G}{P}}\;\frac{m\,\sin i}{(M + m)^{2/3}}\;\frac{1}{\sqrt{1 - e^2}}`,
+      symbols: [
+        { tex: "K", key: "wobble_K", unit: "m/s" },
+        { tex: "G", key: "wobble_G", unit: "m³/(kg·s²)" },
+        { tex: "P", key: "wobble_P", unit: "s" },
+        { tex: "m", key: "wobble_m", unit: "kg" },
+        { tex: "M", key: "wobble_M", unit: "kg" },
+        { tex: "i", key: "wobble_i", unit: "°" },
+        { tex: "e", key: "wobble_e" },
+      ],
+    },
+    least: {
+      tex: String.raw`m\,\sin i \approx K\,\sqrt[3]{\frac{P\,M^2}{2\pi G}}`,
+      symbols: [
+        { tex: "m", key: "wobble_m", unit: "kg" },
+        { tex: "i", key: "wobble_i", unit: "°" },
+        { tex: "K", key: "wobble_K", unit: "m/s" },
+        { tex: "P", key: "wobble_P", unit: "s" },
+        { tex: "M", key: "wobble_M", unit: "kg" },
+        { tex: "G", key: "wobble_G", unit: "m³/(kg·s²)" },
+      ],
+    },
+    circle: {
+      tex: String.raw`r_* = \frac{K\,P}{2\pi\,\sin i}`,
+      symbols: [
+        { tex: "r_*", key: "wobble_r", unit: "m" },
+        { tex: "K", key: "wobble_K", unit: "m/s" },
+        { tex: "P", key: "wobble_P", unit: "s" },
+        { tex: "i", key: "wobble_i", unit: "°" },
+      ],
+    },
+  },
+  tugofwar: {
+    meet: {
+      tex: String.raw`s_1 = D\,\frac{m_2}{m_1 + m_2}`,
+      symbols: [
+        { tex: "s_1", key: "tugofwar_s1", unit: "m" },
+        { tex: "D", key: "tugofwar_D", unit: "m" },
+        { tex: "m_1, m_2", key: "tugofwar_m", unit: "kg" },
+      ],
+    },
+    waist: {
+      tex: String.raw`s_1 = \frac{D}{2} \qquad (m_1 = m_2)`,
+      symbols: [
+        { tex: "s_1", key: "tugofwar_s1", unit: "m" },
+        { tex: "D", key: "tugofwar_D", unit: "m" },
+        { tex: "m_1, m_2", key: "tugofwar_m", unit: "kg" },
+      ],
+    },
+    speeds: {
+      tex: String.raw`\frac{v_2}{v_1} = \frac{m_1}{m_2}`,
+      symbols: [
+        { tex: "v_1, v_2", key: "tugofwar_v", unit: "m/s" },
+        { tex: "m_1, m_2", key: "tugofwar_m", unit: "kg" },
+      ],
+    },
+    energies: {
+      tex: String.raw`\frac{E_2}{E_1} = \frac{m_1}{m_2}`,
+      symbols: [
+        { tex: "E_1, E_2", key: "tugofwar_E", unit: "J" },
+        { tex: "m_1, m_2", key: "tugofwar_m", unit: "kg" },
+      ],
+    },
+    grip: {
+      tex: String.raw`F_\text{max} = \mu_\text{s}\,m_2\,g`,
+      symbols: [
+        { tex: String.raw`F_\text{max}`, key: "tugofwar_Fmax", unit: "N" },
+        { tex: String.raw`\mu_\text{s}`, key: "tugofwar_mus" },
+        { tex: "m_1, m_2", key: "tugofwar_m", unit: "kg" },
+        { tex: "g", key: "tugofwar_g", unit: "m/s²" },
+      ],
+    },
+    shoes: {
+      tex: String.raw`\begin{aligned} T &= \sqrt{\frac{2\,D}{a_2}} \\ a_2 &= \frac{F}{m_2} - \mu_\text{k}\,g \end{aligned}`,
+      symbols: [
+        { tex: "T", key: "tugofwar_T", unit: "s" },
+        { tex: "D", key: "tugofwar_D", unit: "m" },
+        { tex: "a_2", key: "tugofwar_a2", unit: "m/s²" },
+        { tex: "F", key: "tugofwar_F", unit: "N" },
+        { tex: "m_1, m_2", key: "tugofwar_m", unit: "kg" },
+        { tex: String.raw`\mu_\text{k}`, key: "tugofwar_muk" },
+        { tex: "g", key: "tugofwar_g", unit: "m/s²" },
+      ],
+    },
+  },
+  weightless: {
+    ladder: {
+      tex: String.raw`\frac{g(h)}{g(0)} = \left(\frac{R}{R + h}\right)^2`,
+      symbols: [
+        { tex: "g(h)/g(0)", key: "weightless_share" },
+        { tex: "R", key: "weightless_R", unit: "m" },
+        { tex: "h", key: "weightless_h", unit: "m" },
+      ],
+    },
+    lift: {
+      tex: String.raw`\frac{N}{N_0} = 1 + \frac{b}{g}`,
+      symbols: [
+        { tex: "N/N_0", key: "weightless_ratio" },
+        { tex: "b", key: "weightless_up", unit: "m/s²" },
+        { tex: "g", key: "weightless_g", unit: "m/s²" },
+      ],
+    },
+    shaft: {
+      tex: String.raw`s_1 = \frac{s}{t^2}\cdot(1\ \text{s})^2`,
+      symbols: [
+        { tex: "s_1", key: "weightless_s1", unit: "m" },
+        { tex: "s", key: "weightless_s", unit: "m" },
+        { tex: "t", key: "weightless_t", unit: "s" },
+      ],
+    },
+    arc: {
+      tex: String.raw`T = \frac{2\,w}{g}`,
+      symbols: [
+        { tex: "T", key: "weightless_T", unit: "s" },
+        { tex: "w", key: "weightless_w", unit: "m/s" },
+        { tex: "g", key: "weightless_g", unit: "m/s²" },
+      ],
+    },
+    lap: {
+      tex: String.raw`P = 2\pi\sqrt{\frac{(R + h)^3}{GM}}`,
+      symbols: [
+        { tex: "P", key: "weightless_P", unit: "s" },
+        { tex: "R", key: "weightless_R", unit: "m" },
+        { tex: "h", key: "weightless_h", unit: "m" },
+        { tex: "GM", key: "weightless_GM", unit: "m³/s²" },
+      ],
+    },
+    rest: {
+      tex: String.raw`\frac{a_\text{r}}{g_0} = \frac{3\,n^2\,z}{g_0}, \qquad n = \frac{2\pi}{P}`,
+      symbols: [
+        { tex: String.raw`a_\text{r}/g_0`, key: "weightless_rest" },
+        { tex: "n", key: "weightless_n", unit: "1/s" },
+        { tex: "z", key: "weightless_z", unit: "m" },
+        { tex: "P", key: "weightless_P", unit: "s" },
+        { tex: "g_0", key: "weightless_g", unit: "m/s²" },
+      ],
+    },
+  },
+  cepheid: {
+    law: {
+      tex: String.raw`M = -2.43\,(\log_{10} P - 1) - 4.05`,
+      symbols: [
+        { tex: "M", key: "cepheid_M", unit: "mag" },
+        { tex: "P", key: "cepheid_P", unit: "d" },
+      ],
+    },
+    parallax: {
+      tex: String.raw`d = \frac{1}{p}`,
+      symbols: [
+        { tex: "d", key: "cepheid_d", unit: "pc" },
+        { tex: "p", key: "cepheid_p", unit: "″" },
+      ],
+    },
+    andromeda: {
+      tex: String.raw`d = 10^{(m - M)/5 + 1}`,
+      symbols: [
+        { tex: "d", key: "cepheid_d", unit: "pc" },
+        { tex: "m", key: "cepheid_m", unit: "mag" },
+        { tex: "M", key: "cepheid_M", unit: "mag" },
+      ],
+    },
+    hubble: {
+      tex: String.raw`d = 10^{\mu/5 + 1}, \qquad \mu = 22.2`,
+      symbols: [
+        { tex: "d", key: "cepheid_d", unit: "pc" },
+        { tex: String.raw`\mu`, key: "cepheid_mu", unit: "mag" },
+      ],
+    },
+    leavitt: {
+      tex: String.raw`\Delta\log_{10} P = \frac{1}{|b|} \approx 0.48`,
+      symbols: [
+        { tex: String.raw`\Delta\log_{10} P`, key: "cepheid_dP" },
+        { tex: "b", key: "cepheid_b", unit: "mag" },
+      ],
+    },
+    kinds: {
+      tex: String.raw`\frac{d_1}{d_2} = 10^{1.5/5} = 1.995`,
+      symbols: [{ tex: "d_1, d_2", key: "cepheid_d12", unit: "pc" }],
+    },
+  },
+  twist: {
+    quarter: {
+      tex: String.raw`\begin{aligned} \cos\theta &= \sqrt{\beta^2 + 1} - \beta \\ \beta &= \frac{|\varrho|}{19} = 0.00717 \end{aligned}`,
+      symbols: [
+        { tex: String.raw`\theta`, key: "twist_theta", unit: "°" },
+        { tex: String.raw`\beta`, key: "twist_beta" },
+        { tex: String.raw`|\varrho|`, key: "twist_rho" },
+      ],
+    },
+    turns: {
+      tex: String.raw`n = 19\,\sin\theta = 19 \cdot 0.1194`,
+      symbols: [
+        { tex: "n", key: "twist_n" },
+        { tex: String.raw`\theta`, key: "twist_theta", unit: "°" },
+      ],
+    },
+    work: {
+      tex: String.raw`\begin{aligned} W &= |\varrho|\,\frac{L^2}{I_1}\,\cos\theta \\ &= 0.1363 \cdot \frac{125.7^2}{20} \cdot 0.993 \end{aligned}`,
+      symbols: [
+        { tex: "W", key: "twist_W", unit: "J" },
+        { tex: String.raw`|\varrho|`, key: "twist_rho" },
+        { tex: "L", key: "twist_L", unit: "kg·m²/s" },
+        { tex: "I_1", key: "twist_I1", unit: "kg·m²" },
+        { tex: String.raw`\theta`, key: "twist_theta", unit: "°" },
+      ],
+    },
+    cost: {
+      tex: String.raw`m = 1.5 - 0.1907\,\sin\theta`,
+      symbols: [
+        { tex: "m", key: "twist_m" },
+        { tex: String.raw`\theta`, key: "twist_theta", unit: "°" },
+      ],
+    },
+    double: {
+      tex: String.raw`\theta = 2\,\frac{I_\text{A}}{I_1}\,\alpha = 2 \cdot \frac{2}{20} \cdot 90°`,
+      symbols: [
+        { tex: String.raw`\theta`, key: "twist_theta", unit: "°" },
+        { tex: String.raw`I_\text{A}`, key: "twist_IA", unit: "kg·m²" },
+        { tex: "I_1", key: "twist_I1", unit: "kg·m²" },
+        { tex: String.raw`\alpha`, key: "twist_alpha", unit: "°" },
+      ],
+    },
+    divers: {
+      tex: String.raw`\theta = \frac{5° + 10.8°}{2} \pm 2.9°`,
+      symbols: [{ tex: String.raw`\theta`, key: "twist_theta", unit: "°" }],
+    },
+  },
+  mobile: {
+    lever: {
+      tex: String.raw`p = L\,\frac{r}{\ell + r} = 18 \cdot \frac{4}{2 + 4}`,
+      symbols: [
+        { tex: "p", key: "mobile_p", unit: "cm" },
+        { tex: "L", key: "mobile_L", unit: "cm" },
+        { tex: String.raw`\ell`, key: "mobile_l", unit: "g" },
+        { tex: "r", key: "mobile_r", unit: "g" },
+      ],
+    },
+    bottom_up: {
+      tex: String.raw`p = L\,\frac{r}{\ell + r} = 40 \cdot \frac{12}{3 + 12}`,
+      symbols: [
+        { tex: "p", key: "mobile_p", unit: "cm" },
+        { tex: "L", key: "mobile_L", unit: "cm" },
+        { tex: String.raw`\ell`, key: "mobile_l", unit: "g" },
+        { tex: "r", key: "mobile_r", unit: "g" },
+      ],
+    },
+    gram: {
+      tex: String.raw`\begin{aligned} \tan\theta &= \frac{x}{h} = \frac{1.8}{6} \\ x &= \frac{r\,(L - p) - \ell\,p}{\ell + r} \\ &= \frac{2 \cdot 9 - 3 \cdot 3}{5} \end{aligned}`,
+      symbols: [
+        { tex: String.raw`\theta`, key: "mobile_theta", unit: "°" },
+        { tex: "x", key: "mobile_x", unit: "cm" },
+        { tex: "h", key: "mobile_h", unit: "cm" },
+        { tex: "r", key: "mobile_r", unit: "g" },
+        { tex: String.raw`\ell`, key: "mobile_l", unit: "g" },
+        { tex: "L", key: "mobile_L", unit: "cm" },
+        { tex: "p", key: "mobile_p", unit: "cm" },
+      ],
+    },
+    bail: {
+      tex: String.raw`\begin{aligned} \tan\theta &= \frac{x}{h} = \frac{1.54}{12} \\ x &= \frac{r\,(L - p) - \ell\,p}{\ell + r} \\ &= \frac{7 \cdot 20 - 6 \cdot 20}{13} \end{aligned}`,
+      symbols: [
+        { tex: String.raw`\theta`, key: "mobile_theta", unit: "°" },
+        { tex: "x", key: "mobile_x", unit: "cm" },
+        { tex: "h", key: "mobile_h", unit: "cm" },
+        { tex: "r", key: "mobile_r", unit: "g" },
+        { tex: String.raw`\ell`, key: "mobile_l", unit: "g" },
+        { tex: "L", key: "mobile_L", unit: "cm" },
+        { tex: "p", key: "mobile_p", unit: "cm" },
+      ],
+    },
+    heavy_rod: {
+      tex: String.raw`\begin{aligned} p &= L\,\frac{r + \frac{m}{2}}{\ell + r + m} \\ &= 18 \cdot \frac{4 + 0.9}{2 + 4 + 1.8} \end{aligned}`,
+      symbols: [
+        { tex: "p", key: "mobile_p", unit: "cm" },
+        { tex: "L", key: "mobile_L", unit: "cm" },
+        { tex: "r", key: "mobile_r", unit: "g" },
+        { tex: "m", key: "mobile_m", unit: "g" },
+        { tex: String.raw`\ell`, key: "mobile_l", unit: "g" },
+      ],
+    },
+    lowest: {
+      tex: String.raw`\begin{aligned} E = -g\,\big(&(r\,(L - p) - \ell\,p)\,\sin\theta \\ &+ (\ell + r)\,h\,\cos\theta\big) \end{aligned}`,
+      symbols: [
+        { tex: "E", key: "mobile_E", unit: "J" },
+        { tex: "g", key: "mobile_g", unit: "m/s²" },
+        { tex: String.raw`\ell`, key: "mobile_l", unit: "kg" },
+        { tex: "r", key: "mobile_r", unit: "kg" },
+        { tex: "L", key: "mobile_L", unit: "m" },
+        { tex: "p", key: "mobile_p", unit: "m" },
+        { tex: "h", key: "mobile_h", unit: "m" },
+        { tex: String.raw`\theta`, key: "mobile_theta", unit: "°" },
+      ],
+    },
+  },
+  twinkle: {
+    patch: {
+      tex: String.raw`r_F = \sqrt{\lambda z}`,
+      symbols: [
+        { tex: "r_F", key: "twinkle_rF", unit: "m" },
+        { tex: String.raw`\lambda`, key: "twinkle_lambda", unit: "m" },
+        { tex: "z", key: "twinkle_z", unit: "m" },
+      ],
+    },
+    point: {
+      tex: String.raw`s = \sqrt{19.21\,\lambda^{-7/6}\,z^{5/6}\,J}`,
+      symbols: [
+        { tex: "s", key: "twinkle_s" },
+        { tex: String.raw`\lambda`, key: "twinkle_lambda", unit: "m" },
+        { tex: "z", key: "twinkle_z", unit: "m" },
+        { tex: "J", key: "twinkle_J", unit: "m^(1/3)" },
+      ],
+    },
+    telescope: {
+      tex: String.raw`s = \sqrt{17.34\,D^{-7/3}\,z^2\,J}, \qquad D = 2\ \text{m}`,
+      symbols: [
+        { tex: "s", key: "twinkle_s" },
+        { tex: "D", key: "twinkle_D", unit: "m" },
+        { tex: "z", key: "twinkle_z", unit: "m" },
+        { tex: "J", key: "twinkle_J", unit: "m^(1/3)" },
+      ],
+    },
+    horizon: {
+      tex: String.raw`\begin{aligned} \frac{s(30^\circ)}{s(90^\circ)} &= \sqrt{(\cos\gamma)^{-11/6}} = 2^{11/12} \\ \gamma &= 60^\circ \end{aligned}`,
+      symbols: [
+        { tex: "s", key: "twinkle_s" },
+        { tex: String.raw`\gamma`, key: "twinkle_gamma", unit: "°" },
+      ],
+    },
+    planet: {
+      tex: String.raw`s = \sqrt{17.34\,(\theta z)^{-7/3}\,z^2\,J}, \qquad \theta = 40''`,
+      symbols: [
+        { tex: "s", key: "twinkle_s" },
+        { tex: String.raw`\theta`, key: "twinkle_theta", unit: "rad" },
+        { tex: "z", key: "twinkle_z", unit: "m" },
+        { tex: "J", key: "twinkle_J", unit: "m^(1/3)" },
+      ],
+    },
+  },
+  millikan: {
+    fall: {
+      tex: String.raw`v = \frac{2\,a^2\,(\rho - \rho_\text{L})\,g}{9\,\eta}\left(1 + \frac{c}{a}\right)`,
+      symbols: [
+        { tex: "v", key: "millikan_v", unit: "m/s" },
+        { tex: "a", key: "millikan_a", unit: "m" },
+        { tex: String.raw`\rho`, key: "millikan_rho", unit: "kg/m³" },
+        { tex: String.raw`\rho_\text{L}`, key: "millikan_rho_air", unit: "kg/m³" },
+        { tex: "g", key: "millikan_g", unit: "m/s²" },
+        { tex: String.raw`\eta`, key: "millikan_eta", unit: "Pa·s" },
+        { tex: "c", key: "millikan_c", unit: "m" },
+      ],
+    },
+    slip: {
+      tex: String.raw`\begin{aligned} \frac{q_\text{S}}{q} &= \left(1 + \frac{c}{a}\right)^{3/2} \\ &= \frac{5.065}{4.774}\left(\frac{1824}{1825}\right)^{3/2} \end{aligned}`,
+      symbols: [
+        { tex: String.raw`q_\text{S}`, key: "millikan_qs", unit: "C" },
+        { tex: "q", key: "millikan_q", unit: "C" },
+        { tex: "c", key: "millikan_c", unit: "m" },
+        { tex: "a", key: "millikan_a", unit: "m" },
+      ],
+    },
+    hold: {
+      tex: String.raw`\begin{aligned} U &= \frac{V}{1 + t_\text{f}/t_\text{s}} \\ &= \frac{5103\ \text{V}}{1 + 18.74/17.77} \end{aligned}`,
+      symbols: [
+        { tex: "U", key: "millikan_u", unit: "V" },
+        { tex: "V", key: "millikan_v0", unit: "V" },
+        { tex: String.raw`t_\text{f}`, key: "millikan_tf", unit: "s" },
+        { tex: String.raw`t_\text{s}`, key: "millikan_tr", unit: "s" },
+      ],
+    },
+    helping: {
+      tex: String.raw`e = 1.602176634 \cdot 10^{-19}\ \text{C}`,
+      symbols: [{ tex: "e", key: "millikan_e", unit: "C" }],
+    },
+    old: {
+      tex: String.raw`e' \approx e\left(\frac{\eta'}{\eta}\right)^{3/2}`,
+      symbols: [
+        { tex: "e'", key: "millikan_eold", unit: "C" },
+        { tex: "e", key: "millikan_e", unit: "C" },
+        { tex: String.raw`\eta'`, key: "millikan_old", unit: "Pa·s" },
+        { tex: String.raw`\eta`, key: "millikan_eta", unit: "Pa·s" },
+      ],
+    },
+  },
+  whalesong: {
+    mackenzie: {
+      tex: String.raw`\begin{aligned} c &= 1448.96 + 4.591\,T \\ &\quad - 0.05304\,T^2 + 0.0002374\,T^3 \\ &\quad + 0.0163\,z + 1.675\cdot 10^{-7} z^2 \\ &\quad - 7.139\cdot 10^{-13}\,T z^3 \end{aligned}`,
+      symbols: [
+        { tex: "c", key: "whalesong_c", unit: "m/s" },
+        { tex: "T", key: "whalesong_T", unit: "°C" },
+        { tex: "z", key: "whalesong_z", unit: "m" },
+      ],
+    },
+    axis: {
+      tex: String.raw`\left.\frac{dc}{dz}\right|_{z_\text{a}} = 0`,
+      symbols: [
+        { tex: "c", key: "whalesong_c", unit: "m/s" },
+        { tex: "z", key: "whalesong_z", unit: "m" },
+        { tex: String.raw`z_\text{a}`, key: "whalesong_za", unit: "m" },
+      ],
+    },
+    zone: {
+      tex: String.raw`L = 2\int \frac{\cos\theta}{\sin\theta}\,dz`,
+      symbols: [
+        { tex: "L", key: "whalesong_L", unit: "m" },
+        { tex: String.raw`\theta`, key: "whalesong_theta", unit: "°" },
+        { tex: "z", key: "whalesong_z", unit: "m" },
+      ],
+    },
+    heard: {
+      tex: String.raw`t = \frac{r}{c_\text{a}}`,
+      symbols: [
+        { tex: "t", key: "whalesong_t", unit: "s" },
+        { tex: "r", key: "whalesong_r", unit: "m" },
+        { tex: String.raw`c_\text{a}`, key: "whalesong_ca", unit: "m/s" },
+      ],
+    },
+    limit: {
+      tex: String.raw`\theta_\text{m} = \arccos\frac{c_\text{s}}{c_0}`,
+      symbols: [
+        { tex: String.raw`\theta_\text{m}`, key: "whalesong_thetam", unit: "°" },
+        { tex: String.raw`c_\text{s}`, key: "whalesong_cs", unit: "m/s" },
+        { tex: "c_0", key: "whalesong_c0", unit: "m/s" },
+      ],
+    },
+    gain: {
+      tex: String.raw`g = \frac{2\,r\,\sin\theta_\text{m}}{D}`,
+      symbols: [
+        { tex: "g", key: "whalesong_times" },
+        { tex: "r", key: "whalesong_r", unit: "m" },
+        { tex: String.raw`\theta_\text{m}`, key: "whalesong_thetam", unit: "°" },
+        { tex: "D", key: "whalesong_D", unit: "m" },
+      ],
+    },
+  },
+  aberration: {
+    constant: {
+      tex: String.raw`\kappa = \arcsin\frac{v}{c}`,
+      symbols: [
+        { tex: String.raw`\kappa`, key: "aberration_kappa", unit: "″" },
+        { tex: "v", key: "aberration_v", unit: "km/s" },
+        { tex: "c", key: "aberration_c", unit: "km/s" },
+      ],
+    },
+    eltanin: {
+      tex: String.raw`H = 2\kappa\,\left|\sin\beta\right|, \qquad \beta = 74.92^\circ`,
+      symbols: [
+        { tex: "H", key: "aberration_H", unit: "″" },
+        { tex: String.raw`\kappa`, key: "aberration_kappa", unit: "″" },
+        { tex: String.raw`\beta`, key: "aberration_beta", unit: "°" },
+      ],
+    },
+    camel: {
+      tex: String.raw`H = 2\kappa\,\left|\sin\beta\right|, \qquad \beta = 28.14^\circ`,
+      symbols: [
+        { tex: "H", key: "aberration_H", unit: "″" },
+        { tex: String.raw`\kappa`, key: "aberration_kappa", unit: "″" },
+        { tex: String.raw`\beta`, key: "aberration_beta", unit: "°" },
+      ],
+    },
+    bradley: {
+      tex: String.raw`t = \frac{T}{2\pi} \cdot \frac{1}{10\,210}`,
+      symbols: [
+        { tex: "t", key: "aberration_t", unit: "min" },
+        { tex: "T", key: "aberration_T", unit: "min" },
+      ],
+    },
+    sunlight: {
+      tex: String.raw`t = \frac{T}{2\pi}\,\frac{v}{c}`,
+      symbols: [
+        { tex: "t", key: "aberration_t", unit: "min" },
+        { tex: "T", key: "aberration_T", unit: "min" },
+        { tex: "v", key: "aberration_v", unit: "km/s" },
+        { tex: "c", key: "aberration_c", unit: "km/s" },
+      ],
+    },
+    march: {
+      tex: String.raw`\begin{aligned} d &= 79 + \frac{\lambda + 90^\circ - 360^\circ}{360^\circ} \cdot 365.25 \\ \tan\lambda &= \frac{\sin\alpha\,\cos\varepsilon + \tan\delta\,\sin\varepsilon}{\cos\alpha} \end{aligned}`,
+      symbols: [
+        { tex: "d", key: "aberration_day" },
+        { tex: String.raw`\lambda`, key: "aberration_lambda", unit: "°" },
+        { tex: String.raw`\alpha, \delta`, key: "aberration_place", unit: "°" },
+        { tex: String.raw`\varepsilon`, key: "aberration_eps", unit: "°" },
+      ],
+    },
+  },
+  zircon: {
+    jackhills: {
+      tex: String.raw`\frac{{}^{207}\mathrm{Pb}}{{}^{206}\mathrm{Pb}} = \frac{1}{k}\cdot\frac{e^{\lambda_5 t} - 1}{e^{\lambda_8 t} - 1}`,
+      symbols: [
+        { tex: String.raw`{}^{206}\mathrm{Pb},\ {}^{207}\mathrm{Pb}`, key: "zircon_Pb" },
+        { tex: "k", key: "zircon_k" },
+        { tex: String.raw`\lambda_8,\ \lambda_5`, key: "zircon_lambda", unit: "1/a" },
+        { tex: "t", key: "zircon_t", unit: "a" },
+      ],
+    },
+    spot: {
+      tex: String.raw`t_8 = \frac{\ln(1 + 0.982581)}{1.55125 \cdot 10^{-10}\,\text{/a}}`,
+      symbols: [{ tex: "t_8", key: "zircon_t8", unit: "a" }],
+    },
+    vermont: {
+      tex: String.raw`e^{\lambda_8 t} - 1 = a + b\left(e^{\lambda_5 t} - 1\right)`,
+      symbols: [
+        { tex: String.raw`a,\ b`, key: "zircon_ab" },
+        { tex: String.raw`\lambda_8,\ \lambda_5`, key: "zircon_lambda", unit: "1/a" },
+        { tex: "t", key: "zircon_t", unit: "a" },
+      ],
+    },
+    meteorites: {
+      tex: String.raw`\frac{\Delta({{}^{207}\mathrm{Pb}}/{}^{204}\mathrm{Pb})}{\Delta({{}^{206}\mathrm{Pb}}/{}^{204}\mathrm{Pb})} = \frac{1}{k}\cdot\frac{e^{\lambda_5 t} - 1}{e^{\lambda_8 t} - 1}`,
+      symbols: [
+        { tex: String.raw`\Delta`, key: "zircon_Delta" },
+        { tex: String.raw`{}^{204}\mathrm{Pb}`, key: "zircon_Pb204" },
+        { tex: String.raw`{}^{206}\mathrm{Pb},\ {}^{207}\mathrm{Pb}`, key: "zircon_Pb" },
+        { tex: "k", key: "zircon_k" },
+        { tex: String.raw`\lambda_8,\ \lambda_5`, key: "zircon_lambda", unit: "1/a" },
+        { tex: "t", key: "zircon_t", unit: "a" },
+      ],
+    },
+    half: {
+      tex: String.raw`\frac{N}{N_0} = e^{-\lambda_5 t}`,
+      symbols: [
+        { tex: "N/N_0", key: "zircon_left" },
+        { tex: String.raw`\lambda_8,\ \lambda_5`, key: "zircon_lambda", unit: "1/a" },
+        { tex: "t", key: "zircon_t", unit: "a" },
+      ],
+    },
+    damaged: {
+      tex: String.raw`\begin{aligned} t_5 = \frac{1}{\lambda_5}\,\ln\!\Big( & \tfrac12\,e^{\lambda_5 \cdot 3 \cdot 10^9\,\text{a}} \\ & + \tfrac12\,e^{\lambda_5 \cdot 10^9\,\text{a}}\Big) \end{aligned}`,
+      symbols: [
+        { tex: "t_5", key: "zircon_t5", unit: "a" },
+        { tex: String.raw`\lambda_8,\ \lambda_5`, key: "zircon_lambda", unit: "1/a" },
+      ],
+    },
+  },
+  fluorescence: {
+    black_light: {
+      tex: String.raw`E = \frac{h\,c}{\lambda}`,
+      symbols: [
+        { tex: "E", key: "fluorescence_E", unit: "J" },
+        { tex: "h", key: "fluorescence_h", unit: "J·s" },
+        { tex: "c", key: "fluorescence_c", unit: "m/s" },
+        { tex: String.raw`\lambda`, key: "fluorescence_lambda", unit: "m" },
+      ],
+    },
+    tonic_blue: {
+      tex: String.raw`e(\lambda_{\max}) = \max_\lambda e(\lambda)`,
+      symbols: [
+        { tex: String.raw`\lambda_{\max}`, key: "fluorescence_top", unit: "nm" },
+        { tex: String.raw`e(\lambda)`, key: "fluorescence_e" },
+      ],
+    },
+    shirt_blue: {
+      tex: String.raw`e(\lambda_{\max}) = \max_\lambda e(\lambda)`,
+      symbols: [
+        { tex: String.raw`\lambda_{\max}`, key: "fluorescence_top", unit: "nm" },
+        { tex: String.raw`e(\lambda)`, key: "fluorescence_e" },
+      ],
+    },
+    pink_quantum: {
+      tex: String.raw`\bar{E} = \frac{\sum_k N_k\,h c/\lambda_k}{\sum_k N_k}`,
+      symbols: [
+        { tex: String.raw`\bar{E}`, key: "fluorescence_Ebar", unit: "J" },
+        { tex: "N_k", key: "fluorescence_Nk" },
+        { tex: String.raw`\lambda_k`, key: "fluorescence_lambdak", unit: "m" },
+        { tex: "h", key: "fluorescence_h", unit: "J·s" },
+        { tex: "c", key: "fluorescence_c", unit: "m/s" },
+      ],
+    },
+    yellow_best: {
+      tex: String.raw`n = \Phi\left(1 - 10^{-A}\right)`,
+      symbols: [
+        { tex: "n", key: "fluorescence_n" },
+        { tex: String.raw`\Phi`, key: "fluorescence_Phi" },
+        { tex: "A", key: "fluorescence_A" },
+      ],
+    },
+    cotton: {
+      tex: String.raw`F(\lambda_F) = \max_\lambda F(\lambda)`,
+      symbols: [
+        { tex: String.raw`\lambda_F`, key: "fluorescence_topF", unit: "nm" },
+        { tex: "F", key: "fluorescence_F" },
+        { tex: String.raw`\lambda`, key: "fluorescence_lambda", unit: "nm" },
+      ],
+    },
+  },
+  flamecolour: {
+    warmer: {
+      tex: String.raw`\frac{(N^*/N)_{2510}}{(N^*/N)_{2500}} = e^{\frac{E}{k}\left(\frac{1}{2500} - \frac{1}{2510}\right)}`,
+      symbols: [
+        { tex: "N^*/N", key: "flamecolour_share" },
+        { tex: "E", key: "flamecolour_E", unit: "eV" },
+        { tex: "k", key: "flamecolour_k", unit: "eV/K" },
+      ],
+    },
+    lamp: {
+      tex: String.raw`\tau = \frac{\sum_\lambda P_\lambda V_\lambda\,\tau_\lambda}{\sum_\lambda P_\lambda V_\lambda}`,
+      symbols: [
+        { tex: String.raw`\tau`, key: "flamecolour_tau" },
+        { tex: String.raw`P_\lambda`, key: "flamecolour_P" },
+        { tex: String.raw`V_\lambda`, key: "flamecolour_V" },
+        { tex: String.raw`\tau_\lambda`, key: "flamecolour_taul" },
+      ],
+    },
+    ready: {
+      tex: String.raw`\frac{N^*}{N} = 2\,e^{-E_2/(k\,T)} + e^{-E_1/(k\,T)}`,
+      symbols: [
+        { tex: "N^*/N", key: "flamecolour_share" },
+        { tex: "E_1, E_2", key: "flamecolour_E", unit: "eV" },
+        { tex: "k", key: "flamecolour_k", unit: "eV/K" },
+        { tex: "T", key: "flamecolour_T", unit: "K" },
+      ],
+    },
+    potassium: {
+      tex: String.raw`\begin{aligned} n &= \frac{H_\text{Na}}{H_\text{K}} \\ H &= \sum \frac{g}{2}\,e^{-E/(k\,T)}\,\frac{A\,V}{\lambda} \end{aligned}`,
+      symbols: FLAMECOLOUR_ATOMS,
+    },
+    lithium: {
+      tex: String.raw`\begin{aligned} n &= \frac{H_\text{Na}}{H_\text{Li}} \\ H &= \sum \frac{g}{2}\,e^{-E/(k\,T)}\,\frac{A\,V}{\lambda} \end{aligned}`,
+      symbols: FLAMECOLOUR_ATOMS,
+    },
+    glass: {
+      tex: String.raw`s' = \frac{0.99\,\tau_\text{Na}}{0.99\,\tau_\text{Na} + 0.01\,\tau_\text{K}}`,
+      symbols: [
+        { tex: "s'", key: "flamecolour_sprime" },
+        { tex: String.raw`\tau_\text{Na}, \tau_\text{K}`, key: "flamecolour_tauM" },
+      ],
+    },
+  },
+  consonance: {
+    fifth: {
+      tex: String.raw`c = 1200\,\log_2 \frac{3}{2}`,
+      symbols: [{ tex: "c", key: "consonance_c", unit: "ct" }],
+    },
+    octave: {
+      tex: String.raw`c = 100\,s = 100 \cdot 12.04`,
+      symbols: [
+        { tex: "c", key: "consonance_c", unit: "ct" },
+        { tex: "s", key: "consonance_s" },
+      ],
+    },
+    stretched: {
+      tex: String.raw`c = 100\,s = 100 \cdot 12.78`,
+      symbols: [
+        { tex: "c", key: "consonance_c", unit: "ct" },
+        { tex: "s", key: "consonance_s" },
+      ],
+    },
+    bar: {
+      tex: String.raw`c = 1200\,\log_2 \frac{5.406}{2.758}`,
+      symbols: [{ tex: "c", key: "consonance_c", unit: "ct" }],
+    },
+    pure: {
+      tex: String.raw`\begin{aligned} \Delta f &= \frac{\ln(5.75/3.51)}{5.75 - 3.51} \\ &\quad\cdot \frac{0.0207\,f + 18.96}{0.24} \end{aligned}`,
+      symbols: [
+        { tex: String.raw`\Delta f`, key: "consonance_df", unit: "Hz" },
+        { tex: "f", key: "consonance_f", unit: "Hz" },
+      ],
+    },
+  },
+  polarwater: {
+    plates: {
+      tex: String.raw`\frac{q}{m} = \frac{d}{E\,\left(\tfrac{1}{2}t_1^2 + t_1 t_2\right)}`,
+      symbols: [
+        { tex: "q/m", key: "polarwater_charge", unit: "C/kg" },
+        { tex: "d", key: "polarwater_d", unit: "m" },
+        { tex: "E", key: "polarwater_field", unit: "V/m" },
+        { tex: "t_1, t_2", key: "polarwater_times", unit: "s" },
+      ],
+    },
+    ions: {
+      tex: String.raw`c = \frac{q}{m}\,\frac{\rho}{F}`,
+      symbols: [
+        { tex: "c", key: "polarwater_c", unit: "mol/m³" },
+        { tex: "q/m", key: "polarwater_charge", unit: "C/kg" },
+        { tex: String.raw`\rho`, key: "polarwater_rho", unit: "kg/m³" },
+        { tex: "F", key: "polarwater_F", unit: "C/mol" },
+      ],
+    },
+    bjerrum: {
+      tex: String.raw`\lambda = \frac{e^2}{4\pi\varepsilon_0\,\varepsilon\,k_\text{B}T}`,
+      symbols: [
+        { tex: String.raw`\lambda`, key: "polarwater_lambda", unit: "m" },
+        { tex: "e", key: "polarwater_e", unit: "C" },
+        { tex: String.raw`\varepsilon_0`, key: "polarwater_eps0", unit: "F/m" },
+        { tex: String.raw`\varepsilon`, key: "polarwater_eps" },
+        { tex: String.raw`k_\text{B}`, key: "polarwater_kB", unit: "J/K" },
+        { tex: "T", key: "polarwater_T", unit: "K" },
+      ],
+    },
+    dipoles: {
+      tex: String.raw`a_\text{D} = 6\varepsilon_0\,\frac{\varepsilon - 1}{\varepsilon + 2}\,\frac{E^2}{\rho\,r}`,
+      symbols: [
+        { tex: String.raw`a_\text{D}`, key: "polarwater_a_dipole", unit: "m/s²" },
+        { tex: String.raw`\varepsilon_0`, key: "polarwater_eps0", unit: "F/m" },
+        { tex: String.raw`\varepsilon`, key: "polarwater_eps" },
+        { tex: "E", key: "polarwater_field", unit: "V/m" },
+        { tex: String.raw`\rho`, key: "polarwater_rho", unit: "kg/m³" },
+        { tex: "r", key: "polarwater_r", unit: "m" },
+      ],
+    },
+    share: {
+      tex: String.raw`\begin{aligned} S &= \frac{t}{t + RC} \\ RC &= \frac{2\varepsilon_0\,\ell^2}{\sigma\,a^2\,\ln(\ell/a)} \end{aligned}`,
+      symbols: [
+        { tex: "S", key: "polarwater_share" },
+        { tex: "t", key: "polarwater_t", unit: "s" },
+        { tex: "RC", key: "polarwater_RC", unit: "s" },
+        { tex: String.raw`\varepsilon_0`, key: "polarwater_eps0", unit: "F/m" },
+        { tex: String.raw`\sigma`, key: "polarwater_sigma", unit: "S/m" },
+        { tex: String.raw`\ell, a`, key: "polarwater_thread", unit: "m" },
+      ],
+    },
+    shift: {
+      tex: String.raw`\ddot{\vec x} = \vec g + \left(\frac{q}{m}\,E + a_\text{D}\right)\vec n`,
+      symbols: [
+        { tex: String.raw`\ddot{\vec x}`, key: "polarwater_acceleration", unit: "m/s²" },
+        { tex: String.raw`\vec g`, key: "polarwater_g", unit: "m/s²" },
+        { tex: "q/m", key: "polarwater_charge", unit: "C/kg" },
+        { tex: "E", key: "polarwater_field", unit: "V/m" },
+        { tex: String.raw`a_\text{D}`, key: "polarwater_a_dipole", unit: "m/s²" },
+        { tex: String.raw`\vec n`, key: "polarwater_n" },
+      ],
+    },
+  },
+  lechatelier: {
+    nist: {
+      tex: String.raw`\begin{aligned} K &= p^\circ \cdot 10^{\,2L_1 - L_2} \\ &= 10^{\,2\cdot(-8.980) + 17.132}\ \text{bar} \end{aligned}`,
+      symbols: [
+        { tex: "K", key: "lechatelier_K", unit: "bar" },
+        { tex: "L_1, L_2", key: "lechatelier_logs" },
+        { tex: String.raw`p^\circ`, key: "lechatelier_p0", unit: "bar" },
+      ],
+    },
+    hot: {
+      tex: String.raw`\begin{aligned} K &= p^\circ \cdot 10^{\,2L_1 - L_2} \\ &= 10^{\,2\cdot(-8.125) + 16.902}\ \text{bar} \end{aligned}`,
+      symbols: [
+        { tex: "K", key: "lechatelier_K", unit: "bar" },
+        { tex: "L_1, L_2", key: "lechatelier_logs" },
+        { tex: String.raw`p^\circ`, key: "lechatelier_p0", unit: "bar" },
+      ],
+    },
+    textbook: {
+      tex: String.raw`K = \frac{1}{K'} = \frac{1}{0.0694\ \text{kPa}^{-1}}`,
+      symbols: [
+        { tex: "K", key: "lechatelier_K", unit: "bar" },
+        { tex: "K'", key: "lechatelier_back", unit: "1/kPa" },
+      ],
+    },
+    settled: {
+      tex: String.raw`\begin{aligned} p^2 &= K\,(0.2\ \text{bar} - p) \\ q + \frac{2q^2}{K} &= 2a, \quad \frac{q}{p} = 1.52 \end{aligned}`,
+      symbols: [
+        { tex: "p", key: "lechatelier_p", unit: "bar" },
+        { tex: "q", key: "lechatelier_q", unit: "bar" },
+        { tex: "a", key: "lechatelier_a", unit: "bar" },
+        { tex: "K", key: "lechatelier_K", unit: "bar" },
+      ],
+    },
+    green: {
+      tex: String.raw`\frac{I}{I_0} = e^{-\sigma\,n\,\ell}, \qquad \ell = 3\ \text{cm}`,
+      symbols: [
+        { tex: "I/I_0", key: "lechatelier_share" },
+        { tex: String.raw`\sigma`, key: "lechatelier_sigma", unit: "cm²" },
+        { tex: "n", key: "lechatelier_n", unit: "1/cm³" },
+        { tex: String.raw`\ell`, key: "lechatelier_l", unit: "cm" },
+      ],
+    },
+    soon: {
+      tex: String.raw`\begin{aligned} \tau &= \frac{1}{4\,k\,n + k\,K_n} \\ k &= \frac{k_0 M}{1 + k_0 M/k_\infty} \end{aligned}`,
+      symbols: [
+        { tex: String.raw`\tau`, key: "lechatelier_tau", unit: "s" },
+        { tex: "k", key: "lechatelier_k", unit: "cm³/s" },
+        { tex: String.raw`k_0, k_\infty`, key: "lechatelier_limits", unit: "cm⁶/s, cm³/s" },
+        { tex: "M", key: "lechatelier_M", unit: "1/cm³" },
+        { tex: "n", key: "lechatelier_n", unit: "1/cm³" },
+        { tex: "K_n", key: "lechatelier_Kn", unit: "1/cm³" },
+      ],
+    },
+  },
+  ultrasound: {
+    step: {
+      tex: String.raw`R = \left(\frac{Z_2 - Z_1}{Z_2 + Z_1}\right)^2`,
+      symbols: [
+        { tex: "R", key: "ultrasound_R" },
+        { tex: "Z_1", key: "ultrasound_Z1", unit: "kg/(m²·s)" },
+        { tex: "Z_2", key: "ultrasound_Z2", unit: "kg/(m²·s)" },
+      ],
+    },
+    air: {
+      tex: String.raw`R = \left(\frac{Z_2 - Z_1}{Z_2 + Z_1}\right)^2`,
+      symbols: [
+        { tex: "R", key: "ultrasound_R" },
+        { tex: "Z_1", key: "ultrasound_Z1", unit: "kg/(m²·s)" },
+        { tex: "Z_2", key: "ultrasound_Z2", unit: "kg/(m²·s)" },
+      ],
+    },
+    clock: {
+      tex: String.raw`t = \frac{2z}{c}`,
+      symbols: [
+        { tex: "t", key: "ultrasound_t", unit: "s" },
+        { tex: "z", key: "ultrasound_z", unit: "m" },
+        { tex: "c", key: "ultrasound_c", unit: "m/s" },
+      ],
+    },
+    detail: {
+      tex: String.raw`\Delta = \frac{N\,\lambda}{2}`,
+      symbols: [
+        { tex: String.raw`\Delta`, key: "ultrasound_Delta", unit: "mm" },
+        { tex: "N", key: "ultrasound_N" },
+        { tex: String.raw`\lambda`, key: "ultrasound_lambda", unit: "mm" },
+      ],
+    },
+    reach: {
+      tex: String.raw`z = \frac{L}{2\,\alpha\,f}`,
+      symbols: [
+        { tex: "z", key: "ultrasound_z", unit: "cm" },
+        { tex: "L", key: "ultrasound_L", unit: "dB" },
+        { tex: String.raw`\alpha`, key: "ultrasound_alpha", unit: "dB/(cm·MHz)" },
+        { tex: "f", key: "ultrasound_f", unit: "MHz" },
+      ],
+    },
+    gap: {
+      tex: String.raw`\begin{aligned} L &= -10\,\log_{10} \\ &\quad \left((1 - R_1)(1 - R_2)\right)^2 \end{aligned}`,
+      symbols: [
+        { tex: "L", key: "ultrasound_L", unit: "dB" },
+        { tex: "R_1", key: "ultrasound_R1" },
+        { tex: "R_2", key: "ultrasound_R2" },
+      ],
+    },
+  },
+  explorer: {
+    tumble: {
+      tex: String.raw`T_\text{r} = \frac{I_t}{I_a}\cdot\frac{1}{f}`,
+      symbols: [
+        { tex: String.raw`T_\text{r}`, key: "explorer_Tr", unit: "s" },
+        { tex: "I_t", key: "explorer_It", unit: "kg·m²" },
+        { tex: "I_a", key: "explorer_Ia", unit: "kg·m²" },
+        { tex: "f", key: "explorer_f", unit: "1/s" },
+      ],
+    },
+    day: {
+      tex: String.raw`\tan\theta = \tan\theta_0 \cdot 2^{(1 - 1/\lambda)\,t/T}`,
+      symbols: [
+        { tex: String.raw`\theta`, key: "explorer_theta", unit: "°" },
+        { tex: String.raw`\theta_0`, key: "explorer_theta0", unit: "°" },
+        { tex: String.raw`\lambda`, key: "explorer_lambda" },
+        { tex: "t", key: "explorer_t", unit: "min" },
+        { tex: "T", key: "explorer_T", unit: "min" },
+      ],
+    },
+    square: {
+      tex: String.raw`\lambda = \frac{I_t}{I_a} = \frac{\frac{1}{12}\,m\,(3r^2 + h^2)}{\frac{1}{2}\,m\,r^2}`,
+      symbols: [
+        { tex: String.raw`\lambda`, key: "explorer_lambda" },
+        { tex: "I_t", key: "explorer_It", unit: "kg·m²" },
+        { tex: "I_a", key: "explorer_Ia", unit: "kg·m²" },
+        { tex: "m", key: "explorer_m", unit: "kg" },
+        { tex: "r", key: "explorer_r", unit: "m" },
+        { tex: "h", key: "explorer_h", unit: "m" },
+      ],
+    },
+    lying: {
+      tex: String.raw`\frac{E}{E_0} = \frac{1/\lambda}{\cos^2\theta_0 + \sin^2\theta_0/\lambda}`,
+      symbols: [
+        { tex: "E", key: "explorer_E", unit: "J" },
+        { tex: "E_0", key: "explorer_E0", unit: "J" },
+        { tex: String.raw`\lambda`, key: "explorer_lambda" },
+        { tex: String.raw`\theta_0`, key: "explorer_theta0", unit: "°" },
+      ],
+    },
+    halfway: {
+      tex: String.raw`\sin^2\theta = \frac{I_t\,(2 I_a E - L^2)}{L^2\,(I_a - I_t)}`,
+      symbols: [
+        { tex: String.raw`\theta`, key: "explorer_theta", unit: "°" },
+        { tex: "I_t", key: "explorer_It", unit: "kg·m²" },
+        { tex: "I_a", key: "explorer_Ia", unit: "kg·m²" },
+        { tex: "E", key: "explorer_E", unit: "J" },
+        { tex: "L", key: "explorer_L", unit: "kg·m²/s" },
+      ],
+    },
+    drift: {
+      tex: String.raw`\dot{\vec L} = \vec L \times \vec\omega + \alpha\,\vec L \times (\vec L \times \vec\omega)`,
+      symbols: [
+        { tex: String.raw`\vec L`, key: "explorer_Lvec", unit: "kg·m²/s" },
+        { tex: String.raw`\vec\omega`, key: "explorer_omega", unit: "rad/s" },
+        { tex: String.raw`\alpha`, key: "explorer_alpha", unit: "s/(kg·m²)" },
+      ],
+    },
+  },
+  footbridge: {
+    beat: {
+      tex: String.raw`\Omega_0 = \sqrt{\frac{K}{M}}`,
+      symbols: [
+        { tex: String.raw`\Omega_0`, key: "footbridge_Omega0", unit: "rad/s" },
+        { tex: "K", key: "footbridge_K", unit: "kg/s²" },
+        { tex: "M", key: "footbridge_M", unit: "kg" },
+      ],
+    },
+    critical: {
+      tex: String.raw`N_\text{c} = \frac{4\zeta}{\pi}\,\frac{K\,\sqrt{2\pi}\,\sigma}{G\,C}`,
+      symbols: [
+        { tex: String.raw`N_\text{c}`, key: "footbridge_Nc" },
+        { tex: String.raw`\zeta`, key: "footbridge_zeta" },
+        { tex: "K", key: "footbridge_K", unit: "kg/s²" },
+        { tex: String.raw`\sigma`, key: "footbridge_sigma", unit: "rad/s" },
+        { tex: "G", key: "footbridge_G", unit: "N" },
+        { tex: "C", key: "footbridge_C", unit: "1/(m·s)" },
+      ],
+    },
+    onset: {
+      tex: String.raw`T \approx \frac{3200\ \text{s}}{N - N_\text{c}} = \frac{3200\ \text{s}}{164 - 148}`,
+      symbols: [
+        { tex: "T", key: "footbridge_T", unit: "s" },
+        { tex: "N", key: "footbridge_N" },
+        { tex: String.raw`N_\text{c}`, key: "footbridge_Nc" },
+      ],
+    },
+    steady: {
+      tex: String.raw`\begin{aligned} \frac{N_\text{c}}{N} &= e^{-s}\,\bigl(I_0(s) + I_1(s)\bigr) \\ A &= \frac{2\sigma\sqrt{s}}{C} \end{aligned}`,
+      symbols: [
+        { tex: String.raw`N_\text{c}`, key: "footbridge_Nc" },
+        { tex: "N", key: "footbridge_N" },
+        { tex: "s", key: "footbridge_s" },
+        { tex: "I_0, I_1", key: "footbridge_I" },
+        { tex: "A", key: "footbridge_A", unit: "m" },
+        { tex: String.raw`\sigma`, key: "footbridge_sigma", unit: "rad/s" },
+        { tex: "C", key: "footbridge_C", unit: "1/(m·s)" },
+      ],
+    },
+    arup: {
+      tex: String.raw`N_\text{L} = \frac{8\pi\,\zeta\,f\,M}{k}`,
+      symbols: [
+        { tex: String.raw`N_\text{L}`, key: "footbridge_NL" },
+        { tex: String.raw`\zeta`, key: "footbridge_zeta" },
+        { tex: "f", key: "footbridge_f", unit: "Hz" },
+        { tex: "M", key: "footbridge_M", unit: "kg" },
+        { tex: "k", key: "footbridge_k", unit: "N·s/m" },
+      ],
+    },
+    swing: {
+      tex: String.raw`a = \Omega_0^2\,A, \qquad A = 20\ \text{mm}`,
+      symbols: [
+        { tex: "a", key: "footbridge_a", unit: "m/s²" },
+        { tex: String.raw`\Omega_0`, key: "footbridge_Omega0", unit: "rad/s" },
+        { tex: "A", key: "footbridge_A", unit: "m" },
+      ],
+    },
+  },
+  soundlift: {
+    burst: {
+      tex: String.raw`\mathrm{Ba}_\text{cr} = \frac{A^2 R_s}{\sigma\rho c^2} \approx 2.6 \ldots 3.6`,
+      symbols: [
+        { tex: String.raw`\mathrm{Ba}_\text{cr}`, key: "soundlift_Bacr" },
+        { tex: "A", key: "soundlift_A", unit: "Pa" },
+        { tex: "R_s", key: "soundlift_Rs", unit: "m" },
+        { tex: String.raw`\sigma`, key: "soundlift_sigma", unit: "N/m" },
+        { tex: String.raw`\rho`, key: "soundlift_rho", unit: "kg/m³" },
+        { tex: "c", key: "soundlift_c", unit: "m/s" },
+      ],
+    },
+    wide: {
+      tex: String.raw`R^*_\text{cr} = \frac{R}{R_s} \approx 1.4 \ldots 1.5`,
+      symbols: [
+        { tex: String.raw`R^*_\text{cr}`, key: "soundlift_Rstar" },
+        { tex: "R", key: "soundlift_R", unit: "m" },
+        { tex: "R_s", key: "soundlift_Rs", unit: "m" },
+      ],
+    },
+    wind: {
+      tex: String.raw`U = \frac{P_0}{\rho_a v_0}\,\frac{1}{\sqrt2}, \qquad \hat U = \sqrt2\,U`,
+      symbols: [
+        { tex: "U", key: "soundlift_U", unit: "m/s" },
+        { tex: "P_0", key: "soundlift_A", unit: "Pa" },
+        { tex: String.raw`\rho_a`, key: "soundlift_rho", unit: "kg/m³" },
+        { tex: "v_0", key: "soundlift_c", unit: "m/s" },
+        { tex: String.raw`\hat U`, key: "soundlift_Uhat", unit: "m/s" },
+      ],
+    },
+    least: {
+      tex: String.raw`p_0^\text{min} = \sqrt{\frac{8\rho_0\rho_p c_0^2\,g}{5k}}, \qquad L = 20\log_{10}\frac{p_0^\text{min}}{\sqrt2\cdot 20\,\text{µPa}}`,
+      symbols: [
+        { tex: String.raw`p_0^\text{min}`, key: "soundlift_pmin", unit: "Pa" },
+        { tex: String.raw`\rho_0`, key: "soundlift_rho", unit: "kg/m³" },
+        { tex: String.raw`\rho_p`, key: "soundlift_rhop", unit: "kg/m³" },
+        { tex: "c_0", key: "soundlift_c", unit: "m/s" },
+        { tex: "g", key: "soundlift_g", unit: "m/s²" },
+        { tex: "k", key: "soundlift_k", unit: "1/m" },
+        { tex: "L", key: "soundlift_L", unit: "dB" },
+      ],
+    },
+    twice: {
+      tex: String.raw`\frac{\mathrm{d}}{\mathrm{d}\chi}\left[s(\chi) - \frac{\mathrm{Ba}}{12}\big(1 + \kappa(\chi)\big)\right]_{\chi = 2} = 0`,
+      symbols: [
+        { tex: String.raw`\chi`, key: "soundlift_chi" },
+        { tex: "s", key: "soundlift_s" },
+        { tex: String.raw`\mathrm{Ba}`, key: "soundlift_Ba" },
+        { tex: String.raw`\kappa`, key: "soundlift_kappa" },
+      ],
+    },
+    half: {
+      tex: String.raw`A_\text{cr} = \sqrt{\frac{\mathrm{Ba}_\text{cr}\,\sigma\rho c^2}{R_s}} \ \Rightarrow\ \Delta L = 10\log_{10} 2`,
+      symbols: [
+        { tex: String.raw`A_\text{cr}`, key: "soundlift_Acr", unit: "Pa" },
+        { tex: String.raw`\mathrm{Ba}_\text{cr}`, key: "soundlift_Bacr" },
+        { tex: String.raw`\sigma`, key: "soundlift_sigma", unit: "N/m" },
+        { tex: String.raw`\rho`, key: "soundlift_rho", unit: "kg/m³" },
+        { tex: "c", key: "soundlift_c", unit: "m/s" },
+        { tex: "R_s", key: "soundlift_Rs", unit: "m" },
+        { tex: String.raw`\Delta L`, key: "soundlift_dL", unit: "dB" },
+      ],
+    },
+  },
+  radio: {
+    capacitor: {
+      tex: String.raw`C = \frac{1}{(2\pi f_0)^2\,L}`,
+      symbols: [
+        { tex: "C", key: "radio_C", unit: "F" },
+        { tex: "f_0", key: "radio_f0", unit: "Hz" },
+        { tex: "L", key: "radio_L", unit: "H" },
+      ],
+    },
+    bandwidth: {
+      tex: String.raw`\Delta f = \frac{f_0}{Q}`,
+      symbols: [
+        { tex: String.raw`\Delta f`, key: "radio_df", unit: "Hz" },
+        { tex: "f_0", key: "radio_f0", unit: "Hz" },
+        { tex: "Q", key: "radio_Q" },
+      ],
+    },
+    losses: {
+      tex: String.raw`R = Q\cdot 2\pi f_0\,L`,
+      symbols: [
+        { tex: "R", key: "radio_R", unit: "Ω" },
+        { tex: "Q", key: "radio_Q" },
+        { tex: "f_0", key: "radio_f0", unit: "Hz" },
+        { tex: "L", key: "radio_L", unit: "H" },
+      ],
+    },
+    dying: {
+      tex: String.raw`\tau = \frac{1}{\pi\,\Delta f}`,
+      symbols: [
+        { tex: String.raw`\tau`, key: "radio_tau", unit: "s" },
+        { tex: String.raw`\Delta f`, key: "radio_df", unit: "Hz" },
+      ],
+    },
+    neighbour: {
+      tex: String.raw`|H| = \frac{1/R}{\sqrt{\dfrac{1}{R^2} + \left(\omega C - \dfrac{1}{\omega L}\right)^2}}`,
+      symbols: [
+        { tex: "H", key: "radio_H" },
+        { tex: "R", key: "radio_R", unit: "Ω" },
+        { tex: String.raw`\omega`, key: "radio_w", unit: "1/s" },
+        { tex: "C", key: "radio_C", unit: "F" },
+        { tex: "L", key: "radio_L", unit: "H" },
+      ],
+    },
+    treble: {
+      tex: String.raw`a = \tfrac{1}{2}\,\big|H_+ + H_-^{*}\big|`,
+      symbols: [
+        { tex: "a", key: "radio_a" },
+        { tex: String.raw`H_+, H_-`, key: "radio_Hpm" },
+        { tex: "{}^{*}", key: "radio_star" },
+      ],
+    },
+  },
+  quicksand: {
+    density: {
+      tex: String.raw`\rho = \frac{G + e}{1 + e}\,\rho_w = \frac{2.65 + 2/3}{1 + 2/3}\,\rho_w`,
+      symbols: [
+        { tex: String.raw`\rho`, key: "quicksand_rho", unit: "kg/m³" },
+        { tex: "G", key: "quicksand_G" },
+        { tex: "e", key: "quicksand_e" },
+        { tex: String.raw`\rho_w`, key: "quicksand_rhow", unit: "kg/m³" },
+      ],
+    },
+    critical: {
+      tex: String.raw`i_c = c\,\frac{\rho_s - \rho_w}{\rho_w} = 0.39 \cdot \frac{2600 - 1000}{1000}`,
+      symbols: [
+        { tex: "i_c", key: "quicksand_ic" },
+        { tex: "c", key: "quicksand_c" },
+        { tex: String.raw`\rho_s`, key: "quicksand_rhos", unit: "kg/m³" },
+        { tex: String.raw`\rho_w`, key: "quicksand_rhow", unit: "kg/m³" },
+      ],
+    },
+    half: {
+      tex: String.raw`f = \frac{\rho_b}{\rho} = \frac{1000}{2000}`,
+      symbols: [
+        { tex: "f", key: "quicksand_f" },
+        { tex: String.raw`\rho_b`, key: "quicksand_rhob", unit: "kg/m³" },
+        { tex: String.raw`\rho`, key: "quicksand_rho", unit: "kg/m³" },
+      ],
+    },
+    water: {
+      tex: String.raw`f = \frac{\rho_b}{\rho_w} = \frac{99}{100}`,
+      symbols: [
+        { tex: "f", key: "quicksand_f" },
+        { tex: String.raw`\rho_b`, key: "quicksand_rhob", unit: "kg/m³" },
+        { tex: String.raw`\rho_w`, key: "quicksand_rhow", unit: "kg/m³" },
+      ],
+    },
+    waist: {
+      tex: String.raw`\begin{aligned} t &= l_1 + l_2 + l_3 \\ &\quad + l_4\,\frac{f - (a_1 + a_2 + a_3)}{a_4} \end{aligned}`,
+      symbols: [
+        { tex: "t", key: "quicksand_t", unit: "m" },
+        { tex: String.raw`l_1, l_2, l_3, l_4`, key: "quicksand_l", unit: "m" },
+        { tex: String.raw`a_1, a_2, a_3, a_4`, key: "quicksand_a" },
+        { tex: "f", key: "quicksand_f" },
+      ],
+    },
+    load: {
+      tex: String.raw`\begin{aligned} m_{\max} &= \rho\,V - m \\ &= 1990 \cdot 0.073 - 73 \end{aligned}`,
+      symbols: [
+        { tex: String.raw`m_{\max}`, key: "quicksand_mmax", unit: "kg" },
+        { tex: String.raw`\rho`, key: "quicksand_rho", unit: "kg/m³" },
+        { tex: "V", key: "quicksand_V", unit: "m³" },
+        { tex: "m", key: "quicksand_m", unit: "kg" },
+      ],
+    },
+  },
+  hammer: {
+    claw: {
+      tex: String.raw`v_\text{s} = e\,v`,
+      symbols: [
+        { tex: String.raw`v_\text{s}`, key: "hammer_vs", unit: "m/s" },
+        { tex: "e", key: "hammer_e" },
+        { tex: "v", key: "hammer_v", unit: "m/s" },
+      ],
+    },
+    quiet: {
+      tex: String.raw`r_0 = \frac{e}{1 + e}`,
+      symbols: [
+        { tex: "r_0", key: "hammer_r0" },
+        { tex: "e", key: "hammer_e" },
+      ],
+    },
+    late: {
+      tex: String.raw`u = e\,(1 - r)\,v - r\,v`,
+      symbols: [
+        { tex: "u", key: "hammer_u", unit: "m/s" },
+        { tex: "e", key: "hammer_e" },
+        { tex: "r", key: "hammer_r" },
+        { tex: "v", key: "hammer_v", unit: "m/s" },
+      ],
+    },
+    impulse: {
+      tex: String.raw`J = M\,(v + u)`,
+      symbols: [
+        { tex: "J", key: "hammer_J", unit: "N·s" },
+        { tex: "M", key: "hammer_M", unit: "kg" },
+        { tex: "v", key: "hammer_v", unit: "m/s" },
+        { tex: "u", key: "hammer_u", unit: "m/s" },
+      ],
+    },
+    contact: {
+      tex: String.raw`T = \frac{\pi}{2}\sqrt{\frac{M}{k}}\,(1 + e)`,
+      symbols: [
+        { tex: "T", key: "hammer_T", unit: "s" },
+        { tex: "M", key: "hammer_M", unit: "kg" },
+        { tex: "k", key: "hammer_k", unit: "N/m" },
+        { tex: "e", key: "hammer_e" },
+      ],
+    },
+    peak: {
+      tex: String.raw`F = v\,\sqrt{(1 - r)\,k\,M}`,
+      symbols: [
+        { tex: "F", key: "hammer_F", unit: "N" },
+        { tex: "v", key: "hammer_v", unit: "m/s" },
+        { tex: "r", key: "hammer_r" },
+        { tex: "k", key: "hammer_k", unit: "N/m" },
+        { tex: "M", key: "hammer_M", unit: "kg" },
+      ],
+    },
+  },
+  yoyo: {
+    flat: {
+      tex: String.raw`a = \frac{T}{3M}\left(\cos\alpha - \frac{r}{R}\right)`,
+      symbols: [
+        { tex: "a", key: "yoyo_a", unit: "m/s²" },
+        { tex: "T", key: "yoyo_T", unit: "N" },
+        { tex: "M", key: "yoyo_M", unit: "kg" },
+        { tex: String.raw`\alpha`, key: "yoyo_alpha", unit: "°" },
+        { tex: "r", key: "yoyo_r", unit: "m" },
+        { tex: "R", key: "yoyo_R", unit: "m" },
+      ],
+    },
+    steep: {
+      tex: String.raw`a = -\frac{T\,(r - R\cos\alpha)}{(1 + c)\,m\,R}`,
+      symbols: [
+        { tex: "a", key: "yoyo_a", unit: "m/s²" },
+        { tex: "T", key: "yoyo_T", unit: "N" },
+        { tex: "r", key: "yoyo_r", unit: "m" },
+        { tex: "R", key: "yoyo_R", unit: "m" },
+        { tex: String.raw`\alpha`, key: "yoyo_alpha", unit: "°" },
+        { tex: "c", key: "yoyo_c" },
+        { tex: "m", key: "yoyo_m", unit: "kg" },
+      ],
+    },
+    turning: {
+      tex: String.raw`\cos\alpha_0 = \frac{r}{R}`,
+      symbols: [
+        { tex: String.raw`\alpha_0`, key: "yoyo_alpha0", unit: "°" },
+        { tex: "r", key: "yoyo_r", unit: "m" },
+        { tex: "R", key: "yoyo_R", unit: "m" },
+      ],
+    },
+    slip: {
+      tex: String.raw`\begin{aligned} a &= \frac{T}{3M}\left(\cos\alpha - \frac{r}{R}\right) \\ T\cos\alpha - 2M\,a &= \mu\,(2M\,g - T\sin\alpha) \end{aligned}`,
+      symbols: [
+        { tex: "T", key: "yoyo_T", unit: "N" },
+        { tex: "a", key: "yoyo_a", unit: "m/s²" },
+        { tex: "M", key: "yoyo_M", unit: "kg" },
+        { tex: String.raw`\alpha`, key: "yoyo_alpha", unit: "°" },
+        { tex: "r", key: "yoyo_r", unit: "m" },
+        { tex: "R", key: "yoyo_R", unit: "m" },
+        { tex: String.raw`\mu`, key: "yoyo_mu" },
+        { tex: "g", key: "yoyo_g", unit: "m/s²" },
+      ],
+    },
+    slick: {
+      tex: String.raw`T = \frac{\mu\,m\,g}{\cos\alpha_0 + \mu\sin\alpha_0}`,
+      symbols: [
+        { tex: "T", key: "yoyo_T", unit: "N" },
+        { tex: String.raw`\mu`, key: "yoyo_mu" },
+        { tex: "m", key: "yoyo_m", unit: "kg" },
+        { tex: "g", key: "yoyo_g", unit: "m/s²" },
+        { tex: String.raw`\alpha_0`, key: "yoyo_alpha0", unit: "°" },
+      ],
+    },
+    work: {
+      tex: String.raw`T\,x\left(1 - \frac{r}{R}\right) = \frac{m\,v^2}{2} + \frac{m\,R^2}{4}\left(\frac{v}{R}\right)^2`,
+      symbols: [
+        { tex: "T", key: "yoyo_T", unit: "N" },
+        { tex: "x", key: "yoyo_x", unit: "m" },
+        { tex: "r", key: "yoyo_r", unit: "m" },
+        { tex: "R", key: "yoyo_R", unit: "m" },
+        { tex: "m", key: "yoyo_m", unit: "kg" },
+        { tex: "v", key: "yoyo_v", unit: "m/s" },
+      ],
+    },
+  },
+  rolling: {
+    oblique: {
+      tex: String.raw`T_e = \frac{3\,T^2}{3\,T + V\cos\alpha}`,
+      symbols: [
+        { tex: "T_e", key: "rolling_Te", unit: "s" },
+        { tex: "T", key: "rolling_T", unit: "s" },
+        { tex: "V", key: "rolling_V", unit: "kn" },
+        { tex: String.raw`\alpha`, key: "rolling_alpha", unit: "°" },
+      ],
+    },
+    sample: {
+      tex: String.raw`T_e = \frac{2\pi}{\omega_e}`,
+      symbols: [
+        { tex: "T_e", key: "rolling_Te", unit: "s" },
+        { tex: String.raw`\omega_e`, key: "rolling_omega_e", unit: "1/s" },
+      ],
+    },
+    storm: {
+      tex: String.raw`\frac{T_r}{T_e} = \frac{1}{0.5}`,
+      symbols: [
+        { tex: "T_r", key: "rolling_Tr", unit: "s" },
+        { tex: "T_e", key: "rolling_Te", unit: "s" },
+      ],
+    },
+    edge: {
+      tex: String.raw`\begin{aligned} p &= \frac{1}{4} - \frac{q}{2} - \frac{q^2}{8} + \frac{q^3}{32} - \frac{q^4}{384} \\ p &= \frac{\omega_0^2}{\omega_e^2}, \quad q = C\,p, \quad C = \frac{3.77}{4.52}\cdot\frac{H}{15.06} \end{aligned}`,
+      symbols: [
+        { tex: "p", key: "rolling_p" },
+        { tex: "q", key: "rolling_q" },
+        { tex: String.raw`\omega_0`, key: "rolling_omega_0", unit: "1/s" },
+        { tex: String.raw`\omega_e`, key: "rolling_omega_e", unit: "1/s" },
+        { tex: "C", key: "rolling_C" },
+        { tex: "H", key: "rolling_H", unit: "m" },
+      ],
+    },
+    growth: {
+      tex: String.raw`x = e^{2\pi\,(C/4 - \zeta)}`,
+      symbols: [
+        { tex: "x", key: "rolling_x" },
+        { tex: "C", key: "rolling_C" },
+        { tex: String.raw`\zeta`, key: "rolling_zeta" },
+      ],
+    },
+  },
+  dam: {
+    push: {
+      tex: String.raw`F = \tfrac{1}{2}\,\rho g\,h^2`,
+      symbols: [
+        { tex: "F", key: "dam_F", unit: "N/m" },
+        { tex: String.raw`\rho`, key: "dam_rho", unit: "kg/m³" },
+        { tex: "g", key: "dam_g", unit: "m/s²" },
+        { tex: "h", key: "dam_h", unit: "m" },
+      ],
+    },
+    slope: {
+      tex: String.raw`b = h\,\max\!\left(\frac{1}{\sqrt{s - u}},\ \frac{1}{\mu\,(s - u)}\right)`,
+      symbols: [
+        { tex: "b", key: "dam_b", unit: "m" },
+        { tex: "h", key: "dam_h", unit: "m" },
+        { tex: "s", key: "dam_s" },
+        { tex: "u", key: "dam_u" },
+        { tex: String.raw`\mu`, key: "dam_mu" },
+      ],
+    },
+    dixence: {
+      tex: String.raw`(sH - uh)\,b^2 + sHc\,b = sHc^2 + h^3`,
+      symbols: [
+        { tex: "s", key: "dam_s" },
+        { tex: "H", key: "dam_H", unit: "m" },
+        { tex: "u", key: "dam_u" },
+        { tex: "h", key: "dam_h", unit: "m" },
+        { tex: "b", key: "dam_b", unit: "m" },
+        { tex: "c", key: "dam_c", unit: "m" },
+      ],
+    },
+    under: {
+      tex: String.raw`U = \tfrac{1}{2}\,u\,\rho g\,h\,b`,
+      symbols: [
+        { tex: "U", key: "dam_U", unit: "N/m" },
+        { tex: "u", key: "dam_u" },
+        { tex: String.raw`\rho`, key: "dam_rho", unit: "kg/m³" },
+        { tex: "g", key: "dam_g", unit: "m/s²" },
+        { tex: "h", key: "dam_h", unit: "m" },
+        { tex: "b", key: "dam_b", unit: "m" },
+      ],
+    },
+    third: {
+      tex: String.raw`b = \frac{h}{\sqrt{s}}`,
+      symbols: [
+        { tex: "b", key: "dam_b", unit: "m" },
+        { tex: "h", key: "dam_h", unit: "m" },
+        { tex: "s", key: "dam_s" },
+      ],
+    },
+    tips: {
+      tex: String.raw`h = \sqrt[3]{2\,s\,H\,b^2}`,
+      symbols: [
+        { tex: "h", key: "dam_h", unit: "m" },
+        { tex: "s", key: "dam_s" },
+        { tex: "H", key: "dam_H", unit: "m" },
+        { tex: "b", key: "dam_b", unit: "m" },
+      ],
+    },
+  },
+  eyesteps: {
+    generations: {
+      tex: String.raw`n = 1829 \cdot \frac{\ln 1.01}{\ln 1.00005}`,
+      symbols: [{ tex: "n", key: "eyesteps_n" }],
+    },
+    response: {
+      tex: String.raw`R = h^2\, i\, V = 0.5 \cdot 0.01 \cdot 0.01`,
+      symbols: [
+        { tex: "R", key: "eyesteps_R" },
+        { tex: "h^2", key: "eyesteps_h2" },
+        { tex: "i", key: "eyesteps_i" },
+        { tex: "V", key: "eyesteps_V" },
+      ],
+    },
+    cup: {
+      tex: String.raw`\frac{\Omega_{180}}{\Omega_{25}} = \frac{1 - \cos 90^\circ}{1 - \cos 12.5^\circ}`,
+      symbols: [{ tex: String.raw`\Omega`, key: "eyesteps_Omega", unit: "sr" }],
+    },
+    fish: {
+      tex: String.raw`\frac{d}{a/2} = 2.55`,
+      symbols: [
+        { tex: "d", key: "eyesteps_d" },
+        { tex: "a", key: "eyesteps_a" },
+      ],
+    },
+    climb: {
+      tex: String.raw`p = \frac{\pi\,\Delta}{2\sqrt{\ln 2 \cdot \ln\sqrt N}}`,
+      symbols: [
+        { tex: "p", key: "eyesteps_p", unit: "°" },
+        { tex: String.raw`\Delta`, key: "eyesteps_Delta", unit: "°" },
+        { tex: "N", key: "eyesteps_N" },
+      ],
+    },
+    odds: {
+      tex: String.raw`z = \log_{10} 4^{227}`,
+      symbols: [{ tex: "z", key: "eyesteps_z" }],
+    },
+  },
+  cricket: {
+    dolbear: {
+      tex: String.raw`T_F = 50 + \frac{N - 40}{4}`,
+      symbols: [
+        { tex: "T_F", key: "cricket_F", unit: "°F" },
+        { tex: "N", key: "cricket_N", unit: "1/min" },
+      ],
+    },
+    second: {
+      tex: String.raw`f = \frac{k\,T_F + b}{60}`,
+      symbols: [
+        { tex: "f", key: "cricket_f", unit: "1/s" },
+        { tex: "k", key: "cricket_k", unit: "1/(min·°F)" },
+        { tex: "T_F", key: "cricket_F", unit: "°F" },
+        { tex: "b", key: "cricket_b", unit: "1/min" },
+      ],
+    },
+    nebraska: {
+      tex: String.raw`N = k\,T_F + b`,
+      symbols: [
+        { tex: "N", key: "cricket_N", unit: "1/min" },
+        { tex: "k", key: "cricket_k", unit: "1/(min·°F)" },
+        { tex: "T_F", key: "cricket_F", unit: "°F" },
+        { tex: "b", key: "cricket_b", unit: "1/min" },
+      ],
+    },
+    oregon: {
+      tex: String.raw`N = k\,T_F + b`,
+      symbols: [
+        { tex: "N", key: "cricket_N", unit: "1/min" },
+        { tex: "k", key: "cricket_k", unit: "1/(min·°F)" },
+        { tex: "T_F", key: "cricket_F", unit: "°F" },
+        { tex: "b", key: "cricket_b", unit: "1/min" },
+      ],
+    },
+    riley: {
+      tex: String.raw`N = k\,T_F + b`,
+      symbols: [
+        { tex: "N", key: "cricket_N", unit: "1/min" },
+        { tex: "k", key: "cricket_k", unit: "1/(min·°F)" },
+        { tex: "T_F", key: "cricket_F", unit: "°F" },
+        { tex: "b", key: "cricket_b", unit: "1/min" },
+      ],
+    },
+    doubling: {
+      tex: String.raw`Q_{10} = \frac{N_{25}}{N_{15}}`,
+      symbols: [
+        { tex: "Q_{10}", key: "cricket_Q" },
+        { tex: "N_{25}", key: "cricket_N25", unit: "1/min" },
+        { tex: "N_{15}", key: "cricket_N15", unit: "1/min" },
+      ],
+    },
+  },
+  vessels: {
+    cost: {
+      tex: String.raw`\frac{P}{\ell} = \frac{8\,\mu\,Q^2}{\pi\,r^4} + \lambda\,\pi\,r^2`,
+      symbols: [
+        { tex: "P", key: "vessels_P", unit: "W" },
+        { tex: String.raw`\ell`, key: "vessels_l", unit: "m" },
+        { tex: String.raw`\mu`, key: "vessels_mu", unit: "Pa·s" },
+        { tex: "Q", key: "vessels_Q", unit: "m³/s" },
+        { tex: "r", key: "vessels_r", unit: "m" },
+        { tex: String.raw`\lambda`, key: "vessels_lambda", unit: "W/m³" },
+      ],
+    },
+    drag: {
+      tex: String.raw`\tau = \sqrt{\lambda\,\mu}`,
+      symbols: [
+        { tex: String.raw`\tau`, key: "vessels_tau", unit: "Pa" },
+        { tex: String.raw`\lambda`, key: "vessels_lambda", unit: "W/m³" },
+        { tex: String.raw`\mu`, key: "vessels_mu", unit: "Pa·s" },
+      ],
+    },
+    young: {
+      tex: String.raw`\frac{d_0}{d_1} = \sqrt[3]{2}`,
+      symbols: [
+        { tex: "d_0", key: "vessels_d0", unit: "m" },
+        { tex: "d_1", key: "vessels_d1", unit: "m" },
+      ],
+    },
+    half: {
+      tex: String.raw`\frac{\Delta p_{1/2}}{\Delta p} = \frac{1}{(1/2)^4}`,
+      symbols: [
+        { tex: String.raw`\Delta p_{1/2}`, key: "vessels_ph", unit: "Pa" },
+        { tex: String.raw`\Delta p`, key: "vessels_p", unit: "Pa" },
+      ],
+    },
+    least: {
+      tex: String.raw`\frac{P_{\min}}{\ell} = \min_r\left(\frac{8\,\mu\,Q^2}{\pi\,r^4} + \lambda\,\pi\,r^2\right)`,
+      symbols: [
+        { tex: String.raw`P_{\min}`, key: "vessels_Pmin", unit: "W" },
+        { tex: String.raw`\ell`, key: "vessels_l", unit: "m" },
+        { tex: String.raw`\mu`, key: "vessels_mu", unit: "Pa·s" },
+        { tex: "Q", key: "vessels_Q", unit: "m³/s" },
+        { tex: "r", key: "vessels_r", unit: "m" },
+        { tex: String.raw`\lambda`, key: "vessels_lambda", unit: "W/m³" },
+      ],
+    },
+    coronary: {
+      tex: String.raw`\begin{aligned} d_1 &= d_0\,2^{-1/2.39} \\ k &= 100\left(\frac{P}{P_{\min}} - 1\right) \end{aligned}`,
+      symbols: [
+        { tex: "d_0", key: "vessels_d0", unit: "m" },
+        { tex: "d_1", key: "vessels_d1", unit: "m" },
+        { tex: "k", key: "vessels_k", unit: "%" },
+        { tex: "P", key: "vessels_P", unit: "W" },
+        { tex: String.raw`P_{\min}`, key: "vessels_Pmin", unit: "W" },
       ],
     },
   },

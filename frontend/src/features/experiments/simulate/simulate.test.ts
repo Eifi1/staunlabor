@@ -16,12 +16,37 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import cases from "./engine-cases.json";
+import * as aberration from "./aberration";
+import * as whalesong from "./whalesong";
+import * as flamecolour from "./flamecolour";
+import * as fluorescence from "./fluorescence";
+import * as ultrasound from "./ultrasound";
+import * as polarwater from "./polarwater";
+import * as radio from "./radio";
+import * as dam from "./dam";
 import * as adder from "./adder";
 import * as atomclock from "./atomclock";
 import * as ammonia from "./ammonia";
 import * as camera from "./camera";
 import * as glowstick from "./glowstick";
 import * as mobius from "./mobius";
+import * as mercury from "./mercury";
+import * as nightdark from "./nightdark";
+import * as kirkwood from "./kirkwood";
+import * as crater from "./crater";
+import * as starlife from "./starlife";
+import * as libration from "./libration";
+import * as comet from "./comet";
+import * as muon from "./muon";
+import * as lechatelier from "./lechatelier";
+import * as helium from "./helium";
+import * as rolling from "./rolling";
+import * as romer from "./romer";
+import * as ropewalk from "./ropewalk";
+import * as catalyst from "./catalyst";
+import * as blackhole from "./blackhole";
+import * as mars from "./mars";
+import * as meteor from "./meteor";
 import * as sugarlight from "./sugarlight";
 import * as photonkey from "./photonkey";
 import * as primes from "./primes";
@@ -101,6 +126,7 @@ import * as electrolysis from "./electrolysis";
 import * as electrons from "./electrons";
 import * as elephant from "./elephant";
 import * as film from "./film";
+import * as fireflame from "./fireflame";
 import * as foucault from "./foucault";
 import * as galton from "./galton";
 import * as needle from "./needle";
@@ -139,6 +165,13 @@ import * as periodic from "./periodic";
 import * as mri from "./mri";
 import * as hologram from "./hologram";
 import * as sodium from "./sodium";
+import * as lagrange from "./lagrange";
+import * as wobble from "./wobble";
+import * as chirp from "./chirp";
+import * as millikan from "./millikan";
+import * as weightless from "./weightless";
+import * as tugofwar from "./tugofwar";
+import * as cherenkov from "./cherenkov";
 import * as lock from "./lock";
 import * as lung from "./lung";
 import * as planetary from "./planetary";
@@ -318,6 +351,7 @@ import * as phases from "./phases";
 import * as greenhouse from "./greenhouse";
 import * as seasons from "./seasons";
 import * as quake from "./quake";
+import * as soundlift from "./soundlift";
 import * as sorting from "./sorting";
 import * as conway from "./conway";
 import * as lights from "./lights";
@@ -393,6 +427,7 @@ import * as muscle from "./muscle";
 import * as dominoes from "./dominoes";
 import * as slingshot from "./slingshot";
 import * as areas from "./areas";
+import * as darkmatter from "./darkmatter";
 import * as stroop from "./stroop";
 import * as weber from "./weber";
 import * as choice from "./choice";
@@ -402,6 +437,8 @@ import * as linkage from "./linkage";
 import * as lithium from "./lithium";
 import * as petrolEngine from "./engine";
 import * as flywheel from "./flywheel";
+import * as footbridge from "./footbridge";
+import * as explorer from "./explorer";
 import * as uncertainty from "./uncertainty";
 import * as governor from "./governor";
 import * as trebuchet from "./trebuchet";
@@ -428,6 +465,9 @@ import * as nim from "./nim";
 import * as locate from "./locate";
 import * as nuclideMasses from "./nuclide-masses";
 import * as zip from "./zip";
+import * as zircon from "./zircon";
+import * as eyesteps from "./eyesteps";
+import * as crystalgrow from "./crystalgrow";
 import * as codon from "./codon";
 import * as impossible from "./impossible";
 import * as boom from "./boom";
@@ -449,6 +489,16 @@ import * as snowflake from "./snowflake";
 import * as siphon from "./siphon";
 import * as regression from "./regression";
 import * as thermos from "./thermos";
+import * as cepheid from "./cepheid";
+import * as twinkle from "./twinkle";
+import * as twist from "./twist";
+import * as mobile from "./mobile";
+import * as consonance from "./consonance";
+import * as quicksand from "./quicksand";
+import * as yoyo from "./yoyo";
+import * as hammer from "./hammer";
+import * as cricket from "./cricket";
+import * as vessels from "./vessels";
 
 interface Thinned {
   length: number;
@@ -19487,6 +19537,37 @@ describe("the port of the one tone made of many (timbre)", () => {
   });
 });
 
+describe("the port of the galaxy too fast at its edge (darkmatter)", () => {
+  const c = cases.darkmatter;
+
+  it("keeps the engine's table of rings, its constants and its bounds", () => {
+    const inside = ["G", "KPC_KM", "MYR_S", "LAW_M_S2", "LIGHT_GSUN", "HYDROGEN_GSUN", "HELIUM"];
+    expectEngineConstants([darkmatter], c.constants, inside);
+  });
+
+  it("answers every model's curve and figures, the best halos and what each ring needs as the engine does", () => {
+    for (const k of c.models) {
+      const model = k.model as darkmatter.Model;
+      const name = JSON.stringify(model);
+      expect(differences(k.curve, darkmatter.curve(model)), name).toEqual([]);
+      expect(differences(k.figures, darkmatter.figures(model)), name).toEqual([]);
+    }
+    expect(c.fits.map(([stars]) => [stars, darkmatter.fit(stars as number)])).toEqual(c.fits);
+    const needed = c.needed.map(([ring]) => [ring, darkmatter.starsNeeded(ring)]);
+    expect(differences(c.needed, needed)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const page = c.models[0].model as darkmatter.Model;
+    const refused = (change: Partial<darkmatter.Model>) => () => darkmatter.figures({ ...page, ...change });
+    expect(refused({ mode: "magic" as darkmatter.Mode })).toThrow(/what is seen, a halo/);
+    for (const stars of [0, 6.1, Number.NaN]) expect(refused({ stars })).toThrow(/0.1 to 6 suns/);
+    expect(refused({ halo_km_s: 201 })).toThrow(/0 to 200 km\/s/);
+    expect(refused({ core_kpc: 0.4 })).toThrow(/0.5 to 20 kpc/);
+    for (const ring of [0, 44, 1.5]) expect(refused({ ring })).toThrow(/one of the 43/);
+  });
+});
+
 describe("the port of the equal areas (areas)", () => {
   const c = cases.areas;
 
@@ -20418,6 +20499,26 @@ describe("the port of the thermos flask (thermos)", () => {
   });
 });
 
+describe("the port of the stars that live short lives (starlife)", () => {
+  const c = cases.starlife;
+
+  it("holds the engine's constants, and says of every star and age what the engine says", () => {
+    expectEngineConstants([starlife], c.constants);
+    for (const { setup, figures } of c.setups) {
+      expect(differences(figures, starlife.figures(setup)), JSON.stringify(setup)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<starlife.Setup>) => () =>
+      starlife.figures({ mass_sun: 1, age_myr: 125, ...change });
+    for (const mass_sun of [0.07, 56, NaN]) expect(refused({ mass_sun })).toThrow(/0.08 to 55 times/);
+    for (const age_myr of [0.9, 13_801, NaN]) expect(refused({ age_myr })).toThrow(/1 to 13800 million/);
+    expect(() => starlife.lifetimeMyr(0)).toThrow(/0.08 to 55 times/);
+    expect(() => starlife.temperatureK(0)).toThrow(/0.08 to 55 times/);
+  });
+});
+
 describe("the port of the telescope of two lenses (telescope)", () => {
   const c = cases.telescope;
 
@@ -20452,6 +20553,447 @@ describe("the port of the telescope of two lenses (telescope)", () => {
     expect(() => telescope.lensArcsec(0)).toThrow(/wider than naught/);
     expect(() => telescope.finestKm(60, 0)).toThrow(/more than naught/);
     expect(() => telescope.trace(page, Infinity, 0)).toThrow(/height and an angle/);
+  });
+});
+
+describe("the shooting star's port (meteor)", () => {
+  const c = cases.meteor;
+
+  it("wears down, brakes and lights up every body as the engine does", () => {
+    expectEngineConstants([meteor], c.constants);
+    for (const { body, figures, path } of c.bodies) {
+      const b = body as meteor.Meteoroid;
+      const name = JSON.stringify(body);
+      expect(differences(figures, meteor.figures(b)), name).toEqual([]);
+      const way = Object.entries(meteor.path(b)).map(([key, values]) => [
+        key,
+        (values as number[]).filter((_, i) => i % 50 === 0),
+      ]);
+      expect(differences(path, Object.fromEntries(way)), name).toEqual([]);
+    }
+    expect(
+      differences(
+        c.tnt,
+        c.tnt.map(([v]) => [v, meteor.tnt(v)]),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const page = c.bodies[0].body as meteor.Meteoroid;
+    const refused = (change: Partial<meteor.Meteoroid>) => () => meteor.figures({ ...page, ...change });
+    expect(refused({ kind: "iron" as meteor.Kind })).toThrow(/the kind is one of/);
+    for (const diameter_mm of [0.1, 1001, NaN]) expect(refused({ diameter_mm })).toThrow(/0.2 mm to 1 m/);
+    for (const speed_km_s of [10, 73, NaN]) expect(refused({ speed_km_s })).toThrow(/11 to 72 km/);
+    for (const angle_deg of [9, 91]) expect(refused({ angle_deg })).toThrow(/10 to 90 degrees/);
+  });
+});
+
+describe("the bus to Mars's port (mars)", () => {
+  const c = cases.mars;
+
+  it("keeps the engine's constants, and flies, meets and waits as the engine does", () => {
+    expectEngineConstants([mars], c.constants);
+    for (const row of c.launches) {
+      const launch = row.launch as mars.Launch;
+      const name = JSON.stringify(launch);
+      expect(differences(row.figures, mars.figures(launch)), name).toEqual([]);
+      const there = row.places.map(([days]) => [days, mars.places(launch, days as number)]);
+      expect(differences(row.places, there), name).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<mars.Launch>) => () => mars.figures({ day: 0, push_km_s: 3, ...change });
+    for (const day of [-201, 801, NaN]) expect(refused({ day })).toThrow(/the launch is on day/);
+    for (const push_km_s of [1.9, 6.1, NaN]) expect(refused({ push_km_s })).toThrow(/the push is/);
+  });
+});
+
+describe("the port of light past a black hole (blackhole)", () => {
+  const c = cases.blackhole;
+
+  it("sends the engine's rays round the hole and finds its figures", () => {
+    expectEngineConstants([blackhole], c.constants);
+    for (const { aim, fate, turn, points, path } of c.rays) {
+      const found = blackhole.ray(aim);
+      const thinned = [...found.path.filter((_, i) => i % 40 === 0), found.path[found.path.length - 1]];
+      expect([found.fate, found.path.length], `${aim}`).toEqual([fate, points]);
+      // Close to the edge a last bit grows with every round the ray makes.
+      if (turn !== null) expect(found.turn, `${aim}`).toBeCloseTo(turn, 7);
+      path.forEach(([x, y], i) => {
+        expect(thinned[i][0], `${aim}, ${i}`).toBeCloseTo(x, 6);
+        expect(thinned[i][1], `${aim}, ${i}`).toBeCloseTo(y, 6);
+      });
+    }
+    for (const { setup, figures } of c.figures) {
+      const { turn_deg, ...rest } = blackhole.figures(setup as blackhole.Setup);
+      const { turn_deg: turned, ...others } = figures;
+      expect(differences(others, rest), JSON.stringify(setup)).toEqual([]);
+      if (turned === null) expect(turn_deg).toBeNull();
+      else expect(turn_deg).toBeCloseTo(turned, 6);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    for (const aim of [-0.1, 8.1, Number.NaN]) {
+      expect(() => blackhole.figures({ aim, hole: "sgra" })).toThrow(/aimed 0 to 8/);
+    }
+    expect(() => blackhole.figures({ aim: 3, hole: "cygnus" as blackhole.Hole })).toThrow(/the hole is one of/);
+  });
+});
+
+describe("the port of the shaking moon (libration)", () => {
+  const c = cases.libration;
+
+  it("keeps the engine's constants and sees what the engine sees, whatever was asked before", () => {
+    expectEngineConstants([libration], c.constants);
+    // Backwards as well: the looks kept for one path must not leak into an earlier moment or another path.
+    for (const k of [...c.moments, ...[...c.moments].reverse()]) {
+      expect(differences(k.figures, libration.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+    const anomalies = c.anomalies.map(([mean, e]) => [mean, e, libration.trueAnomaly(mean, e)]);
+    expect(differences(c.anomalies, anomalies)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: libration.Setup = { eccentricity: 0.0549, tilt_deg: 6.688, sun: true, days: 0 };
+    const refused = (change: Partial<libration.Setup>) => () => libration.figures({ ...start, ...change });
+    for (const eccentricity of [-0.01, 0.11, NaN]) expect(refused({ eccentricity })).toThrow(/0 to 0.1/);
+    for (const tilt_deg of [-1, 15.1]) expect(refused({ tilt_deg })).toThrow(/0 to 15/);
+    for (const days of [-1, 2192]) expect(refused({ days })).toThrow(/six years/);
+  });
+});
+
+describe("the port of the comet's two tails (comet)", () => {
+  const c = cases.comet;
+
+  it("keeps the engine's constants and swings its comets, grains and tails round the sun", () => {
+    expectEngineConstants([comet], c.constants);
+    for (const k of c.tails) {
+      expect(differences(k.figures, comet.figures(k.setup as comet.Setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+    for (const [name, day, state] of c.states as [comet.CometName, number, comet.State][]) {
+      expect(differences(state, comet.cometAt(name, day)), `${name} ${day}`).toEqual([]);
+    }
+    for (const [um, left, day, place] of c.grains as [number, number, number, comet.Vector][]) {
+      expect(differences(place, comet.grainAt("halley", um, left, day)), `${um} ${left} ${day}`).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: comet.Setup = { comet: "halley", day: 30, grain_um: 2, wind_km_s: 400 };
+    const refused = (change: Partial<comet.Setup>) => () => comet.figures({ ...start, ...change });
+    expect(refused({ comet: "encke" as comet.CometName })).toThrow(/one of halley, erasmus/);
+    for (const day of [-80.1, 80.1, NaN]) expect(refused({ day })).toThrow(/at most 80/);
+    for (const grain_um of [0.9, 101]) expect(refused({ grain_um })).toThrow(/1 to 100 µm/);
+    for (const wind_km_s of [79, 801]) expect(refused({ wind_km_s })).toThrow(/80 to 800/);
+  });
+});
+
+describe("the port of the car's catalyst (catalyst)", () => {
+  const c = cases.catalyst;
+
+  it("keeps the engine's constants and converts as much as the engine, at the end and on the way", () => {
+    expectEngineConstants([catalyst], c.constants);
+    for (const k of c.runs) {
+      const setup = k.setup as catalyst.Setup;
+      expect(differences(k.figures, catalyst.figures(setup)), JSON.stringify(setup)).toEqual([]);
+    }
+    for (const k of c.along) {
+      expect(differences(k.parts, catalyst.converted(k.setup as catalyst.Setup, k.way)), String(k.way)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start = c.runs[0].setup as catalyst.Setup;
+    const refused = (change: Partial<catalyst.Setup>) => () => catalyst.figures({ ...start, ...change });
+    for (const temperature_c of [19, 901, NaN]) expect(refused({ temperature_c })).toThrow(/20 to 900 °C/);
+    for (const air_ratio of [0.96, 1.04]) expect(refused({ air_ratio })).toThrow(/0.97 to 1.03/);
+    for (const time_ms of [9, 301]) expect(refused({ time_ms })).toThrow(/10 to 300 ms/);
+    expect(refused({ wall: "gold" as catalyst.Wall })).toThrow(/coated or bare/);
+  });
+});
+
+describe("the port of the rope walker (ropewalk)", () => {
+  const c = cases.ropewalk;
+
+  it("keeps the engine's constants and figures, and walks the engine's way, let go, held late and by a hand", () => {
+    expectEngineConstants([ropewalk], c.constants);
+    for (const k of c.views) {
+      expect(differences(k.figures, ropewalk.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+    for (const run of c.runs) {
+      let walk = ropewalk.begin(run.setup);
+      run.ways.forEach((way, k) => {
+        if (k === 4) walk = ropewalk.pushed(run.setup, walk);
+        walk = ropewalk.later(run.setup, walk, 50, run.holder as ropewalk.Holder, [-1, 0, 1, 0][k % 4]);
+        const now = { t_s: walk.t_s, fallen: walk.fallen, now: [...walk.past[walk.past.length - 1]] };
+        expect(differences(way, now), `${run.holder} ${k}`).toEqual([]);
+      });
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start = { pole_kg: 13, pole_m: 12, droop_m: 0, delay_s: 0.27 };
+    for (const [wrong, message] of [
+      [{ pole_kg: 26 }, /0 to 25 kg/],
+      [{ pole_m: 16 }, /1 to 15 m/],
+      [{ droop_m: 2.1 }, /a sixth of its length/],
+      [{ delay_s: 0 }, /0.05 to 1.5 s/],
+    ] as const) {
+      expect(() => ropewalk.figures({ ...start, ...wrong })).toThrow(message);
+      expect(() => ropewalk.begin({ ...start, ...wrong })).toThrow(message);
+    }
+  });
+});
+
+describe("the port of the late moon (romer)", () => {
+  const c = cases.romer;
+
+  it("keeps the engine's constants and is as late as the engine on every day", () => {
+    expectEngineConstants([romer], c.constants);
+    expect(differences(c.interval_days, romer.intervalDays())).toEqual([]);
+    for (const k of c.views) {
+      expect(differences(k.figures, romer.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    for (const day of [-1, 399, NaN]) {
+      expect(() => romer.figures({ day, minutes: 0 })).toThrow(/from one opposition to the next/);
+    }
+    for (const minutes of [-0.1, 30.1, NaN]) {
+      expect(() => romer.figures({ day: 0, minutes })).toThrow(/0 to 30 minutes/);
+    }
+  });
+});
+
+describe("the port of the flame behind the net (fireflame)", () => {
+  const c = cases.fireflame;
+
+  it("keeps the engine's constants, its flames, its speeds and its nets", () => {
+    expectEngineConstants([fireflame], c.constants);
+    for (const k of c.flames) {
+      expect(differences(k.figures, fireflame.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+    const speeds = c.speeds.map(([pct]) => [pct, fireflame.burningCmS(pct!)]);
+    expect(differences(c.speeds, speeds)).toEqual([]);
+    const holes = c.holes.map(([speed]) => [speed, fireflame.quenchMm(speed)]);
+    expect(differences(c.holes, holes)).toEqual([]);
+    const nets = c.nets.map(([n, b]) => [n, b, fireflame.gauzeOpeningMm(n, b)]);
+    expect(differences(c.nets, nets)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: fireflame.Setup = { methane_pct: 9.5, hole_mm: 0.65, passed_s: 0 };
+    const refused = (change: Partial<fireflame.Setup>) => () => fireflame.figures({ ...start, ...change });
+    for (const methane_pct of [2.9, 17.1, NaN]) expect(refused({ methane_pct })).toThrow(/3 to 17 percent/);
+    for (const hole_mm of [0.2, 8.1]) expect(refused({ hole_mm })).toThrow(/0.3 to 8 mm/);
+    for (const passed_s of [-0.1, 2.1]) expect(refused({ passed_s })).toThrow(/0 to 2 s/);
+    for (const pct of [-1, 100, NaN]) expect(() => fireflame.equivalence(pct)).toThrow(/below 100/);
+    for (const speed of [0, NaN]) expect(() => fireflame.quenchMm(speed)).toThrow(/above zero/);
+    for (const wire of [0, 0.04]) expect(() => fireflame.gauzeOpeningMm(25, wire)).toThrow(/leave holes/);
+  });
+});
+
+describe("the port of the blue glow in the water (cherenkov)", () => {
+  const c = cases.cherenkov;
+
+  it("keeps the engine's constants, its figures, its waves and its colour", () => {
+    expectEngineConstants([cherenkov], c.constants);
+    for (const k of c.flights) {
+      expect(differences(k.figures, cherenkov.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+      expect(differences(k.fronts, cherenkov.fronts(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+    const power = c.power.map(([nm]) => [nm, cherenkov.power(nm)]);
+    expect(differences(c.power, power)).toEqual([]);
+    expect(differences(c.glow, cherenkov.glowRgb())).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: cherenkov.Setup = { energy_mev: 1, index: 1.33, passed: 0 };
+    const refused = (change: Partial<cherenkov.Setup>) => () => cherenkov.figures({ ...start, ...change });
+    for (const energy_mev of [0.04, 5.1, NaN]) expect(refused({ energy_mev })).toThrow(/0.05 to 5 MeV/);
+    for (const index of [1.2, 2.1]) expect(refused({ index })).toThrow(/1.3 to 2/);
+    for (const passed of [-0.1, 1.1]) expect(refused({ passed })).toThrow(/from 0 to 1/);
+    for (const nm of [0, Infinity]) expect(() => cherenkov.power(nm)).toThrow(/above zero/);
+  });
+});
+
+describe("the port of the cup that empties itself (helium)", () => {
+  const c = cases.helium;
+
+  it("keeps the engine's constants and empties its cups", () => {
+    expectEngineConstants([helium], c.constants);
+    for (const k of c.cups) {
+      expect(differences(k.figures, helium.figures(k.cup)), JSON.stringify(k.cup)).toEqual([]);
+      const later = k.later.map(([seconds]) => [seconds, helium.levelAfter(k.cup, seconds)]);
+      expect(differences(k.later, later), JSON.stringify(k.cup)).toEqual([]);
+    }
+    const start: helium.Cup = { temp_k: 1.6, inside_mm: 10, depth_mm: 50, level_mm: 45 };
+    // Through the figures, so only as warm as a cup may be: the last share is one of hotter helium.
+    const within = c.shares.filter(([temp]) => temp <= helium.TEMPS_K[1]);
+    const shares = within.map(([temp]) => [temp, helium.figures({ ...start, temp_k: temp }).share]);
+    expect(differences(within, shares)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: helium.Cup = { temp_k: 1.6, inside_mm: 10, depth_mm: 50, level_mm: 45 };
+    const refused = (change: Partial<helium.Cup>) => () => helium.figures({ ...start, ...change });
+    for (const temp_k of [0.9, 2.6, NaN]) expect(refused({ temp_k })).toThrow(/1 to 2.5 K/);
+    for (const inside_mm of [1, 31]) expect(refused({ inside_mm })).toThrow(/2 to 30 mm/);
+    for (const depth_mm of [19, 101]) expect(refused({ depth_mm })).toThrow(/20 to 100 mm/);
+    for (const level_mm of [-0.1, 45.1]) expect(refused({ level_mm })).toThrow(/5 mm under the rim/);
+    expect(() => helium.levelAfter(start, -1)).toThrow(/naught or more/);
+  });
+});
+
+describe("the port of the grain in the brine (crystalgrow)", () => {
+  const c = cases.crystalgrow;
+
+  it("keeps the engine's constants and grows its grains", () => {
+    expectEngineConstants([crystalgrow], c.constants);
+    for (const k of c.setups) {
+      expect(differences(k.figures, crystalgrow.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+    const criticals = c.criticals.map(([times]) => [times, crystalgrow.criticalNm(times)]);
+    expect(differences(c.criticals, criticals)).toEqual([]);
+    const hill = c.hill.map(([times, r]) => [times, r, crystalgrow.energyKt(times, r)]);
+    expect(differences(c.hill, hill)).toEqual([]);
+    const waits = c.waits.map(([times, ml]) => [times, ml, crystalgrow.waitLog10S(times, ml)]);
+    expect(differences(c.waits, waits)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: crystalgrow.Setup = { times: 1.4, seed_nm: 2, water_ml: 1000, grown_nm: 0 };
+    const refused = (change: Partial<crystalgrow.Setup>) => () => crystalgrow.figures({ ...start, ...change });
+    for (const times of [1.04, 1.91, NaN]) expect(refused({ times })).toThrow(/1.05 to 1.9/);
+    for (const seed_nm of [0.29, 20.1]) expect(refused({ seed_nm })).toThrow(/0.3 to 20 nm/);
+    for (const water_ml of [0, 1001]) expect(refused({ water_ml })).toThrow(/0.001 ml to 1 litre/);
+    expect(refused({ grown_nm: -1 })).toThrow(/naught to 1000/);
+    for (const times of [1, NaN]) expect(() => crystalgrow.criticalNm(times)).toThrow(/too much salt/);
+  });
+});
+
+describe("the port of the slow clock (muon)", () => {
+  const c = cases.muon;
+
+  it("keeps the engine's constants and flies its flights", () => {
+    expectEngineConstants([muon], c.constants);
+    for (const k of c.flights) {
+      expect(differences(k.figures, muon.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+    const factors = c.factors.map(([speed]) => [speed, muon.gamma(speed)]);
+    expect(differences(c.factors, factors)).toEqual([]);
+    const lives = c.lives.map(([k]) => [k, muon.lifeS(k)]);
+    expect(differences(c.lives, lives)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: muon.Setup = { speed: 0.9952, height_m: 1917, flown: 0 };
+    const refused = (change: Partial<muon.Setup>) => () => muon.figures({ ...start, ...change });
+    for (const speed of [0.79, 1, NaN]) expect(refused({ speed })).toThrow(/0.8 to 0.9999/);
+    for (const height_m of [99, 15_001]) expect(refused({ height_m })).toThrow(/100 m to 15 km/);
+    for (const flown of [-0.1, 1.1]) expect(refused({ flown })).toThrow(/from 0 to 1/);
+    for (const speed of [1, -0.1]) expect(() => muon.gamma(speed)).toThrow(/slower than light/);
+  });
+});
+
+describe("the port of a crater far bigger than its stone (crater)", () => {
+  const c = cases.crater;
+
+  it("keeps the engine's constants and leaves its craters", () => {
+    expectEngineConstants([crater], c.constants);
+    for (const { impact, figures } of c.impacts) {
+      expect(differences(figures, crater.figures(impact as crater.Impact)), JSON.stringify(impact)).toEqual([]);
+    }
+    for (const [speed, times] of c.tnt) expect(crater.tntTimes(speed)).toBeCloseTo(times, 9);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const page = c.impacts[0].impact as crater.Impact;
+    const refused = (change: Partial<crater.Impact>) => () => crater.figures({ ...page, ...change });
+    expect(refused({ stuff: "gold" as crater.Stuff })).toThrow(/the body is one of/);
+    expect(refused({ ground: "sea" as crater.Ground })).toThrow(/the ground is one of/);
+    for (const diameter_m of [29, 20_001, NaN]) expect(refused({ diameter_m })).toThrow(/30 m to 20 km/);
+    for (const speed_km_s of [4.9, 73, NaN]) expect(refused({ speed_km_s })).toThrow(/5 to 72 km/);
+    for (const angle_deg of [14, 91]) expect(refused({ angle_deg })).toThrow(/15 to 90 degrees/);
+  });
+});
+
+describe("the port of why the night is black (nightdark)", () => {
+  const c = cases.nightdark;
+
+  it("keeps the engine's constants and bounds", () => {
+    const inside = ["SUN_M", "AU_M", "PARSEC_M", "LIGHT_YEAR_M", "MEAN_PER_MPC3", "NEAR_PER_PC3"];
+    expectEngineConstants([nightdark], c.constants, [...inside, "KELVIN_SUNS", "KELVIN_KM", "GRID"]);
+  });
+
+  it("answers every forest and sky, the trunks seen, the patch's stars and the shells as the engine does", () => {
+    for (const k of c.setups) {
+      const setup = k.setup as nightdark.Setup;
+      expect(differences(k.figures, nightdark.figures(setup)), JSON.stringify(setup)).toEqual([]);
+    }
+    for (const k of c.trunks) {
+      expect(differences(k.seen, nightdark.trunks(k.setup as nightdark.Setup))).toEqual([]);
+    }
+    const field = nightdark.starField(c.field.seed);
+    expect(field).toHaveLength(c.field.count);
+    expect(
+      differences(
+        c.field.stars,
+        field.filter((_, k) => k % 100 === 0),
+      ),
+    ).toEqual([]);
+    expect(differences(c.shells, nightdark.shells(8, 0.5))).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const page = c.setups[0].setup as nightdark.Setup;
+    const refused = (change: Partial<nightdark.Setup>) => () => nightdark.figures({ ...page, ...change });
+    expect(refused({ place: "sea" as nightdark.Place })).toThrow(/the forest or into the sky/);
+    expect(refused({ stars: "none" as nightdark.Stars })).toThrow(/as Kelvin had them/);
+    for (const trees_ha of [99, 1501, Number.NaN]) expect(refused({ trees_ha })).toThrow(/100 to 1500 trees/);
+    expect(refused({ trunk_cm: 9 })).toThrow(/10 to 80 cm/);
+    expect(refused({ depth_m: 301 })).toThrow(/5 to 300 m/);
+    expect(refused({ years: 1e27 })).toThrow(/10⁹ to 10²⁶ years/);
+    for (const seed of [-1, 0.5, 2 ** 32]) expect(refused({ seed })).toThrow(/below 2³²/);
+  });
+});
+
+describe("the port of the day longer than the year (mercury)", () => {
+  const c = cases.mercury;
+
+  it("keeps the engine's constants, days and skies", () => {
+    expectEngineConstants([mercury], c.constants);
+    for (const k of c.skies) {
+      expect(differences(k.figures, mercury.figures(k.setup as mercury.Setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+    const days = c.days.map(([turns]) => [turns, mercury.dayYears(turns as number)]);
+    expect(differences(c.days, days)).toEqual([]);
+    expect(
+      differences(
+        c.rounds,
+        c.rounds.map(([lap]) => [lap, mercury.rounds(0.2056, lap)]),
+      ),
+    ).toEqual([]);
+    expect(
+      differences(
+        c.angles,
+        c.angles.map(([lap]) => [lap, mercury.sunAngleDeg(1.5, 0.2056, "east", lap)]),
+      ),
+    ).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: mercury.Setup = { body: "mercury", turns: 1.5, e: 0.2056, place: "noon", laps: 0 };
+    const refused = (change: Partial<mercury.Setup>) => () => mercury.figures({ ...start, ...change });
+    for (const turns of [-2.1, 4.1, NaN]) expect(refused({ turns })).toThrow(/-2 to 4 times/);
+    for (const e of [-0.1, 0.41]) expect(refused({ e })).toThrow(/0 to 0.4/);
+    for (const laps of [-0.1, 2.1]) expect(refused({ laps })).toThrow(/0 to 2 laps/);
+    expect(refused({ body: "earth" as mercury.Body })).toThrow(/Mercury's or Venus's/);
+    expect(refused({ place: "pole" as mercury.Place })).toThrow(/one stands/);
   });
 });
 
@@ -20545,5 +21087,1025 @@ describe("the port of the crowd tested twice (regression)", () => {
     expect(() => regression.less(60, 2)).toThrow(/the skill's share/);
     expect(() => regression.doubt({ ...page, share: 0.3 })).toThrow(/the share picked/);
     expect(() => regression.backwards({ ...page, people: 10 })).toThrow(/a crowd is one of/);
+  });
+});
+
+describe("the port of the gaps that Jupiter sweeps (kirkwood)", () => {
+  const c = cases.kirkwood;
+
+  it("keeps the engine's constants, the asteroids counted and the gaps' places", () => {
+    // These the port keeps to itself; the runs below, held bit for bit, would show a changed one.
+    const kept = ["SUN", "JUPITER_MASS", "JUPITER_NEAR_AU", "STEPS_YEAR", "GAP_FIRST", "GAP_LAST"];
+    expectEngineConstants([kirkwood], c.constants, kept);
+    const places = kirkwood.GAPS.map(([p, q]) => kirkwood.resonanceAu(p, q));
+    expect(differences(c.places, places)).toEqual([]);
+  });
+
+  it("carries the bodies to the very bit where the engine does, or a chaotic path would be another", () => {
+    for (const run of c.runs) {
+      const setup = run.setup as kirkwood.Setup;
+      let swarm = kirkwood.begin(setup);
+      for (let k = 0; k < run.leaps; k++) swarm = kirkwood.leap(swarm, setup.mass);
+      const states = swarm.bodies.filter((_, i) => i % 4 === 0).map((b) => [b.x, b.y, b.u, b.v, b.lost]);
+      expect(states, JSON.stringify(setup)).toEqual(run.bodies);
+      expect(differences(run.figures, kirkwood.figures(setup, swarm)), JSON.stringify(setup)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const page = c.runs[0].setup as kirkwood.Setup;
+    const refused = (change: Partial<kirkwood.Setup>) => () => kirkwood.begin({ ...page, ...change });
+    for (const start_e of [-0.1, 0.21, NaN]) expect(refused({ start_e })).toThrow(/0 to 0\.2/);
+    expect(refused({ side: "up" as kirkwood.Side })).toThrow(/same side/);
+    for (const mass of [-1, 2.1, NaN]) expect(refused({ mass })).toThrow(/2 times its mass/);
+    for (const follow_au of [2.09, 3.31, 2.505, NaN]) expect(refused({ follow_au })).toThrow(/2\.10 to 3\.30/);
+  });
+});
+
+describe("the port of the star that tells how far it is (cepheid)", () => {
+  const c = cases.cepheid;
+
+  it("keeps the engine's constants: the law, the two kinds, the stars, Leavitt's table, the bounds", () => {
+    expectEngineConstants([cepheid], c.constants);
+  });
+
+  it("answers every star's figures, the drawn light and size, the scatter and Leavitt's lines as the engine does", () => {
+    for (const row of c.stars) {
+      const setup = row.setup as cepheid.Setup;
+      expect(differences(row.figures, cepheid.figures(setup)), JSON.stringify(setup)).toEqual([]);
+    }
+    const first = c.stars[0].setup as cepheid.Setup;
+    const light = c.light.map(([day]) => [
+      day,
+      cepheid.brightness(first, day),
+      cepheid.figures({ ...first, day }).size,
+    ]);
+    expect(differences(c.light, light)).toEqual([]);
+    const { spread_ly, distance_ly } = cepheid.figures(first);
+    expect(5 * Math.log10(1 + spread_ly / distance_ly)).toBeCloseTo(c.scatter_mag, 10);
+    expect(differences(c.lines, [cepheid.leavittLine(1), cepheid.leavittLine(2)])).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const page = c.stars[0].setup as cepheid.Setup;
+    const refused = (change: Partial<cepheid.Setup>) => () => cepheid.figures({ ...page, ...change });
+    for (const read_d of [0.5, 131, NaN]) expect(refused({ read_d })).toThrow(/a period is 1 to 130 days/);
+    expect(refused({ period_d: 0 })).toThrow(/a period is/);
+    for (const seen_mag of [-1, 31]) expect(refused({ seen_mag })).toThrow(/a star is seen/);
+    for (const range_mag of [-0.1, 2.1]) expect(refused({ range_mag })).toThrow(/the light swings/);
+    for (const dust_mag of [-0.1, 3.1]) expect(refused({ dust_mag })).toThrow(/the dust takes/);
+    expect(refused({ kind: "third" as cepheid.Kind })).toThrow(/the kind is one of/);
+    for (const day of [-1, 1001, NaN]) expect(refused({ day })).toThrow(/the day is/);
+  });
+});
+
+describe("the port of the oil drops (millikan)", () => {
+  const c = cases.millikan;
+  const AIRS = ["1936", "1913"] as const;
+
+  it("keeps the engine's constants and holds its drops", () => {
+    expectEngineConstants([millikan], c.constants);
+    for (const k of c.drops) {
+      expect(differences(k.figures, millikan.figures(k.setup as millikan.Setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+  });
+
+  it("draws the engine's series, times it, reckons it and finds its helpings", () => {
+    for (const s of c.series) {
+      const drawn = millikan.drops(s.seed);
+      expect(differences(s.drops, drawn), `seed ${s.seed}`).toEqual([]);
+      const notes = drawn.map(millikan.held);
+      expect(differences(s.notes, notes), `seed ${s.seed}`).toEqual([]);
+      const uncorrected = notes.map((note) => millikan.reckon(note, "1936", false));
+      expect(differences(s.uncorrected, uncorrected), `seed ${s.seed}`).toEqual([]);
+      for (const air of AIRS) {
+        const told = notes.map((note) => millikan.reckon(note, air));
+        expect(differences(s.told[air], told), `seed ${s.seed}, ${air}`).toEqual([]);
+        const helpings = told.map((_, k) => millikan.helpingC(told.slice(0, k + 1).map((r) => r.charge_c)));
+        expect(differences(s.helpings[air], helpings), `seed ${s.seed}, ${air}`).toEqual([]);
+      }
+    }
+    const strangers = c.strangers as [number[], number | null][];
+    const found = strangers.map(([charges]) => [charges, millikan.helpingC(charges)]);
+    expect(differences(strangers, found)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: millikan.Setup = { radius_um: 1.54, units: 4, volts: 2000, air: "1936" };
+    const refused = (change: Partial<millikan.Setup>) => () => millikan.figures({ ...start, ...change });
+    for (const radius_um of [0.9, NaN]) expect(refused({ radius_um })).toThrow(/1 to 2.5/);
+    for (const units of [0, 2.5]) expect(refused({ units })).toThrow(/1 to 20/);
+    for (const volts of [-1, 5301]) expect(refused({ volts })).toThrow(/0 to 5300/);
+    expect(refused({ air: "2000" as millikan.Air })).toThrow(/1936 or of 1913/);
+    expect(() => millikan.reckon({ volts: 0, fall_s: 30 }, "1936")).toThrow(/above naught/);
+    expect(() => millikan.drops(-1)).toThrow(/whole number/);
+  });
+});
+
+describe("the port of two on the ice and a rope (tugofwar)", () => {
+  const c = cases.tugofwar;
+
+  it("finds the engine's figures on every ground, and where the two are", () => {
+    expectEngineConstants([tugofwar], c.constants);
+    for (const k of c.pulls) {
+      const setup = k.setup as tugofwar.Setup;
+      expect(differences(k.figures, tugofwar.figures(setup)), JSON.stringify(setup)).toEqual([]);
+    }
+    for (const [setup, seconds, places] of c.places as [tugofwar.Setup, number, number[]][]) {
+      expect(differences(places, tugofwar.places(setup, seconds)), JSON.stringify([setup, seconds])).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start = c.pulls[0].setup as tugofwar.Setup;
+    const refused = (change: Partial<tugofwar.Setup>) => () => tugofwar.figures({ ...start, ...change });
+    for (const left_kg of [29, 121, NaN]) expect(refused({ left_kg })).toThrow(/30 to 120 kg/);
+    expect(refused({ right_kg: 121 })).toThrow(/30 to 120 kg/);
+    for (const gap_m of [1.9, 21]) expect(refused({ gap_m })).toThrow(/2 to 20 m/);
+    for (const pull_n of [0, 1101]) expect(refused({ pull_n })).toThrow(/1 to 1100/);
+    expect(refused({ hauler: "nobody" as tugofwar.Hauler })).toThrow(/hauled in by one of/);
+    expect(refused({ floor_left: "sand" as tugofwar.Floor })).toThrow(/the ground is one of/);
+    expect(refused({ floor_right: "sand" as tugofwar.Floor })).toThrow(/the ground is one of/);
+    expect(() => tugofwar.places(start, -1)).toThrow(/naught or more/);
+  });
+});
+
+describe("the port of the three falling cabins (weightless)", () => {
+  const c = cases.weightless;
+
+  it("finds the engine's figures in the lift, the aeroplane and on the rail", () => {
+    expectEngineConstants([weightless], c.constants);
+    for (const k of c.cabins) {
+      const setup = k.setup as weightless.Setup;
+      expect(differences(k.figures, weightless.figures(setup)), JSON.stringify(setup)).toEqual([]);
+    }
+    for (const [height, g] of c.gravity) expect(weightless.gravity(height)).toBeCloseTo(g, 12);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start = c.cabins[0].setup as weightless.Setup;
+    const refused = (change: Partial<weightless.Setup>) => () => weightless.figures({ ...start, ...change });
+    expect(refused({ cabin: "train" as weightless.Cabin })).toThrow(/the cabin is one of/);
+    for (const accel_m_s2 of [-3.1, 9.83, NaN]) expect(refused({ accel_m_s2 })).toThrow(/gathers speed/);
+    for (const climb_m_s of [19, 151]) expect(refused({ climb_m_s })).toThrow(/20 to 150/);
+    for (const second of [-1, 48]) expect(refused({ climb_m_s: 104, second })).toThrow(/within the flight/);
+    for (const height_km of [-1, 2001]) expect(refused({ height_km })).toThrow(/0 to 2000 km/);
+    for (const speed_km_s of [-1, 9.1]) expect(refused({ speed_km_s })).toThrow(/0 to 9 km/);
+    expect(() => weightless.gravity(-1)).toThrow(/naught or more/);
+  });
+});
+
+describe("the port of the five Lagrange points (lagrange)", () => {
+  const c = cases.lagrange;
+
+  it("has the engine's constants", () => {
+    expectEngineConstants([lagrange], c.constants);
+  });
+
+  it("lets the probe go as the engine does, with the sideways force and without", () => {
+    for (const k of c.runs) {
+      const setup = k.setup as lagrange.Setup;
+      const name = JSON.stringify(setup);
+      expect(differences(k.figures, lagrange.figures(setup)), name).toEqual([]);
+      k.ways.forEach((stored, i) => {
+        const way = lagrange.run(setup, i === 0);
+        expect([way.path.length, way.left], name).toEqual([stored.length, stored.left]);
+        const every = Math.max(1, Math.floor(way.path.length / 24));
+        const kept = way.path.filter((_, n) => n % every === 0);
+        expect(differences(stored.path, kept), name).toEqual([]);
+      });
+    }
+    for (const [angle, height] of c.ground) expect(lagrange.ground(angle)).toBeCloseTo(height, 12);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const page: lagrange.Setup = { pair: "earth", ratio: 332_946.0487, point: "L2", offset_pct: 1 };
+    const refused = (change: Partial<lagrange.Setup>) => () => lagrange.figures({ ...page, ...change });
+    expect(refused({ pair: "mars" as lagrange.Pair })).toThrow(/sun and earth/);
+    for (const ratio of [9, 2e6, Number.NaN]) expect(refused({ ratio })).toThrow(/10 to 1,000,000 times/);
+    expect(refused({ point: "L6" as lagrange.Point })).toThrow(/L1 to L5/);
+    for (const offset_pct of [-0.1, 21]) expect(refused({ offset_pct })).toThrow(/naught to 20 hundredths/);
+    for (const angle of [0, 7]) expect(() => lagrange.ground(angle)).toThrow(/once round/);
+  });
+});
+
+describe("the port of the tone of two black holes (chirp)", () => {
+  const c = cases.chirp;
+
+  it("holds the engine's constants, and says of every pair and moment what the engine says", () => {
+    expectEngineConstants([chirp], c.constants);
+    for (const { setup, figures } of c.setups) {
+      expect(differences(figures, chirp.figures(setup)), JSON.stringify(setup)).toEqual([]);
+    }
+  });
+
+  it("finds the tone at a time before the end, and the time and the waves from the tone", () => {
+    for (const [mass, hz, left, waves] of c.moments) {
+      expect(differences([left, waves], [chirp.timeToZeroS(mass, hz), chirp.wavesToZero(mass, hz)])).toEqual([]);
+      expect(chirp.hzBefore(mass, left) / hz).toBeCloseTo(1, 9);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<chirp.Setup>) => () =>
+      chirp.figures({ mass_1_sun: 39.2, mass_2_sun: 31.6, distance_mly: 1337, hz: 35, ...change });
+    for (const mass of [0.9, 101, NaN]) {
+      expect(refused({ mass_1_sun: mass })).toThrow(/1 to 100 suns/);
+      expect(refused({ mass_2_sun: mass })).toThrow(/1 to 100 suns/);
+    }
+    for (const distance_mly of [49, 5001, NaN]) expect(refused({ distance_mly })).toThrow(/50 to 5000 million/);
+    for (const hz of [19.9, 324, NaN]) expect(refused({ hz })).toThrow(/at which the bodies touch/);
+  });
+});
+
+describe("the port of the star that trembles (wobble)", () => {
+  const c = cases.wobble;
+
+  it("has the engine's constants and planets", () => {
+    expectEngineConstants([wobble], c.constants);
+    const worlds = Object.fromEntries(wobble.WORLD_NAMES.map((name) => [name, wobble.world(name, 1)]));
+    expect(differences(c.worlds, worlds)).toEqual([]);
+  });
+
+  it("moves every star, reads its nights and finds the wave in them as the engine does", () => {
+    for (const k of c.pairs) {
+      const pair: wobble.Pair = k.pair;
+      const name = JSON.stringify(pair);
+      expect(differences(k.figures, wobble.figures(pair)), name).toEqual([]);
+      const motion = k.motion.map(([day]) => [day, ...wobble.place(pair, day), wobble.velocity(pair, day)]);
+      expect(differences(k.motion, motion), name).toEqual([]);
+      const read = wobble.readings(pair, k.nights);
+      expect(differences(k.readings, read), name).toEqual([]);
+      const waves = k.waves.slice(0, 3).map((w) => wobble.fit(read, w.period_days, pair.error_m_s));
+      waves.push(wobble.search(read, wobble.gapNights(pair), pair.error_m_s));
+      expect(differences(k.waves, waves), name).toEqual([]);
+      expect(
+        differences(
+          k.chances,
+          waves.map((w) => wobble.chance(w.strength, k.nights)),
+        ),
+        name,
+      ).toEqual([]);
+    }
+    const least = c.least.map(([m, speed, days]) => [m, speed, days, wobble.leastMass(m, speed, days)]);
+    expect(differences(c.least, least)).toEqual([]);
+    const shifts = c.shifts.map(([nm, v]) => [nm, v, wobble.shiftNm(nm, v)]);
+    expect(differences(c.shifts, shifts)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<wobble.Pair>) => () =>
+      wobble.figures({ ...wobble.world("pegasi", 13), ...change });
+    for (const star_mass of [0.04, 6, NaN]) expect(refused({ star_mass })).toThrow(/a star has 0.05 to 5/);
+    for (const mass of [0, 21]) expect(refused({ mass })).toThrow(/a planet has 0.001 to 20/);
+    for (const period_days of [2, 5001]) expect(refused({ period_days })).toThrow(/a year lasts 3 to 5000 days/);
+    for (const eccentricity of [-0.1, 0.96]) expect(refused({ eccentricity })).toThrow(/eccentricity is 0 to 0.95/);
+    expect(refused({ omega_deg: 361 })).toThrow(/nearest point/);
+    for (const incline_deg of [-1, 91]) expect(refused({ incline_deg })).toThrow(/tilted by 0 to 90°/);
+    for (const error_m_s of [0, 101]) expect(refused({ error_m_s })).toThrow(/error is 0.05 to 100/);
+    for (const nights of [-1, 601]) {
+      expect(() => wobble.readings(wobble.world("pegasi", 13), nights)).toThrow(/0 to 600 nights/);
+    }
+    for (const trial of [0, NaN]) expect(() => wobble.fit([], trial, 13)).toThrow(/longer than naught/);
+  });
+});
+
+describe("the mobile's port (mobile)", () => {
+  const c = cases.mobile;
+
+  it("hangs every mobile as the engine does", () => {
+    expectEngineConstants([mobile], c.constants);
+    for (const { mobile: hung, figures } of c.mobiles) {
+      expect(differences(figures, mobile.figures(hung)), JSON.stringify(hung)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const page: mobile.Mobile = c.mobiles[0].mobile;
+    const refused = (change: Partial<mobile.Mobile>) => () => mobile.figures({ ...page, ...change });
+    for (const leaves_g of [
+      [2, 4, 2, 3],
+      [0, 4, 2, 3, 1],
+      [NaN, 4, 2, 3, 1],
+    ]) {
+      expect(refused({ leaves_g })).toThrow(/five leaves/);
+    }
+    for (const threads_cm of [
+      [20, 12, 16],
+      [20, 19, 16, 3],
+      [-1, 12, 16, 3],
+    ]) {
+      expect(refused({ threads_cm })).toThrow(/four threads/);
+    }
+    for (const bail_cm of [0, 13]) expect(refused({ bail_cm })).toThrow(/bail stands/);
+    for (const rod_g_per_cm of [-0.1, 0.3]) expect(refused({ rod_g_per_cm })).toThrow(/centimetre of rod/);
+  });
+});
+
+describe("the twisting somersault's port (twist)", () => {
+  const c = cases.twist;
+
+  it("swings, tilts and twists as the engine does, at every moment of the flight", () => {
+    expectEngineConstants([twist], c.constants);
+    for (const { diver, figures, moments } of c.dives) {
+      const name = JSON.stringify(diver);
+      expect(differences(figures, twist.figures(diver)), name).toEqual([]);
+      const way = twist.dive(diver);
+      expect(
+        differences(
+          moments,
+          moments.map((m) => twist.at(way, m.t_s)),
+        ),
+        name,
+      ).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const page: twist.Diver = c.dives[0].diver;
+    const refused = (change: Partial<twist.Diver>) => () => twist.dive({ ...page, ...change });
+    for (const rate_per_s of [0.4, 1.6, NaN]) expect(refused({ rate_per_s })).toThrow(/0.5 to 1.5 turns/);
+    for (const swing_deg of [9, 91]) expect(refused({ swing_deg })).toThrow(/10 to 90 degrees/);
+    for (const swing_s of [0, 0.6]) expect(refused({ swing_s })).toThrow(/0.05 to 0.5 seconds/);
+    for (const back_twists of [0, 4.5]) expect(refused({ back_twists })).toThrow(/half a twist to 4/);
+    for (const t of [-0.1, 1.6, NaN]) expect(() => twist.at(twist.dive(page), t)).toThrow(/a moment of the flight/);
+  });
+});
+
+describe("the port of the twinkling star (twinkle)", () => {
+  const c = cases.twinkle;
+  const page: twinkle.Setup = c.skies[0].setup;
+
+  it("has the engine's constants, figures and round openings", () => {
+    expectEngineConstants([twinkle], c.constants);
+    for (const k of c.skies) {
+      expect(differences(k.figures, twinkle.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+    const openings = c.airy.map(([x]) => [x, twinkle.airy(x)]);
+    expect(differences(c.airy, openings)).toEqual([]);
+  });
+
+  it("draws the same waves, their light over time and the ground as the engine does", () => {
+    const pattern = twinkle.waves(page, 1);
+    const kept = pattern.filter((_, i) => i % 8 === 0);
+    expect(differences(c.waves, kept)).toEqual([]);
+    const seen = c.seen.map(([t]) => [t, twinkle.seen(pattern, t, false), twinkle.seen(pattern, t, true)]);
+    expect(differences(c.seen, seen)).toEqual([]);
+    const ground = [false, true].map((disc) => [disc, twinkle.ground(pattern, 0.01, disc, 6, 4, 0.02)]);
+    expect(differences(c.ground, ground)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<twinkle.Setup>) => () => twinkle.figures({ ...page, ...change });
+    for (const size_arcsec of [0.004, 67, NaN]) expect(refused({ size_arcsec })).toThrow(/0.005 to 66 arcseconds/);
+    for (const altitude_deg of [19, 91]) expect(refused({ altitude_deg })).toThrow(/20 to 90 degrees/);
+    for (const aperture_m of [0.001, 2.1]) expect(refused({ aperture_m })).toThrow(/2 mm to 2 m/);
+    for (const fried_m of [0.2, 1.6]) expect(refused({ fried_m })).toThrow(/0.25 to 1.5 m/);
+    for (const seed of [-1, 0.5]) expect(() => twinkle.waves(page, seed)).toThrow(/a seed is a whole number/);
+    expect(() => twinkle.ground([], 0, false, 0, 4, 0.02)).toThrow(/ground needs cells/);
+  });
+});
+
+describe("the port of the channel that carries the whale's song (whalesong)", () => {
+  const c = cases.whalesong;
+  const page: whalesong.Setup = c.setups[0].setup;
+
+  it("has the engine's bounds, its sea and every sea's figures", () => {
+    expectEngineConstants([whalesong], c.constants);
+    const speeds = c.speeds.map(([t, z]) => [t, z, whalesong.speed(t, z)]);
+    expect(differences(c.speeds, speeds)).toEqual([]);
+    for (const k of c.setups) {
+      expect(differences(k.figures, whalesong.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+  });
+
+  it("bends the same rays, to the same ends", () => {
+    for (const { setup, ray } of c.setups) {
+      const drawn = whalesong.trace(setup, setup.launch_deg);
+      const all = drawn.xs_km.map((x, i) => [x, drawn.zs_m[i], drawn.ts_s[i]]);
+      const kept = { end: drawn.end, points: all.filter((_, i) => i % 50 === 0), last: all[all.length - 1] };
+      expect(differences(ray, kept), JSON.stringify(setup)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<whalesong.Setup>) => () => whalesong.figures({ ...page, ...change });
+    for (const surface_c of [1.9, 30.1, NaN]) expect(refused({ surface_c })).toThrow(/2 to 30 °C/);
+    for (const source_m of [9, 4001]) expect(refused({ source_m })).toThrow(/10 to 4000 m/);
+    for (const launch_deg of [-15.1, 15.1]) expect(refused({ launch_deg })).toThrow(/-15 to 15 degrees/);
+    for (const range_km of [99, 15_001]) expect(refused({ range_km })).toThrow(/100 to 15000 km/);
+    expect(() => whalesong.trace(page, 16)).toThrow(/-15 to 15 degrees/);
+  });
+});
+
+describe("the port of the rain that comes from ahead (aberration)", () => {
+  const c = cases.aberration;
+  const page = c.stars.eltanin as aberration.Setup;
+
+  it("has the engine's bounds and stars", () => {
+    expectEngineConstants([aberration], c.constants);
+    expect(Object.keys(c.stars)).toEqual([...aberration.STAR_NAMES]);
+    for (const name of aberration.STAR_NAMES) {
+      expect(differences(c.stars[name], aberration.star(name)), name).toEqual([]);
+    }
+  });
+
+  it("finds every star's places over the year, the parallax's and the page's figures as the engine does", () => {
+    for (const k of c.setups) {
+      const setup = k.setup as aberration.Setup;
+      const name = JSON.stringify(setup);
+      expect(differences(k.figures, aberration.figures(setup)), name).toEqual([]);
+      const places = k.places.map(([day]) => [
+        day,
+        ...aberration.place(setup, day),
+        ...aberration.parallaxPlace(setup, day),
+      ]);
+      expect(differences(k.places, places), name).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<aberration.Setup>) => () => aberration.figures({ ...page, ...change });
+    expect(refused({ lon_deg: 361 })).toThrow(/longitude is 0 to 360/);
+    expect(refused({ lat_deg: -91 })).toThrow(/latitude is -90 to 90/);
+    expect(refused({ parallax_mas: 0 })).toThrow(/parallax is 1 to 1000/);
+    expect(refused({ day: 367 })).toThrow(/day of the year is 0 to 366/);
+    for (const speed_km_s of [-1, 46, NaN]) expect(refused({ speed_km_s })).toThrow(/earth's speed is 0 to 45/);
+    expect(refused({ walk_m_s: 11 })).toThrow(/walker's speed is 0 to 10/);
+    expect(refused({ rain_m_s: 0 })).toThrow(/rain's speed is 3 to 10/);
+  });
+});
+
+describe("the port of the reaction that runs back (lechatelier)", () => {
+  const c = cases.lechatelier;
+
+  it("keeps the engine's constants and follows its gas, pressed and let go", () => {
+    expectEngineConstants([lechatelier], c.constants);
+    for (const { kelvins, moments } of c.runs) {
+      const run = lechatelier.course(moments[0].setup);
+      const tenth = run.kelvins.filter((_, i) => i % 10 === 0);
+      expect(differences(kelvins, tenth), JSON.stringify(moments[0].setup)).toEqual([]);
+      for (const { setup, figures } of moments) {
+        expect(differences(figures, lechatelier.figures(setup, run)), JSON.stringify(setup)).toEqual([]);
+      }
+    }
+  });
+
+  it("mixes and colours the gas as the engine does", () => {
+    const mixtures = c.mixtures.map(([kelvin, units]) => [kelvin, units, ...lechatelier.mixture(kelvin, units)]);
+    expect(differences(c.mixtures, mixtures)).toEqual([]);
+    const colours = c.colours.map(([single, cm]) => [single, cm, ...lechatelier.colourThrough(single, cm)]);
+    expect(differences(c.colours, colours)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: lechatelier.Setup = { volume: 0.5, press_s: 0.2, wall_c: 25, release: false, seconds: 0 };
+    const refused = (change: Partial<lechatelier.Setup>) => () => lechatelier.course({ ...start, ...change });
+    for (const volume of [0.39, 0.91, NaN]) expect(refused({ volume })).toThrow(/0.4 to 0.9 of its volume/);
+    for (const press_s of [0.1, 11]) expect(refused({ press_s })).toThrow(/0.2 to 10 s/);
+    for (const wall_c of [14, 81]) expect(refused({ wall_c })).toThrow(/15 to 80 °C/);
+    for (const seconds of [-0.1, 10.3]) expect(refused({ seconds })).toThrow(/until 10 s after/);
+  });
+});
+
+describe("the port of the clock made of two clocks (zircon)", () => {
+  const c = cases.zircon;
+
+  it("holds the engine's constants, and says of every crystal and measured spot what the engine says", () => {
+    expectEngineConstants([zircon], c.constants);
+    for (const { setup, figures } of c.setups) {
+      expect(differences(figures, zircon.figures(setup)), JSON.stringify(setup)).toEqual([]);
+    }
+    for (const { name, spot, figures } of c.spots) {
+      expect(differences(figures, zircon.sample(name as zircon.SampleName, spot)), `${name} ${spot}`).toEqual([]);
+    }
+    for (const { name, myr } of c.means) {
+      expect(differences(myr, zircon.meanLeadAgeMyr(name as zircon.SampleName)), name).toEqual([]);
+    }
+    expect(differences(c.meteorites_myr, zircon.meteoriteAgeMyr())).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<zircon.Setup>) => () =>
+      zircon.figures({ age_myr: 3000, loss_myr: 1000, lost: 0.5, now_myr: 0, ...change });
+    for (const age_myr of [99, 4551, NaN]) expect(refused({ age_myr })).toThrow(/100 to 4550 million/);
+    for (const loss_myr of [-1, 3001, NaN]) expect(refused({ loss_myr })).toThrow(/between the crystal's birth/);
+    for (const now_myr of [-1, 3001, NaN]) expect(refused({ now_myr })).toThrow(/between the crystal's birth/);
+    for (const lost of [-0.1, 1.1, NaN]) expect(refused({ lost })).toThrow(/a share of 0 to 1/);
+    for (const spot of [-1, 4]) expect(() => zircon.sample("vermont", spot)).toThrow(/a measured spot/);
+  });
+});
+
+describe("the port of the shirt that shines brighter than white (fluorescence)", () => {
+  const c = cases.fluorescence;
+
+  it("has the engine's constants and dyes, and sees every thing under every lamp as the engine does", () => {
+    expectEngineConstants([fluorescence], c.constants);
+    for (const k of c.setups) {
+      const setup = k.setup as fluorescence.Setup;
+      const name = JSON.stringify(setup);
+      expect(differences(k.figures, fluorescence.figures(setup)), name).toEqual([]);
+      expect(close(fluorescence.absorbs(setup.thing, setup.lamp_nm), k.absorbs), name).toBe(true);
+      expect(close(fluorescence.returned(setup.thing, setup.lamp_nm), k.returned), name).toBe(true);
+    }
+  });
+
+  it("brightens the shirt in daylight as the engine does", () => {
+    for (const { strength, shirt } of c.shirts) {
+      expect(differences(shirt, fluorescence.byDay(strength)), String(strength)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const sock = { thing: "sock", lamp_nm: 365 } as unknown as fluorescence.Setup;
+    expect(() => fluorescence.figures(sock)).toThrow(/the thing is one of/);
+    for (const lamp_nm of [299, 651, NaN]) {
+      expect(() => fluorescence.figures({ thing: "tonic", lamp_nm })).toThrow(/300 to 650 nm/);
+    }
+    for (const strength of [-0.1, 3.1, NaN]) {
+      expect(() => fluorescence.byDay(strength)).toThrow(/absorbance is 0 to 3/);
+    }
+  });
+});
+
+describe("the port of the pinch of salt that turns the flame yellow (flamecolour)", () => {
+  const c = cases.flamecolour;
+
+  it("holds the engine's bounds, and lights every flame and glass as the engine does", () => {
+    expectEngineConstants([flamecolour], c.constants);
+    for (const k of c.looks) {
+      const look = k.look as flamecolour.Look;
+      const name = JSON.stringify(look);
+      expect(differences(k.figures, flamecolour.figures(look)), name).toEqual([]);
+      const light = flamecolour.bare(look);
+      expect(differences(k.bare, light), name).toEqual([]);
+      expect(differences(k.behind, flamecolour.behind(light, look.panes)), name).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<flamecolour.Look>) => () =>
+      flamecolour.figures({ metal: "copper", sodium: 0, panes: 0, kelvin: 1800, ...change });
+    expect(refused({ metal: "gold" as flamecolour.Metal })).toThrow(/one of the eight/);
+    for (const sodium of [-0.1, 1, NaN]) expect(refused({ sodium })).toThrow(/0 to 0.999/);
+    for (const panes of [-1, 17, 1.5]) expect(refused({ panes })).toThrow(/whole panes/);
+    for (const kelvin of [1400, 2701, NaN]) expect(refused({ kelvin })).toThrow(/1500 to 2700/);
+  });
+});
+
+describe("the port of the octave that melts together (consonance)", () => {
+  const c = cases.consonance;
+
+  it("draws every tone's curve with its dips, and grates and meets as the engine does", () => {
+    expectEngineConstants([consonance], c.constants);
+    expect(consonance.TONE_NAMES).toEqual(Object.keys(consonance.TONES));
+    for (const run of c.runs) {
+      const curve = consonance.curve(run.tone as consonance.Tone, run.lower_hz);
+      expect(differences(run.curve, curve), `${run.tone} ${run.lower_hz}`).toEqual([]);
+      for (const k of run.figures) {
+        const got = consonance.figures(k.setup as consonance.Setup, curve);
+        expect(differences(k.figures, got), JSON.stringify(k.setup)).toEqual([]);
+      }
+    }
+  });
+
+  it("tells an interval on a dip from one beside it, and a meeting from a hollow", () => {
+    const { dips } = consonance.curve("harmonic", 262);
+    expect(consonance.coincide(dips, 702)).toMatchObject({ lower: 3, upper: 2 });
+    expect(consonance.coincide(dips, 704)).toBeNull();
+    const hollow = dips.find((dip) => dip.lower === 0);
+    expect(hollow && consonance.coincide(dips, hollow.cents)).toBeNull();
+    expect(consonance.strengths("bar")).toHaveLength(4);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: consonance.Setup = { tone: "harmonic", cents: 100, lower_hz: 262 };
+    const curve = consonance.curve("harmonic", 262);
+    const refused = (change: Partial<consonance.Setup>) => () => consonance.figures({ ...start, ...change }, curve);
+    expect(refused({ tone: "bell" as consonance.Tone })).toThrow(/one of pure, harmonic/);
+    for (const cents of [-1, 1351, NaN]) expect(refused({ cents })).toThrow(/0 to 1350 cents/);
+    for (const hz of [109, 441, NaN]) expect(() => consonance.curve("harmonic", hz)).toThrow(/110 to 440 Hz/);
+  });
+});
+
+describe("the port of the jet that bends (polarwater)", () => {
+  const c = cases.polarwater;
+
+  it("has the engine's bounds and liquids", () => {
+    expectEngineConstants([polarwater], c.constants);
+    expect(Object.keys(c.liquids)).toEqual([...polarwater.LIQUID_NAMES]);
+    for (const name of polarwater.LIQUID_NAMES) {
+      expect(differences(c.liquids[name], polarwater.liquid(name)), name).toEqual([]);
+    }
+  });
+
+  it("bends every jet as the engine does, with the page's figures", () => {
+    for (const k of c.setups) {
+      const setup = k.setup as polarwater.Setup;
+      const name = JSON.stringify(setup);
+      expect(differences(k.figures, polarwater.figures(setup)), name).toEqual([]);
+      expect(differences(k.path, polarwater.fall(setup)), name).toEqual([]);
+      expect(close(polarwater.share(setup.log_sigma), k.share), name).toBe(true);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const tap = c.liquids.tap as polarwater.Setup;
+    const refused = (change: Partial<polarwater.Setup>) => () => polarwater.figures({ ...tap, ...change });
+    expect(refused({ eps: 0.5 })).toThrow(/permittivity is 1 to 200/);
+    expect(refused({ density: 600 })).toThrow(/density is 700 to 2000/);
+    expect(refused({ log_sigma: 0 })).toThrow(/power of ten is -12 to -1/);
+    for (const charge_nc of [-21, 21, NaN]) expect(refused({ charge_nc })).toThrow(/comb's charge is -20 to 20/);
+    expect(refused({ distance_cm: 2 })).toThrow(/comb's distance is 3 to 15/);
+    expect(() => polarwater.fall({ ...tap, distance_cm: 16 })).toThrow(/comb's distance/);
+  });
+});
+
+describe("the port of the ship that rolls in waves from ahead (rolling)", () => {
+  const c = cases.rolling;
+
+  it("keeps the engine's constants, figures and rolls, changed on the way too", () => {
+    expectEngineConstants([rolling], c.constants);
+    expect(differences(c.first, rolling.FIRST)).toEqual([]);
+    expect(c.runs[0].voyage).toEqual(rolling.START);
+    for (const k of c.runs) {
+      const name = JSON.stringify(k.voyage);
+      expect(differences(k.figures, rolling.figures(k.voyage)), name).toEqual([]);
+      const first = rolling.advance(k.voyage, rolling.FIRST, 40);
+      const second = rolling.advance(k.voyage, first, 2000);
+      const third = rolling.advance(k.voyage, second, 1500);
+      const fourth = rolling.advance({ ...k.voyage, speed_kn: 12 }, third, 1000);
+      expect(differences(k.rolls, [first, second, third, fourth]), name).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const { voyage } = c.runs[0];
+    const refused = (change: Partial<rolling.Voyage>) => () => rolling.figures({ ...voyage, ...change });
+    for (const speed_kn of [-1, 25.1, NaN]) expect(refused({ speed_kn })).toThrow(/0 to 25/);
+    expect(refused({ heading_deg: 61 })).toThrow(/0 to 60/);
+    expect(refused({ wave_s: 10 })).toThrow(/10.5 to 17/);
+    expect(refused({ wave_m: 15.1 })).toThrow(/0 to 15/);
+    expect(refused({ roll_s: 21 })).toThrow(/22 to 34/);
+    expect(() => rolling.advance({ ...voyage, damping: 0.2 }, rolling.FIRST, 1)).toThrow(/critical/);
+  });
+});
+
+describe("the port of the radio's knob (radio)", () => {
+  const c = cases.radio;
+
+  it("holds the engine's constants, and says of every place of the knob what the engine says", () => {
+    expectEngineConstants([radio], c.constants);
+    for (const k of c.setups) {
+      expect(differences(k.figures, radio.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+  });
+
+  it("swings under any wave, and follows a station's notes, as the engine does", () => {
+    for (const [setup, khz, share] of c.shares) {
+      expect(close(radio.share(setup as radio.Setup, khz as number), share as number), `${khz}`).toBe(true);
+    }
+    for (const [setup, station, ms, sent, swing] of c.envelopes) {
+      const got = radio.envelope(setup as radio.Setup, station as number, ms as number);
+      expect(differences([sent, swing], got), `${station} at ${ms} ms`).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    for (const dial_khz of [519, 1621, NaN]) {
+      expect(() => radio.figures({ dial_khz, quality: 100 })).toThrow(/520 to 1620 kHz/);
+    }
+    for (const quality of [19, 501, NaN]) {
+      expect(() => radio.figures({ dial_khz: 972, quality })).toThrow(/20 to 500/);
+    }
+  });
+});
+
+describe("the port of the picture made of echoes (ultrasound)", () => {
+  const c = cases.ultrasound;
+
+  it("keeps the engine's constants and answers every pitch, line and look as the engine does", () => {
+    expectEngineConstants([ultrasound], c.constants);
+    for (const k of c.pictures) {
+      expect(differences(k.figures, ultrasound.figures(k.setup as ultrasound.Setup)), JSON.stringify(k.setup)).toEqual(
+        [],
+      );
+    }
+    for (const k of c.lines) {
+      const setup = k.setup as ultrasound.Setup;
+      expect(differences(k.echoes, ultrasound.echoes(setup)), JSON.stringify(setup)).toEqual([]);
+      for (const [top, step, count, greys] of k.looks as [number, number, number, number[]][]) {
+        expect(differences(greys, ultrasound.greys(setup, top, step, count)), JSON.stringify(setup)).toEqual([]);
+      }
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: ultrasound.Setup = { mhz: 5, contact: "gel", line: 0 };
+    for (const mhz of [0.9, 18.1, NaN]) {
+      expect(() => ultrasound.figures({ ...start, mhz })).toThrow(/1 to 18 MHz/);
+    }
+    const water = { ...start, contact: "water" } as unknown as ultrasound.Setup;
+    expect(() => ultrasound.figures(water)).toThrow(/gel or air/);
+    for (const line of [-1, 120, 0.5]) {
+      expect(() => ultrasound.greys({ ...start, line }, 0, 1, 1)).toThrow(/0 to 119/);
+    }
+  });
+});
+
+describe("the port of the satellite that lay down (explorer)", () => {
+  const c = cases.explorer;
+
+  it("tips and rights every body as the engine does", () => {
+    expectEngineConstants([explorer], c.constants);
+    for (const k of c.setups) {
+      expect(differences(k.figures, explorer.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+    const tilts = c.tilts as [explorer.Setup, number, number][];
+    for (const [setup, minutes, tilt] of tilts) {
+      expect(differences(tilt, explorer.tiltDeg(setup, minutes)), JSON.stringify(setup)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: explorer.Setup = { slender: 10.57, spin_hz: 11, tilt_deg: 1, doubles_min: 13.4, minutes: 0 };
+    const refused = (change: Partial<explorer.Setup>) => () => explorer.figures({ ...start, ...change });
+    for (const slender of [0.09, 12.1, NaN]) expect(refused({ slender })).toThrow(/0.1 to 12 times/);
+    expect(refused({ spin_hz: 0.9 })).toThrow(/1 to 20 turns/);
+    for (const tilt_deg of [0, 81]) expect(refused({ tilt_deg })).toThrow(/0.1 to 80°/);
+    expect(refused({ doubles_min: 1 })).toThrow(/2 to 3000 minutes/);
+    for (const minutes of [-1, 43_201]) expect(refused({ minutes })).toThrow(/0 to 43200 minutes/);
+  });
+});
+
+describe("the port of the bridge that began to sway (footbridge)", () => {
+  const c = cases.footbridge;
+
+  it("keeps the engine's constants and what it says of a large crowd", () => {
+    expectEngineConstants([footbridge], c.constants);
+    for (const k of c.setups) {
+      expect(differences(k.figures, footbridge.figures(k.setup)), JSON.stringify(k.setup)).toEqual([]);
+    }
+  });
+
+  it("draws the engine's crowds and swings the bridge under them", () => {
+    for (const [seed, first] of c.crowds as [number, footbridge.Walker[]][]) {
+      const people = footbridge.crowd(seed);
+      expect(people).toHaveLength(300);
+      expect(differences(first, people.slice(0, first.length)), `seed ${seed}`).toEqual([]);
+    }
+    for (const k of c.runs) {
+      const people = footbridge.crowd(k.seed);
+      const later = { ...k.setup, people: k.then };
+      const first = footbridge.advance(k.setup, people, { x_m: k.sway, v_m_s: 0, phases: [] }, k.seconds);
+      const states = [first, footbridge.advance(later, people, first, k.seconds / 3)];
+      const name = JSON.stringify(k.setup);
+      expect(differences(k.states, states), name).toEqual([]);
+      const seen = states.map((state, i) => {
+        const sway = footbridge.swayM(state);
+        const taken = footbridge.carried(i ? later : k.setup, people, sway);
+        return [sway, footbridge.milliG(sway), footbridge.together(state), taken];
+      });
+      expect(differences(k.seen, seen), name).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: footbridge.Setup = { people: 100, damping: 0.0075, spread_hz: 0.1 };
+    const refused = (change: Partial<footbridge.Setup>) => () => footbridge.figures({ ...start, ...change });
+    for (const people of [9, 301, 100.5]) expect(refused({ people })).toThrow(/10 to 300/);
+    for (const damping of [0.004, NaN]) expect(refused({ damping })).toThrow(/0.5 to 20/);
+    expect(refused({ spread_hz: 0.3 })).toThrow(/0.05 to 0.2/);
+    expect(() => footbridge.crowd(-1)).toThrow(/whole number/);
+    const rest: footbridge.State = { x_m: 0, v_m_s: 0, phases: [] };
+    expect(() => footbridge.advance(start, footbridge.crowd(1), rest, -1)).toThrow(/forwards/);
+  });
+});
+
+describe("the port of the tone that carries a drop (soundlift)", () => {
+  const c = cases.soundlift;
+
+  it("keeps the engine's constants, shapes and levels", () => {
+    expectEngineConstants([soundlift], c.constants);
+    expect(differences(c.wavenumber, soundlift.wavenumber())).toEqual([]);
+    const shapes = c.shapes.map(([w]) => [w, soundlift.aspect(w), soundlift.bondAt(w)]);
+    expect(differences(c.shapes, shapes)).toEqual([]);
+    const page = { liquid: "water", diameter_m: 0.0015, level_db: 165 } as const;
+    expect(
+      differences(
+        c.levels,
+        c.levels.map(([b]) => [b, soundlift.levelAt(page, b)]),
+      ),
+    ).toEqual([]);
+  });
+
+  it("lets every drop fall, float or burst as the engine does", () => {
+    expect(new Set(c.setups.map((k) => k.figures.state))).toEqual(new Set(["falls", "floats", "bursts"]));
+    for (const { setup, figures } of c.setups) {
+      expect(differences(figures, soundlift.figures(setup as soundlift.Setup)), JSON.stringify(setup)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: object) => () =>
+      soundlift.figures({ liquid: "water", diameter_m: 0.0015, level_db: 165, ...change } as soundlift.Setup);
+    expect(refused({ liquid: "honey" })).toThrow(/water, ethanol or mercury/);
+    for (const diameter_m of [0.00009, 0.0041, NaN]) expect(refused({ diameter_m })).toThrow(/0.1 mm to 4 mm/);
+    for (const level_db of [139, 191, NaN]) expect(refused({ level_db })).toThrow(/140 dB to 190 dB/);
+  });
+});
+
+describe("the port of the quicksand (quicksand)", () => {
+  const c = cases.quicksand;
+  const start: quicksand.Setup = {
+    solids: 0.6,
+    grain_kg_m3: 2650,
+    gradient: 1.2,
+    who: "man",
+    body_kg_m3: 1000,
+    load_kg: 0,
+  };
+
+  it("holds the engine's constants, and sinks every figure as deep as the engine does", () => {
+    expectEngineConstants([quicksand], c.constants);
+    for (const { setup, figures } of c.setups) {
+      expect(differences(figures, quicksand.figures(setup as quicksand.Setup)), JSON.stringify(setup)).toEqual([]);
+    }
+  });
+
+  it("builds the bodies and lifts them at every depth as the engine does", () => {
+    for (const who of ["man", "woman"] as const) {
+      expect(differences(c.parts[who], quicksand.parts(who)), who).toEqual([]);
+    }
+    const lifts = c.lifts.map(([who, depth]) => [
+      who,
+      depth,
+      quicksand.buoyancyN(who as quicksand.Who, 1000, 1990, depth as number),
+    ]);
+    expect(differences(c.lifts, lifts)).toEqual([]);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<quicksand.Setup>) => () => quicksand.figures({ ...start, ...change });
+    for (const solids of [-0.1, 0.7, NaN]) expect(refused({ solids })).toThrow(/grains' share/);
+    for (const grain_kg_m3 of [1000, 3600]) expect(refused({ grain_kg_m3 })).toThrow(/grains' density/);
+    for (const gradient of [-0.1, 1.6]) expect(refused({ gradient })).toThrow(/push of the water/);
+    for (const body_kg_m3 of [900, 1200]) expect(refused({ body_kg_m3 })).toThrow(/body's density/);
+    for (const load_kg of [-1, 121]) expect(refused({ load_kg })).toThrow(/the load/);
+    expect(refused({ who: "horse" as quicksand.Who })).toThrow(/the table's/);
+  });
+});
+
+describe("the port of the hammer without a kick (hammer)", () => {
+  it("holds the engine's constants, and says of every blow what the engine says", () => {
+    expectEngineConstants([hammer], cases.hammer.constants);
+    for (const { setup, figures, ways } of cases.hammer.blows) {
+      const asked = setup as hammer.Setup;
+      const blow = hammer.strike(asked);
+      expect(differences(figures, hammer.figures(asked)), JSON.stringify(setup)).toEqual([]);
+      const here = blow.stretches.map((p) => {
+        const since = p.lasts === Infinity ? 0.001 : p.lasts / 2;
+        return [p.start, hammer.wayM(p, since), hammer.speedOf(p, since), hammer.forceN(p, since)];
+      });
+      expect(differences(ways, here), JSON.stringify(setup)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<hammer.Setup>) => () =>
+      hammer.figures({ share: 0.37, gap_m: 0.01, restitution: 0.6, face: "steel", ...change });
+    for (const share of [-0.1, 0.9, NaN]) expect(refused({ share })).toThrow(/80 per cent/);
+    for (const gap_m of [0, 0.06, NaN]) expect(refused({ gap_m })).toThrow(/50 millimetres/);
+    for (const restitution of [0, 1.1, NaN]) expect(refused({ restitution })).toThrow(/gives back/);
+    expect(refused({ face: "glass" as hammer.Face })).toThrow(/steel, plastic or rubber/);
+  });
+});
+
+describe("the port of the reel that follows its thread (yoyo)", () => {
+  it("holds the engine's constants, and says of every pull what the engine says", () => {
+    expectEngineConstants([yoyo], cases.yoyo.constants);
+    for (const { setup, figures } of cases.yoyo.setups) {
+      expect(differences(figures, yoyo.figures(setup)), JSON.stringify(setup)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<yoyo.Setup>) => () =>
+      yoyo.figures({ angle_deg: 20, hub_m: 0.05, pull_n: 1, grip: 0.4, ...change });
+    for (const angle_deg of [-1, 91, NaN]) expect(refused({ angle_deg })).toThrow(/0 to 90 degrees/);
+    for (const hub_m of [0.009, 0.1, NaN]) expect(refused({ hub_m })).toThrow(/1 to 9 cm/);
+    for (const pull_n of [0.4, 8.1, NaN]) expect(refused({ pull_n })).toThrow(/0.5 to 8 newtons/);
+    for (const grip of [0, 1.1, NaN]) expect(refused({ grip })).toThrow(/0.1 to 1/);
+  });
+});
+
+describe("the port of how chance makes an eye (eyesteps)", () => {
+  const c = cases.eyesteps;
+
+  it("holds the engine's constants, and makes of every eye what the engine makes of it", () => {
+    expectEngineConstants([eyesteps], c.constants);
+    for (const { setup, eye, figures, settled } of c.looks) {
+      const name = JSON.stringify([setup, eye]);
+      expect(differences(figures, eyesteps.look(setup, eye)), name).toEqual([]);
+      expect(eyesteps.settled(setup, eye), name).toBe(settled);
+    }
+    for (const [steps, intensity, took] of c.generations) {
+      expect(differences(took, eyesteps.generations(steps, intensity))).toEqual([]);
+    }
+  });
+
+  it("draws, keeps and drops the changes the engine does, and finds its shortest way", () => {
+    for (const { setup, seed, tries, pair } of c.runs) {
+      let here = eyesteps.BEGUN;
+      for (let k = 0; k < tries; k += 1) here = eyesteps.tried(setup, here, seed);
+      expect(here, JSON.stringify([setup, seed, tries])).toEqual(pair);
+    }
+    for (const { setup, steps, stations, end, odds } of c.routes) {
+      const way = eyesteps.route(setup);
+      expect(way.length - 1).toBe(steps);
+      expect(way.filter((_, k) => k % 20 === 0)).toEqual(stations);
+      expect(way[way.length - 1]).toEqual(end);
+      expect(differences(odds, eyesteps.oddsLog10(setup, steps))).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const start: eyesteps.Setup = { light_log10: 6, lens: true, intensity: 0.01 };
+    const refused = (setup: Partial<eyesteps.Setup>, eye: Partial<eyesteps.Eye> = {}) => {
+      return () => eyesteps.look({ ...start, ...setup }, { ...eyesteps.FLAT, ...eye });
+    };
+    for (const light_log10 of [3.9, 8.1, NaN]) expect(refused({ light_log10 })).toThrow(/the light is/);
+    for (const intensity of [0, 0.2, NaN]) expect(refused({ intensity })).toThrow(/the intensity of selection/);
+    for (const narrowed of [-1, 601, NaN]) expect(refused({}, { narrowed })).toThrow(/an eye has 0 to 600/);
+    for (const lens of [-1, 101, NaN]) expect(refused({}, { lens })).toThrow(/0 to 100 of lens/);
+    const spent = { ...eyesteps.BEGUN, tries: eyesteps.MOST_TRIES };
+    expect(() => eyesteps.tried(start, spent, 1)).toThrow(/at most 4000 tries/);
+  });
+});
+
+describe("the port of the wall that feels only the depth (dam)", () => {
+  it("holds the engine's constants, and says of every wall what the engine says", () => {
+    expectEngineConstants([dam], cases.dam.constants);
+    expect(new Set(cases.dam.dams.map((k) => k.figures.state))).toEqual(new Set(["stands", "opens", "slides", "tips"]));
+    for (const { dam: wall, figures } of cases.dam.dams) {
+      expect(differences(figures, dam.figures(wall)), JSON.stringify(wall)).toEqual([]);
+      expect(close(dam.neededM(wall), figures.needed_m)).toBe(true);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const page = { height_m: 100, depth_m: 100, base_m: 75, crest_m: 10, uplift: 0.5, friction: 0.7, lake_m: 10_000 };
+    const refused = (change: Partial<dam.Dam>) => () => dam.figures({ ...page, ...change });
+    expect(refused({ height_m: 9 })).toThrow(/height is 10 to 300/);
+    for (const depth_m of [-1, 101, NaN]) expect(refused({ depth_m })).toThrow(/from the ground to the crest/);
+    expect(refused({ base_m: 401 })).toThrow(/foot is 5 to 400/);
+    expect(refused({ crest_m: 31 })).toThrow(/crest is 0 to 30/);
+    expect(refused({ crest_m: 20, base_m: 15 })).toThrow(/no wider at its crest/);
+    expect(refused({ uplift: 1.1 })).toThrow(/0 to 1/);
+    expect(refused({ friction: 0.5 })).toThrow(/friction is 0.55 to 1/);
+    expect(refused({ lake_m: 5 })).toThrow(/length is 10 to 10000/);
+  });
+});
+
+describe("the port of the thermometer that chirps (cricket)", () => {
+  it("holds the engine's constants, and reads every cricket by every recipe as the engine does", () => {
+    const c = cases.cricket;
+    expectEngineConstants([cricket], c.constants);
+    for (const { setup, figures } of c.setups) {
+      expect(differences(figures, cricket.figures(setup as cricket.Setup)), JSON.stringify(setup)).toEqual([]);
+    }
+    for (const [rate, seconds, count] of c.chirps) expect(cricket.chirps(rate, seconds)).toBe(count);
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<cricket.Setup>) => () =>
+      cricket.figures({ temp_c: 20, singer: "east", recipe: "celsius", ...change });
+    for (const temp_c of [4.9, 35.1, NaN]) expect(refused({ temp_c })).toThrow(/5 to 35 degrees/);
+    expect(refused({ singer: "field" as cricket.Singer })).toThrow(/snowy tree cricket or Riley's/);
+    expect(refused({ recipe: "kelvin" as cricket.Recipe })).toThrow(/one of the page's four/);
+  });
+});
+
+describe("the port of the forking vessel (vessels)", () => {
+  it("holds the engine's constants, and says of every fork what the engine says", () => {
+    expectEngineConstants([vessels], cases.vessels.constants);
+    for (const { setup, x, set } of cases.vessels.rules) {
+      expect(differences(set, vessels.byRule(setup, x)), JSON.stringify({ setup, x })).toEqual([]);
+    }
+    for (const { setup, figures } of cases.vessels.setups) {
+      expect(differences(figures, vessels.figures(setup)), JSON.stringify(setup)).toEqual([]);
+    }
+  });
+
+  it("refuses what the engine refuses", () => {
+    const refused = (change: Partial<vessels.Setup>) => () =>
+      vessels.figures({ flow_ml_min: 2.5, share: 0.5, trunk_mm: 1, upper_mm: 0.8, lower_mm: 0.8, ...change });
+    for (const flow_ml_min of [0.9, 5.1, NaN]) expect(refused({ flow_ml_min })).toThrow(/1 to 5 mL/);
+    for (const share of [0.1, 0.9, NaN]) expect(refused({ share })).toThrow(/20 to 80 %/);
+    for (const width of [0.19, 2.6, NaN]) {
+      expect(refused({ trunk_mm: width })).toThrow(/0.2 to 2.5 mm/);
+      expect(refused({ upper_mm: width })).toThrow(/0.2 to 2.5 mm/);
+      expect(refused({ lower_mm: width })).toThrow(/0.2 to 2.5 mm/);
+    }
   });
 });

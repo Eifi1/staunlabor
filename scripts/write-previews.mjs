@@ -737,11 +737,117 @@ const SETTLE = {
   // What can be left out 8 s into the preview, a whole round: the soft tone back just above the loud one,
   // under its curve.
   masking: 8000,
+  // The bus to Mars 6 s into the preview: a launch on the right day, the probe three quarters of the way.
+  mars: 6000,
+  // A crumb that lights up the sky 0.8 s into the preview, which begins with the whole trail and holds it.
+  meteor: 800,
   // A hand on the wall 2.5 s into the preview, which starts late in the hand's round: once about its
   // island, back at the ring, before the counter sets off.
   maze: 2500,
   // The sheet with one side 5.6 s into the preview: cut down the middle, the one long band pulled apart.
   mobius: 5600,
+  // The day longer than the year 3.8 s into the preview: Mercury nearest to the sun, the sun going back.
+  mercury: 3800,
+  // Why the night is black 3 s into the preview, which starts 20 m deep: 84 m of forest, seven tenths of it trunks.
+  nightdark: 3000,
+  // A crater far bigger than its stone 0.8 s into the preview, which begins with the crater there and holds it.
+  crater: 800,
+  // Too fast at the edge 2 s into the preview, which starts at 300 million years: at 420 million every
+  // hollow dot has fallen behind its filled one.
+  darkmatter: 2000,
+  // Big stars live short lives 5 s into the preview, which starts at ten million years: at 122 million the
+  // heaviest third of the cluster burnt out.
+  starlife: 5000,
+  // So close that light goes round 5.6 s into the preview: once about the hole and on its way out.
+  blackhole: 5600,
+  // The shaking moon 3.6 s into the preview, which starts after three years: turned far to one side, 58.5 % seen.
+  libration: 3600,
+  // The slow clock 6 s into the preview: the hundred muons arrived, 5, 75 and 75 left.
+  muon: 6000,
+  // The blue glow 6 s into the preview: the electron at the end of its way, all ten waves and the whole cone.
+  cherenkov: 6000,
+  // The flame behind the net 1.8 s into the preview: the flame just before Davy's net, the gas behind it burnt.
+  fireflame: 1800,
+  // The cup that empties itself 4 s into the preview: two hours on, the cup half empty, a drop on its way.
+  helium: 4000,
+  // The moon that comes late 4.6 s into the preview, 25 days a second: day 115, the light's extra way long,
+  // the eclipse 11 minutes late and still to be seen.
+  romer: 4600,
+  // The rope walker 1.25 s into the preview's second fall of 3.2 s: the one without a pole well over, the
+  // one with it hardly.
+  ropewalk: 4450,
+  // The catalyst 7 s into the preview: the wall at 400 °C since two seconds, clean exhaust on the right.
+  catalyst: 7000,
+  // Stars twinkle, planets do not 4.7 s into the preview: the star half as bright again as its mean, Jupiter steady.
+  twinkle: 4700,
+  // Into a twist in mid-air 1.5 s into the preview, which starts half a second after the take-off: leaning, twisting.
+  twist: 1500,
+  // A balance of balances 3.6 s into the preview: a gram more hangs on E, three rods have tilted.
+  mobile: 3600,
+  // The comet's tails 1.5 s into the preview, some 35 days past the nearest point: the dust at its longest.
+  comet: 1500,
+  // Five places to keep pace 4.5 s into the preview, which starts with half its loops drawn: nearly all of them.
+  lagrange: 4500,
+  // To float is to fall 6 s into the preview: the cabin at the speed of an orbit, the person off the scale.
+  weightless: 6000,
+  // Two on the ice and a rope 2.6 s into the preview, 0.9 s before they meet: both well on their way.
+  tugofwar: 2600,
+  // The oil drops 3 s into the preview, which begins with a drop held at 2000 V: it is half way down its timed fall.
+  millikan: 3000,
+  // The star that trembles 3 s into the preview: thirty nights folded on the planet's own year, on their wave.
+  wobble: 3000,
+  // The tone of two black holes 7.3 s into the preview, which starts 8.7 s before the end: past the last stable
+  // orbit, the wave nearly drawn, the holes close.
+  chirp: 7300,
+  // Gaps that Jupiter sweeps 5 s into the preview, 1500 years a second: the three bodies at 3:1 are out.
+  kirkwood: 5000,
+  // The star that tells how far it is 5 s into the preview, a round in 4 s: at its second crest, brightest.
+  cepheid: 5000,
+  // The rain that comes from ahead 3 s into the preview, a year in 12 s from the equinox: mid-June, the
+  // star at the left end of its ellipse.
+  aberration: 3000,
+  // The channel that carries the whale 7 s into the preview, ten times as fast as the sound: the pulses two
+  // thirds across, the rays all drawn.
+  whalesong: 7000,
+  // The bridge that began to sway 3 s into the preview, which starts with 250 people on a bridge in full swing.
+  footbridge: 3000,
+  // The satellite that lay down 4.3 s into the preview, which starts at three tenths of its run: near the 60°
+  // Explorer I was seen at.
+  explorer: 4300,
+  // The picture made of echoes 4.2 s into the preview, which starts at its middle: 111 of 120 lines, blood, wires,
+  // bone and the bone's shadow in the picture, both lenses filled.
+  ultrasound: 4200,
+  // The shirt that shines 2 s into the preview, which holds the black light for its first six.
+  fluorescence: 2000,
+  // The clock made of two clocks 6 s into the preview: grown old, half its lead lost on the way, the clocks apart.
+  zircon: 6000,
+  // How chance makes an eye 6 s into the preview, which starts well under way: the lens done, the other eye a mere dent.
+  eyesteps: 6000,
+  // The pinch of salt 7 s into the preview, five flames of 1.3 s each: the blue one salted, yellow.
+  flamecolour: 7000,
+  // The octave 4.5 s into the preview, which starts two semitones below and rests there: the partials meet.
+  consonance: 4500,
+  // Clear until the first grain falls 6 s into the preview: the grain fills the magnifier, the salt lies in the jar.
+  crystalgrow: 6000,
+  // The rolling ship 3.2 s into the preview, which starts after 140 s: heeled by 33 degrees.
+  rolling: 3200,
+  // The radio's knob 4 s into the preview, which turns from 860 kHz up: on the two neighbours at 972 and 981 kHz.
+  radio: 4000,
+  // The pulled reel 0.4 s into the preview, which starts 0.9 s after the first pull: on its way to the hand.
+  yoyo: 400,
+  // The forking vessel 5 s into the preview, half a swell on: all three widths at their cheapest, the walls green.
+  vessels: 5000,
+  // The cricket 3.5 s into the preview, which starts 3 s into the count: 14 of its 15 dots, and a chirp sounding.
+  cricket: 3500,
+  // The quicksand 3 s into the preview, which starts 1.5 s after the feet went in: sunk to the waist.
+  quicksand: 3000,
+  // The reaction that runs back 2.4 s into the preview: the gas pressed to half, at its darkest.
+  lechatelier: 2400,
+  // The tone that carries a drop 4 s into the preview, which swells and fades in 8 s: at its loudest, the drop
+  // three and a half times as wide as high.
+  soundlift: 4000,
+  // The two hammers 1 s into the preview, which starts 8 ms after the blow: the solid head up, the other down.
+  hammer: 1000,
   // The last match 1.2 s into the preview: 5, 7 and 9 in their groups, the seven to be taken from the nine marked.
   nim: 1200,
   // The same grey twice 1.5 s into the preview, before the sheet comes: the two patches on their grounds.

@@ -745,6 +745,15 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     looked = stored["telescope"]["telescopes"]
     assert {c["figures"]["state"] for c in looked} == {"wasted", "eye", "lens", "empty"}, "every state once"
     assert {c["telescope"]["kind"] for c in looked} == {"kepler", "galilei"}, "both eyepieces"
+    stars = [c["figures"] for c in stored["wobble"]["pairs"]]
+    assert {f["needed"] is None for f in stars} == {True, False}, "a planet no instrument finds, and one it does"
+    assert {f["gap"] > 1 for f in stars} == {True, False}, "a reading every night, and one now and then"
+    tipped = [c["figures"] for c in stored["explorer"]["setups"]]
+    assert {f["fate"] for f in tipped} == {"lies", "stands", "even"}, "lying down, righting itself, neither"
+    assert {f["seen_min"] is None for f in tipped} == {True, False}, "a body that comes to 60°, and one that does not"
+    spirals = [c["figures"] for c in stored["chirp"]["setups"]]
+    assert {f["rough"] for f in spirals} == {True, False}, "before the last stable orbit, and past it"
+    assert {f["contact_km"] == 20 for f in spirals} == {True, False}, "neutron stars, and black holes"
     pumps = stored["heatpump"]["machines"]
     assert {c["machine"]["place"] for c in pumps} == {"house", "fridge"}, "a heat pump and a fridge"
     motors = stored["engine"]["motors"]

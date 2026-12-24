@@ -13,9 +13,9 @@
 
 const AU_M = 149_597_870_700.0;
 const LIGHT_YEAR_M = 9_460_730_472_580_800.0;
-const YEAR_DAYS = 365.25;
+export const YEAR_DAYS = 365.25;
 const YEAR_S = YEAR_DAYS * 86_400;
-const EQUINOX_DAY = 79.0;
+export const EQUINOX_DAY = 79.0;
 const OBLIQUITY_DEG = 23.44;
 const MAS = (180 * 3600 * 1000) / Math.PI;
 const COIN_M = 0.02;
@@ -43,7 +43,7 @@ const sexagesimal = (d: number, m: number, s: number) => Math.sign(d) * (Math.ab
 export type StarName = "proxima" | "barnard" | "cygni" | "vega" | "regulus" | "polaris";
 /** Right ascension and declination, degrees; the parallax and the motion a year
  *  east and north, milliarcseconds. */
-const STARS: Readonly<Record<StarName, readonly [number, number, number, number, number]>> = {
+export const STARS: Readonly<Record<StarName, readonly [number, number, number, number, number]>> = {
   proxima: [hours(14, 29, 34.157), sexagesimal(-62, 40, 33.87), 768.064, -3781.9987, 769.4283],
   barnard: [hours(17, 57, 48.49847), sexagesimal(4, 41, 36.1139), 546.9759, -801.551, 10362.394],
   cygni: [hours(21, 6, 53.9396), sexagesimal(38, 44, 57.902), 285.9949, 4164.209, 3249.614],
@@ -109,7 +109,7 @@ function checkTrial(t: Trial): void {
 }
 
 /** The engine's `ecliptic`: longitude, latitude, and the motion east and north. */
-function ecliptic(raDeg: number, decDeg: number, east: number, north: number): [number, number, number, number] {
+export function ecliptic(raDeg: number, decDeg: number, east: number, north: number): [number, number, number, number] {
   const [a, d, tilt] = [radians(raDeg), radians(decDeg), radians(OBLIQUITY_DEG)];
   const [ce, se] = [Math.cos(tilt), Math.sin(tilt)];
   const turned = (x: number, y: number, z: number) => [x, ce * y + se * z, ce * z - se * y] as const;
@@ -151,7 +151,7 @@ function distanceAu(parallaxMas: number): number {
   return 1 / Math.tan(parallaxMas / MAS);
 }
 
-function distanceLy(parallaxMas: number): number {
+export function distanceLy(parallaxMas: number): number {
   return (distanceAu(parallaxMas) * AU_M) / LIGHT_YEAR_M;
 }
 
