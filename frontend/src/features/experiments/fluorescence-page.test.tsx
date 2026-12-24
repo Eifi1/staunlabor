@@ -35,7 +35,7 @@ describe("the shirt that shines brighter than white", () => {
     expect(legends()).toHaveLength(11);
     expect(await told(glows("tonic", "54"), poorer("0.73"))).toBeInTheDocument();
     expect(screen.getByText(X.scene.unseen)).toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: P.things.tonic })).toBeChecked();
+    expect(screen.getByRole("radio", { name: X.scene.tonic })).toBeChecked();
     expect(screen.getByRole("radio", { name: P.lamps.nm365 })).toBeChecked();
   });
 
@@ -48,7 +48,7 @@ describe("the shirt that shines brighter than white", () => {
     expect(screen.getAllByText(P.dark_note).length).toBeGreaterThan(0);
     const pink = () => view.querySelector('[data-glow="pink"]')?.getAttribute("stroke");
     const lit = pink();
-    choose(P.things.pink);
+    choose(X.scene.pink);
     expect(screen.getByText(new RegExp(`^${P.things.pink}: of 100`))).toBeInTheDocument();
     choose(P.lamps.nm630);
     expect(screen.getByText(new RegExp(`^${P.things.pink}: light of 630`))).toBeInTheDocument();
@@ -58,7 +58,7 @@ describe("the shirt that shines brighter than white", () => {
   it("says when many quanta come out bluer than the lamp", async () => {
     renderWithProviders(<FluorescencePage />);
     await room();
-    choose(P.things.pink);
+    choose(X.scene.pink);
     setSlider(P.wavelength, 575);
     const status = await screen.findByText(new RegExp(`^${P.things.pink}: of 100`));
     expect(status).toHaveTextContent(P.status.even);
@@ -68,7 +68,7 @@ describe("the shirt that shines brighter than white", () => {
   it("runs the lamp through the colours from the start, until the reader chooses one", async () => {
     renderWithProviders(<FluorescencePage />);
     await room();
-    act(() => fireEvent.click(screen.getByRole("button", { name: /restart/i })));
+    act(() => fireEvent.click(screen.getByRole("button", { name: /start again/i })));
     await waitFor(() => expect(sliderText(P.wavelength)).toMatch(/^3[0-4]\d\b/), { timeout: 60_000 });
     choose(P.lamps.nm450);
     await act(() => new Promise((done) => setTimeout(done, 80)));
@@ -82,7 +82,7 @@ describe("the shirt that shines brighter than white", () => {
     expect(buttons).toHaveLength(6);
     act(() => fireEvent.click(buttons[4]));
     await waitFor(() => expect(sliderText(P.wavelength)).toMatch(/^500\b/));
-    expect(screen.getByRole("radio", { name: P.things.yellow })).toBeChecked();
+    expect(screen.getByRole("radio", { name: X.scene.yellow })).toBeChecked();
     expect(await told(glows("yellow", "97"), poorer("0.25"))).toBeInTheDocument();
   });
 

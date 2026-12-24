@@ -68,7 +68,7 @@ function DelayEquations() {
     <>
       <p>{p("model.late_intro")}</p>
       <Equation
-        tex={String.raw`\ddot\theta(t) = \frac{\sin\theta(t)}{T^2} - p\,\theta(t - \tau) - d\,\dot\theta(t - \tau)`}
+        tex={String.raw`\begin{aligned} \ddot\theta(t) &= \frac{\sin\theta(t)}{T^2} \\ &\quad - p\,\theta(t - \tau) - d\,\dot\theta(t - \tau) \end{aligned}`}
         reads={p("model.feedback")}
         symbols={[symbol(String.raw`\tau`, "tau", "s"), symbol("p", "p", "1/s²"), symbol("d", "d", "1/s")]}
       />

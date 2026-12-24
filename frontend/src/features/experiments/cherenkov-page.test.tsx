@@ -16,6 +16,12 @@ const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
 const status = () => screen.getAllByRole("status").map((element) => element.textContent);
 const says = (text: string) => waitFor(() => expect(status()).toContain(text));
+/** Types a value into a slider's number box, as a reader does on a logarithmic track. */
+const typeIn = (name: string, value: string) => {
+  const box = screen.getByRole("textbox", { name });
+  act(() => fireEvent.change(box, { target: { value } }));
+  act(() => fireEvent.blur(box));
+};
 const cone = () => screen.findByRole("img", { name: C.view_cone });
 
 beforeEach(() => {
@@ -54,7 +60,7 @@ describe("the blue glow in the water", () => {
   it("has no cone for an electron slower than light in water", async () => {
     renderWithProviders(<CherenkovPage />);
     await cone();
-    setSlider(C.play.energy, "0.2");
+    typeIn(`${C.play.energy} (MeV)`, "0.2");
     await says(fill(S.slow, { electron: "69.5", light: "75.2" }));
     expect(screen.getByText(C.scene.none)).toBeInTheDocument();
     expect(screen.queryByTestId("cone")).not.toBeInTheDocument();
@@ -64,7 +70,7 @@ describe("the blue glow in the water", () => {
   it("lets the same electron outrun light where light is slower", async () => {
     renderWithProviders(<CherenkovPage />);
     await cone();
-    setSlider(C.play.energy, "0.2");
+    typeIn(`${C.play.energy} (MeV)`, "0.2");
     setSlider(C.play.index, "1.5");
     await says(fill(S.fast, { electron: "69.5", light: "66.7" }));
     expect(screen.getByText(C.scene.substance)).toBeInTheDocument();

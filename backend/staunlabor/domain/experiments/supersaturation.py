@@ -98,8 +98,10 @@ class CrystalFigures:
     critical_nm: float
     critical_pairs: float
     barrier_kt: float
-    #: The grain now, how wide the magnifier sees, and when the grain is gone or fills it.
+    #: The grain now and what it has cost over kT, how wide the magnifier sees, and when the grain is gone
+    #: or fills it.
     radius_nm: float
+    energy_kt: float
     view_nm: float
     end_nm: float
     #: Whether the grain grows.
@@ -188,12 +190,14 @@ def figures(setup: Setup) -> CrystalFigures:
     critical = critical_nm(setup.times)
     view = max(VIEW_CRITICAL * critical, VIEW_SEED * setup.seed_nm)
     end = _end(setup.seed_nm, critical, view)
+    radius = _radius(setup, critical, view, end)
     grams = (setup.times - 1) * SATURATED_MOL_KG * MOLAR_G * setup.water_ml / 1000
     return CrystalFigures(
         critical_nm=critical,
         critical_pairs=4 / 3 * math.pi * (critical * 1e-9) ** 3 * PAIRS_M3,
         barrier_kt=barrier_kt(setup.times),
-        radius_nm=_radius(setup, critical, view, end),
+        radius_nm=radius,
+        energy_kt=energy_kt(setup.times, radius),
         view_nm=view,
         end_nm=end,
         grows=setup.seed_nm > critical and not _is_critical(setup.seed_nm, critical),

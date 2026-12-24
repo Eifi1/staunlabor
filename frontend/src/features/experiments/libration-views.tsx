@@ -40,9 +40,11 @@ const RAD = Math.PI / 180;
 const TURN = 2 * Math.PI;
 const points = (list: readonly (readonly [number, number])[]) =>
   list.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
-/** Signed, with a true minus, as an angle is read. */
-const signed = (value: number, locale: string) =>
-  `${value < 0 ? "−" : "+"}${formatNumber(Math.abs(value), 1, locale)}°`;
+/** Signed, with a true minus, as an angle is read; what is rounded to naught has no sign. */
+const signed = (value: number, locale: string) => {
+  const sign = Math.abs(value) < 0.05 ? "" : value < 0 ? "−" : "+";
+  return `${sign}${formatNumber(Math.abs(value), 1, locale)}°`;
+};
 
 /** The Ocean of Storms and the Sea of Cold are no circles: latitude, longitude and diameter (km) of ours. */
 const OWN_CIRCLES: readonly (readonly [number, number, number])[] = [
@@ -501,7 +503,9 @@ export function FocusView() {
       <text x={x + 8} y={y + 18} fontSize={12} className="fill-current">
         {w("earth")}
       </text>
-      <text x={empty - 7} y={y - 16} fontSize={12} textAnchor="end" className="fill-current">
+      {/* Outside the path, on a line of its own: beside its focus the words would run over the path and the moon. */}
+      <line x1={92} y1={70} x2={empty - 4} y2={y - 4} stroke="currentColor" strokeOpacity={0.6} />
+      <text x={110} y={63} fontSize={12} textAnchor="end" className="fill-current">
         {w("empty")}
       </text>
     </svg>

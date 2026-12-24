@@ -265,6 +265,8 @@ class ShiftFigures:
     single_share: float
     #: Green light of 550 nm that comes through the tube's width, as a share.
     green: float
+    #: Daylight's colour on the screen after the tube's width: red, green, blue, 0 to 1.
+    colour: tuple[float, float, float]
     #: NO₂ in a cubic centimetre, against the gas at rest before the piston moved.
     denser: float
     #: The same at its extreme, and with the gas settled at the glass's temperature.
@@ -293,6 +295,7 @@ def figures(setup: Setup, run: Course) -> ShiftFigures:
         single=single,
         single_share=single * volume / UNITS,
         green=_passes(GREEN_NM, single, WIDE_CM),
+        colour=colour_through(single, WIDE_CM),
         denser=single / before,
         extreme=furthest(singles) / before,
         settled=mixture(setup.wall_c + ICE_K, after)[0] / before,

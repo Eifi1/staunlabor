@@ -290,7 +290,7 @@ export function ShareChart() {
         </g>
       ))}
       {TICKS.map(([log, words]) => (
-        <text key={log} x={x(log)} y={CHART.bottom + 16} fontSize={11} textAnchor="middle" className="fill-current">
+        <text key={log} x={x(log)} y={CHART.bottom + 19} fontSize={11} textAnchor="middle" className="fill-current">
           {words}
         </text>
       ))}

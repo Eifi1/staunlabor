@@ -57,7 +57,7 @@ describe("big stars live short lives", () => {
     await map();
     choose(P.stars.forty);
     // From one million years on, for the three seconds until 4.4.
-    act(() => fireEvent.click(screen.getByRole("button", { name: /restart/i })));
+    act(() => fireEvent.click(screen.getByRole("button", { name: "Start again" })));
     const forty = fill(P.status.star, { mass: "40", light: "570,000", span: myr("0.7") });
     const heavy = fill(P.status.heavy, { span: myr("4.4") });
     expect(await told(forty, P.status.burnt, heavy, P.status.detailed_burning)).toBeInTheDocument();
@@ -76,7 +76,7 @@ describe("big stars live short lives", () => {
   it("starts over with a young cluster that grows old, until the reader chooses an age", async () => {
     renderWithProviders(<StarlifePage />);
     await map();
-    act(() => fireEvent.click(screen.getByRole("button", { name: /restart/i })));
+    act(() => fireEvent.click(screen.getByRole("button", { name: "Start again" })));
     await waitFor(() => expect(sliderText(P.age)).toMatch(/^[1-9]\b/));
     choose(P.clusters.hyades);
     await waitFor(() => expect(sliderText(P.age)).toMatch(/^625\b/));

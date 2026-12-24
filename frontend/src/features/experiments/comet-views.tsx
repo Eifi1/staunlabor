@@ -30,7 +30,7 @@ import { STAGE, VIEW_FRAME } from "./stage";
 /** The colours: the ion tail, the dust, the sun. */
 const ION_HUE = 0;
 const DUST_HUE = 4;
-const SUN_HUE = 1;
+const SUN_HUE = 3;
 
 const pointsOf = (places: readonly Vector[]) => places.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
 /** `count + 1` numbers from `from` to `to`, evenly. */
@@ -125,7 +125,7 @@ export function TailsView({ setup }: { setup: Setup }) {
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
       <circle cx={SCENE.x} cy={SCENE.y} r={SCENE.au} fill="none" stroke="currentColor" strokeDasharray="2 5" />
-      <text x={SCENE.x} y={SCENE.y - SCENE.au + 18} fontSize={13} textAnchor="middle" className="fill-current">
+      <text x={SCENE.x} y={SCENE.y - SCENE.au + 25} fontSize={14} textAnchor="middle" className="fill-current">
         {f("earth")}
       </text>
       <polyline points={path} fill="none" stroke="currentColor" strokeOpacity={0.6} strokeWidth={1.25} />

@@ -23809,7 +23809,7 @@ def _twist_cases(out: dict[str, Any]) -> None:
     back, both ends of every slider; each with its figures and with nine moments of the flight."""
     e = twisting_somersault
     names = ("ACROSS_KG_M2", "ALONG_KG_M2", "ARMS_KG_M2", "GAMMA", "FLIGHT_S", "ARMS_START_S", "SWING_STEPS")
-    names += ("RATES", "SWINGS_DEG", "SWINGS_S", "BACKS")
+    names += ("UPRIGHT", "RATES", "SWINGS_DEG", "SWINGS_S", "BACKS")
     divers = [e.Diver(), e.Diver(back_twists=1.5), e.Diver(back_twists=4.0), e.Diver(swing_s=0.3)]
     divers += [e.Diver(rate_per_s=r, swing_s=s, back_twists=0.5) for r in e.RATES for s in e.SWINGS_S]
     divers += [e.Diver(swing_deg=10.0), e.Diver(rate_per_s=1.5, swing_s=0.05, back_twists=4.0)]
@@ -23995,7 +23995,7 @@ def _fireflame_cases(out: dict[str, Any]) -> None:
 
 def _cherenkov_cases(out: dict[str, Any]) -> None:
     """The blue glow: slow and fast electrons in water, in Cherenkov's, in glass and at the ends of both sliders, with
-    the waves on their way at the start, half way and at the end; the power over the visible; the whole's colour."""
+    the waves on their way at the start, half way and at the end; and the power over the visible."""
     e = cherenkov_light
     names = ("ELECTRON_MEV", "ALPHA", "WATER", "ENERGIES_MEV", "INDICES", "VISIBLE_NM", "FRONTS", "REFERENCE_NM")
     setups = [
@@ -24008,7 +24008,6 @@ def _cherenkov_cases(out: dict[str, Any]) -> None:
         "constants": {name: getattr(e, name) for name in names},
         "flights": [{"setup": asdict(s), "figures": asdict(e.figures(s)), "fronts": e.fronts(s)} for s in setups],
         "power": [[nm, e.power(nm)] for nm in (380.0, 450.0, 550.0, 650.0, 780.0)],
-        "glow": e.glow_rgb(),
     }
 
 
@@ -24599,7 +24598,7 @@ def _footbridge_cases(out: dict[str, Any]) -> None:
             "then": then,
             "states": [asdict(first), asdict(last)],
             "seen": [
-                [e.sway_m(s), e.milli_g(e.sway_m(s)), e.together(s), e.carried(u, walkers, e.sway_m(s))]
+                [e.sway_m(s), e.milli_g(e.sway_m(s)), e.carried(u, walkers, e.sway_m(s))]
                 for u, s in ((setup, first), (later, last))
             ],
         }
@@ -24806,7 +24805,7 @@ def _aberration_cases(out: dict[str, Any]) -> None:
             {
                 "setup": asdict(s),
                 "figures": asdict(m.figures(s)),
-                "places": [[d, *m.place(s, d), *m.parallax_place(s, d)] for d in (0.0, 79.0, 123.4, 250.0, 365.0)],
+                "places": [[d, *m.place(s, d)] for d in (0.0, 79.0, 123.4, 250.0, 365.0)],
             }
             for s in setups
         ],

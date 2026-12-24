@@ -130,7 +130,8 @@ export function SkyView({ setup, shown }: { setup: Setup; shown: NightFigures })
         ))}
       {count === 0 && (
         <text x={WIDTH / 2} y={HEIGHT / 2 + 5} fontSize={14} textAnchor="middle" fill={PAINT.words}>
-          {t("experiments.nightdark.scene.none")}
+          {/* By chance a patch may hold no star where the whole sky already has some. */}
+          {t(`experiments.nightdark.scene.${shown.covered < 0.01 ? "none" : "empty"}`)}
         </text>
       )}
     </svg>

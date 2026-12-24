@@ -304,7 +304,7 @@ function NightdarkPlay({ start, preview = false, paused = false }: { start: Nigh
             {scene}
             <figcaption className="text-center text-caption text-muted">{p(`caption_${setup.place}`)}</figcaption>
           </figure>
-          <figure className="mx-auto w-full max-w-xl space-y-1">
+          <figure className="mx-auto w-full max-w-xl space-y-1" data-no-dock>
             <CoverChart setup={setup} shown={shown} />
             <figcaption className="text-center text-caption text-muted">
               {t("experiments.nightdark.chart.caption")}

@@ -35,7 +35,8 @@ function Walker({ tilt, setup, dashed = false }: { tilt: number; setup: Setup | 
       transform={`translate(${SCENE.x} ${SCENE.rope}) rotate(${degrees(tilt).toFixed(2)})`}
       fill="none"
       stroke={dashed ? hue(ALONE_HUE) : hue(BODY_HUE)}
-      strokeWidth={dashed ? 2 : 3.5}
+      strokeWidth={dashed ? 2.5 : 3.5}
+      strokeDasharray={dashed ? "3 4" : undefined}
       strokeLinecap="round"
       strokeLinejoin="round"
     >

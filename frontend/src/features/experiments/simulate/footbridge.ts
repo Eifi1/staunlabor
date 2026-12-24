@@ -5,7 +5,8 @@
  * from a seed, and the time loop of the bridge and its walkers — held to it by `simulate.test.ts`.
  *
  * Why here: the bridge moves at 60 frames a second under up to 300 people, and a crowd test of eleven
- * minutes is run ahead in a few seconds. Not ported: the page's start, which comes with the defaults. A
+ * minutes is run ahead in a few seconds. Not ported: the page's start, which comes with the defaults.
+ * `together` alone has no twin there: how far the steps agree is only looked at, nothing follows from it. A
  * change to the model is made in Python first.
  */
 
@@ -223,6 +224,7 @@ export function milliG(sway: number): number {
   return (1000 * OMEGA * OMEGA * sway) / GRAVITY;
 }
 
+/** `R = |mean of e^{iΘ}|`: 1 if all step as one, near naught if the steps are scattered. */
 export function together(state: State): number {
   const n = state.phases.length;
   const mean = (of: (phase: number) => number) => state.phases.reduce((sum, phase) => sum + of(phase), 0) / n;

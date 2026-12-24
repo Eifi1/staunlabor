@@ -65,7 +65,7 @@ function BeltAxes() {
   const small = { fontSize: 11, className: "fill-current" };
   return (
     <g>
-      <text x={4} y={12} fontSize={12} className="fill-current">
+      <text x={4} y={13} fontSize={12} className="fill-current">
         {w("real")}
       </text>
       <text x={4} y={170} fontSize={12} className="fill-current">

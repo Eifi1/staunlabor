@@ -168,7 +168,8 @@ function ConsonanceControls({
   const status = p(`status.${statusKey(setup, curve, shown)}`, {
     n: String(met?.lower ?? shown.pair_lower),
     m: String(met?.upper ?? shown.pair_upper),
-    hz: formatNumber(shown.pair_hz, 0, locale),
+    // A tenth where they beat slowly: "0 Hz apart" would say they had met.
+    hz: formatNumber(shown.pair_hz, shown.pair_hz < 10 ? 1 : 0, locale),
   });
   return (
     <>

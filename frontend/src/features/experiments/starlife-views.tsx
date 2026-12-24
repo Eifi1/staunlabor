@@ -104,8 +104,8 @@ export function ClusterView({ setup, shown, age }: { setup: Setup; shown: Starli
   const own = placed(setup.mass_sun);
   const last = placed(Math.min(MASSES.most, shown.turnoff_sun));
   // The line of stars falls to the right: under it on the left there is room for a name, and
-  // over it on the right for a star too near the left edge.
-  const name = own.x < 190 ? { x: own.x + 13, y: own.y - 6 } : { x: own.x - 11, y: own.y + 16 };
+  // over it on the right for a star too near the left edge, but clear of the scale's name.
+  const name = own.x < 190 ? { x: own.x + 13, y: Math.max(33, own.y - 6) } : { x: own.x - 11, y: own.y + 16 };
   return (
     <svg
       viewBox={`0 0 ${MAP.width} ${MAP.height}`}

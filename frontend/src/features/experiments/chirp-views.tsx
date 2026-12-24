@@ -35,7 +35,7 @@ const HOLE = "#07070c";
 /** The scene in its own units: the pair on the left, the wave at the right, LIGO's arms under it. */
 const SCENE = { width: 560, height: 300, cx: 140, cy: 156, reach: 116 };
 const WAVE = { left: 288, right: 548, mid: 86, high: 54 };
-const ARMS = { x: 318, y: 284, long: 78, stretch: 0.22, words: 424 };
+const ARMS = { x: 304, y: 284, long: 70, stretch: 0.22, words: 398 };
 /** The wave's points: 15 to its last, fastest swing. */
 const POINTS = 900;
 
@@ -93,11 +93,11 @@ function PairFromAbove({ setup, shown, angle }: { setup: Setup; shown: ChirpFigu
       <text x={12} y={22} fontSize={16} fontWeight={700} className="fill-current">
         {`${formatSig(setup.hz, locale, 3)} Hz`}
       </text>
-      <text x={268} y={22} fontSize={12} textAnchor="end" className="fill-current">
+      <text x={268} y={22} fontSize={14} textAnchor="end" className="fill-current">
         {t("experiments.chirp.scene.apart", { km: formatNumber(shown.separation_km, 0, locale) })}
       </text>
       <line x1={12} y1={290} x2={12 + bar * scale} y2={290} stroke="currentColor" strokeWidth={2} />
-      <text x={18 + bar * scale} y={294} fontSize={11} className="fill-current">
+      <text x={18 + bar * scale} y={294} fontSize={13} className="fill-current">
         {`${formatNumber(bar, 0, locale)} km`}
       </text>
     </g>
@@ -137,7 +137,7 @@ function WaveAndArms({ setup, shown }: { setup: Setup; shown: ChirpFigures }) {
   const [right, up] = [ARMS.x + ARMS.long + stretch, ARMS.y - ARMS.long + stretch];
   return (
     <g>
-      <text x={WAVE.left} y={22} fontSize={12} className="fill-current">
+      <text x={WAVE.left} y={22} fontSize={14} className="fill-current">
         {t("experiments.chirp.scene.wave")}
       </text>
       <line x1={WAVE.left} y1={WAVE.mid} x2={WAVE.right} y2={WAVE.mid} stroke="currentColor" strokeOpacity={0.4} />
@@ -163,10 +163,10 @@ function WaveAndArms({ setup, shown }: { setup: Setup; shown: ChirpFigures }) {
           <circle cx={x(shown.left_s)} cy={y(hz)} r={4} fill={hue(WAVE_HUE)} />
         </>
       )}
-      <text x={WAVE.left} y={156} fontSize={11} className="fill-current">
+      <text x={WAVE.left} y={157} fontSize={13} className="fill-current">
         {t("experiments.chirp.scene.before", { time: timeText(span, locale) })}
       </text>
-      <text x={WAVE.right} y={156} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={WAVE.right} y={157} fontSize={13} textAnchor="end" className="fill-current">
         {t("experiments.chirp.scene.end")}
       </text>
       <g stroke="currentColor">
@@ -176,13 +176,13 @@ function WaveAndArms({ setup, shown }: { setup: Setup; shown: ChirpFigures }) {
         <line x1={ARMS.x - 7} y1={up} x2={ARMS.x + 7} y2={up} stroke={hue(WAVE_HUE)} strokeWidth={4} />
       </g>
       <circle cx={ARMS.x} cy={ARMS.y} r={5} className="fill-current" />
-      <text x={ARMS.words} y={206} fontSize={11} className="fill-current">
+      <text x={ARMS.words} y={204} fontSize={13} className="fill-current">
         {t("experiments.chirp.scene.arms")}
       </text>
-      <text x={ARMS.words} y={222} fontSize={11} className="fill-current">
+      <text x={ARMS.words} y={222} fontSize={13} className="fill-current">
         {t("experiments.chirp.scene.differ")}
       </text>
-      <text x={ARMS.words} y={240} fontSize={13} fontWeight={700} className="fill-current">
+      <text x={ARMS.words} y={243} fontSize={15} fontWeight={700} className="fill-current">
         {`${formatSig(shown.change_am, locale, 2)} · 10⁻¹⁸ m`}
       </text>
     </g>
@@ -253,7 +253,8 @@ export function ToneChart({ setup, shown }: { setup: Setup; shown: ChirpFigures 
             stroke={hue(LAST_HUE)}
             strokeDasharray="4 3"
           />
-          <text x={CHART.left + 5} y={y(stable) - 5} fontSize={9} className="fill-current">
+          {/* Under its line where the run begins above it, or the dot would stand on the words. */}
+          <text x={CHART.left + 5} y={y(stable) + (run > stable ? 11 : -5)} fontSize={9} className="fill-current">
             {t("experiments.chirp.chart.last", { hz: formatNumber(stable, 0, locale) })}
           </text>
         </>
@@ -339,7 +340,17 @@ export function TrickView() {
         return (
           <g key={hz}>
             <circle cx={px} cy={py} r={3.5} fill={hue(WAVE_HUE)} />
-            <text x={px - 6} y={py + 9} fontSize={9} textAnchor="end" className="fill-current">
+            {/* The lighter pair's line runs through the last one: the ground's colour round the words parts them. */}
+            <text
+              x={px - 6}
+              y={py + 9}
+              fontSize={9}
+              textAnchor="end"
+              className="fill-current"
+              stroke="var(--bg-surface-2)"
+              strokeWidth={4}
+              paintOrder="stroke"
+            >
               {`${hz} Hz`}
             </text>
           </g>

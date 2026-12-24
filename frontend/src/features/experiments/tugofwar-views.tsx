@@ -196,7 +196,7 @@ function Axes({ ticks, up, along }: { ticks: { y: number; label: string }[]; up:
       {ticks.map((tick) => (
         <text
           key={tick.label}
-          x={CHART.left - 5}
+          x={CHART.left - 8}
           y={tick.y + 3}
           fontSize={10}
           textAnchor="end"

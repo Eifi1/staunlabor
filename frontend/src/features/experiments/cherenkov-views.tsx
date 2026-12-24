@@ -26,7 +26,7 @@ const GLOW = css(glowRgb());
 /** The scene: where the electron starts, how far light in empty space comes, the water's top, middle and foot, the race's lines. */
 const SCENE = {
   width: 520,
-  height: 348,
+  height: 354,
   from: 170,
   scale: 330,
   top: 28,

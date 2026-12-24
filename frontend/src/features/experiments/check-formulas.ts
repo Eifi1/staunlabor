@@ -21633,7 +21633,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     kept: {
-      tex: String.raw`\frac{m}{m_0} = e^{-\sigma\,(V^2 - v^2)/2} = e^{-0.014\,(15^2 - 3^2)/2}`,
+      tex: String.raw`\begin{aligned} \frac{m}{m_0} &= e^{-\sigma\,(V^2 - v^2)/2} \\ &= e^{-0.014\,(15^2 - 3^2)/2} \end{aligned}`,
       symbols: [
         { tex: "m/m_0", key: "meteor_left" },
         { tex: String.raw`\sigma`, key: "meteor_sigma", unit: "s²/km²" },
@@ -21808,7 +21808,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     warm: {
-      tex: String.raw`\begin{aligned} X &= 1 - 2^{-0.99\,k/k_0} \\ \frac{k}{k_0} &= \exp\!\left[\frac{107\,000}{8.314}\left(\frac{1}{493} - \frac{1}{523}\right)\right] \end{aligned}`,
+      tex: String.raw`\begin{aligned} X &= 1 - 2^{-0.99\,k/k_0} \\ \ln\frac{k}{k_0} &= \frac{107\,000}{8.314}\left(\frac{1}{493} - \frac{1}{523}\right) \end{aligned}`,
       symbols: [
         { tex: "X", key: "catalyst_X" },
         { tex: "k", key: "catalyst_k", unit: "1/s" },
@@ -21816,7 +21816,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     glassman: {
-      tex: String.raw`\begin{aligned} X &= 1 - e^{-k_\mathrm{G}\,t}, \qquad t = 0.033\ \text{s} \\ k_\mathrm{G} &= 10^{14.6}\, e^{-167\,360/(8.314\,\cdot\,1123)} \\ &\quad \cdot [\mathrm{H_2O}]^{1/2}\, [\mathrm{O_2}]^{1/4} \end{aligned}`,
+      tex: String.raw`\begin{aligned} X &= 1 - e^{-k_\mathrm{G}\,t} \\ t &= 0.033\ \text{s} \\ k_\mathrm{G} &= 10^{14.6}\, e^{-167\,360/(8.314\,\cdot\,1123)} \\ &\quad \cdot [\mathrm{H_2O}]^{1/2}\, [\mathrm{O_2}]^{1/4} \end{aligned}`,
       symbols: [
         { tex: "X", key: "catalyst_X" },
         { tex: String.raw`k_\mathrm{G}`, key: "catalyst_kG", unit: "1/s" },
@@ -21826,7 +21826,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     missing: {
-      tex: String.raw`X = \frac{r}{r + 0.02 \cdot 25/64.16}, \qquad r = 0.0078`,
+      tex: String.raw`\begin{gathered} X = \frac{r}{r + 0.02 \cdot 25/64.16} \\ r = 0.0078 \end{gathered}`,
       symbols: [
         { tex: "X", key: "catalyst_X" },
         { tex: "r", key: "catalyst_r" },
@@ -21942,7 +21942,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   libration: {
     still: {
-      tex: String.raw`\begin{aligned} \frac{A}{4\pi R^2} &= \frac12\left(1 + \frac{R_E - R_M}{d}\right) \\ &= \frac12\left(1 + \frac{6378.14 - 1737.4}{384\,400}\right) \end{aligned}`,
+      tex: String.raw`\begin{aligned} \frac{A}{4\pi R^2} &= \frac12 + \frac{R_E - R_M}{2d} \\ &= \frac12 + \frac{6378.14 - 1737.4}{2 \cdot 384\,400} \end{aligned}`,
       symbols: [
         { tex: String.raw`A/4\pi R^2`, key: "libration_a" },
         { tex: "R_E", key: "libration_re", unit: "km" },
@@ -21958,7 +21958,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     lunes: {
-      tex: String.raw`\frac{A}{4\pi R^2} = 0.506 + 2 \cdot \frac{\theta}{360^\circ}, \qquad \theta = 6.29^\circ`,
+      tex: String.raw`\begin{gathered} \frac{A}{4\pi R^2} = 0.506 + 2 \cdot \frac{\theta}{360^\circ} \\ \theta = 6.29^\circ \end{gathered}`,
       symbols: [
         { tex: String.raw`A/4\pi R^2`, key: "libration_a" },
         { tex: String.raw`\theta`, key: "libration_theta", unit: "°" },
@@ -22161,7 +22161,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     pairs: {
-      tex: String.raw`n = \tfrac{4}{3}\pi\,{r^*}^3 \cdot \frac{4}{a^3}, \qquad a = 564.02\ \text{pm}`,
+      tex: String.raw`\begin{aligned} n &= \tfrac{4}{3}\pi\,{r^*}^3 \cdot \frac{4}{a^3} \\ a &= 564.02\ \text{pm} \end{aligned}`,
       symbols: [
         { tex: "n", key: "crystalgrow_n" },
         { tex: "r^*", key: "crystalgrow_r", unit: "m" },
@@ -22178,7 +22178,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   muon: {
     twin: {
-      tex: String.raw`\gamma = \frac{1}{\sqrt{1 - v^2/c^2}} = \frac{1}{0.6}, \qquad v = 0.8\,c`,
+      tex: String.raw`\begin{gathered} \gamma = \frac{1}{\sqrt{1 - v^2/c^2}} = \frac{1}{0.6} \\ v = 0.8\,c \end{gathered}`,
       symbols: [
         { tex: String.raw`\gamma`, key: "muon_gamma" },
         { tex: "v", key: "muon_v", unit: "m/s" },
@@ -22186,7 +22186,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     five: {
-      tex: String.raw`\gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \approx 5, \qquad v = 0.98\,c`,
+      tex: String.raw`\begin{gathered} \gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \approx 5 \\ v = 0.98\,c \end{gathered}`,
       symbols: [
         { tex: String.raw`\gamma`, key: "muon_gamma" },
         { tex: "v", key: "muon_v", unit: "m/s" },
@@ -22194,7 +22194,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     summit: {
-      tex: String.raw`\gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \approx 10.2, \qquad v = 0.9952\,c`,
+      tex: String.raw`\begin{gathered} \gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \approx 10.2 \\ v = 0.9952\,c \end{gathered}`,
       symbols: [
         { tex: String.raw`\gamma`, key: "muon_gamma" },
         { tex: "v", key: "muon_v", unit: "m/s" },
@@ -22202,7 +22202,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     way: {
-      tex: String.raw`h' = \frac{h}{\gamma} = 1917\ \text{m} \cdot \sqrt{1 - 0.9952^2}`,
+      tex: String.raw`\begin{aligned} h' &= \frac{h}{\gamma} \\ &= 1917\ \text{m} \cdot \sqrt{1 - 0.9952^2} \end{aligned}`,
       symbols: [
         { tex: "h'", key: "muon_hown", unit: "m" },
         { tex: "h", key: "muon_h", unit: "m" },
@@ -22210,7 +22210,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     half: {
-      tex: String.raw`\begin{aligned} P &= e^{-h/(v\tau)} = \tfrac12 \\ h &= \tau\,\ln 2 \cdot v = 2.197\ \mu\text{s} \cdot \ln 2 \cdot 0.9997\,c \end{aligned}`,
+      tex: String.raw`\begin{aligned} P &= e^{-h/(v\tau)} = \tfrac12 \\ h &= \tau\,\ln 2 \cdot v \\ &= 2.197\ \mu\text{s} \cdot \ln 2 \cdot 0.9997\,c \end{aligned}`,
       symbols: [
         { tex: "P", key: "muon_share" },
         { tex: "h", key: "muon_h", unit: "m" },
@@ -22729,7 +22729,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   lagrange: {
     webb: {
-      tex: String.raw`\begin{aligned} &x^5 + (3 - \mu)\,x^4 + (3 - 2\mu)\,x^3 \\ &\quad - \mu x^2 - 2\mu x - \mu = 0\,, \quad r = x R \end{aligned}`,
+      tex: String.raw`\begin{aligned} &x^5 + (3 - \mu)\,x^4 + (3 - 2\mu)\,x^3 \\ &\quad - \mu x^2 - 2\mu x - \mu = 0 \\ &r = x R \end{aligned}`,
       symbols: [
         { tex: "x", key: "lagrange_x" },
         { tex: String.raw`\mu`, key: "lagrange_mu" },
@@ -22738,7 +22738,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     moon: {
-      tex: String.raw`\begin{aligned} &x^5 + (\mu - 3)\,x^4 + (3 - 2\mu)\,x^3 \\ &\quad - \mu x^2 + 2\mu x - \mu = 0\,, \quad r = x R \end{aligned}`,
+      tex: String.raw`\begin{aligned} &x^5 + (\mu - 3)\,x^4 + (3 - 2\mu)\,x^3 \\ &\quad - \mu x^2 + 2\mu x - \mu = 0 \\ &r = x R \end{aligned}`,
       symbols: [
         { tex: "x", key: "lagrange_x" },
         { tex: String.raw`\mu`, key: "lagrange_mu" },
@@ -22846,7 +22846,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     jupiter: {
-      tex: String.raw`K = \sqrt[3]{\frac{2\pi G}{P}}\;\frac{m\,\sin i}{(M + m)^{2/3}}\;\frac{1}{\sqrt{1 - e^2}}`,
+      tex: String.raw`\begin{aligned} K = \sqrt[3]{\frac{2\pi G}{P}}\;&\frac{m\,\sin i}{(M + m)^{2/3}} \\ \cdot\;&\frac{1}{\sqrt{1 - e^2}} \end{aligned}`,
       symbols: [
         { tex: "K", key: "wobble_K", unit: "m/s" },
         { tex: "G", key: "wobble_G", unit: "m³/(kg·s²)" },
@@ -22858,7 +22858,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     earth: {
-      tex: String.raw`K = \sqrt[3]{\frac{2\pi G}{P}}\;\frac{m\,\sin i}{(M + m)^{2/3}}\;\frac{1}{\sqrt{1 - e^2}}`,
+      tex: String.raw`\begin{aligned} K = \sqrt[3]{\frac{2\pi G}{P}}\;&\frac{m\,\sin i}{(M + m)^{2/3}} \\ \cdot\;&\frac{1}{\sqrt{1 - e^2}} \end{aligned}`,
       symbols: [
         { tex: "K", key: "wobble_K", unit: "m/s" },
         { tex: "G", key: "wobble_G", unit: "m³/(kg·s²)" },
@@ -22870,7 +22870,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     drawn: {
-      tex: String.raw`K = \sqrt[3]{\frac{2\pi G}{P}}\;\frac{m\,\sin i}{(M + m)^{2/3}}\;\frac{1}{\sqrt{1 - e^2}}`,
+      tex: String.raw`\begin{aligned} K = \sqrt[3]{\frac{2\pi G}{P}}\;&\frac{m\,\sin i}{(M + m)^{2/3}} \\ \cdot\;&\frac{1}{\sqrt{1 - e^2}} \end{aligned}`,
       symbols: [
         { tex: "K", key: "wobble_K", unit: "m/s" },
         { tex: "G", key: "wobble_G", unit: "m³/(kg·s²)" },
@@ -23010,7 +23010,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   cepheid: {
     law: {
-      tex: String.raw`M = -2.43\,(\log_{10} P - 1) - 4.05`,
+      tex: String.raw`\begin{aligned} M = {}&-2.43\,(\log_{10} P - 1) \\ &- 4.05 \end{aligned}`,
       symbols: [
         { tex: "M", key: "cepheid_M", unit: "mag" },
         { tex: "P", key: "cepheid_P", unit: "d" },
@@ -23151,7 +23151,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     lowest: {
-      tex: String.raw`\begin{aligned} E = -g\,\big(&(r\,(L - p) - \ell\,p)\,\sin\theta \\ &+ (\ell + r)\,h\,\cos\theta\big) \end{aligned}`,
+      tex: String.raw`\begin{aligned} E = -g\,\big(&(r(L - p) - \ell p)\sin\theta \\ &+ (\ell + r)\,h\cos\theta\big) \end{aligned}`,
       symbols: [
         { tex: "E", key: "mobile_E", unit: "J" },
         { tex: "g", key: "mobile_g", unit: "m/s²" },
@@ -23183,7 +23183,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     telescope: {
-      tex: String.raw`s = \sqrt{17.34\,D^{-7/3}\,z^2\,J}, \qquad D = 2\ \text{m}`,
+      tex: String.raw`\begin{aligned} s &= \sqrt{17.34\,D^{-7/3}\,z^2\,J} \\ D &= 2\ \text{m} \end{aligned}`,
       symbols: [
         { tex: "s", key: "twinkle_s" },
         { tex: "D", key: "twinkle_D", unit: "m" },
@@ -23192,14 +23192,14 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     horizon: {
-      tex: String.raw`\begin{aligned} \frac{s(30^\circ)}{s(90^\circ)} &= \sqrt{(\cos\gamma)^{-11/6}} = 2^{11/12} \\ \gamma &= 60^\circ \end{aligned}`,
+      tex: String.raw`\begin{aligned} \frac{s(30^\circ)}{s(90^\circ)} &= \sqrt{(\cos\gamma)^{-11/6}} \\ &= 2^{11/12} \\ \gamma &= 60^\circ \end{aligned}`,
       symbols: [
         { tex: "s", key: "twinkle_s" },
         { tex: String.raw`\gamma`, key: "twinkle_gamma", unit: "°" },
       ],
     },
     planet: {
-      tex: String.raw`s = \sqrt{17.34\,(\theta z)^{-7/3}\,z^2\,J}, \qquad \theta = 40''`,
+      tex: String.raw`\begin{aligned} s &= \sqrt{17.34\,(\theta z)^{-7/3}\,z^2\,J} \\ \theta &= 40'' \end{aligned}`,
       symbols: [
         { tex: "s", key: "twinkle_s" },
         { tex: String.raw`\theta`, key: "twinkle_theta", unit: "rad" },
@@ -23255,7 +23255,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   whalesong: {
     mackenzie: {
-      tex: String.raw`\begin{aligned} c &= 1448.96 + 4.591\,T \\ &\quad - 0.05304\,T^2 + 0.0002374\,T^3 \\ &\quad + 0.0163\,z + 1.675\cdot 10^{-7} z^2 \\ &\quad - 7.139\cdot 10^{-13}\,T z^3 \end{aligned}`,
+      tex: String.raw`\begin{aligned} c = {}&1448.96 + 4.591\,T \\ &- 0.05304\,T^2 \\ &+ 0.0002374\,T^3 \\ &+ 0.0163\,z \\ &+ 1.675\cdot 10^{-7} z^2 \\ &- 7.139\cdot 10^{-13}\,T z^3 \end{aligned}`,
       symbols: [
         { tex: "c", key: "whalesong_c", unit: "m/s" },
         { tex: "T", key: "whalesong_T", unit: "°C" },
@@ -23378,7 +23378,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     meteorites: {
-      tex: String.raw`\frac{\Delta({{}^{207}\mathrm{Pb}}/{}^{204}\mathrm{Pb})}{\Delta({{}^{206}\mathrm{Pb}}/{}^{204}\mathrm{Pb})} = \frac{1}{k}\cdot\frac{e^{\lambda_5 t} - 1}{e^{\lambda_8 t} - 1}`,
+      tex: String.raw`\frac{\Delta({{}^{207}\mathrm{Pb}}/{}^{204}\mathrm{Pb})}{\Delta({{}^{206}\mathrm{Pb}}/{}^{204}\mathrm{Pb})} = \frac{1}{k}\,\frac{e^{\lambda_5 t} - 1}{e^{\lambda_8 t} - 1}`,
       symbols: [
         { tex: String.raw`\Delta`, key: "zircon_Delta" },
         { tex: String.raw`{}^{204}\mathrm{Pb}`, key: "zircon_Pb204" },
@@ -23847,7 +23847,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     least: {
-      tex: String.raw`p_0^\text{min} = \sqrt{\frac{8\rho_0\rho_p c_0^2\,g}{5k}}, \qquad L = 20\log_{10}\frac{p_0^\text{min}}{\sqrt2\cdot 20\,\text{µPa}}`,
+      tex: String.raw`\begin{aligned} p_0^\text{min} &= \sqrt{\frac{8\rho_0\rho_p c_0^2\,g}{5k}} \\ L &= 20\log_{10}\frac{p_0^\text{min}}{\sqrt2\cdot 20\,\text{µPa}} \end{aligned}`,
       symbols: [
         { tex: String.raw`p_0^\text{min}`, key: "soundlift_pmin", unit: "Pa" },
         { tex: String.raw`\rho_0`, key: "soundlift_rho", unit: "kg/m³" },
@@ -23859,7 +23859,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     twice: {
-      tex: String.raw`\frac{\mathrm{d}}{\mathrm{d}\chi}\left[s(\chi) - \frac{\mathrm{Ba}}{12}\big(1 + \kappa(\chi)\big)\right]_{\chi = 2} = 0`,
+      tex: String.raw`\frac{\mathrm{d}}{\mathrm{d}\chi}\left[s - \frac{\mathrm{Ba}}{12}\,(1 + \kappa)\right]_{\chi = 2} = 0`,
       symbols: [
         { tex: String.raw`\chi`, key: "soundlift_chi" },
         { tex: "s", key: "soundlift_s" },
@@ -23868,7 +23868,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     half: {
-      tex: String.raw`A_\text{cr} = \sqrt{\frac{\mathrm{Ba}_\text{cr}\,\sigma\rho c^2}{R_s}} \ \Rightarrow\ \Delta L = 10\log_{10} 2`,
+      tex: String.raw`\begin{gathered} A_\text{cr} = \sqrt{\frac{\mathrm{Ba}_\text{cr}\,\sigma\rho c^2}{R_s}} \\ \Rightarrow\ \Delta L = 10\log_{10} 2 \end{gathered}`,
       symbols: [
         { tex: String.raw`A_\text{cr}`, key: "soundlift_Acr", unit: "Pa" },
         { tex: String.raw`\mathrm{Ba}_\text{cr}`, key: "soundlift_Bacr" },
@@ -23934,7 +23934,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
   },
   quicksand: {
     density: {
-      tex: String.raw`\rho = \frac{G + e}{1 + e}\,\rho_w = \frac{2.65 + 2/3}{1 + 2/3}\,\rho_w`,
+      tex: String.raw`\begin{aligned} \rho &= \frac{G + e}{1 + e}\,\rho_w \\ &= \frac{2.65 + 2/3}{1 + 2/3}\,\rho_w \end{aligned}`,
       symbols: [
         { tex: String.raw`\rho`, key: "quicksand_rho", unit: "kg/m³" },
         { tex: "G", key: "quicksand_G" },
@@ -23943,7 +23943,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     critical: {
-      tex: String.raw`i_c = c\,\frac{\rho_s - \rho_w}{\rho_w} = 0.39 \cdot \frac{2600 - 1000}{1000}`,
+      tex: String.raw`\begin{aligned} i_c &= c\,\frac{\rho_s - \rho_w}{\rho_w} \\ &= 0.39 \cdot \frac{2600 - 1000}{1000} \end{aligned}`,
       symbols: [
         { tex: "i_c", key: "quicksand_ic" },
         { tex: "c", key: "quicksand_c" },
@@ -24073,7 +24073,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     slip: {
-      tex: String.raw`\begin{aligned} a &= \frac{T}{3M}\left(\cos\alpha - \frac{r}{R}\right) \\ T\cos\alpha - 2M\,a &= \mu\,(2M\,g - T\sin\alpha) \end{aligned}`,
+      tex: String.raw`\begin{aligned} &a = \frac{T}{3M}\left(\cos\alpha - \frac{r}{R}\right) \\ &T\cos\alpha - 2M\,a \\ &\quad = \mu\,(2M\,g - T\sin\alpha) \end{aligned}`,
       symbols: [
         { tex: "T", key: "yoyo_T", unit: "N" },
         { tex: "a", key: "yoyo_a", unit: "m/s²" },
@@ -24096,7 +24096,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     work: {
-      tex: String.raw`T\,x\left(1 - \frac{r}{R}\right) = \frac{m\,v^2}{2} + \frac{m\,R^2}{4}\left(\frac{v}{R}\right)^2`,
+      tex: String.raw`\begin{aligned} T\,x\left(1 - \frac{r}{R}\right) &= \frac{m\,v^2}{2} \\ &\quad + \frac{m\,R^2}{4}\left(\frac{v}{R}\right)^2 \end{aligned}`,
       symbols: [
         { tex: "T", key: "yoyo_T", unit: "N" },
         { tex: "x", key: "yoyo_x", unit: "m" },
@@ -24132,7 +24132,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     edge: {
-      tex: String.raw`\begin{aligned} p &= \frac{1}{4} - \frac{q}{2} - \frac{q^2}{8} + \frac{q^3}{32} - \frac{q^4}{384} \\ p &= \frac{\omega_0^2}{\omega_e^2}, \quad q = C\,p, \quad C = \frac{3.77}{4.52}\cdot\frac{H}{15.06} \end{aligned}`,
+      tex: String.raw`\begin{aligned} p &= \frac{1}{4} - \frac{q}{2} - \frac{q^2}{8} \\ &\quad + \frac{q^3}{32} - \frac{q^4}{384} \\ p &= \frac{\omega_0^2}{\omega_e^2}, \quad q = C\,p \\ C &= \frac{3.77}{4.52}\cdot\frac{H}{15.06} \end{aligned}`,
       symbols: [
         { tex: "p", key: "rolling_p" },
         { tex: "q", key: "rolling_q" },
@@ -24172,7 +24172,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
       ],
     },
     dixence: {
-      tex: String.raw`(sH - uh)\,b^2 + sHc\,b = sHc^2 + h^3`,
+      tex: String.raw`\begin{gathered} (sH - uh)\,b^2 + sHc\,b \\ = sHc^2 + h^3 \end{gathered}`,
       symbols: [
         { tex: "s", key: "dam_s" },
         { tex: "H", key: "dam_H", unit: "m" },

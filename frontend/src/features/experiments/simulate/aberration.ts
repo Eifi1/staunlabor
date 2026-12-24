@@ -10,7 +10,7 @@
  * made in Python first.
  */
 
-import { ecliptic, EQUINOX_DAY, STARS, sunDeg, YEAR_DAYS } from "./parallax";
+import { ecliptic, EQUINOX_DAY, STARS, sunDeg, wobbleMas, YEAR_DAYS } from "./parallax";
 
 const LIGHT_KM_S = 299_792.458;
 const ARCSEC = 648_000 / Math.PI;
@@ -103,16 +103,19 @@ function umbrellaDeg(walkMS: number, rainMS: number): number {
   return degrees(Math.atan(walkMS / rainMS));
 }
 
-const turnOf = (s: Setup, day: number) => radians(sunDeg(day) - s.lon_deg);
-
 export function place(s: Setup, day: number): Shift {
-  const [kappa, turn] = [constantArcsec(s.speed_km_s), turnOf(s, day)];
+  const [kappa, turn] = [constantArcsec(s.speed_km_s), radians(sunDeg(day) - s.lon_deg)];
   return [-kappa * Math.cos(turn), -kappa * Math.sin(radians(s.lat_deg)) * Math.sin(turn)];
 }
 
+/** The parallax alone, seconds of arc, for the drawing: the parallax page's `wobbleMas`, held to the engine there.
+ *  A faster earth on the same year runs on a wider circle. */
 export function parallaxPlace(s: Setup, day: number): Shift {
-  const [p, turn] = [((s.parallax_mas / 1000) * s.speed_km_s) / EARTH_KM_S, turnOf(s, day)];
-  return [p * Math.sin(turn), -p * Math.sin(radians(s.lat_deg)) * Math.cos(turn)];
+  const { lon_deg, lat_deg } = s;
+  const parallax_mas = (s.parallax_mas * s.speed_km_s) / EARTH_KM_S;
+  const still = { parallax_mas, lon_deg, lat_deg, east_mas: 0, north_mas: 0, first_day: day, error_mas: 1 };
+  const [x, y] = wobbleMas(still, 0);
+  return [x / 1000, y / 1000];
 }
 
 function southDay(s: Setup): number | null {

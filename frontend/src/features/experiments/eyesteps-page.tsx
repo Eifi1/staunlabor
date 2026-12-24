@@ -206,7 +206,8 @@ function EyestepsSettings({
         step={1}
         digits={0}
         log
-        readoutClassName="w-44"
+        // Nine digits; from `md` up the calculator stands in the box as well.
+        readoutClassName="w-48 md:w-56"
         hint={p("light_hint")}
         onChange={(v) => onLight(within(Math.log10(Math.max(v, 1)), LIGHT_LOG10))}
       />
@@ -286,7 +287,7 @@ function EyestepsPlay({ start }: { start: Setup }) {
     >
       <div className={`${SIDE.grid} ${SIDE.cap["2xl"]}`}>
         <div className={`${SIDE.top} space-y-3`}>
-          <p className="min-h-16 text-sm font-medium text-primary" role="status">
+          <p className="min-h-16 text-sm md:min-h-10 font-medium text-primary" role="status">
             {statusOf(p, setup, run, locale)}
           </p>
         </div>
@@ -295,7 +296,7 @@ function EyestepsPlay({ start }: { start: Setup }) {
             <PairView setup={setup} better={run.pair.better} any={run.pair.any} />
             <figcaption className="text-center text-caption text-muted">{p("caption")}</figcaption>
           </figure>
-          <figure className="space-y-2">
+          <figure className="space-y-2" data-no-dock>
             <ClimbView better={run.better} any={run.any} />
             <figcaption className="text-center text-caption text-muted">
               {t("experiments.eyesteps.climb.caption")}

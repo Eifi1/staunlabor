@@ -25,7 +25,7 @@ function PlaceEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`\frac{GM_1}{(R + r)^2} + \frac{GM_2}{r^2} = \Omega^2\left(\frac{M_1}{M_1 + M_2}\,R + r\right)`}
+        tex={String.raw`\begin{aligned} &\frac{GM_1}{(R + r)^2} + \frac{GM_2}{r^2} \\ &\quad = \Omega^2\left(\frac{M_1}{M_1 + M_2}\,R + r\right) \end{aligned}`}
         reads={m("balance")}
         symbols={[
           { tex: "G", meaning: s("G"), unit: "m³/(kg·s²)" },

@@ -72,7 +72,10 @@ describe("why the octave melts together", () => {
     pick(M.play.tone_pure);
     await says(S.apart);
     expect(screen.getByRole("button", { name: M.play.next })).toBeDisabled();
+    // Three cents still count a twentieth of the roughest place; two do not.
     setSlider(M.play.cents, "3");
+    await says(S.between, { n: "1", m: "1", hz: "0.5" });
+    setSlider(M.play.cents, "2");
     await says(S.near);
   });
 

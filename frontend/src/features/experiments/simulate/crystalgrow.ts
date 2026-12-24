@@ -42,6 +42,7 @@ export interface CrystalFigures {
   critical_pairs: number;
   barrier_kt: number;
   radius_nm: number;
+  energy_kt: number;
   view_nm: number;
   end_nm: number;
   grows: boolean;
@@ -123,12 +124,14 @@ export function figures(setup: Setup): CrystalFigures {
   const critical = criticalNm(setup.times);
   const view = Math.max(VIEW_CRITICAL * critical, VIEW_SEED * setup.seed_nm);
   const end = endOf(setup.seed_nm, critical, view);
+  const radius = radiusOf(setup, critical, view, end);
   const grams = ((setup.times - 1) * SATURATED_MOL_KG * MOLAR_G * setup.water_ml) / 1000;
   return {
     critical_nm: critical,
     critical_pairs: (4 / 3) * Math.PI * (critical * 1e-9) ** 3 * PAIRS_M3,
     barrier_kt: barrierKt(setup.times),
-    radius_nm: radiusOf(setup, critical, view, end),
+    radius_nm: radius,
+    energy_kt: energyKt(setup.times, radius),
     view_nm: view,
     end_nm: end,
     grows: setup.seed_nm > critical && !isCritical(setup.seed_nm, critical),

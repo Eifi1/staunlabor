@@ -81,7 +81,7 @@ describe("the mobile", () => {
     act(() => fireEvent.click(buttons[5]));
     await says(fill(S.tilted, { done: "2", rod: "3", tilt: "41.6" }));
     expect(screen.getByText(P.down_left)).toBeInTheDocument();
-    act(() => fireEvent.click(screen.getByRole("button", { name: /restart|start over/i })));
+    act(() => fireEvent.click(screen.getByRole("button", { name: "Start again" })));
     await says(fill(S.level, { total: "12" }));
   });
 

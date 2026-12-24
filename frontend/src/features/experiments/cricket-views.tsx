@@ -204,7 +204,7 @@ export function RateChart({ setup, shown, hidden }: { setup: Setup; shown: Crick
               stroke={chosen ? hue(SONG_HUE) : "currentColor"}
               strokeWidth={chosen ? 2.5 : 1}
             />
-            <text x={right + 5} y={end + 3} fontSize={9} fontWeight={chosen ? 600 : 400} className="fill-current">
+            <text x={right + 8} y={end + 3} fontSize={9} fontWeight={chosen ? 600 : 400} className="fill-current">
               {word(singer)}
             </text>
           </g>

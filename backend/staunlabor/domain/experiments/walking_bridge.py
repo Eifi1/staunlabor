@@ -288,12 +288,6 @@ def milli_g(sway: float) -> float:
     return 1000 * OMEGA * OMEGA * sway / GRAVITY
 
 
-def together(state: State) -> float:
-    """``R = |mean of e^{iΘ}|``: 1 if all step as one, near naught if the steps are scattered."""
-    n = len(state.phases)
-    return math.hypot(sum(map(math.cos, state.phases)) / n, sum(map(math.sin, state.phases)) / n)
-
-
 def carried(setup: Setup, walkers: Sequence[Walker], sway: float) -> float:
     """The share of the walkers whose rhythm lies within ``C·A`` of the bridge's: those a lasting
     sway ``A`` takes along."""

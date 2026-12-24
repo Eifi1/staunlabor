@@ -30,7 +30,7 @@ import { STAGE, VIEW_FRAME } from "./stage";
 
 const STAR = "#ffd45a";
 const CURVE_HUE = 0;
-const POINT_HUE = 2;
+const POINT_HUE = 1;
 /** The dark lines of the star's light, whatever the page's appearance. */
 const DARK = "#0b0d12";
 
@@ -78,23 +78,23 @@ function Paths({ pair, days }: { pair: Pair; days: number }) {
   const round = useMemo(() => sharesOf(pair.eccentricity).map((s) => place(pair, s * pair.period_days)), [pair]);
   const here = place(pair, days);
   const [star, planet] = [at(here, PATHS.star), at(here, -PATHS.planet)];
+  const id = useId();
+  /** The star's own path and the common centre: in the drawing's ink, and dark where they lie on the star. */
+  const marks = (ink: string) => (
+    <g fill="none" stroke={ink}>
+      <polyline points={points(round.map((p) => at(p, PATHS.star)))} strokeDasharray="3 3" strokeOpacity={0.7} />
+      <path d={`M${PATHS.cx - 5} ${PATHS.cy}h10M${PATHS.cx} ${PATHS.cy - 5}v10`} strokeWidth={1.8} />
+    </g>
+  );
   return (
     <g>
       <polyline points={points(round.map((p) => at(p, -PATHS.planet)))} fill="none" stroke="currentColor" />
+      <clipPath id={id}>
+        <circle cx={star[0]} cy={star[1]} r={14} />
+      </clipPath>
+      {marks("currentColor")}
       <circle cx={star[0]} cy={star[1]} r={14} fill={STAR} stroke="currentColor" strokeWidth={0.8} />
-      <polyline
-        points={points(round.map((p) => at(p, PATHS.star)))}
-        fill="none"
-        stroke={DARK}
-        strokeDasharray="3 3"
-        strokeOpacity={0.7}
-      />
-      <path
-        d={`M${PATHS.cx - 5} ${PATHS.cy}h10M${PATHS.cx} ${PATHS.cy - 5}v10`}
-        stroke={DARK}
-        strokeWidth={1.8}
-        fill="none"
-      />
+      <g clipPath={`url(#${id})`}>{marks(DARK)}</g>
       <circle cx={planet[0]} cy={planet[1]} r={6} fill={hue(POINT_HUE)} stroke="currentColor" strokeWidth={0.8} />
       <text x={PATHS.cx} y={250} fontSize={13} textAnchor="middle" className="fill-current">
         {`↓ ${t("experiments.wobble.scene.us")}`}
@@ -245,7 +245,7 @@ function FoldedNights({
       {[tick, 0, -tick].map((v) => (
         <g key={v}>
           <line x1={NIGHTS.left} y1={y(v)} x2={NIGHTS.right} y2={y(v)} stroke="currentColor" strokeOpacity={0.25} />
-          <text x={NIGHTS.left - 6} y={y(v) + 5} fontSize={13} textAnchor="end" className="fill-current">
+          <text x={NIGHTS.left - 10} y={y(v) + 5} fontSize={13} textAnchor="end" className="fill-current">
             {formatSig(v, locale, 2)}
           </text>
         </g>

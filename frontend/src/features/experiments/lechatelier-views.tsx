@@ -124,7 +124,7 @@ export function TubeView({ setup, shown }: { setup: Setup; shown: ShiftFigures }
   const { t } = useTranslation();
   const locale = useLocale();
   const w = (key: string, o?: Record<string, string>) => t(`experiments.lechatelier.scene.${key}`, o);
-  const now = css(colourThrough(shown.single, WIDE_CM));
+  const now = css(shown.colour);
   const before = css(colourThrough(shown.single / shown.denser, WIDE_CM));
   const { left, top, cm, line, legend } = TUBE;
   return (
@@ -215,7 +215,7 @@ export function DenserChart({ setup, run, shown }: { setup: Setup; run: Course; 
         {t("experiments.lechatelier.chart.axis_denser")}
       </text>
       {Array.from({ length: Math.floor(top / tick) + 1 }, (_, i) => i * tick).map((value) => (
-        <text key={value} x={CHART.left - 5} y={y(value) + 3} fontSize={10} textAnchor="end" className="fill-current">
+        <text key={value} x={CHART.left - 7} y={y(value) + 3} fontSize={10} textAnchor="end" className="fill-current">
           {formatNumber(value, tick === 1 ? 0 : 1, locale)}
         </text>
       ))}
@@ -269,7 +269,7 @@ export function SidesView({ start, run }: { start: Setup; run: Course }) {
               y={SIDES.side}
               width={long * cm}
               height={WIDE_CM * cm}
-              fill={css(colourThrough(shown.single, WIDE_CM))}
+              fill={css(shown.colour)}
               stroke="currentColor"
             />
             <circle

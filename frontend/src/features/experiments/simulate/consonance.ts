@@ -17,12 +17,13 @@ export const S1 = 0.0207;
 export const S2 = 18.96;
 export const WEAKER = 0.88;
 export const STRETCH = 2.1;
-export const TONES = {
+export type Tone = "pure" | "harmonic" | "stretched" | "bar";
+export const TONES: Readonly<Record<Tone, readonly number[]>> = {
   pure: [1],
   harmonic: [1, 2, 3, 4, 5, 6],
   stretched: [1, 2, 3, 4, 5, 6].map((n) => STRETCH ** Math.log2(n)),
   bar: [1, 2.758, 5.406, 8.936],
-} as const satisfies Record<string, readonly number[]>;
+};
 export const CENTS = [0, 1350] as const;
 export const LOWER_HZ = [110, 440] as const;
 export const STEP_CENTS = 5;
@@ -30,8 +31,7 @@ export const THIRDS = 60;
 export const DECIMALS = 3;
 export const MEET_CENTS = 0.01;
 
-export type Tone = keyof typeof TONES;
-export const TONE_NAMES = ["pure", "harmonic", "stretched", "bar"] as const satisfies readonly Tone[];
+export const TONE_NAMES: readonly Tone[] = ["pure", "harmonic", "stretched", "bar"];
 
 /** The engine's `Setup`: the kind of tone, the interval in cents, the lower note in Hz. */
 export interface Setup {
@@ -85,14 +85,14 @@ const total = (values: readonly number[]) => values.reduce((sum, value) => sum +
 
 function acrossOf(tone: Tone, cents: number, lowerHz: number): number[][] {
   const up = 2 ** (cents / 1200);
-  const parts: readonly number[] = TONES[tone];
+  const parts = TONES[tone];
   return parts.map((low, i) =>
     parts.map((high, j) => WEAKER ** Math.max(i, j) * grating(low * lowerHz, high * up * lowerHz)),
   );
 }
 
 function own(tone: Tone, noteHz: number): number {
-  const parts: readonly number[] = TONES[tone];
+  const parts = TONES[tone];
   let sum = 0;
   for (let j = 0; j < parts.length; j++) {
     for (let i = 0; i < j; i++) sum += WEAKER ** j * grating(parts[i] * noteHz, parts[j] * noteHz);
@@ -121,7 +121,7 @@ function closeIn(tone: Tone, lowerHz: number, middle: number, sign: 1 | -1): num
 const rounded = (value: number) => Math.round(value * 10 ** DECIMALS) / 10 ** DECIMALS;
 
 function meeting(tone: Tone, cents: number): { lower: number; upper: number } {
-  const parts: readonly number[] = TONES[tone];
+  const parts = TONES[tone];
   for (const [i, low] of parts.entries()) {
     const j = parts.findIndex((high) => Math.abs(1200 * Math.log2(low / high) - cents) < MEET_CENTS);
     if (j >= 0) return { lower: i + 1, upper: j + 1 };
@@ -151,7 +151,7 @@ export function figures(s: Setup, c: Curve): ConsonanceFigures {
   checkSetup(s);
   const ratio = 2 ** (s.cents / 1200);
   const across = acrossOf(s.tone, s.cents, s.lower_hz).map((row) => row.map((value) => value / c.worst));
-  const parts: readonly number[] = TONES[s.tone];
+  const parts = TONES[s.tone];
   const pair = { most: 0, lower: 0, upper: 0 };
   across.forEach((row, i) =>
     row.forEach((value, j) => {

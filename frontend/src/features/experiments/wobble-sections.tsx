@@ -62,7 +62,7 @@ function SpeedEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`K = \sqrt[3]{\frac{2\pi G}{P}}\;\frac{m\,\sin i}{(M + m)^{2/3}}\;\frac{1}{\sqrt{1 - e^2}}`}
+        tex={String.raw`\begin{aligned} K = \sqrt[3]{\frac{2\pi G}{P}}\;&\frac{m\,\sin i}{(M + m)^{2/3}} \\ \cdot\;&\frac{1}{\sqrt{1 - e^2}} \end{aligned}`}
         reads={m("speed")}
         symbols={[
           { tex: "K", meaning: s("K"), unit: "m/s" },

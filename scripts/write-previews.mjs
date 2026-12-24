@@ -780,8 +780,9 @@ const SETTLE = {
   catalyst: 7000,
   // Stars twinkle, planets do not 4.7 s into the preview: the star half as bright again as its mean, Jupiter steady.
   twinkle: 4700,
-  // Into a twist in mid-air 1.5 s into the preview, which starts half a second after the take-off: leaning, twisting.
-  twist: 1500,
+  // Into a twist in mid-air 0.5 s into the preview, which starts half a second after the take-off: seen from behind at
+  // full length, leaning; at 1.5 s she was end-on and hardly a figure.
+  twist: 500,
   // A balance of balances 3.6 s into the preview: a gram more hangs on E, three rods have tilted.
   mobile: 3600,
   // The comet's tails 1.5 s into the preview, some 35 days past the nearest point: the dust at its longest.

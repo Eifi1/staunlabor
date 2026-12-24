@@ -10,6 +10,7 @@ steady sway of a large crowd; and what the sources measured, as constants.
 
 from __future__ import annotations
 
+import cmath
 import math
 from dataclasses import replace
 from datetime import date
@@ -124,7 +125,9 @@ def test_an_evenly_mixed_crowd_grows_and_settles_as_the_large_crowd_s_formulas_s
     setup = replace(PAGE, people=300)
     crowd = _even()
     rest = e.advance(setup, crowd, REST, 5.0)
-    assert e.sway_m(rest) < 1e-9 and e.together(rest) < 1e-9
+    assert e.sway_m(rest) < 1e-9
+    # Their steps stay scattered: the mean of e^{iΘ} is naught.
+    assert abs(sum(cmath.exp(1j * phase) for phase in rest.phases)) / len(rest.phases) < 1e-9
     f = footbridge_figures(setup)
     early = e.advance(setup, crowd, e.State(0.001, 0.0, ()), 20.0)
     later = e.advance(setup, crowd, early, 20.0)

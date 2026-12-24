@@ -19,9 +19,10 @@ sight. The earth's direction has the ecliptic longitude ``λ_sun − 90°``; wit
 the ecliptic's axes. Derived; its limits are stated there: a line for a star in the
 plane of the earth's path, a circle at the ecliptic's pole.
 
-**The parallax beside it** (:func:`parallax_place`). What Bradley looked for:
-``p·sin L`` and ``−p·sin β·cos L`` (``stellar_parallax.py``), the same ellipse's shape,
-a quarter of a year apart, and hundreds of times smaller for his star.
+**The parallax beside it.** What Bradley looked for: ``p·sin L`` and
+``−p·sin β·cos L`` (``stellar_parallax.wobble_mas``), the same ellipse's shape, a
+quarter of a year apart, and hundreds of times smaller for his star. Only its width is
+worked out here (:func:`figures`); the page draws it with that function's port.
 
 **What follows** (:func:`figures`). ``c/v = 1/sin κ``; and since the earth goes once
 round in a year, light needs ``T/(2π)·v/c`` from the sun to her. With another speed the
@@ -116,23 +117,13 @@ def umbrella_deg(walk_m_s: float, rain_m_s: float) -> float:
     return math.degrees(math.atan(walk_m_s / rain_m_s))
 
 
-def _turn(s: Setup, day: float) -> float:
-    """``L``: the sun's ecliptic longitude less the star's, radians."""
-    return math.radians(stellar_parallax.sun_deg(day) - s.lon_deg)
-
-
 def place(s: Setup, day: float) -> tuple[float, float]:
     """Where the star is seen on a day beside its place, seconds of arc east and north
     on the ecliptic's axes."""
-    kappa, turn = constant_arcsec(s.speed_km_s), _turn(s, day)
+    kappa = constant_arcsec(s.speed_km_s)
+    # L: the sun's ecliptic longitude less the star's.
+    turn = math.radians(stellar_parallax.sun_deg(day) - s.lon_deg)
     return -kappa * math.cos(turn), -kappa * math.sin(math.radians(s.lat_deg)) * math.sin(turn)
-
-
-def parallax_place(s: Setup, day: float) -> tuple[float, float]:
-    """The same for the parallax alone, seconds of arc; a faster earth on the same year
-    runs on a wider circle."""
-    p, turn = s.parallax_mas / 1000 * s.speed_km_s / EARTH_KM_S, _turn(s, day)
-    return p * math.sin(turn), -p * math.sin(math.radians(s.lat_deg)) * math.cos(turn)
 
 
 def south_day(s: Setup) -> float | None:
@@ -169,6 +160,7 @@ class AberrationFigures:
 def figures(s: Setup) -> AberrationFigures:
     """The page's numbers for one star, one day and one walker."""
     kappa = constant_arcsec(s.speed_km_s)
+    # A faster earth on the same year runs on a wider circle.
     parallax = 2 * s.parallax_mas / 1000 * s.speed_km_s / EARTH_KM_S
     ratio = LIGHT_KM_S / s.speed_km_s if s.speed_km_s > 0 else None
     return AberrationFigures(

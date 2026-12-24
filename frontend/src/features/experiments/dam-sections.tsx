@@ -112,7 +112,7 @@ export function DamComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} (sH - uh)\,b^2 + sHc\,b &\ge sHc^2 + h^3 \\ (sH - uh)\,b &\ge \frac{h^2}{\mu} - sHc \end{aligned}`}
+        tex={String.raw`\begin{aligned} (sH - uh)\,b^2 + sHc\,b & \\ \ge sHc^2 + h^3 & \\[0.4em] (sH - uh)\,b &\ge \frac{h^2}{\mu} - sHc \end{aligned}`}
         reads={c("needed")}
         symbols={[s_, H, u, h, b, crest, mu]}
       />

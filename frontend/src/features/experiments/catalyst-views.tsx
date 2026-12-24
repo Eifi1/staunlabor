@@ -104,7 +104,7 @@ function SceneLegend() {
       {items.map(({ x, atoms, name }) => (
         <g key={name}>
           <Molecule x={x} y={BLOCK_BOTTOM + 22} atoms={atoms} />
-          <text x={x + 13} y={BLOCK_BOTTOM + 26.5}>
+          <text x={x + 6.5 * atoms.length} y={BLOCK_BOTTOM + 26.5}>
             {name}
           </text>
         </g>
@@ -209,16 +209,16 @@ function Axes({ label, foot, ticks }: { label: string; foot: string; ticks: { x:
           {label}
         </text>
         {[0, 50, 100].map((percent) => (
-          <text key={percent} x={CHART.left - 5} y={up(percent / 100) + 3} textAnchor="end">
+          <text key={percent} x={CHART.left - 8} y={up(percent / 100) + 3} textAnchor="end">
             {percent}
           </text>
         ))}
         {ticks.map(({ x, text }) => (
-          <text key={text} x={x} y={CHART.base + 13} textAnchor="middle">
+          <text key={text} x={x} y={CHART.base + 17} textAnchor="middle">
             {text}
           </text>
         ))}
-        <text x={CHART.right} y={CHART.base + 28} textAnchor="end">
+        <text x={CHART.right} y={CHART.base + 31} textAnchor="end">
           {foot}
         </text>
       </g>
@@ -373,7 +373,7 @@ export function HillView() {
       ))}
       <g fontSize={11} className="fill-current">
         {hills.map(({ key, height }) => (
-          <text key={key} x={HILL.top} y={peak(height) + (key === "bare" ? -7 : 44)} textAnchor="middle">
+          <text key={key} x={HILL.top} y={peak(height) + (key === "bare" ? -7 : 52)} textAnchor="middle">
             {w(key, { height: formatNumber(height, 0, locale) })}
           </text>
         ))}

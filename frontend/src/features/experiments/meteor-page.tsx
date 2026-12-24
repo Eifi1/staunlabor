@@ -269,7 +269,7 @@ function MeteorPlay({
             {scene}
             <figcaption className="text-center text-caption text-muted">{p("caption")}</figcaption>
           </figure>
-          <figure className="mx-auto w-full max-w-xl space-y-1">
+          <figure className="mx-auto w-full max-w-xl space-y-1" data-no-dock>
             <WearChart way={way} shown={shown} time={time} />
             <figcaption className="text-center text-caption text-muted">
               {t("experiments.meteor.chart.caption")}

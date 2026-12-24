@@ -17,6 +17,8 @@ export const GAMMA = ACROSS_KG_M2 / ALONG_KG_M2 - 1;
 export const FLIGHT_S = 1.5;
 export const ARMS_START_S = 0.1;
 export const SWING_STEPS = 100;
+/** A tilt after the swing back below this, rad, is the steps' rounding and no lean. */
+export const UPRIGHT = 1e-9;
 /** The bounds: somersaults a second, the arms' turn in degrees, the swing's time in s, the twists they go back at. */
 export const RATES = [0.5, 1.5] as const;
 export const SWINGS_DEG = [10, 90] as const;
@@ -118,7 +120,10 @@ export function dive(d: Diver): Dive {
   const stillToTwist = Math.max(0, TURN * d.back_twists - 2 * end.twist);
   const speed = TURN * d.rate_per_s * GAMMA * Math.sin(end.tilt);
   if (stillToTwist >= speed * (FLIGHT_S - end.t_s)) return { diver: d, out, back: [] };
-  return { diver: d, out, back: swing(d, coast(d, end, end.t_s + stillToTwist / speed), -1) };
+  const back = swing(d, coast(d, end, end.t_s + stillToTwist / speed), -1);
+  const last = back[SWING_STEPS];
+  if (Math.abs(last.tilt) < UPRIGHT) back[SWING_STEPS] = { ...last, tilt: 0 };
+  return { diver: d, out, back };
 }
 
 /** The dive at `tS`: exact while the arms are still, between two steps of a swing in a straight line. */

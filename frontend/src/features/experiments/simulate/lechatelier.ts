@@ -71,6 +71,7 @@ export interface ShiftFigures {
   single: number;
   single_share: number;
   green: number;
+  colour: Rgb;
   denser: number;
   extreme: number;
   settled: number;
@@ -214,6 +215,7 @@ export function figures(setup: Setup, run: Course): ShiftFigures {
     single,
     single_share: (single * volume) / UNITS,
     green: passes(GREEN_NM, single, WIDE_CM),
+    colour: colourThrough(single, WIDE_CM),
     denser: single / before,
     extreme: furthest(...singles) / before,
     settled: mixture(setup.wall_c + ICE_K, after)[0] / before,

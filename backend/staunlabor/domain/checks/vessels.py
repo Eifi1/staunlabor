@@ -192,7 +192,7 @@ CASES: tuple[Case, ...] = (
         unit="%",
         # Branches 0.748 as wide as the trunk instead of 0.794: 0.81 % more.
         expected=lambda: _extra_at(2.39),
-        measured=lambda: 100 * _figures(_TRUNK, _MEASURED).extra,
+        measured=lambda: 100 * engine.figures(engine.by_rule(engine.Setup(), 2.39)).extra,
         # A difference of two nearly equal costs.
         tolerance=1e-9,
         sources=(_CORONARY, _COST),

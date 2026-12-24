@@ -117,7 +117,7 @@ function Room({ shown, clock }: { shown: CabinFigures; clock: Clock }) {
       {!shown.floats && (
         <>
           <Arrow x={196} y={y} length={-FIGURE.unit * shown.push} hue={hue(PUSH_HUE)} />
-          <text x={196} y={overhead ? y - 8 : y + 16} {...label}>
+          <text x={202} y={overhead ? y - 8 : y + 16} {...label}>
             {w(overhead ? "ceiling" : "floor")}
           </text>
         </>

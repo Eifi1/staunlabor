@@ -39,7 +39,7 @@ body is really larger), hips, tuck and pike, a real arm's start and stop, a twis
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 #: The body's moments of inertia, kg·m²: across it and through the chest alike, and along it; the arms' disc.
 ACROSS_KG_M2 = 20.0
@@ -51,6 +51,8 @@ GAMMA = ACROSS_KG_M2 / ALONG_KG_M2 - 1
 FLIGHT_S = 1.5
 ARMS_START_S = 0.1
 SWING_STEPS = 100
+#: A tilt after the swing back below this, rad, is the steps' rounding and no lean.
+UPRIGHT = 1e-9
 #: The bounds: somersaults a second, the arms' turn in degrees, the swing's time in s, the twists the arms go back at.
 RATES = (0.5, 1.5)
 SWINGS_DEG = (10.0, 90.0)
@@ -144,7 +146,10 @@ def dive(d: Diver) -> Dive:
     # Written as a product, so that a body that hardly leans never divides by naught.
     if still_to_twist >= speed * (FLIGHT_S - end.t_s):
         return Dive(d, out, ())
-    return Dive(d, out, swing(d, coast(d, end, end.t_s + still_to_twist / speed), -1))
+    back = swing(d, coast(d, end, end.t_s + still_to_twist / speed), -1)
+    if abs(back[-1].tilt) < UPRIGHT:
+        back = (*back[:-1], replace(back[-1], tilt=0.0))
+    return Dive(d, out, back)
 
 
 def at(way: Dive, t_s: float) -> Moment:

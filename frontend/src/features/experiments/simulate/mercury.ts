@@ -24,12 +24,12 @@ export interface Planet {
   a_au: number;
 }
 
-export const PLANETS = {
+export const PLANETS: Record<"mercury" | "venus" | "earth" | "mars", Planet> = {
   mercury: { year_d: 87.969, turns: 1.5, e: 0.2056, a_au: 0.3871 },
   venus: { year_d: 224.701, turns: (-224.701 * 24) / 5832.6, e: 0.0068, a_au: 0.7233 },
   earth: { year_d: 365.256, turns: (365.256 * 24) / 23.9345, e: 0.0167, a_au: 1.0 },
   mars: { year_d: 686.98, turns: (686.98 * 24) / 24.6229, e: 0.0935, a_au: 1.5237 },
-} as const satisfies Record<string, Planet>;
+};
 export const BODIES = ["mercury", "venus"] as const;
 export const PLACES = { noon: 0, east: -90.5, west: 90.5 } as const;
 export const TURNS = [-2, 4] as const;

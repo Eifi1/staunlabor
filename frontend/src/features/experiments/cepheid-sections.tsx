@@ -20,7 +20,7 @@ function WayEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`M = -2.43\,(\log_{10} P - 1) - 4.05`}
+        tex={String.raw`\begin{aligned} M = {}&-2.43\,(\log_{10} P - 1) \\ &- 4.05 \end{aligned}`}
         reads={m("law")}
         symbols={[
           { tex: "M", meaning: s("M"), unit: "mag" },

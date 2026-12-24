@@ -179,7 +179,7 @@ function CherenkovPlay({ start, preview = false, paused = false }: { start: Cher
       hint={p("hint")}
       actions={
         <>
-          <RunPauseButton running={running} onRunningChange={run} />
+          <RunPauseButton running={running} onRunningChange={run} started={setup.passed > 0 && !over} />
           <RestartButton onClick={() => change({ passed: 0 })} onRunningChange={setRunning} />
         </>
       }

@@ -85,7 +85,7 @@ describe("how chance makes an eye", () => {
     const done = { tries: "476", kept: "227", better: "1.4°", any: "87°" };
     expect(status()).toHaveTextContent(fill(P.status.done, done));
     expect(count(view, "lens")).toBe(2);
-    press(/restart/i);
+    press(/^start again$/i);
     expect(status()).toHaveTextContent(P.status.flat);
   });
 

@@ -59,7 +59,7 @@ export const RINGS: readonly Ring[] = [
 ];
 
 const G = 4.3009172706e-6;
-const KPC_KM = 3.0856775814913673e16;
+const KPC_KM = 3.085677581491367e16;
 const MYR_S = 3.15576e13;
 const LAW_M_S2 = 1.2e-10;
 const LIGHT_GSUN = 38.279;

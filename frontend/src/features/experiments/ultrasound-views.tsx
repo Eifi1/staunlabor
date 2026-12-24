@@ -326,9 +326,10 @@ export function UltrasoundView({
           strokeOpacity={0.7}
         />
       ))}
-      {open && <Insides />}
       <DepthScale />
       <Probe line={line} clickUs={clickUs} gel={setup.contact === "gel"} />
+      {/* Over the probe's line, which would run through the words. */}
+      {open && <Insides />}
       <Trace column={picture[line]} rows={Math.floor(backMm / IMAGE_STEPS.step)} us={us} />
       {lensUrls.map((lens, row) => (
         <Lens key={ROWS_MM[row]} row={row} url={lens} />

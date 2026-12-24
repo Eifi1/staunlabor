@@ -33,7 +33,7 @@ function RollEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`\begin{aligned} (1 + c)\,m\,R^2\,\frac{a}{R} &= T\,(R\cos\alpha - r) \\ a &= \frac{T}{(1 + c)\,m}\left(\cos\alpha - \frac{r}{R}\right) \end{aligned}`}
+        tex={String.raw`\begin{aligned} &(1 + c)\,m\,R^2\,\frac{a}{R} \\ &\quad = T\,(R\cos\alpha - r) \\ &a = \frac{T}{(1 + c)\,m}\left(\cos\alpha - \frac{r}{R}\right) \end{aligned}`}
         reads={m("lever")}
         symbols={[
           { tex: "a", meaning: s("a"), unit: "m/s²" },

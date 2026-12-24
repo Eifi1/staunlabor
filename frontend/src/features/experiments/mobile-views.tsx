@@ -88,10 +88,12 @@ function layOut(mobile: Mobile, pose: Pose): { rods: RodPlace[]; leaves: LeafPla
   return { rods: [first, second, third, fourth], leaves };
 }
 
-/** From centimetres to the drawing: the mobile in the middle, as large as fits. */
+/** From centimetres to the drawing: the mobile in the middle, as large as fits. A steep rod's end may stand above the ceiling. */
 function fit({ rods, leaves }: { rods: RodPlace[]; leaves: LeafPlace[] }) {
   const xs = [0, ...rods.flatMap((r) => [r.left[0], r.right[0]]), ...leaves.map((l) => l.end[0])];
-  const depth = Math.max(...rods.flatMap((r) => [r.left[1], r.right[1]]), ...leaves.map((l) => l.middle[1] + l.half));
+  const ends = rods.flatMap((r) => [r.left[1], r.right[1]]);
+  const top = Math.min(0, ...ends);
+  const depth = Math.max(...ends, ...leaves.map((l) => l.middle[1] + l.half)) - top;
   const [low, high] = [Math.min(...xs), Math.max(...xs)];
   const scale = Math.min(
     VIEW.scale,
@@ -99,7 +101,7 @@ function fit({ rods, leaves }: { rods: RodPlace[]; leaves: LeafPlace[] }) {
     (VIEW.height - VIEW.top - VIEW.foot) / depth,
   );
   const left = VIEW.width / 2 - ((low + high) / 2) * scale;
-  return { scale, to: ([x, y]: Point): Point => [left + x * scale, VIEW.top + y * scale] };
+  return { scale, to: ([x, y]: Point): Point => [left + x * scale, VIEW.top + (y - top) * scale] };
 }
 
 /** Words on the drawing, with a rim in the ground's colour so that a thread or a rod behind them does not cross them. */

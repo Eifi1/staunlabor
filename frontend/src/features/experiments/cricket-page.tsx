@@ -295,7 +295,7 @@ function CricketPlay({ start }: { start: Setup }) {
       hint={p("hint")}
       actions={
         <>
-          <RunPauseButton running={running} onRunningChange={run} />
+          <RunPauseButton running={running} onRunningChange={run} started={seconds > 0 && !done} />
           <RestartButton onClick={() => setSeconds(0)} onRunningChange={setRunning} />
           <IconAction icon={Dices} label={p("dice")} onClick={draw} />
         </>

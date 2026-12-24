@@ -210,7 +210,7 @@ function FireflamePlay({ start, preview = false, paused = false }: { start: Fire
       hint={p("hint")}
       actions={
         <>
-          <RunPauseButton running={running} onRunningChange={run} />
+          <RunPauseButton running={running} onRunningChange={run} started={setup.passed_s > 0 && !over} />
           <RestartButton onClick={relight} onRunningChange={setRunning} />
         </>
       }

@@ -81,7 +81,7 @@ describe("a clock made of two clocks", () => {
   it("starts at the crystal's birth and lets it grow old", async () => {
     renderWithProviders(<ZirconPage />);
     const view = await clocks();
-    act(() => fireEvent.click(screen.getByRole("button", { name: /restart/i })));
+    act(() => fireEvent.click(screen.getByRole("button", { name: "Start again" })));
     await waitFor(() => expect(count(view, "gone-238") + count(chart(), "grain")).toBe(0));
     act(() => fireEvent.click(screen.getByRole("button", { name: /pause/i })));
     // A slider looks at the crystal as it is today.

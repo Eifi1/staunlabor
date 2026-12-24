@@ -65,7 +65,7 @@ function Dial({ x, name, myr, reading, hue }: { x: number; name: string; myr: nu
       })}
       <line x1={x} y1={y} x2={tip.x} y2={tip.y} stroke={hue} strokeWidth={5} strokeLinecap="round" />
       <circle cx={x} cy={y} r={5} fill={hue} />
-      <text x={x} y={24}>
+      <text x={x} y={24} fontSize={14}>
         {name}
       </text>
       <text x={x} y={205}>
@@ -216,8 +216,8 @@ function PlotAxes({ frame, x, y }: Scales & { frame: Frame }) {
   );
 }
 
-/** The curve on which both clocks agree, its ages marked in thousands of millions of years. */
-function Concordia({ frame, x, y }: Scales & { frame: Frame }) {
+/** The curve on which both clocks agree, its ages marked in thousands of millions of years, none under the large dot. */
+function Concordia({ frame, own, x, y }: Scales & { frame: Frame; own: Point }) {
   const locale = useLocale();
   const [young, old] = frame.ages;
   const points = Array.from({ length: 101 }, (_, k) => onCurve(young + ((old - young) * k) / 100));
@@ -236,11 +236,19 @@ function Concordia({ frame, x, y }: Scales & { frame: Frame }) {
           const label = formatSig(myr / 1000, locale);
           // Beside the upright axis there is no room for the number, only for the mark.
           const room = x(a) - PLOT.left > 14 + 8 * label.length;
+          // The number stands above and left of its mark; where the crystal's dot lies there, below and right.
+          const [dx, dy] = [x(a) - x(own[0]), y(b) - y(own[1])];
+          const hidden = dx > 0 && dx < 18 + 8 * label.length && dy > -4 && dy < 28;
           return (
             <g key={myr} className="fill-current">
               <circle cx={x(a)} cy={y(b)} r={3.5} />
               {room && (
-                <text x={x(a) - 7} y={y(b) - 6} fontSize={14} textAnchor="end">
+                <text
+                  x={x(a) + (hidden ? 7 : -7)}
+                  y={y(b) + (hidden ? 17 : -6)}
+                  fontSize={14}
+                  textAnchor={hidden ? "start" : "end"}
+                >
                   {label}
                 </text>
               )}
@@ -287,7 +295,7 @@ function GrainsLine({
   // In the corner the word stands clear of the line above it; close to the other end, a row lower.
   const corner = low.y + 16 > PLOT.base - 6;
   const crowded = birth.x - low.x < 100 && low.y + 16 - birth.y < 18;
-  const loss = corner ? { x: low.x + 38, y: PLOT.base - 6 } : { x: low.x + 10, y: low.y + (crowded ? 34 : 16) };
+  const loss = corner ? { x: low.x + 52, y: PLOT.base - 6 } : { x: low.x + 10, y: low.y + (crowded ? 34 : 16) };
   return (
     <g stroke={hue(HUE_235)} strokeWidth={2}>
       <line x1={x(from[0])} y1={y(from[1])} x2={x(older[0])} y2={y(older[1])} strokeDasharray="6 4" />
@@ -321,7 +329,7 @@ export function ConcordiaView({ looked, shown }: { looked: Looked; shown: Zircon
       data-no-dock
     >
       <PlotAxes frame={frame} {...scales} />
-      <Concordia frame={frame} {...scales} />
+      <Concordia frame={frame} own={own} {...scales} />
       <GrainsLine grains={grains} shown={shown} frame={frame} {...scales} />
       {grains.map(([a, b]) => (
         <circle key={`${a}`} cx={x(a)} cy={y(b)} r={4} fill={hue(HUE_235)} data-part="grain" />

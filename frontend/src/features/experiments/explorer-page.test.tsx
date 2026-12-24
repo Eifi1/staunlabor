@@ -10,7 +10,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
-import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
+import { E, legends, mockExperiments, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { ExplorerPage, ExplorerPreview } from "./explorer-page";
 import { timeText, turnedOn } from "./explorer-views";
@@ -23,6 +23,12 @@ const fill = (line: string, values: Record<string, string>) =>
 /** The play's line: how far the body has tipped. */
 const status = () =>
   screen.getAllByRole("status").find((element) => element.textContent?.startsWith("After "))?.textContent;
+/** Types a value into a slider's number box, as a reader does on a logarithmic track. */
+const typeIn = (name: string, value: string) => {
+  const box = screen.getByRole("textbox", { name });
+  act(() => fireEvent.change(box, { target: { value } }));
+  act(() => fireEvent.blur(box));
+};
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const scene = () => screen.findByRole("img", { name: X.view_scene });
 
@@ -77,7 +83,7 @@ describe("the satellite that lay down", () => {
   it("says of a body 0.87 times as long as wide that it hardly tips", async () => {
     renderWithProviders(<ExplorerPage />);
     await scene();
-    setSlider(X.play.slender, "0.87");
+    typeIn(X.play.slender, "0.87");
     await waitFor(() => expect(status()).toBe(fill(X.play.status.even, { time: "0 min", tilt: "1.0" })));
   });
 

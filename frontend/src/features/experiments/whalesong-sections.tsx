@@ -27,7 +27,7 @@ function WaterEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`\begin{aligned} c &= 1448.96 + 4.591\,T \\ &\quad - 0.05304\,T^2 + 0.0002374\,T^3 \\ &\quad + 0.0163\,z + 1.675\cdot 10^{-7} z^2 \\ &\quad - 7.139\cdot 10^{-13}\,T z^3 \end{aligned}`}
+        tex={String.raw`\begin{aligned} c = {}&1448.96 + 4.591\,T \\ &- 0.05304\,T^2 \\ &+ 0.0002374\,T^3 \\ &+ 0.0163\,z \\ &+ 1.675\cdot 10^{-7} z^2 \\ &- 7.139\cdot 10^{-13}\,T z^3 \end{aligned}`}
         reads={m("mackenzie")}
         symbols={[{ tex: "c", meaning: s("c"), unit: "m/s" }, warmth, depth]}
       />

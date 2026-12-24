@@ -170,7 +170,8 @@ CASES: tuple[Case, ...] = (
         key="swing",
         unit="milli-g",
         expected=lambda: 80.0,
-        measured=lambda: engine.milli_g(0.020),
+        # A bridge 20 mm out and just turning back swings by 20 mm.
+        measured=lambda: engine.milli_g(engine.sway_m(engine.State(0.020, 0.0, ()))),
         # The source rounds the sway to 20 mm: 80 milli-g are 18.7 mm.
         tolerance=0.1,
         sources=(_SWING, _NUMBERS),

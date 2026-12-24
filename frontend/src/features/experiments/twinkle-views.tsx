@@ -141,6 +141,10 @@ function paintLane(ctx: CanvasRenderingContext2D, lane: Lane, field: HTMLCanvasE
   paintLayer(ctx, lane, timeS);
   paintLight(ctx, lane);
   ctx.drawImage(field, lane.x - FIELD_W / 2, SCENE.ground, FIELD_W, FIELD_H);
+  // A telescope is wider than the strip of ground is high: its ring stays on the ground, off the beam.
+  ctx.beginPath();
+  ctx.rect(lane.x - FIELD_W / 2, SCENE.ground, FIELD_W, FIELD_H);
+  ctx.clip();
   ctx.strokeStyle = NIGHT.eye;
   ctx.lineWidth = 2;
   ctx.beginPath();

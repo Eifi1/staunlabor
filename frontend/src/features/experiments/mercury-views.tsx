@@ -105,10 +105,10 @@ function SkyPart({ setup, shown }: { setup: Setup; shown: MercuryFigures }) {
       />
       <circle cx={SKY.cx} cy={SKY.cy} r={SKY.r} fill="none" stroke="currentColor" strokeOpacity={0.5} />
       <line x1={SKY.left} y1={SKY.cy} x2={SKY.right} y2={SKY.cy} stroke="currentColor" strokeWidth={1.5} />
-      <text x={SKY.left + 2} y={SKY.foot - 8} fontSize={14} className="fill-current">
+      <text x={SKY.left + 6} y={SKY.foot - 8} fontSize={14} className="fill-current">
         {s("east")}
       </text>
-      <text x={SKY.right - 2} y={SKY.foot - 8} fontSize={14} textAnchor="end" className="fill-current">
+      <text x={SKY.right - 6} y={SKY.foot - 8} fontSize={14} textAnchor="end" className="fill-current">
         {s("west")}
       </text>
       <line x1={SKY.cx} y1={SKY.cy} x2={SKY.cx} y2={SKY.cy - 16} stroke={hue(STAND_HUE)} strokeWidth={4} />

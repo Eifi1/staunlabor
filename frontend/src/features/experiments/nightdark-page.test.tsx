@@ -62,6 +62,16 @@ describe("why the night is black", () => {
     expect(screen.queryByText(X.scene.none)).not.toBeInTheDocument();
   });
 
+  it("calls a patch without a star chance, where the whole sky already has some", async () => {
+    renderWithProviders(<NightdarkPage />);
+    await wood();
+    press(X.play.today);
+    setSlider(X.play.years, "23.8");
+    expect(status()).toContain(X.play.status.sky_part);
+    expect(screen.getByText(X.scene.empty)).toBeInTheDocument();
+    expect(screen.queryByText(X.scene.none)).not.toBeInTheDocument();
+  });
+
   it("strews the stars as thick as near us or as Kelvin did, and calls neither sky black", async () => {
     renderWithProviders(<NightdarkPage />);
     await wood();

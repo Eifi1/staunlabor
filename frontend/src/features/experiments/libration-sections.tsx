@@ -107,7 +107,7 @@ export function LibrationComputed() {
         symbols={[symbol("M", "M", "rad"), symbol("E", "E", "rad"), symbol("e", "e")]}
       />
       <Equation
-        tex={String.raw`\theta(\varphi) = 90^\circ + \max_t\,\arctan\frac{y\cos\varphi + z\sin\varphi}{x} + 0.7^\circ`}
+        tex={String.raw`\begin{aligned}\theta(\varphi) &= 90^\circ + 0.7^\circ \\ &\;\; + \max_t\,\arctan\frac{y\cos\varphi + z\sin\varphi}{x}\end{aligned}`}
         reads={p("computed.edge")}
         symbols={[
           symbol(String.raw`\theta`, "theta", "°"),

@@ -202,6 +202,7 @@ function QuicksandSliders({ setup, onChange }: { setup: Setup; onChange: (change
       <SliderField
         label={p("grain")}
         unit="kg/m³"
+        readoutClassName="w-40"
         value={setup.grain_kg_m3}
         min={GRAIN[0]}
         max={GRAIN[1]}
@@ -214,6 +215,7 @@ function QuicksandSliders({ setup, onChange }: { setup: Setup; onChange: (change
       <SliderField
         label={p("body")}
         unit="kg/m³"
+        readoutClassName="w-40"
         value={setup.body_kg_m3}
         min={BODY[0]}
         max={BODY[1]}

@@ -196,7 +196,7 @@ export function SceneView({ voyage, figures, roll }: { voyage: Voyage; figures: 
 
 /** The seconds the track shows, and the page keeps. */
 export const TRACK_S = 200;
-const TRACE = { width: 340, height: 172, left: 32, right: 330, top: 20, base: 140 } as const;
+const TRACE = { width: 340, height: 172, left: 32, right: 326, top: 20, base: 140 } as const;
 
 /** The crests that passed amidships between the track's moments. */
 function crests(track: readonly Moment[]): number[] {
@@ -363,7 +363,7 @@ function oneRoll(): Roll[] {
 export function BeatChart() {
   const { t } = useTranslation();
   const hue = useChartHue();
-  const taken = useMemo(oneRoll, []);
+  const taken = useMemo(() => oneRoll(), []);
   const { left, right, heel, stiff, reach, base } = BEAT;
   const span = taken[taken.length - 1].t - taken[0].t;
   const x = (roll: Roll) => left + ((roll.t - taken[0].t) / span) * (right - left);

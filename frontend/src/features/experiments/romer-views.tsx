@@ -118,7 +118,14 @@ export function OrbitView({ setup, shown }: { setup: Setup; shown: RoemerFigures
       <circle cx={JUPITER_X} cy={cy} r={SCENE.jupiter} className="fill-current" />
       <circle cx={io.x} cy={io.y} r={4.5} fill={hue(LATE_HUE)} stroke="currentColor" />
       <circle cx={earth.x} cy={earth.y} r={6} fill={hue(EARTH_HUE)} />
-      <g fontSize={13} textAnchor="middle" className="fill-current">
+      <g
+        fontSize={13}
+        textAnchor="middle"
+        className="fill-current"
+        stroke="var(--bg-surface-2)"
+        strokeWidth={3}
+        paintOrder="stroke"
+      >
         {/* On the side away from the earth, or the light's way would run through the word. */}
         <text x={sun} y={side < 0 ? cy + 25 : cy - 15}>
           {w("sun")}

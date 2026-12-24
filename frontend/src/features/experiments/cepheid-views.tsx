@@ -275,12 +275,18 @@ export function LawChart({ setup, shown }: { setup: Setup; shown: CandleFigures 
         strokeWidth={1.5}
         strokeDasharray="4 4"
       />
-      <Label x={chartX(14)} y={y(absoluteMag(14)) - 24} anchor="end">
+      {/* Over the first line's end and, in two rows, under the second's: the reader's dashed line runs through
+          neither, at the opening span and at each of the three stars' own. */}
+      <Label x={CHART.right} y={y(-7.4)} anchor="end">
         {c("first")}
       </Label>
-      <Label x={chartX(11)} y={y(absoluteMag(11, "second")) + 30}>
-        {c("second")}
-      </Label>
+      {c("second")
+        .split(/(?<=[,，])\s*/)
+        .map((words, row) => (
+          <Label key={words} x={CHART.right} y={y(absoluteMag(50, "second")) + 24 + 16 * row} anchor="end">
+            {words}
+          </Label>
+        ))}
       <circle cx={px} cy={py} r={8} fill={hue(SPAN_HUE)} stroke="currentColor" strokeWidth={1.5} />
     </svg>
   );

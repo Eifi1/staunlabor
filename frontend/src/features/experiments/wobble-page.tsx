@@ -224,7 +224,8 @@ function NightSliders({
         min={shortest}
         max={longest}
         step={shown.gap / 100}
-        digits={digitsFor(setup.trial)}
+        // The track's finest step throughout: a year typed while a long one stands keeps its decimals (4.23, not 4.2).
+        digits={digitsFor(shortest)}
         log
         hint={p("trial_hint")}
         onChange={(v) => onSetup({ ...setup, trial: clamp(v, shortest, longest) })}

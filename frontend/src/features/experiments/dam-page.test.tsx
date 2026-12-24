@@ -34,7 +34,7 @@ describe("the wall that feels only the depth", () => {
     renderWithProviders(<DamPage />);
     await scene();
     // A logarithmic track: the value typed into its box, as a reader does.
-    const box = screen.getByRole("textbox", { name: P.lake });
+    const box = screen.getByRole("textbox", { name: `${P.lake} (m)` });
     act(() => fireEvent.change(box, { target: { value: "10" } }));
     act(() => fireEvent.blur(box));
     expect(sliderText(P.lake)).toMatch(/^10\b/);

@@ -31,7 +31,8 @@ const setUp = async (index: number) => {
   act(() => fireEvent.click(buttons[index]));
 };
 
-/** Steps the browser's frames by hand: `run(s)` plays `s` seconds, ten frames each. */
+/** Steps the browser's frames by hand: `run(s)` plays `s` seconds, twenty frames each:
+ *  a longer frame the kit counts as a twentieth of a second only. */
 function frames() {
   let clock = 0;
   let waiting = new Map<number, FrameRequestCallback>();
@@ -42,8 +43,8 @@ function frames() {
   });
   vi.stubGlobal("cancelAnimationFrame", (id: number) => waiting.delete(id));
   return (seconds: number) => {
-    for (let i = 0; i < Math.round(seconds * 10); i++) {
-      clock += 100;
+    for (let i = 0; i < Math.round(seconds * 20); i++) {
+      clock += 50;
       const due = waiting;
       waiting = new Map();
       act(() => due.forEach((callback) => callback(clock)));

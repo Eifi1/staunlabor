@@ -78,7 +78,7 @@ function WaysOut() {
       <p>{m("stars_open")}</p>
       <p>{m("law_intro")}</p>
       <Equation
-        tex={String.raw`g = \frac{g_{\text{bar}}}{1 - e^{-\sqrt{g_{\text{bar}}/g_\dagger}}}\,, \qquad g_\dagger = 1.2 \cdot 10^{-10}\ \text{m/s}^2`}
+        tex={String.raw`\begin{aligned} g &= \frac{g_{\text{bar}}}{1 - e^{-\sqrt{g_{\text{bar}}/g_\dagger}}} \\[0.4em] g_\dagger &= 1.2 \cdot 10^{-10}\ \text{m/s}^2 \end{aligned}`}
         reads={m("law")}
         symbols={[
           { tex: "g", meaning: s("g"), unit: "m/s²" },

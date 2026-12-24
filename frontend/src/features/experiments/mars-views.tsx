@@ -245,7 +245,7 @@ export function GapChart({ launch, shown }: { launch: Launch; shown: MarsFigures
 }
 
 /** The timetable in the drawing's units: days −120 to 980 on `left` to `right`, four rows. */
-const TABLE = { width: 560, height: 226, left: 124, right: 550, first: -120, last: 980, row: 46, top: 26, bar: 11 };
+const TABLE = { width: 420, height: 226, left: 104, right: 414, first: -120, last: 980, row: 46, top: 26, bar: 11 };
 const TABLE_PUSHES = [LEAST_KM_S, 4, 5] as const;
 
 const tableX = (day: number) =>

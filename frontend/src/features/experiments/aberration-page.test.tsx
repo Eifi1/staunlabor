@@ -39,8 +39,8 @@ describe("the rain that comes from ahead", () => {
     for (const name of [M.view_four, M.view_rain, M.view_year]) {
       expect(screen.getByRole("img", { name })).toBeInTheDocument();
     }
-    // Five in the background, two in how it is computed, six check cases.
-    expect(legends()).toHaveLength(13);
+    // Four in the background, two in how it is computed, six check cases.
+    expect(legends()).toHaveLength(12);
     expect(screen.getByText(M.sweet.trick)).toBeInTheDocument();
     expect(screen.getByText("35 Camelopardalis · 411 ly")).toBeInTheDocument();
     expect(screen.getByText("20.50")).toBeInTheDocument();

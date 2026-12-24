@@ -98,21 +98,27 @@ def test_bradley_s_two_stars_went_opposite_ways_from_september_to_march():
 
 
 def test_the_parallax_would_have_come_a_quarter_of_a_year_apart_and_is_970_times_smaller():
+    def parallax_place(star: engine.Setup, day: float) -> tuple[float, float]:
+        """Where the parallax alone puts the star, seconds of arc: the parallax page's own function."""
+        x, y = stellar_parallax.wobble_mas(
+            stellar_parallax.Trial(star.parallax_mas, star.lon_deg, star.lat_deg, 0.0, 0.0, day), 0.0
+        )
+        return x / 1000, y / 1000
+
     days = range(366)
-    south = min(days, key=lambda d: engine.parallax_place(ELTANIN, d)[1])
-    north = max(days, key=lambda d: engine.parallax_place(ELTANIN, d)[1])
+    south = min(days, key=lambda d: parallax_place(ELTANIN, d)[1])
+    north = max(days, key=lambda d: parallax_place(ELTANIN, d)[1])
     # December and June, as Bradley reckoned.
     assert 335 <= south <= 365 and 152 <= north <= 181
     f = aberration_figures(ELTANIN)
     assert (f"{f.factor:.0f}", f"{f.parallax_arcsec:.3f}") == ("970", "0.042")
     quarter = 365.25 / 4
     for day in (20.0, 200.0):
-        x, y = engine.parallax_place(ELTANIN, day)
+        x, y = parallax_place(ELTANIN, day)
         assert engine.place(ELTANIN, day + quarter) == pytest.approx((x * f.factor, y * f.factor))
-    wobble = stellar_parallax.wobble_mas(stellar_parallax.star("regulus"), 0.0)
-    regulus = engine.star("regulus")
-    first = stellar_parallax.star("regulus").first_day
-    assert [1000 * v for v in engine.parallax_place(regulus, first)] == pytest.approx(wobble)
+    # Its star stands where the parallax page has it.
+    there, here = stellar_parallax.star("regulus"), engine.star("regulus")
+    assert (here.lon_deg, here.lat_deg, here.parallax_mas) == (there.lon_deg, there.lat_deg, there.parallax_mas)
 
 
 def test_bradley_s_angle_gives_the_speed_of_light():

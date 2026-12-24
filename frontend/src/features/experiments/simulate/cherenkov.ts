@@ -1,8 +1,8 @@
 /**
  * The blue glow in the water, in the browser: a line-for-line port of
  * `backend/staunlabor/domain/experiments/cherenkov_light.py` (the speeds, the
- * cone, the photons, the waves on their way, the glow's power and colour), held
- * to it by `simulate.test.ts`.
+ * cone, the photons, the waves on their way, the glow's power), held to it by
+ * `simulate.test.ts`; the glow's colour follows from the power by `colour.ts`.
  *
  * Why here: the waves run out frame by frame and the figures follow the sliders
  * at once. Closed forms, no time loop. A change to the model is made in Python
@@ -77,6 +77,7 @@ export function power(nm: number): number {
   return (REFERENCE_NM / nm) ** 3;
 }
 
+/** The colour of the whole visible glow, as a screen shows it. */
 export function glowRgb(): Rgb {
   return onScreen(linearRgb(tristimulus(WAVELENGTHS_NM.map(power))));
 }

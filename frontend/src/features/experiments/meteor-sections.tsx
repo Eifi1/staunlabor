@@ -39,7 +39,7 @@ function BodyEquations() {
       />
       <p>{m("kinds")}</p>
       <Equation
-        tex={String.raw`I = \tau\,\left|\frac{\mathrm{d}m}{\mathrm{d}t}\right|\,\frac{v^2}{2}, \qquad M = 6.8 - 1.086\,\ln I`}
+        tex={String.raw`\begin{gathered} I = \tau\,\left|\frac{\mathrm{d}m}{\mathrm{d}t}\right|\,\frac{v^2}{2} \\ M = 6.8 - 1.086\,\ln I \end{gathered}`}
         reads={m("light")}
         symbols={[
           { tex: "I", meaning: s("I"), unit: "W" },

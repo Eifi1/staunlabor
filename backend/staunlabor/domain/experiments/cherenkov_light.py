@@ -16,8 +16,8 @@ at ``θ`` to the way and the fronts pile up in a cone.
 **How much, and why blue.** Frank and Tamm's formula gives the photons on each
 centimetre, ``2π·α·sin²θ·(1/λ₁ − 1/λ₂)`` between two wavelengths (Particle Data
 Group, eq. 34.44). A photon carries ``h·c/λ``, so the power in each stretch of
-wavelength goes with ``1/λ³`` (:func:`power`); :func:`glow_rgb` is the colour of
-that light by :mod:`colour`.
+wavelength goes with ``1/λ³`` (:func:`power`). The colour of the whole the page works
+out from that by the port of :mod:`colour`.
 
 **What it leaves out.** The electron keeps its speed; a real one is braked and
 deflected by the water and goes dark below the threshold. ``n`` is one number for
@@ -29,8 +29,6 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-
-from staunlabor.domain.experiments import colour
 
 #: The electron's rest energy (Particle Data Group, 2024), and the fine-structure constant.
 ELECTRON_MEV = 0.51099895
@@ -113,8 +111,3 @@ def power(nm: float) -> float:
     if not (math.isfinite(nm) and nm > 0):
         raise ValueError("a wavelength is above zero")
     return (REFERENCE_NM / nm) ** 3
-
-
-def glow_rgb() -> tuple[float, float, float]:
-    """The colour of the whole visible glow, as a screen shows it."""
-    return colour.on_screen(colour.linear_rgb(colour.tristimulus([power(nm) for nm in colour.WAVELENGTHS_NM])))

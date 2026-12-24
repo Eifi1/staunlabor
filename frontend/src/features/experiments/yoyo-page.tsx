@@ -242,7 +242,7 @@ function YoyoPlay({ start }: { start: Setup }) {
       hint={p("hint")}
       actions={
         <>
-          <RunPauseButton running={running} onRunningChange={run} />
+          <RunPauseButton running={running} started={pulled} onRunningChange={run} />
           <RestartButton onClick={() => setSeconds(0)} onRunningChange={setRunning} />
         </>
       }

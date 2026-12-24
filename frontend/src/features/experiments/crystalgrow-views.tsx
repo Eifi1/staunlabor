@@ -169,6 +169,7 @@ export function HillChart({ setup, shown }: { setup: Setup; shown: CrystalFigure
     .join(" ");
   // A grain past the chart's edge stands on the edge.
   const now = Math.min(HILL.across, shown.radius_nm / shown.critical_nm);
+  const spent = now < HILL.across ? shown.energy_kt / shown.barrier_kt : height(now);
   return (
     <svg
       viewBox={`0 0 ${CHART.width} ${CHART.height}`}
@@ -180,12 +181,12 @@ export function HillChart({ setup, shown }: { setup: Setup; shown: CrystalFigure
       <line x1={CHART.left} y1={CHART.top} x2={CHART.left} y2={CHART.base} stroke="currentColor" />
       <line x1={x(1)} y1={y(1)} x2={x(1)} y2={CHART.base} stroke="currentColor" strokeDasharray="4 3" />
       <polyline points={curve} fill="none" stroke={hue(CURVE_HUE)} strokeWidth={2} />
-      <circle cx={x(now)} cy={y(height(now))} r={5} fill={hue(CHLORIDE_HUE)} stroke="currentColor" />
+      <circle cx={x(now)} cy={y(spent)} r={5} fill={hue(CHLORIDE_HUE)} stroke="currentColor" />
       <g fontSize={10} className="fill-current">
         <text x={4} y={12}>
           {w("axis")}
         </text>
-        <text x={CHART.left - 5} y={y(0) + 3} textAnchor="end">
+        <text x={CHART.left - 9} y={y(0) + 3} textAnchor="end">
           0
         </text>
         <text x={CHART.left - 5} y={y(1) + 3} textAnchor="end">

@@ -99,8 +99,13 @@ function Body({ slender, frame }: { slender: number; frame: [Vector, Vector, Vec
   const step = (2 * Math.PI) / SIDES;
   const sides = Array.from({ length: SIDES }, (_, k) => k).filter((k) => dot(mix(u, v, (k + 0.5) * step), EYE) > 0);
   const end = dot(along, EYE) > 0 ? 1 : -1;
+  const rimOf = (at: number) => path(Array.from({ length: SIDES }, (_, k) => rim(at, k * step)));
+  const face = rimOf(end);
+  const nose = <polygon points={rimOf(1)} fill="none" stroke={hue(NOSE_HUE)} strokeWidth={2.5} />;
   return (
     <g strokeLinejoin="round">
+      {/* The coloured end turned away: its rim behind the body, showing past its edge. */}
+      {end < 0 && nose}
       {sides.map((k) => (
         <polygon
           key={k}
@@ -110,18 +115,10 @@ function Body({ slender, frame }: { slender: number; frame: [Vector, Vector, Vec
           strokeWidth={0.8}
         />
       ))}
-      <polygon
-        points={path(Array.from({ length: SIDES }, (_, k) => rim(end, k * step)))}
-        fill={end > 0 ? hue(NOSE_HUE) : "var(--bg-surface-2)"}
-        stroke={hue(BODY_HUE)}
-      />
-      {/* The coloured end's rim, seen from behind it too. */}
-      <polygon
-        points={path(Array.from({ length: SIDES }, (_, k) => rim(1, k * step)))}
-        fill="none"
-        stroke={hue(NOSE_HUE)}
-        strokeWidth={2.5}
-      />
+      <polygon points={face} fill={end > 0 ? hue(NOSE_HUE) : "var(--bg-surface-2)"} stroke={hue(BODY_HUE)} />
+      {/* The plain end, pale, so that a flat body is no empty hoop. */}
+      {end < 0 && <polygon points={face} fill={hue(BODY_HUE)} fillOpacity={0.35} />}
+      {end > 0 && nose}
     </g>
   );
 }

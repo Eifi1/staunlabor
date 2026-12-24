@@ -114,6 +114,7 @@ function DiverControls({ diver, onDiver }: { diver: Diver; onDiver: (next: Parti
       <SliderField
         label={p("back")}
         unit={p("back_unit")}
+        readoutClassName="w-40"
         value={diver.back_twists}
         min={BACKS[0]}
         max={BACKS[1]}

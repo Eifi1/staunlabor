@@ -69,7 +69,7 @@ describe("the picture made of echoes", () => {
     renderWithProviders(<UltrasoundPage />);
     await picture();
     expect(sliderText(U.play.line)).toMatch(/^14/);
-    act(() => fireEvent.click(screen.getByRole("button", { name: /restart/i })));
+    act(() => fireEvent.click(screen.getByRole("button", { name: "Start again" })));
     await says(S.growing);
     press(U.play.click);
     const stands = sliderText(U.play.line);

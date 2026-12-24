@@ -39,7 +39,7 @@ function ClockEquations() {
     <>
       <p>{p("model.intro")}</p>
       <Equation
-        tex={String.raw`\left(\frac{c\,T}{2}\right)^2 = L^2 + \left(\frac{v\,T}{2}\right)^2, \qquad T_0 = \frac{2L}{c}`}
+        tex={String.raw`\begin{gathered} \left(\frac{c\,T}{2}\right)^2 = L^2 + \left(\frac{v\,T}{2}\right)^2 \\ T_0 = \frac{2L}{c} \end{gathered}`}
         reads={p("model.tick")}
         symbols={[
           symbol("T", "T", "s"),
@@ -112,7 +112,7 @@ export function MuonComputed() {
     <>
       <p>{p("computed.closed")}</p>
       <Equation
-        tex={String.raw`t_k = -\tau\,\ln\!\left(1 - \frac{k + \frac12}{100}\right), \qquad k = 0, 1, \dots, 99`}
+        tex={String.raw`\begin{gathered} t_k = -\tau\,\ln\!\left(1 - \frac{k + \frac12}{100}\right) \\ k = 0, 1, \dots, 99 \end{gathered}`}
         reads={p("computed.hundred")}
         symbols={[symbol("t_k", "tk", "s"), symbol(String.raw`\tau`, "tau", "s"), symbol("k", "k")]}
       />

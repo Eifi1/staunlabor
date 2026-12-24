@@ -68,7 +68,7 @@ export function FlamecolourComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`s' = \frac{\sum_\text{Na} b_i\,\tau_i^{\,n}}{\sum_\text{all} b_i\,\tau_i^{\,n}}`}
+        tex={String.raw`s' = \frac{\sum_\text{Na} b_i\,\tau_i^{\,n}}{\sum_i b_i\,\tau_i^{\,n}}`}
         reads={c("share")}
         symbols={[
           { tex: "s'", meaning: s("sprime") },

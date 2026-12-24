@@ -150,7 +150,8 @@ function FluorescenceChoices({ setup, onSetup }: { setup: Setup; onSetup: (next:
         overflow="wrap"
         value={setup.thing}
         onChange={(thing) => onSetup({ ...setup, thing })}
-        options={THINGS.map((thing) => ({ value: thing, label: p(`things.${thing}`) }))}
+        // The drawing's own short words: the longer names need two rows on a phone in four languages.
+        options={THINGS.map((thing) => ({ value: thing, label: t(`experiments.fluorescence.scene.${thing}`) }))}
       />
       <ToggleGroup<string>
         label={p("lamp")}

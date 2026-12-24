@@ -25,7 +25,7 @@ const typeIn = (name: string, value: string, unit: string) => {
   act(() => fireEvent.blur(box));
 };
 
-/** Steps the browser's frames by hand: `run(s)` plays `s` seconds, ten frames each. */
+/** Steps the browser's frames by hand: `run(s)` plays `s` seconds, twenty frames each (the kit takes at most 50 ms a frame). */
 function frames() {
   let next: FrameRequestCallback | null = null;
   let now = 1000;
@@ -37,11 +37,11 @@ function frames() {
     next = null;
   });
   return (seconds: number) => {
-    for (let i = 0; i < Math.round(10 * seconds); i += 1) {
+    for (let i = 0; i < Math.round(20 * seconds); i += 1) {
       act(() => {
         const callback = next;
         next = null;
-        now += 100;
+        now += 50;
         callback?.(now);
       });
     }

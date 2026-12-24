@@ -112,7 +112,7 @@ export function WeightlessComputed() {
     <>
       <p>{p("computed.closed")}</p>
       <Equation
-        tex={String.raw`a(t) = \begin{cases} -0.8\,g & t < t_1 \\ g & t_1 \le t < t_1 + T \\ -0.8\,g & t \ge t_1 + T \end{cases} \qquad t_1 = \frac{w}{0.8\,g}`}
+        tex={String.raw`\begin{gathered} a(t) = \begin{cases} -0.8\,g & t < t_1 \\ g & t_1 \le t < t_1 + T \\ -0.8\,g & t \ge t_1 + T \end{cases} \\[1ex] t_1 = \frac{w}{0.8\,g} \end{gathered}`}
         reads={p("computed.phases")}
         symbols={[
           symbol("a", "a", "m/s²"),

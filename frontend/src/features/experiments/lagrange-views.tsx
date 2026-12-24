@@ -98,7 +98,7 @@ function OrbitHalf({ setup, flown, time }: { setup: Setup; flown: readonly Place
       })}
       <polyline points={wayOf(way)} fill="none" stroke={hue(PROBE_HUE)} strokeWidth={2.25} />
       <circle cx={probe[0]} cy={probe[1]} r={4.5} fill={hue(PROBE_HUE)} stroke="var(--bg-surface-2)" />
-      <text x={SCENE.cx} y={SCENE.foot} fontSize={14} fontWeight={600} textAnchor="middle" fill={hue(PROBE_HUE)}>
+      <text x={SCENE.cx} y={SCENE.foot} fontSize={14} fontWeight={600} textAnchor="middle" className="fill-current">
         {time}
       </text>
     </>
@@ -167,7 +167,15 @@ function NearHalf({ setup, way, flown }: { setup: Setup; way: Run; flown: readon
         {showsSmall && (
           <>
             <circle cx={sx} cy={sy} r={8} fill={hue(SMALL_HUE)} />
-            <text x={sx} y={sy + 26} fontSize={14} textAnchor="middle" className="fill-current">
+            <text
+              x={sx}
+              y={sy + 26}
+              fontSize={14}
+              textAnchor="middle"
+              className="fill-current"
+              {...HALO}
+              stroke="var(--bg-surface)"
+            >
               {t(`experiments.lagrange.scene.${setup.pair}_small`)}
             </text>
           </>
@@ -186,7 +194,8 @@ function NearHalf({ setup, way, flown }: { setup: Setup; way: Run; flown: readon
         strokeWidth={1.5}
       />
       <text x={NEAR.cx} y={NEAR.foot} fontSize={14} textAnchor="middle" className="fill-current">
-        {bar >= 1e6
+        {/* One million is written out: "1 millions de km" would be wrong. */}
+        {bar > 1e6
           ? `${formatNumber(bar / 1e6, 0, locale)} ${t("experiments.lagrange.play.mkm")}`
           : `${formatNumber(bar, 0, locale)} km`}
       </text>

@@ -67,7 +67,7 @@ function Circuit({ dial, shown }: { dial: number; shown: RadioFigures }) {
           strokeOpacity={shown.first_share}
         />
       ))}
-      <g stroke="none" className="fill-current" fontSize={11} textAnchor="middle">
+      <g stroke="none" className="fill-current" fontSize={14} textAnchor="middle">
         {(Object.keys(PART) as (keyof typeof PART)[]).map((name) => (
           <text key={name} x={PART[name]} y={bottom + 16}>
             {t(`experiments.radio.scene.${name}`)}
@@ -114,8 +114,8 @@ function Dial({ setup, shown }: { setup: Setup; shown: RadioFigures }) {
       <line x1={left} y1={base} x2={right} y2={base} stroke="currentColor" />
       <line x1={needle} y1={y(1) - 10} x2={needle} y2={base + 5} stroke="currentColor" strokeWidth={1.2} />
       <path d={`M${needle - 5},${y(1) - 12} h10 l-5,8 z`} className="fill-current" />
-      <g className="fill-current" fontSize={12} textAnchor="middle">
-        <text x={clamp(needle, 40, SCENE.width - 40)} y={y(1) - 17} fontSize={13} fontWeight={600}>
+      <g className="fill-current" fontSize={14} textAnchor="middle">
+        <text x={clamp(needle, 40, SCENE.width - 40)} y={y(1) - 17} fontWeight={600}>
           {formatNumber(dial, 0, locale)} kHz
         </text>
         {DIAL_WORDS.map(({ khz }) => (
@@ -148,7 +148,7 @@ export function SceneView({ setup, shown }: { setup: Setup; shown: RadioFigures 
 }
 
 /** The near chart in its own units, and how far to each side of its middle it shows, kHz. */
-const NEAR = { width: 320, height: 172, left: 34, right: 310, base: 146, top: 24, span: 24 };
+const NEAR = { width: 320, height: 172, left: 38, right: 310, base: 146, top: 24, span: 24 };
 
 /**
  * The dial close up round `middle`: the swing of a circuit tuned to `setup.dial_khz`, one curve for each of

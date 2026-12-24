@@ -37,7 +37,7 @@ const passSeconds = (seconds: number) => {
   for (let i = 0; i < seconds * 20; i += 1) pass(50);
 };
 /** Restart also starts, from the two's places, whatever the kit calls Run just then. */
-const start = () => act(() => fireEvent.click(screen.getByRole("button", { name: /restart/i })));
+const start = () => act(() => fireEvent.click(screen.getByRole("button", { name: "Start again" })));
 
 beforeEach(() => {
   useTried.getState().forget();
@@ -128,7 +128,8 @@ describe("two on the ice and a rope", () => {
     await waitFor(() => expect(sliderText(P.left_kg)).toMatch(/^58\b/));
     expect(sliderText(P.right_kg)).toMatch(/^78\b/);
     act(() => fireEvent.click(buttons[4]));
-    await says(fill(S.stuck, { pull: "600", hold_left: "353", hold_right: "706" }));
+    // 600 N are under the 706 N on the right, but over the 353 N on the left: that one will slide.
+    await says(fill(S.ready_left, { pull: "600" }));
   });
 
   it("previews the two, no controls", async () => {

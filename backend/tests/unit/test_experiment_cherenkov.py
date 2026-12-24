@@ -16,7 +16,7 @@ import math
 import pytest
 
 from staunlabor.domain.checks import results
-from staunlabor.domain.experiments import cherenkov_figures
+from staunlabor.domain.experiments import cherenkov_figures, colour
 from staunlabor.domain.experiments import cherenkov_light as engine
 
 pytestmark = pytest.mark.unit
@@ -85,7 +85,8 @@ def test_the_step_of_the_lecture_s_case_gives_the_tangent_the_page_writes():
 def test_blue_is_three_times_as_strong_as_red_and_the_whole_is_a_pale_blue():
     assert f"{engine.power(450) / engine.power(650):.1f}" == "3.0"
     assert f"{engine.power(400) / engine.power(700):.1f}" == "5.4"
-    red, green, blue = engine.glow_rgb()
+    seen = colour.tristimulus([engine.power(nm) for nm in colour.WAVELENGTHS_NM])
+    red, green, blue = colour.on_screen(colour.linear_rgb(seen))
     assert red < green < blue == pytest.approx(1)
     assert red > 0.6
 

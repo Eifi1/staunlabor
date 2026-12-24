@@ -38453,8 +38453,7 @@ Links `moonbrake` (why it turns once a round) and `phases` (which part is lit).
 wobble, the phases: a place counts as seen even if it was dark then. The start (nearest, at the node, new) is a choice, not a date.
 
 **Checked by** `tests/unit/test_experiment_libration.py`: the figures above, the edge against caps worked out exactly (0.01°), the
-empty focus, Kepler's equation, the refusals, the checks. `libration-page.test.tsx` and two tests in `simulate.test.ts` are written,
-not yet run.
+empty focus, Kepler's equation, the refusals, the checks. `libration-page.test.tsx` and two tests in `simulate.test.ts` pass since 2026-12-24.
 
 **Its checks** (six, `domain/checks/libration.py`): `still`, 50.6 % on a circle and upright (derived); `ellipse`, 6.29°; `lunes`, 54.1 % by
 two lunes (derived, allowed 0.02 %, since horizon and lunes add up only nearly); `nod`, 6.688°; `shake`, 7°54′, allowed 1 %; `seen`,
@@ -38498,7 +38497,7 @@ With reduced motion nothing moves until the reader presses run, and "Aus 15 km" 
 **Left out, and said:** the air's braking, different speeds and slanting paths, gravity's effect on clocks, chance.
 
 **Checked by** `tests/unit/test_experiment_muon.py` (36 tests): the figures above, both views agreeing, the hundred against the
-law, the refusals, the checks. `muon-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run.
+law, the refusals, the checks. `muon-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` pass since 2026-12-24.
 
 **Its checks** (six, `domain/checks/muon.py`): `twin`, 1/0.6 at 0.8 c (Wikipedia); `five`, "about five times" at 0.98 c (after
 Stewart), allowed 10 %; `summit`, "approximately 10.2" at 0.9952 c, allowed 2.5 %, the range of speeds; `way`, 187.6 m; `half`, half
@@ -39258,7 +39257,7 @@ fall is timed at once. A drop that is not held lies on a plate after a few secon
 **Left out, and said:** evaporation, draughts, the start and the end of a fall, other temperatures and pressures, a charge that changes.
 
 **Checked by** `tests/unit/test_experiment_millikan.py`: the figures above, the refusals, the checks. `millikan-page.test.tsx` (6 tests) and
-three tests in `simulate.test.ts` are written, not yet run.
+three tests in `simulate.test.ts` pass since 2026-12-24.
 
 **Its checks** (five, `domain/checks/millikan.py`): `fall`, 0.545 mm/s, Millikan's drop no. 16, allowed 1 %, which checks his
 reckoning only, since he had the radius from that speed; `slip` (derived), 1.060, his
@@ -39306,7 +39305,7 @@ stored. It links `hubble` (how one knows that space expands), `starlife` (how lo
 fourteen powers of ten is what the page rests on.
 
 **Checked by** `tests/unit/test_experiment_nightdark.py` (23 tests: every figure above, the pictures against the law, the refusals, the checks).
-`nightdark-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet run.
+`nightdark-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` pass since 2026-12-24.
 
 **Its checks** (five, `domain/checks/nightdark.py`; read on 2026-12-24): `kelvin`, 3.87 %, allowed 2 %; `free` (derived), 6.877·10²⁴ light years; `wood`
 (derived), 77.7 %; `bright`, 184 980 suns from the sun's share of the sky, allowed a thousandth; `drawn` (derived), 300 woods' mean against 77.7 %,
@@ -39559,7 +39558,7 @@ the reactions, ageing, ammonia. That NO reacts as fast as CO is an assumption, s
 allowed 10 %, not independent of the course's figure). Derived: `warm`, 95.3 %; `glassman`, 97.8 %; `missing`, 50.0 %.
 
 **Checked by** `tests/unit/test_experiment_catalyst.py` (25 tests: the figures above, the refusals, the checks). `catalyst-page.test.tsx` (6 tests) and two
-tests in `simulate.test.ts` are written, not yet run.
+tests in `simulate.test.ts` pass since 2026-12-24.
 
 **Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
@@ -39930,7 +39929,7 @@ with the checks'. No course lesson. The preview starts at 1000 cents and rests o
 please, and what music means by a chord. The strength of the partials is an assumption.
 
 **Checked by** `tests/unit/test_experiment_consonance.py` (19 tests). `consonance-page.test.tsx` (7 tests) and the port's block in
-`simulate.test.ts` (3) are written, not yet run on 2026-12-24; a script held the port to the engine's cases.
+`simulate.test.ts` (3) pass since 2026-12-24.
 
 **Its checks** (five, `domain/checks/consonance.py`; read on 2026-12-24). Sourced: `fifth`, 702.0 cents (3:2); `octave`, 1204 cents,
 the listeners' peak (the page 1200, allowed their 95 % interval); `stretched`, 1278 cents, the listeners' peak with stretched partials
@@ -40127,8 +40126,7 @@ rounds). Derived: `steady`, 66.2 mm, the paper's integral put into Bessel functi
 from the paper.
 
 **Checked by** `tests/unit/test_experiment_footbridge.py` (20 tests: every figure above, the time loop against the growth and the sway of an
-evenly mixed crowd). `footbridge-page.test.tsx` (6 tests) and the port's block in `simulate.test.ts` (3) are written, not yet run on
-2026-12-24; a script held the port to the engine's cases.
+evenly mixed crowd). `footbridge-page.test.tsx` (6 tests) and the port's block in `simulate.test.ts` (4) pass since 2026-12-24.
 
 **Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
@@ -40379,7 +40377,7 @@ pole, the hips, the rope under his feet), the rope's swing, the pole's flexing, 
 by steps of 20 µs; `droop`, 254.3 kg·m² by 20 000 pieces.
 
 **Checked by** `tests/unit/test_experiment_ropewalk.py` (20 tests: every figure above, the refusals, the checks). `ropewalk-page.test.tsx` (7 tests) and
-two tests in `simulate.test.ts` are written, not yet run.
+two tests in `simulate.test.ts` pass since 2026-12-24.
 
 **Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 

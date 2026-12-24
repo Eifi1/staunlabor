@@ -35,7 +35,7 @@ const COLUMN_X = (SCENE.left + SCENE.right) / 2;
 const COLUMN_PER_MM = (SCENE.foot - SCENE.top) / GAP_MM;
 /** The magnifier's units for a millimetre: the widest drop of the slider and its arrows stay in the circle. */
 const LENS_PER_MM = 34;
-/** How far under the node a falling drop is drawn in the magnifier. */
+/** How far under the node a falling drop is drawn in the magnifier; the air's lines begin so much higher up. */
 const FALLEN = 62;
 /** The air's lines: how far from the axis they run far off, and how far to and fro their dashes swing. */
 const LINES = [10, 34, 60, 88];
@@ -58,7 +58,7 @@ function nodesMm(): number[] {
 function airLine(off: number, wide: number, high: number): string {
   const goal = (off / wide) ** 2;
   const out: string[] = [];
-  for (let y = -SCENE.lens; y <= SCENE.lens; y += 4) {
+  for (let y = -SCENE.lens - FALLEN; y <= SCENE.lens; y += 4) {
     const v = y / high;
     let [low, far] = [Math.sqrt(Math.max(0, 1 - v * v)), Math.sqrt(goal) + 2];
     for (let n = 0; n < 24; n++) {
@@ -78,7 +78,7 @@ function Air({ wide, high, phase }: { wide: number | null; high: number | null; 
     () =>
       LINES.map((off) =>
         wide === null || high === null
-          ? `${pair(off, -SCENE.lens)} ${pair(off, SCENE.lens)}`
+          ? `${pair(off, -SCENE.lens - FALLEN)} ${pair(off, SCENE.lens)}`
           : airLine(off, wide, high),
       ),
     [wide, high],
@@ -161,7 +161,7 @@ function Lens({ setup, shown, phase }: { setup: Setup; shown: SoundDropFigures; 
         </g>
       </g>
       <circle r={SCENE.lens} fill="none" stroke="currentColor" strokeWidth={2} />
-      <text x={SCENE.lens + 6} y={4} fontSize={11} className="fill-current">
+      <text x={SCENE.lens + 6} y={5} fontSize={13} className="fill-current">
         {t("experiments.soundlift.play.node")}
       </text>
     </g>
@@ -237,7 +237,7 @@ export function SceneView({ setup, shown, phase }: { setup: Setup; shown: SoundD
     >
       <Column setup={setup} shown={shown} />
       <Lens setup={setup} shown={shown} phase={phase} />
-      <text x={SCENE.left} y={18} fontSize={12} className="fill-current">
+      <text x={SCENE.left} y={20} fontSize={15} className="fill-current">
         {`${formatNumber(setup.level_db, 1, locale)} dB`}
       </text>
       <g stroke="currentColor" strokeWidth={1.4}>
@@ -245,7 +245,7 @@ export function SceneView({ setup, shown, phase }: { setup: Setup; shown: SoundD
         <line x1={500} y1={276} x2={500} y2={284} />
         <line x1={500 + LENS_PER_MM} y1={276} x2={500 + LENS_PER_MM} y2={284} />
       </g>
-      <text x={500 + LENS_PER_MM / 2} y={270} fontSize={11} textAnchor="middle" className="fill-current">
+      <text x={500 + LENS_PER_MM / 2} y={268} fontSize={13} textAnchor="middle" className="fill-current">
         {`${formatNumber(1, 0, locale)} mm`}
       </text>
     </svg>

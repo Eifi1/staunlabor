@@ -114,7 +114,7 @@ export function LechatelierComputed() {
   return (
     <>
       <Equation
-        tex={String.raw`n = \frac{2N}{1 + \sqrt{1 + 8N/K_n}}, \qquad K_n = \frac{K}{R\,T}`}
+        tex={String.raw`n = \frac{2N}{1 + \sqrt{1 + 8N/K_n}}, \quad K_n = \frac{K}{R\,T}`}
         reads={p("computed.share")}
         symbols={[
           symbol("n", "n_mol", "mol/m³"),

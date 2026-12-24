@@ -26,7 +26,9 @@ import { distanceLy, sunDeg } from "./simulate/parallax";
 import { STAGE, VIEW_FRAME } from "./stage";
 
 const EARTH_HUE = 0;
-const SUN_HUE = 1;
+const SUN_HUE = 3;
+/** The parallax in the telescope, and the walker's head wind. */
+const BESIDE_HUE = 1;
 const STAR_HUE = 2;
 
 type Xy = readonly [number, number];
@@ -190,7 +192,7 @@ function Eyepiece({ setup, name, day, parallax }: { setup: Setup; name: string; 
         stroke={hue(STAR_HUE)}
         strokeWidth={1.8}
       />
-      {beside && <circle cx={other[0]} cy={other[1]} r={6} fill="none" stroke={hue(SUN_HUE)} strokeWidth={3} />}
+      {beside && <circle cx={other[0]} cy={other[1]} r={6} fill="none" stroke={hue(BESIDE_HUE)} strokeWidth={3} />}
       <circle cx={now[0]} cy={now[1]} r={5.5} fill={hue(STAR_HUE)} />
       <path d={`M310 ${278}h${bar}M310 273v10M${310 + bar} 273v10`} stroke="currentColor" strokeWidth={2} fill="none" />
       <text x={318 + bar} y={283} fontSize={14} className="fill-current">
@@ -202,7 +204,7 @@ function Eyepiece({ setup, name, day, parallax }: { setup: Setup; name: string; 
       </text>
       {beside && (
         <g>
-          <circle cx={316} cy={303} r={5} fill="none" stroke={hue(SUN_HUE)} strokeWidth={3} />
+          <circle cx={316} cy={303} r={5} fill="none" stroke={hue(BESIDE_HUE)} strokeWidth={3} />
           <text x={328} y={308} fontSize={14} className="fill-current">
             {t("experiments.aberration.scene.parallax", { factor: formatNumber(factor, 0, locale) })}
           </text>
@@ -306,7 +308,7 @@ export function RainView({ setup, tilt }: { setup: Setup; tilt: number }) {
         fill={hue(STAR_HUE)}
       />
       <Arrow from={[cx, cy]} to={down} color={hue(EARTH_HUE)} />
-      <Arrow from={down} to={across} color={hue(SUN_HUE)} />
+      <Arrow from={down} to={across} color={hue(BESIDE_HUE)} />
       {setup.walk_m_s > 0 && <Arrow from={[cx, cy]} to={across} color={hue(STAR_HUE)} />}
       <text x={332} y={18} fontSize={12} fontWeight={600} textAnchor="end" fill={hue(STAR_HUE)}>
         {said("tilt", { deg: formatNumber(tilt, 0, locale) })}
@@ -314,7 +316,7 @@ export function RainView({ setup, tilt }: { setup: Setup; tilt: number }) {
       <text x={332} y={168} fontSize={11} textAnchor="end" fill={hue(EARTH_HUE)}>
         {said("rain", { speed: speed(setup.rain_m_s) })}
       </text>
-      <text x={332} y={183} fontSize={11} textAnchor="end" fill={hue(SUN_HUE)}>
+      <text x={332} y={183} fontSize={11} textAnchor="end" fill={hue(BESIDE_HUE)}>
         {said("walk", { speed: speed(setup.walk_m_s) })}
       </text>
     </svg>

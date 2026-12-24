@@ -13,9 +13,11 @@ import { useChartHue } from "@/shared/state/palette-store";
 import { G0, neededM, type Dam, type DamFigures } from "./simulate/dam";
 import { STAGE, VIEW_FRAME } from "./stage";
 
-const WATER_HUE = 0;
+const WATER_HUE = 2;
+/** Pale enough that the arrows in the same blue stand out on it, in the dark too. */
+const WATER_OPACITY = 0.22;
 const SUM_HUE = 1;
-const THIRD_HUE = 2;
+const THIRD_HUE = 0;
 
 /** The mass whose weight a force is, tonnes, to three figures. */
 export const tonnes = (newtons: number): number => Number((newtons / G0 / 1000).toPrecision(3));
@@ -171,7 +173,14 @@ export function DamView({
         <Head id="dam-water" fill={hue(WATER_HUE)} />
         <Head id="dam-sum" fill={hue(SUM_HUE)} />
       </defs>
-      <rect x={shore} y={ground - water} width={heel - shore} height={water} fill={hue(WATER_HUE)} fillOpacity={0.35} />
+      <rect
+        x={shore}
+        y={ground - water}
+        width={heel - shore}
+        height={water}
+        fill={hue(WATER_HUE)}
+        fillOpacity={WATER_OPACITY}
+      />
       <g className="fill-current" fillOpacity={0.18}>
         <rect x={0} y={ground} width={width} height={62} />
         {shore > 0 && <rect x={0} y={ground - tall - 3} width={shore} height={tall + 3} />}
@@ -322,7 +331,7 @@ export function TwoLakes({ push_n }: { push_n: number }) {
       <defs>
         <Head id="dam-two" fill={hue(WATER_HUE)} />
       </defs>
-      <g fill={hue(WATER_HUE)} fillOpacity={0.35}>
+      <g fill={hue(WATER_HUE)} fillOpacity={WATER_OPACITY}>
         <rect x={short - 10} y={ground - tall} width={10} height={tall} />
         <rect x={225} y={ground - tall} width={long - 225} height={tall} />
       </g>

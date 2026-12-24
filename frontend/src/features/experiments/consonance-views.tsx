@@ -192,7 +192,7 @@ function CurvePanel({ setup, curve, shown }: { setup: Setup; curve: Curve; shown
       <text x={VIEW.width / 2} y={PLOT.base + 43} fontSize={10.5} textAnchor="middle" className="fill-current">
         {t("experiments.consonance.view.axis")}
       </text>
-      <line x1={x} x2={x} y1={PLOT.top - 6} y2={PLOT.base} stroke="currentColor" strokeWidth={1.5} />
+      <line x1={x} x2={x} y1={PLOT.top} y2={PLOT.base} stroke="currentColor" strokeWidth={1.5} />
       <circle
         cx={x}
         cy={PLOT.base - shown.share * (PLOT.base - PLOT.top)}

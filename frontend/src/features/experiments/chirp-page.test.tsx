@@ -88,7 +88,8 @@ describe("the tone of two black holes", () => {
     await waitFor(() => expect(status()).toMatch(/^250 Hz/));
     act(() => fireEvent.click(screen.getByRole("button", { name: "Run" })));
     await waitFor(() => expect(status()).toMatch(/^At 323 Hz/), { timeout: 60_000 });
-    await waitFor(() => expect(screen.getByRole("button", { name: "Run" })).toBeInTheDocument());
+    // At its end there is nothing left to run on with: the button starts anew.
+    await waitFor(() => expect(screen.getByRole("button", { name: "Start" })).toBeInTheDocument());
   });
 
   it("is silent until asked, and then plays the wave whole, at its real speed", async () => {
