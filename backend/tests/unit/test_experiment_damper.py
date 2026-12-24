@@ -7,12 +7,24 @@ swing against the steady one."""
 from __future__ import annotations
 
 import cmath
+import json
 import math
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
 from staunlabor.domain.experiments import tuned_mass_damper as e
+
+LOCALE = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/de-CH.json"
+
+#: What the texts quote of Taipei 101 and model nothing by. English Wikipedia, "Taipei 101": the tower's
+#: height and the ball's width, m, its upper floor, "up to 40%", 1 m on 8 August 2015.
+TOWER_M, BALL_M, FLOOR, UP_TO, RECORD_M = 508, 5.5, 92, 0.40, 1.0
+#: ESC2016-603: the tower's beat in the typhoon, "up to 7%" slower.
+SLOWER = 0.07
+#: English Wikipedia, "Millennium Bridge, London": viscous dampers and tuned masses fitted.
+VISCOUS, TUNED = 37, 52
 
 PAGE = e.Setup()
 BARE = replace(PAGE, ball_t=0.0)
@@ -65,6 +77,29 @@ def test_the_ball_quiets_the_page_s_tower_from_50_to_10_cm() -> None:
     assert round(f.ball_s, 1) == 6.7
     assert round(f.best_rope_m, 2) == 11.26  # type: ignore[arg-type]
     assert round(f.best_damping, 3) == 0.061  # type: ignore[arg-type]
+
+
+def test_the_sources_figures_fit_the_model_and_the_texts() -> None:
+    # A steel ball of 5.5 m, 7.85 t/m³, weighs what the source says.
+    assert math.pi / 6 * BALL_M**3 * 7.85 == pytest.approx(e.BALL_T, rel=0.05)
+    # The model's gusts, 44 % less, are near the "up to 40 %", and the record swing beyond the page's 81 cm.
+    assert 1 - e.gust_share(PAGE) == pytest.approx(UP_TO, abs=0.05)
+    assert 100 * RECORD_M > 81
+    # A tower 7 % slower is off the ball's beat by more than the best tuning's 1 %.
+    assert 1 - e.best_tuning(0.01) < SLOWER
+    # The German page says what the sources say.
+    texts = json.loads(LOCALE.read_text(encoding="utf8"))["experiments"]["damper"]
+    for figure in (f"{TOWER_M} m", f"{FLOOR}. Stock", f"{BALL_M} m"):
+        assert figure in texts["at"]["ball"]
+    assert f"bis zu {100 * UP_TO:.0f} %" in texts["model"]["gusts"]
+    assert f"{RECORD_M:.0f} m weit" in texts["model"]["real"] and f"{100 * SLOWER:.0f} %" in texts["model"]["real"]
+    assert f"{VISCOUS} zähe" in texts["model"]["elsewhere"] and f"{TUNED} mit" in texts["model"]["elsewhere"]
+
+
+def test_the_ball_is_a_quarter_behind_only_in_the_tower_s_beat() -> None:
+    behind = {s: e.figures(replace(PAGE, wind_s=s)).behind_deg for s in (PAGE.wind_s, 7.0)}
+    assert behind[PAGE.wind_s] == pytest.approx(90, abs=3)
+    assert behind[7.0] == pytest.approx(50, abs=1)
 
 
 def test_out_of_tune_or_badly_braked_the_ball_helps_little() -> None:

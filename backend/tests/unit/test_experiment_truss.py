@@ -182,6 +182,17 @@ def test_without_a_rod_that_carries_nothing_the_bridge_stands_until_the_load_com
     assert [k for k, x in enumerate(even, start=1) if x == 0] == [16]
 
 
+def test_too_heavy_a_load_buckles_a_rod_also_where_an_idle_one_is_out():
+    for spread, out, bears in (("one", 12, "258"), ("all", 16, "329")):
+        b = Bridge(kind="pratt", spread=spread, load_kn=600.0, out=out)
+        f = truss_figures(b)
+        assert f.forces_kn[out - 1] == 0 and f.state == "buckles" and f.weakest_rod != out
+        assert f"{f.breaks_kn:.0f}" == bears and len(truss_forces.fold(b)) == 1
+        assert truss_figures(replace(b, load_kn=200.0)).state == "loose"
+    # A missing rod that is needed folds the bridge, however heavy the load.
+    assert truss_figures(Bridge(kind="pratt", load_kn=600.0, at_m=5.0, out=12)).state == "folds"
+
+
 def test_a_load_over_a_support_asks_nothing_of_the_rods():
     for x in (0.0, 30.0):
         f = truss_figures(replace(PAGE, at_m=x))

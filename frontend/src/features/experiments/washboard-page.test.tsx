@@ -50,8 +50,8 @@ describe("the washboard road", () => {
     for (const name of [W.view_history, W.view_chart, W.view_trick]) {
       expect(screen.getByRole("img", { name })).toBeInTheDocument();
     }
-    // Six in the model, one in how it is computed, six check cases.
-    expect(legends()).toHaveLength(13);
+    // Six in the model, one in how it is computed, five check cases.
+    expect(legends()).toHaveLength(12);
     expect(status()).toContain(fill(W.play.status.fresh_fast, { height: "2.3", limit: "0.89" }));
     expect(screen.getByText(`${W.trick.path} × 1.05`)).toBeInTheDocument();
     expect(screen.getByText(`${W.trick.path} × 1.22`)).toBeInTheDocument();
@@ -88,11 +88,11 @@ describe("the washboard road", () => {
     await waitFor(() => expect(status()).toContain(W.play.status.leaves_first));
   });
 
-  it("sets up the light blade and the measured ripple", async () => {
+  it("sets up the light blade and the growth by the paper's formula", async () => {
     renderWithProviders(<WashboardPage />);
     await scene();
     const buttons = await screen.findAllByRole("button", { name: E.checks.set_up });
-    expect(buttons).toHaveLength(6);
+    expect(buttons).toHaveLength(5);
     act(() => fireEvent.click(buttons[0]));
     await waitFor(() => expect(sliderText(W.play.mass)).toMatch(/^150\b/));
     expect(status()).toContain(fill(W.play.status.fresh_fast, { height: "2.3", limit: "0.68" }));

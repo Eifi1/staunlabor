@@ -2,8 +2,8 @@
  * The page of the body that always gets up against a mocked engine whose answer is the
  * real engine's (`src/test/experiments.ts`): the table, the map and the trick, every
  * equation explained; one resting place at the whole turn and two at half; the flat
- * slice, which has two until its weight is large enough; the check cases' "Set it up"; a
- * run from the head to the resting place; and the preview.
+ * slice, which has two until its weight is large enough; the check cases' "Set it up"; the
+ * head of a shape that is almost a ball; a run from the head to the resting place; and the preview.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
@@ -87,14 +87,23 @@ describe("the body that always gets up", () => {
     await says(lows(S.body_many, 2));
   });
 
+  it("rolls off its head even where it is almost a ball", async () => {
+    renderWithProviders(<GombocPage />);
+    await table();
+    setSlider(M.play.turn, "0.5");
+    setSlider(M.play.depth, "20");
+    act(() => fireEvent.click(screen.getByRole("button", { name: M.play.head })));
+    await says(`${lows(S.body_many, 2)} ${S.rolling}`);
+  });
+
   it("rolls from its head to the resting place and lies there", () => {
     const shape: Shape = { figure: "body", oval: 0.1, egg: 0.03, weight: 0, turn: 1, depth: 0.9 };
     const off = centreOff(shape);
     const drop = figures(shape).drop_mm / 50;
     let stance = lay(shape, place(0.03, 0.02), off);
-    expect(beside(shape, stance, off)).toBeGreaterThan(0.08);
+    expect(beside(shape, stance, off)).toBeGreaterThan(0.04);
     stance = roll(shape, stance, off, drop, 12);
-    expect(beside(shape, stance, off)).toBeLessThan(0.08);
+    expect(beside(shape, stance, off)).toBeLessThan(0.04);
     expect(stance.at[0]).toBeLessThan(-0.99);
     expect(stance.gone).toBeGreaterThan(50);
   });

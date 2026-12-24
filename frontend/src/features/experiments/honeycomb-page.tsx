@@ -211,7 +211,14 @@ function HoneycombControls({
           },
           { key: "peak", label: p("peak"), value: shown.peak_deg, digits: 1, unit: "°" },
           { key: "side", label: p("side"), value: shown.side_deg, digits: 1, unit: "°" },
-          { key: "bottom", label: p("bottom"), value: shown.bottom_mm2, digits: 1, unit: "mm²" },
+          {
+            key: "bottom",
+            label: p("bottom"),
+            value: shown.bottom_mm2,
+            digits: 1,
+            unit: "mm²",
+            note: p("bottom_note"),
+          },
           { key: "saved", label: p("saved"), value: 100 * shown.bottom_saved, digits: 1, unit: "%" },
           { key: "tip", label: p("tip"), value: shown.tip_deg, digits: 1, unit: "°" },
         ]}

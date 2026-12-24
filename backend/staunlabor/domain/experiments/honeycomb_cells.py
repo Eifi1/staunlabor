@@ -35,8 +35,9 @@ Conjecture", arXiv:math/9906042). The engine states it; it proves nothing.
 **The bottom** (:func:`bottom_mm2`). A cell of a real comb ends in three rhombi.
 Push the middle of a flat hexagonal bottom of side ``s`` out by ``x`` and every
 second corner in by as much: the cell holds the same, the six side walls lose
-``3·s·x`` and the three rhombi have ``3√3·s·√(x² + s²/4)``. The
-sum is least at ``x = s/√8``, where the rhombi's blunt angle is
+``3·s·x`` and the three rhombi have ``3√3·s·√(x² + s²/4)``. This is counted for
+two cells together, the one in front and the one behind that share the bottom: a
+cell pays for half of it, as it does for every wall. The sum is least at ``x = s/√8``, where the rhombi's blunt angle is
 ``arccos(−1/3) = 109.47°``. Derived here as well; the angle is the sources'.
 
 **Wax and honey** (:data:`HONEY_KG`). 6.66 to 8.80 kg of honey for a kilogram of

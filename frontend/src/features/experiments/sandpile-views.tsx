@@ -26,7 +26,8 @@ const radians = (deg: number) => (deg * Math.PI) / 180;
 
 /** A length as one says it: centimetres under a metre. */
 export function length(m: number, locale: string): string {
-  if (m >= 1) return `${formatNumber(m, m < 10 ? 2 : 1, locale)} m`;
+  // 9.995 and more would round to 10.00.
+  if (m >= 1) return `${formatNumber(m, m < 9.995 ? 2 : 1, locale)} m`;
   return `${formatNumber(100 * m, m < 0.1 ? 1 : 0, locale)} cm`;
 }
 
@@ -220,8 +221,22 @@ function Block({ along, edge, name }: { along: number; edge: number; name: strin
     <g transform={`translate(${along},0)`}>
       <rect x={-edge / 2} y={-edge} width={edge} height={edge} fill={hue(SAND_HUE)} fillOpacity={0.45} stroke="none" />
       <g strokeWidth={3}>
-        <line x1={-from} y1={middle} x2={-from - arm} y2={middle} stroke={hue(PULL_HUE)} markerEnd="url(#sandpile-pull)" />
-        <line x1={from} y1={middle} x2={from + arm} y2={middle} stroke={hue(GRIP_HUE)} markerEnd="url(#sandpile-grip)" />
+        <line
+          x1={-from}
+          y1={middle}
+          x2={-from - arm}
+          y2={middle}
+          stroke={hue(PULL_HUE)}
+          markerEnd="url(#sandpile-pull)"
+        />
+        <line
+          x1={from}
+          y1={middle}
+          x2={from + arm}
+          y2={middle}
+          stroke={hue(GRIP_HUE)}
+          markerEnd="url(#sandpile-grip)"
+        />
       </g>
       <text x={0} y={middle + 4} textAnchor="middle" fontSize={11} fontWeight={700} className="fill-current">
         {name}

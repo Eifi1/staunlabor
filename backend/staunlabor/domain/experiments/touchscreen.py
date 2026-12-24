@@ -54,6 +54,8 @@ DROP_MM = 4.0
 #: A crossing untouched, pF: chosen.
 CROSSING_PF = 1.0
 #: The body's and the phone's capacitance to earth (the guide's example: 100 pF each), pF.
+#: Assumed for the phone: the guide gives as little as about 1 pF for a small battery-powered device,
+#: and with less the finger takes less away.
 BODY_PF = 100.0
 PHONE_PF = 100.0
 #: The Gaussian's width, mm: at :data:`NEXT_MM` a tenth is left.

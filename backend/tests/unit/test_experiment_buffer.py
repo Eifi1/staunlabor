@@ -5,7 +5,7 @@ with one drop; the bicarbonate buffer from 7.40, neutral at drop 59 under a lid 
 with a lung, spent at 480; one mmol/L of acid, 3.00, 7.12 and 7.38; the acid a step of pH
 takes, 2.6 against 55 and at most 14.5 at 6.1, equal at 6.65; the breath, 7.70 at half the
 carbon dioxide and 7.10 at twice it; the sprint, 7.14 with 273 drops and 7.04 without the
-faster breath, 7.01 with all its lactate; the balance of charges; what is left out; the
+faster breath, 7.01 with all its lactate, below the usual 7.35 and above neutral; the balance of charges; what is left out; the
 refusals; and the checks' figures held to their words.
 """
 
@@ -132,6 +132,23 @@ def test_the_sprint():
     assert pytest.approx(b.SPRINT_LACTATE) == 328 * b.DROP_MMOL_L and phs(328, 31.4)[2] == "7.01"
 
 
+def test_after_the_sprint_blood_is_sourer_than_usual_and_still_above_neutral():
+    # Wikipedia, "Blood": "the narrow range of 7.35 to 7.45". Merrells et al. 2019: 13 men, a
+    # 60 s sprint, the lowest pH and pressure at 10 min of recovery.
+    usual, men = (7.35, 7.45), 13
+    f = buffer_figures(blood_buffer.Drip())
+    assert usual[0] < f.lungs.ph < usual[1]
+    assert f.neutral_ph < blood_buffer.SPRINT_PH < usual[0]
+    # The mean's own error, from the men's spread of 0.08, changes neither side.
+    error = 0.08 / math.sqrt(men)
+    assert blood_buffer.SPRINT_PH - 3 * error > f.neutral_ph and blood_buffer.SPRINT_PH + 3 * error < usual[0]
+    assert f"{blood_buffer.SPRINT_MMHG:.0f}" == "31"
+
+
+def test_the_lid_s_glass_is_solved_by_halving_56_times():
+    assert blood_buffer._HALVINGS == 56
+
+
 def test_no_charge_is_left_over():
     k, kw = 10**-6.1, 10**-13.62
     for acid, pco2 in itertools.product((0.0, 0.05, 5.0, 23.9, 24.0, 24.1, 30.0), (20.0, 40.0, 80.0)):
@@ -199,7 +216,8 @@ def test_the_checks_hold_and_say_what_their_words_say():
     assert abs(lid.measured / lid.expected - 1) == pytest.approx(1e-3, rel=0.05)
     assert f"{by_key['capacity_lungs'].measured:.1f}" == "55.3"
     sprint = by_key["sprint"]
-    assert f"{sprint.expected:.0f}" == "72" and f"{sprint.measured:.0f}" == "98"
-    # "A third more", and what the measured pH's own spread makes of the ions.
-    assert 1.33 < sprint.measured / sprint.expected < 1.37
-    assert f"{10**0.08:.2f}" == "1.20"
+    assert f"{sprint.expected:.0f}" == "74" and f"{sprint.measured:.0f}" == "98"
+    # "A third more", and the measured ions' own spread, "about a sixth".
+    assert 1.32 < sprint.measured / sprint.expected < 1.34
+    assert "7.40 (1.27) × 10−8" in sprint.sources[0].quote
+    assert pytest.approx(1 / 6, abs=0.01) == 1.27 / 7.40

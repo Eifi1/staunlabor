@@ -14,6 +14,7 @@ from dataclasses import asdict
 
 from staunlabor.api.experiments_defaults_later import LATER_DEFAULTS
 from staunlabor.api.experiments_defaults_latest import LATEST_DEFAULTS
+from staunlabor.api.experiments_defaults_newest import NEWEST_DEFAULTS
 from staunlabor.domain.experiments import (
     BLOCK_HEIGHT_M,
     BLOCK_LENGTH_M,
@@ -482,6 +483,7 @@ DEFAULTS = ExperimentsDefaultsOut(
     shadows=ShadowsSceneIn.model_validate(asdict(ShadowsScene())),
     **LATER_DEFAULTS,
     **LATEST_DEFAULTS,
+    **NEWEST_DEFAULTS,
     meter_range_a=METER_RANGE_A,
     settle_s=PAGE_SETTLE_S,
 )

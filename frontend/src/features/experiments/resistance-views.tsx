@@ -179,6 +179,7 @@ export function GrowthView({
   const y = (k: number) => GROWTH.base - (Math.log10(Math.max(1, k)) / decades) * (GROWTH.base - GROWTH.top);
   const now = Math.min(clock, end);
   const families = useMemo(() => earliest(tray, counts), [tray, counts]);
+  const ticks = [0, 5, 10, 15, 20].filter((g) => g <= end);
   const marks = Array.from({ length: Math.floor(decades / 3) }, (_, i) => 3 * (i + 1));
   return (
     <svg
@@ -228,9 +229,11 @@ export function GrowthView({
               strokeWidth={richest ? 2.2 : 1}
             />
           ))}
-      {!before && clock >= end && <circle cx={x(end)} cy={GROWTH.base} r={4} fill={hue(RESISTANT_HUE)} />}
+      {!before && clock >= end && Math.max(...counts) > 0 && (
+        <circle cx={x(end)} cy={GROWTH.base} r={4} fill={hue(RESISTANT_HUE)} />
+      )}
       <Sensitive c={c} clock={clock} x={x} y={y} />
-      {[0, 5, 10, 15, 20].map((g) => (
+      {ticks.map((g) => (
         <text key={g} x={x(g)} y={GROWTH.base + 13} fontSize={9} textAnchor="middle" className="fill-current">
           {n(g)}
         </text>

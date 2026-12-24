@@ -36,13 +36,17 @@ blade's width; 145 kg/m² is chosen so that a blade of 300 g has the critical sp
 read off the paper's Figure 10, 0.9 m/s. The density Bitbol and others name for
 their sand, 1201 kg/m³, would give 174 kg/m² and 1.02 m/s.
 
-**Against the measurements.** The critical speed grows as ``m^0.38`` here, ``0.35``
-in the paper, ``0.25`` in the earlier experiment. The fastest ripple at 1.1 m/s is
-21 cm, the measured one 19.5. The ripples here always creep forwards; under a wheel
+**Against the papers.** The critical speeds agree with those of the paper's Figure 10
+to 3 %; whether its circles were measured or come from its model, the paper does not
+clearly say. The critical speed grows as ``m^0.38`` here, ``0.35``
+in the paper, ``0.25`` in the earlier experiment. The fastest ripple fits less well:
+measured with 0.3 kg of sand before the blade, by ``m = μ·M`` a blade of 168 g, it is
+19.5 cm long at 1.1 m/s, here 14.7. The ripples here always creep forwards; under a wheel
 they do, but under a blade just above the critical speed Bitbol and others saw them
 creep backwards, and a wheel's ripples took 200 to 300 passes for one wavelength
 (Taberlet and others, in their simulation), not the 18 of the exhibit's start: the
-creep is the model's weak side.
+creep is the model's weak side. A heavier blade makes longer ripples here; under a wheel
+Taberlet and others found the opposite, higher and shorter ones.
 
 **What it leaves out.** Ripples once the blade flies: they stop growing, merge and
 grow longer. The heap's own length. A wheel: how it sinks in, that it packs the

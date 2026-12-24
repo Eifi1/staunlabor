@@ -6,7 +6,7 @@ hexagons and 1.772 m as round cells; 7.5 %, 22.5 % and 90.5 % more; the honey
 for it; bricks, and what a bend of a tenth of a millimetre and of 1.44 mm does
 to them; the 120° at every width; the way down to the hexagon from every start;
 the bottom's 109.47° and its 18 %; the shapes' areas by the shoelace formula;
-the figures quoted from the sources; the refusals; and the six checks.
+the honey as its source gives it; the refusals; and the six checks.
 """
 
 from __future__ import annotations
@@ -90,7 +90,7 @@ def test_bricks_cost_what_squares_cost_and_the_first_bend_is_almost_free():
 
 
 def test_at_every_width_the_least_wall_has_corners_of_120_degrees():
-    for w in (3.0, 5.0, 6.0, 7.0, 8.0):
+    for w in (3.0, 5.0, 6.0, 7.0, 8.0, 9.0):
         most = 25 / w
         rises = [most * i / 4000 for i in range(4001)]
         best = min(rises, key=lambda r: cells.wall_mm(cells.Comb(kind="walls", width_mm=w, rise_mm=min(r, most))))
@@ -110,12 +110,13 @@ def test_from_every_start_the_corners_give_way_to_the_regular_hexagon_and_never_
         w = rng.uniform(cells.WIDTH_LEAST, cells.WIDTH_MOST)
         r = rng.uniform(0, 25 / w)
         last = math.inf
-        for _ in range(80):
+        for _ in range(160):
             wall = cells.wall_mm(cells.Comb(kind="walls", width_mm=w, rise_mm=r))
             assert wall <= last + 1e-12
             last = wall
             w, r = cells.relax(w, r, 24)
         assert (w, r) == (pytest.approx(cells.BEST_WIDTH_MM, abs=1e-3), pytest.approx(cells.BEST_RISE_MM, abs=1e-3))
+    assert (round(1 / cells.STEP_S), cells.RATE_MM_S) == (240, 4.0)
     # Bricks are within a thousandth of a percent after four seconds.
     w, r = cells.relax(5.0, 0.0, round(4 / cells.STEP_S))
     assert cells.figures(cells.Comb(kind="walls", width_mm=w, rise_mm=r)).more < 1e-5
@@ -127,8 +128,9 @@ def test_the_bottom_pushed_out_by_1_1_mm_saves_18_percent_at_109_47_degrees():
     assert best == pytest.approx(cells.SIDE_MM / math.sqrt(8), abs=1e-4) and f"{best:.1f}" == "1.1"
     f = cells.figures(cells.Comb(raise_mm=cells.SIDE_MM / math.sqrt(8)))
     assert f"{f.bottom_mm2:.1f} {100 * f.bottom_saved:.0f} {f.tip_deg:.2f}" == "20.4 18 109.47"
+    # Counted for the two cells that share it: flat, it is one whole hexagon.
     flat = cells.figures(cells.Comb())
-    assert flat.bottom_mm2 == 25.0 and flat.bottom_saved == 0 and flat.tip_deg == pytest.approx(120)
+    assert flat.bottom_mm2 == cells.CELL_MM2 == 25.0 and flat.bottom_saved == 0 and flat.tip_deg == pytest.approx(120)
 
 
 def test_the_bottom_s_wall_and_room_by_plain_triangles():
@@ -174,7 +176,9 @@ def test_the_six_checks_hold_and_state_their_words_figures():
     assert [r.derived for r in found.values()] == [False, False, False, True, False, True]
     told = {"hexagons": "0.9306", "triangles": "1.1398", "honey": "0.6562", "tip": "109.4712", "bottom": "20.4124"}
     assert {k: f"{found[k].expected:.4f}" for k in told} == told
-    # The words of the bottom's step: three rhombi of 10.21 mm², less as much off the side walls.
+    # The words of the steps: 7.46 % of 8.80 kg; three rhombi of 10.21 mm², less as much off the side walls.
+    assert f"{100 * cells.figures(cells.Comb()).more:.2f} {cells.SIDE_MM / math.sqrt(8):.2f}" == "7.46 1.10"
+    assert f"{2 * math.sqrt(2) * (3 * cells.SIDE_MM / math.sqrt(8)) ** 2:.1f}" == "30.6"
     s = cells.SIDE_MM
     assert (
         f"{3 * math.sqrt(8) / 3 * (3 * s / math.sqrt(8)) ** 2 / 3:.2f} {3 * s * s / math.sqrt(8):.2f}" == "10.21 10.21"

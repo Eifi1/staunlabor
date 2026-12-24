@@ -206,7 +206,7 @@ export function SceneView({ lung, shown }: { lung: Lung; shown: LungFigures }) {
 }
 
 /** Both charts' frame, in their own units: 24 generations across, a logarithm upwards. */
-const CHART = { width: 340, height: 200, left: 44, right: 328, top: 30, foot: 166 };
+const CHART = { width: 340, height: 200, left: 52, right: 328, top: 30, foot: 166 };
 const xOf = (z: number) => CHART.left + (z / MOST_DEPTH) * (CHART.right - CHART.left);
 
 /** A logarithmic scale over whole decades that holds all of `values`. */

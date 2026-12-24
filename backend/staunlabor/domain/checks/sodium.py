@@ -7,8 +7,8 @@ coordinates.
 The task's references were written from memory. NIST's table gives the lines, 588.995 and
 589.592 nm, with intensities 80 000 and 40 000. The reflectances are Ohta's of 1997, read in
 the open-source library ``colour`` (BSD-3), his book not. Wikipedia's tables of standard
-illuminants, of the ColorChecker and its CIELAB formulas were read as rendered pages; its
-sentences on the sodium lamp are quoted as far as they were read.
+illuminants, of the ColorChecker and its CIELAB formulas were read as rendered pages, its article on
+the sodium lamp in its source text.
 
 There is no time loop: the page draws the browser port (``simulate/sodium.ts``), held to
 this engine by ``engine-cases.json``; what is measured here is what the page shows.
@@ -29,8 +29,9 @@ _LINES = Source(
 _LAMP = Source(
     cite="Wikipedia, “Sodium-vapor lamp”, §Low-pressure sodium",
     url="https://en.wikipedia.org/wiki/Sodium-vapor_lamp",
-    quote="These lamps produce a virtually monochromatic light averaging a 589.3 nm wavelength … The colors of objects "
-    "illuminated by only this narrow bandwidth are difficult to distinguish.",
+    quote="These lamps produce a virtually monochromatic light averaging a 589.3 nm wavelength (actually two dominant "
+    "spectral lines very close together at 589.0 and 589.6 nm). The colors of objects illuminated by only this narrow "
+    "bandwidth are difficult to distinguish.",
 )
 _CHART = Source(
     cite="N. Ohta, The basis of color reproduction engineering (1997), the ColorChecker's field “red”, as given in "

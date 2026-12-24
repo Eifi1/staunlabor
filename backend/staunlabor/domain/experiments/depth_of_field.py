@@ -63,7 +63,7 @@ class Shot:
     camera: str = "large"
     glass: str = "in"
     #: The focal length on the large camera, mm.
-    focal_mm: float = 50.0
+    focal_mm: float = 85.0
     #: The stop, counted from f/1.4: the f-number is √2 to this power.
     stop: int = 2
     #: What the lens is set to, and where the person behind stands, metres.

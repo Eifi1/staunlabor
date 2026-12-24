@@ -112,6 +112,7 @@ function useStatus(scan: Scan, shown: MriFigures, tMs: number): string {
       ms: formatNumber(Math.round(tMs), 0, locale),
       echo_ms: formatNumber(shown.echo_ms, 0, locale),
       signal: percent(signal(scan, tMs)),
+      there: percent(signal(scan, shown.echo_ms)),
       echo: percent(shown.echo),
       alone: percent(shown.alone),
     });
@@ -119,7 +120,9 @@ function useStatus(scan: Scan, shown: MriFigures, tMs: number): string {
   if (scan.uneven_ppm === 0) return s("even");
   if (tMs < scan.tau_ms) return s("fan");
   if (scan.flip_deg === 0) return s("none");
-  return s(tMs < shown.echo_ms ? "gather" : "done");
+  if (tMs < shown.echo_ms) return s("gather");
+  // A weaker second pulse leaves arrows that are no part of the echo and are heard with it.
+  return s(scan.flip_deg < 180 ? "done_part" : "done");
 }
 
 /** Which tissue is brightest in the picture, in words; two that differ by a hundredth are alike. */

@@ -15,7 +15,7 @@ from collections import Counter
 
 import pytest
 
-from staunlabor.domain.checks import results
+from staunlabor.domain.checks import eclipse, results
 from staunlabor.domain.experiments import eclipse_figures
 from staunlabor.domain.experiments import eclipse_seasons as e
 
@@ -253,6 +253,8 @@ CATALOGUE = """
 2100-03-10 22:28:11 A 0.3077
 2100-09-04 08:49:20 T -0.3384
 """
+#: ΔT, the terrestrial time less the clocks', in the catalogue's last row (09734, 2100 Sep 04), seconds.
+LAST_DELTA_T_S = 204
 KIND = {"P": "partial", "A": "annular", "H": "hybrid", "T": "total"}
 
 
@@ -316,6 +318,21 @@ def test_the_first_new_moons_of_2027():
     assert round(total.hours or 0, 1) == 5.2
 
 
+def test_the_words_about_the_calendar():
+    # "A year has 12 or 13" new moons; the total eclipse of the check cases; the clocks a good minute behind.
+    assert set(Counter(e.calendar(p.jde)[0] for p in CENTURY).values()) == {12, 13}
+    august = eclipse_figures(e.Setup(329))
+    assert (august.year, august.month, august.day, august.passing.kind) == (2026, 8, 12, "total")
+    assert round(eclipse_figures(e.Setup(341)).ground_km or 0, -1) == 260
+    assert round(abs(e.passing(341).gamma), 2) == 0.14
+    assert e.passing(341 + e.SAROS_MOONS).kind == "total"
+    # NASA's ΔT in the rows of 2026 and 2027, seconds.
+    row = next(c for c in eclipse.CASES if c.key == "hour").sources[0].quote
+    assert int(row.split()[5]) == 76
+    # And in its last row, 4 September 2100, read on 2026-12-24: "a good three minutes".
+    assert 3 < LAST_DELTA_T_S / 60 < 3.5
+
+
 def test_the_total_eclipse_that_crosses_switzerland():
     # 3 September 2081 ("Solar eclipse of September 3, 2081" names Switzerland on its path; the engine has no places).
     f = eclipse_figures(e.Setup(1010))
@@ -324,7 +341,8 @@ def test_the_total_eclipse_that_crosses_switzerland():
 
 def test_the_seasons_and_the_saros():
     assert round(e.season_d(), 2) == 173.31
-    # Three new moons in a season at most: the sun's way through, 2·17° at a degree a day, is longer than a month.
+    assert round(e.NODE_STEP_DEG - 360, 4) == 30.6705
+    assert round(e.SYNODIC_D, 1) == 29.5
     assert round(e.SAROS_MOONS * e.SYNODIC_D, 2) == 6585.32
     assert round(242 * 27.212221, 2) == 6585.36
     assert round(e.saros_shift_deg(), 2) == 0.48
@@ -347,8 +365,10 @@ def test_a_flatter_path_brings_more_eclipses():
 def test_the_umbra_ends_short_of_the_ground_at_the_mean_distances():
     mean = e.umbra_km(e.AU_KM, e.MOON_KM)
     to_ground = e.MOON_KM - e.EARTH_RADIUS_KM
-    assert round(mean, -3) == 374_000
-    assert round(to_ground, -3) == 378_000
+    assert round(mean, -2) == 373_500
+    assert round(to_ground, -2) == 378_000
+    # The side view: the umbra's tip lies before the earth, not at its middle.
+    assert (e.MOON_KM - mean) / e.EARTH_RADIUS_KM == pytest.approx(1.71, abs=0.005)
     assert round(to_ground - mean, -2) == 4500
     assert e.umbra_km(e.AU_KM, e.MOON_NEAR_KM) > e.MOON_NEAR_KM - e.EARTH_RADIUS_KM
     assert e.umbra_km(e.AU_KM, e.MOON_FAR_KM) < e.MOON_FAR_KM - e.EARTH_RADIUS_KM
@@ -388,7 +408,7 @@ def test_the_edges_of_the_kinds():
 
 @pytest.mark.parametrize("bad", [(12, 5.0), (1250, 5.0), (334, -0.1), (334, 6.1), (334, math.nan)])
 def test_refuses_what_it_cannot_reckon(bad):
-    with pytest.raises(ValueError, match="new moons run|path is tilted"):
+    with pytest.raises(ValueError, match=r"new moons run|path is tilted"):
         e.Setup(*bad)
 
 

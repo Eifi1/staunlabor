@@ -44,7 +44,7 @@ def test_the_page_starts_with_a_deep_drone_upside_down_20_microseconds_late():
     assert f"{100 * f.residue:.1f}" == "1.3"
 
 
-def test_the_same_20_microseconds_leave_over_a_third_of_a_high_hiss():
+def test_the_same_20_microseconds_leave_over_a_third_of_a_high_whistle():
     f = _of(pitch_hz=3000.0)
     assert f"{f.level_db:.1f}" == "-8.5" and f"{100 * f.residue:.0f}" == "37"
     assert f"{f.swing_ms:.2f}" == "0.33"

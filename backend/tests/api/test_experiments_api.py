@@ -223,6 +223,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "bone",
         "tensegrity",
         "photometer",
+        "hologram",
         "homopolar",
         "bungee",
         "scale",
@@ -352,20 +353,95 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "silence",
         "pulleys",
         "press",
+        "windturbine",
         "wing",
         "washboard",
+        "reservoir",
         "resistance",
+        "reverb",
         "sodium",
         "atomclock",
         "lung",
         "microwave",
         "lock",
         "gomboc",
+        "governor",
+        "flywheel",
+        "uncertainty",
+        "mains",
+        "rotor",
+        "gyrocompass",
+        "worldmap",
+        "sewing",
+        "airbag",
+        "strider",
+        "shower",
+        "powerline",
+        "gps",
         "eclipse",
         "sandpile",
+        "temperament",
+        "moonbrake",
+        "locate",
+        "waterfall",
+        "lensing",
+        "transistor",
+        "phi",
+        "pulsar",
+        "cruising",
+        "sail",
+        "precession",
+        "iceage",
+        "sweetspot",
+        "lithium",
+        "massspec",
+        "positron",
+        "snowflake",
+        "roche",
+        "descent",
+        "quartz",
         "meter_range_a",
+        "honeycomb",
+        "hulahoop",
+        "heatpump",
+        "telescope",
+        "boom",
+        "golfball",
+        "boomerang",
+        "bow",
+        "muscle",
+        "dominoes",
+        "slingshot",
+        "areas",
+        "stroop",
+        "choice",
+        "zip",
+        "impossible",
+        "afterimage",
+        "staging",
+        "brakes",
+        "linkage",
+        "engine",
+        "masking",
+        "weber",
+        "maze",
+        "mobius",
+        "nim",
+        "siphon",
+        "regression",
+        "thermos",
+        "codon",
+        "transformer",
+        "samegrey",
+        "timbre",
+        "lightsail",
+        "oximeter",
+        "fusion",
+        "decibel",
+        "hourglass",
         "settle_s",
         "truss",
+        "trebuchet",
         "camera",
     }
     assert body["rocket"]["fill"] == 0.5 and body["rocket"]["gauge_pa"] == 400000.0
@@ -1161,12 +1237,13 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["camera"] == {
         "camera": "large",
         "glass": "in",
-        "focal_mm": 50.0,
+        "focal_mm": 85.0,
         "stop": 2,
         "focus_m": 2.0,
         "back_m": 5.0,
         "sharp_mm": 0.03,
     }
+    assert body["trebuchet"] == {"weight_kg": 5160.0, "ball_kg": 50.0, "sling_m": 4.19, "hook_deg": 60.5}
     assert body["truss"] == {
         "kind": "warren",
         "panels": 6,
@@ -1213,6 +1290,20 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "output": "carrier",
     }
     assert body["buffer"] == {"drops": 0, "pco2_mmhg": 40.0}
+    assert body["waterfall"] == {"down_s": 30.0, "up_s": 0.0, "tire_s": 15.0, "notice": 0.25}
+    assert body["phi"] == {"delay_ms": 80.0, "flash_ms": 40.0, "cell_ms": 80.0}
+    assert body["lensing"] == {
+        "sky": "eclipse",
+        "law": "einstein",
+        "mass": 1.0,
+        "away_au": 1000.0,
+        "x": 1.4,
+        "y": -1.0,
+    }
+    assert body["transistor"] == {"kind": "one", "gate_v": 2.6, "supply_v": 5.0, "load_ohm": 50.0}
+    assert body["zip"] == {"source": "text", "back": 1000}
+    assert body["impossible"] == {"turn_deg": 0.0, "tilt_deg": 0.0, "thick_cm": 12.0, "distance_m": 60.0}
+    assert body["weber"] == {"weight_g": 100.0, "more_g": 5.0, "spread": 0.036, "floor_g": 1.9}
     assert body["silence"] == {
         "kind": "tone",
         "pitch_hz": 100.0,
@@ -1221,6 +1312,268 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "strength": 1.0,
     }
     assert body["eclipse"] == {"moon": 334, "tilt_deg": 5.145}
+    assert body["descent"] == {
+        "land": "valley",
+        "step": 0.05,
+        "momentum": 0.0,
+        "stretch": 10.0,
+        "x": -3.5,
+        "y": 2.0,
+    }
+    assert body["roche"] == {
+        "planet": "saturn",
+        "body": "loose",
+        "distance": 3.2,
+        "density": 917.0,
+        "radius_km": 200.0,
+    }
+    assert body["temperament"] == {"kind": "chain", "narrowed_ct": 0.0, "key": 3, "laid": 12}
+    assert body["moonbrake"] == {"at_ga": 0.0, "friction": 1.0}
+    assert body["precession"] == {"year": 2000.0, "bulge": 1.0, "pull": "both"}
+    assert body["iceage"] == {"at_ka": -240.0, "lat_deg": 65.0, "moves": "all"}
+    assert body["pulsar"] == {"core_s": 100.0, "radius_km": 1350.0, "age_a": 0.0}
+    assert body["positron"] == {"scene": "spot", "seed": 1, "pairs": 1, "way": "lines", "clock_ps": 179.0}
+    assert body["massspec"] == {"element": "neon", "volts": 1000.0, "tesla": 0.2, "slit_mm": 1.0}
+    assert body["lithium"] == {"mode": "charge", "current_a": 4.0, "resistance_ohm": 0.05, "start": 0.1}
+    assert body["sweetspot"] == {
+        "length_m": 0.72,
+        "mass_kg": 0.328,
+        "weight_kg": 0.0,
+        "weight_at_m": 0.07,
+        "grip_m": 0.02,
+        "hit_m": 0.66,
+    }
+    assert body["sail"] == {"craft": "keelboat", "wind_m_s": 5.0, "course_deg": 60.0, "boom_deg": 25.0}
+    assert body["locate"] == {
+        "source_deg": 40.0,
+        "turn_deg": 0.0,
+        "before_deg": 0.0,
+        "radius_cm": 8.75,
+        "kind": "click",
+        "pitch_hz": 500.0,
+    }
+    assert body["worldmap"] == {
+        "map": "mercator",
+        "piece": "greenland",
+        "lon_deg": -42.0,
+        "lat_deg": 73.0,
+        "show": "none",
+    }
+    assert body["gyrocompass"] == {
+        "latitude_deg": 47.0,
+        "spin_rpm": 20_000.0,
+        "damping_per_s": 0.2,
+        "start_deg": 90.0,
+        "speed_kmh": 0.0,
+        "course_deg": 0.0,
+    }
+    assert body["rotor"] == {
+        "phases": 3,
+        "swapped": False,
+        "load_nm": 10.0,
+        "breakdown_nm": 131.8,
+        "breakdown_slip": 0.124,
+    }
+    assert body["mains"] == {
+        "missing_gw": 3.0,
+        "load_gw": 300.0,
+        "start_s": 10.0,
+        "reserve_gw": 3.0,
+        "ramp_s": 30.0,
+        "secondary": True,
+    }
+    assert body["uncertainty"] == {"traveller": "light", "slit_um": 5000.0, "screen_m": 2.0}
+    assert body["flywheel"] == {
+        "material": "steel",
+        "ring_kg": 100.0,
+        "radius_m": 0.4,
+        "tension": 0.5,
+        "train_t": 200.0,
+        "speed_kmh": 38.0,
+    }
+    assert body["governor"] == {"load": 0.5, "gain": 3.0, "friction": 2.0, "spin_up_s": 4.0, "regulated": True}
+    assert body["strider"] == {
+        "a": 38.0,
+        "b": 41.5,
+        "c": 39.3,
+        "d": 40.1,
+        "e": 55.8,
+        "f": 39.4,
+        "g": 36.7,
+        "h": 65.7,
+        "i": 49.0,
+        "j": 50.0,
+        "k": 61.9,
+        "l": 7.8,
+        "m": 15.0,
+        "legs": 6,
+    }
+    assert body["shower"] == {"pipe_m": 10.0, "flow_l_min": 10.0, "hand": "reacts", "eager": 0.12, "own_c": 10.0}
+    assert body["powerline"] == {"voltage_v": 16_000.0, "power_w": 10e6, "length_km": 50.0, "ohm_per_km": 0.1188}
+    assert body["gps"] == {
+        "left_deg": -40.0,
+        "right_deg": 45.0,
+        "third_deg": 5.0,
+        "fast_ms": 3.0,
+        "taken_ms": 0.0,
+        "jitter_ns": 10.0,
+        "seed": 137,
+    }
+    assert body["nim"] == {"a": 3, "b": 4, "c": 5, "d": 0, "last": "wins", "first": "you"}
+    assert body["siphon"] == {"crest_m": 0.5, "fall_m": 0.4, "altitude_m": 0.0}
+    crowd = {"people": 100, "share": 0.1, "skill": 0.5, "praise": 0.0, "blame": 0.0, "lot": False, "seed": 1886}
+    assert body["regression"] == crowd
+    tea = {"drink_c": 95.0, "room_c": 20.0, "pressure_pa": 0.001, "silvered": True, "neck_w_k": 0.035}
+    assert body["thermos"] == tea
+    assert body["codon"]["strand"].startswith("AUGGUGCAUCUG") and len(body["codon"]["strand"]) == 60
+    assert (body["codon"]["place"], body["codon"]["rounds"]) == (12, 1)
+    assert body["transformer"] == {"n1": 600.0, "n2": 1200.0, "gap_mm": 0.0, "load_ohm": 1000.0}
+    assert body["mobius"] == {"twists": 1, "cut": "none", "way": 0.0, "apart": 0.0}
+    assert body["maze"] == {
+        "way": "out",
+        "kind": "long",
+        "side": 14,
+        "islands": 6,
+        "seed": 20,
+        "method": "hand",
+    }
+    assert body["hourglass"] == {
+        "radius_m": 0.0275,
+        "height_m": 0.215,
+        "fill": 0.3,
+        "density": 5230.0,
+        "run_s": 1.16,
+    }
+    assert body["decibel"] == {"players": 1, "distance_m": 10.0, "rule": "stevens"}
+    assert body["masking"] == {
+        "kind": "two",
+        "a_hz": 1000.0,
+        "a_db": 80.0,
+        "b_hz": 1200.0,
+        "b_db": 50.0,
+        "root_hz": 65.4,
+        "chord_db": 80.0,
+        "fall_db": 12.0,
+    }
+    assert body["samegrey"] == {
+        "scene": "grounds",
+        "dark": 38,
+        "light": 242,
+        "left": 128,
+        "right": 128,
+        "weight": 0.092,
+        "spread": 1.0,
+        "height": 2.0,
+    }
+    assert body["hulahoop"] == {
+        "beat_hz": 2.0,
+        "swing_m": 0.03,
+        "hoop_m": 0.8,
+        "launch": 1.0,
+        "body": "hourglass",
+    }
+    assert body["honeycomb"] == {"kind": "square", "width_mm": 5.0, "rise_mm": 0.0, "raise_mm": 0.0}
+    assert body["airbag"] == {"kmh": 50.0, "crumple_m": 0.45, "slack_m": 0.0, "hold": "belt"}
+    assert body["sewing"] == {
+        "stitch": 2.5,
+        "cloth": 1.0,
+        "pull": 1.0,
+        "rate": 1000.0,
+        "bobbin": 50.0,
+        "loose": True,
+    }
+    assert body["linkage"] == {
+        "linkage": "watt",
+        "beam_cm": 20.0,
+        "coupler_cm": 10.0,
+        "long_cm": 25.0,
+        "short_cm": 10.0,
+        "pin_cm": 10.0,
+        "turn_deg": 0.0,
+    }
+    assert body["dominoes"] == {
+        "factor": 1.5,
+        "gap": 0.35,
+        "thickness": 0.125,
+        "first_m": 0.008,
+        "stones": 13,
+        "knock": 1.5,
+    }
+    assert body["fusion"] == {"temp_mk": 15.7, "density_g_cm3": 162.0, "hydrogen": 0.34}
+    watch = {"length_m": 0.00328354, "thickness_m": 0.000402, "temperature_c": 25.0, "stages": 15}
+    assert body["quartz"] == pytest.approx(watch, rel=1e-6)
+    assert body["oximeter"] == {"saturation": 0.98, "layer_mm": 0.1, "red_through": 0.02, "veins": 0.0}
+    assert body["lightsail"] == {"edge_m": 100.0, "mass_kg": 100.0, "share": 0.9, "tilt_deg": 35.0}
+    assert body["slingshot"] == {"aim_mkm": 1.92, "speed_km_s": 7.6, "angle_deg": 131.0}
+    assert body["areas"] == {"a_au": 17.94, "e": 0.9673, "parts": 12}
+    assert body["choice"] == {"lamps": 8, "lean": 0.0, "start_ms": 300.0, "bit_ms": 31.0}
+    assert body["stroop"] == {
+        "word": 0.3,
+        "colour": 0.2,
+        "first": 0.8,
+        "shift_ms": 80.0,
+        "barrier": 15,
+        "rest_ms": 300.0,
+    }
+    assert body["afterimage"] == {"hue_deg": 135.0, "stare_s": 20.0, "wall_m": 2.0}
+    assert body["muscle"] == {"weight_g": 50.0, "gear": 1.0, "ratio": pytest.approx(0.20297, abs=1e-5)}
+    assert body["bow"] == {"bow": "recurve", "force_n": 170.0, "draw_m": 0.48, "arrow_kg": 0.02}
+    assert body["boomerang"] == {
+        "speed_ms": 20.0,
+        "spin_rev_s": 20.0,
+        "lean_deg": 10.0,
+        "climb_deg": 5.0,
+        "mass_g": 70.0,
+        "lift": 0.2,
+    }
+    assert body["boom"] == {"mach": 2.0, "height_m": 18_000.0, "air": "standard"}
+    assert body["reverb"] == {
+        "length_m": 30.0,
+        "width_m": 14.0,
+        "height_m": 12.0,
+        "walls": "brick",
+        "ceiling": "plaster",
+        "floor": "wood",
+        "people": 0,
+        "cushions_m2": 0.0,
+    }
+    assert body["timbre"] == {
+        "recipe": "square",
+        "phase": "start",
+        "lowest": 1,
+        "highest": 1,
+        "pitch_hz": 220.0,
+    }
+    assert body["golfball"] == {
+        "speed_m_s": 74.66,
+        "launch_deg": 10.9,
+        "spin_rpm": 2686.0,
+        "smooth_lift": "none",
+    }
+    assert body["heatpump"] == {"place": "house", "cold_c": -7.0, "warm_c": 35.0, "share": 0.38}
+    assert body["telescope"] == {
+        "kind": "kepler",
+        "objective_mm": 1000.0,
+        "eyepiece_mm": 25.0,
+        "aperture_mm": 60.0,
+        "pupil_mm": 4.0,
+    }
+    assert body["staging"] == {
+        "rocket": "model",
+        "tanks": "drop",
+        "stages": 3,
+        "structure": 0.1,
+        "payload": 0.02,
+        "exhaust_km_s": 3.4,
+    }
+    assert body["brakes"] == {
+        "slow_kmh": 50.0,
+        "more_kmh": 10.0,
+        "reaction_s": 2.0,
+        "road": "dry",
+        "brakes": "abs",
+    }
+    assert body["engine"] == {"ratio": 10.0, "cylinders": 1, "wheel_kg": 10.0, "angle_deg": 0.0}
     assert body["gomboc"] == {
         "figure": "body",
         "oval": 0.1,
@@ -1238,7 +1591,24 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "seed": 1987,
     }
     assert body["pulleys"] == {"parts": 4, "load_kg": 100.0, "friction": 0.09, "sheave_kg": 0.5, "hand_n": 250.0}
+    assert body["cruising"] == {
+        "speed_km_h": 50.0,
+        "wind_km_h": 0.0,
+        "drag_m2": 0.65,
+        "mass_kg": 1800.0,
+        "aux_kw": 0.5,
+    }
+    assert body["windturbine"] == {"wind_m_s": 8.0, "diameter_m": 126.0, "rest": 0.7, "mean_m_s": 6.0}
     assert body["washboard"] == {"speed_ms": 1.2, "mass_kg": 0.3, "seed": 1}
+    assert body["reservoir"] == {
+        "homes": 100_000.0,
+        "supply": 1.15,
+        "source": "sun",
+        "volume_mm3": 1.0,
+        "head_m": 400.0,
+        "pipe_m": 3.0,
+        "fill": 0.5,
+    }
     assert body["resistance"] == {"rate": 4.58e-9, "cells": 2.4e8, "seed": 1943, "story": "before"}
     assert body["microwave"] == {
         "width_cm": 26.7,
@@ -1316,6 +1686,15 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "left": "free",
         "right": "clamped",
         "wait": "now",
+    }
+    assert body["hologram"] == {
+        "eye_mm": 0.0,
+        "away_mm": 250.0,
+        "piece_mm": 100.0,
+        "middle_mm": 0.0,
+        "beam_deg": 45.0,
+        "light": "laser",
+        "nm": 633.0,
     }
     assert body["homopolar"] == {
         "diameter_m": 0.015,

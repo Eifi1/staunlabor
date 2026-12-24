@@ -45,7 +45,7 @@ describe("a hundred kilos with one hand", () => {
     setSlider(P.play.hand, 1000);
     setSlider(P.play.load, 50);
     setSlider(P.play.parts, 1);
-    await waitFor(() => expect(status()).toContain(fill(S.top, { hand: "1000", pull: "534.5", n: "1" })), LONG);
+    await waitFor(() => expect(status()).toContain(fill(S.top, { hand: "1,000", pull: "534.5", n: "1" })), LONG);
     setSlider(P.play.hand, 500);
     await waitFor(() => expect(status()).toContain(fill(S.hangs, { hand: "500", pull: "534.5", hold: "449.8" })));
     setSlider(P.play.hand, 440);

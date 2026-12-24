@@ -25,6 +25,7 @@ BRONZE = (0.96, 1.87, 2.75, 3.59, 4.39, 5.16, 5.90, 6.60, 7.27, 7.91)
 BRONZE += (8.52, 9.11, 9.68, 10.20, 10.70, 11.20, 11.70, 12.20, 12.60, 13.00)
 ROLLER = (0.98, 1.94, 2.88, 3.81, 4.71, 5.60, 6.47, 7.32, 8.16, 8.98)
 ROLLER += (9.79, 10.60, 11.40, 12.10, 12.90, 13.60, 14.30, 15.00, 15.70, 16.40)
+ROLLER_DOWN_TEN = 11.50
 BRONZE_DOWN = (1.05, 2.15, 3.28, 4.48, 5.72, 7.03, 8.39, 9.80, 11.30, 12.80)
 
 
@@ -101,6 +102,9 @@ def test_the_crosby_group_s_tables_are_met_with_one_friction_factor_each():
             assert tackle.lifted_strands(friction, parts) == pytest.approx(ratio, rel=6e-3)
     for parts, factor in enumerate(BRONZE_DOWN, start=1):
         assert tackle.lowered_strands(0.045, parts) == pytest.approx(factor, rel=7e-3)
+    # The anti-friction sheaves' 1.02 fits their table for lifting only: lowering it falls 3 % short.
+    assert f"{tackle.lowered_strands(0.02, 10):.2f}" == "11.17"
+    assert f"{100 * (1 - tackle.lowered_strands(0.02, 10) / ROLLER_DOWN_TEN):.0f}" == "3"
 
 
 def test_the_rope_runs_steadily_so_more_strands_lift_more_slowly():

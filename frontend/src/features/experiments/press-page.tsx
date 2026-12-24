@@ -128,7 +128,7 @@ function statusOf(
   const s = (key: string, values: Record<string, string>) => t(`experiments.press.play.status.${key}`, values);
   const two = (v: number) => twoFigures(v, locale);
   const force = two(shown.force_n);
-  if (!shown.lifts) return s("stuck", { push: two(shown.end_push_n), force });
+  if (!shown.lifts) return s("stuck", { force });
   if (strokes === 0) return s("start", { force, kg: two(shown.force_kg), lift: two(shown.lift_m * 1000) });
   const n = formatNumber(strokes, 0, locale);
   const path = formatNumber(shown.path_m, 1, locale);

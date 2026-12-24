@@ -33,9 +33,10 @@ distance has one low and one high and nothing else.
 "should suffice" for a convex body. It does not: at the low, along the meridian,
 the skin is hollow as soon as ``ε·(1 + k²) > 1 − 4ε``, ``k = 3πτ/2``, so ``ε`` must
 stay under ``1/(5 + k²)``, 0.0368 for a whole turn (derived; found when this
-engine was checked). Other places turn hollow a little sooner; at nine tenths
-of the bound, the most this engine takes, the curvature is positive everywhere
-(checked on a grid by the tests). A hollow body would rest on its rims.
+engine was checked). In a slanting direction the same place turns hollow sooner,
+from ``1/(4 + λ)`` on, ``λ`` the larger root of ``λ² − (2 + k²)·λ + 1 = 0``: 0.0355 for
+a whole turn, 97 % of the bound (derived). At nine tenths of it, the most this
+engine takes, the curvature is positive everywhere (checked on a grid by the tests). A hollow body would rest on its rims.
 
 **The rolling** (:func:`step`). The table's normal in the body's frame is ``n``;
 the height of the centre of mass over the table is ``h(n)``, and its gradient is
@@ -48,8 +49,8 @@ own, since ``v`` and ``q`` are chosen so that a steep fall can be followed and a
 shallow one ends. Classical Runge-Kutta, 1/1200 s a step.
 
 **What it leaves out.** Inertia: the real thing swings to and fro past its rest
-before it settles. Friction that lets a body stop short of its rest, a table
-that gives, slipping. The made Gömböc of 2006 has another shape, with edges and
+before it settles. Rolling resistance, which lets a body stop short of its rest
+where body and table give a little; slipping. The made Gömböc of 2006 has another shape, with edges and
 flatter sides; its surface is not published as a formula, and this solid is not
 it but another of the same class. Every length is in radii of the ball or disc
 the shape comes from, drawn as :data:`RADIUS_MM`.

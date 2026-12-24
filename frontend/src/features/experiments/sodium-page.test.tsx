@@ -74,6 +74,10 @@ describe("the lamp that takes all colours", () => {
     setSlider(P.centre, "589");
     setSlider(P.width, "100");
     expect(await told(fill(P.status.band, { left: "36" }))).toBeInTheDocument();
+    // Round blue the measure passes daylight's, and the line says why.
+    setSlider(P.centre, "480");
+    expect(await told(fill(P.status.vivid, { left: "113" }))).toBeInTheDocument();
+    setSlider(P.centre, "589");
     // Between green's side and red's both shirts throw back the same share.
     setSlider(P.width, "1");
     setSlider(P.centre, "595");

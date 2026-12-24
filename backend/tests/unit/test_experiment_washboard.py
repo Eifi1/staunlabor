@@ -18,7 +18,15 @@ START = wr.Blade()
 #: laboratory (m/s), the passes a ripple took for its own length in the simulation, the
 #: exponents of the critical speed with the mass (Percier 2013; Bitbol 2009), Bitbol's
 #: density of sand (kg/m³) and critical Froude number of a blade, and the lengths of the
-#: ripples on roads (m; Both, Hong and Kurtze 2001).
+#: ripples on roads and their greatest height (m; Both, Hong and Kurtze 2001: "between
+#: 0.5 and 1 m, and amplitude up to 50 mm").
+ROAD_RIPPLES_M, ROAD_HEIGHT_M = (0.5, 1.0), 0.05
+#: Percier 2013: the blades of Figure 10 (kg), its critical speed at 300 g (m/s; measured or
+#: from the paper's model, it does not clearly say), and the measured
+#: ripple that grew fastest at 1.1 m/s with 0.3 kg of sand before the blade (Figure 9, m).
+PAPER_KG = (0.15, 1.7)
+PAPER_MS = 0.9
+MEASURED_HEAP_KG, MEASURED_RIPPLE_M = 0.3, 0.195
 WHEEL_MS = 1.5
 WHEEL_PASSES = (200, 300)
 EXPONENT_MODEL, EXPONENT_MEASURED = 0.35, 0.25
@@ -96,6 +104,22 @@ def test_a_heavier_blade_must_go_faster_and_makes_longer_ripples():
     assert EXPONENT_MEASURED < EXPONENT_MODEL < exponent
     assert washboard_figures(wr.Blade(0.6, 0.1)).wavelength_m == pytest.approx(0.10, abs=0.005)
     assert washboard_figures(wr.Blade(1.4, 1.0)).wavelength_m == pytest.approx(0.50, abs=0.005)
+
+
+def test_the_measured_ripple_is_a_third_longer_than_the_models():
+    # The paper names the sand before the blade; its equation (4) makes the blade of it.
+    blade = wr.FRICTION * MEASURED_HEAP_KG
+    assert blade == pytest.approx(0.168)
+    here = washboard_figures(wr.Blade(1.1, blade)).wavelength_m
+    assert here == pytest.approx(0.147, abs=0.0005)
+    assert MEASURED_RIPPLE_M / here == pytest.approx(1.33, abs=0.01)
+
+
+def test_the_blades_are_the_papers_and_the_ripples_shorter_than_a_roads():
+    assert PAPER_KG[0] <= START.mass_kg <= wr.MOST_KG < PAPER_KG[1]
+    assert wr.critical_ms(0.3) == pytest.approx(PAPER_MS, rel=0.01)
+    assert washboard_figures(START).wavelength_m < ROAD_RIPPLES_M[0] < ROAD_RIPPLES_M[1]
+    assert wr.look(driven(1.2)[0]).height_m < ROAD_HEIGHT_M
 
 
 def test_the_measured_sand_would_put_the_critical_speed_a_seventh_higher(monkeypatch: pytest.MonkeyPatch):
@@ -188,11 +212,11 @@ def test_refuses_what_is_no_road_no_wave_and_no_seed():
 
 def test_its_check_cases_hold():
     said = {r.key: r for r in results("washboard")}
-    assert set(said) == {"light", "heavy", "ripple", "rate", "stepped", "takeoff"}
+    assert set(said) == {"light", "heavy", "rate", "stepped", "takeoff"}
     assert all(r.deviation <= r.tolerance for r in said.values())
     assert said["light"].measured == pytest.approx(0.68, abs=0.005)
     assert said["heavy"].measured == pytest.approx(1.35, abs=0.005)
-    assert said["ripple"].measured == pytest.approx(0.208, abs=0.0005)
+    assert all(said[key].deviation < 0.03 for key in ("light", "heavy"))
 
 
 def test_a_bump_grows_when_the_blade_leaps_more_than_a_ninth_too_high():

@@ -252,6 +252,10 @@ export function PullChart({ tackle }: { tackle: Tackle }) {
   const y = (f: number) => CHART.base - (f / top) * (CHART.base - CHART.top);
   const ideal = pulls.map((_, k) => `${x(k + 1).toFixed(1)},${y((tackle.load_kg * G0) / (k + 1)).toFixed(1)}`);
   const hand = y(tackle.hand_n);
+  // The hand's label stands over the line's right end: above the last dots where it would lie on them.
+  const last = pulls.slice(15).map(y);
+  const onDots = last.some((dot) => dot > hand - 19 && dot < hand);
+  const label = onDots ? Math.min(...last) - 7 : hand - 5;
   const word = (key: string) => t(`experiments.pulleys.chart.${key}`);
   return (
     <svg
@@ -276,7 +280,7 @@ export function PullChart({ tackle }: { tackle: Tackle }) {
         stroke={hue(ROPE_HUE)}
         strokeWidth={2}
       />
-      <text x={CHART.right} y={hand - 5} fontSize={11} textAnchor="end" {...ON_LINE} className="fill-current">
+      <text x={CHART.right} y={label} fontSize={11} textAnchor="end" {...ON_LINE} className="fill-current">
         {`${word("hand_line")} ${formatNumber(tackle.hand_n, 0, locale)} N`}
       </text>
       {[1, 5, 10, 15, 20].map((n) => (

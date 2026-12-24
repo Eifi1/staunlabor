@@ -149,6 +149,10 @@ def test_the_clock_finds_the_middle_from_within_a_width_and_a_neighbour_from_bey
         assert track[0] == start
         mean = statistics.fmean(track[a.SETTLING + 1 :])
         assert mean == pytest.approx(settled * apart, abs=0.004)
+    # Clearly closer than a width is enough for the smallest cloud too; at the very edge chance decides.
+    few = replace(PAGE, atoms=100, offset_hz=0.75)
+    for seed in range(20):
+        assert abs(statistics.fmean(a.regulate(few, 200, seed)[a.SETTLING + 1 :])) < 0.1
     # A neighbour's 1.8 Hz are 17 µs a day.
     assert f"{apart / a.CAESIUM_HZ * a.DAY_S * 1e6:.0f}" == "17"
     # With a single flash there is one hump only.

@@ -66,6 +66,14 @@ def test_a_finger_on_a_crossing_takes_230_of_its_1000_femtofarads() -> None:
     assert gloved.contact_pf == pytest.approx(f.contact_pf / 3)
 
 
+def test_a_phone_with_little_capacitance_to_earth_feels_a_finger_less(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The 100 pF are assumed. The guide, §2.1, on Cg: "As little as ~1 pF in a small battery-powered device".
+    assert t.BODY_PF == t.PHONE_PF == 100.0
+    monkeypatch.setattr(t, "PHONE_PF", 5.0)
+    assert round(max(map(max, t.figures(QUIET, ON).crossings_ff))) == 115
+    assert round(100 * t.glove_share(1.0, 1.0, 5.0, "crossings")) == 57
+
+
 def test_the_layers_count_by_thickness_over_permittivity() -> None:
     # 1 mm of glove is as good as 2 mm more glass.
     assert t.contact_pf(8, 1.0, 1.0) == pytest.approx(t.contact_pf(8, 3.0, 0.0))

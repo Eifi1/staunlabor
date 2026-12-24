@@ -111,7 +111,9 @@ describe("the echo out of the water", () => {
     act(() => fireEvent.click(buttons[2]));
     await waitFor(() => expect(status()).toContain(said("fan", { ms: "10", signal: "41" })));
     act(() => fireEvent.click(buttons[4]));
-    await waitFor(() => expect(status()).toContain(said("done", { echo_ms: "100", echo: "48", alone: "4.5" })));
+    await waitFor(() =>
+      expect(status()).toContain(said("done_part", { echo_ms: "100", there: "50", echo: "48", alone: "4.5" })),
+    );
     expect(screen.getByRole("radio", { name: X.tissues.fluid })).toBeChecked();
     act(() => fireEvent.click(buttons[5]));
     expect(await screen.findByText(X.play.brightest.white)).toBeInTheDocument();

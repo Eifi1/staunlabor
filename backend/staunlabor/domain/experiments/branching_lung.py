@@ -29,8 +29,9 @@ look at the same data gave about 0.85, the smaller airways wider than cheapest.
 the tree's ends, as balls: ``S = (36π)^(1/3)·V^(2/3)·N^(1/3)``. Eight times as
 many pieces, twice the surface: three divisions double it, as they double the
 tubes' walls. With ``alveoli`` each end is cut into the 57 that 480 million come to
-over 2²³ ends. A ball has the least surface for what it holds, so the 60 m² this
-gives are a floor for real, many-sided alveoli of that size and number.
+over 2²³ ends, 60 m². That is no lower limit for real alveoli of that size and number:
+a closed ball has the least surface for what it holds, but alveoli are open towards
+the duct (Ochs counts them by their openings), and an open cup can have less wall.
 
 **The air's way** (:func:`turn`). ``Q`` spread over all the tubes of a generation
 runs ``u = Q/A``. Oxygen also spreads by itself, ``D = 0.21 cm²/s`` in air; the

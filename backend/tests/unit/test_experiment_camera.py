@@ -1,14 +1,15 @@
 """The camera's engine against the optics its page states.
 
-Every figure in the page's catalogue sentences is asserted here: the start's 25 mm hole, sharp from
-1.91 to 2.10 m, the spots of the one behind and of the lamps; the portrait lens's 60 mm hole and
-4 cm; the best stop near f/24; the pinhole's 0.26 mm and 0.37 mm spot; the telephone's 4 mm hole and
-f/12; the times; the cone of rays followed ray by ray; the limits as the places where the disc is
-just the one allowed; the refusals; and the checks.
+Every figure in the page's catalogue sentences is asserted here: the start's 42.5 mm hole, sharp from
+1.97 to 2.03 m, the discs of the one behind and of the lamps, in the picture and beside the face; the
+depth at f/8 and of the 28 mm lens; the best stop near f/40; the pinhole's 0.26 mm and 0.37 mm spot; the
+telephone's 7 mm hole and f/12; the times; the same with a 50 mm lens; the cone of rays followed ray by
+ray; the limits as the places where the disc is just the one allowed; the refusals; and the checks.
 """
 
 from __future__ import annotations
 
+import itertools
 import math
 from dataclasses import replace
 
@@ -20,10 +21,55 @@ from staunlabor.domain.experiments import camera_figures, depth_of_field
 pytestmark = pytest.mark.unit
 
 E = depth_of_field
-START = E.Shot()
+#: The page's start, and the same with a 50 mm lens.
+PAGE = E.Shot()
+START = E.Shot(focal_mm=50.0)
 
 
-def test_at_f_2_and_2_m_the_hole_is_25_mm_and_19_cm_count_as_sharp():
+def test_the_page_s_start_an_85_mm_lens_at_f_2_leaves_6_cm_sharp():
+    f = camera_figures(PAGE)
+    assert f.hole_mm == pytest.approx(42.5) and f.number == pytest.approx(2.0)
+    assert f"{f.near_m:.2f}" == "1.97" and f"{f.far_m:.2f}" == "2.03"
+    assert f"{100 * (f.far_m - f.near_m):.1f}" == "6.4"
+    assert f"{f.spots[2].ray_mm:.1f}" == "1.1" and f"{f.spots[3].ray_mm:.1f}" == "1.8"
+    assert f"{f.spots[2].blur_mm / f.sharp_mm:.0f}" == "38"
+    eight = camera_figures(replace(PAGE, stop=6))
+    assert f"{100 * (eight.far_m - eight.near_m):.0f}" == "26"
+
+
+def test_beside_the_face_the_far_lamp_is_a_disc_almost_as_wide_as_the_hole():
+    large, phone = camera_figures(PAGE), camera_figures(replace(PAGE, camera="phone"))
+    beside = [spot.ray_mm * 2000 / large.image_mm for spot in large.spots]
+    assert beside[2] == pytest.approx(25.5) and f"{beside[3]:.1f}" == "39.7"
+    assert E.ray_blur_mm(PAGE, 1e9) * 2000 / large.image_mm == pytest.approx(42.5, rel=1e-6)
+    assert E.ray_blur_mm(replace(PAGE, stop=4), 30.0) == pytest.approx(large.spots[3].ray_mm / 2)
+    assert f"{phone.hole_mm:.1f}" == "7.1"
+    assert f"{phone.spots[3].ray_mm * 2000 / phone.image_mm:.1f}" == "6.6"
+
+
+def test_a_wide_lens_at_f_16_counts_as_sharp_from_84_cm_to_any_distance():
+    f = camera_figures(replace(PAGE, focal_mm=28.0, stop=8, focus_m=1.7))
+    assert f.far_m is None and f"{f.near_m:.2f}" == "0.84"
+    assert all(spot.ray_mm < f.sharp_mm for spot in f.spots) and f.airy_mm < f.sharp_mm
+
+
+def test_focused_on_1_5_m_the_one_behind_is_sharp_by_rays_alone_but_not_with_the_spreading():
+    f = camera_figures(replace(PAGE, focal_mm=28.0, stop=8, focus_m=1.5))
+    assert f.far_m is not None and f.near_m < PAGE.back_m < f.far_m
+    behind = f.spots[2]
+    assert behind.ray_mm < f.sharp_mm < behind.blur_mm and f.airy_mm < f.sharp_mm
+    assert f"{f.near_m:.2f} {f.far_m:.0f} {behind.blur_mm:.3f}" == "0.79 15 0.032"
+
+
+def test_at_the_start_the_one_behind_is_sharpest_near_f_40_and_the_spreading_passes_the_limit_at_f_22():
+    f = camera_figures(PAGE)
+    assert f"{f.best_number:.0f}" == "40" and f"{f.best_mm:.2f}" == "0.08"
+    assert f"{f.best_mm / f.sharp_mm:.1f}" == "2.7"
+    airy = {k: camera_figures(replace(PAGE, stop=k)).airy_mm for k in range(1, 17)}
+    assert f"{airy[8]:.2f}" == "0.02" and airy[8] < 0.03 < airy[9]
+
+
+def test_at_f_2_and_2_m_a_50_mm_lens_has_a_25_mm_hole_and_leaves_19_cm_sharp():
     f = camera_figures(START)
     assert f.number == 2.0 and f.hole_mm == 25.0
     assert f"{f.near_m:.2f}" == "1.91" and f"{f.far_m:.2f}" == "2.10"
@@ -48,7 +94,7 @@ def test_beside_the_face_the_disc_of_the_far_is_as_wide_as_the_hole():
 
 def test_a_ray_from_the_edge_of_the_hole_lands_at_the_edge_of_the_disc():
     """Two straight rays from the rim to where the point's light meets, cut by the sensor."""
-    for shot in (START, E.Shot(focal_mm=85.0, stop=5, focus_m=5.0), E.Shot(camera="phone", focus_m=1.0)):
+    for shot in (START, E.Shot(focal_mm=85.0, stop=5, focus_m=5.0), E.Shot(focal_mm=50.0, camera="phone", focus_m=1.0)):
         f = camera_figures(shot)
         for spot in f.spots:
             meets = f.image_mm + spot.meets_mm
@@ -64,7 +110,11 @@ def test_the_portrait_lens_has_a_60_mm_hole_and_leaves_4_5_cm_sharp():
 
 
 def test_the_limits_are_where_the_disc_is_just_the_one_allowed():
-    for shot in (START, E.Shot(focal_mm=100.0, stop=4, focus_m=6.0), E.Shot(camera="phone", focus_m=1.5)):
+    for shot in (
+        START,
+        E.Shot(focal_mm=100.0, stop=4, focus_m=6.0),
+        E.Shot(focal_mm=50.0, camera="phone", focus_m=1.5),
+    ):
         f = camera_figures(shot)
         for limit in (f.near_m, f.far_m):
             assert E.ray_blur_mm(shot, limit) == pytest.approx(f.sharp_mm, rel=1e-9)
@@ -136,7 +186,7 @@ def test_the_telephone_s_hole_is_4_mm_and_its_f_2_is_a_large_camera_s_f_12():
 
 def test_each_stop_halves_the_light_and_doubles_the_time():
     figures = [camera_figures(replace(START, stop=k)) for k in range(1, 17)]
-    for wide, small in zip(figures, figures[1:], strict=False):
+    for wide, small in itertools.pairwise(figures):
         assert small.light == wide.light / 2 and small.time_s == 2 * wide.time_s
         assert (small.hole_mm / wide.hole_mm) ** 2 == pytest.approx(0.5, rel=1e-12)
     assert figures[0].time_s == 0.001 and figures[1].time_s == 0.002
@@ -171,9 +221,14 @@ def test_the_six_checks_hold():
     assert found["table"].expected == 13.783 and f"{found['table'].measured:.3f}" == "13.783"
     assert found["macro"].expected == 29.5 and f"{found['macro'].measured:.1f}" == "29.5"
     assert f"{found['macro'].setting['sharp_mm']:.3f}" == "0.029"
+    # With the rounded 0.03 mm named beside the table it would be more.
+    rounded = camera_figures(E.Shot(focal_mm=50.0, focus_m=2.55))
+    assert f"{100 * (rounded.far_m - rounded.near_m):.1f}" == "30.7"
+    # The other pinholes the check names, in the root of f times the wavelength.
+    assert f"{math.sqrt(2):.2f}" == "1.41" and f"{math.sqrt(E.AIRY):.2f}" == "1.56"
     assert f"{found['hyperfocal'].expected:.2f}" == "10.47"
-    assert f"{found['lamps'].expected:.3f}" == "0.598"
-    assert f"{50**2 / (2 * 1950):.3f}" == "0.641"
+    assert f"{found['lamps'].expected:.3f}" == "1.761"
+    assert f"{85**2 / (2 * 1915):.3f}" == "1.886"
     assert f"{found['pinhole'].expected:.3f}" == "0.259"
     assert f"{found['phone'].measured:.1f}" == "8.5" and f"{1.4 * 40 / 6.6:.1f}" == "8.5"
     assert f"{100 * found['phone'].deviation:.0f}" == "6"

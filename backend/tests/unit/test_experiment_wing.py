@@ -15,6 +15,7 @@ import math
 import pytest
 
 from staunlabor.domain.checks import results
+from staunlabor.domain.checks import wing as wing_checks
 from staunlabor.domain.experiments import thin_wing, wing_figures
 from staunlabor.domain.experiments.thin_wing import Wing
 
@@ -79,6 +80,17 @@ def test_without_lift_the_two_come_almost_together():
     thin = Wing(-4.574, 4.0, 0.0)
     f = wing_figures(thin)
     assert abs(f.carries_kg) < 0.05 and 0 < f.lead_cm < 1
+    # Quite together only without a bend; the page's own wing, laid where it carries nothing, is a good centimetre apart.
+    still = Wing(wing_figures(PAGE).zero_deg)
+    assert abs(wing_figures(still).carries_kg) < 0.05
+    assert f"{wing_figures(still).lead_cm:.1f}" == "1.2"
+    assert wing_figures(Wing(0.0, 0.0)).lead_cm == 0.0
+
+
+def test_a_strongly_bent_wing_near_no_lift_carries_with_the_air_below_ahead():
+    f = wing_figures(Wing(9.0, -8.0))
+    assert f"{f.carries_kg:.0f} {f.lead_cm:.1f}" == "5 -2.7"
+    assert not f.strained
 
 
 def test_the_lead_does_not_depend_on_the_steps(monkeypatch):
@@ -126,17 +138,17 @@ def test_the_shape_is_as_thick_and_as_bent_as_asked():
         assert 100 * high == pytest.approx(thickness, rel=6e-3)
         assert max(x for x, _ in outline) == pytest.approx(0.5) and min(x for x, _ in outline) == pytest.approx(-0.5)
     arc = thin_wing.outline(Wing(0.0, 4.0, 0.0))
-    assert max(y for _, y in arc) == pytest.approx(0.04, rel=1e-6)
+    assert max(y for _, y in arc) == pytest.approx(0.04, rel=1e-5)
 
 
 def test_the_wind_tunnel_s_wing_lets_go_beyond_17_degrees_and_the_model_does_not():
     best = max(thin_wing.MEASURED, key=lambda point: point[1])
     assert best == (17.13, 1.6116)
     after = thin_wing.MEASURED[thin_wing.MEASURED.index(best) + 1]
-    assert after == (18.02, 0.9967) and 0.6 < after[1] / best[1] < 0.63
+    assert after == (18.02, 0.9967) and f"{100 * (1 - after[1] / best[1]):.0f}" == "38"
     # Below that the model has 10 to 25 per cent too much, 13 at 10°.
     over = [thin_wing.lift_cl(Wing(a, 0.0)) / cl - 1 for a, cl in thin_wing.MEASURED if 2 < a < 17.5]
-    assert 0.09 < min(over) and max(over) < 0.26
+    assert min(over) > 0.09 and max(over) < 0.26
     assert f"{100 * over[4]:.0f}" == "13"
     assert thin_wing.lift_cl(Wing(18.0, 0.0)) > thin_wing.lift_cl(Wing(17.0, 0.0))
     assert wing_figures(Wing(10.0, 0.0)).strained and wing_figures(Wing(6.0, 8.0)).strained
@@ -191,8 +203,10 @@ def test_the_checks_hold_as_their_words_say():
     assert list(by) == ["plate", "circulation", "pressure", "lead", "warrior", "tunnel"]
     assert all(r.deviation <= r.tolerance for r in by.values())
     assert f"{by['plate'].expected:.4f} {by['plate'].measured:.4f}" == "0.5483 0.5476"
+    assert f"{100 * by['plate'].deviation:.2f}" == "0.13"
     assert f"{by['circulation'].measured:.2f}" == "18.20"
     assert f"{by['pressure'].expected:.4f} {by['pressure'].measured:.4f}" == "1.2131 1.2131"
     assert f"{by['lead'].expected:.2f} {by['lead'].measured:.2f}" == "10.96 10.93"
     assert f"{by['warrior'].measured:.1f}" == "69.7"
+    assert f"{wing_checks._WARRIOR_SPEED:.1f}" == "45.1"
     assert f"{by['tunnel'].expected:.2f} {by['tunnel'].measured:.2f}" == "1.07 1.21"

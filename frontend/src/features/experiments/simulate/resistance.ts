@@ -67,7 +67,7 @@ export interface ResistanceFigures {
   refill_h: number;
 }
 
-export const mutationsOf = (c: Culture): number => c.rate * (c.cells - START_CELLS);
+const mutationsOf = (c: Culture): number => c.rate * (c.cells - START_CELLS);
 export const doublingsOf = (c: Culture): number => Math.log2(c.cells / START_CELLS);
 
 /** The engine's `Culture.__post_init__`: the same bounds, the same refusals. */

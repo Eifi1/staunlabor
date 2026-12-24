@@ -43,8 +43,7 @@ const heightY = (share: number) => SCENE.base - share * (SCENE.base - SCENE.top)
 const points = (list: readonly (readonly [number, number])[]) =>
   list.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
 
-/** The arrows from above, the start's direction up, those who run ahead turning clockwise; the
- *  thick one is their mean, which the coil hears. */
+/** The arrows from above, the start's direction up, those who run ahead turning clockwise. */
 function Arrows({ scan, tMs }: { scan: Scan; tMs: number }) {
   const hue = useChartHue();
   const { cx, cy, r } = SCENE;

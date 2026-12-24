@@ -31,6 +31,12 @@ def _r(eps: float, turn: float, theta: float, phi: float) -> float:
     return (1 + 4 * eps * math.sin(theta) * math.cos(phi - turn * 1.5 * math.pi * (c - c**3 / 3))) ** 0.25
 
 
+def _heading(slant: float, way: float) -> tuple[float, float]:
+    """``θ, φ`` a little ``way`` from the low, ``slant`` off the meridian, on the great circle."""
+    x, y, z = -math.cos(way), -math.sin(slant) * math.sin(way), -math.cos(slant) * math.sin(way)
+    return math.acos(z), math.atan2(y, x)
+
+
 def _least_bulge(shape: gomboc.Shape, n: int = 24) -> float:
     """The least of ``q'' + q``, ``q = 1/r``, over directions and headings: a body is convex where it is not negative."""
     eps, h, least = gomboc.push(shape), 2e-3, math.inf
@@ -172,6 +178,24 @@ def test_the_body_bulges_everywhere_and_sloans_push_does_not():
     k = 1.5 * math.pi
     for eps, hollow in ((0.0367, False), (0.0368, True), (0.17, True)):
         assert (eps * (1 + k * k) > 1 - 4 * eps) is hollow
+
+
+def test_slantwise_the_dent_begins_at_97_per_cent_of_the_bound():
+    """At the low ``f = sin θ·cos(φ − P)`` bends by ``[[1 + k², k], [k, 1]]``; its larger root counts, not ``1 + k²``."""
+    shares = {}
+    for turn in (0.5, 1.0, 1.5):
+        k = turn * 1.5 * math.pi
+        root = (2 + k * k + math.sqrt((2 + k * k) ** 2 - 4)) / 2
+        shares[turn] = (5 + k * k) / (4 + root)
+        # On Sloan's surface, by differences, the steepest slant: straight there, hollow beyond, bulging before.
+        most, slant = gomboc.push_most(gomboc.Shape(turn=turn)), math.atan2(k, root - 1)
+        for factor, sign in ((0.99, 1), (1.01, -1)):
+            eps, h = factor * shares[turn] * most, 1e-3
+            q = [1 / _r(eps, turn, *_heading(slant, d)) for d in (h, 0.0, -h)]
+            assert sign * ((q[0] - 2 * q[1] + q[2]) / (h * h) + q[1]) > 0
+    assert f"{100 * shares[1.0]:.0f}" == "97"
+    # The slider's most stays under it at every turn: the least share is that of the least turn.
+    assert gomboc.DEPTH_MOST < shares[0.5] < shares[1.0] < shares[1.5]
 
 
 def test_it_rolls_downhill_and_to_the_low():

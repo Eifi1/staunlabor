@@ -12,15 +12,7 @@ import { holdTouch, svgPoint } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import {
-  CELL_MM2,
-  figures,
-  SIDE_MM,
-  slantMm,
-  uprightMm,
-  type Comb,
-  type HoneycombFigures,
-} from "./simulate/honeycomb";
+import { CELL_MM2, figures, SIDE_MM, slantMm, uprightMm, type Comb, type HoneycombFigures } from "./simulate/honeycomb";
 import { STAGE, VIEW_FRAME } from "./stage";
 
 const HONEY_HUE = 1;
@@ -148,7 +140,7 @@ export function CombView({
     const p = holding.current && svgPoint(event.currentTarget, event.clientX, event.clientY);
     if (!p) return;
     // The peak stands h/2 + r = (A/w + r)/2 above the middle.
-    const above = (HIGH / 2 - p.y) / COMB.scale;
+    const above = (HIGH / 2 - p[1]) / COMB.scale;
     onRise?.(Math.min(CELL_MM2 / width, Math.max(0, 2 * above - CELL_MM2 / width)));
   };
   const release = () => {
@@ -198,11 +190,19 @@ export function CombView({
           </g>
         )}
       </g>
-      <line x1={12} y1={HIGH + 18} x2={36} y2={HIGH + 18} stroke={hue(MARK_HUE)} strokeWidth={6} strokeLinecap="round" />
-      <text x={46} y={HIGH + 23} fontSize={15} className="fill-current">
+      <line
+        x1={12}
+        y1={HIGH + 18}
+        x2={36}
+        y2={HIGH + 18}
+        stroke={hue(MARK_HUE)}
+        strokeWidth={6}
+        strokeLinecap="round"
+      />
+      <text x={46} y={HIGH + 23} fontSize={17} className="fill-current">
         {t("experiments.honeycomb.play.one_cell", { mm: formatNumber(shown.wall_mm, 2, locale) })}
       </text>
-      <text x={WIDE - 12} y={HIGH + 23} fontSize={15} textAnchor="end" className="fill-current">
+      <text x={WIDE - 12} y={HIGH + 23} fontSize={17} textAnchor="end" className="fill-current">
         {t("experiments.honeycomb.play.all_cells", { m: formatNumber(shown.total_m, 3, locale) })}
       </text>
     </svg>
@@ -210,7 +210,16 @@ export function CombView({
 }
 
 /** The bottom's drawing: pixels a millimetre, the camera's height over the horizon, the piece of side wall drawn. */
-const FLOOR = { width: 320, height: 200, cx: 160, cy: 88, scale: 19, tilt: (38 * Math.PI) / 180, turn: 0.2, depth: 3.4 };
+const FLOOR = {
+  width: 320,
+  height: 200,
+  cx: 160,
+  cy: 88,
+  scale: 19,
+  tilt: (38 * Math.PI) / 180,
+  turn: 0.2,
+  depth: 3.4,
+};
 
 type Solid = readonly [number, number, number];
 
@@ -361,7 +370,14 @@ export function TrickChart() {
       aria-label={t("experiments.honeycomb.view_trick")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <line x1={TRICK.left} y1={TRICK.zero} x2={TRICK.right} y2={TRICK.zero} stroke="currentColor" strokeOpacity={0.6} />
+      <line
+        x1={TRICK.left}
+        y1={TRICK.zero}
+        x2={TRICK.right}
+        y2={TRICK.zero}
+        stroke="currentColor"
+        strokeOpacity={0.6}
+      />
       <line x1={TRICK.left} y1={18} x2={TRICK.left} y2={178} stroke="currentColor" strokeOpacity={0.6} />
       <line
         x1={x(best)}
@@ -373,7 +389,13 @@ export function TrickChart() {
       />
       {lines.map(({ key, f, at, colour, dash }) => (
         <g key={key}>
-          <path d={curve(f)} fill="none" stroke={colour} strokeWidth={key === "together" ? 3 : 2} strokeDasharray={dash} />
+          <path
+            d={curve(f)}
+            fill="none"
+            stroke={colour}
+            strokeWidth={key === "together" ? 3 : 2}
+            strokeDasharray={dash}
+          />
           <text x={TRICK.right} y={y(at)} fontSize={9.5} textAnchor="end" className="fill-current">
             {k(key)}
           </text>

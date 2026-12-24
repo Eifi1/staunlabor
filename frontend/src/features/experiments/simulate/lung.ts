@@ -136,13 +136,13 @@ export function tableTube(z: number, flow: number): Tube {
 }
 
 /** What two equal daughters of a cheapest tube cost against the least they can. */
-export function branchCost(shrink: number): number {
+function branchCost(shrink: number): number {
   const cost = (h: number) => 2 * (0.25 / h ** 4 + 2 * h ** 2);
   return cost(shrink) / cost(CHEAPEST);
 }
 
 /** The walls of the alveoli's air in `pieces` equal balls, m². */
-export function surfaceM2(pieces: number): number {
+function surfaceM2(pieces: number): number {
   return (36 * Math.PI) ** (1 / 3) * (SACS_L / 1000) ** (2 / 3) * pieces ** (1 / 3);
 }
 

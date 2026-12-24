@@ -149,7 +149,9 @@ function paintRuler(ctx: CanvasRenderingContext2D, from: Spot, to: Spot, scale: 
   }
   ctx.font = `600 ${SCENE.font}px system-ui, sans-serif`;
   const wide = ctx.measureText(label).width + 24;
-  const [x, y] = [(x1 + x2) / 2 - wide - 22, (y1 + y2) / 2 - 24];
+  // Left of the ruler; right of it where two spots near the left wall would push the words off the picture.
+  const [middle, y] = [(x1 + x2) / 2, (y1 + y2) / 2 - 24];
+  const x = middle - wide - 22 < 8 ? middle + 22 : middle - wide - 22;
   ctx.fillStyle = INK.halo;
   ctx.fillRect(x, y, wide, 48);
   ctx.fillStyle = INK.ruler;

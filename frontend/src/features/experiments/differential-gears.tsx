@@ -3,8 +3,8 @@
  * right: the ring the engine drives with its cage, the pin across it, two small
  * gears loose on the pin, a bevel gear on each half shaft, a disc for each wheel.
  *
- * The pitch cones share one tip, as in a real one: a side gear of radius 32
- * stands 20 off the middle, a small gear of radius 20 stands 32 off the axis,
+ * The pitch cones share one tip, as in a real one: a side gear of radius 34
+ * stands 21 off the middle, a small gear of radius 21 stands 34 off the axis,
  * so their teeth meet wherever the cage has turned. Drawn part by part, the
  * furthest first; no library, since three rotations are all it takes.
  */

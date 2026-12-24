@@ -2,13 +2,14 @@
 carbon dioxide, by the equation of Henderson and Hasselbalch; the same buffer after a hundred
 drops under a lid and after two hundred with the lung (derived: what the drops do to the two
 amounts); the acid a step of pH takes, under the lid by Van Slyke's formula and with the lung
-(derived); and a minute's sprint, the acid 13 men had in their blood against the pH measured.
+(derived); and a minute's sprint, the acid 13 men had in their blood against the hydrogen ions measured.
 
 The task's references were written from memory. "6.1" and "0.03" hold (Wikipedia; 0.0307 in
 the closed formula). OpenStax's *Chemistry 2e* reckons the blood at 7.7 with a pKa of 6.4, on
 the page that says it is about 7.4: that pair is not used. The sprint is a measurement of a
 body, where haemoglobin helps and not all the lactate's acid need be in the blood: the model
-makes a third more hydrogen ions of it than were found, and the case says so.
+makes a third more hydrogen ions of it than were found, and the case says so. The 74 nmol/L are the paper's own mean of the ions
+(it prints "mmol/l" for mol/L); the ions of its mean pH, 7.14, would be 72.
 
 There is no time loop: the page draws the browser port (``simulate/buffer.ts``), held to
 this engine by ``engine-cases.json``. The expected values are worked by hand from the
@@ -67,8 +68,8 @@ _SPRINT = Source(
     cite="R. J. Merrells et al., Role of lactic acidosis as a mediator of sprint-mediated nausea, Physiological "
     "Reports 7 (2019) e14283, §3.3",
     url="https://doi.org/10.14814/phy2.14283",
-    quote="reaching the lowest levels, 7.14 (0.08) (p < .001), at 10 min of recovery … blood lactate increased "
-    "significantly to reach a maximum level of 16.4 (2.2) mmol/L at 5 min of recovery … pCO2 decreased further, "
+    quote="reaching the lowest levels, 7.14 (0.08) (p < .001), at 10 min of recovery. This corresponded to a "
+    "maximum H+ concentration of 7.40 (1.27) × 10−8 mmol/l … blood lactate increased significantly to reach a maximum level of 16.4 (2.2) mmol/L at 5 min of recovery … pCO2 decreased further, "
     "reaching minimum values of 31.4 (3.0) mmHg at 10 min of recovery",
 )
 
@@ -151,10 +152,10 @@ CASES: tuple[Case, ...] = (
     Case(
         key="sprint",
         unit="nmol/L",
-        # pH 7.14: 72.4 nmol/L measured; the model makes 98.5 of 16.4 mmol/L of acid.
-        expected=lambda: 10 ** (9 - 7.14),
+        # 7.40·10⁻⁸ mol/L measured; the model makes 98.5 nmol/L of 16.4 mmol/L of acid.
+        expected=lambda: 74.0,
         measured=lambda: 1e6 * _figures(328, 31.4).lungs.hydrogen_mmol_l,
-        # The measured pH has 0.08 either way, a fifth of the ions; the rest is what the model leaves out.
+        # The measured ions have 12.7 either way, a sixth; the rest is what the model leaves out.
         tolerance=0.4,
         sources=(_SPRINT,),
         setting=_setting(328, 31.4),

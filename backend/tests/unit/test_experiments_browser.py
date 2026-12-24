@@ -716,6 +716,70 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     assert {f["near_m"] is None for f in shots} == {True, False}, "without glass, and with"
     assert any(f["far_m"] is None and f["near_m"] for f in shots), "sharp to all the distance"
     assert {f["best_number"] is None for f in shots} == {True, False}, "the one behind at the focus, and not"
+    matches = stored["nim"]["games"]
+    assert {len(g["good"]) for g in matches} >= {0, 1, 3}, "no good move, one, and three"
+    assert {g["last"] for g in matches} == {"wins", "loses"}, "both ways to play"
+    paper = [s["figures"] for s in stored["mobius"]["strips"]]
+    assert {f["goal"] for f in paper} == {1, 2} and {f["closed"] for f in paper} == {True, False}
+    assert {f["links"] for f in paper} == {0, 1, 3} and any(f["knotted"] for f in paper), "loose, linked, knotted"
+    walks = [w for k in stored["maze"]["mazes"] for w in k["walks"].values()]
+    assert {w["arrived"] for w in walks} == {True, False}, "ways that arrive, and ways that go round"
+    assert {k["facts"]["drunk_mean"] is None for k in stored["maze"]["mazes"]} == {True, False}, "with a loop, and not"
+    more = [c["figures"] for c in stored["decibel"]["settings"]]
+    assert {f["step_heard"] for f in more} == {True, False}, "one violin more that is noticed, and one that is not"
+    assert min(f["loudness"] for f in more) < 1 < max(f["loudness"] for f in more), "softer than one, and louder"
+    lots = {t["state"] for c in stored["masking"]["sounds"] for t in c["figures"]["tones"]}
+    assert lots == {"heard", "masked", "quiet"}, "a tone heard, one hidden, one too soft even alone"
+    greys = [c["figures"] for c in stored["samegrey"]["scenes"]]
+    assert {f["shift"] > 0 for f in greys} == {True, False}, "a match lighter, and one the other way"
+    assert any(f["match_level"] is None for f in greys) and any(f["weight_for"] is None for f in greys)
+    tones = [c["figures"] for c in stored["timbre"]["mixes"]]
+    assert {f["repeats_hz"] for f in tones} >= {0, 220, 440}, "silence, the note, and an octave above it"
+    combs = stored["honeycomb"]["combs"]
+    assert {c["comb"]["kind"] for c in combs} == {"triangle", "square", "round", "walls"}, "every way to cut the plane"
+    assert any(c["figures"]["upright_mm"] == 0 for c in combs), "a cell on its point"
+    assert {c["figures"]["bottom_saved"] > 0 for c in combs} == {True, False}, "a bottom that saves, and not"
+    flown = stored["staging"]["rockets"]
+    assert {c["figures"]["over_km_s"] < 0 for c in flown} == {True, False}, "one too slow, and one not"
+    assert {c["rocket"]["rocket"] for c in flown} == {"model", "saturn"}, "the page's own rocket and the Saturn V"
+    looked = stored["telescope"]["telescopes"]
+    assert {c["figures"]["state"] for c in looked} == {"wasted", "eye", "lens", "empty"}, "every state once"
+    assert {c["telescope"]["kind"] for c in looked} == {"kepler", "galilei"}, "both eyepieces"
+    pumps = stored["heatpump"]["machines"]
+    assert {c["machine"]["place"] for c in pumps} == {"house", "fridge"}, "a heat pump and a fridge"
+    motors = stored["engine"]["motors"]
+    assert {c["figures"]["slowest_rpm"] is None for c in motors} == {True, False}, "an engine that stops, and that runs"
+    moons = [k["figures"] for k in stored["eclipse"]["setups"]]
+    assert {f["passing"]["kind"] is None for f in moons} == {True, False}, "a new moon with an eclipse, and without"
+    assert {f["next_moon"] is None for f in moons} == {True, False}, "the century's last, and one more to come"
+    kinds = {kind for _, kind in stored["eclipse"]["eclipses"]}
+    assert kinds == {"partial", "annular", "hybrid", "total"}, "every kind of eclipse"
+    tuned = stored["temperament"]["tunings"]
+    assert {c["tuning"]["kind"] for c in tuned} == {"chain", "werckmeister"}, "a chain of fifths, and Werckmeister's"
+    assert {(c["figures"]["miss_ct"] > 1) - (c["figures"]["miss_ct"] < -1) for c in tuned} == {-1, 0, 1}, (
+        "over, shut, short"
+    )
+    poles = [k["figures"] for k in stored["precession"]["setups"]]
+    assert {f["marks"] for f in poles} == {True, False}, "a star at the pole, and none"
+    assert {f["period_years"] is None for f in poles} == {True, False}, "an axis that stands, and one that turns"
+    ages = [k["figures"] for k in stored["iceage"]["setups"]]
+    assert {f["ice_word"] for f in ages} == {"much", "between", "little", "none"}, "every word for the ice"
+    moon = [k["figures"] for k in stored["moonbrake"]["setups"]]
+    assert {f["state"] for f in moon} == {"contact", "past", "today", "future", "locked"}, "from meeting to meeting"
+    cores = [k["figures"] for k in stored["pulsar"]["setups"]]
+    assert {f["state"] for f in cores} == {"core", "shrinking", "hung", "star", "braked"}, "from core to pulsar"
+    flashes = [k["setup"] for k in stored["positron"]["setups"]]
+    ways = {(s["scene"], s["way"]) for s in flashes if s["pairs"] >= 10}
+    assert len(ways) == 9, "every source by every way to a picture"
+    plates = [k["figures"] for k in stored["massspec"]["looks"]]
+    assert {f["state"] for f in plates} == {"apart", "partly", "merged", "one", "beyond"}, "from lines to a band"
+    roche = {k["figures"]["state"] for k in stored["roche"]["setups"]}
+    assert roche == {"whole", "torn", "firm", "lifting"}, "the four ends of a moon"
+    walked = {(k["figures"]["state"], k["figures"]["bottom"]) for k in stored["descent"]["setups"]}
+    assert walked == {("arrived", 0), ("arrived", 1), ("lost", None), ("restless", None)}, "every end of a walk"
+    wires = [k["figures"] for k in stored["powerline"]["lines"]]
+    assert {f["arrives"] for f in wires} == {True, False}, "a town that gets its power, and one that does not"
+    assert {f["hot"] for f in wires} == {True, False}, "a wire hotter than its data sheet allows, and not"
     halves = stored["magdeburg"]
     played = [f[2] for b in halves["balls"] for f in b["figures"]]
     assert {f["holds"] for f in played} == {True, False}, "held, and parted"

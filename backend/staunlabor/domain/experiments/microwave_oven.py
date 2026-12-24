@@ -8,11 +8,14 @@ COMSOL's documented example (*Microwave Oven*, RF Module Application Library:
 nearer walls; its feed a guide of 7.8 × 1.8 cm in the TE10 mode, high up in the
 right wall). A wave fits the box only where its half waves do: the frequencies
 of its own waves are ``f = c/2·√((m/a)² + (n/b)² + (l/h)²)`` (Wikipedia,
-"Microwave cavity"), :func:`patterns_between`.
+"Microwave cavity"), :func:`patterns_between`. It counts sets of three whole
+numbers, not waves: a set without a naught stands for two waves of one frequency.
 
 **The field at the food** (:func:`field_table`, :func:`heat_at`). The guide's
-mouth, whose field stands upright, drives every wave of the box. With ideal
-walls the field along the plate then points everywhere from the mouth's wall to
+mouth, whose field stands upright, sits midway between front and back: it drives
+the box's waves with an odd ``n``, for the others are at naught there or have no
+such field, and those with ``l = 0`` have no field along the plate. Of the page
+oven's six sets from 2.4 to 2.5 GHz that leaves three. With ideal walls the field along the plate then points everywhere from the mouth's wall to
 the one opposite, and is
 ``E ∝ Σ ε_m·(−1)^m·k_z·S_n·S_l·cos(k_x·x)·sin(k_y·y)·sin(k_z·z)/(k² − k₀²·(1 − i/Q))``,
 ``k_x = mπ/a``, ``k_y = nπ/b``, ``k_z = lπ/h``, ``k² = k_x² + k_y² + k_z²``,
@@ -163,8 +166,8 @@ def pattern_ghz(oven: Oven, m: int, n: int, l: int) -> float:  # noqa: E741
 
 
 def patterns_between(oven: Oven, low: float, high: float) -> list[tuple[float, int, int, int]]:
-    """The box's own waves from ``low`` to ``high`` GHz, by frequency: at most one
-    of the three numbers may be naught."""
+    """The sets of half waves that fit the box from ``low`` to ``high`` GHz, by frequency:
+    at most one of the three numbers may be naught."""
     out = []
     for m in range(MOST + 1):
         for n in range(MOST + 1):

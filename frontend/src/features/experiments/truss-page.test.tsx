@@ -85,6 +85,18 @@ describe("the truss bridge", () => {
     await waitFor(() => expect(status()).toBe(fill(S.folds_pulled, { rod: "12", kn: "100.0" })));
   });
 
+  it("buckles under too heavy a load also without an idle rod, and says that the rod is out", async () => {
+    renderWithProviders(<TrussPage />);
+    await bridge();
+    pick(T.play.pratt);
+    setSlider(T.play.rod, "12");
+    press(T.play.take_out);
+    setSlider(T.play.load, "600");
+    await waitFor(() =>
+      expect(status()).toBe(`${fill(S.buckles, { rod: "8", kn: "258" })} ${fill(S.out_idle, { rod: "12" })}`),
+    );
+  });
+
   it("says that nothing on the deck needs Pratt's middle upright", async () => {
     renderWithProviders(<TrussPage />);
     await bridge();

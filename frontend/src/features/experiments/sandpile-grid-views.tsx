@@ -43,9 +43,7 @@ export function GridView({ shown }: { shown: GridShown }) {
   const s = (key: string) => t(`experiments.sandpile.scene.${key}`);
   const paths = useMemo(() => {
     const moved = new Set(shown.slide?.cells ?? []);
-    return LEVELS.flatMap((z) =>
-      [false, true].map((inSlide) => ({ z, inSlide, d: pathOf(shown, moved, z, inSlide) })),
-    );
+    return LEVELS.flatMap((z) => [false, true].map((inSlide) => ({ z, inSlide, d: pathOf(shown, moved, z, inSlide) })));
   }, [shown]);
   const { x, y, side, legend } = SCENE;
   const swatch = (row: number, fill: string, ink: number) => (
@@ -95,9 +93,7 @@ const CHART = { width: 320, height: 176, left: 36, right: 308, base: 146, top: 2
 
 /** The two axes of a chart. */
 function Axes() {
-  return (
-    <path d={`M${CHART.left},${CHART.top} V${CHART.base} H${CHART.right}`} fill="none" stroke="currentColor" />
-  );
+  return <path d={`M${CHART.left},${CHART.top} V${CHART.base} H${CHART.right}`} fill="none" stroke="currentColor" />;
 }
 
 /**
@@ -192,9 +188,7 @@ export function SizesChart({ shown }: { shown: GridShown }) {
       data-no-dock
     >
       <Axes />
-      {line && (
-        <line x1={x(1)} y1={y(at(1))} x2={x(end)} y2={y(at(end))} stroke="currentColor" strokeWidth={1.5} />
-      )}
+      {line && <line x1={x(1)} y1={y(at(1))} x2={x(end)} y2={y(at(end))} stroke="currentColor" strokeWidth={1.5} />}
       <g fill={hue(SLIDE_HUE)}>
         {points.map(([s, p]) => (
           <circle key={s} cx={x(s)} cy={Math.min(CHART.base, y(p))} r={3.6} />

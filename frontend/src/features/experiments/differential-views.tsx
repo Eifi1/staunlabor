@@ -273,7 +273,8 @@ function RoadWords({ drive, bent, begun }: { drive: Drive; bent: Bend | null; be
       });
   return (
     <g {...WORDS}>
-      <text x={CAR.x} y={22}>
+      {/* Straight on, both tracks run up through these words: the halo keeps them legible. */}
+      <text x={CAR.x} y={22} paintOrder="stroke" stroke="var(--bg-surface-2)" strokeWidth={5}>
         {p("above")}
       </text>
       <text x={CAR.x} y={VIEW.height - 10} paintOrder="stroke" stroke="var(--bg-surface-2)" strokeWidth={5}>

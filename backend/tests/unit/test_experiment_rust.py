@@ -15,6 +15,8 @@ from staunlabor.domain.experiments import corrosion_cell as engine
 #: by the sea, mm; rain's conductivity in the Ticino's yearly means, µS/cm.
 TOWN_MM, INDUSTRIAL_SEA_MM = 2.0, 5.0
 RAIN_US_CM = (5.0, 12.0)
+#: Steel's loss in industrial areas, g/m² a year (the Empa's news on sbfi.admin.ch, "zwischen 100 und 150 Gramm").
+INDUSTRY_STEEL_G_M2 = (100.0, 150.0)
 
 
 def at(coat: str, water: str, scratch_mm: float = 2.0, days: float = 0.0) -> engine.RustFigures:
@@ -117,6 +119,9 @@ def test_in_the_open_85_micrometres_of_zinc_last_87_years_and_steel_loses_4_micr
     assert round(engine.air_years()) == 87
     assert round(engine.COAT_M * 1e6, 6) == 85
     assert engine.AIR_STEEL_G_M2 / (engine.DENSITY_KG_M3["iron"] * 1e3) * 1e6 == pytest.approx(4, abs=0.2)
+    assert (engine.AIR_ZINC_G_M2, engine.AIR_STEEL_G_M2) == (7.0, 30.0)
+    # The Chaumont is the clean end: industry's steel loses three to five times as much.
+    assert [g / engine.AIR_STEEL_G_M2 for g in INDUSTRY_STEEL_G_M2] == pytest.approx([3.3, 5.0], abs=0.04)
 
 
 def test_the_drawing_and_the_texts_name_the_drop_and_the_sheet():

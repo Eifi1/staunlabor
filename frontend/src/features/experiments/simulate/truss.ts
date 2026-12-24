@@ -255,7 +255,9 @@ export function figures(b: Bridge): TrussFigures {
   const [pull, pullRod] = hardest(forces);
   const [push, pushRod] = hardest(forces.map((x) => -x));
   const [used, weakest] = hardest(forces.map((x, i) => -x / bucklingKn(lengths[i], b.rod_mm)));
-  const missing = b.out && forces[b.out - 1] !== 0 ? "folds" : "loose";
+  const folds = b.out !== 0 && forces[b.out - 1] !== 0;
+  // Also without an idle rod too heavy a load buckles one: the others carry what they carried with it.
+  const holds = used >= 1 ? "buckles" : b.out ? "loose" : "stands";
   return {
     joints: at.length,
     rods: frame.length,
@@ -270,6 +272,6 @@ export function figures(b: Bridge): TrussFigures {
     push_rod: pushRod,
     weakest_rod: weakest,
     breaks_kn: weakest ? b.load_kn / used : null,
-    state: b.out ? missing : used >= 1 ? "buckles" : "stands",
+    state: folds ? "folds" : holds,
   };
 }

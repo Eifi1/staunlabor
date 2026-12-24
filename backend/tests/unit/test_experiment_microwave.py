@@ -1,7 +1,7 @@
 """The microwave oven's engine against the physics its page states.
 
 Every figure in the page's catalogue sentences is asserted here: 12.2 cm of wave and 6.1 of half a wave; the
-page's oven of 26.7 × 27 × 18.8 cm, its feed of 7.8 × 1.8 cm, its six waves from 2.4 to 2.5 GHz, the nearest at
+page's oven of 26.7 × 27 × 18.8 cm, its feed of 7.8 × 1.8 cm, its six sets of half waves from 2.4 to 2.5 GHz, the nearest at
 2.447 GHz with 4, 1 and 1 half waves, and the 6.7 and 8.9 cm between their hot places; the plate at rest with
 30 % of it under half the mean, the turning one from 0.72 to 1.48 of it; the shares melted; the nearest spots
 7.7 cm apart, which would make light 26 % too fast; the depths in water, a potato and ice. Then the walls'
@@ -16,6 +16,7 @@ import math
 import pytest
 
 from staunlabor.domain.checks import results
+from staunlabor.domain.checks.microwave import CASES
 from staunlabor.domain.experiments import microwave_figures, microwave_oven
 
 pytestmark = pytest.mark.unit
@@ -39,11 +40,26 @@ def test_the_wave_is_12_2_cm_long_and_half_of_it_6_1():
     assert m.light_from(f.half_cm, 2.45) == pytest.approx(299_792_458.0, rel=1e-12)
 
 
-def test_six_waves_fit_from_2_4_to_2_5_ghz_the_nearest_with_4_1_and_1_half_waves():
+def test_six_sets_fit_from_2_4_to_2_5_ghz_the_nearest_with_4_1_and_1_half_waves():
     f = microwave_figures(PAGE, 0.0, False)
     assert f.patterns == 6 == len(m.patterns_between(PAGE, 2.4, 2.5))
     assert f"{f.nearest[0]:.3f}" == "2.447" and f.nearest[1:] == (4, 1, 1)
     assert f"{PAGE.width_cm / 4:.1f}" == "6.7" and f"{PAGE.width_cm / 3:.1f}" == "8.9"
+
+
+def test_the_mouth_drives_three_of_the_six_those_with_an_odd_n():
+    """The mouth's arch, summed over its width with each set's own pattern from front to back."""
+    b, w, steps = PAGE.depth_cm / 100, m.MOUTH_WIDE, 2000
+
+    def driven(n: int) -> float:
+        across = [(k + 0.5) / steps * w - w / 2 for k in range(steps)]
+        return sum(math.cos(math.pi * y / w) * math.sin(n * math.pi * (y + b / 2) / b) for y in across) / steps
+
+    six = [numbers for _, *numbers in m.patterns_between(PAGE, 2.4, 2.5)]
+    three = [numbers for numbers in six if abs(driven(numbers[1])) > 1e-9]
+    assert sorted(three) == [[0, 1, 3], [3, 3, 1], [4, 1, 1]]
+    assert all(n % 2 == 1 and up > 0 for _, n, up in three)
+    assert all(n % 2 == 0 for _, n, _ in (numbers for numbers in six if numbers not in three))
 
 
 def test_a_slanting_wave_s_hot_places_lie_further_apart_and_make_light_too_fast():
@@ -178,3 +194,9 @@ def test_the_checks_hold_and_their_words_figures():
     box = m.Oven(width_cm=25.908, depth_cm=25.908, height_cm=12.954)
     known = {f"{ghz:.4f}" for ghz, *_ in m.patterns_between(box, 2.3, 2.7)}
     assert len(known) == 4 and min(known)[:4] == "2.38" and max(known)[:4] == "2.65"
+
+
+def test_the_teacher_s_five_percent_and_the_engineer_s_warning_are_their_own_words():
+    teacher, engineer = next(c for c in CASES if c.key == "marshmallows").sources
+    assert "often with less than 5% error" in teacher.quote
+    assert "a wide variation of distances between hot spots" in engineer.quote

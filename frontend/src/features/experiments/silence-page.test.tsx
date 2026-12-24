@@ -63,7 +63,7 @@ describe("silence from two sounds", () => {
     expect(screen.getByRole("switch")).not.toBeChecked();
   });
 
-  it("leaves over a third of a high hiss with the same delay", async () => {
+  it("leaves over a third of a high whistle with the same delay", async () => {
     renderWithProviders(<SilencePage />);
     await scene();
     press("3,000 Hz");

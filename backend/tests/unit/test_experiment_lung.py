@@ -50,6 +50,13 @@ def test_measured_is_half_a_court_and_more_than_wikipedia_says():
     assert 2 * FULL.surface_m2 < lung.MEASURED_M2
 
 
+def test_the_balls_wall_is_no_lower_limit_an_open_half_ball_has_less():
+    # A half ball of the same content, open at its flat side: 2πr² of wall, 2πr³/3 of room.
+    r = (3 * lung.ALVEOLUS_UM3 / (2 * math.pi)) ** (1 / 3)
+    open_m2 = lung.ALVEOLI * 2 * math.pi * r**2 * 1e-12
+    assert open_m2 < FULL.surface_m2 and f"{open_m2:.0f}" == "48"
+
+
 def test_three_divisions_double_the_walls_and_halve_the_speed_of_the_cheapest_tree():
     cheap = lung.Lung(depth=23)
     for z in range(1, 21):

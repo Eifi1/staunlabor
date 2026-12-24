@@ -179,7 +179,7 @@ CASES: tuple[Case, ...] = (
     Case(
         key="between",
         unit="mm",
-        # Three columns' readings weigh 17.5, 22.5 and 27.5 mm: 23.47 mm for a finger at 23.5 mm.
+        # Three columns' readings weigh 17.5, 22.5 and 27.5 mm: 23.42 mm for a finger at 23.5 mm.
         expected=_centre,
         measured=lambda: engine.figures(_QUIET, ((_BESIDE, 22.5),)).touches[0].x_mm,
         tolerance=1e-9,

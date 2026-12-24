@@ -6,7 +6,9 @@
  */
 
 import { useTranslation } from "react-i18next";
+import { TextLink } from "@eifi1/ui-kit";
 import { Equation } from "@eifi1/ui-kit/math";
+import { exhibitEntry } from "./exhibits";
 import { TrickChart } from "./honeycomb-views";
 
 /** The words of one part of the page, and those of its symbols. */
@@ -20,6 +22,7 @@ function useWords(part: "model" | "computed") {
 
 /** The regular polygons, then the family that leads from the brick to the hexagon. */
 function WallEquations() {
+  const { t } = useTranslation();
   const { m, s } = useWords("model");
   return (
     <>
@@ -34,7 +37,9 @@ function WallEquations() {
         ]}
       />
       <p>{m("polygon_numbers")}</p>
-      <p>{m("round")}</p>
+      <p>
+        {m("round")} <TextLink href={exhibitEntry("packing").path}>{t("experiments.exhibits.packing.title")}</TextLink>
+      </p>
       <p>{m("family_intro")}</p>
       <Equation
         tex={String.raw`L = \underbrace{\frac{A}{w} - r}_{h} + 2\sqrt{\frac{w^2}{4} + r^2}`}
@@ -130,7 +135,9 @@ export function HoneycombTrick() {
       <p>{t("experiments.honeycomb.sweet.bend")}</p>
       <figure className="mx-auto w-full max-w-xl space-y-1">
         <TrickChart />
-        <figcaption className="text-center text-caption text-muted">{t("experiments.honeycomb.trick.caption")}</figcaption>
+        <figcaption className="text-center text-caption text-muted">
+          {t("experiments.honeycomb.trick.caption")}
+        </figcaption>
       </figure>
       <p>{t("experiments.honeycomb.sweet.end")}</p>
     </>

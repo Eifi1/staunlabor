@@ -51,10 +51,13 @@ interface Lie {
   way: readonly Vec[];
 }
 
-/** How far off the head it is laid, rad and z: on the head itself it would stay. */
-const NUDGE = { angle: 0.03, z: 0.02 } as const;
-/** Nearer to the plumb line than this, in mm, it lies still. */
-const STILL_MM = 0.08;
+/** How far off the head it is laid, rad and z: on the head itself it would stay. Doubled where that is too flat. */
+const NUDGE = { angle: 0.03, z: 0.02, most: 8 } as const;
+/**
+ * It lies still with the point of contact nearer to the plumb line than this, in mm, or than this share of the
+ * height it has to fall. A length alone took a shape that is almost round for resting wherever it was laid.
+ */
+const STILL = { mm: 0.04, share: 0.012 } as const;
 /** Points kept of the way, and the least step between two of them (the cosine of a degree). */
 const WAY = { most: 800, step: Math.cos(Math.PI / 180) } as const;
 /** The preview lays the solid down anew after so many seconds, on the next of these places. */
@@ -68,12 +71,20 @@ const madeOf = (shape: Shape): Made => ({
   rests: rests(shape),
 });
 
-/** Beside the highest place there is; a disc without a weight anywhere. */
+/** Whether it lies still; a disc without a weight does so anywhere. */
+const stillOn = (made: Made, stance: Stance) =>
+  made.shown.anywhere || beside(made.shape, stance, made.off) < Math.min(STILL.mm, STILL.share * made.shown.drop_mm);
+
+/** Beside the highest place there is, just far enough for it to roll; a disc without a weight anywhere. */
 function headOf(made: Made): Vec {
   const highs = made.rests.filter((r) => r.kind === "high");
   const head = highs.reduce<Rest | null>((best, r) => (best && best.height_mm >= r.height_mm ? best : r), null);
   if (!head) return place(0, 0);
-  return place(head.angle + NUDGE.angle, made.shape.figure === "slice" ? 0 : head.z + NUDGE.z);
+  const off = (k: number) =>
+    place(head.angle + k * NUDGE.angle, made.shape.figure === "slice" ? 0 : head.z + k * NUDGE.z);
+  let k = 1;
+  while (k < NUDGE.most && stillOn(made, lay(made.shape, off(k), made.off))) k *= 2;
+  return off(k);
 }
 
 const laid = (made: Made, at: Vec): Lie => ({ stance: lay(made.shape, at, made.off), way: [at] });
@@ -155,8 +166,11 @@ function StatusLine({ made, still, stance }: { made: Made; still: boolean; stanc
   const counts = { lows: String(shown.lows), highs: String(shown.highs), saddles: String(shown.saddles) };
   const many = shown.lows === 1 ? "one" : "many";
   const weighted = shape.figure === "slice" && shape.weight > 0 ? "_weighted" : "";
-  const near = made.rests.find((r) => dot(place(r.angle, r.z), stance.at) > 0.999);
-  const now = shown.anywhere ? null : !still ? "rolling" : near && near.kind !== "low" ? "balanced" : "lying";
+  // On a tipping point or a saddle, within eight degrees: a low may lie as near, so the nearest rest decides.
+  const close = (r: Rest) => dot(place(r.angle, r.z), stance.at);
+  const near = made.rests.reduce<Rest | null>((best, r) => (best && close(best) >= close(r) ? best : r), null);
+  const balanced = near && near.kind !== "low" && close(near) > 0.99;
+  const now = !near ? null : !still ? "rolling" : balanced ? "balanced" : "lying";
   return (
     <p className="text-sm font-medium text-primary" role="status">
       {shown.anywhere ? s("anywhere") : s(`${shape.figure}${weighted}_${many}`, counts)} {now && s(now)}
@@ -252,7 +266,7 @@ function GombocPlay({ start, preview = false, paused = false }: { start: Shape }
   const made = useMemo(() => madeOf(shape), [shape]);
   const [lie, setLie] = useState<Lie>(() => laid(made, headOf(made)));
   const [round, setRound] = useState({ t: 0, k: 0 });
-  const still = beside(shape, lie.stance, made.off) < STILL_MM;
+  const still = stillOn(made, lie.stance);
 
   useFrameLoop(running && (preview || !still), (dt) => {
     if (preview && round.t + dt > PREVIEW_S) {

@@ -34,7 +34,7 @@ const STORY_HUE = 4;
 const HALO = { stroke: "var(--bg-surface-2)", strokeWidth: 4, paintOrder: "stroke" } as const;
 
 /** The scene in its own units: so many a chord, the wing's middle, an arrow a lift coefficient. */
-const SCENE = { width: 560, height: 320, chord: 188, x: 226, y: 150, arrow: 62 };
+const SCENE = { width: 560, height: 320, chord: 188, x: 226, y: 150, arrow: 40 };
 /** The grains of a row, in chords of undisturbed wind off the dividing line, on each side of it. */
 const GRAINS = [0.01, 0.06, 0.14, 0.24, 0.36, 0.5, 0.66];
 /** How far behind the wing's middle a grain is followed (out of the picture), and the time
@@ -97,6 +97,9 @@ function LiftArrow({ shown, words }: { shown: WingFigures; words: string }) {
   const x = SCENE.x - 0.22 * SCENE.chord;
   const tip = SCENE.y - long;
   const back = long > 0 ? 9 : -9;
+  // Clear of the wing even where the lift is small and the wing thick and bent; the arrow of the
+  // sliders' greatest lift, 3.15, still ends inside the picture.
+  const wordsY = long >= 0 ? Math.max(36, Math.min(tip + 4, SCENE.y - 36)) : Math.max(tip + 6, SCENE.y + 46);
   return (
     <g>
       {Math.abs(long) > 12 && (
@@ -107,15 +110,7 @@ function LiftArrow({ shown, words }: { shown: WingFigures; words: string }) {
           fill="currentColor"
         />
       )}
-      <text
-        x={x + 12}
-        y={Math.min(SCENE.height - 30, Math.max(36, tip + (long > 0 ? 4 : 6)))}
-        fontSize={15}
-        fontWeight={600}
-        {...HALO}
-        className="fill-current"
-        data-testid="load"
-      >
+      <text x={x + 12} y={wordsY} fontSize={15} fontWeight={600} {...HALO} className="fill-current" data-testid="load">
         {words}
       </text>
     </g>
@@ -195,6 +190,21 @@ const DEG = { low: ANGLE_DEG[0], high: 20 };
 const degX = (deg: number) => CHART.left + ((deg - DEG.low) / (DEG.high - DEG.low)) * (CHART.right - CHART.left);
 const clY = (cl: number) => CHART.foot - ((cl - CL.low) / (CL.high - CL.low)) * (CHART.foot - CHART.top);
 
+/** The chart's two curves for a shape of wing: the model's lift and the story's, a corner a degree.
+ *  Kept while the dust moves: they do not change from frame to frame. */
+function useCurves({ camber_pct, thickness_pct }: Wing) {
+  return useMemo(() => {
+    const curve = (of: (at: Wing) => number) =>
+      Array.from({ length: ANGLE_DEG[1] - ANGLE_DEG[0] + 1 }, (_, i) => ANGLE_DEG[0] + i)
+        .map((angle_deg) => {
+          const cl = of({ angle_deg, camber_pct, thickness_pct, speed_m_s: 30 });
+          return `${degX(angle_deg).toFixed(1)},${clY(cl).toFixed(1)}`;
+        })
+        .join(" ");
+    return { story: curve((at) => storyCl(...ways(at))), model: curve(liftCl) };
+  }, [camber_pct, thickness_pct]);
+}
+
 /** The lift coefficient over the angle: this wing's in the model, the story's for it, and a
  *  symmetric wing's in the wind tunnel, which lets go at the end. */
 export function LiftChart({ wing, shown }: { wing: Wing; shown: WingFigures }) {
@@ -202,12 +212,11 @@ export function LiftChart({ wing, shown }: { wing: Wing; shown: WingFigures }) {
   const locale = useLocale();
   const hue = useChartHue();
   const c = (key: string) => t(`experiments.wing.chart.${key}`);
-  const angles = Array.from({ length: ANGLE_DEG[1] - ANGLE_DEG[0] + 1 }, (_, i) => ANGLE_DEG[0] + i);
-  const curve = (of: (at: Wing) => number) =>
-    angles.map((deg) => `${degX(deg).toFixed(1)},${clY(of({ ...wing, angle_deg: deg })).toFixed(1)}`).join(" ");
+  const curves = useCurves(wing);
   const legend = [
-    { key: "model", hue: hue(ABOVE_HUE) },
+    // The longest words at the top, where a much bent wing's curve comes last.
     { key: "tunnel", hue: "currentColor" },
+    { key: "model", hue: hue(ABOVE_HUE) },
     { key: "story", hue: hue(STORY_HUE) },
   ];
   return (
@@ -238,14 +247,8 @@ export function LiftChart({ wing, shown }: { wing: Wing; shown: WingFigures }) {
           {`${formatNumber(deg, 0, locale)}°`}
         </text>
       ))}
-      <polyline
-        points={curve((at) => storyCl(...ways(at)))}
-        fill="none"
-        stroke={hue(STORY_HUE)}
-        strokeWidth={2}
-        strokeDasharray="6 4"
-      />
-      <polyline points={curve(liftCl)} fill="none" stroke={hue(ABOVE_HUE)} strokeWidth={2.4} />
+      <polyline points={curves.story} fill="none" stroke={hue(STORY_HUE)} strokeWidth={2} strokeDasharray="6 4" />
+      <polyline points={curves.model} fill="none" stroke={hue(ABOVE_HUE)} strokeWidth={2.4} />
       {MEASURED.map(([deg, cl]) => (
         <circle key={deg} cx={degX(deg)} cy={clY(cl)} r={2.8} className="fill-current" />
       ))}
@@ -278,7 +281,7 @@ const THREE = [
   { key: "plate", wing: { angle_deg: 5, camber_pct: 0, thickness_pct: 0, speed_m_s: 30 } },
   { key: "turned", wing: { angle_deg: 8, camber_pct: -4, thickness_pct: 12, speed_m_s: 30 } },
 ] as const;
-const ROWS = { width: 440, height: 246, row: 78, first: 34, wing: 76, middle: 62, bars: 132, kg: 3.1 };
+const ROWS = { width: 440, height: 246, row: 78, first: 34, wing: 76, middle: 62, bars: 132, kg: 2 };
 
 /** Three wings, and for each what the story of the longer way lets it carry and what it carries. */
 export function TrickView() {
@@ -313,12 +316,7 @@ export function TrickView() {
             {bars.map((bar, k) => (
               <g key={bar.of}>
                 <rect x={ROWS.bars} y={y - 4 + 20 * k} width={bar.kg * ROWS.kg} height={14} rx={2} fill={bar.hue} />
-                <text
-                  x={ROWS.bars + bar.kg * ROWS.kg + 6}
-                  y={y + 7.5 + 20 * k}
-                  fontSize={11}
-                  className="fill-current"
-                >
+                <text x={ROWS.bars + bar.kg * ROWS.kg + 6} y={y + 7.5 + 20 * k} fontSize={11} className="fill-current">
                   {`${n(bar.kg)} kg/m²${i === 0 ? ` ${tr(bar.of)}` : ""}`}
                 </text>
               </g>

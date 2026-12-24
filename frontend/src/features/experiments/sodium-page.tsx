@@ -102,6 +102,8 @@ function statusOf(s: Say, look: Look, shown: SodiumFigures, locale: string): str
   const percent = (share: number) => formatNumber(100 * share, 0, locale);
   const [red, green, left] = [percent(shown.red.bright), percent(shown.green.bright), percent(shown.colour_left)];
   if (look.lamp !== "own") return s(look.lamp, { red, green, left });
+  // Past daylight's own (a wide band about 480 nm): the measure's doing, so the line says it.
+  if (Math.round(100 * shown.colour_left) > 100) return s("vivid", { left });
   if (shown.colour_left >= NO_COLOUR) return s("band", { left });
   return red === green ? s("equal", { red }) : s("single", { red, green });
 }

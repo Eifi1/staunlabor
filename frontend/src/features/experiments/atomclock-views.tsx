@@ -198,6 +198,12 @@ const offsetX = (hz: number) =>
 const shareY = (part: number) => FRINGE.base - part * (FRINGE.base - FRINGE.top);
 const TICKS = [-4, -2, 0, 2, 4];
 
+/** The arrow in the margin for a pitch `hz` past the window, between the labels of 50 and 100 %. */
+const beyond = (hz: number) => {
+  const [x, y, way] = [hz > 0 ? FRINGE.right : FRINGE.left, shareY(0.75), Math.sign(hz)];
+  return `M${x + 2 * way},${y - 6} L${x + 9 * way},${y} L${x + 2 * way},${y + 6} Z`;
+};
+
 /** The share over the whole window, as a polyline's points. */
 const curveOf = (setup: Setup) =>
   Array.from({ length: 501 }, (_, i) => -MOST_OFFSET_HZ + i * 0.02)
@@ -254,9 +260,8 @@ export const FringeChart = memo(function FringeChart({
           {formatNumber(hz, 0, locale)}
         </text>
       ))}
-      {asking
-        .filter((hz) => Math.abs(hz) <= MOST_OFFSET_HZ)
-        .map((hz, i) => (
+      {asking.map((hz, i) =>
+        Math.abs(hz) <= MOST_OFFSET_HZ ? (
           <line
             key={i}
             x1={offsetX(hz)}
@@ -266,7 +271,11 @@ export const FringeChart = memo(function FringeChart({
             stroke="currentColor"
             strokeDasharray="4 3"
           />
-        ))}
+        ) : (
+          // A clock on an outer fringe asks past the window: an arrow in the margin that way.
+          <path key={i} d={beyond(hz)} fill="currentColor" data-beyond />
+        ),
+      )}
       <polyline points={curveOf(setup)} fill="none" stroke={hue(START_HUE)} strokeWidth={2} />
       {both && (
         <polyline points={curveOf({ ...setup, flashes: 1 })} fill="none" stroke={hue(CHANGED_HUE)} strokeWidth={3} />

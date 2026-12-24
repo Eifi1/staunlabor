@@ -24,6 +24,8 @@ makes the lift of it, ``ρVΓ`` for a metre of span, so ``c_l = 2Γ/(V·c) = 8π
 (:func:`path`), and the lead (:func:`lead`) is how much later the air just under the wing
 reaches the rear edge than the air just above it, let go side by side. For a thin wing at a
 small angle it is ``Γ/V²`` to first order (derived: the speeds differ by the sheet's strength).
+A strongly bent wing near its angle of no lift does not keep to it: bent by −8 % and 12 % thick,
+it carries at 9° with the air below ahead.
 
 **The story's lift** (:attr:`WingFigures.story_cl`) is what the longer way would give if it
 were true: the ways from where the air parts to the rear edge, the side with the shorter at the

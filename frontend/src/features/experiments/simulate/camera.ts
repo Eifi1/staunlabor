@@ -80,7 +80,7 @@ function checkShot(shot: Shot): void {
 const focalMm = (shot: Shot) => shot.focal_mm / SMALLER[shot.camera];
 
 /** The f-number: √2 a stop, marked rounded on a lens. */
-export function fNumber(stop: number): number {
+function fNumber(stop: number): number {
   return 2 ** (stop / 2);
 }
 
@@ -99,7 +99,7 @@ function lack(shot: Shot, distanceM: number): number {
   return Math.abs(1 / d - 1 / (1000 * shot.focus_m));
 }
 
-const rayBlurMm = (shot: Shot, distanceM: number) => holeMm(shot) * imageMm(shot) * lack(shot, distanceM);
+export const rayBlurMm = (shot: Shot, distanceM: number) => holeMm(shot) * imageMm(shot) * lack(shot, distanceM);
 
 export const airyMm = (shot: Shot) => (AIRY * WAVE_MM * imageMm(shot)) / holeMm(shot);
 

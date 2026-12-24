@@ -7,7 +7,7 @@ bend of its meridian taken by differences (derived).
 
 The last is where checking found something: Sloan's note says a push of 0.17 or smaller
 "should suffice" for a convex body; by its own equation the skin at the low is hollow
-from 0.0368 on. The page uses at most nine tenths of that.
+along the meridian from 0.0368 on (slantwise a little sooner). The page uses at most nine tenths of that.
 
 There is no route: the page draws the browser port (``simulate/gomboc.ts``), held to this
 engine by ``engine-cases.json``; what is measured here is the engine's :func:`figures`,

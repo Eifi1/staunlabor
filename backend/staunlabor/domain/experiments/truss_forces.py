@@ -271,7 +271,8 @@ class TrussFigures:
     #: The rod that buckles first, and the load W at which it does; none where no rod is pushed.
     weakest_rod: int
     breaks_kn: float | None
-    #: stands, buckles, folds (a rod is out and missed) or loose (out, and not missed just now).
+    #: stands, buckles (an idle rod may be out), folds (a rod is out and missed) or loose (out, not
+    #: missed just now, and the load borne).
     state: str
 
 
@@ -290,8 +291,13 @@ def figures(b: Bridge) -> TrussFigures:
     pull, pull_rod = _hardest(forces)
     push, push_rod = _hardest([-x for x in forces])
     used, weakest = _hardest([-x / buckling_kn(m, b.rod_mm) for x, m in zip(forces, lengths, strict=True)])
-    missing = "folds" if b.out and forces[b.out - 1] != 0 else "loose"
-    state = missing if b.out else "buckles" if used >= 1 else "stands"
+    if b.out and forces[b.out - 1] != 0:
+        state = "folds"
+    elif used >= 1:
+        # Also without an idle rod: the others carry what they carried with it.
+        state = "buckles"
+    else:
+        state = "loose" if b.out else "stands"
     return TrussFigures(
         joints=len(at),
         rods=len(frame),

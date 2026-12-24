@@ -43,7 +43,8 @@ export function lay(s: Shape, at: Vec, off: number): Stance {
   if (s.figure === "slice") return { at, right: sliceRight(n), gone: 0 };
   const away: Vec = [r * at[0] - off, r * at[1], r * at[2]];
   const fall = along(away, -dot(away, n), n);
-  return { at, right: dot(fall, fall) > 1e-12 ? unit(fall) : tangents(n)[0], gone: 0 };
+  // The contact lies on the `fall` side of the centre of mass, and the body tips to the other: that is the right.
+  return { at, right: dot(fall, fall) > 1e-12 ? unit([-fall[0], -fall[1], -fall[2]]) : tangents(n)[0], gone: 0 };
 }
 
 /** The skin's point in the direction `u`, mm from the middle. */

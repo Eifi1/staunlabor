@@ -96,6 +96,15 @@ def test_a_quarter_turn_brings_back_half_as_hahn_found():
     assert pair[90] == pytest.approx(0.5)
 
 
+def test_below_a_half_turn_the_signal_at_the_echo_is_more_than_the_echo():
+    # In a nearly even field the arrows not turned over are still together, and are heard with it.
+    said = {(0.1, 90.0): ("27", "18", "17"), (0.1, 45.0): ("20", "5", "17"), (1.0, 90.0): ("19", "18", "2")}
+    for (uneven, flip), words in said.items():
+        s = replace(PAGE, uneven_ppm=uneven, flip_deg=flip)
+        f = mri_figures(s)
+        assert tuple(f"{100 * v:.0f}" for v in (m.signal(s, f.echo_ms), f.echo, f.alone)) == words
+
+
 def _bloch(s: m.Scan, hz: float, until_ms: float) -> complex:
     """One arrow by Bloch's equations in the turning frame, stepped by Runge-Kutta every 0.05 ms,
     the second pulse a rotation about x between two steps."""

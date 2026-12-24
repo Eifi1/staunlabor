@@ -224,8 +224,7 @@ export function fitted(bins: readonly number[], side: number): [number, number] 
   if (logs.length < 3) return null;
   const mx = logs.reduce((a, [x]) => a + x, 0) / logs.length;
   const my = logs.reduce((a, [, y]) => a + y, 0) / logs.length;
-  const slope =
-    logs.reduce((a, [x, y]) => a + (x - mx) * (y - my), 0) / logs.reduce((a, [x]) => a + (x - mx) ** 2, 0);
+  const slope = logs.reduce((a, [x, y]) => a + (x - mx) * (y - my), 0) / logs.reduce((a, [x]) => a + (x - mx) ** 2, 0);
   return [-slope, my - slope * mx];
 }
 

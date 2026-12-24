@@ -50,6 +50,9 @@ def test_every_thing_has_the_sodium_lamp_s_own_colour_as_a_camera_takes_it():
 def test_by_day_the_red_shirt_is_red_and_the_darker_of_the_two_as_well():
     got = look("day")
     assert (percent(got.red.bright), percent(got.green.bright)) == (12, 24)
+    # The chroma the page gives for the red shirt, and the one a check's text gives for the orange.
+    assert round(got.red.chroma) == 59
+    assert look("day", thing="orange").thing.chroma == pytest.approx(65, abs=1)
     r, g, b = s.screen(s.lines(s.Look("day")), "red", "used")
     assert r > 3 * g and r > 3 * b
     r, g, b = s.screen(s.lines(s.Look("day")), "green", "used")
@@ -62,6 +65,7 @@ def test_by_day_the_red_shirt_is_red_and_the_darker_of_the_two_as_well():
 def test_a_candle_is_nearly_as_yellow_and_keeps_95_percent_of_the_colour():
     candle, sodium = look("candle"), look()
     assert percent(candle.colour_left) == 95 and percent(look("led").colour_left) == 101
+    assert (f"{candle.lamp_x:.3f}", f"{sodium.lamp_x:.4f}") == ("0.543", "0.5702")
     assert abs(candle.lamp_x - sodium.lamp_x) < 0.03 and abs(candle.lamp_y - sodium.lamp_y) < 0.02
     assert s.CANDLE_K == 1850.0
 
@@ -98,6 +102,19 @@ def test_any_single_wavelength_takes_the_colour_and_width_gives_it_back():
     # Round sodium's yellow: 40 nm give 7 %, 100 nm 36 %.
     got = [percent(look("own", width_nm=w).colour_left) for w in (40.0, 100.0)]
     assert got == [7, 36]
+
+
+def test_only_a_wide_bluish_band_comes_out_more_colourful_than_daylight():
+    """The status "vivid": over both sliders' whole range, where the page would say more than 100 %."""
+    over = {
+        (centre, width): left
+        for centre in range(450, 641)
+        for width in range(1, 101)
+        if percent(left := look("own", centre_nm=float(centre), width_nm=float(width)).colour_left) > 100
+    }
+    assert (min(c for c, _ in over), max(c for c, _ in over)) == (468, 489)
+    assert min(w for _, w in over) == 79
+    assert percent(max(over.values())) == 113 == percent(over[480, 100])
 
 
 def test_the_lines_and_the_things_are_the_sources():

@@ -41,11 +41,11 @@ def test_a_garage_jacks_thin_piston_needs_100_bar_and_785_newtons() -> None:
 
 
 def test_the_oil_gives_what_the_source_says_and_little_under_the_pages_car() -> None:
-    assert engine.KPSI_PA / 1e5 == pytest.approx(69, abs=0.5)
+    assert pytest.approx(69, abs=0.5) == engine.KPSI_PA / 1e5
     assert pytest.approx(1.53, abs=0.005) == engine.BULK_PA / 1e9
-    assert 100 * engine.GIVE_PER_KPSI == pytest.approx((0.4 + 0.5) / 2)
+    assert pytest.approx((0.4 + 0.5) / 2) == 100 * engine.GIVE_PER_KPSI
     assert 100 * engine.give(PAGE) == pytest.approx(0.03, abs=0.005)
-    assert 100 * 1e7 / engine.BULK_PA == pytest.approx(0.65, abs=0.005)
+    assert pytest.approx(0.65, abs=0.005) == 100 * 1e7 / engine.BULK_PA
     hundred = replace(PAGE, wide_m=0.1)
     assert engine.pressure_pa(hundred) / 1e5 == pytest.approx(25, abs=0.05)
     assert 100 * engine.give(hundred) == pytest.approx(0.16, abs=0.005)
@@ -88,7 +88,7 @@ def test_without_air_and_give_the_works_are_equal_and_the_strokes_reach_the_top(
 
 
 def test_the_oils_own_column_is_less_than_half_a_per_cent_even_if_it_weighed_as_water() -> None:
-    assert 1000 * engine.G0 * 0.2 < 0.005 * engine.pressure_pa(PAGE)
+    assert 0.005 * engine.pressure_pa(PAGE) > 1000 * engine.G0 * 0.2
 
 
 def test_strokes_past_counting_are_none() -> None:

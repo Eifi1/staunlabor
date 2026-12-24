@@ -36,8 +36,9 @@ _TRAIN = Source(
 _IDLER = Source(
     cite="Wikipedia, “Gear train”, §Idler gears",
     url=_URL_TRAIN,
-    quote="The third gear in the picture (B) has NB = 42 teeth. Now consider the gear ratio for the subset consisting "
-    "of gears I and B, with the idler gear I serving as the input and third gear B serving as the output.",
+    quote="the idler gear I has 21 teeth (NI). … The third gear in the picture (B) has NB = 42 teeth. Now consider the "
+    "gear ratio for the subset consisting of gears I and B, with the idler gear I serving as the input and third gear "
+    "B serving as the output.",
 )
 _TORQUE = Source(
     cite="Wikipedia, “Gear”, introduction",

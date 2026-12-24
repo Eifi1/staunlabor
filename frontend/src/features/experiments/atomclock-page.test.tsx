@@ -93,6 +93,18 @@ describe("the clock whose pendulums are all alike", () => {
     expect(screen.getByRole("button", { name: LEAP })).toBeDisabled();
   });
 
+  it("shows with an arrow at the edge that a clock on an outer fringe asks past the window", async () => {
+    renderWithProviders(<AtomclockPage />);
+    await scene();
+    pick(X.play.hand_clock);
+    const beyond = () => document.querySelectorAll("[data-beyond]");
+    expect(beyond()).toHaveLength(0);
+    setSlider(X.play.offset_start, "5");
+    press(LEAP);
+    // It settles on the third fringe, at 5.47 Hz, so that even the lower of its two questions lies past the 5 Hz.
+    await waitFor(() => expect(beyond()).toHaveLength(1));
+  });
+
   it("sets up the check cases, in the reader's hand", async () => {
     renderWithProviders(<AtomclockPage />);
     await scene();

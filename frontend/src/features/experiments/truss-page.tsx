@@ -156,7 +156,9 @@ function useStatus(setup: Setup, shown: TrussFigures, along: readonly number[]):
   const rod = String(setup.rod);
   const force = shown.forces_kn[setup.rod - 1];
   const kn = n(Math.abs(force));
-  const does = force === 0 ? s("idle", { rod }) : s(force > 0 ? "pulled" : "pushed", { rod, kn });
+  // Past "folds" a rod that is out is an idle one.
+  const idle = setup.bridge.out ? "out_idle" : "idle";
+  const does = force === 0 ? s(idle, { rod }) : s(force > 0 ? "pulled" : "pushed", { rod, kn });
   if (shown.state === "folds") return s(force > 0 ? "folds_pulled" : "folds_pushed", { rod, kn });
   if (shown.state === "loose") return s(along.every((f) => f === 0) ? "never" : "loose", { rod });
   if (shown.breaks_kn === null) return `${s("over_support")} ${does}`;

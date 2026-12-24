@@ -338,6 +338,7 @@ export type Exhibit =
   | "gears"
   | "damper"
   | "periodic"
+  | "brakes"
   | "pulleys"
   | "washboard"
   | "resistance"
@@ -351,8 +352,85 @@ export type Exhibit =
   | "gomboc"
   | "lung"
   | "mri"
+  | "windturbine"
   | "wing"
-  | "camera";
+  | "eclipse"
+  | "camera"
+  | "sandpile"
+  | "gps"
+  | "reservoir"
+  | "honeycomb"
+  | "engine"
+  | "heatpump"
+  | "governor"
+  | "powerline"
+  | "shower"
+  | "strider"
+  | "linkage"
+  | "mains"
+  | "airbag"
+  | "sewing"
+  | "staging"
+  | "stroop"
+  | "choice"
+  | "reverb"
+  | "slingshot"
+  | "trebuchet"
+  | "afterimage"
+  | "boomerang"
+  | "dominoes"
+  | "hulahoop"
+  | "temperament"
+  | "moonbrake"
+  | "lensing"
+  | "waterfall"
+  | "locate"
+  | "masking"
+  | "hologram"
+  | "transistor"
+  | "rotor"
+  | "phi"
+  | "worldmap"
+  | "impossible"
+  | "zip"
+  | "maze"
+  | "boom"
+  | "golfball"
+  | "weber"
+  | "samegrey"
+  | "timbre"
+  | "areas"
+  | "hourglass"
+  | "decibel"
+  | "flywheel"
+  | "pulsar"
+  | "sail"
+  | "muscle"
+  | "bow"
+  | "lightsail"
+  | "gyrocompass"
+  | "precession"
+  | "iceage"
+  | "lithium"
+  | "sweetspot"
+  | "cruising"
+  | "uncertainty"
+  | "massspec"
+  | "fusion"
+  | "positron"
+  | "roche"
+  | "nim"
+  | "codon"
+  | "transformer"
+  | "descent"
+  | "quartz"
+  | "oximeter"
+  | "snowflake"
+  | "siphon"
+  | "regression"
+  | "thermos"
+  | "telescope"
+  | "mobius";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -1675,6 +1753,438 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   },
   { exhibit: "periodic", path: "/periodic", topics: ["atoms", "chemistry"], lessons: [], since: SIXTEENTH_SERIES },
   // The seventeenth series: from SEVENTEENTH_SERIES on.
+  { exhibit: "regression", path: "/regression", topics: ["chance", "life"], lessons: [], since: SEVENTEENTH_SERIES },
+  { exhibit: "mobius", path: "/mobius", topics: ["geometry"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "telescope",
+    path: "/telescope",
+    topics: ["light", "technique"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "thermos", path: "/thermos", topics: ["heat", "technique"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "quartz",
+    path: "/quartz",
+    topics: ["electricity", "oscillation", "technique"],
+    lessons: ["second_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "siphon",
+    path: "/siphon",
+    topics: ["flow", "equilibrium"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "snowflake",
+    path: "/snowflake",
+    topics: ["chemistry", "earth", "geometry"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "oximeter",
+    path: "/oximeter",
+    topics: ["life", "light", "technique"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "descent",
+    path: "/descent",
+    topics: ["information", "geometry"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "transformer",
+    path: "/transformer",
+    topics: ["electricity", "technique"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "codon", path: "/codon", topics: ["life", "information"], lessons: [], since: SEVENTEENTH_SERIES },
+  { exhibit: "nim", path: "/nim", topics: ["information"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "iceage",
+    path: "/iceage",
+    topics: ["earth", "oscillation"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "roche",
+    path: "/roche",
+    topics: ["earth", "equilibrium"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "positron",
+    path: "/positron",
+    topics: ["atoms", "life", "technique"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "lithium",
+    path: "/lithium",
+    topics: ["chemistry", "electricity", "energy"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "muscle",
+    path: "/muscle",
+    topics: ["life", "energy"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "fusion",
+    path: "/fusion",
+    topics: ["atoms", "earth", "energy"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "massspec",
+    path: "/massspec",
+    topics: ["atoms", "chemistry", "technique"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "uncertainty",
+    path: "/uncertainty",
+    topics: ["atoms", "light"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "bow",
+    path: "/bow",
+    topics: ["energy", "technique"],
+    lessons: ["numerics"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "cruising",
+    path: "/cruising",
+    topics: ["energy", "flow", "technique"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "sweetspot",
+    path: "/sweetspot",
+    topics: ["momentum", "angular_momentum"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "hourglass",
+    path: "/hourglass",
+    topics: ["momentum", "equilibrium"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "precession",
+    path: "/precession",
+    topics: ["angular_momentum", "earth"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "sail",
+    path: "/sail",
+    topics: ["momentum", "flow", "technique"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "gyrocompass",
+    path: "/gyrocompass",
+    topics: ["angular_momentum", "earth", "technique"],
+    lessons: ["second_order", "numerics"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "lightsail",
+    path: "/lightsail",
+    topics: ["momentum", "light"],
+    lessons: ["numerics", "second_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "pulsar",
+    path: "/pulsar",
+    topics: ["angular_momentum", "earth"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "flywheel",
+    path: "/flywheel",
+    topics: ["energy", "technique", "angular_momentum"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "reverb", path: "/reverb", topics: ["sound", "geometry"], lessons: [], since: SEVENTEENTH_SERIES },
+  { exhibit: "decibel", path: "/decibel", topics: ["sound", "perception"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "areas",
+    path: "/areas",
+    topics: ["angular_momentum", "earth"],
+    lessons: ["second_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "timbre", path: "/timbre", topics: ["sound", "oscillation"], lessons: [], since: SEVENTEENTH_SERIES },
+  { exhibit: "samegrey", path: "/samegrey", topics: ["perception", "light"], lessons: [], since: SEVENTEENTH_SERIES },
+  { exhibit: "weber", path: "/weber", topics: ["perception", "information"], lessons: [], since: SEVENTEENTH_SERIES },
+  { exhibit: "boom", path: "/boom", topics: ["sound", "flow"], lessons: [], since: SEVENTEENTH_SERIES },
+  { exhibit: "choice", path: "/choice", topics: ["perception", "information"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "impossible",
+    path: "/impossible",
+    topics: ["perception", "geometry"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "golfball",
+    path: "/golfball",
+    topics: ["flow", "momentum"],
+    lessons: ["numerics"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "maze",
+    path: "/maze",
+    topics: ["information", "geometry", "chance"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "zip", path: "/zip", topics: ["information"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "worldmap",
+    path: "/worldmap",
+    topics: ["geometry", "earth"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "phi",
+    path: "/phi",
+    topics: ["perception"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "lensing", path: "/lensing", topics: ["earth", "light"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "rotor",
+    path: "/rotor",
+    topics: ["electricity", "technique", "angular_momentum"],
+    lessons: ["first_order", "numerics"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "hologram",
+    path: "/hologram",
+    topics: ["light", "geometry"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "transistor",
+    path: "/transistor",
+    topics: ["electricity", "technique", "information"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "masking",
+    path: "/masking",
+    topics: ["sound", "information", "perception"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "locate",
+    path: "/locate",
+    topics: ["sound", "perception", "geometry"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "dominoes",
+    path: "/dominoes",
+    topics: ["energy", "momentum"],
+    lessons: ["second_order", "numerics"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "waterfall",
+    path: "/waterfall",
+    topics: ["perception"],
+    lessons: ["first_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "temperament",
+    path: "/temperament",
+    topics: ["sound", "geometry"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "stroop", path: "/stroop", topics: ["perception", "information"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "moonbrake",
+    path: "/moonbrake",
+    topics: ["angular_momentum", "earth"],
+    lessons: ["first_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "hulahoop",
+    path: "/hulahoop",
+    topics: ["angular_momentum", "oscillation"],
+    lessons: ["second_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "boomerang",
+    path: "/boomerang",
+    topics: ["angular_momentum", "flow"],
+    lessons: ["numerics"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "afterimage",
+    path: "/afterimage",
+    topics: ["perception", "light"],
+    lessons: ["first_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "airbag", path: "/airbag", topics: ["momentum", "technique"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "trebuchet",
+    path: "/trebuchet",
+    topics: ["energy", "technique"],
+    lessons: ["numerics", "second_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "slingshot",
+    path: "/slingshot",
+    topics: ["momentum", "energy", "earth"],
+    lessons: ["second_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "staging",
+    path: "/staging",
+    topics: ["momentum", "energy"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "powerline",
+    path: "/powerline",
+    topics: ["technique", "electricity", "energy"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "brakes",
+    path: "/brakes",
+    topics: ["technique", "momentum"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "sewing", path: "/sewing", topics: ["technique", "geometry"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "mains",
+    path: "/mains",
+    topics: ["technique", "electricity", "energy"],
+    lessons: ["first_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "linkage",
+    path: "/linkage",
+    topics: ["technique", "geometry"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "engine",
+    path: "/engine",
+    topics: ["technique", "heat", "energy"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "strider", path: "/strider", topics: ["technique", "geometry"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "shower",
+    path: "/shower",
+    topics: ["technique", "oscillation"],
+    lessons: ["first_order"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "governor",
+    path: "/governor",
+    topics: ["technique", "oscillation"],
+    lessons: ["second_order", "eigenvalues"],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "eclipse",
+    path: "/eclipse",
+    topics: ["earth", "geometry", "light"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  { exhibit: "sandpile", path: "/sandpile", topics: ["equilibrium", "chance"], lessons: [], since: SEVENTEENTH_SERIES },
+  {
+    exhibit: "windturbine",
+    path: "/windturbine",
+    topics: ["technique", "energy", "flow"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "heatpump",
+    path: "/heatpump",
+    topics: ["technique", "heat", "energy"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "honeycomb",
+    path: "/honeycomb",
+    topics: ["life", "geometry"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "reservoir",
+    path: "/reservoir",
+    topics: ["energy", "flow"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
+  {
+    exhibit: "gps",
+    path: "/gps",
+    topics: ["technique", "earth", "geometry"],
+    lessons: [],
+    since: SEVENTEENTH_SERIES,
+  },
   {
     exhibit: "camera",
     path: "/camera",

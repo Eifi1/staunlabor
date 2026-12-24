@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
@@ -161,7 +161,8 @@ function WingPlay({ start, preview = false, paused = false }: { start: Wing } & 
   const { running, setRunning } = useRunning({ preview, paused });
   const [wing, setWing] = useState<Wing>(start);
   const [clock, setClock] = useState(0);
-  const shown = figures(wing);
+  // Two grains carried past the wing: once a wing, not once a frame.
+  const shown = useMemo(() => figures(wing), [wing]);
 
   // The clock runs in the wind's times for a chord, so a change of wind lets no row jump.
   useFrameLoop(running, (dt) => setClock((at) => at + (dt * wing.speed_m_s) / (SLOWER * CHORD_M)));
@@ -211,7 +212,9 @@ function WingPlay({ start, preview = false, paused = false }: { start: Wing } & 
           </figure>
           <figure className="mx-auto w-full max-w-xl space-y-1">
             <LiftChart wing={wing} shown={shown} />
-            <figcaption className="text-center text-caption text-muted">{t("experiments.wing.chart.caption")}</figcaption>
+            <figcaption className="text-center text-caption text-muted">
+              {t("experiments.wing.chart.caption")}
+            </figcaption>
           </figure>
         </div>
         <div className={SIDE.column}>

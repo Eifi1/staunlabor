@@ -61,7 +61,8 @@ SHEET_M = 0.5e-3
 
 #: What the sheet wears.
 COATS = ("none", "zinc", "tin")
-#: Potentials alone in sea water, V against the calomel electrode.
+#: Potentials alone in sea water, V: zinc and steel against the calomel electrode; the
+#: source of tin's names no reference electrode, so that one is less certain.
 OWN_V = {"iron": -0.65, "zinc": -1.0, "tin": -0.32}
 #: The report's fits in 5 % salt water: A/m² at the metal's own potential, and α.
 OWN_A_M2 = {"iron": 0.18, "zinc": 0.25}

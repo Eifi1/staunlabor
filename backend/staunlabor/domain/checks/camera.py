@@ -69,17 +69,17 @@ _FORMATS = Source(
     cite="H. H. Nasse, Depth of Field and Bokeh, Carl Zeiss, March 2010, p. 10",
     url=_URL_NASSE,
     quote="Each line of this table contains the equivalent f-numbers that have the same depth of filed figures with the "
-    "same angular fields. … aperture values are rounded to half-stops … 1/2.5\": 1.4 … 35mm: 8",
+    'same angular fields. … aperture values are rounded to half-stops … 1/2.5": 1.4 … 35mm: 8',
 )
 
 #: The diagonal of 36 × 24 mm over 1500, Nasse's sharp spot.
 _SPOT_MM = math.hypot(36, 24) / 1500
 _FAR = engine.Shot(focal_mm=85.0, stop=6, focus_m=10.0, sharp_mm=0.025)
-_NEAR = engine.Shot(focus_m=2.55, sharp_mm=_SPOT_MM)
+_NEAR = engine.Shot(focal_mm=50.0, focus_m=2.55, sharp_mm=_SPOT_MM)
 _START: dict[str, float | str] = {
     "camera": "large",
     "glass": "in",
-    "focal_mm": 50.0,
+    "focal_mm": 85.0,
     "stop": 2.0,
     "focus_m": 2.0,
     "back_m": 5.0,
@@ -105,7 +105,7 @@ CASES: tuple[Case, ...] = (
         measured=lambda: engine.figures(_FAR).far_m or 0.0,
         tolerance=1e-3,
         sources=(_TABLE,),
-        setting=_setting(focal_mm=85.0, stop=6.0, focus_m=10.0, sharp_mm=0.025),
+        setting=_setting(stop=6.0, focus_m=10.0, sharp_mm=0.025),
     ),
     Case(
         key="macro",
@@ -115,23 +115,23 @@ CASES: tuple[Case, ...] = (
         measured=lambda: _depth_cm(_NEAR),
         tolerance=5e-3,
         sources=(_MACRO, _MACRO_SPOT),
-        setting=_setting(focus_m=2.55, sharp_mm=_SPOT_MM),
+        setting=_setting(focal_mm=50.0, focus_m=2.55, sharp_mm=_SPOT_MM),
     ),
     Case(
         key="hyperfocal",
         unit="m",
         # 50²/(8 · 0.03) + 50 = 10 467 mm.
         expected=lambda: (50**2 / (8 * 0.03) + 50) / 1000,
-        measured=lambda: engine.figures(engine.Shot(stop=6)).hyperfocal_m or 0.0,
+        measured=lambda: engine.figures(engine.Shot(focal_mm=50.0, stop=6)).hyperfocal_m or 0.0,
         tolerance=1e-9,
         sources=(_HYPERFOCAL,),
-        setting=_setting(stop=6.0),
+        setting=_setting(focal_mm=50.0, stop=6.0),
     ),
     Case(
         key="lamps",
         unit="mm",
-        # 50²/(2 · (2000 − 50)) = 0.641 mm for the endlessly far, times 28/30 for 30 m: 0.598 mm.
-        expected=lambda: 50**2 / (2 * (2000 - 50)) * (30_000 - 2000) / 30_000,
+        # 85²/(2 · (2000 − 85)) = 1.886 mm for the endlessly far, times 28/30 for 30 m: 1.761 mm.
+        expected=lambda: 85**2 / (2 * (2000 - 85)) * (30_000 - 2000) / 30_000,
         measured=lambda: engine.figures(engine.Shot()).spots[3].ray_mm,
         tolerance=1e-9,
         sources=(_ENDLESS, _BETWEEN),
@@ -142,10 +142,13 @@ CASES: tuple[Case, ...] = (
         unit="mm",
         # √(2.44 · 50 mm · 550 nm) = 0.259 mm, for something endlessly far; the page's person at 100 m.
         expected=lambda: math.sqrt(2.44 * 50 * 550e-6),
-        measured=lambda: 50 / (engine.figures(engine.Shot(glass="out", stop=15, back_m=100.0)).best_number or math.inf),
+        measured=lambda: (
+            50
+            / (engine.figures(engine.Shot(glass="out", focal_mm=50.0, stop=15, back_m=100.0)).best_number or math.inf)
+        ),
         tolerance=1e-3,
         sources=(_YOUNG,),
-        setting=_setting(glass="out", stop=15.0, back_m=100.0),
+        setting=_setting(glass="out", focal_mm=50.0, stop=15.0, back_m=100.0),
     ),
     Case(
         key="phone",

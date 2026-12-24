@@ -23,7 +23,7 @@ export const BEST_RISE_MM = BEST_WIDTH_MM / Math.sqrt(12);
 export const BEST_MM = 12 ** 0.25 * Math.sqrt(CELL_MM2);
 export const SIDE_MM = BEST_WIDTH_MM / Math.sqrt(3);
 
-export type Kind = (typeof KINDS)[number];
+type Kind = (typeof KINDS)[number];
 
 /** The engine's `Comb`: how the plane is cut, the family's width and bend, the bottom's raised middle. */
 export interface Comb {

@@ -1,7 +1,7 @@
 """Hot and cold on one plate, checked: the wavelength at 2.45 GHz against
 Wikipedia's 12.2 cm; the speed of light from marshmallows melted 6.1 cm apart,
 against the product in Stauffer's lesson; the box's own waves, their nearest
-frequency and their number, against the 259.08 × 259.08 × 129.54 mm cavity
+frequency and the number of their sets of half waves, against the 259.08 × 259.08 × 129.54 mm cavity
 worked out by a South African group; how much of the power is left at Püschner's
 penetration depth; and the heat picture itself, the sum over
 the box's waves held against the same field summed as waves running to and fro

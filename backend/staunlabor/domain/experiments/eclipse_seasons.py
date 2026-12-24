@@ -31,7 +31,7 @@ motion for eclipses of the moon, place the shadow in the drawing.
 
 **What it leaves out.** Where on the earth an eclipse is seen, which needs the
 earth's turning and the sun's height. The times are terrestrial time, a good
-minute ahead of the clocks at present. Far from the nodes the series, made for
+minute ahead of the clocks at present, 204 s by 2100 in NASA's list. Far from the nodes the series, made for
 eclipses, are good for a drawing, not for a catalogue.
 """
 

@@ -1,15 +1,20 @@
 """The washboard road, checked against the paper its model is from (Percier,
 Manneville and Taberlet, Phys. Rev. E 87, 012203, 2013, read as arXiv:1209.5560v2):
-the critical speeds of a light and of a heavy blade and the ripple that grows
-fastest, against its measurements, read off its figures; the growth rate, against
+the critical speeds of a light and of a heavy blade, against the values read off its
+Figure 10; the growth rate, against
 its equation (10) worked by hand; the same rate, against its equation of motion (9)
 stepped through a pass (derived); and the height at which the blade takes off,
 against free fall (derived).
 
+Whether those values were measured is not clear: the caption sets the circles beside
+"the prediction of the model", the text calls the figure's values "inferred from our
+model". So the two cases compare with the paper, not surely with an experiment.
+
 The sand's density is not in the paper; the engine's is chosen by the critical speed
 of a blade of 300 g, so that one is no check and the two others are. The drawn curves
-of its Figure 9 did not come out of the printed constants at any density tried; what
-is compared here are the measured points.
+of its Figure 9 did not come out of the printed constants at any density tried, and its
+measured ripple is no check either: it is a third longer than the model's (the page
+says so, the engine's test holds both).
 
 There is no time loop in the engine: the page draws the browser port
 (``simulate/washboard.ts``), held to this engine by ``engine-cases.json``.
@@ -32,19 +37,8 @@ _CRITICAL = Source(
     cite=f"{_CITE}, Figure 10",
     url=_URL,
     quote="(Top) Critical velocity vc as a function of the mass of the plow m (◦), the straight line corresponds to "
-    "the prediction of the model and follows a power law with an exponent 0.35.",
-)
-_RIPPLES = Source(
-    cite=f"{_CITE}, Figure 8",
-    url=_URL,
-    quote="hn as a function of the number of rotations for v = 1.1 m s−1 and λ = 195 mm (□) and v = 0.8 m s−1 and "
-    "λ = 216 mm (◦). Straight lines are exponential fits of the data over the first ten rotations.",
-)
-_FASTEST = Source(
-    cite=f"{_CITE}, §VII.B and Figure 9",
-    url=_URL,
-    quote="the theoretical and experimental most unstable wavelengths are in excellent agreement as shown in figure 9. "
-    "… (Bottom) Experimental measurements for v = 0.6 m s−1 (×), v = 0.8 m s−1 (•) and v = 1.1 m s−1 (◦).",
+    "the prediction of the model and follows a power law with an exponent 0.35. … Figure 10 (top) shows the values of vc "
+    "inferred from our model for a plow mass ranging from 100 g to 2 kg.",
 )
 _RATE = Source(
     cite=f"{_CITE}, §VII.A, equation (10)",
@@ -83,7 +77,7 @@ _GRAVITY = Source(
 _MU, _CHI, _B0, _C0, _V0 = 0.56, 0.9, 560.0, 8.7e-2, 0.1
 _RHO = 145.0
 _G = 9.80665
-#: The speed of the measured ripple, m/s, the page's blade, kg, and twelve ripples on the 2.5 m lap.
+#: A speed above the critical one, m/s, the page's blade, kg, and twelve ripples on the 2.5 m lap.
 _SPEED = 1.1
 _MASS = 0.3
 _K = 2 * math.pi * 12 / 2.5
@@ -161,17 +155,6 @@ CASES: tuple[Case, ...] = (
         tolerance=0.05,
         sources=(_CRITICAL,),
         setting=_setting(_HEAVY_MS, _HEAVY_KG),
-    ),
-    Case(
-        key="ripple",
-        unit="m",
-        # The measured growth at 1.1 m/s is highest at the circle of 195 mm.
-        expected=lambda: 0.195,
-        measured=lambda: _figures(_SPEED, _MASS).wavelength_m,
-        # Twelve ripples to the lap are 208 mm, thirteen 192: the lap allows nothing between.
-        tolerance=0.1,
-        sources=(_RIPPLES, _FASTEST),
-        setting=_setting(_SPEED, _MASS),
     ),
     Case(
         key="rate",
